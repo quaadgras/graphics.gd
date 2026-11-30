@@ -16,9 +16,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -64,7 +65,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -74,7 +77,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -107,41 +110,41 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.IterateIK3D
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_max_iterations                     gdextension.MethodForClass `hash:"1286410249"`
-	get_max_iterations                     gdextension.MethodForClass `hash:"3905245786"`
-	set_min_distance                       gdextension.MethodForClass `hash:"373806689"`
-	get_min_distance                       gdextension.MethodForClass `hash:"1740695150"`
-	set_angular_delta_limit                gdextension.MethodForClass `hash:"373806689"`
-	get_angular_delta_limit                gdextension.MethodForClass `hash:"1740695150"`
-	set_deterministic                      gdextension.MethodForClass `hash:"2586408642"`
-	is_deterministic                       gdextension.MethodForClass `hash:"36873697"`
-	set_target_node                        gdextension.MethodForClass `hash:"2761262315"`
-	get_target_node                        gdextension.MethodForClass `hash:"408788394"`
-	set_joint_rotation_axis                gdextension.MethodForClass `hash:"1391134969"`
-	get_joint_rotation_axis                gdextension.MethodForClass `hash:"3312594080"`
-	set_joint_rotation_axis_vector         gdextension.MethodForClass `hash:"2866752138"`
-	get_joint_rotation_axis_vector         gdextension.MethodForClass `hash:"1592972041"`
-	set_joint_limitation                   gdextension.MethodForClass `hash:"1194636955"`
-	get_joint_limitation                   gdextension.MethodForClass `hash:"91665146"`
-	set_joint_limitation_right_axis        gdextension.MethodForClass `hash:"3838967147"`
-	get_joint_limitation_right_axis        gdextension.MethodForClass `hash:"623936134"`
-	set_joint_limitation_right_axis_vector gdextension.MethodForClass `hash:"2866752138"`
-	get_joint_limitation_right_axis_vector gdextension.MethodForClass `hash:"1592972041"`
-	set_joint_limitation_rotation_offset   gdextension.MethodForClass `hash:"4188936002"`
-	get_joint_limitation_rotation_offset   gdextension.MethodForClass `hash:"2722473700"`
+	set_max_iterations                     gdunsafe.Method `hash:"1286410249"`
+	get_max_iterations                     gdunsafe.Method `hash:"3905245786"`
+	set_min_distance                       gdunsafe.Method `hash:"373806689"`
+	get_min_distance                       gdunsafe.Method `hash:"1740695150"`
+	set_angular_delta_limit                gdunsafe.Method `hash:"373806689"`
+	get_angular_delta_limit                gdunsafe.Method `hash:"1740695150"`
+	set_deterministic                      gdunsafe.Method `hash:"2586408642"`
+	is_deterministic                       gdunsafe.Method `hash:"36873697"`
+	set_target_node                        gdunsafe.Method `hash:"2761262315"`
+	get_target_node                        gdunsafe.Method `hash:"408788394"`
+	set_joint_rotation_axis                gdunsafe.Method `hash:"1391134969"`
+	get_joint_rotation_axis                gdunsafe.Method `hash:"3312594080"`
+	set_joint_rotation_axis_vector         gdunsafe.Method `hash:"2866752138"`
+	get_joint_rotation_axis_vector         gdunsafe.Method `hash:"1592972041"`
+	set_joint_limitation                   gdunsafe.Method `hash:"1194636955"`
+	get_joint_limitation                   gdunsafe.Method `hash:"91665146"`
+	set_joint_limitation_right_axis        gdunsafe.Method `hash:"3838967147"`
+	get_joint_limitation_right_axis        gdunsafe.Method `hash:"623936134"`
+	set_joint_limitation_right_axis_vector gdunsafe.Method `hash:"2866752138"`
+	get_joint_limitation_right_axis_vector gdunsafe.Method `hash:"1592972041"`
+	set_joint_limitation_rotation_offset   gdunsafe.Method `hash:"4188936002"`
+	get_joint_limitation_rotation_offset   gdunsafe.Method `hash:"2722473700"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("IterateIK3D")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("IterateIK3D")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -319,14 +322,14 @@ type class [1]gdclass.IterateIK3D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewIterateIK3D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewIterateIK3D(obj[0])
 		return true
 	}
@@ -342,15 +345,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetIterateIK3D(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.IterateIK3D{gdclass.NewIterateIK3D(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.IterateIK3D{gdclass.NewIterateIK3D(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -419,158 +422,180 @@ func (self Instance) SetDeterministic(value bool) Instance { //gd:IterateIK3D.de
 }
 
 func (self class) SetMaxIterations(max_iterations int64) { //gd:IterateIK3D.set_max_iterations
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_max_iterations, 0|(gdextension.SizeInt<<4), &struct{ max_iterations int64 }{max_iterations})
+	r_args := struct{ max_iterations int64 }{max_iterations}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_max_iterations, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxIterations() int64 { //gd:IterateIK3D.get_max_iterations
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_max_iterations, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_max_iterations, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMinDistance(min_distance float64) { //gd:IterateIK3D.set_min_distance
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_min_distance, 0|(gdextension.SizeFloat<<4), &struct{ min_distance float64 }{min_distance})
+	r_args := struct{ min_distance float64 }{min_distance}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_min_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMinDistance() float64 { //gd:IterateIK3D.get_min_distance
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_min_distance, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_min_distance, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAngularDeltaLimit(angular_delta_limit float64) { //gd:IterateIK3D.set_angular_delta_limit
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_angular_delta_limit, 0|(gdextension.SizeFloat<<4), &struct{ angular_delta_limit float64 }{angular_delta_limit})
+	r_args := struct{ angular_delta_limit float64 }{angular_delta_limit}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_angular_delta_limit, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAngularDeltaLimit() float64 { //gd:IterateIK3D.get_angular_delta_limit
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_angular_delta_limit, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_angular_delta_limit, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDeterministic(deterministic bool) { //gd:IterateIK3D.set_deterministic
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_deterministic, 0|(gdextension.SizeBool<<4), &struct{ deterministic bool }{deterministic})
+	r_args := struct{ deterministic bool }{deterministic}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_deterministic, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDeterministic() bool { //gd:IterateIK3D.is_deterministic
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_deterministic, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_deterministic, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTargetNode(index int64, target_node Path.ToNode) { //gd:IterateIK3D.set_target_node
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_target_node, 0|(gdextension.SizeInt<<4)|(gdextension.SizeNodePath<<8), &struct {
+	r_args := struct {
 		index       int64
-		target_node gdextension.NodePath
-	}{index, pointers.Get(gd.InternalNodePath(target_node))})
+		target_node gdunsafe.NodePath
+	}{index, pointers.Get(gd.InternalNodePath(target_node))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_target_node, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeNodePath<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(target_node)
 }
 func (self class) GetTargetNode(index int64) Path.ToNode { //gd:IterateIK3D.get_target_node
-	var r_ret = noescape.Call[gdextension.NodePath](gd.ObjectChecked(self.AsObject()), methods.get_target_node, gdextension.SizeNodePath|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.NodePath](methods.get_target_node, gdunsafe.Shape(gdunsafe.ShapeNodePath|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
 }
 func (self class) SetJointRotationAxis(index int64, joint int64, axis SkeletonModifier3D.RotationAxis) { //gd:IterateIK3D.set_joint_rotation_axis
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_joint_rotation_axis, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		index int64
 		joint int64
 		axis  SkeletonModifier3D.RotationAxis
-	}{index, joint, axis})
+	}{index, joint, axis}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_joint_rotation_axis, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJointRotationAxis(index int64, joint int64) SkeletonModifier3D.RotationAxis { //gd:IterateIK3D.get_joint_rotation_axis
-	var r_ret = noescape.Call[SkeletonModifier3D.RotationAxis](gd.ObjectChecked(self.AsObject()), methods.get_joint_rotation_axis, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		index int64
 		joint int64
-	}{index, joint})
+	}{index, joint}
+	var r_ret = gdcast.To[SkeletonModifier3D.RotationAxis](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_joint_rotation_axis, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetJointRotationAxisVector(index int64, joint int64, axis_vector Vector3.XYZ) { //gd:IterateIK3D.set_joint_rotation_axis_vector
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_joint_rotation_axis_vector, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVector3<<12), &struct {
+	r_args := struct {
 		index       int64
 		joint       int64
 		axis_vector Vector3.XYZ
-	}{index, joint, axis_vector})
+	}{index, joint, axis_vector}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_joint_rotation_axis_vector, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeVector3<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJointRotationAxisVector(index int64, joint int64) Vector3.XYZ { //gd:IterateIK3D.get_joint_rotation_axis_vector
-	var r_ret = noescape.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_joint_rotation_axis_vector, gdextension.SizeVector3|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		index int64
 		joint int64
-	}{index, joint})
+	}{index, joint}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3.XYZ](methods.get_joint_rotation_axis_vector, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetJointLimitation(index int64, joint int64, limitation [1]gdclass.JointLimitation3D) { //gd:IterateIK3D.set_joint_limitation
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_joint_limitation, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeObject<<12), &struct {
+	r_args := struct {
 		index      int64
 		joint      int64
-		limitation gdextension.Object
-	}{index, joint, gdextension.Object(gdreference.GetObject(gdclass.GetJointLimitation3D(limitation[0])[0]))})
+		limitation gdunsafe.Object
+	}{index, joint, gdreference.GetObject(gdclass.GetJointLimitation3D(limitation[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_joint_limitation, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeObject<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(limitation[0].Anchor())
 }
 func (self class) GetJointLimitation(index int64, joint int64) [1]gdclass.JointLimitation3D { //gd:IterateIK3D.get_joint_limitation
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_joint_limitation, gdextension.SizeObject|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		index int64
 		joint int64
-	}{index, joint})
+	}{index, joint}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_joint_limitation, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.JointLimitation3D{gdclass.NewJointLimitation3D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetJointLimitationRightAxis(index int64, joint int64, direction SkeletonModifier3D.SecondaryDirection) { //gd:IterateIK3D.set_joint_limitation_right_axis
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_joint_limitation_right_axis, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		index     int64
 		joint     int64
 		direction SkeletonModifier3D.SecondaryDirection
-	}{index, joint, direction})
+	}{index, joint, direction}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_joint_limitation_right_axis, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJointLimitationRightAxis(index int64, joint int64) SkeletonModifier3D.SecondaryDirection { //gd:IterateIK3D.get_joint_limitation_right_axis
-	var r_ret = noescape.Call[SkeletonModifier3D.SecondaryDirection](gd.ObjectChecked(self.AsObject()), methods.get_joint_limitation_right_axis, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		index int64
 		joint int64
-	}{index, joint})
+	}{index, joint}
+	var r_ret = gdcast.To[SkeletonModifier3D.SecondaryDirection](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_joint_limitation_right_axis, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetJointLimitationRightAxisVector(index int64, joint int64, vector Vector3.XYZ) { //gd:IterateIK3D.set_joint_limitation_right_axis_vector
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_joint_limitation_right_axis_vector, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVector3<<12), &struct {
+	r_args := struct {
 		index  int64
 		joint  int64
 		vector Vector3.XYZ
-	}{index, joint, vector})
+	}{index, joint, vector}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_joint_limitation_right_axis_vector, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeVector3<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJointLimitationRightAxisVector(index int64, joint int64) Vector3.XYZ { //gd:IterateIK3D.get_joint_limitation_right_axis_vector
-	var r_ret = noescape.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_joint_limitation_right_axis_vector, gdextension.SizeVector3|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		index int64
 		joint int64
-	}{index, joint})
+	}{index, joint}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3.XYZ](methods.get_joint_limitation_right_axis_vector, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetJointLimitationRotationOffset(index int64, joint int64, offset Quaternion.IJKX) { //gd:IterateIK3D.set_joint_limitation_rotation_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_joint_limitation_rotation_offset, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeQuaternion<<12), &struct {
+	r_args := struct {
 		index  int64
 		joint  int64
 		offset Quaternion.IJKX
-	}{index, joint, offset})
+	}{index, joint, offset}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_joint_limitation_rotation_offset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeQuaternion<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJointLimitationRotationOffset(index int64, joint int64) Quaternion.IJKX { //gd:IterateIK3D.get_joint_limitation_rotation_offset
-	var r_ret = noescape.Call[Quaternion.IJKX](gd.ObjectChecked(self.AsObject()), methods.get_joint_limitation_rotation_offset, gdextension.SizeQuaternion|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		index int64
 		joint int64
-	}{index, joint})
+	}{index, joint}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Quaternion.IJKX](methods.get_joint_limitation_rotation_offset, gdunsafe.Shape(gdunsafe.ShapeQuaternion|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

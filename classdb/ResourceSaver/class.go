@@ -15,9 +15,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -56,7 +57,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -65,7 +68,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -98,25 +101,25 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.ResourceSaver
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	save                         gdextension.MethodForClass `hash:"2983274697"`
-	set_uid                      gdextension.MethodForClass `hash:"993915709"`
-	get_recognized_extensions    gdextension.MethodForClass `hash:"4223597960"`
-	add_resource_format_saver    gdextension.MethodForClass `hash:"362894272"`
-	remove_resource_format_saver gdextension.MethodForClass `hash:"3373026878"`
-	get_resource_id_for_path     gdextension.MethodForClass `hash:"150756522"`
+	save                         gdunsafe.Method `hash:"2983274697"`
+	set_uid                      gdunsafe.Method `hash:"993915709"`
+	get_recognized_extensions    gdunsafe.Method `hash:"4223597960"`
+	add_resource_format_saver    gdunsafe.Method `hash:"362894272"`
+	remove_resource_format_saver gdunsafe.Method `hash:"3373026878"`
+	get_resource_id_for_path     gdunsafe.Method `hash:"150756522"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("ResourceSaver")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("ResourceSaver")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -125,7 +128,7 @@ var self [1]gdclass.ResourceSaver
 var once sync.Once
 
 func singleton() {
-	self[0] = gdclass.NewResourceSaver(gdreference.RawObject(gdextension.Host.Objects.Global(sname)))
+	self[0] = gdclass.NewResourceSaver(gdreference.RawObject(gdunsafe.Singleton(sname)))
 }
 
 /*
@@ -197,14 +200,14 @@ type class [1]gdclass.ResourceSaver
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewResourceSaver(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewResourceSaver(obj[0])
 		return true
 	}
@@ -215,11 +218,12 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 
 func (self class) Save(resource [1]gdclass.Resource, path String.Readable, flags SaverFlags) Error.Code { //gd:ResourceSaver.save
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.save, gdextension.SizeInt|(gdextension.SizeObject<<4)|(gdextension.SizeString<<8)|(gdextension.SizeInt<<12), &struct {
-		resource gdextension.Object
-		path     gdextension.String
+	r_args := struct {
+		resource gdunsafe.Object
+		path     gdunsafe.String
 		flags    SaverFlags
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetResource(resource[0])[0])), pointers.Get(gd.InternalString(path)), flags})
+	}{gdreference.GetObject(gdclass.GetResource(resource[0])[0]), pointers.Get(gd.InternalString(path)), flags}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[int64](methods.save, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(resource[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = Error.Code(r_ret)
@@ -227,40 +231,45 @@ func (self class) Save(resource [1]gdclass.Resource, path String.Readable, flags
 }
 func (self class) SetUid(resource String.Readable, uid int64) Error.Code { //gd:ResourceSaver.set_uid
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.set_uid, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8), &struct {
-		resource gdextension.String
+	r_args := struct {
+		resource gdunsafe.String
 		uid      int64
-	}{pointers.Get(gd.InternalString(resource)), uid})
+	}{pointers.Get(gd.InternalString(resource)), uid}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[int64](methods.set_uid, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(resource)
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) GetRecognizedExtensions(atype [1]gdclass.Resource) Packed.Strings { //gd:ResourceSaver.get_recognized_extensions
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.get_recognized_extensions, gdextension.SizePackedArray|(gdextension.SizeObject<<4), &struct{ atype gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetResource(atype[0])[0]))})
+	r_args := struct{ atype gdunsafe.Object }{gdreference.GetObject(gdclass.GetResource(atype[0])[0])}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[gdunsafe.PackedArray[gdunsafe.String]](methods.get_recognized_extensions, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(atype[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) AddResourceFormatSaver(format_saver [1]gdclass.ResourceFormatSaver, at_front bool) { //gd:ResourceSaver.add_resource_format_saver
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.add_resource_format_saver, 0|(gdextension.SizeObject<<4)|(gdextension.SizeBool<<8), &struct {
-		format_saver gdextension.Object
+	r_args := struct {
+		format_saver gdunsafe.Object
 		at_front     bool
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetResourceFormatSaver(format_saver[0])[0])), at_front})
+	}{gdreference.GetObject(gdclass.GetResourceFormatSaver(format_saver[0])[0]), at_front}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.add_resource_format_saver, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(format_saver[0].Anchor())
 }
 func (self class) RemoveResourceFormatSaver(format_saver [1]gdclass.ResourceFormatSaver) { //gd:ResourceSaver.remove_resource_format_saver
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.remove_resource_format_saver, 0|(gdextension.SizeObject<<4), &struct{ format_saver gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetResourceFormatSaver(format_saver[0])[0]))})
+	r_args := struct{ format_saver gdunsafe.Object }{gdreference.GetObject(gdclass.GetResourceFormatSaver(format_saver[0])[0])}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.remove_resource_format_saver, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(format_saver[0].Anchor())
 }
 func (self class) GetResourceIdForPath(path String.Readable, generate bool) int64 { //gd:ResourceSaver.get_resource_id_for_path
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.get_resource_id_for_path, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8), &struct {
-		path     gdextension.String
+	r_args := struct {
+		path     gdunsafe.String
 		generate bool
-	}{pointers.Get(gd.InternalString(path)), generate})
+	}{pointers.Get(gd.InternalString(path)), generate}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[int64](methods.get_resource_id_for_path, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	var ret = r_ret
 	return ret

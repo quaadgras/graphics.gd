@@ -17,9 +17,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -67,7 +68,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -76,7 +79,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -109,306 +112,306 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.DisplayServer
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	has_feature                                       gdextension.MethodForClass `hash:"334065950"`
-	get_name                                          gdextension.MethodForClass `hash:"201670096"`
-	help_set_search_callbacks                         gdextension.MethodForClass `hash:"1687350599"`
-	global_menu_set_popup_callbacks                   gdextension.MethodForClass `hash:"3893727526"`
-	global_menu_add_submenu_item                      gdextension.MethodForClass `hash:"2828985934"`
-	global_menu_add_item                              gdextension.MethodForClass `hash:"3616842746"`
-	global_menu_add_check_item                        gdextension.MethodForClass `hash:"3616842746"`
-	global_menu_add_icon_item                         gdextension.MethodForClass `hash:"3867083847"`
-	global_menu_add_icon_check_item                   gdextension.MethodForClass `hash:"3867083847"`
-	global_menu_add_radio_check_item                  gdextension.MethodForClass `hash:"3616842746"`
-	global_menu_add_icon_radio_check_item             gdextension.MethodForClass `hash:"3867083847"`
-	global_menu_add_multistate_item                   gdextension.MethodForClass `hash:"3297554655"`
-	global_menu_add_separator                         gdextension.MethodForClass `hash:"3214812433"`
-	global_menu_get_item_index_from_text              gdextension.MethodForClass `hash:"2878152881"`
-	global_menu_get_item_index_from_tag               gdextension.MethodForClass `hash:"2941063483"`
-	global_menu_is_item_checked                       gdextension.MethodForClass `hash:"3511468594"`
-	global_menu_is_item_checkable                     gdextension.MethodForClass `hash:"3511468594"`
-	global_menu_is_item_radio_checkable               gdextension.MethodForClass `hash:"3511468594"`
-	global_menu_get_item_callback                     gdextension.MethodForClass `hash:"748666903"`
-	global_menu_get_item_key_callback                 gdextension.MethodForClass `hash:"748666903"`
-	global_menu_get_item_tag                          gdextension.MethodForClass `hash:"330672633"`
-	global_menu_get_item_text                         gdextension.MethodForClass `hash:"591067909"`
-	global_menu_get_item_submenu                      gdextension.MethodForClass `hash:"591067909"`
-	global_menu_get_item_accelerator                  gdextension.MethodForClass `hash:"936065394"`
-	global_menu_is_item_disabled                      gdextension.MethodForClass `hash:"3511468594"`
-	global_menu_is_item_hidden                        gdextension.MethodForClass `hash:"3511468594"`
-	global_menu_get_item_tooltip                      gdextension.MethodForClass `hash:"591067909"`
-	global_menu_get_item_state                        gdextension.MethodForClass `hash:"3422818498"`
-	global_menu_get_item_max_states                   gdextension.MethodForClass `hash:"3422818498"`
-	global_menu_get_item_icon                         gdextension.MethodForClass `hash:"3591713183"`
-	global_menu_get_item_indentation_level            gdextension.MethodForClass `hash:"3422818498"`
-	global_menu_set_item_checked                      gdextension.MethodForClass `hash:"4108344793"`
-	global_menu_set_item_checkable                    gdextension.MethodForClass `hash:"4108344793"`
-	global_menu_set_item_radio_checkable              gdextension.MethodForClass `hash:"4108344793"`
-	global_menu_set_item_callback                     gdextension.MethodForClass `hash:"3809915389"`
-	global_menu_set_item_hover_callbacks              gdextension.MethodForClass `hash:"3809915389"`
-	global_menu_set_item_key_callback                 gdextension.MethodForClass `hash:"3809915389"`
-	global_menu_set_item_tag                          gdextension.MethodForClass `hash:"453659863"`
-	global_menu_set_item_text                         gdextension.MethodForClass `hash:"965966136"`
-	global_menu_set_item_submenu                      gdextension.MethodForClass `hash:"965966136"`
-	global_menu_set_item_accelerator                  gdextension.MethodForClass `hash:"566943293"`
-	global_menu_set_item_disabled                     gdextension.MethodForClass `hash:"4108344793"`
-	global_menu_set_item_hidden                       gdextension.MethodForClass `hash:"4108344793"`
-	global_menu_set_item_tooltip                      gdextension.MethodForClass `hash:"965966136"`
-	global_menu_set_item_state                        gdextension.MethodForClass `hash:"3474840532"`
-	global_menu_set_item_max_states                   gdextension.MethodForClass `hash:"3474840532"`
-	global_menu_set_item_icon                         gdextension.MethodForClass `hash:"3201338066"`
-	global_menu_set_item_indentation_level            gdextension.MethodForClass `hash:"3474840532"`
-	global_menu_get_item_count                        gdextension.MethodForClass `hash:"1321353865"`
-	global_menu_remove_item                           gdextension.MethodForClass `hash:"2956805083"`
-	global_menu_clear                                 gdextension.MethodForClass `hash:"83702148"`
-	global_menu_get_system_menu_roots                 gdextension.MethodForClass `hash:"3102165223"`
-	tts_is_speaking                                   gdextension.MethodForClass `hash:"36873697"`
-	tts_is_paused                                     gdextension.MethodForClass `hash:"36873697"`
-	tts_get_voices                                    gdextension.MethodForClass `hash:"3995934104"`
-	tts_get_voices_for_language                       gdextension.MethodForClass `hash:"4291131558"`
-	tts_speak                                         gdextension.MethodForClass `hash:"903992738"`
-	tts_pause                                         gdextension.MethodForClass `hash:"3218959716"`
-	tts_resume                                        gdextension.MethodForClass `hash:"3218959716"`
-	tts_stop                                          gdextension.MethodForClass `hash:"3218959716"`
-	tts_set_utterance_callback                        gdextension.MethodForClass `hash:"109679083"`
-	is_dark_mode_supported                            gdextension.MethodForClass `hash:"36873697"`
-	is_dark_mode                                      gdextension.MethodForClass `hash:"36873697"`
-	get_accent_color                                  gdextension.MethodForClass `hash:"3444240500"`
-	get_base_color                                    gdextension.MethodForClass `hash:"3444240500"`
-	set_system_theme_change_callback                  gdextension.MethodForClass `hash:"1611583062"`
-	mouse_set_mode                                    gdextension.MethodForClass `hash:"348288463"`
-	mouse_get_mode                                    gdextension.MethodForClass `hash:"1353961651"`
-	warp_mouse                                        gdextension.MethodForClass `hash:"1130785943"`
-	mouse_get_position                                gdextension.MethodForClass `hash:"3690982128"`
-	mouse_get_button_state                            gdextension.MethodForClass `hash:"2512161324"`
-	clipboard_set                                     gdextension.MethodForClass `hash:"83702148"`
-	clipboard_get                                     gdextension.MethodForClass `hash:"201670096"`
-	clipboard_get_image                               gdextension.MethodForClass `hash:"4190603485"`
-	clipboard_has                                     gdextension.MethodForClass `hash:"36873697"`
-	clipboard_has_image                               gdextension.MethodForClass `hash:"36873697"`
-	clipboard_set_primary                             gdextension.MethodForClass `hash:"83702148"`
-	clipboard_get_primary                             gdextension.MethodForClass `hash:"201670096"`
-	get_display_cutouts                               gdextension.MethodForClass `hash:"3995934104"`
-	get_display_safe_area                             gdextension.MethodForClass `hash:"410525958"`
-	get_screen_count                                  gdextension.MethodForClass `hash:"3905245786"`
-	get_primary_screen                                gdextension.MethodForClass `hash:"3905245786"`
-	get_keyboard_focus_screen                         gdextension.MethodForClass `hash:"3905245786"`
-	get_screen_from_rect                              gdextension.MethodForClass `hash:"741354659"`
-	screen_get_position                               gdextension.MethodForClass `hash:"1725937825"`
-	screen_get_size                                   gdextension.MethodForClass `hash:"1725937825"`
-	screen_get_usable_rect                            gdextension.MethodForClass `hash:"2439012528"`
-	screen_get_dpi                                    gdextension.MethodForClass `hash:"181039630"`
-	screen_get_scale                                  gdextension.MethodForClass `hash:"909105437"`
-	is_touchscreen_available                          gdextension.MethodForClass `hash:"36873697"`
-	screen_get_max_scale                              gdextension.MethodForClass `hash:"1740695150"`
-	screen_get_refresh_rate                           gdextension.MethodForClass `hash:"909105437"`
-	screen_get_pixel                                  gdextension.MethodForClass `hash:"1532707496"`
-	screen_get_image                                  gdextension.MethodForClass `hash:"3813388802"`
-	screen_get_image_rect                             gdextension.MethodForClass `hash:"2601441065"`
-	screen_set_orientation                            gdextension.MethodForClass `hash:"2211511631"`
-	screen_get_orientation                            gdextension.MethodForClass `hash:"133818562"`
-	screen_set_keep_on                                gdextension.MethodForClass `hash:"2586408642"`
-	screen_is_kept_on                                 gdextension.MethodForClass `hash:"36873697"`
-	get_window_list                                   gdextension.MethodForClass `hash:"1930428628"`
-	get_window_at_screen_position                     gdextension.MethodForClass `hash:"2485466453"`
-	window_get_native_handle                          gdextension.MethodForClass `hash:"1096425680"`
-	window_get_active_popup                           gdextension.MethodForClass `hash:"3905245786"`
-	window_set_popup_safe_rect                        gdextension.MethodForClass `hash:"3317281434"`
-	window_get_popup_safe_rect                        gdextension.MethodForClass `hash:"2161169500"`
-	window_set_title                                  gdextension.MethodForClass `hash:"441246282"`
-	window_get_title_size                             gdextension.MethodForClass `hash:"2925301799"`
-	window_set_mouse_passthrough                      gdextension.MethodForClass `hash:"1993637420"`
-	window_get_current_screen                         gdextension.MethodForClass `hash:"1591665591"`
-	window_set_current_screen                         gdextension.MethodForClass `hash:"2230941749"`
-	window_get_position                               gdextension.MethodForClass `hash:"763922886"`
-	window_get_position_with_decorations              gdextension.MethodForClass `hash:"763922886"`
-	window_set_position                               gdextension.MethodForClass `hash:"2019273902"`
-	window_get_size                                   gdextension.MethodForClass `hash:"763922886"`
-	window_set_size                                   gdextension.MethodForClass `hash:"2019273902"`
-	window_set_rect_changed_callback                  gdextension.MethodForClass `hash:"1091192925"`
-	window_set_window_event_callback                  gdextension.MethodForClass `hash:"1091192925"`
-	window_set_input_event_callback                   gdextension.MethodForClass `hash:"1091192925"`
-	window_set_input_text_callback                    gdextension.MethodForClass `hash:"1091192925"`
-	window_set_drop_files_callback                    gdextension.MethodForClass `hash:"1091192925"`
-	window_get_attached_instance_id                   gdextension.MethodForClass `hash:"1591665591"`
-	window_get_max_size                               gdextension.MethodForClass `hash:"763922886"`
-	window_set_max_size                               gdextension.MethodForClass `hash:"2019273902"`
-	window_get_min_size                               gdextension.MethodForClass `hash:"763922886"`
-	window_set_min_size                               gdextension.MethodForClass `hash:"2019273902"`
-	window_get_size_with_decorations                  gdextension.MethodForClass `hash:"763922886"`
-	window_get_mode                                   gdextension.MethodForClass `hash:"2185728461"`
-	window_set_mode                                   gdextension.MethodForClass `hash:"1319965401"`
-	window_set_flag                                   gdextension.MethodForClass `hash:"254894155"`
-	window_get_flag                                   gdextension.MethodForClass `hash:"802816991"`
-	window_set_icon                                   gdextension.MethodForClass `hash:"2457502155"`
-	window_set_window_buttons_offset                  gdextension.MethodForClass `hash:"2019273902"`
-	window_get_safe_title_margins                     gdextension.MethodForClass `hash:"2295066620"`
-	window_request_attention                          gdextension.MethodForClass `hash:"1995695955"`
-	window_set_taskbar_progress_value                 gdextension.MethodForClass `hash:"3506631519"`
-	window_set_taskbar_progress_state                 gdextension.MethodForClass `hash:"4119882768"`
-	window_move_to_foreground                         gdextension.MethodForClass `hash:"1995695955"`
-	window_is_focused                                 gdextension.MethodForClass `hash:"1051549951"`
-	window_can_draw                                   gdextension.MethodForClass `hash:"1051549951"`
-	window_set_transient                              gdextension.MethodForClass `hash:"3937882851"`
-	window_set_exclusive                              gdextension.MethodForClass `hash:"300928843"`
-	window_set_ime_active                             gdextension.MethodForClass `hash:"1661950165"`
-	window_set_ime_position                           gdextension.MethodForClass `hash:"2019273902"`
-	window_set_vsync_mode                             gdextension.MethodForClass `hash:"2179333492"`
-	window_get_vsync_mode                             gdextension.MethodForClass `hash:"578873795"`
-	window_is_hdr_output_supported                    gdextension.MethodForClass `hash:"1051549951"`
-	window_request_hdr_output                         gdextension.MethodForClass `hash:"1661950165"`
-	window_is_hdr_output_requested                    gdextension.MethodForClass `hash:"1051549951"`
-	window_is_hdr_output_enabled                      gdextension.MethodForClass `hash:"1051549951"`
-	window_set_hdr_output_reference_luminance         gdextension.MethodForClass `hash:"3506631519"`
-	window_get_hdr_output_reference_luminance         gdextension.MethodForClass `hash:"218038398"`
-	window_get_hdr_output_current_reference_luminance gdextension.MethodForClass `hash:"218038398"`
-	window_set_hdr_output_max_luminance               gdextension.MethodForClass `hash:"3506631519"`
-	window_get_hdr_output_max_luminance               gdextension.MethodForClass `hash:"218038398"`
-	window_get_hdr_output_current_max_luminance       gdextension.MethodForClass `hash:"218038398"`
-	window_get_output_max_linear_value                gdextension.MethodForClass `hash:"218038398"`
-	window_is_maximize_allowed                        gdextension.MethodForClass `hash:"1051549951"`
-	window_maximize_on_title_dbl_click                gdextension.MethodForClass `hash:"36873697"`
-	window_minimize_on_title_dbl_click                gdextension.MethodForClass `hash:"36873697"`
-	window_start_drag                                 gdextension.MethodForClass `hash:"1995695955"`
-	window_start_resize                               gdextension.MethodForClass `hash:"4009722312"`
-	window_set_color                                  gdextension.MethodForClass `hash:"2920490490"`
-	accessibility_should_increase_contrast            gdextension.MethodForClass `hash:"3905245786"`
-	accessibility_should_reduce_animation             gdextension.MethodForClass `hash:"3905245786"`
-	accessibility_should_reduce_transparency          gdextension.MethodForClass `hash:"3905245786"`
-	accessibility_screen_reader_active                gdextension.MethodForClass `hash:"3905245786"`
-	accessibility_create_element                      gdextension.MethodForClass `hash:"2968347744"`
-	accessibility_create_sub_element                  gdextension.MethodForClass `hash:"1949948826"`
-	accessibility_create_sub_text_edit_elements       gdextension.MethodForClass `hash:"2702009895"`
-	accessibility_has_element                         gdextension.MethodForClass `hash:"4155700596"`
-	accessibility_free_element                        gdextension.MethodForClass `hash:"2722037293"`
-	accessibility_element_set_meta                    gdextension.MethodForClass `hash:"3175752987"`
-	accessibility_element_get_meta                    gdextension.MethodForClass `hash:"4171304767"`
-	accessibility_set_window_rect                     gdextension.MethodForClass `hash:"2386961724"`
-	accessibility_set_window_focused                  gdextension.MethodForClass `hash:"300928843"`
-	accessibility_update_set_focus                    gdextension.MethodForClass `hash:"2722037293"`
-	accessibility_get_window_root                     gdextension.MethodForClass `hash:"495598643"`
-	accessibility_update_set_role                     gdextension.MethodForClass `hash:"3352768215"`
-	accessibility_update_set_name                     gdextension.MethodForClass `hash:"2726140452"`
-	accessibility_update_set_extra_info               gdextension.MethodForClass `hash:"2726140452"`
-	accessibility_update_set_description              gdextension.MethodForClass `hash:"2726140452"`
-	accessibility_update_set_value                    gdextension.MethodForClass `hash:"2726140452"`
-	accessibility_update_set_tooltip                  gdextension.MethodForClass `hash:"2726140452"`
-	accessibility_update_set_bounds                   gdextension.MethodForClass `hash:"1378122625"`
-	accessibility_update_set_transform                gdextension.MethodForClass `hash:"1246044741"`
-	accessibility_update_add_child                    gdextension.MethodForClass `hash:"395945892"`
-	accessibility_update_add_related_controls         gdextension.MethodForClass `hash:"395945892"`
-	accessibility_update_add_related_details          gdextension.MethodForClass `hash:"395945892"`
-	accessibility_update_add_related_described_by     gdextension.MethodForClass `hash:"395945892"`
-	accessibility_update_add_related_flow_to          gdextension.MethodForClass `hash:"395945892"`
-	accessibility_update_add_related_labeled_by       gdextension.MethodForClass `hash:"395945892"`
-	accessibility_update_add_related_radio_group      gdextension.MethodForClass `hash:"395945892"`
-	accessibility_update_set_active_descendant        gdextension.MethodForClass `hash:"395945892"`
-	accessibility_update_set_next_on_line             gdextension.MethodForClass `hash:"395945892"`
-	accessibility_update_set_previous_on_line         gdextension.MethodForClass `hash:"395945892"`
-	accessibility_update_set_member_of                gdextension.MethodForClass `hash:"395945892"`
-	accessibility_update_set_in_page_link_target      gdextension.MethodForClass `hash:"395945892"`
-	accessibility_update_set_error_message            gdextension.MethodForClass `hash:"395945892"`
-	accessibility_update_set_live                     gdextension.MethodForClass `hash:"2683302212"`
-	accessibility_update_add_action                   gdextension.MethodForClass `hash:"2898696987"`
-	accessibility_update_add_custom_action            gdextension.MethodForClass `hash:"4153150897"`
-	accessibility_update_set_table_row_count          gdextension.MethodForClass `hash:"3411492887"`
-	accessibility_update_set_table_column_count       gdextension.MethodForClass `hash:"3411492887"`
-	accessibility_update_set_table_row_index          gdextension.MethodForClass `hash:"3411492887"`
-	accessibility_update_set_table_column_index       gdextension.MethodForClass `hash:"3411492887"`
-	accessibility_update_set_table_cell_position      gdextension.MethodForClass `hash:"4288446313"`
-	accessibility_update_set_table_cell_span          gdextension.MethodForClass `hash:"4288446313"`
-	accessibility_update_set_list_item_count          gdextension.MethodForClass `hash:"3411492887"`
-	accessibility_update_set_list_item_index          gdextension.MethodForClass `hash:"3411492887"`
-	accessibility_update_set_list_item_level          gdextension.MethodForClass `hash:"3411492887"`
-	accessibility_update_set_list_item_selected       gdextension.MethodForClass `hash:"1265174801"`
-	accessibility_update_set_list_item_expanded       gdextension.MethodForClass `hash:"1265174801"`
-	accessibility_update_set_popup_type               gdextension.MethodForClass `hash:"2040885448"`
-	accessibility_update_set_checked                  gdextension.MethodForClass `hash:"1265174801"`
-	accessibility_update_set_num_value                gdextension.MethodForClass `hash:"1794382983"`
-	accessibility_update_set_num_range                gdextension.MethodForClass `hash:"2513314492"`
-	accessibility_update_set_num_step                 gdextension.MethodForClass `hash:"1794382983"`
-	accessibility_update_set_num_jump                 gdextension.MethodForClass `hash:"1794382983"`
-	accessibility_update_set_scroll_x                 gdextension.MethodForClass `hash:"1794382983"`
-	accessibility_update_set_scroll_x_range           gdextension.MethodForClass `hash:"2513314492"`
-	accessibility_update_set_scroll_y                 gdextension.MethodForClass `hash:"1794382983"`
-	accessibility_update_set_scroll_y_range           gdextension.MethodForClass `hash:"2513314492"`
-	accessibility_update_set_text_decorations         gdextension.MethodForClass `hash:"1672422386"`
-	accessibility_update_set_text_align               gdextension.MethodForClass `hash:"3725995085"`
-	accessibility_update_set_text_selection           gdextension.MethodForClass `hash:"3119144029"`
-	accessibility_update_set_flag                     gdextension.MethodForClass `hash:"3758675396"`
-	accessibility_update_set_classname                gdextension.MethodForClass `hash:"2726140452"`
-	accessibility_update_set_placeholder              gdextension.MethodForClass `hash:"2726140452"`
-	accessibility_update_set_language                 gdextension.MethodForClass `hash:"2726140452"`
-	accessibility_update_set_text_orientation         gdextension.MethodForClass `hash:"1265174801"`
-	accessibility_update_set_list_orientation         gdextension.MethodForClass `hash:"1265174801"`
-	accessibility_update_set_shortcut                 gdextension.MethodForClass `hash:"2726140452"`
-	accessibility_update_set_url                      gdextension.MethodForClass `hash:"2726140452"`
-	accessibility_update_set_role_description         gdextension.MethodForClass `hash:"2726140452"`
-	accessibility_update_set_state_description        gdextension.MethodForClass `hash:"2726140452"`
-	accessibility_update_set_color_value              gdextension.MethodForClass `hash:"2948539648"`
-	accessibility_update_set_background_color         gdextension.MethodForClass `hash:"2948539648"`
-	accessibility_update_set_foreground_color         gdextension.MethodForClass `hash:"2948539648"`
-	ime_get_selection                                 gdextension.MethodForClass `hash:"3690982128"`
-	ime_get_text                                      gdextension.MethodForClass `hash:"201670096"`
-	virtual_keyboard_show                             gdextension.MethodForClass `hash:"3042891259"`
-	virtual_keyboard_hide                             gdextension.MethodForClass `hash:"3218959716"`
-	virtual_keyboard_get_height                       gdextension.MethodForClass `hash:"3905245786"`
-	has_hardware_keyboard                             gdextension.MethodForClass `hash:"36873697"`
-	set_hardware_keyboard_connection_change_callback  gdextension.MethodForClass `hash:"1611583062"`
-	cursor_set_shape                                  gdextension.MethodForClass `hash:"2026291549"`
-	cursor_get_shape                                  gdextension.MethodForClass `hash:"1087724927"`
-	cursor_set_custom_image                           gdextension.MethodForClass `hash:"1816663697"`
-	get_swap_cancel_ok                                gdextension.MethodForClass `hash:"2240911060"`
-	enable_for_stealing_focus                         gdextension.MethodForClass `hash:"1286410249"`
-	dialog_show                                       gdextension.MethodForClass `hash:"4115553226"`
-	dialog_input_text                                 gdextension.MethodForClass `hash:"3088703427"`
-	file_dialog_show                                  gdextension.MethodForClass `hash:"1386825884"`
-	file_dialog_with_options_show                     gdextension.MethodForClass `hash:"1448789813"`
-	beep                                              gdextension.MethodForClass `hash:"4051624405"`
-	keyboard_get_layout_count                         gdextension.MethodForClass `hash:"3905245786"`
-	keyboard_get_current_layout                       gdextension.MethodForClass `hash:"3905245786"`
-	keyboard_set_current_layout                       gdextension.MethodForClass `hash:"1286410249"`
-	keyboard_get_layout_language                      gdextension.MethodForClass `hash:"844755477"`
-	keyboard_get_layout_name                          gdextension.MethodForClass `hash:"844755477"`
-	keyboard_get_keycode_from_physical                gdextension.MethodForClass `hash:"3447613187"`
-	keyboard_get_label_from_physical                  gdextension.MethodForClass `hash:"3447613187"`
-	show_emoji_and_symbol_picker                      gdextension.MethodForClass `hash:"4051624405"`
-	color_picker                                      gdextension.MethodForClass `hash:"151643214"`
-	process_events                                    gdextension.MethodForClass `hash:"3218959716"`
-	force_process_and_drop_events                     gdextension.MethodForClass `hash:"3218959716"`
-	set_native_icon                                   gdextension.MethodForClass `hash:"83702148"`
-	set_icon                                          gdextension.MethodForClass `hash:"532598488"`
-	create_status_indicator                           gdextension.MethodForClass `hash:"1904285171"`
-	status_indicator_set_icon                         gdextension.MethodForClass `hash:"666127730"`
-	status_indicator_set_tooltip                      gdextension.MethodForClass `hash:"501894301"`
-	status_indicator_set_menu                         gdextension.MethodForClass `hash:"4040184819"`
-	status_indicator_set_callback                     gdextension.MethodForClass `hash:"957362965"`
-	status_indicator_get_rect                         gdextension.MethodForClass `hash:"3327874267"`
-	delete_status_indicator                           gdextension.MethodForClass `hash:"1286410249"`
-	tablet_get_driver_count                           gdextension.MethodForClass `hash:"3905245786"`
-	tablet_get_driver_name                            gdextension.MethodForClass `hash:"844755477"`
-	tablet_get_current_driver                         gdextension.MethodForClass `hash:"201670096"`
-	tablet_set_current_driver                         gdextension.MethodForClass `hash:"83702148"`
-	is_window_transparency_available                  gdextension.MethodForClass `hash:"36873697"`
-	register_additional_output                        gdextension.MethodForClass `hash:"3975164845"`
-	unregister_additional_output                      gdextension.MethodForClass `hash:"3975164845"`
-	has_additional_outputs                            gdextension.MethodForClass `hash:"36873697"`
-	is_in_pip_mode                                    gdextension.MethodForClass `hash:"1885608816"`
-	pip_mode_enter                                    gdextension.MethodForClass `hash:"1995695955"`
-	pip_mode_set_aspect_ratio                         gdextension.MethodForClass `hash:"3471927553"`
-	pip_mode_set_auto_enter_on_background             gdextension.MethodForClass `hash:"1661950165"`
+	has_feature                                       gdunsafe.Method `hash:"334065950"`
+	get_name                                          gdunsafe.Method `hash:"201670096"`
+	help_set_search_callbacks                         gdunsafe.Method `hash:"1687350599"`
+	global_menu_set_popup_callbacks                   gdunsafe.Method `hash:"3893727526"`
+	global_menu_add_submenu_item                      gdunsafe.Method `hash:"2828985934"`
+	global_menu_add_item                              gdunsafe.Method `hash:"3616842746"`
+	global_menu_add_check_item                        gdunsafe.Method `hash:"3616842746"`
+	global_menu_add_icon_item                         gdunsafe.Method `hash:"3867083847"`
+	global_menu_add_icon_check_item                   gdunsafe.Method `hash:"3867083847"`
+	global_menu_add_radio_check_item                  gdunsafe.Method `hash:"3616842746"`
+	global_menu_add_icon_radio_check_item             gdunsafe.Method `hash:"3867083847"`
+	global_menu_add_multistate_item                   gdunsafe.Method `hash:"3297554655"`
+	global_menu_add_separator                         gdunsafe.Method `hash:"3214812433"`
+	global_menu_get_item_index_from_text              gdunsafe.Method `hash:"2878152881"`
+	global_menu_get_item_index_from_tag               gdunsafe.Method `hash:"2941063483"`
+	global_menu_is_item_checked                       gdunsafe.Method `hash:"3511468594"`
+	global_menu_is_item_checkable                     gdunsafe.Method `hash:"3511468594"`
+	global_menu_is_item_radio_checkable               gdunsafe.Method `hash:"3511468594"`
+	global_menu_get_item_callback                     gdunsafe.Method `hash:"748666903"`
+	global_menu_get_item_key_callback                 gdunsafe.Method `hash:"748666903"`
+	global_menu_get_item_tag                          gdunsafe.Method `hash:"330672633"`
+	global_menu_get_item_text                         gdunsafe.Method `hash:"591067909"`
+	global_menu_get_item_submenu                      gdunsafe.Method `hash:"591067909"`
+	global_menu_get_item_accelerator                  gdunsafe.Method `hash:"936065394"`
+	global_menu_is_item_disabled                      gdunsafe.Method `hash:"3511468594"`
+	global_menu_is_item_hidden                        gdunsafe.Method `hash:"3511468594"`
+	global_menu_get_item_tooltip                      gdunsafe.Method `hash:"591067909"`
+	global_menu_get_item_state                        gdunsafe.Method `hash:"3422818498"`
+	global_menu_get_item_max_states                   gdunsafe.Method `hash:"3422818498"`
+	global_menu_get_item_icon                         gdunsafe.Method `hash:"3591713183"`
+	global_menu_get_item_indentation_level            gdunsafe.Method `hash:"3422818498"`
+	global_menu_set_item_checked                      gdunsafe.Method `hash:"4108344793"`
+	global_menu_set_item_checkable                    gdunsafe.Method `hash:"4108344793"`
+	global_menu_set_item_radio_checkable              gdunsafe.Method `hash:"4108344793"`
+	global_menu_set_item_callback                     gdunsafe.Method `hash:"3809915389"`
+	global_menu_set_item_hover_callbacks              gdunsafe.Method `hash:"3809915389"`
+	global_menu_set_item_key_callback                 gdunsafe.Method `hash:"3809915389"`
+	global_menu_set_item_tag                          gdunsafe.Method `hash:"453659863"`
+	global_menu_set_item_text                         gdunsafe.Method `hash:"965966136"`
+	global_menu_set_item_submenu                      gdunsafe.Method `hash:"965966136"`
+	global_menu_set_item_accelerator                  gdunsafe.Method `hash:"566943293"`
+	global_menu_set_item_disabled                     gdunsafe.Method `hash:"4108344793"`
+	global_menu_set_item_hidden                       gdunsafe.Method `hash:"4108344793"`
+	global_menu_set_item_tooltip                      gdunsafe.Method `hash:"965966136"`
+	global_menu_set_item_state                        gdunsafe.Method `hash:"3474840532"`
+	global_menu_set_item_max_states                   gdunsafe.Method `hash:"3474840532"`
+	global_menu_set_item_icon                         gdunsafe.Method `hash:"3201338066"`
+	global_menu_set_item_indentation_level            gdunsafe.Method `hash:"3474840532"`
+	global_menu_get_item_count                        gdunsafe.Method `hash:"1321353865"`
+	global_menu_remove_item                           gdunsafe.Method `hash:"2956805083"`
+	global_menu_clear                                 gdunsafe.Method `hash:"83702148"`
+	global_menu_get_system_menu_roots                 gdunsafe.Method `hash:"3102165223"`
+	tts_is_speaking                                   gdunsafe.Method `hash:"36873697"`
+	tts_is_paused                                     gdunsafe.Method `hash:"36873697"`
+	tts_get_voices                                    gdunsafe.Method `hash:"3995934104"`
+	tts_get_voices_for_language                       gdunsafe.Method `hash:"4291131558"`
+	tts_speak                                         gdunsafe.Method `hash:"903992738"`
+	tts_pause                                         gdunsafe.Method `hash:"3218959716"`
+	tts_resume                                        gdunsafe.Method `hash:"3218959716"`
+	tts_stop                                          gdunsafe.Method `hash:"3218959716"`
+	tts_set_utterance_callback                        gdunsafe.Method `hash:"109679083"`
+	is_dark_mode_supported                            gdunsafe.Method `hash:"36873697"`
+	is_dark_mode                                      gdunsafe.Method `hash:"36873697"`
+	get_accent_color                                  gdunsafe.Method `hash:"3444240500"`
+	get_base_color                                    gdunsafe.Method `hash:"3444240500"`
+	set_system_theme_change_callback                  gdunsafe.Method `hash:"1611583062"`
+	mouse_set_mode                                    gdunsafe.Method `hash:"348288463"`
+	mouse_get_mode                                    gdunsafe.Method `hash:"1353961651"`
+	warp_mouse                                        gdunsafe.Method `hash:"1130785943"`
+	mouse_get_position                                gdunsafe.Method `hash:"3690982128"`
+	mouse_get_button_state                            gdunsafe.Method `hash:"2512161324"`
+	clipboard_set                                     gdunsafe.Method `hash:"83702148"`
+	clipboard_get                                     gdunsafe.Method `hash:"201670096"`
+	clipboard_get_image                               gdunsafe.Method `hash:"4190603485"`
+	clipboard_has                                     gdunsafe.Method `hash:"36873697"`
+	clipboard_has_image                               gdunsafe.Method `hash:"36873697"`
+	clipboard_set_primary                             gdunsafe.Method `hash:"83702148"`
+	clipboard_get_primary                             gdunsafe.Method `hash:"201670096"`
+	get_display_cutouts                               gdunsafe.Method `hash:"3995934104"`
+	get_display_safe_area                             gdunsafe.Method `hash:"410525958"`
+	get_screen_count                                  gdunsafe.Method `hash:"3905245786"`
+	get_primary_screen                                gdunsafe.Method `hash:"3905245786"`
+	get_keyboard_focus_screen                         gdunsafe.Method `hash:"3905245786"`
+	get_screen_from_rect                              gdunsafe.Method `hash:"741354659"`
+	screen_get_position                               gdunsafe.Method `hash:"1725937825"`
+	screen_get_size                                   gdunsafe.Method `hash:"1725937825"`
+	screen_get_usable_rect                            gdunsafe.Method `hash:"2439012528"`
+	screen_get_dpi                                    gdunsafe.Method `hash:"181039630"`
+	screen_get_scale                                  gdunsafe.Method `hash:"909105437"`
+	is_touchscreen_available                          gdunsafe.Method `hash:"36873697"`
+	screen_get_max_scale                              gdunsafe.Method `hash:"1740695150"`
+	screen_get_refresh_rate                           gdunsafe.Method `hash:"909105437"`
+	screen_get_pixel                                  gdunsafe.Method `hash:"1532707496"`
+	screen_get_image                                  gdunsafe.Method `hash:"3813388802"`
+	screen_get_image_rect                             gdunsafe.Method `hash:"2601441065"`
+	screen_set_orientation                            gdunsafe.Method `hash:"2211511631"`
+	screen_get_orientation                            gdunsafe.Method `hash:"133818562"`
+	screen_set_keep_on                                gdunsafe.Method `hash:"2586408642"`
+	screen_is_kept_on                                 gdunsafe.Method `hash:"36873697"`
+	get_window_list                                   gdunsafe.Method `hash:"1930428628"`
+	get_window_at_screen_position                     gdunsafe.Method `hash:"2485466453"`
+	window_get_native_handle                          gdunsafe.Method `hash:"1096425680"`
+	window_get_active_popup                           gdunsafe.Method `hash:"3905245786"`
+	window_set_popup_safe_rect                        gdunsafe.Method `hash:"3317281434"`
+	window_get_popup_safe_rect                        gdunsafe.Method `hash:"2161169500"`
+	window_set_title                                  gdunsafe.Method `hash:"441246282"`
+	window_get_title_size                             gdunsafe.Method `hash:"2925301799"`
+	window_set_mouse_passthrough                      gdunsafe.Method `hash:"1993637420"`
+	window_get_current_screen                         gdunsafe.Method `hash:"1591665591"`
+	window_set_current_screen                         gdunsafe.Method `hash:"2230941749"`
+	window_get_position                               gdunsafe.Method `hash:"763922886"`
+	window_get_position_with_decorations              gdunsafe.Method `hash:"763922886"`
+	window_set_position                               gdunsafe.Method `hash:"2019273902"`
+	window_get_size                                   gdunsafe.Method `hash:"763922886"`
+	window_set_size                                   gdunsafe.Method `hash:"2019273902"`
+	window_set_rect_changed_callback                  gdunsafe.Method `hash:"1091192925"`
+	window_set_window_event_callback                  gdunsafe.Method `hash:"1091192925"`
+	window_set_input_event_callback                   gdunsafe.Method `hash:"1091192925"`
+	window_set_input_text_callback                    gdunsafe.Method `hash:"1091192925"`
+	window_set_drop_files_callback                    gdunsafe.Method `hash:"1091192925"`
+	window_get_attached_instance_id                   gdunsafe.Method `hash:"1591665591"`
+	window_get_max_size                               gdunsafe.Method `hash:"763922886"`
+	window_set_max_size                               gdunsafe.Method `hash:"2019273902"`
+	window_get_min_size                               gdunsafe.Method `hash:"763922886"`
+	window_set_min_size                               gdunsafe.Method `hash:"2019273902"`
+	window_get_size_with_decorations                  gdunsafe.Method `hash:"763922886"`
+	window_get_mode                                   gdunsafe.Method `hash:"2185728461"`
+	window_set_mode                                   gdunsafe.Method `hash:"1319965401"`
+	window_set_flag                                   gdunsafe.Method `hash:"254894155"`
+	window_get_flag                                   gdunsafe.Method `hash:"802816991"`
+	window_set_icon                                   gdunsafe.Method `hash:"2457502155"`
+	window_set_window_buttons_offset                  gdunsafe.Method `hash:"2019273902"`
+	window_get_safe_title_margins                     gdunsafe.Method `hash:"2295066620"`
+	window_request_attention                          gdunsafe.Method `hash:"1995695955"`
+	window_set_taskbar_progress_value                 gdunsafe.Method `hash:"3506631519"`
+	window_set_taskbar_progress_state                 gdunsafe.Method `hash:"4119882768"`
+	window_move_to_foreground                         gdunsafe.Method `hash:"1995695955"`
+	window_is_focused                                 gdunsafe.Method `hash:"1051549951"`
+	window_can_draw                                   gdunsafe.Method `hash:"1051549951"`
+	window_set_transient                              gdunsafe.Method `hash:"3937882851"`
+	window_set_exclusive                              gdunsafe.Method `hash:"300928843"`
+	window_set_ime_active                             gdunsafe.Method `hash:"1661950165"`
+	window_set_ime_position                           gdunsafe.Method `hash:"2019273902"`
+	window_set_vsync_mode                             gdunsafe.Method `hash:"2179333492"`
+	window_get_vsync_mode                             gdunsafe.Method `hash:"578873795"`
+	window_is_hdr_output_supported                    gdunsafe.Method `hash:"1051549951"`
+	window_request_hdr_output                         gdunsafe.Method `hash:"1661950165"`
+	window_is_hdr_output_requested                    gdunsafe.Method `hash:"1051549951"`
+	window_is_hdr_output_enabled                      gdunsafe.Method `hash:"1051549951"`
+	window_set_hdr_output_reference_luminance         gdunsafe.Method `hash:"3506631519"`
+	window_get_hdr_output_reference_luminance         gdunsafe.Method `hash:"218038398"`
+	window_get_hdr_output_current_reference_luminance gdunsafe.Method `hash:"218038398"`
+	window_set_hdr_output_max_luminance               gdunsafe.Method `hash:"3506631519"`
+	window_get_hdr_output_max_luminance               gdunsafe.Method `hash:"218038398"`
+	window_get_hdr_output_current_max_luminance       gdunsafe.Method `hash:"218038398"`
+	window_get_output_max_linear_value                gdunsafe.Method `hash:"218038398"`
+	window_is_maximize_allowed                        gdunsafe.Method `hash:"1051549951"`
+	window_maximize_on_title_dbl_click                gdunsafe.Method `hash:"36873697"`
+	window_minimize_on_title_dbl_click                gdunsafe.Method `hash:"36873697"`
+	window_start_drag                                 gdunsafe.Method `hash:"1995695955"`
+	window_start_resize                               gdunsafe.Method `hash:"4009722312"`
+	window_set_color                                  gdunsafe.Method `hash:"2920490490"`
+	accessibility_should_increase_contrast            gdunsafe.Method `hash:"3905245786"`
+	accessibility_should_reduce_animation             gdunsafe.Method `hash:"3905245786"`
+	accessibility_should_reduce_transparency          gdunsafe.Method `hash:"3905245786"`
+	accessibility_screen_reader_active                gdunsafe.Method `hash:"3905245786"`
+	accessibility_create_element                      gdunsafe.Method `hash:"2968347744"`
+	accessibility_create_sub_element                  gdunsafe.Method `hash:"1949948826"`
+	accessibility_create_sub_text_edit_elements       gdunsafe.Method `hash:"2702009895"`
+	accessibility_has_element                         gdunsafe.Method `hash:"4155700596"`
+	accessibility_free_element                        gdunsafe.Method `hash:"2722037293"`
+	accessibility_element_set_meta                    gdunsafe.Method `hash:"3175752987"`
+	accessibility_element_get_meta                    gdunsafe.Method `hash:"4171304767"`
+	accessibility_set_window_rect                     gdunsafe.Method `hash:"2386961724"`
+	accessibility_set_window_focused                  gdunsafe.Method `hash:"300928843"`
+	accessibility_update_set_focus                    gdunsafe.Method `hash:"2722037293"`
+	accessibility_get_window_root                     gdunsafe.Method `hash:"495598643"`
+	accessibility_update_set_role                     gdunsafe.Method `hash:"3352768215"`
+	accessibility_update_set_name                     gdunsafe.Method `hash:"2726140452"`
+	accessibility_update_set_extra_info               gdunsafe.Method `hash:"2726140452"`
+	accessibility_update_set_description              gdunsafe.Method `hash:"2726140452"`
+	accessibility_update_set_value                    gdunsafe.Method `hash:"2726140452"`
+	accessibility_update_set_tooltip                  gdunsafe.Method `hash:"2726140452"`
+	accessibility_update_set_bounds                   gdunsafe.Method `hash:"1378122625"`
+	accessibility_update_set_transform                gdunsafe.Method `hash:"1246044741"`
+	accessibility_update_add_child                    gdunsafe.Method `hash:"395945892"`
+	accessibility_update_add_related_controls         gdunsafe.Method `hash:"395945892"`
+	accessibility_update_add_related_details          gdunsafe.Method `hash:"395945892"`
+	accessibility_update_add_related_described_by     gdunsafe.Method `hash:"395945892"`
+	accessibility_update_add_related_flow_to          gdunsafe.Method `hash:"395945892"`
+	accessibility_update_add_related_labeled_by       gdunsafe.Method `hash:"395945892"`
+	accessibility_update_add_related_radio_group      gdunsafe.Method `hash:"395945892"`
+	accessibility_update_set_active_descendant        gdunsafe.Method `hash:"395945892"`
+	accessibility_update_set_next_on_line             gdunsafe.Method `hash:"395945892"`
+	accessibility_update_set_previous_on_line         gdunsafe.Method `hash:"395945892"`
+	accessibility_update_set_member_of                gdunsafe.Method `hash:"395945892"`
+	accessibility_update_set_in_page_link_target      gdunsafe.Method `hash:"395945892"`
+	accessibility_update_set_error_message            gdunsafe.Method `hash:"395945892"`
+	accessibility_update_set_live                     gdunsafe.Method `hash:"2683302212"`
+	accessibility_update_add_action                   gdunsafe.Method `hash:"2898696987"`
+	accessibility_update_add_custom_action            gdunsafe.Method `hash:"4153150897"`
+	accessibility_update_set_table_row_count          gdunsafe.Method `hash:"3411492887"`
+	accessibility_update_set_table_column_count       gdunsafe.Method `hash:"3411492887"`
+	accessibility_update_set_table_row_index          gdunsafe.Method `hash:"3411492887"`
+	accessibility_update_set_table_column_index       gdunsafe.Method `hash:"3411492887"`
+	accessibility_update_set_table_cell_position      gdunsafe.Method `hash:"4288446313"`
+	accessibility_update_set_table_cell_span          gdunsafe.Method `hash:"4288446313"`
+	accessibility_update_set_list_item_count          gdunsafe.Method `hash:"3411492887"`
+	accessibility_update_set_list_item_index          gdunsafe.Method `hash:"3411492887"`
+	accessibility_update_set_list_item_level          gdunsafe.Method `hash:"3411492887"`
+	accessibility_update_set_list_item_selected       gdunsafe.Method `hash:"1265174801"`
+	accessibility_update_set_list_item_expanded       gdunsafe.Method `hash:"1265174801"`
+	accessibility_update_set_popup_type               gdunsafe.Method `hash:"2040885448"`
+	accessibility_update_set_checked                  gdunsafe.Method `hash:"1265174801"`
+	accessibility_update_set_num_value                gdunsafe.Method `hash:"1794382983"`
+	accessibility_update_set_num_range                gdunsafe.Method `hash:"2513314492"`
+	accessibility_update_set_num_step                 gdunsafe.Method `hash:"1794382983"`
+	accessibility_update_set_num_jump                 gdunsafe.Method `hash:"1794382983"`
+	accessibility_update_set_scroll_x                 gdunsafe.Method `hash:"1794382983"`
+	accessibility_update_set_scroll_x_range           gdunsafe.Method `hash:"2513314492"`
+	accessibility_update_set_scroll_y                 gdunsafe.Method `hash:"1794382983"`
+	accessibility_update_set_scroll_y_range           gdunsafe.Method `hash:"2513314492"`
+	accessibility_update_set_text_decorations         gdunsafe.Method `hash:"1672422386"`
+	accessibility_update_set_text_align               gdunsafe.Method `hash:"3725995085"`
+	accessibility_update_set_text_selection           gdunsafe.Method `hash:"3119144029"`
+	accessibility_update_set_flag                     gdunsafe.Method `hash:"3758675396"`
+	accessibility_update_set_classname                gdunsafe.Method `hash:"2726140452"`
+	accessibility_update_set_placeholder              gdunsafe.Method `hash:"2726140452"`
+	accessibility_update_set_language                 gdunsafe.Method `hash:"2726140452"`
+	accessibility_update_set_text_orientation         gdunsafe.Method `hash:"1265174801"`
+	accessibility_update_set_list_orientation         gdunsafe.Method `hash:"1265174801"`
+	accessibility_update_set_shortcut                 gdunsafe.Method `hash:"2726140452"`
+	accessibility_update_set_url                      gdunsafe.Method `hash:"2726140452"`
+	accessibility_update_set_role_description         gdunsafe.Method `hash:"2726140452"`
+	accessibility_update_set_state_description        gdunsafe.Method `hash:"2726140452"`
+	accessibility_update_set_color_value              gdunsafe.Method `hash:"2948539648"`
+	accessibility_update_set_background_color         gdunsafe.Method `hash:"2948539648"`
+	accessibility_update_set_foreground_color         gdunsafe.Method `hash:"2948539648"`
+	ime_get_selection                                 gdunsafe.Method `hash:"3690982128"`
+	ime_get_text                                      gdunsafe.Method `hash:"201670096"`
+	virtual_keyboard_show                             gdunsafe.Method `hash:"3042891259"`
+	virtual_keyboard_hide                             gdunsafe.Method `hash:"3218959716"`
+	virtual_keyboard_get_height                       gdunsafe.Method `hash:"3905245786"`
+	has_hardware_keyboard                             gdunsafe.Method `hash:"36873697"`
+	set_hardware_keyboard_connection_change_callback  gdunsafe.Method `hash:"1611583062"`
+	cursor_set_shape                                  gdunsafe.Method `hash:"2026291549"`
+	cursor_get_shape                                  gdunsafe.Method `hash:"1087724927"`
+	cursor_set_custom_image                           gdunsafe.Method `hash:"1816663697"`
+	get_swap_cancel_ok                                gdunsafe.Method `hash:"2240911060"`
+	enable_for_stealing_focus                         gdunsafe.Method `hash:"1286410249"`
+	dialog_show                                       gdunsafe.Method `hash:"4115553226"`
+	dialog_input_text                                 gdunsafe.Method `hash:"3088703427"`
+	file_dialog_show                                  gdunsafe.Method `hash:"1386825884"`
+	file_dialog_with_options_show                     gdunsafe.Method `hash:"1448789813"`
+	beep                                              gdunsafe.Method `hash:"4051624405"`
+	keyboard_get_layout_count                         gdunsafe.Method `hash:"3905245786"`
+	keyboard_get_current_layout                       gdunsafe.Method `hash:"3905245786"`
+	keyboard_set_current_layout                       gdunsafe.Method `hash:"1286410249"`
+	keyboard_get_layout_language                      gdunsafe.Method `hash:"844755477"`
+	keyboard_get_layout_name                          gdunsafe.Method `hash:"844755477"`
+	keyboard_get_keycode_from_physical                gdunsafe.Method `hash:"3447613187"`
+	keyboard_get_label_from_physical                  gdunsafe.Method `hash:"3447613187"`
+	show_emoji_and_symbol_picker                      gdunsafe.Method `hash:"4051624405"`
+	color_picker                                      gdunsafe.Method `hash:"151643214"`
+	process_events                                    gdunsafe.Method `hash:"3218959716"`
+	force_process_and_drop_events                     gdunsafe.Method `hash:"3218959716"`
+	set_native_icon                                   gdunsafe.Method `hash:"83702148"`
+	set_icon                                          gdunsafe.Method `hash:"532598488"`
+	create_status_indicator                           gdunsafe.Method `hash:"1904285171"`
+	status_indicator_set_icon                         gdunsafe.Method `hash:"666127730"`
+	status_indicator_set_tooltip                      gdunsafe.Method `hash:"501894301"`
+	status_indicator_set_menu                         gdunsafe.Method `hash:"4040184819"`
+	status_indicator_set_callback                     gdunsafe.Method `hash:"957362965"`
+	status_indicator_get_rect                         gdunsafe.Method `hash:"3327874267"`
+	delete_status_indicator                           gdunsafe.Method `hash:"1286410249"`
+	tablet_get_driver_count                           gdunsafe.Method `hash:"3905245786"`
+	tablet_get_driver_name                            gdunsafe.Method `hash:"844755477"`
+	tablet_get_current_driver                         gdunsafe.Method `hash:"201670096"`
+	tablet_set_current_driver                         gdunsafe.Method `hash:"83702148"`
+	is_window_transparency_available                  gdunsafe.Method `hash:"36873697"`
+	register_additional_output                        gdunsafe.Method `hash:"3975164845"`
+	unregister_additional_output                      gdunsafe.Method `hash:"3975164845"`
+	has_additional_outputs                            gdunsafe.Method `hash:"36873697"`
+	is_in_pip_mode                                    gdunsafe.Method `hash:"1885608816"`
+	pip_mode_enter                                    gdunsafe.Method `hash:"1995695955"`
+	pip_mode_set_aspect_ratio                         gdunsafe.Method `hash:"3471927553"`
+	pip_mode_set_auto_enter_on_background             gdunsafe.Method `hash:"1661950165"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("DisplayServer")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("DisplayServer")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -417,7 +420,7 @@ var self [1]gdclass.DisplayServer
 var once sync.Once
 
 func singleton() {
-	self[0] = gdclass.NewDisplayServer(gdreference.RawObject(gdextension.Host.Objects.Global(sname)))
+	self[0] = gdclass.NewDisplayServer(gdreference.RawObject(gdunsafe.Singleton(sname)))
 }
 
 /*
@@ -2299,14 +2302,14 @@ type class [1]gdclass.DisplayServer
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewDisplayServer(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewDisplayServer(obj[0])
 		return true
 	}
@@ -2317,827 +2320,957 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 
 func (self class) HasFeature(feature Feature) bool { //gd:DisplayServer.has_feature
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.has_feature, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ feature Feature }{feature})
+	r_args := struct{ feature Feature }{feature}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.has_feature, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetName() String.Readable { //gd:DisplayServer.get_name
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.get_name, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.get_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) HelpSetSearchCallbacks(search_callback Callable.Function, action_callback Callable.Function) { //gd:DisplayServer.help_set_search_callbacks
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.help_set_search_callbacks, 0|(gdextension.SizeCallable<<4)|(gdextension.SizeCallable<<8), &struct {
-		search_callback gdextension.Callable
-		action_callback gdextension.Callable
-	}{pointers.Get(gd.InternalCallable(search_callback)), pointers.Get(gd.InternalCallable(action_callback))})
+	r_args := struct {
+		search_callback gdunsafe.Callable
+		action_callback gdunsafe.Callable
+	}{pointers.Get(gd.InternalCallable(search_callback)), pointers.Get(gd.InternalCallable(action_callback))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.help_set_search_callbacks, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(search_callback)
 	runtime.KeepAlive(action_callback)
 }
 func (self class) TtsIsSpeaking() bool { //gd:DisplayServer.tts_is_speaking
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.tts_is_speaking, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.tts_is_speaking, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) TtsIsPaused() bool { //gd:DisplayServer.tts_is_paused
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.tts_is_paused, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.tts_is_paused, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) TtsGetVoices() Array.Contains[Dictionary.Any] { //gd:DisplayServer.tts_get_voices
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Array](gdreference.GetObject(self.AsObject()[0]), methods.tts_get_voices, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Array](methods.tts_get_voices, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) TtsGetVoicesForLanguage(language String.Readable) Packed.Strings { //gd:DisplayServer.tts_get_voices_for_language
 	once.Do(singleton)
-	var r_ret = noescape.Call[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.tts_get_voices_for_language, gdextension.SizePackedArray|(gdextension.SizeString<<4), &struct{ language gdextension.String }{pointers.Get(gd.InternalString(language))})
+	r_args := struct{ language gdunsafe.String }{pointers.Get(gd.InternalString(language))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.tts_get_voices_for_language, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(language)
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) TtsSpeak(text String.Readable, voice String.Readable, volume int64, pitch float64, rate float64, utterance_id int64, interrupt bool) { //gd:DisplayServer.tts_speak
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.tts_speak, 0|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeFloat<<20)|(gdextension.SizeInt<<24)|(gdextension.SizeBool<<28), &struct {
-		text         gdextension.String
-		voice        gdextension.String
+	r_args := struct {
+		text         gdunsafe.String
+		voice        gdunsafe.String
 		volume       int64
 		pitch        float64
 		rate         float64
 		utterance_id int64
 		interrupt    bool
-	}{pointers.Get(gd.InternalString(text)), pointers.Get(gd.InternalString(voice)), volume, pitch, rate, utterance_id, interrupt})
+	}{pointers.Get(gd.InternalString(text)), pointers.Get(gd.InternalString(voice)), volume, pitch, rate, utterance_id, interrupt}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.tts_speak, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeFloat<<16)|(gdunsafe.ShapeFloat<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeBool<<28)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(text)
 	runtime.KeepAlive(voice)
 }
 func (self class) TtsPause() { //gd:DisplayServer.tts_pause
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.tts_pause, 0, &struct{}{})
+	r_args := struct{}{}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.tts_pause, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) TtsResume() { //gd:DisplayServer.tts_resume
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.tts_resume, 0, &struct{}{})
+	r_args := struct{}{}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.tts_resume, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) TtsStop() { //gd:DisplayServer.tts_stop
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.tts_stop, 0, &struct{}{})
+	r_args := struct{}{}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.tts_stop, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) TtsSetUtteranceCallback(event TTSUtteranceEvent, callable Callable.Function) { //gd:DisplayServer.tts_set_utterance_callback
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.tts_set_utterance_callback, 0|(gdextension.SizeInt<<4)|(gdextension.SizeCallable<<8), &struct {
+	r_args := struct {
 		event    TTSUtteranceEvent
-		callable gdextension.Callable
-	}{event, pointers.Get(gd.InternalCallable(callable))})
+		callable gdunsafe.Callable
+	}{event, pointers.Get(gd.InternalCallable(callable))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.tts_set_utterance_callback, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callable)
 }
 func (self class) IsDarkModeSupported() bool { //gd:DisplayServer.is_dark_mode_supported
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_dark_mode_supported, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_dark_mode_supported, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsDarkMode() bool { //gd:DisplayServer.is_dark_mode
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_dark_mode, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_dark_mode, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetAccentColor() Color.RGBA { //gd:DisplayServer.get_accent_color
 	once.Do(singleton)
-	var r_ret = noescape.Call[Color.RGBA](gdreference.GetObject(self.AsObject()[0]), methods.get_accent_color, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Color.RGBA](methods.get_accent_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetBaseColor() Color.RGBA { //gd:DisplayServer.get_base_color
 	once.Do(singleton)
-	var r_ret = noescape.Call[Color.RGBA](gdreference.GetObject(self.AsObject()[0]), methods.get_base_color, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Color.RGBA](methods.get_base_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSystemThemeChangeCallback(callable Callable.Function) { //gd:DisplayServer.set_system_theme_change_callback
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_system_theme_change_callback, 0|(gdextension.SizeCallable<<4), &struct{ callable gdextension.Callable }{pointers.Get(gd.InternalCallable(callable))})
+	r_args := struct{ callable gdunsafe.Callable }{pointers.Get(gd.InternalCallable(callable))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_system_theme_change_callback, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callable)
 }
 func (self class) MouseSetMode(mouse_mode MouseModeValue) { //gd:DisplayServer.mouse_set_mode
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.mouse_set_mode, 0|(gdextension.SizeInt<<4), &struct{ mouse_mode MouseModeValue }{mouse_mode})
+	r_args := struct{ mouse_mode MouseModeValue }{mouse_mode}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.mouse_set_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) MouseGetMode() MouseModeValue { //gd:DisplayServer.mouse_get_mode
 	once.Do(singleton)
-	var r_ret = noescape.Call[MouseModeValue](gdreference.GetObject(self.AsObject()[0]), methods.mouse_get_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[MouseModeValue](gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.mouse_get_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
 func (self class) WarpMouse(position Vector2i.XY) { //gd:DisplayServer.warp_mouse
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.warp_mouse, 0|(gdextension.SizeVector2i<<4), &struct{ position Vector2i.XY }{position})
+	r_args := struct{ position Vector2i.XY }{position}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.warp_mouse, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) MouseGetPosition() Vector2i.XY { //gd:DisplayServer.mouse_get_position
 	once.Do(singleton)
-	var r_ret = noescape.Call[Vector2i.XY](gdreference.GetObject(self.AsObject()[0]), methods.mouse_get_position, gdextension.SizeVector2i, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2i.XY](methods.mouse_get_position, gdunsafe.Shape(gdunsafe.ShapeVector2i), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MouseGetButtonState() Input.MouseButtonMask { //gd:DisplayServer.mouse_get_button_state
 	once.Do(singleton)
-	var r_ret = noescape.Call[Input.MouseButtonMask](gdreference.GetObject(self.AsObject()[0]), methods.mouse_get_button_state, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Input.MouseButtonMask](gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.mouse_get_button_state, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
 func (self class) ClipboardSet(clipboard String.Readable) { //gd:DisplayServer.clipboard_set
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.clipboard_set, 0|(gdextension.SizeString<<4), &struct{ clipboard gdextension.String }{pointers.Get(gd.InternalString(clipboard))})
+	r_args := struct{ clipboard gdunsafe.String }{pointers.Get(gd.InternalString(clipboard))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.clipboard_set, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(clipboard)
 }
 func (self class) ClipboardGet() String.Readable { //gd:DisplayServer.clipboard_get
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.clipboard_get, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.clipboard_get, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) ClipboardGetImage() [1]gdclass.Image { //gd:DisplayServer.clipboard_get_image
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.clipboard_get_image, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Object](methods.clipboard_get_image, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	var ret = [1]gdclass.Image{gdclass.NewImage(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) ClipboardHas() bool { //gd:DisplayServer.clipboard_has
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.clipboard_has, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.clipboard_has, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ClipboardHasImage() bool { //gd:DisplayServer.clipboard_has_image
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.clipboard_has_image, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.clipboard_has_image, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ClipboardSetPrimary(clipboard_primary String.Readable) { //gd:DisplayServer.clipboard_set_primary
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.clipboard_set_primary, 0|(gdextension.SizeString<<4), &struct{ clipboard_primary gdextension.String }{pointers.Get(gd.InternalString(clipboard_primary))})
+	r_args := struct{ clipboard_primary gdunsafe.String }{pointers.Get(gd.InternalString(clipboard_primary))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.clipboard_set_primary, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(clipboard_primary)
 }
 func (self class) ClipboardGetPrimary() String.Readable { //gd:DisplayServer.clipboard_get_primary
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.clipboard_get_primary, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.clipboard_get_primary, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetDisplayCutouts() Array.Contains[Rect2.PositionSize] { //gd:DisplayServer.get_display_cutouts
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Array](gdreference.GetObject(self.AsObject()[0]), methods.get_display_cutouts, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Array](methods.get_display_cutouts, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[Rect2.PositionSize](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetDisplaySafeArea() Rect2i.PositionSize { //gd:DisplayServer.get_display_safe_area
 	once.Do(singleton)
-	var r_ret = noescape.Call[Rect2i.PositionSize](gdreference.GetObject(self.AsObject()[0]), methods.get_display_safe_area, gdextension.SizeRect2i, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Rect2i.PositionSize](methods.get_display_safe_area, gdunsafe.Shape(gdunsafe.ShapeRect2i), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetScreenCount() int64 { //gd:DisplayServer.get_screen_count
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.get_screen_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_screen_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPrimaryScreen() int64 { //gd:DisplayServer.get_primary_screen
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.get_primary_screen, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_primary_screen, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetKeyboardFocusScreen() int64 { //gd:DisplayServer.get_keyboard_focus_screen
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.get_keyboard_focus_screen, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_keyboard_focus_screen, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetScreenFromRect(rect Rect2.PositionSize) int64 { //gd:DisplayServer.get_screen_from_rect
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.get_screen_from_rect, gdextension.SizeInt|(gdextension.SizeRect2<<4), &struct{ rect Rect2.PositionSize }{rect})
+	r_args := struct{ rect Rect2.PositionSize }{rect}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_screen_from_rect, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRect2<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ScreenGetPosition(screen int64) Vector2i.XY { //gd:DisplayServer.screen_get_position
 	once.Do(singleton)
-	var r_ret = noescape.Call[Vector2i.XY](gdreference.GetObject(self.AsObject()[0]), methods.screen_get_position, gdextension.SizeVector2i|(gdextension.SizeInt<<4), &struct{ screen int64 }{screen})
+	r_args := struct{ screen int64 }{screen}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2i.XY](methods.screen_get_position, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ScreenGetSize(screen int64) Vector2i.XY { //gd:DisplayServer.screen_get_size
 	once.Do(singleton)
-	var r_ret = noescape.Call[Vector2i.XY](gdreference.GetObject(self.AsObject()[0]), methods.screen_get_size, gdextension.SizeVector2i|(gdextension.SizeInt<<4), &struct{ screen int64 }{screen})
+	r_args := struct{ screen int64 }{screen}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2i.XY](methods.screen_get_size, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ScreenGetUsableRect(screen int64) Rect2i.PositionSize { //gd:DisplayServer.screen_get_usable_rect
 	once.Do(singleton)
-	var r_ret = noescape.Call[Rect2i.PositionSize](gdreference.GetObject(self.AsObject()[0]), methods.screen_get_usable_rect, gdextension.SizeRect2i|(gdextension.SizeInt<<4), &struct{ screen int64 }{screen})
+	r_args := struct{ screen int64 }{screen}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Rect2i.PositionSize](methods.screen_get_usable_rect, gdunsafe.Shape(gdunsafe.ShapeRect2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ScreenGetDpi(screen int64) int64 { //gd:DisplayServer.screen_get_dpi
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.screen_get_dpi, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ screen int64 }{screen})
+	r_args := struct{ screen int64 }{screen}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.screen_get_dpi, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ScreenGetScale(screen int64) float64 { //gd:DisplayServer.screen_get_scale
 	once.Do(singleton)
-	var r_ret = noescape.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.screen_get_scale, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ screen int64 }{screen})
+	r_args := struct{ screen int64 }{screen}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.screen_get_scale, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsTouchscreenAvailable() bool { //gd:DisplayServer.is_touchscreen_available
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_touchscreen_available, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_touchscreen_available, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ScreenGetMaxScale() float64 { //gd:DisplayServer.screen_get_max_scale
 	once.Do(singleton)
-	var r_ret = noescape.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.screen_get_max_scale, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.screen_get_max_scale, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ScreenGetRefreshRate(screen int64) float64 { //gd:DisplayServer.screen_get_refresh_rate
 	once.Do(singleton)
-	var r_ret = noescape.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.screen_get_refresh_rate, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ screen int64 }{screen})
+	r_args := struct{ screen int64 }{screen}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.screen_get_refresh_rate, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ScreenGetPixel(position Vector2i.XY) Color.RGBA { //gd:DisplayServer.screen_get_pixel
 	once.Do(singleton)
-	var r_ret = noescape.Call[Color.RGBA](gdreference.GetObject(self.AsObject()[0]), methods.screen_get_pixel, gdextension.SizeColor|(gdextension.SizeVector2i<<4), &struct{ position Vector2i.XY }{position})
+	r_args := struct{ position Vector2i.XY }{position}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Color.RGBA](methods.screen_get_pixel, gdunsafe.Shape(gdunsafe.ShapeColor|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ScreenGetImage(screen int64) [1]gdclass.Image { //gd:DisplayServer.screen_get_image
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.screen_get_image, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ screen int64 }{screen})
+	r_args := struct{ screen int64 }{screen}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Object](methods.screen_get_image, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = [1]gdclass.Image{gdclass.NewImage(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) ScreenGetImageRect(rect Rect2i.PositionSize) [1]gdclass.Image { //gd:DisplayServer.screen_get_image_rect
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.screen_get_image_rect, gdextension.SizeObject|(gdextension.SizeRect2i<<4), &struct{ rect Rect2i.PositionSize }{rect})
+	r_args := struct{ rect Rect2i.PositionSize }{rect}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Object](methods.screen_get_image_rect, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeRect2i<<4)), unsafe.Pointer(&r_args))
 	var ret = [1]gdclass.Image{gdclass.NewImage(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) ScreenSetOrientation(orientation ScreenOrientation, screen int64) { //gd:DisplayServer.screen_set_orientation
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.screen_set_orientation, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		orientation ScreenOrientation
 		screen      int64
-	}{orientation, screen})
+	}{orientation, screen}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.screen_set_orientation, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ScreenGetOrientation(screen int64) ScreenOrientation { //gd:DisplayServer.screen_get_orientation
 	once.Do(singleton)
-	var r_ret = noescape.Call[ScreenOrientation](gdreference.GetObject(self.AsObject()[0]), methods.screen_get_orientation, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ screen int64 }{screen})
+	r_args := struct{ screen int64 }{screen}
+	var r_ret = gdcast.To[ScreenOrientation](gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.screen_get_orientation, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
 func (self class) ScreenSetKeepOn(enable bool) { //gd:DisplayServer.screen_set_keep_on
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.screen_set_keep_on, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.screen_set_keep_on, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) ScreenIsKeptOn() bool { //gd:DisplayServer.screen_is_kept_on
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.screen_is_kept_on, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.screen_is_kept_on, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetWindowList() Packed.Array[int32] { //gd:DisplayServer.get_window_list
 	once.Do(singleton)
-	var r_ret = noescape.Call[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.get_window_list, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.PackedArray[int32]](methods.get_window_list, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) GetWindowAtScreenPosition(position Vector2i.XY) int64 { //gd:DisplayServer.get_window_at_screen_position
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.get_window_at_screen_position, gdextension.SizeInt|(gdextension.SizeVector2i<<4), &struct{ position Vector2i.XY }{position})
+	r_args := struct{ position Vector2i.XY }{position}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_window_at_screen_position, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowGetNativeHandle(handle_type HandleType, window_id int64) int64 { //gd:DisplayServer.window_get_native_handle
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.window_get_native_handle, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		handle_type HandleType
 		window_id   int64
-	}{handle_type, window_id})
+	}{handle_type, window_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.window_get_native_handle, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowGetActivePopup() int64 { //gd:DisplayServer.window_get_active_popup
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.window_get_active_popup, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.window_get_active_popup, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowSetPopupSafeRect(window int64, rect Rect2i.PositionSize) { //gd:DisplayServer.window_set_popup_safe_rect
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_set_popup_safe_rect, 0|(gdextension.SizeInt<<4)|(gdextension.SizeRect2i<<8), &struct {
+	r_args := struct {
 		window int64
 		rect   Rect2i.PositionSize
-	}{window, rect})
+	}{window, rect}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_popup_safe_rect, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeRect2i<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowGetPopupSafeRect(window int64) Rect2i.PositionSize { //gd:DisplayServer.window_get_popup_safe_rect
 	once.Do(singleton)
-	var r_ret = noescape.Call[Rect2i.PositionSize](gdreference.GetObject(self.AsObject()[0]), methods.window_get_popup_safe_rect, gdextension.SizeRect2i|(gdextension.SizeInt<<4), &struct{ window int64 }{window})
+	r_args := struct{ window int64 }{window}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Rect2i.PositionSize](methods.window_get_popup_safe_rect, gdunsafe.Shape(gdunsafe.ShapeRect2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowSetTitle(title String.Readable, window_id int64) { //gd:DisplayServer.window_set_title
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_set_title, 0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8), &struct {
-		title     gdextension.String
+	r_args := struct {
+		title     gdunsafe.String
 		window_id int64
-	}{pointers.Get(gd.InternalString(title)), window_id})
+	}{pointers.Get(gd.InternalString(title)), window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_title, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(title)
 }
 func (self class) WindowGetTitleSize(title String.Readable, window_id int64) Vector2i.XY { //gd:DisplayServer.window_get_title_size
 	once.Do(singleton)
-	var r_ret = noescape.Call[Vector2i.XY](gdreference.GetObject(self.AsObject()[0]), methods.window_get_title_size, gdextension.SizeVector2i|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8), &struct {
-		title     gdextension.String
+	r_args := struct {
+		title     gdunsafe.String
 		window_id int64
-	}{pointers.Get(gd.InternalString(title)), window_id})
+	}{pointers.Get(gd.InternalString(title)), window_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2i.XY](methods.window_get_title_size, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(title)
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowSetMousePassthrough(region Packed.Array[Vector2.XY], window_id int64) { //gd:DisplayServer.window_set_mouse_passthrough
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_set_mouse_passthrough, 0|(gdextension.SizePackedArray<<4)|(gdextension.SizeInt<<8), &struct {
-		region    gdextension.PackedArray[Vector2.XY]
+	r_args := struct {
+		region    gdunsafe.PackedArray[Vector2.XY]
 		window_id int64
-	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](region)), window_id})
+	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](region)), window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_mouse_passthrough, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(region)
 }
 func (self class) WindowGetCurrentScreen(window_id int64) int64 { //gd:DisplayServer.window_get_current_screen
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.window_get_current_screen, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.window_get_current_screen, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowSetCurrentScreen(screen int64, window_id int64) { //gd:DisplayServer.window_set_current_screen
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_set_current_screen, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		screen    int64
 		window_id int64
-	}{screen, window_id})
+	}{screen, window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_current_screen, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowGetPosition(window_id int64) Vector2i.XY { //gd:DisplayServer.window_get_position
 	once.Do(singleton)
-	var r_ret = noescape.Call[Vector2i.XY](gdreference.GetObject(self.AsObject()[0]), methods.window_get_position, gdextension.SizeVector2i|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2i.XY](methods.window_get_position, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowGetPositionWithDecorations(window_id int64) Vector2i.XY { //gd:DisplayServer.window_get_position_with_decorations
 	once.Do(singleton)
-	var r_ret = noescape.Call[Vector2i.XY](gdreference.GetObject(self.AsObject()[0]), methods.window_get_position_with_decorations, gdextension.SizeVector2i|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2i.XY](methods.window_get_position_with_decorations, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowSetPosition(position Vector2i.XY, window_id int64) { //gd:DisplayServer.window_set_position
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_set_position, 0|(gdextension.SizeVector2i<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		position  Vector2i.XY
 		window_id int64
-	}{position, window_id})
+	}{position, window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowGetSize(window_id int64) Vector2i.XY { //gd:DisplayServer.window_get_size
 	once.Do(singleton)
-	var r_ret = noescape.Call[Vector2i.XY](gdreference.GetObject(self.AsObject()[0]), methods.window_get_size, gdextension.SizeVector2i|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2i.XY](methods.window_get_size, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowSetSize(size Vector2i.XY, window_id int64) { //gd:DisplayServer.window_set_size
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_set_size, 0|(gdextension.SizeVector2i<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		size      Vector2i.XY
 		window_id int64
-	}{size, window_id})
+	}{size, window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowSetRectChangedCallback(callback Callable.Function, window_id int64) { //gd:DisplayServer.window_set_rect_changed_callback
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_set_rect_changed_callback, 0|(gdextension.SizeCallable<<4)|(gdextension.SizeInt<<8), &struct {
-		callback  gdextension.Callable
+	r_args := struct {
+		callback  gdunsafe.Callable
 		window_id int64
-	}{pointers.Get(gd.InternalCallable(callback)), window_id})
+	}{pointers.Get(gd.InternalCallable(callback)), window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_rect_changed_callback, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 }
 func (self class) WindowSetWindowEventCallback(callback Callable.Function, window_id int64) { //gd:DisplayServer.window_set_window_event_callback
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_set_window_event_callback, 0|(gdextension.SizeCallable<<4)|(gdextension.SizeInt<<8), &struct {
-		callback  gdextension.Callable
+	r_args := struct {
+		callback  gdunsafe.Callable
 		window_id int64
-	}{pointers.Get(gd.InternalCallable(callback)), window_id})
+	}{pointers.Get(gd.InternalCallable(callback)), window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_window_event_callback, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 }
 func (self class) WindowSetInputEventCallback(callback Callable.Function, window_id int64) { //gd:DisplayServer.window_set_input_event_callback
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_set_input_event_callback, 0|(gdextension.SizeCallable<<4)|(gdextension.SizeInt<<8), &struct {
-		callback  gdextension.Callable
+	r_args := struct {
+		callback  gdunsafe.Callable
 		window_id int64
-	}{pointers.Get(gd.InternalCallable(callback)), window_id})
+	}{pointers.Get(gd.InternalCallable(callback)), window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_input_event_callback, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 }
 func (self class) WindowSetInputTextCallback(callback Callable.Function, window_id int64) { //gd:DisplayServer.window_set_input_text_callback
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_set_input_text_callback, 0|(gdextension.SizeCallable<<4)|(gdextension.SizeInt<<8), &struct {
-		callback  gdextension.Callable
+	r_args := struct {
+		callback  gdunsafe.Callable
 		window_id int64
-	}{pointers.Get(gd.InternalCallable(callback)), window_id})
+	}{pointers.Get(gd.InternalCallable(callback)), window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_input_text_callback, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 }
 func (self class) WindowSetDropFilesCallback(callback Callable.Function, window_id int64) { //gd:DisplayServer.window_set_drop_files_callback
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_set_drop_files_callback, 0|(gdextension.SizeCallable<<4)|(gdextension.SizeInt<<8), &struct {
-		callback  gdextension.Callable
+	r_args := struct {
+		callback  gdunsafe.Callable
 		window_id int64
-	}{pointers.Get(gd.InternalCallable(callback)), window_id})
+	}{pointers.Get(gd.InternalCallable(callback)), window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_drop_files_callback, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 }
 func (self class) WindowGetAttachedInstanceId(window_id int64) int64 { //gd:DisplayServer.window_get_attached_instance_id
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.window_get_attached_instance_id, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.window_get_attached_instance_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowGetMaxSize(window_id int64) Vector2i.XY { //gd:DisplayServer.window_get_max_size
 	once.Do(singleton)
-	var r_ret = noescape.Call[Vector2i.XY](gdreference.GetObject(self.AsObject()[0]), methods.window_get_max_size, gdextension.SizeVector2i|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2i.XY](methods.window_get_max_size, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowSetMaxSize(max_size Vector2i.XY, window_id int64) { //gd:DisplayServer.window_set_max_size
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_set_max_size, 0|(gdextension.SizeVector2i<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		max_size  Vector2i.XY
 		window_id int64
-	}{max_size, window_id})
+	}{max_size, window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_max_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowGetMinSize(window_id int64) Vector2i.XY { //gd:DisplayServer.window_get_min_size
 	once.Do(singleton)
-	var r_ret = noescape.Call[Vector2i.XY](gdreference.GetObject(self.AsObject()[0]), methods.window_get_min_size, gdextension.SizeVector2i|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2i.XY](methods.window_get_min_size, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowSetMinSize(min_size Vector2i.XY, window_id int64) { //gd:DisplayServer.window_set_min_size
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_set_min_size, 0|(gdextension.SizeVector2i<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		min_size  Vector2i.XY
 		window_id int64
-	}{min_size, window_id})
+	}{min_size, window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_min_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowGetSizeWithDecorations(window_id int64) Vector2i.XY { //gd:DisplayServer.window_get_size_with_decorations
 	once.Do(singleton)
-	var r_ret = noescape.Call[Vector2i.XY](gdreference.GetObject(self.AsObject()[0]), methods.window_get_size_with_decorations, gdextension.SizeVector2i|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2i.XY](methods.window_get_size_with_decorations, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowGetMode(window_id int64) WindowMode { //gd:DisplayServer.window_get_mode
 	once.Do(singleton)
-	var r_ret = noescape.Call[WindowMode](gdreference.GetObject(self.AsObject()[0]), methods.window_get_mode, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	var r_ret = gdcast.To[WindowMode](gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.window_get_mode, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowSetMode(mode WindowMode, window_id int64) { //gd:DisplayServer.window_set_mode
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_set_mode, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		mode      WindowMode
 		window_id int64
-	}{mode, window_id})
+	}{mode, window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowSetFlag(flag WindowFlags, enabled bool, window_id int64) { //gd:DisplayServer.window_set_flag
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_set_flag, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		flag      WindowFlags
 		enabled   bool
 		window_id int64
-	}{flag, enabled, window_id})
+	}{flag, enabled, window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_flag, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowGetFlag(flag WindowFlags, window_id int64) bool { //gd:DisplayServer.window_get_flag
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.window_get_flag, gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		flag      WindowFlags
 		window_id int64
-	}{flag, window_id})
+	}{flag, window_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.window_get_flag, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowSetIcon(icon [1]gdclass.Image, window_id int64) { //gd:DisplayServer.window_set_icon
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_set_icon, 0|(gdextension.SizeObject<<4)|(gdextension.SizeInt<<8), &struct {
-		icon      gdextension.Object
+	r_args := struct {
+		icon      gdunsafe.Object
 		window_id int64
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetImage(icon[0])[0])), window_id})
+	}{gdreference.GetObject(gdclass.GetImage(icon[0])[0]), window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_icon, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(icon[0].Anchor())
 }
 func (self class) WindowSetWindowButtonsOffset(offset Vector2i.XY, window_id int64) { //gd:DisplayServer.window_set_window_buttons_offset
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_set_window_buttons_offset, 0|(gdextension.SizeVector2i<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		offset    Vector2i.XY
 		window_id int64
-	}{offset, window_id})
+	}{offset, window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_window_buttons_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowGetSafeTitleMargins(window_id int64) Vector3i.XYZ { //gd:DisplayServer.window_get_safe_title_margins
 	once.Do(singleton)
-	var r_ret = noescape.Call[Vector3i.XYZ](gdreference.GetObject(self.AsObject()[0]), methods.window_get_safe_title_margins, gdextension.SizeVector3i|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector3i.XYZ](methods.window_get_safe_title_margins, gdunsafe.Shape(gdunsafe.ShapeVector3i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowRequestAttention(window_id int64) { //gd:DisplayServer.window_request_attention
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_request_attention, 0|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_request_attention, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowSetTaskbarProgressValue(value float64, window_id int64) { //gd:DisplayServer.window_set_taskbar_progress_value
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_set_taskbar_progress_value, 0|(gdextension.SizeFloat<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		value     float64
 		window_id int64
-	}{value, window_id})
+	}{value, window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_taskbar_progress_value, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowSetTaskbarProgressState(state ProgressState, window_id int64) { //gd:DisplayServer.window_set_taskbar_progress_state
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_set_taskbar_progress_state, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		state     ProgressState
 		window_id int64
-	}{state, window_id})
+	}{state, window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_taskbar_progress_state, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowMoveToForeground(window_id int64) { //gd:DisplayServer.window_move_to_foreground
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_move_to_foreground, 0|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_move_to_foreground, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowIsFocused(window_id int64) bool { //gd:DisplayServer.window_is_focused
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.window_is_focused, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.window_is_focused, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowCanDraw(window_id int64) bool { //gd:DisplayServer.window_can_draw
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.window_can_draw, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.window_can_draw, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowSetTransient(window_id int64, parent_window_id int64) { //gd:DisplayServer.window_set_transient
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_set_transient, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		window_id        int64
 		parent_window_id int64
-	}{window_id, parent_window_id})
+	}{window_id, parent_window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_transient, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowSetExclusive(window_id int64, exclusive bool) { //gd:DisplayServer.window_set_exclusive
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_set_exclusive, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		window_id int64
 		exclusive bool
-	}{window_id, exclusive})
+	}{window_id, exclusive}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_exclusive, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowSetImeActive(active bool, window_id int64) { //gd:DisplayServer.window_set_ime_active
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_set_ime_active, 0|(gdextension.SizeBool<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		active    bool
 		window_id int64
-	}{active, window_id})
+	}{active, window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_ime_active, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowSetImePosition(position Vector2i.XY, window_id int64) { //gd:DisplayServer.window_set_ime_position
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_set_ime_position, 0|(gdextension.SizeVector2i<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		position  Vector2i.XY
 		window_id int64
-	}{position, window_id})
+	}{position, window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_ime_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowSetVsyncMode(vsync_mode VSyncMode, window_id int64) { //gd:DisplayServer.window_set_vsync_mode
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_set_vsync_mode, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		vsync_mode VSyncMode
 		window_id  int64
-	}{vsync_mode, window_id})
+	}{vsync_mode, window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_vsync_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowGetVsyncMode(window_id int64) VSyncMode { //gd:DisplayServer.window_get_vsync_mode
 	once.Do(singleton)
-	var r_ret = noescape.Call[VSyncMode](gdreference.GetObject(self.AsObject()[0]), methods.window_get_vsync_mode, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	var r_ret = gdcast.To[VSyncMode](gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.window_get_vsync_mode, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowIsHdrOutputSupported(window_id int64) bool { //gd:DisplayServer.window_is_hdr_output_supported
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.window_is_hdr_output_supported, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.window_is_hdr_output_supported, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowRequestHdrOutput(enable bool, window_id int64) { //gd:DisplayServer.window_request_hdr_output
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_request_hdr_output, 0|(gdextension.SizeBool<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		enable    bool
 		window_id int64
-	}{enable, window_id})
+	}{enable, window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_request_hdr_output, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowIsHdrOutputRequested(window_id int64) bool { //gd:DisplayServer.window_is_hdr_output_requested
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.window_is_hdr_output_requested, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.window_is_hdr_output_requested, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowIsHdrOutputEnabled(window_id int64) bool { //gd:DisplayServer.window_is_hdr_output_enabled
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.window_is_hdr_output_enabled, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.window_is_hdr_output_enabled, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowSetHdrOutputReferenceLuminance(reference_luminance float64, window_id int64) { //gd:DisplayServer.window_set_hdr_output_reference_luminance
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_set_hdr_output_reference_luminance, 0|(gdextension.SizeFloat<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		reference_luminance float64
 		window_id           int64
-	}{reference_luminance, window_id})
+	}{reference_luminance, window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_hdr_output_reference_luminance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowGetHdrOutputReferenceLuminance(window_id int64) float64 { //gd:DisplayServer.window_get_hdr_output_reference_luminance
 	once.Do(singleton)
-	var r_ret = noescape.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.window_get_hdr_output_reference_luminance, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.window_get_hdr_output_reference_luminance, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowGetHdrOutputCurrentReferenceLuminance(window_id int64) float64 { //gd:DisplayServer.window_get_hdr_output_current_reference_luminance
 	once.Do(singleton)
-	var r_ret = noescape.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.window_get_hdr_output_current_reference_luminance, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.window_get_hdr_output_current_reference_luminance, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowSetHdrOutputMaxLuminance(max_luminance float64, window_id int64) { //gd:DisplayServer.window_set_hdr_output_max_luminance
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_set_hdr_output_max_luminance, 0|(gdextension.SizeFloat<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		max_luminance float64
 		window_id     int64
-	}{max_luminance, window_id})
+	}{max_luminance, window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_hdr_output_max_luminance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowGetHdrOutputMaxLuminance(window_id int64) float64 { //gd:DisplayServer.window_get_hdr_output_max_luminance
 	once.Do(singleton)
-	var r_ret = noescape.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.window_get_hdr_output_max_luminance, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.window_get_hdr_output_max_luminance, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowGetHdrOutputCurrentMaxLuminance(window_id int64) float64 { //gd:DisplayServer.window_get_hdr_output_current_max_luminance
 	once.Do(singleton)
-	var r_ret = noescape.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.window_get_hdr_output_current_max_luminance, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.window_get_hdr_output_current_max_luminance, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowGetOutputMaxLinearValue(window_id int64) float64 { //gd:DisplayServer.window_get_output_max_linear_value
 	once.Do(singleton)
-	var r_ret = noescape.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.window_get_output_max_linear_value, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.window_get_output_max_linear_value, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowIsMaximizeAllowed(window_id int64) bool { //gd:DisplayServer.window_is_maximize_allowed
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.window_is_maximize_allowed, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.window_is_maximize_allowed, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowMaximizeOnTitleDblClick() bool { //gd:DisplayServer.window_maximize_on_title_dbl_click
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.window_maximize_on_title_dbl_click, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.window_maximize_on_title_dbl_click, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowMinimizeOnTitleDblClick() bool { //gd:DisplayServer.window_minimize_on_title_dbl_click
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.window_minimize_on_title_dbl_click, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.window_minimize_on_title_dbl_click, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WindowStartDrag(window_id int64) { //gd:DisplayServer.window_start_drag
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_start_drag, 0|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_start_drag, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowStartResize(edge WindowResizeEdge, window_id int64) { //gd:DisplayServer.window_start_resize
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_start_resize, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		edge      WindowResizeEdge
 		window_id int64
-	}{edge, window_id})
+	}{edge, window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_start_resize, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) WindowSetColor(color Color.RGBA) { //gd:DisplayServer.window_set_color
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.window_set_color, 0|(gdextension.SizeColor<<4), &struct{ color Color.RGBA }{color})
+	r_args := struct{ color Color.RGBA }{color}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_color, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) AccessibilityShouldIncreaseContrast() int64 { //gd:DisplayServer.accessibility_should_increase_contrast
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_should_increase_contrast, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.accessibility_should_increase_contrast, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AccessibilityShouldReduceAnimation() int64 { //gd:DisplayServer.accessibility_should_reduce_animation
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_should_reduce_animation, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.accessibility_should_reduce_animation, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AccessibilityShouldReduceTransparency() int64 { //gd:DisplayServer.accessibility_should_reduce_transparency
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_should_reduce_transparency, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.accessibility_should_reduce_transparency, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AccessibilityScreenReaderActive() int64 { //gd:DisplayServer.accessibility_screen_reader_active
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.accessibility_screen_reader_active, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.accessibility_screen_reader_active, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ImeGetSelection() Vector2i.XY { //gd:DisplayServer.ime_get_selection
 	once.Do(singleton)
-	var r_ret = noescape.Call[Vector2i.XY](gdreference.GetObject(self.AsObject()[0]), methods.ime_get_selection, gdextension.SizeVector2i, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2i.XY](methods.ime_get_selection, gdunsafe.Shape(gdunsafe.ShapeVector2i), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ImeGetText() String.Readable { //gd:DisplayServer.ime_get_text
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.ime_get_text, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.ime_get_text, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) VirtualKeyboardShow(existing_text String.Readable, position Rect2.PositionSize, atype VirtualKeyboardType, max_length int64, cursor_start int64, cursor_end int64) { //gd:DisplayServer.virtual_keyboard_show
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.virtual_keyboard_show, 0|(gdextension.SizeString<<4)|(gdextension.SizeRect2<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeInt<<24), &struct {
-		existing_text gdextension.String
+	r_args := struct {
+		existing_text gdunsafe.String
 		position      Rect2.PositionSize
 		atype         VirtualKeyboardType
 		max_length    int64
 		cursor_start  int64
 		cursor_end    int64
-	}{pointers.Get(gd.InternalString(existing_text)), position, atype, max_length, cursor_start, cursor_end})
+	}{pointers.Get(gd.InternalString(existing_text)), position, atype, max_length, cursor_start, cursor_end}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.virtual_keyboard_show, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeRect2<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeInt<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(existing_text)
 }
 func (self class) VirtualKeyboardHide() { //gd:DisplayServer.virtual_keyboard_hide
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.virtual_keyboard_hide, 0, &struct{}{})
+	r_args := struct{}{}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.virtual_keyboard_hide, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) VirtualKeyboardGetHeight() int64 { //gd:DisplayServer.virtual_keyboard_get_height
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.virtual_keyboard_get_height, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.virtual_keyboard_get_height, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) HasHardwareKeyboard() bool { //gd:DisplayServer.has_hardware_keyboard
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.has_hardware_keyboard, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.has_hardware_keyboard, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHardwareKeyboardConnectionChangeCallback(callable Callable.Function) { //gd:DisplayServer.set_hardware_keyboard_connection_change_callback
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_hardware_keyboard_connection_change_callback, 0|(gdextension.SizeCallable<<4), &struct{ callable gdextension.Callable }{pointers.Get(gd.InternalCallable(callable))})
+	r_args := struct{ callable gdunsafe.Callable }{pointers.Get(gd.InternalCallable(callable))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_hardware_keyboard_connection_change_callback, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callable)
 }
 func (self class) CursorSetShape(shape CursorShape) { //gd:DisplayServer.cursor_set_shape
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.cursor_set_shape, 0|(gdextension.SizeInt<<4), &struct{ shape CursorShape }{shape})
+	r_args := struct{ shape CursorShape }{shape}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.cursor_set_shape, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) CursorGetShape() CursorShape { //gd:DisplayServer.cursor_get_shape
 	once.Do(singleton)
-	var r_ret = noescape.Call[CursorShape](gdreference.GetObject(self.AsObject()[0]), methods.cursor_get_shape, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[CursorShape](gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.cursor_get_shape, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
 func (self class) CursorSetCustomImage(cursor [1]gdclass.Resource, shape CursorShape, hotspot Vector2.XY) { //gd:DisplayServer.cursor_set_custom_image
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.cursor_set_custom_image, 0|(gdextension.SizeObject<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVector2<<12), &struct {
-		cursor  gdextension.Object
+	r_args := struct {
+		cursor  gdunsafe.Object
 		shape   CursorShape
 		hotspot Vector2.XY
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetResource(cursor[0])[0])), shape, hotspot})
+	}{gdreference.GetObject(gdclass.GetResource(cursor[0])[0]), shape, hotspot}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.cursor_set_custom_image, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeVector2<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(cursor[0].Anchor())
 }
 func (self class) GetSwapCancelOk() bool { //gd:DisplayServer.get_swap_cancel_ok
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.get_swap_cancel_ok, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.get_swap_cancel_ok, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) EnableForStealingFocus(process_id int64) { //gd:DisplayServer.enable_for_stealing_focus
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.enable_for_stealing_focus, 0|(gdextension.SizeInt<<4), &struct{ process_id int64 }{process_id})
+	r_args := struct{ process_id int64 }{process_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.enable_for_stealing_focus, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) DialogShow(title String.Readable, description String.Readable, buttons Packed.Strings, callback Callable.Function) Error.Code { //gd:DisplayServer.dialog_show
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.dialog_show, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizeCallable<<16), &struct {
-		title       gdextension.String
-		description gdextension.String
-		buttons     gdextension.PackedArray[gdextension.String]
-		callback    gdextension.Callable
-	}{pointers.Get(gd.InternalString(title)), pointers.Get(gd.InternalString(description)), pointers.Get(gd.InternalPackedStrings(buttons)), pointers.Get(gd.InternalCallable(callback))})
+	r_args := struct {
+		title       gdunsafe.String
+		description gdunsafe.String
+		buttons     gdunsafe.PackedArray[gdunsafe.String]
+		callback    gdunsafe.Callable
+	}{pointers.Get(gd.InternalString(title)), pointers.Get(gd.InternalString(description)), pointers.Get(gd.InternalPackedStrings(buttons)), pointers.Get(gd.InternalCallable(callback))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.dialog_show, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapePackedArray<<12)|(gdunsafe.ShapeCallable<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(title)
 	runtime.KeepAlive(description)
 	runtime.KeepAlive(buttons)
@@ -3147,12 +3280,13 @@ func (self class) DialogShow(title String.Readable, description String.Readable,
 }
 func (self class) DialogInputText(title String.Readable, description String.Readable, existing_text String.Readable, callback Callable.Function) Error.Code { //gd:DisplayServer.dialog_input_text
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.dialog_input_text, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeString<<12)|(gdextension.SizeCallable<<16), &struct {
-		title         gdextension.String
-		description   gdextension.String
-		existing_text gdextension.String
-		callback      gdextension.Callable
-	}{pointers.Get(gd.InternalString(title)), pointers.Get(gd.InternalString(description)), pointers.Get(gd.InternalString(existing_text)), pointers.Get(gd.InternalCallable(callback))})
+	r_args := struct {
+		title         gdunsafe.String
+		description   gdunsafe.String
+		existing_text gdunsafe.String
+		callback      gdunsafe.Callable
+	}{pointers.Get(gd.InternalString(title)), pointers.Get(gd.InternalString(description)), pointers.Get(gd.InternalString(existing_text)), pointers.Get(gd.InternalCallable(callback))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.dialog_input_text, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeCallable<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(title)
 	runtime.KeepAlive(description)
 	runtime.KeepAlive(existing_text)
@@ -3162,16 +3296,17 @@ func (self class) DialogInputText(title String.Readable, description String.Read
 }
 func (self class) FileDialogShow(title String.Readable, current_directory String.Readable, filename String.Readable, show_hidden bool, mode FileDialogMode, filters Packed.Strings, callback Callable.Function, parent_window_id int64) Error.Code { //gd:DisplayServer.file_dialog_show
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.file_dialog_show, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeString<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeInt<<20)|(gdextension.SizePackedArray<<24)|(gdextension.SizeCallable<<28)|(gdextension.SizeInt<<32), &struct {
-		title             gdextension.String
-		current_directory gdextension.String
-		filename          gdextension.String
+	r_args := struct {
+		title             gdunsafe.String
+		current_directory gdunsafe.String
+		filename          gdunsafe.String
 		show_hidden       bool
 		mode              FileDialogMode
-		filters           gdextension.PackedArray[gdextension.String]
-		callback          gdextension.Callable
+		filters           gdunsafe.PackedArray[gdunsafe.String]
+		callback          gdunsafe.Callable
 		parent_window_id  int64
-	}{pointers.Get(gd.InternalString(title)), pointers.Get(gd.InternalString(current_directory)), pointers.Get(gd.InternalString(filename)), show_hidden, mode, pointers.Get(gd.InternalPackedStrings(filters)), pointers.Get(gd.InternalCallable(callback)), parent_window_id})
+	}{pointers.Get(gd.InternalString(title)), pointers.Get(gd.InternalString(current_directory)), pointers.Get(gd.InternalString(filename)), show_hidden, mode, pointers.Get(gd.InternalPackedStrings(filters)), pointers.Get(gd.InternalCallable(callback)), parent_window_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.file_dialog_show, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeBool<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapePackedArray<<24)|(gdunsafe.ShapeCallable<<28)|(gdunsafe.ShapeInt<<32)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(title)
 	runtime.KeepAlive(current_directory)
 	runtime.KeepAlive(filename)
@@ -3182,18 +3317,19 @@ func (self class) FileDialogShow(title String.Readable, current_directory String
 }
 func (self class) FileDialogWithOptionsShow(title String.Readable, current_directory String.Readable, root String.Readable, filename String.Readable, show_hidden bool, mode FileDialogMode, filters Packed.Strings, options Array.Contains[Dictionary.Any], callback Callable.Function, parent_window_id int64) Error.Code { //gd:DisplayServer.file_dialog_with_options_show
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.file_dialog_with_options_show, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeString<<12)|(gdextension.SizeString<<16)|(gdextension.SizeBool<<20)|(gdextension.SizeInt<<24)|(gdextension.SizePackedArray<<28)|(gdextension.SizeArray<<32)|(gdextension.SizeCallable<<36)|(gdextension.SizeInt<<40), &struct {
-		title             gdextension.String
-		current_directory gdextension.String
-		root              gdextension.String
-		filename          gdextension.String
+	r_args := struct {
+		title             gdunsafe.String
+		current_directory gdunsafe.String
+		root              gdunsafe.String
+		filename          gdunsafe.String
 		show_hidden       bool
 		mode              FileDialogMode
-		filters           gdextension.PackedArray[gdextension.String]
-		options           gdextension.Array
-		callback          gdextension.Callable
+		filters           gdunsafe.PackedArray[gdunsafe.String]
+		options           gdunsafe.Array
+		callback          gdunsafe.Callable
 		parent_window_id  int64
-	}{pointers.Get(gd.InternalString(title)), pointers.Get(gd.InternalString(current_directory)), pointers.Get(gd.InternalString(root)), pointers.Get(gd.InternalString(filename)), show_hidden, mode, pointers.Get(gd.InternalPackedStrings(filters)), pointers.Get(gd.InternalArray(options)), pointers.Get(gd.InternalCallable(callback)), parent_window_id})
+	}{pointers.Get(gd.InternalString(title)), pointers.Get(gd.InternalString(current_directory)), pointers.Get(gd.InternalString(root)), pointers.Get(gd.InternalString(filename)), show_hidden, mode, pointers.Get(gd.InternalPackedStrings(filters)), pointers.Get(gd.InternalArray(options)), pointers.Get(gd.InternalCallable(callback)), parent_window_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.file_dialog_with_options_show, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeString<<16)|(gdunsafe.ShapeBool<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapePackedArray<<28)|(gdunsafe.ShapeArray<<32)|(gdunsafe.ShapeCallable<<36)|(gdunsafe.ShapeInt<<40)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(title)
 	runtime.KeepAlive(current_directory)
 	runtime.KeepAlive(root)
@@ -3206,84 +3342,99 @@ func (self class) FileDialogWithOptionsShow(title String.Readable, current_direc
 }
 func (self class) Beep() { //gd:DisplayServer.beep
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.beep, 0, &struct{}{})
+	r_args := struct{}{}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.beep, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) KeyboardGetLayoutCount() int64 { //gd:DisplayServer.keyboard_get_layout_count
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.keyboard_get_layout_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.keyboard_get_layout_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) KeyboardGetCurrentLayout() int64 { //gd:DisplayServer.keyboard_get_current_layout
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.keyboard_get_current_layout, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.keyboard_get_current_layout, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) KeyboardSetCurrentLayout(index int64) { //gd:DisplayServer.keyboard_set_current_layout
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.keyboard_set_current_layout, 0|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.keyboard_set_current_layout, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) KeyboardGetLayoutLanguage(index int64) String.Readable { //gd:DisplayServer.keyboard_get_layout_language
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.keyboard_get_layout_language, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.keyboard_get_layout_language, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) KeyboardGetLayoutName(index int64) String.Readable { //gd:DisplayServer.keyboard_get_layout_name
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.keyboard_get_layout_name, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.keyboard_get_layout_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) KeyboardGetKeycodeFromPhysical(keycode Input.Key) Input.Key { //gd:DisplayServer.keyboard_get_keycode_from_physical
 	once.Do(singleton)
-	var r_ret = noescape.Call[Input.Key](gdreference.GetObject(self.AsObject()[0]), methods.keyboard_get_keycode_from_physical, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ keycode Input.Key }{keycode})
+	r_args := struct{ keycode Input.Key }{keycode}
+	var r_ret = gdcast.To[Input.Key](gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.keyboard_get_keycode_from_physical, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
 func (self class) KeyboardGetLabelFromPhysical(keycode Input.Key) Input.Key { //gd:DisplayServer.keyboard_get_label_from_physical
 	once.Do(singleton)
-	var r_ret = noescape.Call[Input.Key](gdreference.GetObject(self.AsObject()[0]), methods.keyboard_get_label_from_physical, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ keycode Input.Key }{keycode})
+	r_args := struct{ keycode Input.Key }{keycode}
+	var r_ret = gdcast.To[Input.Key](gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.keyboard_get_label_from_physical, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
 func (self class) ShowEmojiAndSymbolPicker() { //gd:DisplayServer.show_emoji_and_symbol_picker
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.show_emoji_and_symbol_picker, 0, &struct{}{})
+	r_args := struct{}{}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.show_emoji_and_symbol_picker, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) ColorPicker(callback Callable.Function) bool { //gd:DisplayServer.color_picker
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.color_picker, gdextension.SizeBool|(gdextension.SizeCallable<<4), &struct{ callback gdextension.Callable }{pointers.Get(gd.InternalCallable(callback))})
+	r_args := struct{ callback gdunsafe.Callable }{pointers.Get(gd.InternalCallable(callback))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.color_picker, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeCallable<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 	var ret = r_ret
 	return ret
 }
 func (self class) ProcessEvents() { //gd:DisplayServer.process_events
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.process_events, 0, &struct{}{})
+	r_args := struct{}{}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.process_events, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) ForceProcessAndDropEvents() { //gd:DisplayServer.force_process_and_drop_events
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.force_process_and_drop_events, 0, &struct{}{})
+	r_args := struct{}{}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.force_process_and_drop_events, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) SetNativeIcon(filename String.Readable) { //gd:DisplayServer.set_native_icon
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_native_icon, 0|(gdextension.SizeString<<4), &struct{ filename gdextension.String }{pointers.Get(gd.InternalString(filename))})
+	r_args := struct{ filename gdunsafe.String }{pointers.Get(gd.InternalString(filename))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_native_icon, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(filename)
 }
 func (self class) SetIcon(image [1]gdclass.Image) { //gd:DisplayServer.set_icon
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_icon, 0|(gdextension.SizeObject<<4), &struct{ image gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetImage(image[0])[0]))})
+	r_args := struct{ image gdunsafe.Object }{gdreference.GetObject(gdclass.GetImage(image[0])[0])}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_icon, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(image[0].Anchor())
 }
 func (self class) CreateStatusIndicator(icon [1]gdclass.Texture2D, tooltip String.Readable, callback Callable.Function) int64 { //gd:DisplayServer.create_status_indicator
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.create_status_indicator, gdextension.SizeInt|(gdextension.SizeObject<<4)|(gdextension.SizeString<<8)|(gdextension.SizeCallable<<12), &struct {
-		icon     gdextension.Object
-		tooltip  gdextension.String
-		callback gdextension.Callable
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])), pointers.Get(gd.InternalString(tooltip)), pointers.Get(gd.InternalCallable(callback))})
+	r_args := struct {
+		icon     gdunsafe.Object
+		tooltip  gdunsafe.String
+		callback gdunsafe.Callable
+	}{gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]), pointers.Get(gd.InternalString(tooltip)), pointers.Get(gd.InternalCallable(callback))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.create_status_indicator, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(icon[0].Anchor())
 	runtime.KeepAlive(tooltip)
 	runtime.KeepAlive(callback)
@@ -3292,114 +3443,132 @@ func (self class) CreateStatusIndicator(icon [1]gdclass.Texture2D, tooltip Strin
 }
 func (self class) StatusIndicatorSetIcon(id int64, icon [1]gdclass.Texture2D) { //gd:DisplayServer.status_indicator_set_icon
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.status_indicator_set_icon, 0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8), &struct {
+	r_args := struct {
 		id   int64
-		icon gdextension.Object
-	}{id, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]))})
+		icon gdunsafe.Object
+	}{id, gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.status_indicator_set_icon, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(icon[0].Anchor())
 }
 func (self class) StatusIndicatorSetTooltip(id int64, tooltip String.Readable) { //gd:DisplayServer.status_indicator_set_tooltip
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.status_indicator_set_tooltip, 0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id      int64
-		tooltip gdextension.String
-	}{id, pointers.Get(gd.InternalString(tooltip))})
+		tooltip gdunsafe.String
+	}{id, pointers.Get(gd.InternalString(tooltip))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.status_indicator_set_tooltip, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(tooltip)
 }
 func (self class) StatusIndicatorSetMenu(id int64, menu_rid RID.Any) { //gd:DisplayServer.status_indicator_set_menu
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.status_indicator_set_menu, 0|(gdextension.SizeInt<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		id       int64
 		menu_rid RID.Any
-	}{id, menu_rid})
+	}{id, menu_rid}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.status_indicator_set_menu, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) StatusIndicatorSetCallback(id int64, callback Callable.Function) { //gd:DisplayServer.status_indicator_set_callback
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.status_indicator_set_callback, 0|(gdextension.SizeInt<<4)|(gdextension.SizeCallable<<8), &struct {
+	r_args := struct {
 		id       int64
-		callback gdextension.Callable
-	}{id, pointers.Get(gd.InternalCallable(callback))})
+		callback gdunsafe.Callable
+	}{id, pointers.Get(gd.InternalCallable(callback))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.status_indicator_set_callback, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 }
 func (self class) StatusIndicatorGetRect(id int64) Rect2.PositionSize { //gd:DisplayServer.status_indicator_get_rect
 	once.Do(singleton)
-	var r_ret = noescape.Call[Rect2.PositionSize](gdreference.GetObject(self.AsObject()[0]), methods.status_indicator_get_rect, gdextension.SizeRect2|(gdextension.SizeInt<<4), &struct{ id int64 }{id})
+	r_args := struct{ id int64 }{id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Rect2.PositionSize](methods.status_indicator_get_rect, gdunsafe.Shape(gdunsafe.ShapeRect2|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) DeleteStatusIndicator(id int64) { //gd:DisplayServer.delete_status_indicator
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.delete_status_indicator, 0|(gdextension.SizeInt<<4), &struct{ id int64 }{id})
+	r_args := struct{ id int64 }{id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.delete_status_indicator, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) TabletGetDriverCount() int64 { //gd:DisplayServer.tablet_get_driver_count
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.tablet_get_driver_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.tablet_get_driver_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) TabletGetDriverName(idx int64) String.Readable { //gd:DisplayServer.tablet_get_driver_name
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.tablet_get_driver_name, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.tablet_get_driver_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) TabletGetCurrentDriver() String.Readable { //gd:DisplayServer.tablet_get_current_driver
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.tablet_get_current_driver, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.tablet_get_current_driver, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) TabletSetCurrentDriver(name String.Readable) { //gd:DisplayServer.tablet_set_current_driver
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.tablet_set_current_driver, 0|(gdextension.SizeString<<4), &struct{ name gdextension.String }{pointers.Get(gd.InternalString(name))})
+	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.tablet_set_current_driver, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 func (self class) IsWindowTransparencyAvailable() bool { //gd:DisplayServer.is_window_transparency_available
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_window_transparency_available, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_window_transparency_available, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) RegisterAdditionalOutput(obj [1]gdreference.Object) { //gd:DisplayServer.register_additional_output
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.register_additional_output, 0|(gdextension.SizeObject<<4), &struct{ obj gdextension.Object }{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(obj[0])[0]))})
+	r_args := struct{ obj gdunsafe.Object }{gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(obj[0])[0])}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.register_additional_output, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(obj[0].Anchor())
 }
 func (self class) UnregisterAdditionalOutput(obj [1]gdreference.Object) { //gd:DisplayServer.unregister_additional_output
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.unregister_additional_output, 0|(gdextension.SizeObject<<4), &struct{ obj gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0]))})
+	r_args := struct{ obj gdunsafe.Object }{gdreference.GetObject(gdclass.GetObject(obj[0])[0])}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.unregister_additional_output, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(obj[0].Anchor())
 }
 func (self class) HasAdditionalOutputs() bool { //gd:DisplayServer.has_additional_outputs
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.has_additional_outputs, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.has_additional_outputs, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsInPipMode(window_id int64) bool { //gd:DisplayServer.is_in_pip_mode
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_in_pip_mode, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_in_pip_mode, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) PipModeEnter(window_id int64) { //gd:DisplayServer.pip_mode_enter
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.pip_mode_enter, 0|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.pip_mode_enter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) PipModeSetAspectRatio(numerator int64, denominator int64, window_id int64) { //gd:DisplayServer.pip_mode_set_aspect_ratio
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.pip_mode_set_aspect_ratio, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		numerator   int64
 		denominator int64
 		window_id   int64
-	}{numerator, denominator, window_id})
+	}{numerator, denominator, window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.pip_mode_set_aspect_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) PipModeSetAutoEnterOnBackground(auto_enter_on_background bool, window_id int64) { //gd:DisplayServer.pip_mode_set_auto_enter_on_background
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.pip_mode_set_auto_enter_on_background, 0|(gdextension.SizeBool<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		auto_enter_on_background bool
 		window_id                int64
-	}{auto_enter_on_background, window_id})
+	}{auto_enter_on_background, window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.pip_mode_set_auto_enter_on_background, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 
 /*

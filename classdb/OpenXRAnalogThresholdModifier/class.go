@@ -14,9 +14,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -58,7 +59,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -68,7 +71,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -101,27 +104,27 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.OpenXRAnalogThresholdModifier
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_on_threshold  gdextension.MethodForClass `hash:"373806689"`
-	get_on_threshold  gdextension.MethodForClass `hash:"1740695150"`
-	set_off_threshold gdextension.MethodForClass `hash:"373806689"`
-	get_off_threshold gdextension.MethodForClass `hash:"1740695150"`
-	set_on_haptic     gdextension.MethodForClass `hash:"2998020150"`
-	get_on_haptic     gdextension.MethodForClass `hash:"922310751"`
-	set_off_haptic    gdextension.MethodForClass `hash:"2998020150"`
-	get_off_haptic    gdextension.MethodForClass `hash:"922310751"`
+	set_on_threshold  gdunsafe.Method `hash:"373806689"`
+	get_on_threshold  gdunsafe.Method `hash:"1740695150"`
+	set_off_threshold gdunsafe.Method `hash:"373806689"`
+	get_off_threshold gdunsafe.Method `hash:"1740695150"`
+	set_on_haptic     gdunsafe.Method `hash:"2998020150"`
+	get_on_haptic     gdunsafe.Method `hash:"922310751"`
+	set_off_haptic    gdunsafe.Method `hash:"2998020150"`
+	get_off_haptic    gdunsafe.Method `hash:"922310751"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("OpenXRAnalogThresholdModifier")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("OpenXRAnalogThresholdModifier")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -140,14 +143,14 @@ type class [1]gdclass.OpenXRAnalogThresholdModifier
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewOpenXRAnalogThresholdModifier(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewOpenXRAnalogThresholdModifier(obj[0])
 		return true
 	}
@@ -163,15 +166,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetOpenXRAnalogThresholdModifier(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.OpenXRAnalogThresholdModifier{gdclass.NewOpenXRAnalogThresholdModifier(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.OpenXRAnalogThresholdModifier{gdclass.NewOpenXRAnalogThresholdModifier(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -231,43 +234,51 @@ func (self Instance) SetOffHaptic(value OpenXRHapticBase.Instance) Instance { //
 }
 
 func (self class) SetOnThreshold(on_threshold float64) { //gd:OpenXRAnalogThresholdModifier.set_on_threshold
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_on_threshold, 0|(gdextension.SizeFloat<<4), &struct{ on_threshold float64 }{on_threshold})
+	r_args := struct{ on_threshold float64 }{on_threshold}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_on_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOnThreshold() float64 { //gd:OpenXRAnalogThresholdModifier.get_on_threshold
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_on_threshold, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_on_threshold, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOffThreshold(off_threshold float64) { //gd:OpenXRAnalogThresholdModifier.set_off_threshold
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_off_threshold, 0|(gdextension.SizeFloat<<4), &struct{ off_threshold float64 }{off_threshold})
+	r_args := struct{ off_threshold float64 }{off_threshold}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_off_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffThreshold() float64 { //gd:OpenXRAnalogThresholdModifier.get_off_threshold
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_off_threshold, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_off_threshold, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOnHaptic(haptic [1]gdclass.OpenXRHapticBase) { //gd:OpenXRAnalogThresholdModifier.set_on_haptic
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_on_haptic, 0|(gdextension.SizeObject<<4), &struct{ haptic gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRHapticBase(haptic[0])[0]))})
+	r_args := struct{ haptic gdunsafe.Object }{gdreference.GetObject(gdclass.GetOpenXRHapticBase(haptic[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_on_haptic, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(haptic[0].Anchor())
 }
 func (self class) GetOnHaptic() [1]gdclass.OpenXRHapticBase { //gd:OpenXRAnalogThresholdModifier.get_on_haptic
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_on_haptic, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_on_haptic, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.OpenXRHapticBase{gdclass.NewOpenXRHapticBase(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetOffHaptic(haptic [1]gdclass.OpenXRHapticBase) { //gd:OpenXRAnalogThresholdModifier.set_off_haptic
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_off_haptic, 0|(gdextension.SizeObject<<4), &struct{ haptic gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRHapticBase(haptic[0])[0]))})
+	r_args := struct{ haptic gdunsafe.Object }{gdreference.GetObject(gdclass.GetOpenXRHapticBase(haptic[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_off_haptic, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(haptic[0].Anchor())
 }
 func (self class) GetOffHaptic() [1]gdclass.OpenXRHapticBase { //gd:OpenXRAnalogThresholdModifier.get_off_haptic
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_off_haptic, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_off_haptic, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.OpenXRHapticBase{gdclass.NewOpenXRHapticBase(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

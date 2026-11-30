@@ -13,9 +13,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -56,7 +57,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -66,7 +69,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -101,31 +104,31 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.VisualInstance3D
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_base                    gdextension.MethodForClass `hash:"2722037293"`
-	get_base                    gdextension.MethodForClass `hash:"2944877500"`
-	get_instance                gdextension.MethodForClass `hash:"2944877500"`
-	set_layer_mask              gdextension.MethodForClass `hash:"1286410249"`
-	get_layer_mask              gdextension.MethodForClass `hash:"3905245786"`
-	set_layer_mask_value        gdextension.MethodForClass `hash:"300928843"`
-	get_layer_mask_value        gdextension.MethodForClass `hash:"1116898809"`
-	set_sorting_offset          gdextension.MethodForClass `hash:"373806689"`
-	get_sorting_offset          gdextension.MethodForClass `hash:"1740695150"`
-	set_sorting_use_aabb_center gdextension.MethodForClass `hash:"2586408642"`
-	is_sorting_use_aabb_center  gdextension.MethodForClass `hash:"36873697"`
-	get_aabb                    gdextension.MethodForClass `hash:"1068685055"`
+	set_base                    gdunsafe.Method `hash:"2722037293"`
+	get_base                    gdunsafe.Method `hash:"2944877500"`
+	get_instance                gdunsafe.Method `hash:"2944877500"`
+	set_layer_mask              gdunsafe.Method `hash:"1286410249"`
+	get_layer_mask              gdunsafe.Method `hash:"3905245786"`
+	set_layer_mask_value        gdunsafe.Method `hash:"300928843"`
+	get_layer_mask_value        gdunsafe.Method `hash:"1116898809"`
+	set_sorting_offset          gdunsafe.Method `hash:"373806689"`
+	get_sorting_offset          gdunsafe.Method `hash:"1740695150"`
+	set_sorting_use_aabb_center gdunsafe.Method `hash:"2586408642"`
+	is_sorting_use_aabb_center  gdunsafe.Method `hash:"36873697"`
+	get_aabb                    gdunsafe.Method `hash:"1068685055"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("VisualInstance3D")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("VisualInstance3D")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -151,7 +154,7 @@ func (self implementation) GetAabb() (_ AABB.PositionSize) {
 	return
 }
 func (Instance) _get_aabb(impl func(ptr gdclass.Receiver) AABB.PositionSize) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, AABB.PositionSize(ret))
@@ -230,14 +233,14 @@ type class [1]gdclass.VisualInstance3D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewVisualInstance3D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewVisualInstance3D(obj[0])
 		return true
 	}
@@ -253,15 +256,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetVisualInstance3D(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.VisualInstance3D{gdclass.NewVisualInstance3D(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.VisualInstance3D{gdclass.NewVisualInstance3D(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -334,7 +337,7 @@ func (self Instance) SetSortingUseAabbCenter(value bool) Instance { //gd:VisualI
 	return self
 }
 func (class) _get_aabb(impl func(ptr gdclass.Receiver) AABB.PositionSize) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
@@ -342,66 +345,78 @@ func (class) _get_aabb(impl func(ptr gdclass.Receiver) AABB.PositionSize) (cb gd
 }
 
 func (self class) SetBase(base RID.Any) { //gd:VisualInstance3D.set_base
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_base, 0|(gdextension.SizeRID<<4), &struct{ base RID.Any }{base})
+	r_args := struct{ base RID.Any }{base}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_base, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBase() RID.Any { //gd:VisualInstance3D.get_base
-	var r_ret = jumponly.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_base, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_base, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetInstance() RID.Any { //gd:VisualInstance3D.get_instance
-	var r_ret = jumponly.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_instance, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_instance, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLayerMask(mask int64) { //gd:VisualInstance3D.set_layer_mask
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_layer_mask, 0|(gdextension.SizeInt<<4), &struct{ mask int64 }{mask})
+	r_args := struct{ mask int64 }{mask}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_layer_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLayerMask() int64 { //gd:VisualInstance3D.get_layer_mask
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_layer_mask, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_layer_mask, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLayerMaskValue(layer_number int64, value bool) { //gd:VisualInstance3D.set_layer_mask_value
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_layer_mask_value, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		layer_number int64
 		value        bool
-	}{layer_number, value})
+	}{layer_number, value}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_layer_mask_value, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLayerMaskValue(layer_number int64) bool { //gd:VisualInstance3D.get_layer_mask_value
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_layer_mask_value, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ layer_number int64 }{layer_number})
+	r_args := struct{ layer_number int64 }{layer_number}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_layer_mask_value, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSortingOffset(offset float64) { //gd:VisualInstance3D.set_sorting_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_sorting_offset, 0|(gdextension.SizeFloat<<4), &struct{ offset float64 }{offset})
+	r_args := struct{ offset float64 }{offset}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sorting_offset, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSortingOffset() float64 { //gd:VisualInstance3D.get_sorting_offset
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_sorting_offset, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_sorting_offset, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSortingUseAabbCenter(enabled bool) { //gd:VisualInstance3D.set_sorting_use_aabb_center
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_sorting_use_aabb_center, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sorting_use_aabb_center, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSortingUseAabbCenter() bool { //gd:VisualInstance3D.is_sorting_use_aabb_center
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_sorting_use_aabb_center, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_sorting_use_aabb_center, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetAabb() AABB.PositionSize { //gd:VisualInstance3D.get_aabb
-	var r_ret = noescape.Call[AABB.PositionSize](gd.ObjectChecked(self.AsObject()), methods.get_aabb, gdextension.SizeAABB, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[AABB.PositionSize](methods.get_aabb, gdunsafe.Shape(gdunsafe.ShapeAABB), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

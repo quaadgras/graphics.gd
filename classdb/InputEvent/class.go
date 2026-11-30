@@ -12,9 +12,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -55,7 +56,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -65,7 +68,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -98,34 +101,34 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.InputEvent
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_device          gdextension.MethodForClass `hash:"1286410249"`
-	get_device          gdextension.MethodForClass `hash:"3905245786"`
-	is_action           gdextension.MethodForClass `hash:"1558498928"`
-	is_action_pressed   gdextension.MethodForClass `hash:"1631499404"`
-	is_action_released  gdextension.MethodForClass `hash:"1558498928"`
-	get_action_strength gdextension.MethodForClass `hash:"801543509"`
-	is_canceled         gdextension.MethodForClass `hash:"36873697"`
-	is_pressed          gdextension.MethodForClass `hash:"36873697"`
-	is_released         gdextension.MethodForClass `hash:"36873697"`
-	is_echo             gdextension.MethodForClass `hash:"36873697"`
-	as_text             gdextension.MethodForClass `hash:"201670096"`
-	is_match            gdextension.MethodForClass `hash:"1754951977"`
-	is_action_type      gdextension.MethodForClass `hash:"36873697"`
-	accumulate          gdextension.MethodForClass `hash:"1062211774"`
-	xformed_by          gdextension.MethodForClass `hash:"1282766827"`
+	set_device          gdunsafe.Method `hash:"1286410249"`
+	get_device          gdunsafe.Method `hash:"3905245786"`
+	is_action           gdunsafe.Method `hash:"1558498928"`
+	is_action_pressed   gdunsafe.Method `hash:"1631499404"`
+	is_action_released  gdunsafe.Method `hash:"1558498928"`
+	get_action_strength gdunsafe.Method `hash:"801543509"`
+	is_canceled         gdunsafe.Method `hash:"36873697"`
+	is_pressed          gdunsafe.Method `hash:"36873697"`
+	is_released         gdunsafe.Method `hash:"36873697"`
+	is_echo             gdunsafe.Method `hash:"36873697"`
+	as_text             gdunsafe.Method `hash:"201670096"`
+	is_match            gdunsafe.Method `hash:"1754951977"`
+	is_action_type      gdunsafe.Method `hash:"36873697"`
+	accumulate          gdunsafe.Method `hash:"1062211774"`
+	xformed_by          gdunsafe.Method `hash:"1282766827"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("InputEvent")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("InputEvent")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -414,14 +417,14 @@ type class [1]gdclass.InputEvent
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewInputEvent(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewInputEvent(obj[0])
 		return true
 	}
@@ -437,15 +440,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetInputEvent(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.InputEvent{gdclass.NewInputEvent(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.InputEvent{gdclass.NewInputEvent(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -468,114 +471,129 @@ func (self Instance) SetDevice(value int) Instance { //gd:InputEvent.device
 }
 
 func (self class) SetDevice(device int64) { //gd:InputEvent.set_device
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_device, 0|(gdextension.SizeInt<<4), &struct{ device int64 }{device})
+	r_args := struct{ device int64 }{device}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_device, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDevice() int64 { //gd:InputEvent.get_device
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_device, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_device, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsAction(action String.Name, exact_match bool) bool { //gd:InputEvent.is_action
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_action, gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8), &struct {
-		action      gdextension.StringName
+	r_args := struct {
+		action      gdunsafe.StringName
 		exact_match bool
-	}{pointers.Get(gd.InternalStringName(action)), exact_match})
+	}{pointers.Get(gd.InternalStringName(action)), exact_match}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_action, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(action)
 	var ret = r_ret
 	return ret
 }
 func (self class) IsActionPressed(action String.Name, allow_echo bool, exact_match bool) bool { //gd:InputEvent.is_action_pressed
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_action_pressed, gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeBool<<12), &struct {
-		action      gdextension.StringName
+	r_args := struct {
+		action      gdunsafe.StringName
 		allow_echo  bool
 		exact_match bool
-	}{pointers.Get(gd.InternalStringName(action)), allow_echo, exact_match})
+	}{pointers.Get(gd.InternalStringName(action)), allow_echo, exact_match}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_action_pressed, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(action)
 	var ret = r_ret
 	return ret
 }
 func (self class) IsActionReleased(action String.Name, exact_match bool) bool { //gd:InputEvent.is_action_released
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_action_released, gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8), &struct {
-		action      gdextension.StringName
+	r_args := struct {
+		action      gdunsafe.StringName
 		exact_match bool
-	}{pointers.Get(gd.InternalStringName(action)), exact_match})
+	}{pointers.Get(gd.InternalStringName(action)), exact_match}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_action_released, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(action)
 	var ret = r_ret
 	return ret
 }
 func (self class) GetActionStrength(action String.Name, exact_match bool) float64 { //gd:InputEvent.get_action_strength
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_action_strength, gdextension.SizeFloat|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8), &struct {
-		action      gdextension.StringName
+	r_args := struct {
+		action      gdunsafe.StringName
 		exact_match bool
-	}{pointers.Get(gd.InternalStringName(action)), exact_match})
+	}{pointers.Get(gd.InternalStringName(action)), exact_match}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_action_strength, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(action)
 	var ret = r_ret
 	return ret
 }
 func (self class) IsCanceled() bool { //gd:InputEvent.is_canceled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_canceled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_canceled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsPressed() bool { //gd:InputEvent.is_pressed
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_pressed, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_pressed, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsReleased() bool { //gd:InputEvent.is_released
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_released, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_released, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsEcho() bool { //gd:InputEvent.is_echo
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_echo, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_echo, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AsText() String.Readable { //gd:InputEvent.as_text
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.as_text, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.as_text, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) IsMatch(event [1]gdclass.InputEvent, exact_match bool) bool { //gd:InputEvent.is_match
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_match, gdextension.SizeBool|(gdextension.SizeObject<<4)|(gdextension.SizeBool<<8), &struct {
-		event       gdextension.Object
+	r_args := struct {
+		event       gdunsafe.Object
 		exact_match bool
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetInputEvent(event[0])[0])), exact_match})
+	}{gdreference.GetObject(gdclass.GetInputEvent(event[0])[0]), exact_match}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_match, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(event[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsActionType() bool { //gd:InputEvent.is_action_type
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_action_type, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_action_type, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Accumulate(with_event [1]gdclass.InputEvent) bool { //gd:InputEvent.accumulate
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.accumulate, gdextension.SizeBool|(gdextension.SizeObject<<4), &struct{ with_event gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetInputEvent(with_event[0])[0]))})
+	r_args := struct{ with_event gdunsafe.Object }{gdreference.GetObject(gdclass.GetInputEvent(with_event[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.accumulate, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(with_event[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) XformedBy(xform Transform2D.OriginXY, local_ofs Vector2.XY) [1]gdclass.InputEvent { //gd:InputEvent.xformed_by
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.xformed_by, gdextension.SizeObject|(gdextension.SizeTransform2D<<4)|(gdextension.SizeVector2<<8), &struct {
+	r_args := struct {
 		xform     Transform2D.OriginXY
 		local_ofs Vector2.XY
-	}{xform, local_ofs})
+	}{xform, local_ofs}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.xformed_by, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeTransform2D<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.InputEvent{gdclass.NewInputEvent(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

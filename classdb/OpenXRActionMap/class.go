@@ -14,9 +14,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -57,7 +58,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -67,7 +70,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -100,34 +103,34 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.OpenXRActionMap
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_action_sets               gdextension.MethodForClass `hash:"381264803"`
-	get_action_sets               gdextension.MethodForClass `hash:"3995934104"`
-	get_action_set_count          gdextension.MethodForClass `hash:"3905245786"`
-	find_action_set               gdextension.MethodForClass `hash:"1888809267"`
-	get_action_set                gdextension.MethodForClass `hash:"1789580336"`
-	add_action_set                gdextension.MethodForClass `hash:"2093310581"`
-	remove_action_set             gdextension.MethodForClass `hash:"2093310581"`
-	set_interaction_profiles      gdextension.MethodForClass `hash:"381264803"`
-	get_interaction_profiles      gdextension.MethodForClass `hash:"3995934104"`
-	get_interaction_profile_count gdextension.MethodForClass `hash:"3905245786"`
-	find_interaction_profile      gdextension.MethodForClass `hash:"3095875538"`
-	get_interaction_profile       gdextension.MethodForClass `hash:"2546151210"`
-	add_interaction_profile       gdextension.MethodForClass `hash:"2697953512"`
-	remove_interaction_profile    gdextension.MethodForClass `hash:"2697953512"`
-	create_default_action_sets    gdextension.MethodForClass `hash:"3218959716"`
+	set_action_sets               gdunsafe.Method `hash:"381264803"`
+	get_action_sets               gdunsafe.Method `hash:"3995934104"`
+	get_action_set_count          gdunsafe.Method `hash:"3905245786"`
+	find_action_set               gdunsafe.Method `hash:"1888809267"`
+	get_action_set                gdunsafe.Method `hash:"1789580336"`
+	add_action_set                gdunsafe.Method `hash:"2093310581"`
+	remove_action_set             gdunsafe.Method `hash:"2093310581"`
+	set_interaction_profiles      gdunsafe.Method `hash:"381264803"`
+	get_interaction_profiles      gdunsafe.Method `hash:"3995934104"`
+	get_interaction_profile_count gdunsafe.Method `hash:"3905245786"`
+	find_interaction_profile      gdunsafe.Method `hash:"3095875538"`
+	get_interaction_profile       gdunsafe.Method `hash:"2546151210"`
+	add_interaction_profile       gdunsafe.Method `hash:"2697953512"`
+	remove_interaction_profile    gdunsafe.Method `hash:"2697953512"`
+	create_default_action_sets    gdunsafe.Method `hash:"3218959716"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("OpenXRActionMap")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("OpenXRActionMap")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -223,14 +226,14 @@ type class [1]gdclass.OpenXRActionMap
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewOpenXRActionMap(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewOpenXRActionMap(obj[0])
 		return true
 	}
@@ -246,15 +249,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetOpenXRActionMap(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.OpenXRActionMap{gdclass.NewOpenXRActionMap(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.OpenXRActionMap{gdclass.NewOpenXRActionMap(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -290,87 +293,102 @@ func (self Instance) SetInteractionProfiles(value []OpenXRInteractionProfile.Ins
 }
 
 func (self class) SetActionSets(action_sets Array.Any) { //gd:OpenXRActionMap.set_action_sets
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_action_sets, 0|(gdextension.SizeArray<<4), &struct{ action_sets gdextension.Array }{pointers.Get(gd.InternalArray(action_sets))})
+	r_args := struct{ action_sets gdunsafe.Array }{pointers.Get(gd.InternalArray(action_sets))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_action_sets, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(action_sets)
 }
 func (self class) GetActionSets() Array.Any { //gd:OpenXRActionMap.get_action_sets
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_action_sets, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_action_sets, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetActionSetCount() int64 { //gd:OpenXRActionMap.get_action_set_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_action_set_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_action_set_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) FindActionSet(name String.Readable) [1]gdclass.OpenXRActionSet { //gd:OpenXRActionMap.find_action_set
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.find_action_set, gdextension.SizeObject|(gdextension.SizeString<<4), &struct{ name gdextension.String }{pointers.Get(gd.InternalString(name))})
+	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.find_action_set, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = [1]gdclass.OpenXRActionSet{gdclass.NewOpenXRActionSet(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetActionSet(idx int64) [1]gdclass.OpenXRActionSet { //gd:OpenXRActionMap.get_action_set
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_action_set, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_action_set, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.OpenXRActionSet{gdclass.NewOpenXRActionSet(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) AddActionSet(action_set [1]gdclass.OpenXRActionSet) { //gd:OpenXRActionMap.add_action_set
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_action_set, 0|(gdextension.SizeObject<<4), &struct{ action_set gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRActionSet(action_set[0])[0]))})
+	r_args := struct{ action_set gdunsafe.Object }{gdreference.GetObject(gdclass.GetOpenXRActionSet(action_set[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_action_set, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(action_set[0].Anchor())
 }
 func (self class) RemoveActionSet(action_set [1]gdclass.OpenXRActionSet) { //gd:OpenXRActionMap.remove_action_set
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_action_set, 0|(gdextension.SizeObject<<4), &struct{ action_set gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRActionSet(action_set[0])[0]))})
+	r_args := struct{ action_set gdunsafe.Object }{gdreference.GetObject(gdclass.GetOpenXRActionSet(action_set[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_action_set, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(action_set[0].Anchor())
 }
 func (self class) SetInteractionProfiles(interaction_profiles Array.Any) { //gd:OpenXRActionMap.set_interaction_profiles
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_interaction_profiles, 0|(gdextension.SizeArray<<4), &struct{ interaction_profiles gdextension.Array }{pointers.Get(gd.InternalArray(interaction_profiles))})
+	r_args := struct{ interaction_profiles gdunsafe.Array }{pointers.Get(gd.InternalArray(interaction_profiles))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_interaction_profiles, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(interaction_profiles)
 }
 func (self class) GetInteractionProfiles() Array.Any { //gd:OpenXRActionMap.get_interaction_profiles
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_interaction_profiles, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_interaction_profiles, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetInteractionProfileCount() int64 { //gd:OpenXRActionMap.get_interaction_profile_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_interaction_profile_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_interaction_profile_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) FindInteractionProfile(name String.Readable) [1]gdclass.OpenXRInteractionProfile { //gd:OpenXRActionMap.find_interaction_profile
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.find_interaction_profile, gdextension.SizeObject|(gdextension.SizeString<<4), &struct{ name gdextension.String }{pointers.Get(gd.InternalString(name))})
+	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.find_interaction_profile, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = [1]gdclass.OpenXRInteractionProfile{gdclass.NewOpenXRInteractionProfile(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetInteractionProfile(idx int64) [1]gdclass.OpenXRInteractionProfile { //gd:OpenXRActionMap.get_interaction_profile
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_interaction_profile, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_interaction_profile, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.OpenXRInteractionProfile{gdclass.NewOpenXRInteractionProfile(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) AddInteractionProfile(interaction_profile [1]gdclass.OpenXRInteractionProfile) { //gd:OpenXRActionMap.add_interaction_profile
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_interaction_profile, 0|(gdextension.SizeObject<<4), &struct{ interaction_profile gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRInteractionProfile(interaction_profile[0])[0]))})
+	r_args := struct{ interaction_profile gdunsafe.Object }{gdreference.GetObject(gdclass.GetOpenXRInteractionProfile(interaction_profile[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_interaction_profile, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(interaction_profile[0].Anchor())
 }
 func (self class) RemoveInteractionProfile(interaction_profile [1]gdclass.OpenXRInteractionProfile) { //gd:OpenXRActionMap.remove_interaction_profile
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_interaction_profile, 0|(gdextension.SizeObject<<4), &struct{ interaction_profile gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRInteractionProfile(interaction_profile[0])[0]))})
+	r_args := struct{ interaction_profile gdunsafe.Object }{gdreference.GetObject(gdclass.GetOpenXRInteractionProfile(interaction_profile[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_interaction_profile, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(interaction_profile[0].Anchor())
 }
 func (self class) CreateDefaultActionSets() { //gd:OpenXRActionMap.create_default_action_sets
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.create_default_action_sets, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.create_default_action_sets, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsOpenXRActionMap() Advanced           { return Advanced(o) }

@@ -18,9 +18,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -62,7 +63,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -72,7 +75,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -105,31 +108,31 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.CollisionPolygon2D
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_polygon                     gdextension.MethodForClass `hash:"1509147220"`
-	get_polygon                     gdextension.MethodForClass `hash:"2961356807"`
-	set_build_mode                  gdextension.MethodForClass `hash:"2780803135"`
-	get_build_mode                  gdextension.MethodForClass `hash:"3044948800"`
-	set_disabled                    gdextension.MethodForClass `hash:"2586408642"`
-	is_disabled                     gdextension.MethodForClass `hash:"36873697"`
-	set_one_way_collision           gdextension.MethodForClass `hash:"2586408642"`
-	is_one_way_collision_enabled    gdextension.MethodForClass `hash:"36873697"`
-	set_one_way_collision_margin    gdextension.MethodForClass `hash:"373806689"`
-	get_one_way_collision_margin    gdextension.MethodForClass `hash:"1740695150"`
-	set_one_way_collision_direction gdextension.MethodForClass `hash:"743155724"`
-	get_one_way_collision_direction gdextension.MethodForClass `hash:"3341600327"`
+	set_polygon                     gdunsafe.Method `hash:"1509147220"`
+	get_polygon                     gdunsafe.Method `hash:"2961356807"`
+	set_build_mode                  gdunsafe.Method `hash:"2780803135"`
+	get_build_mode                  gdunsafe.Method `hash:"3044948800"`
+	set_disabled                    gdunsafe.Method `hash:"2586408642"`
+	is_disabled                     gdunsafe.Method `hash:"36873697"`
+	set_one_way_collision           gdunsafe.Method `hash:"2586408642"`
+	is_one_way_collision_enabled    gdunsafe.Method `hash:"36873697"`
+	set_one_way_collision_margin    gdunsafe.Method `hash:"373806689"`
+	get_one_way_collision_margin    gdunsafe.Method `hash:"1740695150"`
+	set_one_way_collision_direction gdunsafe.Method `hash:"743155724"`
+	get_one_way_collision_direction gdunsafe.Method `hash:"3341600327"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("CollisionPolygon2D")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("CollisionPolygon2D")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -148,14 +151,14 @@ type class [1]gdclass.CollisionPolygon2D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewCollisionPolygon2D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewCollisionPolygon2D(obj[0])
 		return true
 	}
@@ -171,15 +174,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetCollisionPolygon2D(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.CollisionPolygon2D{gdclass.NewCollisionPolygon2D(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.CollisionPolygon2D{gdclass.NewCollisionPolygon2D(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -277,64 +280,76 @@ func (self Instance) SetOneWayCollisionDirection(value Vector2.XY) Instance { //
 }
 
 func (self class) SetPolygon(polygon Packed.Array[Vector2.XY]) { //gd:CollisionPolygon2D.set_polygon
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_polygon, 0|(gdextension.SizePackedArray<<4), &struct {
-		polygon gdextension.PackedArray[Vector2.XY]
-	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](polygon))})
+	r_args := struct {
+		polygon gdunsafe.PackedArray[Vector2.XY]
+	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](polygon))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_polygon, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(polygon)
 }
 func (self class) GetPolygon() Packed.Array[Vector2.XY] { //gd:CollisionPolygon2D.get_polygon
-	var r_ret = jumponly.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_polygon, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[Vector2.XY]](methods.get_polygon, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
 	return ret
 }
 func (self class) SetBuildMode(build_mode BuildMode) { //gd:CollisionPolygon2D.set_build_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_build_mode, 0|(gdextension.SizeInt<<4), &struct{ build_mode BuildMode }{build_mode})
+	r_args := struct{ build_mode BuildMode }{build_mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_build_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBuildMode() BuildMode { //gd:CollisionPolygon2D.get_build_mode
-	var r_ret = jumponly.Call[BuildMode](gd.ObjectChecked(self.AsObject()), methods.get_build_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[BuildMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_build_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDisabled(disabled bool) { //gd:CollisionPolygon2D.set_disabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_disabled, 0|(gdextension.SizeBool<<4), &struct{ disabled bool }{disabled})
+	r_args := struct{ disabled bool }{disabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_disabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDisabled() bool { //gd:CollisionPolygon2D.is_disabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_disabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_disabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOneWayCollision(enabled bool) { //gd:CollisionPolygon2D.set_one_way_collision
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_one_way_collision, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_one_way_collision, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsOneWayCollisionEnabled() bool { //gd:CollisionPolygon2D.is_one_way_collision_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_one_way_collision_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_one_way_collision_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOneWayCollisionMargin(margin float64) { //gd:CollisionPolygon2D.set_one_way_collision_margin
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_one_way_collision_margin, 0|(gdextension.SizeFloat<<4), &struct{ margin float64 }{margin})
+	r_args := struct{ margin float64 }{margin}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_one_way_collision_margin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOneWayCollisionMargin() float64 { //gd:CollisionPolygon2D.get_one_way_collision_margin
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_one_way_collision_margin, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_one_way_collision_margin, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOneWayCollisionDirection(direction Vector2.XY) { //gd:CollisionPolygon2D.set_one_way_collision_direction
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_one_way_collision_direction, 0|(gdextension.SizeVector2<<4), &struct{ direction Vector2.XY }{direction})
+	r_args := struct{ direction Vector2.XY }{direction}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_one_way_collision_direction, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOneWayCollisionDirection() Vector2.XY { //gd:CollisionPolygon2D.get_one_way_collision_direction
-	var r_ret = noescape.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_one_way_collision_direction, gdextension.SizeVector2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2.XY](methods.get_one_way_collision_direction, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

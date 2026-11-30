@@ -33,9 +33,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -79,7 +80,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -88,7 +91,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -121,29 +124,29 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.ImmediateMesh
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	surface_begin         gdextension.MethodForClass `hash:"2794442543"`
-	surface_set_color     gdextension.MethodForClass `hash:"2920490490"`
-	surface_set_normal    gdextension.MethodForClass `hash:"3460891852"`
-	surface_set_tangent   gdextension.MethodForClass `hash:"3505987427"`
-	surface_set_uv        gdextension.MethodForClass `hash:"743155724"`
-	surface_set_uv2       gdextension.MethodForClass `hash:"743155724"`
-	surface_add_vertex    gdextension.MethodForClass `hash:"3460891852"`
-	surface_add_vertex_2d gdextension.MethodForClass `hash:"743155724"`
-	surface_end           gdextension.MethodForClass `hash:"3218959716"`
-	clear_surfaces        gdextension.MethodForClass `hash:"3218959716"`
+	surface_begin         gdunsafe.Method `hash:"2794442543"`
+	surface_set_color     gdunsafe.Method `hash:"2920490490"`
+	surface_set_normal    gdunsafe.Method `hash:"3460891852"`
+	surface_set_tangent   gdunsafe.Method `hash:"3505987427"`
+	surface_set_uv        gdunsafe.Method `hash:"743155724"`
+	surface_set_uv2       gdunsafe.Method `hash:"743155724"`
+	surface_add_vertex    gdunsafe.Method `hash:"3460891852"`
+	surface_add_vertex_2d gdunsafe.Method `hash:"743155724"`
+	surface_end           gdunsafe.Method `hash:"3218959716"`
+	clear_surfaces        gdunsafe.Method `hash:"3218959716"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("ImmediateMesh")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("ImmediateMesh")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -254,14 +257,14 @@ type class [1]gdclass.ImmediateMesh
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewImmediateMesh(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewImmediateMesh(obj[0])
 		return true
 	}
@@ -277,61 +280,71 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetImmediateMesh(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.ImmediateMesh{gdclass.NewImmediateMesh(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.ImmediateMesh{gdclass.NewImmediateMesh(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 
 func (self class) SurfaceBegin(primitive Mesh.PrimitiveType, material [1]gdclass.Material) { //gd:ImmediateMesh.surface_begin
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.surface_begin, 0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8), &struct {
+	r_args := struct {
 		primitive Mesh.PrimitiveType
-		material  gdextension.Object
-	}{primitive, gdextension.Object(gdreference.GetObject(gdclass.GetMaterial(material[0])[0]))})
+		material  gdunsafe.Object
+	}{primitive, gdreference.GetObject(gdclass.GetMaterial(material[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.surface_begin, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(material[0].Anchor())
 }
 func (self class) SurfaceSetColor(color Color.RGBA) { //gd:ImmediateMesh.surface_set_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.surface_set_color, 0|(gdextension.SizeColor<<4), &struct{ color Color.RGBA }{color})
+	r_args := struct{ color Color.RGBA }{color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.surface_set_color, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SurfaceSetNormal(normal Vector3.XYZ) { //gd:ImmediateMesh.surface_set_normal
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.surface_set_normal, 0|(gdextension.SizeVector3<<4), &struct{ normal Vector3.XYZ }{normal})
+	r_args := struct{ normal Vector3.XYZ }{normal}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.surface_set_normal, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SurfaceSetTangent(tangent Plane.NormalD) { //gd:ImmediateMesh.surface_set_tangent
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.surface_set_tangent, 0|(gdextension.SizePlane<<4), &struct{ tangent Plane.NormalD }{tangent})
+	r_args := struct{ tangent Plane.NormalD }{tangent}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.surface_set_tangent, gdunsafe.Shape(0|(gdunsafe.ShapePlane<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SurfaceSetUv(uv Vector2.XY) { //gd:ImmediateMesh.surface_set_uv
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.surface_set_uv, 0|(gdextension.SizeVector2<<4), &struct{ uv Vector2.XY }{uv})
+	r_args := struct{ uv Vector2.XY }{uv}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.surface_set_uv, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SurfaceSetUv2(uv2 Vector2.XY) { //gd:ImmediateMesh.surface_set_uv2
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.surface_set_uv2, 0|(gdextension.SizeVector2<<4), &struct{ uv2 Vector2.XY }{uv2})
+	r_args := struct{ uv2 Vector2.XY }{uv2}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.surface_set_uv2, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SurfaceAddVertex(vertex Vector3.XYZ) { //gd:ImmediateMesh.surface_add_vertex
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.surface_add_vertex, 0|(gdextension.SizeVector3<<4), &struct{ vertex Vector3.XYZ }{vertex})
+	r_args := struct{ vertex Vector3.XYZ }{vertex}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.surface_add_vertex, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SurfaceAddVertex2d(vertex Vector2.XY) { //gd:ImmediateMesh.surface_add_vertex_2d
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.surface_add_vertex_2d, 0|(gdextension.SizeVector2<<4), &struct{ vertex Vector2.XY }{vertex})
+	r_args := struct{ vertex Vector2.XY }{vertex}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.surface_add_vertex_2d, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SurfaceEnd() { //gd:ImmediateMesh.surface_end
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.surface_end, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.surface_end, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ClearSurfaces() { //gd:ImmediateMesh.clear_surfaces
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_surfaces, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_surfaces, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsImmediateMesh() Advanced             { return Advanced(o) }

@@ -16,9 +16,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -62,7 +63,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -72,7 +75,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -105,39 +108,39 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.FoldableContainer
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	fold                            gdextension.MethodForClass `hash:"3218959716"`
-	expand                          gdextension.MethodForClass `hash:"3218959716"`
-	set_folded                      gdextension.MethodForClass `hash:"2586408642"`
-	is_folded                       gdextension.MethodForClass `hash:"36873697"`
-	set_foldable_group              gdextension.MethodForClass `hash:"3001390597"`
-	get_foldable_group              gdextension.MethodForClass `hash:"66499518"`
-	set_title                       gdextension.MethodForClass `hash:"83702148"`
-	get_title                       gdextension.MethodForClass `hash:"201670096"`
-	set_title_alignment             gdextension.MethodForClass `hash:"2312603777"`
-	get_title_alignment             gdextension.MethodForClass `hash:"341400642"`
-	set_language                    gdextension.MethodForClass `hash:"83702148"`
-	get_language                    gdextension.MethodForClass `hash:"201670096"`
-	set_title_text_direction        gdextension.MethodForClass `hash:"119160795"`
-	get_title_text_direction        gdextension.MethodForClass `hash:"797257663"`
-	set_title_text_overrun_behavior gdextension.MethodForClass `hash:"1008890932"`
-	get_title_text_overrun_behavior gdextension.MethodForClass `hash:"3779142101"`
-	set_title_position              gdextension.MethodForClass `hash:"2276829442"`
-	get_title_position              gdextension.MethodForClass `hash:"3028840207"`
-	add_title_bar_control           gdextension.MethodForClass `hash:"1496901182"`
-	remove_title_bar_control        gdextension.MethodForClass `hash:"1496901182"`
+	fold                            gdunsafe.Method `hash:"3218959716"`
+	expand                          gdunsafe.Method `hash:"3218959716"`
+	set_folded                      gdunsafe.Method `hash:"2586408642"`
+	is_folded                       gdunsafe.Method `hash:"36873697"`
+	set_foldable_group              gdunsafe.Method `hash:"3001390597"`
+	get_foldable_group              gdunsafe.Method `hash:"66499518"`
+	set_title                       gdunsafe.Method `hash:"83702148"`
+	get_title                       gdunsafe.Method `hash:"201670096"`
+	set_title_alignment             gdunsafe.Method `hash:"2312603777"`
+	get_title_alignment             gdunsafe.Method `hash:"341400642"`
+	set_language                    gdunsafe.Method `hash:"83702148"`
+	get_language                    gdunsafe.Method `hash:"201670096"`
+	set_title_text_direction        gdunsafe.Method `hash:"119160795"`
+	get_title_text_direction        gdunsafe.Method `hash:"797257663"`
+	set_title_text_overrun_behavior gdunsafe.Method `hash:"1008890932"`
+	get_title_text_overrun_behavior gdunsafe.Method `hash:"3779142101"`
+	set_title_position              gdunsafe.Method `hash:"2276829442"`
+	get_title_position              gdunsafe.Method `hash:"3028840207"`
+	add_title_bar_control           gdunsafe.Method `hash:"1496901182"`
+	remove_title_bar_control        gdunsafe.Method `hash:"1496901182"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("FoldableContainer")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("FoldableContainer")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -197,14 +200,14 @@ type class [1]gdclass.FoldableContainer
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewFoldableContainer(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewFoldableContainer(obj[0])
 		return true
 	}
@@ -220,15 +223,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetFoldableContainer(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.FoldableContainer{gdclass.NewFoldableContainer(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.FoldableContainer{gdclass.NewFoldableContainer(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -325,103 +328,123 @@ func (self Instance) SetLanguage(value string) Instance { //gd:FoldableContainer
 }
 
 func (self class) Fold() { //gd:FoldableContainer.fold
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.fold, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.fold, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Expand() { //gd:FoldableContainer.expand
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.expand, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.expand, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetFolded(folded bool) { //gd:FoldableContainer.set_folded
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_folded, 0|(gdextension.SizeBool<<4), &struct{ folded bool }{folded})
+	r_args := struct{ folded bool }{folded}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_folded, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFolded() bool { //gd:FoldableContainer.is_folded
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_folded, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_folded, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFoldableGroup(button_group [1]gdclass.FoldableGroup) { //gd:FoldableContainer.set_foldable_group
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_foldable_group, 0|(gdextension.SizeObject<<4), &struct{ button_group gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetFoldableGroup(button_group[0])[0]))})
+	r_args := struct{ button_group gdunsafe.Object }{gdreference.GetObject(gdclass.GetFoldableGroup(button_group[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_foldable_group, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(button_group[0].Anchor())
 }
 func (self class) GetFoldableGroup() [1]gdclass.FoldableGroup { //gd:FoldableContainer.get_foldable_group
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_foldable_group, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_foldable_group, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.FoldableGroup{gdclass.NewFoldableGroup(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetTitle(text String.Readable) { //gd:FoldableContainer.set_title
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_title, 0|(gdextension.SizeString<<4), &struct{ text gdextension.String }{pointers.Get(gd.InternalString(text))})
+	r_args := struct{ text gdunsafe.String }{pointers.Get(gd.InternalString(text))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_title, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(text)
 }
 func (self class) GetTitle() String.Readable { //gd:FoldableContainer.get_title
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_title, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_title, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetTitleAlignment(alignment GUI.HorizontalAlignment) { //gd:FoldableContainer.set_title_alignment
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_title_alignment, 0|(gdextension.SizeInt<<4), &struct{ alignment GUI.HorizontalAlignment }{alignment})
+	r_args := struct{ alignment GUI.HorizontalAlignment }{alignment}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_title_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTitleAlignment() GUI.HorizontalAlignment { //gd:FoldableContainer.get_title_alignment
-	var r_ret = jumponly.Call[GUI.HorizontalAlignment](gd.ObjectChecked(self.AsObject()), methods.get_title_alignment, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[GUI.HorizontalAlignment](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_title_alignment, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLanguage(language String.Readable) { //gd:FoldableContainer.set_language
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_language, 0|(gdextension.SizeString<<4), &struct{ language gdextension.String }{pointers.Get(gd.InternalString(language))})
+	r_args := struct{ language gdunsafe.String }{pointers.Get(gd.InternalString(language))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_language, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(language)
 }
 func (self class) GetLanguage() String.Readable { //gd:FoldableContainer.get_language
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_language, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_language, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetTitleTextDirection(text_direction Control.TextDirection) { //gd:FoldableContainer.set_title_text_direction
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_title_text_direction, 0|(gdextension.SizeInt<<4), &struct{ text_direction Control.TextDirection }{text_direction})
+	r_args := struct{ text_direction Control.TextDirection }{text_direction}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_title_text_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTitleTextDirection() Control.TextDirection { //gd:FoldableContainer.get_title_text_direction
-	var r_ret = jumponly.Call[Control.TextDirection](gd.ObjectChecked(self.AsObject()), methods.get_title_text_direction, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Control.TextDirection](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_title_text_direction, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTitleTextOverrunBehavior(overrun_behavior TextServer.OverrunBehavior) { //gd:FoldableContainer.set_title_text_overrun_behavior
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_title_text_overrun_behavior, 0|(gdextension.SizeInt<<4), &struct{ overrun_behavior TextServer.OverrunBehavior }{overrun_behavior})
+	r_args := struct{ overrun_behavior TextServer.OverrunBehavior }{overrun_behavior}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_title_text_overrun_behavior, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTitleTextOverrunBehavior() TextServer.OverrunBehavior { //gd:FoldableContainer.get_title_text_overrun_behavior
-	var r_ret = jumponly.Call[TextServer.OverrunBehavior](gd.ObjectChecked(self.AsObject()), methods.get_title_text_overrun_behavior, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[TextServer.OverrunBehavior](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_title_text_overrun_behavior, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTitlePosition(title_position TitlePosition) { //gd:FoldableContainer.set_title_position
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_title_position, 0|(gdextension.SizeInt<<4), &struct{ title_position TitlePosition }{title_position})
+	r_args := struct{ title_position TitlePosition }{title_position}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_title_position, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTitlePosition() TitlePosition { //gd:FoldableContainer.get_title_position
-	var r_ret = jumponly.Call[TitlePosition](gd.ObjectChecked(self.AsObject()), methods.get_title_position, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[TitlePosition](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_title_position, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AddTitleBarControl(control [1]gdclass.Control) { //gd:FoldableContainer.add_title_bar_control
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_title_bar_control, 0|(gdextension.SizeObject<<4), &struct{ control gdextension.Object }{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(control[0])[0]))})
+	r_args := struct{ control gdunsafe.Object }{gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(control[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_title_bar_control, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(control[0].Anchor())
 }
 func (self class) RemoveTitleBarControl(control [1]gdclass.Control) { //gd:FoldableContainer.remove_title_bar_control
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_title_bar_control, 0|(gdextension.SizeObject<<4), &struct{ control gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetControl(control[0])[0]))})
+	r_args := struct{ control gdunsafe.Object }{gdreference.GetObject(gdclass.GetControl(control[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_title_bar_control, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(control[0].Anchor())
 }

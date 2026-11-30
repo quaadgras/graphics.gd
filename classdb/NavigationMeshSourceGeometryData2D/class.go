@@ -10,9 +10,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -52,7 +53,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -61,7 +64,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -94,35 +97,35 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.NavigationMeshSourceGeometryData2D
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	clear                        gdextension.MethodForClass `hash:"3218959716"`
-	has_data                     gdextension.MethodForClass `hash:"2240911060"`
-	set_traversable_outlines     gdextension.MethodForClass `hash:"381264803"`
-	get_traversable_outlines     gdextension.MethodForClass `hash:"3995934104"`
-	set_obstruction_outlines     gdextension.MethodForClass `hash:"381264803"`
-	get_obstruction_outlines     gdextension.MethodForClass `hash:"3995934104"`
-	append_traversable_outlines  gdextension.MethodForClass `hash:"381264803"`
-	append_obstruction_outlines  gdextension.MethodForClass `hash:"381264803"`
-	add_traversable_outline      gdextension.MethodForClass `hash:"1509147220"`
-	add_obstruction_outline      gdextension.MethodForClass `hash:"1509147220"`
-	merge                        gdextension.MethodForClass `hash:"742424872"`
-	add_projected_obstruction    gdextension.MethodForClass `hash:"3882407395"`
-	clear_projected_obstructions gdextension.MethodForClass `hash:"3218959716"`
-	set_projected_obstructions   gdextension.MethodForClass `hash:"381264803"`
-	get_projected_obstructions   gdextension.MethodForClass `hash:"3995934104"`
-	get_bounds                   gdextension.MethodForClass `hash:"3248174"`
+	clear                        gdunsafe.Method `hash:"3218959716"`
+	has_data                     gdunsafe.Method `hash:"2240911060"`
+	set_traversable_outlines     gdunsafe.Method `hash:"381264803"`
+	get_traversable_outlines     gdunsafe.Method `hash:"3995934104"`
+	set_obstruction_outlines     gdunsafe.Method `hash:"381264803"`
+	get_obstruction_outlines     gdunsafe.Method `hash:"3995934104"`
+	append_traversable_outlines  gdunsafe.Method `hash:"381264803"`
+	append_obstruction_outlines  gdunsafe.Method `hash:"381264803"`
+	add_traversable_outline      gdunsafe.Method `hash:"1509147220"`
+	add_obstruction_outline      gdunsafe.Method `hash:"1509147220"`
+	merge                        gdunsafe.Method `hash:"742424872"`
+	add_projected_obstruction    gdunsafe.Method `hash:"3882407395"`
+	clear_projected_obstructions gdunsafe.Method `hash:"3218959716"`
+	set_projected_obstructions   gdunsafe.Method `hash:"381264803"`
+	get_projected_obstructions   gdunsafe.Method `hash:"3995934104"`
+	get_bounds                   gdunsafe.Method `hash:"3248174"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("NavigationMeshSourceGeometryData2D")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("NavigationMeshSourceGeometryData2D")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -213,14 +216,14 @@ type class [1]gdclass.NavigationMeshSourceGeometryData2D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewNavigationMeshSourceGeometryData2D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewNavigationMeshSourceGeometryData2D(obj[0])
 		return true
 	}
@@ -236,15 +239,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetNavigationMeshSourceGeometryData2D(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.NavigationMeshSourceGeometryData2D{gdclass.NewNavigationMeshSourceGeometryData2D(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.NavigationMeshSourceGeometryData2D{gdclass.NewNavigationMeshSourceGeometryData2D(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -280,91 +283,107 @@ func (self Instance) SetProjectedObstructions(value []ProjectedObstruction2D) In
 }
 
 func (self class) Clear() { //gd:NavigationMeshSourceGeometryData2D.clear
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HasData() bool { //gd:NavigationMeshSourceGeometryData2D.has_data
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_data, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_data, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTraversableOutlines(traversable_outlines Array.Contains[Packed.Array[Vector2.XY]]) { //gd:NavigationMeshSourceGeometryData2D.set_traversable_outlines
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_traversable_outlines, 0|(gdextension.SizeArray<<4), &struct{ traversable_outlines gdextension.Array }{pointers.Get(gd.InternalArray(traversable_outlines))})
+	r_args := struct{ traversable_outlines gdunsafe.Array }{pointers.Get(gd.InternalArray(traversable_outlines))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_traversable_outlines, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(traversable_outlines)
 }
 func (self class) GetTraversableOutlines() Array.Contains[Packed.Array[Vector2.XY]] { //gd:NavigationMeshSourceGeometryData2D.get_traversable_outlines
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_traversable_outlines, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_traversable_outlines, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Packed.Array[Vector2.XY]](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetObstructionOutlines(obstruction_outlines Array.Contains[Packed.Array[Vector2.XY]]) { //gd:NavigationMeshSourceGeometryData2D.set_obstruction_outlines
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_obstruction_outlines, 0|(gdextension.SizeArray<<4), &struct{ obstruction_outlines gdextension.Array }{pointers.Get(gd.InternalArray(obstruction_outlines))})
+	r_args := struct{ obstruction_outlines gdunsafe.Array }{pointers.Get(gd.InternalArray(obstruction_outlines))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_obstruction_outlines, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(obstruction_outlines)
 }
 func (self class) GetObstructionOutlines() Array.Contains[Packed.Array[Vector2.XY]] { //gd:NavigationMeshSourceGeometryData2D.get_obstruction_outlines
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_obstruction_outlines, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_obstruction_outlines, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Packed.Array[Vector2.XY]](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) AppendTraversableOutlines(traversable_outlines Array.Contains[Packed.Array[Vector2.XY]]) { //gd:NavigationMeshSourceGeometryData2D.append_traversable_outlines
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.append_traversable_outlines, 0|(gdextension.SizeArray<<4), &struct{ traversable_outlines gdextension.Array }{pointers.Get(gd.InternalArray(traversable_outlines))})
+	r_args := struct{ traversable_outlines gdunsafe.Array }{pointers.Get(gd.InternalArray(traversable_outlines))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.append_traversable_outlines, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(traversable_outlines)
 }
 func (self class) AppendObstructionOutlines(obstruction_outlines Array.Contains[Packed.Array[Vector2.XY]]) { //gd:NavigationMeshSourceGeometryData2D.append_obstruction_outlines
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.append_obstruction_outlines, 0|(gdextension.SizeArray<<4), &struct{ obstruction_outlines gdextension.Array }{pointers.Get(gd.InternalArray(obstruction_outlines))})
+	r_args := struct{ obstruction_outlines gdunsafe.Array }{pointers.Get(gd.InternalArray(obstruction_outlines))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.append_obstruction_outlines, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(obstruction_outlines)
 }
 func (self class) AddTraversableOutline(shape_outline Packed.Array[Vector2.XY]) { //gd:NavigationMeshSourceGeometryData2D.add_traversable_outline
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_traversable_outline, 0|(gdextension.SizePackedArray<<4), &struct {
-		shape_outline gdextension.PackedArray[Vector2.XY]
-	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](shape_outline))})
+	r_args := struct {
+		shape_outline gdunsafe.PackedArray[Vector2.XY]
+	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](shape_outline))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_traversable_outline, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(shape_outline)
 }
 func (self class) AddObstructionOutline(shape_outline Packed.Array[Vector2.XY]) { //gd:NavigationMeshSourceGeometryData2D.add_obstruction_outline
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_obstruction_outline, 0|(gdextension.SizePackedArray<<4), &struct {
-		shape_outline gdextension.PackedArray[Vector2.XY]
-	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](shape_outline))})
+	r_args := struct {
+		shape_outline gdunsafe.PackedArray[Vector2.XY]
+	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](shape_outline))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_obstruction_outline, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(shape_outline)
 }
 func (self class) Merge(other_geometry [1]gdclass.NavigationMeshSourceGeometryData2D) { //gd:NavigationMeshSourceGeometryData2D.merge
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.merge, 0|(gdextension.SizeObject<<4), &struct{ other_geometry gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetNavigationMeshSourceGeometryData2D(other_geometry[0])[0]))})
+	r_args := struct{ other_geometry gdunsafe.Object }{gdreference.GetObject(gdclass.GetNavigationMeshSourceGeometryData2D(other_geometry[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.merge, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(other_geometry[0].Anchor())
 }
 func (self class) AddProjectedObstruction(vertices Packed.Array[Vector2.XY], carve bool) { //gd:NavigationMeshSourceGeometryData2D.add_projected_obstruction
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_projected_obstruction, 0|(gdextension.SizePackedArray<<4)|(gdextension.SizeBool<<8), &struct {
-		vertices gdextension.PackedArray[Vector2.XY]
+	r_args := struct {
+		vertices gdunsafe.PackedArray[Vector2.XY]
 		carve    bool
-	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](vertices)), carve})
+	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](vertices)), carve}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_projected_obstruction, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(vertices)
 }
 func (self class) ClearProjectedObstructions() { //gd:NavigationMeshSourceGeometryData2D.clear_projected_obstructions
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_projected_obstructions, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_projected_obstructions, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetProjectedObstructions(projected_obstructions Array.Any) { //gd:NavigationMeshSourceGeometryData2D.set_projected_obstructions
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_projected_obstructions, 0|(gdextension.SizeArray<<4), &struct{ projected_obstructions gdextension.Array }{pointers.Get(gd.InternalArray(projected_obstructions))})
+	r_args := struct{ projected_obstructions gdunsafe.Array }{pointers.Get(gd.InternalArray(projected_obstructions))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_projected_obstructions, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(projected_obstructions)
 }
 func (self class) GetProjectedObstructions() Array.Any { //gd:NavigationMeshSourceGeometryData2D.get_projected_obstructions
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_projected_obstructions, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_projected_obstructions, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetBounds() Rect2.PositionSize { //gd:NavigationMeshSourceGeometryData2D.get_bounds
-	var r_ret = noescape.Call[Rect2.PositionSize](gd.ObjectChecked(self.AsObject()), methods.get_bounds, gdextension.SizeRect2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Rect2.PositionSize](methods.get_bounds, gdunsafe.Shape(gdunsafe.ShapeRect2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

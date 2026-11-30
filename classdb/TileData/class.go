@@ -14,9 +14,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -61,7 +62,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -71,7 +74,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -104,73 +107,73 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.TileData
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_flip_h                           gdextension.MethodForClass `hash:"2586408642"`
-	get_flip_h                           gdextension.MethodForClass `hash:"36873697"`
-	set_flip_v                           gdextension.MethodForClass `hash:"2586408642"`
-	get_flip_v                           gdextension.MethodForClass `hash:"36873697"`
-	set_transpose                        gdextension.MethodForClass `hash:"2586408642"`
-	get_transpose                        gdextension.MethodForClass `hash:"36873697"`
-	set_material                         gdextension.MethodForClass `hash:"2757459619"`
-	get_material                         gdextension.MethodForClass `hash:"5934680"`
-	set_texture_origin                   gdextension.MethodForClass `hash:"1130785943"`
-	get_texture_origin                   gdextension.MethodForClass `hash:"3690982128"`
-	set_modulate                         gdextension.MethodForClass `hash:"2920490490"`
-	get_modulate                         gdextension.MethodForClass `hash:"3444240500"`
-	set_z_index                          gdextension.MethodForClass `hash:"1286410249"`
-	get_z_index                          gdextension.MethodForClass `hash:"3905245786"`
-	set_y_sort_origin                    gdextension.MethodForClass `hash:"1286410249"`
-	get_y_sort_origin                    gdextension.MethodForClass `hash:"3905245786"`
-	set_occluder_polygons_count          gdextension.MethodForClass `hash:"3937882851"`
-	get_occluder_polygons_count          gdextension.MethodForClass `hash:"923996154"`
-	add_occluder_polygon                 gdextension.MethodForClass `hash:"1286410249"`
-	remove_occluder_polygon              gdextension.MethodForClass `hash:"3937882851"`
-	set_occluder_polygon                 gdextension.MethodForClass `hash:"164249167"`
-	get_occluder_polygon                 gdextension.MethodForClass `hash:"971166743"`
-	set_occluder                         gdextension.MethodForClass `hash:"914399637"`
-	get_occluder                         gdextension.MethodForClass `hash:"2377324099"`
-	set_constant_linear_velocity         gdextension.MethodForClass `hash:"163021252"`
-	get_constant_linear_velocity         gdextension.MethodForClass `hash:"2299179447"`
-	set_constant_angular_velocity        gdextension.MethodForClass `hash:"1602489585"`
-	get_constant_angular_velocity        gdextension.MethodForClass `hash:"2339986948"`
-	set_collision_polygons_count         gdextension.MethodForClass `hash:"3937882851"`
-	get_collision_polygons_count         gdextension.MethodForClass `hash:"923996154"`
-	add_collision_polygon                gdextension.MethodForClass `hash:"1286410249"`
-	remove_collision_polygon             gdextension.MethodForClass `hash:"3937882851"`
-	set_collision_polygon_points         gdextension.MethodForClass `hash:"3230546541"`
-	get_collision_polygon_points         gdextension.MethodForClass `hash:"103942801"`
-	set_collision_polygon_one_way        gdextension.MethodForClass `hash:"1383440665"`
-	is_collision_polygon_one_way         gdextension.MethodForClass `hash:"2522259332"`
-	set_collision_polygon_one_way_margin gdextension.MethodForClass `hash:"3506521499"`
-	get_collision_polygon_one_way_margin gdextension.MethodForClass `hash:"3085491603"`
-	set_terrain_set                      gdextension.MethodForClass `hash:"1286410249"`
-	get_terrain_set                      gdextension.MethodForClass `hash:"3905245786"`
-	set_terrain                          gdextension.MethodForClass `hash:"1286410249"`
-	get_terrain                          gdextension.MethodForClass `hash:"3905245786"`
-	set_terrain_peering_bit              gdextension.MethodForClass `hash:"1084452308"`
-	get_terrain_peering_bit              gdextension.MethodForClass `hash:"3831796792"`
-	is_valid_terrain_peering_bit         gdextension.MethodForClass `hash:"845723972"`
-	set_navigation_polygon               gdextension.MethodForClass `hash:"2224691167"`
-	get_navigation_polygon               gdextension.MethodForClass `hash:"2907127272"`
-	set_probability                      gdextension.MethodForClass `hash:"373806689"`
-	get_probability                      gdextension.MethodForClass `hash:"1740695150"`
-	set_custom_data                      gdextension.MethodForClass `hash:"402577236"`
-	get_custom_data                      gdextension.MethodForClass `hash:"1868160156"`
-	has_custom_data                      gdextension.MethodForClass `hash:"3927539163"`
-	set_custom_data_by_layer_id          gdextension.MethodForClass `hash:"2152698145"`
-	get_custom_data_by_layer_id          gdextension.MethodForClass `hash:"4227898402"`
+	set_flip_h                           gdunsafe.Method `hash:"2586408642"`
+	get_flip_h                           gdunsafe.Method `hash:"36873697"`
+	set_flip_v                           gdunsafe.Method `hash:"2586408642"`
+	get_flip_v                           gdunsafe.Method `hash:"36873697"`
+	set_transpose                        gdunsafe.Method `hash:"2586408642"`
+	get_transpose                        gdunsafe.Method `hash:"36873697"`
+	set_material                         gdunsafe.Method `hash:"2757459619"`
+	get_material                         gdunsafe.Method `hash:"5934680"`
+	set_texture_origin                   gdunsafe.Method `hash:"1130785943"`
+	get_texture_origin                   gdunsafe.Method `hash:"3690982128"`
+	set_modulate                         gdunsafe.Method `hash:"2920490490"`
+	get_modulate                         gdunsafe.Method `hash:"3444240500"`
+	set_z_index                          gdunsafe.Method `hash:"1286410249"`
+	get_z_index                          gdunsafe.Method `hash:"3905245786"`
+	set_y_sort_origin                    gdunsafe.Method `hash:"1286410249"`
+	get_y_sort_origin                    gdunsafe.Method `hash:"3905245786"`
+	set_occluder_polygons_count          gdunsafe.Method `hash:"3937882851"`
+	get_occluder_polygons_count          gdunsafe.Method `hash:"923996154"`
+	add_occluder_polygon                 gdunsafe.Method `hash:"1286410249"`
+	remove_occluder_polygon              gdunsafe.Method `hash:"3937882851"`
+	set_occluder_polygon                 gdunsafe.Method `hash:"164249167"`
+	get_occluder_polygon                 gdunsafe.Method `hash:"971166743"`
+	set_occluder                         gdunsafe.Method `hash:"914399637"`
+	get_occluder                         gdunsafe.Method `hash:"2377324099"`
+	set_constant_linear_velocity         gdunsafe.Method `hash:"163021252"`
+	get_constant_linear_velocity         gdunsafe.Method `hash:"2299179447"`
+	set_constant_angular_velocity        gdunsafe.Method `hash:"1602489585"`
+	get_constant_angular_velocity        gdunsafe.Method `hash:"2339986948"`
+	set_collision_polygons_count         gdunsafe.Method `hash:"3937882851"`
+	get_collision_polygons_count         gdunsafe.Method `hash:"923996154"`
+	add_collision_polygon                gdunsafe.Method `hash:"1286410249"`
+	remove_collision_polygon             gdunsafe.Method `hash:"3937882851"`
+	set_collision_polygon_points         gdunsafe.Method `hash:"3230546541"`
+	get_collision_polygon_points         gdunsafe.Method `hash:"103942801"`
+	set_collision_polygon_one_way        gdunsafe.Method `hash:"1383440665"`
+	is_collision_polygon_one_way         gdunsafe.Method `hash:"2522259332"`
+	set_collision_polygon_one_way_margin gdunsafe.Method `hash:"3506521499"`
+	get_collision_polygon_one_way_margin gdunsafe.Method `hash:"3085491603"`
+	set_terrain_set                      gdunsafe.Method `hash:"1286410249"`
+	get_terrain_set                      gdunsafe.Method `hash:"3905245786"`
+	set_terrain                          gdunsafe.Method `hash:"1286410249"`
+	get_terrain                          gdunsafe.Method `hash:"3905245786"`
+	set_terrain_peering_bit              gdunsafe.Method `hash:"1084452308"`
+	get_terrain_peering_bit              gdunsafe.Method `hash:"3831796792"`
+	is_valid_terrain_peering_bit         gdunsafe.Method `hash:"845723972"`
+	set_navigation_polygon               gdunsafe.Method `hash:"2224691167"`
+	get_navigation_polygon               gdunsafe.Method `hash:"2907127272"`
+	set_probability                      gdunsafe.Method `hash:"373806689"`
+	get_probability                      gdunsafe.Method `hash:"1740695150"`
+	set_custom_data                      gdunsafe.Method `hash:"402577236"`
+	get_custom_data                      gdunsafe.Method `hash:"1868160156"`
+	has_custom_data                      gdunsafe.Method `hash:"3927539163"`
+	set_custom_data_by_layer_id          gdunsafe.Method `hash:"2152698145"`
+	get_custom_data_by_layer_id          gdunsafe.Method `hash:"4227898402"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("TileData")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("TileData")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -470,14 +473,14 @@ type class [1]gdclass.TileData
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewTileData(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewTileData(obj[0])
 		return true
 	}
@@ -493,15 +496,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetTileData(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.TileData{gdclass.NewTileData(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.TileData{gdclass.NewTileData(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -657,334 +660,386 @@ func (self Instance) SetProbability(value Float.X) Instance { //gd:TileData.prob
 }
 
 func (self class) SetFlipH(flip_h bool) { //gd:TileData.set_flip_h
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_flip_h, 0|(gdextension.SizeBool<<4), &struct{ flip_h bool }{flip_h})
+	r_args := struct{ flip_h bool }{flip_h}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flip_h, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFlipH() bool { //gd:TileData.get_flip_h
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_flip_h, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_flip_h, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFlipV(flip_v bool) { //gd:TileData.set_flip_v
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_flip_v, 0|(gdextension.SizeBool<<4), &struct{ flip_v bool }{flip_v})
+	r_args := struct{ flip_v bool }{flip_v}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flip_v, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFlipV() bool { //gd:TileData.get_flip_v
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_flip_v, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_flip_v, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTranspose(transpose bool) { //gd:TileData.set_transpose
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_transpose, 0|(gdextension.SizeBool<<4), &struct{ transpose bool }{transpose})
+	r_args := struct{ transpose bool }{transpose}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_transpose, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTranspose() bool { //gd:TileData.get_transpose
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_transpose, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_transpose, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMaterial(material [1]gdclass.Material) { //gd:TileData.set_material
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_material, 0|(gdextension.SizeObject<<4), &struct{ material gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetMaterial(material[0])[0]))})
+	r_args := struct{ material gdunsafe.Object }{gdreference.GetObject(gdclass.GetMaterial(material[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_material, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(material[0].Anchor())
 }
 func (self class) GetMaterial() [1]gdclass.Material { //gd:TileData.get_material
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_material, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_material, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Material{gdclass.NewMaterial(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetTextureOrigin(texture_origin Vector2i.XY) { //gd:TileData.set_texture_origin
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_texture_origin, 0|(gdextension.SizeVector2i<<4), &struct{ texture_origin Vector2i.XY }{texture_origin})
+	r_args := struct{ texture_origin Vector2i.XY }{texture_origin}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_origin, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureOrigin() Vector2i.XY { //gd:TileData.get_texture_origin
-	var r_ret = jumponly.Call[Vector2i.XY](gd.ObjectChecked(self.AsObject()), methods.get_texture_origin, gdextension.SizeVector2i, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector2i.XY](gd.ObjectChecked(self.AsObject()), methods.get_texture_origin, gdunsafe.Shape(gdunsafe.ShapeVector2i), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetModulate(modulate Color.RGBA) { //gd:TileData.set_modulate
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_modulate, 0|(gdextension.SizeColor<<4), &struct{ modulate Color.RGBA }{modulate})
+	r_args := struct{ modulate Color.RGBA }{modulate}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_modulate, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetModulate() Color.RGBA { //gd:TileData.get_modulate
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_modulate, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_modulate, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetZIndex(z_index int64) { //gd:TileData.set_z_index
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_z_index, 0|(gdextension.SizeInt<<4), &struct{ z_index int64 }{z_index})
+	r_args := struct{ z_index int64 }{z_index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_z_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetZIndex() int64 { //gd:TileData.get_z_index
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_z_index, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_z_index, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetYSortOrigin(y_sort_origin int64) { //gd:TileData.set_y_sort_origin
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_y_sort_origin, 0|(gdextension.SizeInt<<4), &struct{ y_sort_origin int64 }{y_sort_origin})
+	r_args := struct{ y_sort_origin int64 }{y_sort_origin}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_y_sort_origin, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetYSortOrigin() int64 { //gd:TileData.get_y_sort_origin
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_y_sort_origin, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_y_sort_origin, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOccluderPolygonsCount(layer_id int64, polygons_count int64) { //gd:TileData.set_occluder_polygons_count
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_occluder_polygons_count, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		layer_id       int64
 		polygons_count int64
-	}{layer_id, polygons_count})
+	}{layer_id, polygons_count}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_occluder_polygons_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOccluderPolygonsCount(layer_id int64) int64 { //gd:TileData.get_occluder_polygons_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_occluder_polygons_count, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ layer_id int64 }{layer_id})
+	r_args := struct{ layer_id int64 }{layer_id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_occluder_polygons_count, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AddOccluderPolygon(layer_id int64) { //gd:TileData.add_occluder_polygon
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_occluder_polygon, 0|(gdextension.SizeInt<<4), &struct{ layer_id int64 }{layer_id})
+	r_args := struct{ layer_id int64 }{layer_id}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_occluder_polygon, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveOccluderPolygon(layer_id int64, polygon_index int64) { //gd:TileData.remove_occluder_polygon
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_occluder_polygon, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		layer_id      int64
 		polygon_index int64
-	}{layer_id, polygon_index})
+	}{layer_id, polygon_index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_occluder_polygon, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetOccluderPolygon(layer_id int64, polygon_index int64, polygon [1]gdclass.OccluderPolygon2D) { //gd:TileData.set_occluder_polygon
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_occluder_polygon, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeObject<<12), &struct {
+	r_args := struct {
 		layer_id      int64
 		polygon_index int64
-		polygon       gdextension.Object
-	}{layer_id, polygon_index, gdextension.Object(gdreference.GetObject(gdclass.GetOccluderPolygon2D(polygon[0])[0]))})
+		polygon       gdunsafe.Object
+	}{layer_id, polygon_index, gdreference.GetObject(gdclass.GetOccluderPolygon2D(polygon[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_occluder_polygon, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeObject<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(polygon[0].Anchor())
 }
 func (self class) GetOccluderPolygon(layer_id int64, polygon_index int64, flip_h bool, flip_v bool, transpose bool) [1]gdclass.OccluderPolygon2D { //gd:TileData.get_occluder_polygon
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_occluder_polygon, gdextension.SizeObject|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeBool<<20), &struct {
+	r_args := struct {
 		layer_id      int64
 		polygon_index int64
 		flip_h        bool
 		flip_v        bool
 		transpose     bool
-	}{layer_id, polygon_index, flip_h, flip_v, transpose})
+	}{layer_id, polygon_index, flip_h, flip_v, transpose}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_occluder_polygon, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeBool<<16)|(gdunsafe.ShapeBool<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.OccluderPolygon2D{gdclass.NewOccluderPolygon2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetConstantLinearVelocity(layer_id int64, velocity Vector2.XY) { //gd:TileData.set_constant_linear_velocity
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_constant_linear_velocity, 0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2<<8), &struct {
+	r_args := struct {
 		layer_id int64
 		velocity Vector2.XY
-	}{layer_id, velocity})
+	}{layer_id, velocity}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_constant_linear_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetConstantLinearVelocity(layer_id int64) Vector2.XY { //gd:TileData.get_constant_linear_velocity
-	var r_ret = noescape.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_constant_linear_velocity, gdextension.SizeVector2|(gdextension.SizeInt<<4), &struct{ layer_id int64 }{layer_id})
+	r_args := struct{ layer_id int64 }{layer_id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2.XY](methods.get_constant_linear_velocity, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetConstantAngularVelocity(layer_id int64, velocity float64) { //gd:TileData.set_constant_angular_velocity
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_constant_angular_velocity, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		layer_id int64
 		velocity float64
-	}{layer_id, velocity})
+	}{layer_id, velocity}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_constant_angular_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetConstantAngularVelocity(layer_id int64) float64 { //gd:TileData.get_constant_angular_velocity
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_constant_angular_velocity, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ layer_id int64 }{layer_id})
+	r_args := struct{ layer_id int64 }{layer_id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_constant_angular_velocity, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCollisionPolygonsCount(layer_id int64, polygons_count int64) { //gd:TileData.set_collision_polygons_count
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_collision_polygons_count, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		layer_id       int64
 		polygons_count int64
-	}{layer_id, polygons_count})
+	}{layer_id, polygons_count}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_polygons_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionPolygonsCount(layer_id int64) int64 { //gd:TileData.get_collision_polygons_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_collision_polygons_count, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ layer_id int64 }{layer_id})
+	r_args := struct{ layer_id int64 }{layer_id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_collision_polygons_count, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AddCollisionPolygon(layer_id int64) { //gd:TileData.add_collision_polygon
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_collision_polygon, 0|(gdextension.SizeInt<<4), &struct{ layer_id int64 }{layer_id})
+	r_args := struct{ layer_id int64 }{layer_id}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_collision_polygon, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveCollisionPolygon(layer_id int64, polygon_index int64) { //gd:TileData.remove_collision_polygon
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_collision_polygon, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		layer_id      int64
 		polygon_index int64
-	}{layer_id, polygon_index})
+	}{layer_id, polygon_index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_collision_polygon, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetCollisionPolygonPoints(layer_id int64, polygon_index int64, polygon Packed.Array[Vector2.XY]) { //gd:TileData.set_collision_polygon_points
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_collision_polygon_points, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizePackedArray<<12), &struct {
+	r_args := struct {
 		layer_id      int64
 		polygon_index int64
-		polygon       gdextension.PackedArray[Vector2.XY]
-	}{layer_id, polygon_index, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](polygon))})
+		polygon       gdunsafe.PackedArray[Vector2.XY]
+	}{layer_id, polygon_index, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](polygon))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_polygon_points, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapePackedArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(polygon)
 }
 func (self class) GetCollisionPolygonPoints(layer_id int64, polygon_index int64) Packed.Array[Vector2.XY] { //gd:TileData.get_collision_polygon_points
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_collision_polygon_points, gdextension.SizePackedArray|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		layer_id      int64
 		polygon_index int64
-	}{layer_id, polygon_index})
+	}{layer_id, polygon_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[Vector2.XY]](methods.get_collision_polygon_points, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
 	return ret
 }
 func (self class) SetCollisionPolygonOneWay(layer_id int64, polygon_index int64, one_way bool) { //gd:TileData.set_collision_polygon_one_way
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_collision_polygon_one_way, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		layer_id      int64
 		polygon_index int64
 		one_way       bool
-	}{layer_id, polygon_index, one_way})
+	}{layer_id, polygon_index, one_way}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_polygon_one_way, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCollisionPolygonOneWay(layer_id int64, polygon_index int64) bool { //gd:TileData.is_collision_polygon_one_way
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_collision_polygon_one_way, gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		layer_id      int64
 		polygon_index int64
-	}{layer_id, polygon_index})
+	}{layer_id, polygon_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_collision_polygon_one_way, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCollisionPolygonOneWayMargin(layer_id int64, polygon_index int64, one_way_margin float64) { //gd:TileData.set_collision_polygon_one_way_margin
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_collision_polygon_one_way_margin, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12), &struct {
+	r_args := struct {
 		layer_id       int64
 		polygon_index  int64
 		one_way_margin float64
-	}{layer_id, polygon_index, one_way_margin})
+	}{layer_id, polygon_index, one_way_margin}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_polygon_one_way_margin, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionPolygonOneWayMargin(layer_id int64, polygon_index int64) float64 { //gd:TileData.get_collision_polygon_one_way_margin
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_collision_polygon_one_way_margin, gdextension.SizeFloat|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		layer_id      int64
 		polygon_index int64
-	}{layer_id, polygon_index})
+	}{layer_id, polygon_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_collision_polygon_one_way_margin, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTerrainSet(terrain_set int64) { //gd:TileData.set_terrain_set
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_terrain_set, 0|(gdextension.SizeInt<<4), &struct{ terrain_set int64 }{terrain_set})
+	r_args := struct{ terrain_set int64 }{terrain_set}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_terrain_set, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTerrainSet() int64 { //gd:TileData.get_terrain_set
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_terrain_set, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_terrain_set, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTerrain(terrain int64) { //gd:TileData.set_terrain
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_terrain, 0|(gdextension.SizeInt<<4), &struct{ terrain int64 }{terrain})
+	r_args := struct{ terrain int64 }{terrain}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_terrain, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTerrain() int64 { //gd:TileData.get_terrain
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_terrain, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_terrain, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTerrainPeeringBit(peering_bit TileSet.CellNeighbor, terrain int64) { //gd:TileData.set_terrain_peering_bit
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_terrain_peering_bit, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		peering_bit TileSet.CellNeighbor
 		terrain     int64
-	}{peering_bit, terrain})
+	}{peering_bit, terrain}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_terrain_peering_bit, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTerrainPeeringBit(peering_bit TileSet.CellNeighbor) int64 { //gd:TileData.get_terrain_peering_bit
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_terrain_peering_bit, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ peering_bit TileSet.CellNeighbor }{peering_bit})
+	r_args := struct{ peering_bit TileSet.CellNeighbor }{peering_bit}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_terrain_peering_bit, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsValidTerrainPeeringBit(peering_bit TileSet.CellNeighbor) bool { //gd:TileData.is_valid_terrain_peering_bit
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_valid_terrain_peering_bit, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ peering_bit TileSet.CellNeighbor }{peering_bit})
+	r_args := struct{ peering_bit TileSet.CellNeighbor }{peering_bit}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_valid_terrain_peering_bit, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetNavigationPolygon(layer_id int64, navigation_polygon [1]gdclass.NavigationPolygon) { //gd:TileData.set_navigation_polygon
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_navigation_polygon, 0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8), &struct {
+	r_args := struct {
 		layer_id           int64
-		navigation_polygon gdextension.Object
-	}{layer_id, gdextension.Object(gdreference.GetObject(gdclass.GetNavigationPolygon(navigation_polygon[0])[0]))})
+		navigation_polygon gdunsafe.Object
+	}{layer_id, gdreference.GetObject(gdclass.GetNavigationPolygon(navigation_polygon[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_navigation_polygon, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(navigation_polygon[0].Anchor())
 }
 func (self class) GetNavigationPolygon(layer_id int64, flip_h bool, flip_v bool, transpose bool) [1]gdclass.NavigationPolygon { //gd:TileData.get_navigation_polygon
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_navigation_polygon, gdextension.SizeObject|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeBool<<16), &struct {
+	r_args := struct {
 		layer_id  int64
 		flip_h    bool
 		flip_v    bool
 		transpose bool
-	}{layer_id, flip_h, flip_v, transpose})
+	}{layer_id, flip_h, flip_v, transpose}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_navigation_polygon, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.NavigationPolygon{gdclass.NewNavigationPolygon(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetProbability(probability float64) { //gd:TileData.set_probability
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_probability, 0|(gdextension.SizeFloat<<4), &struct{ probability float64 }{probability})
+	r_args := struct{ probability float64 }{probability}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_probability, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetProbability() float64 { //gd:TileData.get_probability
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_probability, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_probability, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCustomData(layer_name String.Readable, value variant.Any) { //gd:TileData.set_custom_data
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_custom_data, 0|(gdextension.SizeString<<4)|(gdextension.SizeVariant<<8), &struct {
-		layer_name gdextension.String
-		value      gdextension.Variant
-	}{pointers.Get(gd.InternalString(layer_name)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))})
+	r_args := struct {
+		layer_name gdunsafe.String
+		value      gdunsafe.Variant
+	}{pointers.Get(gd.InternalString(layer_name)), pointers.Get(gd.InternalVariant(value))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_custom_data, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(layer_name)
 	runtime.KeepAlive(value)
 }
 func (self class) GetCustomData(layer_name String.Readable) variant.Any { //gd:TileData.get_custom_data
-	var r_ret = noescape.Call[gdextension.Variant](gd.ObjectChecked(self.AsObject()), methods.get_custom_data, gdextension.SizeVariant|(gdextension.SizeString<<4), &struct{ layer_name gdextension.String }{pointers.Get(gd.InternalString(layer_name))})
+	r_args := struct{ layer_name gdunsafe.String }{pointers.Get(gd.InternalString(layer_name))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Variant](methods.get_custom_data, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(layer_name)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) HasCustomData(layer_name String.Readable) bool { //gd:TileData.has_custom_data
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_custom_data, gdextension.SizeBool|(gdextension.SizeString<<4), &struct{ layer_name gdextension.String }{pointers.Get(gd.InternalString(layer_name))})
+	r_args := struct{ layer_name gdunsafe.String }{pointers.Get(gd.InternalString(layer_name))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_custom_data, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(layer_name)
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCustomDataByLayerId(layer_id int64, value variant.Any) { //gd:TileData.set_custom_data_by_layer_id
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_custom_data_by_layer_id, 0|(gdextension.SizeInt<<4)|(gdextension.SizeVariant<<8), &struct {
+	r_args := struct {
 		layer_id int64
-		value    gdextension.Variant
-	}{layer_id, gdextension.Variant(pointers.Get(gd.InternalVariant(value)))})
+		value    gdunsafe.Variant
+	}{layer_id, pointers.Get(gd.InternalVariant(value))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_custom_data_by_layer_id, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(value)
 }
 func (self class) GetCustomDataByLayerId(layer_id int64) variant.Any { //gd:TileData.get_custom_data_by_layer_id
-	var r_ret = noescape.Call[gdextension.Variant](gd.ObjectChecked(self.AsObject()), methods.get_custom_data_by_layer_id, gdextension.SizeVariant|(gdextension.SizeInt<<4), &struct{ layer_id int64 }{layer_id})
+	r_args := struct{ layer_id int64 }{layer_id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Variant](methods.get_custom_data_by_layer_id, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret

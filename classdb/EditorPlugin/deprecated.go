@@ -6,9 +6,9 @@ package EditorPlugin
 
 import "runtime"
 import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/classdb/Button"
@@ -145,11 +145,12 @@ func (self Instance) GetEditorInterface() EditorInterface.Instance { //gd:Editor
 //
 // [AddDock]: https://pkg.go.dev/graphics.gd/classdb/EditorPlugin#Instance.AddDock
 func (self class) AddControlToDock(slot DockSlot, control [1]gdclass.Control, shortcut [1]gdclass.Shortcut) { //gd:EditorPlugin.add_control_to_dock
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_control_to_dock, 0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeObject<<12), &struct {
+	r_args := struct {
 		slot     DockSlot
-		control  gdextension.Object
-		shortcut gdextension.Object
-	}{slot, gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(control[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetShortcut(shortcut[0])[0]))})
+		control  gdunsafe.Object
+		shortcut gdunsafe.Object
+	}{slot, gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(control[0])[0]), gdreference.GetObject(gdclass.GetShortcut(shortcut[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_control_to_dock, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeObject<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(control[0].Anchor())
 	runtime.KeepAlive(shortcut[0].Anchor())
@@ -159,7 +160,8 @@ func (self class) AddControlToDock(slot DockSlot, control [1]gdclass.Control, sh
 //
 // [RemoveDock]: https://pkg.go.dev/graphics.gd/classdb/EditorPlugin#Instance.RemoveDock
 func (self class) RemoveControlFromDocks(control [1]gdclass.Control) { //gd:EditorPlugin.remove_control_from_docks
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_control_from_docks, 0|(gdextension.SizeObject<<4), &struct{ control gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetControl(control[0])[0]))})
+	r_args := struct{ control gdunsafe.Object }{gdreference.GetObject(gdclass.GetControl(control[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_control_from_docks, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(control[0].Anchor())
 }
@@ -168,10 +170,11 @@ func (self class) RemoveControlFromDocks(control [1]gdclass.Control) { //gd:Edit
 //
 // [EditorDock.DockIcon]: https://pkg.go.dev/graphics.gd/classdb/EditorDock#Instance.DockIcon
 func (self class) SetDockTabIcon(control [1]gdclass.Control, icon [1]gdclass.Texture2D) { //gd:EditorPlugin.set_dock_tab_icon
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_dock_tab_icon, 0|(gdextension.SizeObject<<4)|(gdextension.SizeObject<<8), &struct {
-		control gdextension.Object
-		icon    gdextension.Object
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetControl(control[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]))})
+	r_args := struct {
+		control gdunsafe.Object
+		icon    gdunsafe.Object
+	}{gdreference.GetObject(gdclass.GetControl(control[0])[0]), gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_dock_tab_icon, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(control[0].Anchor())
 	runtime.KeepAlive(icon[0].Anchor())
@@ -182,11 +185,12 @@ func (self class) SetDockTabIcon(control [1]gdclass.Control, icon [1]gdclass.Tex
 // [AddDock]: https://pkg.go.dev/graphics.gd/classdb/EditorPlugin#Instance.AddDock
 // [EditorDock.DefaultSlot]: https://pkg.go.dev/graphics.gd/classdb/EditorDock#Instance.DefaultSlot
 func (self class) AddControlToBottomPanel(control [1]gdclass.Control, title String.Readable, shortcut [1]gdclass.Shortcut) [1]gdclass.Button { //gd:EditorPlugin.add_control_to_bottom_panel
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.add_control_to_bottom_panel, gdextension.SizeObject|(gdextension.SizeObject<<4)|(gdextension.SizeString<<8)|(gdextension.SizeObject<<12), &struct {
-		control  gdextension.Object
-		title    gdextension.String
-		shortcut gdextension.Object
-	}{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(control[0])[0])), pointers.Get(gd.InternalString(title)), gdextension.Object(gdreference.GetObject(gdclass.GetShortcut(shortcut[0])[0]))})
+	r_args := struct {
+		control  gdunsafe.Object
+		title    gdunsafe.String
+		shortcut gdunsafe.Object
+	}{gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(control[0])[0]), pointers.Get(gd.InternalString(title)), gdreference.GetObject(gdclass.GetShortcut(shortcut[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.add_control_to_bottom_panel, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeObject<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(control[0].Anchor())
 	runtime.KeepAlive(title)
@@ -199,7 +203,8 @@ func (self class) AddControlToBottomPanel(control [1]gdclass.Control, title Stri
 //
 // [RemoveDock]: https://pkg.go.dev/graphics.gd/classdb/EditorPlugin#Instance.RemoveDock
 func (self class) RemoveControlFromBottomPanel(control [1]gdclass.Control) { //gd:EditorPlugin.remove_control_from_bottom_panel
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_control_from_bottom_panel, 0|(gdextension.SizeObject<<4), &struct{ control gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetControl(control[0])[0]))})
+	r_args := struct{ control gdunsafe.Object }{gdreference.GetObject(gdclass.GetControl(control[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_control_from_bottom_panel, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(control[0].Anchor())
 }
@@ -208,7 +213,8 @@ func (self class) RemoveControlFromBottomPanel(control [1]gdclass.Control) { //g
 //
 // [EditorInterface]: https://pkg.go.dev/graphics.gd/classdb/EditorInterface
 func (self class) GetEditorInterface() [1]gdclass.EditorInterface { //gd:EditorPlugin.get_editor_interface
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_editor_interface, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_editor_interface, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.EditorInterface{gdclass.NewEditorInterface(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
 	return ret

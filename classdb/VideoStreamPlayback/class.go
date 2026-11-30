@@ -12,9 +12,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -53,7 +54,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -62,7 +65,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -97,20 +100,20 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.VideoStreamPlayback
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	mix_audio gdextension.MethodForClass `hash:"93876830"`
+	mix_audio gdunsafe.Method `hash:"93876830"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("VideoStreamPlayback")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("VideoStreamPlayback")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -234,7 +237,7 @@ Stops playback. May be called multiple times before [Play], or in response to [V
 [VideoStreamPlayer.Stop]: https://pkg.go.dev/graphics.gd/classdb/VideoStreamPlayer#Instance.Stop
 */
 func (Instance) _stop(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -249,7 +252,7 @@ Called in response to [VideoStreamPlayer.Autoplay] or [VideoStreamPlayer.Play]. 
 [VideoStreamPlayer.Play]: https://pkg.go.dev/graphics.gd/classdb/VideoStreamPlayer#Instance.Play
 */
 func (Instance) _play(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -262,7 +265,7 @@ Returns the playback state, as determined by calls to [Play] and [Stop].
 [Stop]: https://pkg.go.dev/graphics.gd/classdb/VideoStreamPlayback#Interface
 */
 func (Instance) _is_playing(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
@@ -276,7 +279,7 @@ Set the paused status of video playback. [IsPaused] must return 'paused'. Called
 [VideoStreamPlayer.Paused]: https://pkg.go.dev/graphics.gd/classdb/VideoStreamPlayer#Instance.Paused
 */
 func (Instance) _set_paused(impl func(ptr gdclass.Receiver, paused bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var paused = gd.UnsafeGet[bool](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, paused)
@@ -289,7 +292,7 @@ Returns the paused status, as set by [SetPaused].
 [SetPaused]: https://pkg.go.dev/graphics.gd/classdb/VideoStreamPlayback#Interface
 */
 func (Instance) _is_paused(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
@@ -300,7 +303,7 @@ func (Instance) _is_paused(impl func(ptr gdclass.Receiver) bool) (cb gd.Extensio
 Returns the video duration in seconds, if known, or 0 if unknown.
 */
 func (Instance) _get_length(impl func(ptr gdclass.Receiver) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, float64(ret))
@@ -313,7 +316,7 @@ Return the current playback timestamp. Called in response to the [VideoStreamPla
 [VideoStreamPlayer.StreamPosition]: https://pkg.go.dev/graphics.gd/classdb/VideoStreamPlayer#Instance.StreamPosition
 */
 func (Instance) _get_playback_position(impl func(ptr gdclass.Receiver) Float.X) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, float64(ret))
@@ -326,7 +329,7 @@ Seeks to 'time' seconds. Called in response to the [VideoStreamPlayer.StreamPosi
 [VideoStreamPlayer.StreamPosition]: https://pkg.go.dev/graphics.gd/classdb/VideoStreamPlayer#Instance.StreamPosition
 */
 func (Instance) _seek(impl func(ptr gdclass.Receiver, time Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var time = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, Float.X(time))
@@ -339,7 +342,7 @@ Select the audio track 'idx'. Called when playback starts, and in response to th
 [VideoStreamPlayer.AudioTrack]: https://pkg.go.dev/graphics.gd/classdb/VideoStreamPlayer#Instance.AudioTrack
 */
 func (Instance) _set_audio_track(impl func(ptr gdclass.Receiver, idx int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, int(idx))
@@ -352,15 +355,10 @@ Allocates a [Texture2D] in which decoded video frames will be drawn.
 [Texture2D]: https://pkg.go.dev/graphics.gd/classdb/Texture2D
 */
 func (Instance) _get_texture(impl func(ptr gdclass.Receiver) Texture2D.Instance) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := gdreference.EndObject(gdclass.GetTexture2D(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetTexture2D(ret[0])[0]))
 	}
 }
 
@@ -371,7 +369,7 @@ Ticks video playback for 'delta' seconds. Called every frame as long as both [Is
 [IsPlaying]: https://pkg.go.dev/graphics.gd/classdb/VideoStreamPlayback#Interface
 */
 func (Instance) _update(impl func(ptr gdclass.Receiver, delta Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var delta = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, Float.X(delta))
@@ -382,7 +380,7 @@ func (Instance) _update(impl func(ptr gdclass.Receiver, delta Float.X)) (cb gd.E
 Returns the number of audio channels.
 */
 func (Instance) _get_channels(impl func(ptr gdclass.Receiver) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, int64(ret))
@@ -393,7 +391,7 @@ func (Instance) _get_channels(impl func(ptr gdclass.Receiver) int) (cb gd.Extens
 Returns the audio sample rate used for mixing.
 */
 func (Instance) _get_mix_rate(impl func(ptr gdclass.Receiver) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, int64(ret))
@@ -424,14 +422,14 @@ type class [1]gdclass.VideoStreamPlayback
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewVideoStreamPlayback(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewVideoStreamPlayback(obj[0])
 		return true
 	}
@@ -447,107 +445,102 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetVideoStreamPlayback(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.VideoStreamPlayback{gdclass.NewVideoStreamPlayback(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.VideoStreamPlayback{gdclass.NewVideoStreamPlayback(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 func (class) _stop(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _play(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _is_playing(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _set_paused(impl func(ptr gdclass.Receiver, paused bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var paused = gd.UnsafeGet[bool](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, paused)
 	}
 }
 func (class) _is_paused(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_length(impl func(ptr gdclass.Receiver) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_playback_position(impl func(ptr gdclass.Receiver) float64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _seek(impl func(ptr gdclass.Receiver, time float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var time = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, time)
 	}
 }
 func (class) _set_audio_track(impl func(ptr gdclass.Receiver, idx int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, idx)
 	}
 }
 func (class) _get_texture(impl func(ptr gdclass.Receiver) [1]gdclass.Texture2D) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := gdreference.EndObject(gdclass.GetTexture2D(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetTexture2D(ret[0])[0]))
 	}
 }
 func (class) _update(impl func(ptr gdclass.Receiver, delta float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var delta = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, delta)
 	}
 }
 func (class) _get_channels(impl func(ptr gdclass.Receiver) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_mix_rate(impl func(ptr gdclass.Receiver) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
@@ -555,11 +548,12 @@ func (class) _get_mix_rate(impl func(ptr gdclass.Receiver) int64) (cb gd.Extensi
 }
 
 func (self class) MixAudio(num_frames int64, buffer Packed.Array[float32], offset int64) int64 { //gd:VideoStreamPlayback.mix_audio
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.mix_audio, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		num_frames int64
-		buffer     gdextension.PackedArray[float32]
+		buffer     gdunsafe.PackedArray[float32]
 		offset     int64
-	}{num_frames, pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](buffer)), offset})
+	}{num_frames, pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](buffer)), offset}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.mix_audio, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(buffer)
 	var ret = r_ret

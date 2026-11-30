@@ -21,9 +21,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -66,7 +67,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -76,7 +79,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -109,105 +112,105 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.NavigationAgent3D
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	get_rid                           gdextension.MethodForClass `hash:"2944877500"`
-	set_avoidance_enabled             gdextension.MethodForClass `hash:"2586408642"`
-	get_avoidance_enabled             gdextension.MethodForClass `hash:"36873697"`
-	set_path_desired_distance         gdextension.MethodForClass `hash:"373806689"`
-	get_path_desired_distance         gdextension.MethodForClass `hash:"1740695150"`
-	set_target_desired_distance       gdextension.MethodForClass `hash:"373806689"`
-	get_target_desired_distance       gdextension.MethodForClass `hash:"1740695150"`
-	set_radius                        gdextension.MethodForClass `hash:"373806689"`
-	get_radius                        gdextension.MethodForClass `hash:"1740695150"`
-	set_height                        gdextension.MethodForClass `hash:"373806689"`
-	get_height                        gdextension.MethodForClass `hash:"1740695150"`
-	set_path_height_offset            gdextension.MethodForClass `hash:"373806689"`
-	get_path_height_offset            gdextension.MethodForClass `hash:"1740695150"`
-	set_use_3d_avoidance              gdextension.MethodForClass `hash:"2586408642"`
-	get_use_3d_avoidance              gdextension.MethodForClass `hash:"36873697"`
-	set_keep_y_velocity               gdextension.MethodForClass `hash:"2586408642"`
-	get_keep_y_velocity               gdextension.MethodForClass `hash:"36873697"`
-	set_neighbor_distance             gdextension.MethodForClass `hash:"373806689"`
-	get_neighbor_distance             gdextension.MethodForClass `hash:"1740695150"`
-	set_max_neighbors                 gdextension.MethodForClass `hash:"1286410249"`
-	get_max_neighbors                 gdextension.MethodForClass `hash:"3905245786"`
-	set_time_horizon_agents           gdextension.MethodForClass `hash:"373806689"`
-	get_time_horizon_agents           gdextension.MethodForClass `hash:"1740695150"`
-	set_time_horizon_obstacles        gdextension.MethodForClass `hash:"373806689"`
-	get_time_horizon_obstacles        gdextension.MethodForClass `hash:"1740695150"`
-	set_max_speed                     gdextension.MethodForClass `hash:"373806689"`
-	get_max_speed                     gdextension.MethodForClass `hash:"1740695150"`
-	set_path_max_distance             gdextension.MethodForClass `hash:"373806689"`
-	get_path_max_distance             gdextension.MethodForClass `hash:"191475506"`
-	set_navigation_layers             gdextension.MethodForClass `hash:"1286410249"`
-	get_navigation_layers             gdextension.MethodForClass `hash:"3905245786"`
-	set_navigation_layer_value        gdextension.MethodForClass `hash:"300928843"`
-	get_navigation_layer_value        gdextension.MethodForClass `hash:"1116898809"`
-	set_pathfinding_algorithm         gdextension.MethodForClass `hash:"394560454"`
-	get_pathfinding_algorithm         gdextension.MethodForClass `hash:"3398491350"`
-	set_path_postprocessing           gdextension.MethodForClass `hash:"2267362344"`
-	get_path_postprocessing           gdextension.MethodForClass `hash:"3883858360"`
-	set_path_metadata_flags           gdextension.MethodForClass `hash:"2713846708"`
-	get_path_metadata_flags           gdextension.MethodForClass `hash:"1582332802"`
-	set_navigation_map                gdextension.MethodForClass `hash:"2722037293"`
-	get_navigation_map                gdextension.MethodForClass `hash:"2944877500"`
-	set_target_position               gdextension.MethodForClass `hash:"3460891852"`
-	get_target_position               gdextension.MethodForClass `hash:"3360562783"`
-	set_simplify_path                 gdextension.MethodForClass `hash:"2586408642"`
-	get_simplify_path                 gdextension.MethodForClass `hash:"36873697"`
-	set_simplify_epsilon              gdextension.MethodForClass `hash:"373806689"`
-	get_simplify_epsilon              gdextension.MethodForClass `hash:"1740695150"`
-	set_path_return_max_length        gdextension.MethodForClass `hash:"373806689"`
-	get_path_return_max_length        gdextension.MethodForClass `hash:"1740695150"`
-	set_path_return_max_radius        gdextension.MethodForClass `hash:"373806689"`
-	get_path_return_max_radius        gdextension.MethodForClass `hash:"1740695150"`
-	set_path_search_max_polygons      gdextension.MethodForClass `hash:"1286410249"`
-	get_path_search_max_polygons      gdextension.MethodForClass `hash:"3905245786"`
-	set_path_search_max_distance      gdextension.MethodForClass `hash:"373806689"`
-	get_path_search_max_distance      gdextension.MethodForClass `hash:"1740695150"`
-	get_path_length                   gdextension.MethodForClass `hash:"1740695150"`
-	get_next_path_position            gdextension.MethodForClass `hash:"3783033775"`
-	set_velocity_forced               gdextension.MethodForClass `hash:"3460891852"`
-	set_velocity                      gdextension.MethodForClass `hash:"3460891852"`
-	get_velocity                      gdextension.MethodForClass `hash:"3783033775"`
-	distance_to_target                gdextension.MethodForClass `hash:"1740695150"`
-	get_current_navigation_result     gdextension.MethodForClass `hash:"728825684"`
-	get_current_navigation_path       gdextension.MethodForClass `hash:"497664490"`
-	get_current_navigation_path_index gdextension.MethodForClass `hash:"3905245786"`
-	is_target_reached                 gdextension.MethodForClass `hash:"36873697"`
-	is_target_reachable               gdextension.MethodForClass `hash:"2240911060"`
-	is_navigation_finished            gdextension.MethodForClass `hash:"2240911060"`
-	get_final_position                gdextension.MethodForClass `hash:"3783033775"`
-	set_avoidance_layers              gdextension.MethodForClass `hash:"1286410249"`
-	get_avoidance_layers              gdextension.MethodForClass `hash:"3905245786"`
-	set_avoidance_mask                gdextension.MethodForClass `hash:"1286410249"`
-	get_avoidance_mask                gdextension.MethodForClass `hash:"3905245786"`
-	set_avoidance_layer_value         gdextension.MethodForClass `hash:"300928843"`
-	get_avoidance_layer_value         gdextension.MethodForClass `hash:"1116898809"`
-	set_avoidance_mask_value          gdextension.MethodForClass `hash:"300928843"`
-	get_avoidance_mask_value          gdextension.MethodForClass `hash:"1116898809"`
-	set_avoidance_priority            gdextension.MethodForClass `hash:"373806689"`
-	get_avoidance_priority            gdextension.MethodForClass `hash:"1740695150"`
-	set_debug_enabled                 gdextension.MethodForClass `hash:"2586408642"`
-	get_debug_enabled                 gdextension.MethodForClass `hash:"36873697"`
-	set_debug_use_custom              gdextension.MethodForClass `hash:"2586408642"`
-	get_debug_use_custom              gdextension.MethodForClass `hash:"36873697"`
-	set_debug_path_custom_color       gdextension.MethodForClass `hash:"2920490490"`
-	get_debug_path_custom_color       gdextension.MethodForClass `hash:"3444240500"`
-	set_debug_path_custom_point_size  gdextension.MethodForClass `hash:"373806689"`
-	get_debug_path_custom_point_size  gdextension.MethodForClass `hash:"1740695150"`
+	get_rid                           gdunsafe.Method `hash:"2944877500"`
+	set_avoidance_enabled             gdunsafe.Method `hash:"2586408642"`
+	get_avoidance_enabled             gdunsafe.Method `hash:"36873697"`
+	set_path_desired_distance         gdunsafe.Method `hash:"373806689"`
+	get_path_desired_distance         gdunsafe.Method `hash:"1740695150"`
+	set_target_desired_distance       gdunsafe.Method `hash:"373806689"`
+	get_target_desired_distance       gdunsafe.Method `hash:"1740695150"`
+	set_radius                        gdunsafe.Method `hash:"373806689"`
+	get_radius                        gdunsafe.Method `hash:"1740695150"`
+	set_height                        gdunsafe.Method `hash:"373806689"`
+	get_height                        gdunsafe.Method `hash:"1740695150"`
+	set_path_height_offset            gdunsafe.Method `hash:"373806689"`
+	get_path_height_offset            gdunsafe.Method `hash:"1740695150"`
+	set_use_3d_avoidance              gdunsafe.Method `hash:"2586408642"`
+	get_use_3d_avoidance              gdunsafe.Method `hash:"36873697"`
+	set_keep_y_velocity               gdunsafe.Method `hash:"2586408642"`
+	get_keep_y_velocity               gdunsafe.Method `hash:"36873697"`
+	set_neighbor_distance             gdunsafe.Method `hash:"373806689"`
+	get_neighbor_distance             gdunsafe.Method `hash:"1740695150"`
+	set_max_neighbors                 gdunsafe.Method `hash:"1286410249"`
+	get_max_neighbors                 gdunsafe.Method `hash:"3905245786"`
+	set_time_horizon_agents           gdunsafe.Method `hash:"373806689"`
+	get_time_horizon_agents           gdunsafe.Method `hash:"1740695150"`
+	set_time_horizon_obstacles        gdunsafe.Method `hash:"373806689"`
+	get_time_horizon_obstacles        gdunsafe.Method `hash:"1740695150"`
+	set_max_speed                     gdunsafe.Method `hash:"373806689"`
+	get_max_speed                     gdunsafe.Method `hash:"1740695150"`
+	set_path_max_distance             gdunsafe.Method `hash:"373806689"`
+	get_path_max_distance             gdunsafe.Method `hash:"191475506"`
+	set_navigation_layers             gdunsafe.Method `hash:"1286410249"`
+	get_navigation_layers             gdunsafe.Method `hash:"3905245786"`
+	set_navigation_layer_value        gdunsafe.Method `hash:"300928843"`
+	get_navigation_layer_value        gdunsafe.Method `hash:"1116898809"`
+	set_pathfinding_algorithm         gdunsafe.Method `hash:"394560454"`
+	get_pathfinding_algorithm         gdunsafe.Method `hash:"3398491350"`
+	set_path_postprocessing           gdunsafe.Method `hash:"2267362344"`
+	get_path_postprocessing           gdunsafe.Method `hash:"3883858360"`
+	set_path_metadata_flags           gdunsafe.Method `hash:"2713846708"`
+	get_path_metadata_flags           gdunsafe.Method `hash:"1582332802"`
+	set_navigation_map                gdunsafe.Method `hash:"2722037293"`
+	get_navigation_map                gdunsafe.Method `hash:"2944877500"`
+	set_target_position               gdunsafe.Method `hash:"3460891852"`
+	get_target_position               gdunsafe.Method `hash:"3360562783"`
+	set_simplify_path                 gdunsafe.Method `hash:"2586408642"`
+	get_simplify_path                 gdunsafe.Method `hash:"36873697"`
+	set_simplify_epsilon              gdunsafe.Method `hash:"373806689"`
+	get_simplify_epsilon              gdunsafe.Method `hash:"1740695150"`
+	set_path_return_max_length        gdunsafe.Method `hash:"373806689"`
+	get_path_return_max_length        gdunsafe.Method `hash:"1740695150"`
+	set_path_return_max_radius        gdunsafe.Method `hash:"373806689"`
+	get_path_return_max_radius        gdunsafe.Method `hash:"1740695150"`
+	set_path_search_max_polygons      gdunsafe.Method `hash:"1286410249"`
+	get_path_search_max_polygons      gdunsafe.Method `hash:"3905245786"`
+	set_path_search_max_distance      gdunsafe.Method `hash:"373806689"`
+	get_path_search_max_distance      gdunsafe.Method `hash:"1740695150"`
+	get_path_length                   gdunsafe.Method `hash:"1740695150"`
+	get_next_path_position            gdunsafe.Method `hash:"3783033775"`
+	set_velocity_forced               gdunsafe.Method `hash:"3460891852"`
+	set_velocity                      gdunsafe.Method `hash:"3460891852"`
+	get_velocity                      gdunsafe.Method `hash:"3783033775"`
+	distance_to_target                gdunsafe.Method `hash:"1740695150"`
+	get_current_navigation_result     gdunsafe.Method `hash:"728825684"`
+	get_current_navigation_path       gdunsafe.Method `hash:"497664490"`
+	get_current_navigation_path_index gdunsafe.Method `hash:"3905245786"`
+	is_target_reached                 gdunsafe.Method `hash:"36873697"`
+	is_target_reachable               gdunsafe.Method `hash:"2240911060"`
+	is_navigation_finished            gdunsafe.Method `hash:"2240911060"`
+	get_final_position                gdunsafe.Method `hash:"3783033775"`
+	set_avoidance_layers              gdunsafe.Method `hash:"1286410249"`
+	get_avoidance_layers              gdunsafe.Method `hash:"3905245786"`
+	set_avoidance_mask                gdunsafe.Method `hash:"1286410249"`
+	get_avoidance_mask                gdunsafe.Method `hash:"3905245786"`
+	set_avoidance_layer_value         gdunsafe.Method `hash:"300928843"`
+	get_avoidance_layer_value         gdunsafe.Method `hash:"1116898809"`
+	set_avoidance_mask_value          gdunsafe.Method `hash:"300928843"`
+	get_avoidance_mask_value          gdunsafe.Method `hash:"1116898809"`
+	set_avoidance_priority            gdunsafe.Method `hash:"373806689"`
+	get_avoidance_priority            gdunsafe.Method `hash:"1740695150"`
+	set_debug_enabled                 gdunsafe.Method `hash:"2586408642"`
+	get_debug_enabled                 gdunsafe.Method `hash:"36873697"`
+	set_debug_use_custom              gdunsafe.Method `hash:"2586408642"`
+	get_debug_use_custom              gdunsafe.Method `hash:"36873697"`
+	set_debug_path_custom_color       gdunsafe.Method `hash:"2920490490"`
+	get_debug_path_custom_color       gdunsafe.Method `hash:"3444240500"`
+	set_debug_path_custom_point_size  gdunsafe.Method `hash:"373806689"`
+	get_debug_path_custom_point_size  gdunsafe.Method `hash:"1740695150"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("NavigationAgent3D")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("NavigationAgent3D")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -421,14 +424,14 @@ type class [1]gdclass.NavigationAgent3D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewNavigationAgent3D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewNavigationAgent3D(obj[0])
 		return true
 	}
@@ -444,15 +447,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetNavigationAgent3D(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.NavigationAgent3D{gdclass.NewNavigationAgent3D(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.NavigationAgent3D{gdclass.NewNavigationAgent3D(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -937,456 +940,542 @@ func (self Instance) SetDebugPathCustomPointSize(value Float.X) Instance { //gd:
 }
 
 func (self class) GetRid() RID.Any { //gd:NavigationAgent3D.get_rid
-	var r_ret = jumponly.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_rid, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_rid, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAvoidanceEnabled(enabled bool) { //gd:NavigationAgent3D.set_avoidance_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_avoidance_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_avoidance_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAvoidanceEnabled() bool { //gd:NavigationAgent3D.get_avoidance_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_avoidance_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_avoidance_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPathDesiredDistance(desired_distance float64) { //gd:NavigationAgent3D.set_path_desired_distance
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_path_desired_distance, 0|(gdextension.SizeFloat<<4), &struct{ desired_distance float64 }{desired_distance})
+	r_args := struct{ desired_distance float64 }{desired_distance}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_desired_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathDesiredDistance() float64 { //gd:NavigationAgent3D.get_path_desired_distance
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_path_desired_distance, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_path_desired_distance, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTargetDesiredDistance(desired_distance float64) { //gd:NavigationAgent3D.set_target_desired_distance
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_target_desired_distance, 0|(gdextension.SizeFloat<<4), &struct{ desired_distance float64 }{desired_distance})
+	r_args := struct{ desired_distance float64 }{desired_distance}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_target_desired_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTargetDesiredDistance() float64 { //gd:NavigationAgent3D.get_target_desired_distance
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_target_desired_distance, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_target_desired_distance, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRadius(radius float64) { //gd:NavigationAgent3D.set_radius
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_radius, 0|(gdextension.SizeFloat<<4), &struct{ radius float64 }{radius})
+	r_args := struct{ radius float64 }{radius}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRadius() float64 { //gd:NavigationAgent3D.get_radius
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_radius, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_radius, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHeight(height float64) { //gd:NavigationAgent3D.set_height
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_height, 0|(gdextension.SizeFloat<<4), &struct{ height float64 }{height})
+	r_args := struct{ height float64 }{height}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_height, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHeight() float64 { //gd:NavigationAgent3D.get_height
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_height, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_height, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPathHeightOffset(path_height_offset float64) { //gd:NavigationAgent3D.set_path_height_offset
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_path_height_offset, 0|(gdextension.SizeFloat<<4), &struct{ path_height_offset float64 }{path_height_offset})
+	r_args := struct{ path_height_offset float64 }{path_height_offset}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_path_height_offset, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathHeightOffset() float64 { //gd:NavigationAgent3D.get_path_height_offset
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_path_height_offset, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_path_height_offset, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUse3dAvoidance(enabled bool) { //gd:NavigationAgent3D.set_use_3d_avoidance
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_3d_avoidance, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_3d_avoidance, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUse3dAvoidance() bool { //gd:NavigationAgent3D.get_use_3d_avoidance
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_use_3d_avoidance, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_use_3d_avoidance, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetKeepYVelocity(enabled bool) { //gd:NavigationAgent3D.set_keep_y_velocity
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_keep_y_velocity, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_keep_y_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetKeepYVelocity() bool { //gd:NavigationAgent3D.get_keep_y_velocity
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_keep_y_velocity, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_keep_y_velocity, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetNeighborDistance(neighbor_distance float64) { //gd:NavigationAgent3D.set_neighbor_distance
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_neighbor_distance, 0|(gdextension.SizeFloat<<4), &struct{ neighbor_distance float64 }{neighbor_distance})
+	r_args := struct{ neighbor_distance float64 }{neighbor_distance}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_neighbor_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNeighborDistance() float64 { //gd:NavigationAgent3D.get_neighbor_distance
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_neighbor_distance, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_neighbor_distance, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMaxNeighbors(max_neighbors int64) { //gd:NavigationAgent3D.set_max_neighbors
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_max_neighbors, 0|(gdextension.SizeInt<<4), &struct{ max_neighbors int64 }{max_neighbors})
+	r_args := struct{ max_neighbors int64 }{max_neighbors}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_neighbors, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxNeighbors() int64 { //gd:NavigationAgent3D.get_max_neighbors
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_max_neighbors, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_max_neighbors, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTimeHorizonAgents(time_horizon float64) { //gd:NavigationAgent3D.set_time_horizon_agents
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_time_horizon_agents, 0|(gdextension.SizeFloat<<4), &struct{ time_horizon float64 }{time_horizon})
+	r_args := struct{ time_horizon float64 }{time_horizon}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_time_horizon_agents, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTimeHorizonAgents() float64 { //gd:NavigationAgent3D.get_time_horizon_agents
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_time_horizon_agents, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_time_horizon_agents, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTimeHorizonObstacles(time_horizon float64) { //gd:NavigationAgent3D.set_time_horizon_obstacles
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_time_horizon_obstacles, 0|(gdextension.SizeFloat<<4), &struct{ time_horizon float64 }{time_horizon})
+	r_args := struct{ time_horizon float64 }{time_horizon}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_time_horizon_obstacles, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTimeHorizonObstacles() float64 { //gd:NavigationAgent3D.get_time_horizon_obstacles
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_time_horizon_obstacles, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_time_horizon_obstacles, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMaxSpeed(max_speed float64) { //gd:NavigationAgent3D.set_max_speed
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_max_speed, 0|(gdextension.SizeFloat<<4), &struct{ max_speed float64 }{max_speed})
+	r_args := struct{ max_speed float64 }{max_speed}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_speed, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxSpeed() float64 { //gd:NavigationAgent3D.get_max_speed
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_max_speed, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_max_speed, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPathMaxDistance(max_speed float64) { //gd:NavigationAgent3D.set_path_max_distance
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_path_max_distance, 0|(gdextension.SizeFloat<<4), &struct{ max_speed float64 }{max_speed})
+	r_args := struct{ max_speed float64 }{max_speed}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_max_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathMaxDistance() float64 { //gd:NavigationAgent3D.get_path_max_distance
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_path_max_distance, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_path_max_distance, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetNavigationLayers(navigation_layers int64) { //gd:NavigationAgent3D.set_navigation_layers
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_navigation_layers, 0|(gdextension.SizeInt<<4), &struct{ navigation_layers int64 }{navigation_layers})
+	r_args := struct{ navigation_layers int64 }{navigation_layers}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_navigation_layers, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNavigationLayers() int64 { //gd:NavigationAgent3D.get_navigation_layers
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_navigation_layers, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_navigation_layers, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetNavigationLayerValue(layer_number int64, value bool) { //gd:NavigationAgent3D.set_navigation_layer_value
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_navigation_layer_value, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		layer_number int64
 		value        bool
-	}{layer_number, value})
+	}{layer_number, value}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_navigation_layer_value, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNavigationLayerValue(layer_number int64) bool { //gd:NavigationAgent3D.get_navigation_layer_value
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_navigation_layer_value, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ layer_number int64 }{layer_number})
+	r_args := struct{ layer_number int64 }{layer_number}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_navigation_layer_value, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPathfindingAlgorithm(pathfinding_algorithm NavigationPathQueryParameters3D.PathfindingAlgorithm) { //gd:NavigationAgent3D.set_pathfinding_algorithm
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_pathfinding_algorithm, 0|(gdextension.SizeInt<<4), &struct {
+	r_args := struct {
 		pathfinding_algorithm NavigationPathQueryParameters3D.PathfindingAlgorithm
-	}{pathfinding_algorithm})
+	}{pathfinding_algorithm}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_pathfinding_algorithm, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathfindingAlgorithm() NavigationPathQueryParameters3D.PathfindingAlgorithm { //gd:NavigationAgent3D.get_pathfinding_algorithm
-	var r_ret = jumponly.Call[NavigationPathQueryParameters3D.PathfindingAlgorithm](gd.ObjectChecked(self.AsObject()), methods.get_pathfinding_algorithm, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[NavigationPathQueryParameters3D.PathfindingAlgorithm](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_pathfinding_algorithm, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPathPostprocessing(path_postprocessing NavigationPathQueryParameters3D.PathPostProcessing) { //gd:NavigationAgent3D.set_path_postprocessing
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_path_postprocessing, 0|(gdextension.SizeInt<<4), &struct {
+	r_args := struct {
 		path_postprocessing NavigationPathQueryParameters3D.PathPostProcessing
-	}{path_postprocessing})
+	}{path_postprocessing}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_postprocessing, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathPostprocessing() NavigationPathQueryParameters3D.PathPostProcessing { //gd:NavigationAgent3D.get_path_postprocessing
-	var r_ret = jumponly.Call[NavigationPathQueryParameters3D.PathPostProcessing](gd.ObjectChecked(self.AsObject()), methods.get_path_postprocessing, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[NavigationPathQueryParameters3D.PathPostProcessing](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_path_postprocessing, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPathMetadataFlags(flags NavigationPathQueryParameters3D.PathMetadataFlags) { //gd:NavigationAgent3D.set_path_metadata_flags
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_path_metadata_flags, 0|(gdextension.SizeInt<<4), &struct {
+	r_args := struct {
 		flags NavigationPathQueryParameters3D.PathMetadataFlags
-	}{flags})
+	}{flags}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_metadata_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathMetadataFlags() NavigationPathQueryParameters3D.PathMetadataFlags { //gd:NavigationAgent3D.get_path_metadata_flags
-	var r_ret = jumponly.Call[NavigationPathQueryParameters3D.PathMetadataFlags](gd.ObjectChecked(self.AsObject()), methods.get_path_metadata_flags, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[NavigationPathQueryParameters3D.PathMetadataFlags](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_path_metadata_flags, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetNavigationMap(navigation_map RID.Any) { //gd:NavigationAgent3D.set_navigation_map
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_navigation_map, 0|(gdextension.SizeRID<<4), &struct{ navigation_map RID.Any }{navigation_map})
+	r_args := struct{ navigation_map RID.Any }{navigation_map}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_navigation_map, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNavigationMap() RID.Any { //gd:NavigationAgent3D.get_navigation_map
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_navigation_map, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.get_navigation_map, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTargetPosition(position Vector3.XYZ) { //gd:NavigationAgent3D.set_target_position
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_target_position, 0|(gdextension.SizeVector3<<4), &struct{ position Vector3.XYZ }{position})
+	r_args := struct{ position Vector3.XYZ }{position}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_target_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTargetPosition() Vector3.XYZ { //gd:NavigationAgent3D.get_target_position
-	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_target_position, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_target_position, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSimplifyPath(enabled bool) { //gd:NavigationAgent3D.set_simplify_path
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_simplify_path, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_simplify_path, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSimplifyPath() bool { //gd:NavigationAgent3D.get_simplify_path
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_simplify_path, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_simplify_path, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSimplifyEpsilon(epsilon float64) { //gd:NavigationAgent3D.set_simplify_epsilon
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_simplify_epsilon, 0|(gdextension.SizeFloat<<4), &struct{ epsilon float64 }{epsilon})
+	r_args := struct{ epsilon float64 }{epsilon}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_simplify_epsilon, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSimplifyEpsilon() float64 { //gd:NavigationAgent3D.get_simplify_epsilon
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_simplify_epsilon, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_simplify_epsilon, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPathReturnMaxLength(length float64) { //gd:NavigationAgent3D.set_path_return_max_length
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_path_return_max_length, 0|(gdextension.SizeFloat<<4), &struct{ length float64 }{length})
+	r_args := struct{ length float64 }{length}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_return_max_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathReturnMaxLength() float64 { //gd:NavigationAgent3D.get_path_return_max_length
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_path_return_max_length, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_path_return_max_length, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPathReturnMaxRadius(radius float64) { //gd:NavigationAgent3D.set_path_return_max_radius
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_path_return_max_radius, 0|(gdextension.SizeFloat<<4), &struct{ radius float64 }{radius})
+	r_args := struct{ radius float64 }{radius}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_return_max_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathReturnMaxRadius() float64 { //gd:NavigationAgent3D.get_path_return_max_radius
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_path_return_max_radius, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_path_return_max_radius, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPathSearchMaxPolygons(max_polygons int64) { //gd:NavigationAgent3D.set_path_search_max_polygons
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_path_search_max_polygons, 0|(gdextension.SizeInt<<4), &struct{ max_polygons int64 }{max_polygons})
+	r_args := struct{ max_polygons int64 }{max_polygons}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_search_max_polygons, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathSearchMaxPolygons() int64 { //gd:NavigationAgent3D.get_path_search_max_polygons
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_path_search_max_polygons, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_path_search_max_polygons, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPathSearchMaxDistance(distance float64) { //gd:NavigationAgent3D.set_path_search_max_distance
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_path_search_max_distance, 0|(gdextension.SizeFloat<<4), &struct{ distance float64 }{distance})
+	r_args := struct{ distance float64 }{distance}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_search_max_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathSearchMaxDistance() float64 { //gd:NavigationAgent3D.get_path_search_max_distance
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_path_search_max_distance, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_path_search_max_distance, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPathLength() float64 { //gd:NavigationAgent3D.get_path_length
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_path_length, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_path_length, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetNextPathPosition() Vector3.XYZ { //gd:NavigationAgent3D.get_next_path_position
-	var r_ret = noescape.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_next_path_position, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3.XYZ](methods.get_next_path_position, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVelocityForced(velocity Vector3.XYZ) { //gd:NavigationAgent3D.set_velocity_forced
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_velocity_forced, 0|(gdextension.SizeVector3<<4), &struct{ velocity Vector3.XYZ }{velocity})
+	r_args := struct{ velocity Vector3.XYZ }{velocity}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_velocity_forced, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetVelocity(velocity Vector3.XYZ) { //gd:NavigationAgent3D.set_velocity
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_velocity, 0|(gdextension.SizeVector3<<4), &struct{ velocity Vector3.XYZ }{velocity})
+	r_args := struct{ velocity Vector3.XYZ }{velocity}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVelocity() Vector3.XYZ { //gd:NavigationAgent3D.get_velocity
-	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_velocity, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_velocity, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) DistanceToTarget() float64 { //gd:NavigationAgent3D.distance_to_target
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.distance_to_target, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.distance_to_target, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCurrentNavigationResult() [1]gdclass.NavigationPathQueryResult3D { //gd:NavigationAgent3D.get_current_navigation_result
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_current_navigation_result, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_current_navigation_result, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.NavigationPathQueryResult3D{gdclass.NewNavigationPathQueryResult3D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetCurrentNavigationPath() Packed.Array[Vector3.XYZ] { //gd:NavigationAgent3D.get_current_navigation_path
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_current_navigation_path, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](methods.get_current_navigation_path, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector3.XYZ](Array.Through(gd.WrapPacked[gd.PackedVector3Array, Vector3.XYZ](pointers.Let[gd.PackedVector3Array](r_ret))))
 	return ret
 }
 func (self class) GetCurrentNavigationPathIndex() int64 { //gd:NavigationAgent3D.get_current_navigation_path_index
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_current_navigation_path_index, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_current_navigation_path_index, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsTargetReached() bool { //gd:NavigationAgent3D.is_target_reached
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_target_reached, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_target_reached, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsTargetReachable() bool { //gd:NavigationAgent3D.is_target_reachable
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_target_reachable, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_target_reachable, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsNavigationFinished() bool { //gd:NavigationAgent3D.is_navigation_finished
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_navigation_finished, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_navigation_finished, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetFinalPosition() Vector3.XYZ { //gd:NavigationAgent3D.get_final_position
-	var r_ret = noescape.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_final_position, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3.XYZ](methods.get_final_position, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAvoidanceLayers(layers int64) { //gd:NavigationAgent3D.set_avoidance_layers
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_avoidance_layers, 0|(gdextension.SizeInt<<4), &struct{ layers int64 }{layers})
+	r_args := struct{ layers int64 }{layers}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_avoidance_layers, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAvoidanceLayers() int64 { //gd:NavigationAgent3D.get_avoidance_layers
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_avoidance_layers, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_avoidance_layers, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAvoidanceMask(mask int64) { //gd:NavigationAgent3D.set_avoidance_mask
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_avoidance_mask, 0|(gdextension.SizeInt<<4), &struct{ mask int64 }{mask})
+	r_args := struct{ mask int64 }{mask}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_avoidance_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAvoidanceMask() int64 { //gd:NavigationAgent3D.get_avoidance_mask
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_avoidance_mask, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_avoidance_mask, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAvoidanceLayerValue(layer_number int64, value bool) { //gd:NavigationAgent3D.set_avoidance_layer_value
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_avoidance_layer_value, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		layer_number int64
 		value        bool
-	}{layer_number, value})
+	}{layer_number, value}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_avoidance_layer_value, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAvoidanceLayerValue(layer_number int64) bool { //gd:NavigationAgent3D.get_avoidance_layer_value
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_avoidance_layer_value, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ layer_number int64 }{layer_number})
+	r_args := struct{ layer_number int64 }{layer_number}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_avoidance_layer_value, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAvoidanceMaskValue(mask_number int64, value bool) { //gd:NavigationAgent3D.set_avoidance_mask_value
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_avoidance_mask_value, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		mask_number int64
 		value       bool
-	}{mask_number, value})
+	}{mask_number, value}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_avoidance_mask_value, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAvoidanceMaskValue(mask_number int64) bool { //gd:NavigationAgent3D.get_avoidance_mask_value
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_avoidance_mask_value, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ mask_number int64 }{mask_number})
+	r_args := struct{ mask_number int64 }{mask_number}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_avoidance_mask_value, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAvoidancePriority(priority float64) { //gd:NavigationAgent3D.set_avoidance_priority
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_avoidance_priority, 0|(gdextension.SizeFloat<<4), &struct{ priority float64 }{priority})
+	r_args := struct{ priority float64 }{priority}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_avoidance_priority, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAvoidancePriority() float64 { //gd:NavigationAgent3D.get_avoidance_priority
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_avoidance_priority, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_avoidance_priority, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDebugEnabled(enabled bool) { //gd:NavigationAgent3D.set_debug_enabled
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_debug_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_debug_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDebugEnabled() bool { //gd:NavigationAgent3D.get_debug_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_debug_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_debug_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDebugUseCustom(enabled bool) { //gd:NavigationAgent3D.set_debug_use_custom
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_debug_use_custom, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_debug_use_custom, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDebugUseCustom() bool { //gd:NavigationAgent3D.get_debug_use_custom
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_debug_use_custom, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_debug_use_custom, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDebugPathCustomColor(color Color.RGBA) { //gd:NavigationAgent3D.set_debug_path_custom_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_debug_path_custom_color, 0|(gdextension.SizeColor<<4), &struct{ color Color.RGBA }{color})
+	r_args := struct{ color Color.RGBA }{color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_debug_path_custom_color, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDebugPathCustomColor() Color.RGBA { //gd:NavigationAgent3D.get_debug_path_custom_color
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_debug_path_custom_color, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_debug_path_custom_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDebugPathCustomPointSize(point_size float64) { //gd:NavigationAgent3D.set_debug_path_custom_point_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_debug_path_custom_point_size, 0|(gdextension.SizeFloat<<4), &struct{ point_size float64 }{point_size})
+	r_args := struct{ point_size float64 }{point_size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_debug_path_custom_point_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDebugPathCustomPointSize() float64 { //gd:NavigationAgent3D.get_debug_path_custom_point_size
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_debug_path_custom_point_size, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_debug_path_custom_point_size, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

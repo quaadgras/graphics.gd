@@ -55,9 +55,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -98,7 +99,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -107,7 +110,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -140,88 +143,88 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.NativeMenu
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	has_feature                  gdextension.MethodForClass `hash:"1708975490"`
-	has_system_menu              gdextension.MethodForClass `hash:"718213027"`
-	get_system_menu              gdextension.MethodForClass `hash:"469707506"`
-	get_system_menu_name         gdextension.MethodForClass `hash:"1281499290"`
-	get_system_menu_text         gdextension.MethodForClass `hash:"1281499290"`
-	set_system_menu_text         gdextension.MethodForClass `hash:"3925225603"`
-	create_menu                  gdextension.MethodForClass `hash:"529393457"`
-	has_menu                     gdextension.MethodForClass `hash:"4155700596"`
-	free_menu                    gdextension.MethodForClass `hash:"2722037293"`
-	get_size                     gdextension.MethodForClass `hash:"2440833711"`
-	popup                        gdextension.MethodForClass `hash:"2450610377"`
-	set_interface_direction      gdextension.MethodForClass `hash:"1265174801"`
-	set_popup_open_callback      gdextension.MethodForClass `hash:"3379118538"`
-	get_popup_open_callback      gdextension.MethodForClass `hash:"3170603026"`
-	set_popup_close_callback     gdextension.MethodForClass `hash:"3379118538"`
-	get_popup_close_callback     gdextension.MethodForClass `hash:"3170603026"`
-	set_minimum_width            gdextension.MethodForClass `hash:"1794382983"`
-	get_minimum_width            gdextension.MethodForClass `hash:"866169185"`
-	is_opened                    gdextension.MethodForClass `hash:"4155700596"`
-	add_submenu_item             gdextension.MethodForClass `hash:"1002030223"`
-	add_item                     gdextension.MethodForClass `hash:"980552939"`
-	add_check_item               gdextension.MethodForClass `hash:"980552939"`
-	add_icon_item                gdextension.MethodForClass `hash:"1372188274"`
-	add_icon_check_item          gdextension.MethodForClass `hash:"1372188274"`
-	add_radio_check_item         gdextension.MethodForClass `hash:"980552939"`
-	add_icon_radio_check_item    gdextension.MethodForClass `hash:"1372188274"`
-	add_multistate_item          gdextension.MethodForClass `hash:"2674635658"`
-	add_separator                gdextension.MethodForClass `hash:"448810126"`
-	find_item_index_with_text    gdextension.MethodForClass `hash:"1362438794"`
-	find_item_index_with_tag     gdextension.MethodForClass `hash:"1260085030"`
-	find_item_index_with_submenu gdextension.MethodForClass `hash:"893635918"`
-	is_item_checked              gdextension.MethodForClass `hash:"3120086654"`
-	is_item_checkable            gdextension.MethodForClass `hash:"3120086654"`
-	is_item_radio_checkable      gdextension.MethodForClass `hash:"3120086654"`
-	get_item_callback            gdextension.MethodForClass `hash:"1639989698"`
-	get_item_key_callback        gdextension.MethodForClass `hash:"1639989698"`
-	get_item_tag                 gdextension.MethodForClass `hash:"4069510997"`
-	get_item_text                gdextension.MethodForClass `hash:"1464764419"`
-	get_item_submenu             gdextension.MethodForClass `hash:"1066463050"`
-	get_item_accelerator         gdextension.MethodForClass `hash:"316800700"`
-	is_item_disabled             gdextension.MethodForClass `hash:"3120086654"`
-	is_item_hidden               gdextension.MethodForClass `hash:"3120086654"`
-	get_item_tooltip             gdextension.MethodForClass `hash:"1464764419"`
-	get_item_state               gdextension.MethodForClass `hash:"1120910005"`
-	get_item_max_states          gdextension.MethodForClass `hash:"1120910005"`
-	get_item_icon                gdextension.MethodForClass `hash:"3391850701"`
-	get_item_indentation_level   gdextension.MethodForClass `hash:"1120910005"`
-	set_item_checked             gdextension.MethodForClass `hash:"2658558584"`
-	set_item_checkable           gdextension.MethodForClass `hash:"2658558584"`
-	set_item_radio_checkable     gdextension.MethodForClass `hash:"2658558584"`
-	set_item_callback            gdextension.MethodForClass `hash:"2779810226"`
-	set_item_hover_callbacks     gdextension.MethodForClass `hash:"2779810226"`
-	set_item_key_callback        gdextension.MethodForClass `hash:"2779810226"`
-	set_item_tag                 gdextension.MethodForClass `hash:"2706844827"`
-	set_item_text                gdextension.MethodForClass `hash:"4153150897"`
-	set_item_submenu             gdextension.MethodForClass `hash:"2310537182"`
-	set_item_accelerator         gdextension.MethodForClass `hash:"786300043"`
-	set_item_disabled            gdextension.MethodForClass `hash:"2658558584"`
-	set_item_hidden              gdextension.MethodForClass `hash:"2658558584"`
-	set_item_tooltip             gdextension.MethodForClass `hash:"4153150897"`
-	set_item_state               gdextension.MethodForClass `hash:"4288446313"`
-	set_item_max_states          gdextension.MethodForClass `hash:"4288446313"`
-	set_item_icon                gdextension.MethodForClass `hash:"1388763257"`
-	set_item_indentation_level   gdextension.MethodForClass `hash:"4288446313"`
-	set_item_index               gdextension.MethodForClass `hash:"23951185"`
-	get_item_count               gdextension.MethodForClass `hash:"2198884583"`
-	is_system_menu               gdextension.MethodForClass `hash:"4155700596"`
-	remove_item                  gdextension.MethodForClass `hash:"3411492887"`
-	clear                        gdextension.MethodForClass `hash:"2722037293"`
+	has_feature                  gdunsafe.Method `hash:"1708975490"`
+	has_system_menu              gdunsafe.Method `hash:"718213027"`
+	get_system_menu              gdunsafe.Method `hash:"469707506"`
+	get_system_menu_name         gdunsafe.Method `hash:"1281499290"`
+	get_system_menu_text         gdunsafe.Method `hash:"1281499290"`
+	set_system_menu_text         gdunsafe.Method `hash:"3925225603"`
+	create_menu                  gdunsafe.Method `hash:"529393457"`
+	has_menu                     gdunsafe.Method `hash:"4155700596"`
+	free_menu                    gdunsafe.Method `hash:"2722037293"`
+	get_size                     gdunsafe.Method `hash:"2440833711"`
+	popup                        gdunsafe.Method `hash:"2450610377"`
+	set_interface_direction      gdunsafe.Method `hash:"1265174801"`
+	set_popup_open_callback      gdunsafe.Method `hash:"3379118538"`
+	get_popup_open_callback      gdunsafe.Method `hash:"3170603026"`
+	set_popup_close_callback     gdunsafe.Method `hash:"3379118538"`
+	get_popup_close_callback     gdunsafe.Method `hash:"3170603026"`
+	set_minimum_width            gdunsafe.Method `hash:"1794382983"`
+	get_minimum_width            gdunsafe.Method `hash:"866169185"`
+	is_opened                    gdunsafe.Method `hash:"4155700596"`
+	add_submenu_item             gdunsafe.Method `hash:"1002030223"`
+	add_item                     gdunsafe.Method `hash:"980552939"`
+	add_check_item               gdunsafe.Method `hash:"980552939"`
+	add_icon_item                gdunsafe.Method `hash:"1372188274"`
+	add_icon_check_item          gdunsafe.Method `hash:"1372188274"`
+	add_radio_check_item         gdunsafe.Method `hash:"980552939"`
+	add_icon_radio_check_item    gdunsafe.Method `hash:"1372188274"`
+	add_multistate_item          gdunsafe.Method `hash:"2674635658"`
+	add_separator                gdunsafe.Method `hash:"448810126"`
+	find_item_index_with_text    gdunsafe.Method `hash:"1362438794"`
+	find_item_index_with_tag     gdunsafe.Method `hash:"1260085030"`
+	find_item_index_with_submenu gdunsafe.Method `hash:"893635918"`
+	is_item_checked              gdunsafe.Method `hash:"3120086654"`
+	is_item_checkable            gdunsafe.Method `hash:"3120086654"`
+	is_item_radio_checkable      gdunsafe.Method `hash:"3120086654"`
+	get_item_callback            gdunsafe.Method `hash:"1639989698"`
+	get_item_key_callback        gdunsafe.Method `hash:"1639989698"`
+	get_item_tag                 gdunsafe.Method `hash:"4069510997"`
+	get_item_text                gdunsafe.Method `hash:"1464764419"`
+	get_item_submenu             gdunsafe.Method `hash:"1066463050"`
+	get_item_accelerator         gdunsafe.Method `hash:"316800700"`
+	is_item_disabled             gdunsafe.Method `hash:"3120086654"`
+	is_item_hidden               gdunsafe.Method `hash:"3120086654"`
+	get_item_tooltip             gdunsafe.Method `hash:"1464764419"`
+	get_item_state               gdunsafe.Method `hash:"1120910005"`
+	get_item_max_states          gdunsafe.Method `hash:"1120910005"`
+	get_item_icon                gdunsafe.Method `hash:"3391850701"`
+	get_item_indentation_level   gdunsafe.Method `hash:"1120910005"`
+	set_item_checked             gdunsafe.Method `hash:"2658558584"`
+	set_item_checkable           gdunsafe.Method `hash:"2658558584"`
+	set_item_radio_checkable     gdunsafe.Method `hash:"2658558584"`
+	set_item_callback            gdunsafe.Method `hash:"2779810226"`
+	set_item_hover_callbacks     gdunsafe.Method `hash:"2779810226"`
+	set_item_key_callback        gdunsafe.Method `hash:"2779810226"`
+	set_item_tag                 gdunsafe.Method `hash:"2706844827"`
+	set_item_text                gdunsafe.Method `hash:"4153150897"`
+	set_item_submenu             gdunsafe.Method `hash:"2310537182"`
+	set_item_accelerator         gdunsafe.Method `hash:"786300043"`
+	set_item_disabled            gdunsafe.Method `hash:"2658558584"`
+	set_item_hidden              gdunsafe.Method `hash:"2658558584"`
+	set_item_tooltip             gdunsafe.Method `hash:"4153150897"`
+	set_item_state               gdunsafe.Method `hash:"4288446313"`
+	set_item_max_states          gdunsafe.Method `hash:"4288446313"`
+	set_item_icon                gdunsafe.Method `hash:"1388763257"`
+	set_item_indentation_level   gdunsafe.Method `hash:"4288446313"`
+	set_item_index               gdunsafe.Method `hash:"23951185"`
+	get_item_count               gdunsafe.Method `hash:"2198884583"`
+	is_system_menu               gdunsafe.Method `hash:"4155700596"`
+	remove_item                  gdunsafe.Method `hash:"3411492887"`
+	clear                        gdunsafe.Method `hash:"2722037293"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("NativeMenu")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("NativeMenu")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -230,7 +233,7 @@ var self [1]gdclass.NativeMenu
 var once sync.Once
 
 func singleton() {
-	self[0] = gdclass.NewNativeMenu(gdreference.RawObject(gdextension.Host.Objects.Global(sname)))
+	self[0] = gdclass.NewNativeMenu(gdreference.RawObject(gdunsafe.Singleton(sname)))
 }
 
 /*
@@ -1108,14 +1111,14 @@ type class [1]gdclass.NativeMenu
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewNativeMenu(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewNativeMenu(obj[0])
 		return true
 	}
@@ -1126,134 +1129,154 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 
 func (self class) HasFeature(feature Feature) bool { //gd:NativeMenu.has_feature
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.has_feature, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ feature Feature }{feature})
+	r_args := struct{ feature Feature }{feature}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.has_feature, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) HasSystemMenu(menu_id SystemMenus) bool { //gd:NativeMenu.has_system_menu
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.has_system_menu, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ menu_id SystemMenus }{menu_id})
+	r_args := struct{ menu_id SystemMenus }{menu_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.has_system_menu, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSystemMenu(menu_id SystemMenus) RID.Any { //gd:NativeMenu.get_system_menu
 	once.Do(singleton)
-	var r_ret = noescape.Call[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.get_system_menu, gdextension.SizeRID|(gdextension.SizeInt<<4), &struct{ menu_id SystemMenus }{menu_id})
+	r_args := struct{ menu_id SystemMenus }{menu_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[RID.Any](methods.get_system_menu, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSystemMenuName(menu_id SystemMenus) String.Readable { //gd:NativeMenu.get_system_menu_name
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.get_system_menu_name, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ menu_id SystemMenus }{menu_id})
+	r_args := struct{ menu_id SystemMenus }{menu_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.get_system_menu_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetSystemMenuText(menu_id SystemMenus) String.Readable { //gd:NativeMenu.get_system_menu_text
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.get_system_menu_text, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ menu_id SystemMenus }{menu_id})
+	r_args := struct{ menu_id SystemMenus }{menu_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.get_system_menu_text, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetSystemMenuText(menu_id SystemMenus, name String.Readable) { //gd:NativeMenu.set_system_menu_text
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_system_menu_text, 0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		menu_id SystemMenus
-		name    gdextension.String
-	}{menu_id, pointers.Get(gd.InternalString(name))})
+		name    gdunsafe.String
+	}{menu_id, pointers.Get(gd.InternalString(name))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_system_menu_text, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 func (self class) CreateMenu() RID.Any { //gd:NativeMenu.create_menu
 	once.Do(singleton)
-	var r_ret = noescape.Call[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.create_menu, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[RID.Any](methods.create_menu, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) HasMenu(rid RID.Any) bool { //gd:NativeMenu.has_menu
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.has_menu, gdextension.SizeBool|(gdextension.SizeRID<<4), &struct{ rid RID.Any }{rid})
+	r_args := struct{ rid RID.Any }{rid}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.has_menu, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) FreeMenu(rid RID.Any) { //gd:NativeMenu.free_menu
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.free_menu, 0|(gdextension.SizeRID<<4), &struct{ rid RID.Any }{rid})
+	r_args := struct{ rid RID.Any }{rid}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.free_menu, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) GetSize(rid RID.Any) Vector2.XY { //gd:NativeMenu.get_size
 	once.Do(singleton)
-	var r_ret = noescape.Call[Vector2.XY](gdreference.GetObject(self.AsObject()[0]), methods.get_size, gdextension.SizeVector2|(gdextension.SizeRID<<4), &struct{ rid RID.Any }{rid})
+	r_args := struct{ rid RID.Any }{rid}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2.XY](methods.get_size, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) Popup(rid RID.Any, position Vector2i.XY) { //gd:NativeMenu.popup
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.popup, 0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2i<<8), &struct {
+	r_args := struct {
 		rid      RID.Any
 		position Vector2i.XY
-	}{rid, position})
+	}{rid, position}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.popup, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2i<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) SetInterfaceDirection(rid RID.Any, is_rtl bool) { //gd:NativeMenu.set_interface_direction
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_interface_direction, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		rid    RID.Any
 		is_rtl bool
-	}{rid, is_rtl})
+	}{rid, is_rtl}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_interface_direction, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) SetPopupOpenCallback(rid RID.Any, callback Callable.Function) { //gd:NativeMenu.set_popup_open_callback
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_popup_open_callback, 0|(gdextension.SizeRID<<4)|(gdextension.SizeCallable<<8), &struct {
+	r_args := struct {
 		rid      RID.Any
-		callback gdextension.Callable
-	}{rid, pointers.Get(gd.InternalCallable(callback))})
+		callback gdunsafe.Callable
+	}{rid, pointers.Get(gd.InternalCallable(callback))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_popup_open_callback, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 }
 func (self class) GetPopupOpenCallback(rid RID.Any) Callable.Function { //gd:NativeMenu.get_popup_open_callback
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Callable](gdreference.GetObject(self.AsObject()[0]), methods.get_popup_open_callback, gdextension.SizeCallable|(gdextension.SizeRID<<4), &struct{ rid RID.Any }{rid})
+	r_args := struct{ rid RID.Any }{rid}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Callable](methods.get_popup_open_callback, gdunsafe.Shape(gdunsafe.ShapeCallable|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = Callable.Through(gd.WrapCallable(pointers.New[gd.Callable](r_ret)))
 	return ret
 }
 func (self class) SetPopupCloseCallback(rid RID.Any, callback Callable.Function) { //gd:NativeMenu.set_popup_close_callback
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_popup_close_callback, 0|(gdextension.SizeRID<<4)|(gdextension.SizeCallable<<8), &struct {
+	r_args := struct {
 		rid      RID.Any
-		callback gdextension.Callable
-	}{rid, pointers.Get(gd.InternalCallable(callback))})
+		callback gdunsafe.Callable
+	}{rid, pointers.Get(gd.InternalCallable(callback))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_popup_close_callback, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 }
 func (self class) GetPopupCloseCallback(rid RID.Any) Callable.Function { //gd:NativeMenu.get_popup_close_callback
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Callable](gdreference.GetObject(self.AsObject()[0]), methods.get_popup_close_callback, gdextension.SizeCallable|(gdextension.SizeRID<<4), &struct{ rid RID.Any }{rid})
+	r_args := struct{ rid RID.Any }{rid}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Callable](methods.get_popup_close_callback, gdunsafe.Shape(gdunsafe.ShapeCallable|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = Callable.Through(gd.WrapCallable(pointers.New[gd.Callable](r_ret)))
 	return ret
 }
 func (self class) SetMinimumWidth(rid RID.Any, width float64) { //gd:NativeMenu.set_minimum_width
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_minimum_width, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		rid   RID.Any
 		width float64
-	}{rid, width})
+	}{rid, width}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_minimum_width, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) GetMinimumWidth(rid RID.Any) float64 { //gd:NativeMenu.get_minimum_width
 	once.Do(singleton)
-	var r_ret = noescape.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.get_minimum_width, gdextension.SizeFloat|(gdextension.SizeRID<<4), &struct{ rid RID.Any }{rid})
+	r_args := struct{ rid RID.Any }{rid}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.get_minimum_width, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsOpened(rid RID.Any) bool { //gd:NativeMenu.is_opened
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_opened, gdextension.SizeBool|(gdextension.SizeRID<<4), &struct{ rid RID.Any }{rid})
+	r_args := struct{ rid RID.Any }{rid}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_opened, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AddSubmenuItem(rid RID.Any, label String.Readable, submenu_rid RID.Any, tag variant.Any, index int64) int64 { //gd:NativeMenu.add_submenu_item
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.add_submenu_item, gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)|(gdextension.SizeRID<<12)|(gdextension.SizeVariant<<16)|(gdextension.SizeInt<<20), &struct {
+	r_args := struct {
 		rid         RID.Any
-		label       gdextension.String
+		label       gdunsafe.String
 		submenu_rid RID.Any
-		tag         gdextension.Variant
+		tag         gdunsafe.Variant
 		index       int64
-	}{rid, pointers.Get(gd.InternalString(label)), submenu_rid, gdextension.Variant(pointers.Get(gd.InternalVariant(tag))), index})
+	}{rid, pointers.Get(gd.InternalString(label)), submenu_rid, pointers.Get(gd.InternalVariant(tag)), index}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.add_submenu_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeRID<<12)|(gdunsafe.ShapeVariant<<16)|(gdunsafe.ShapeInt<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(tag)
 	var ret = r_ret
@@ -1261,15 +1284,16 @@ func (self class) AddSubmenuItem(rid RID.Any, label String.Readable, submenu_rid
 }
 func (self class) AddItem(rid RID.Any, label String.Readable, callback Callable.Function, key_callback Callable.Function, tag variant.Any, accelerator Input.Key, index int64) int64 { //gd:NativeMenu.add_item
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.add_item, gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)|(gdextension.SizeCallable<<12)|(gdextension.SizeCallable<<16)|(gdextension.SizeVariant<<20)|(gdextension.SizeInt<<24)|(gdextension.SizeInt<<28), &struct {
+	r_args := struct {
 		rid          RID.Any
-		label        gdextension.String
-		callback     gdextension.Callable
-		key_callback gdextension.Callable
-		tag          gdextension.Variant
+		label        gdunsafe.String
+		callback     gdunsafe.Callable
+		key_callback gdunsafe.Callable
+		tag          gdunsafe.Variant
 		accelerator  Input.Key
 		index        int64
-	}{rid, pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), gdextension.Variant(pointers.Get(gd.InternalVariant(tag))), accelerator, index})
+	}{rid, pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), pointers.Get(gd.InternalVariant(tag)), accelerator, index}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.add_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeCallable<<12)|(gdunsafe.ShapeCallable<<16)|(gdunsafe.ShapeVariant<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeInt<<28)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(callback)
 	runtime.KeepAlive(key_callback)
@@ -1279,15 +1303,16 @@ func (self class) AddItem(rid RID.Any, label String.Readable, callback Callable.
 }
 func (self class) AddCheckItem(rid RID.Any, label String.Readable, callback Callable.Function, key_callback Callable.Function, tag variant.Any, accelerator Input.Key, index int64) int64 { //gd:NativeMenu.add_check_item
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.add_check_item, gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)|(gdextension.SizeCallable<<12)|(gdextension.SizeCallable<<16)|(gdextension.SizeVariant<<20)|(gdextension.SizeInt<<24)|(gdextension.SizeInt<<28), &struct {
+	r_args := struct {
 		rid          RID.Any
-		label        gdextension.String
-		callback     gdextension.Callable
-		key_callback gdextension.Callable
-		tag          gdextension.Variant
+		label        gdunsafe.String
+		callback     gdunsafe.Callable
+		key_callback gdunsafe.Callable
+		tag          gdunsafe.Variant
 		accelerator  Input.Key
 		index        int64
-	}{rid, pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), gdextension.Variant(pointers.Get(gd.InternalVariant(tag))), accelerator, index})
+	}{rid, pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), pointers.Get(gd.InternalVariant(tag)), accelerator, index}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.add_check_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeCallable<<12)|(gdunsafe.ShapeCallable<<16)|(gdunsafe.ShapeVariant<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeInt<<28)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(callback)
 	runtime.KeepAlive(key_callback)
@@ -1297,16 +1322,17 @@ func (self class) AddCheckItem(rid RID.Any, label String.Readable, callback Call
 }
 func (self class) AddIconItem(rid RID.Any, icon [1]gdclass.Texture2D, label String.Readable, callback Callable.Function, key_callback Callable.Function, tag variant.Any, accelerator Input.Key, index int64) int64 { //gd:NativeMenu.add_icon_item
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.add_icon_item, gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeString<<12)|(gdextension.SizeCallable<<16)|(gdextension.SizeCallable<<20)|(gdextension.SizeVariant<<24)|(gdextension.SizeInt<<28)|(gdextension.SizeInt<<32), &struct {
+	r_args := struct {
 		rid          RID.Any
-		icon         gdextension.Object
-		label        gdextension.String
-		callback     gdextension.Callable
-		key_callback gdextension.Callable
-		tag          gdextension.Variant
+		icon         gdunsafe.Object
+		label        gdunsafe.String
+		callback     gdunsafe.Callable
+		key_callback gdunsafe.Callable
+		tag          gdunsafe.Variant
 		accelerator  Input.Key
 		index        int64
-	}{rid, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), gdextension.Variant(pointers.Get(gd.InternalVariant(tag))), accelerator, index})
+	}{rid, gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), pointers.Get(gd.InternalVariant(tag)), accelerator, index}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.add_icon_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeCallable<<16)|(gdunsafe.ShapeCallable<<20)|(gdunsafe.ShapeVariant<<24)|(gdunsafe.ShapeInt<<28)|(gdunsafe.ShapeInt<<32)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(icon[0].Anchor())
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(callback)
@@ -1317,16 +1343,17 @@ func (self class) AddIconItem(rid RID.Any, icon [1]gdclass.Texture2D, label Stri
 }
 func (self class) AddIconCheckItem(rid RID.Any, icon [1]gdclass.Texture2D, label String.Readable, callback Callable.Function, key_callback Callable.Function, tag variant.Any, accelerator Input.Key, index int64) int64 { //gd:NativeMenu.add_icon_check_item
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.add_icon_check_item, gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeString<<12)|(gdextension.SizeCallable<<16)|(gdextension.SizeCallable<<20)|(gdextension.SizeVariant<<24)|(gdextension.SizeInt<<28)|(gdextension.SizeInt<<32), &struct {
+	r_args := struct {
 		rid          RID.Any
-		icon         gdextension.Object
-		label        gdextension.String
-		callback     gdextension.Callable
-		key_callback gdextension.Callable
-		tag          gdextension.Variant
+		icon         gdunsafe.Object
+		label        gdunsafe.String
+		callback     gdunsafe.Callable
+		key_callback gdunsafe.Callable
+		tag          gdunsafe.Variant
 		accelerator  Input.Key
 		index        int64
-	}{rid, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), gdextension.Variant(pointers.Get(gd.InternalVariant(tag))), accelerator, index})
+	}{rid, gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), pointers.Get(gd.InternalVariant(tag)), accelerator, index}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.add_icon_check_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeCallable<<16)|(gdunsafe.ShapeCallable<<20)|(gdunsafe.ShapeVariant<<24)|(gdunsafe.ShapeInt<<28)|(gdunsafe.ShapeInt<<32)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(icon[0].Anchor())
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(callback)
@@ -1337,15 +1364,16 @@ func (self class) AddIconCheckItem(rid RID.Any, icon [1]gdclass.Texture2D, label
 }
 func (self class) AddRadioCheckItem(rid RID.Any, label String.Readable, callback Callable.Function, key_callback Callable.Function, tag variant.Any, accelerator Input.Key, index int64) int64 { //gd:NativeMenu.add_radio_check_item
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.add_radio_check_item, gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)|(gdextension.SizeCallable<<12)|(gdextension.SizeCallable<<16)|(gdextension.SizeVariant<<20)|(gdextension.SizeInt<<24)|(gdextension.SizeInt<<28), &struct {
+	r_args := struct {
 		rid          RID.Any
-		label        gdextension.String
-		callback     gdextension.Callable
-		key_callback gdextension.Callable
-		tag          gdextension.Variant
+		label        gdunsafe.String
+		callback     gdunsafe.Callable
+		key_callback gdunsafe.Callable
+		tag          gdunsafe.Variant
 		accelerator  Input.Key
 		index        int64
-	}{rid, pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), gdextension.Variant(pointers.Get(gd.InternalVariant(tag))), accelerator, index})
+	}{rid, pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), pointers.Get(gd.InternalVariant(tag)), accelerator, index}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.add_radio_check_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeCallable<<12)|(gdunsafe.ShapeCallable<<16)|(gdunsafe.ShapeVariant<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeInt<<28)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(callback)
 	runtime.KeepAlive(key_callback)
@@ -1355,16 +1383,17 @@ func (self class) AddRadioCheckItem(rid RID.Any, label String.Readable, callback
 }
 func (self class) AddIconRadioCheckItem(rid RID.Any, icon [1]gdclass.Texture2D, label String.Readable, callback Callable.Function, key_callback Callable.Function, tag variant.Any, accelerator Input.Key, index int64) int64 { //gd:NativeMenu.add_icon_radio_check_item
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.add_icon_radio_check_item, gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeString<<12)|(gdextension.SizeCallable<<16)|(gdextension.SizeCallable<<20)|(gdextension.SizeVariant<<24)|(gdextension.SizeInt<<28)|(gdextension.SizeInt<<32), &struct {
+	r_args := struct {
 		rid          RID.Any
-		icon         gdextension.Object
-		label        gdextension.String
-		callback     gdextension.Callable
-		key_callback gdextension.Callable
-		tag          gdextension.Variant
+		icon         gdunsafe.Object
+		label        gdunsafe.String
+		callback     gdunsafe.Callable
+		key_callback gdunsafe.Callable
+		tag          gdunsafe.Variant
 		accelerator  Input.Key
 		index        int64
-	}{rid, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), gdextension.Variant(pointers.Get(gd.InternalVariant(tag))), accelerator, index})
+	}{rid, gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]), pointers.Get(gd.InternalString(label)), pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), pointers.Get(gd.InternalVariant(tag)), accelerator, index}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.add_icon_radio_check_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeCallable<<16)|(gdunsafe.ShapeCallable<<20)|(gdunsafe.ShapeVariant<<24)|(gdunsafe.ShapeInt<<28)|(gdunsafe.ShapeInt<<32)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(icon[0].Anchor())
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(callback)
@@ -1375,17 +1404,18 @@ func (self class) AddIconRadioCheckItem(rid RID.Any, icon [1]gdclass.Texture2D, 
 }
 func (self class) AddMultistateItem(rid RID.Any, label String.Readable, max_states int64, default_state int64, callback Callable.Function, key_callback Callable.Function, tag variant.Any, accelerator Input.Key, index int64) int64 { //gd:NativeMenu.add_multistate_item
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.add_multistate_item, gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeCallable<<20)|(gdextension.SizeCallable<<24)|(gdextension.SizeVariant<<28)|(gdextension.SizeInt<<32)|(gdextension.SizeInt<<36), &struct {
+	r_args := struct {
 		rid           RID.Any
-		label         gdextension.String
+		label         gdunsafe.String
 		max_states    int64
 		default_state int64
-		callback      gdextension.Callable
-		key_callback  gdextension.Callable
-		tag           gdextension.Variant
+		callback      gdunsafe.Callable
+		key_callback  gdunsafe.Callable
+		tag           gdunsafe.Variant
 		accelerator   Input.Key
 		index         int64
-	}{rid, pointers.Get(gd.InternalString(label)), max_states, default_state, pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), gdextension.Variant(pointers.Get(gd.InternalVariant(tag))), accelerator, index})
+	}{rid, pointers.Get(gd.InternalString(label)), max_states, default_state, pointers.Get(gd.InternalCallable(callback)), pointers.Get(gd.InternalCallable(key_callback)), pointers.Get(gd.InternalVariant(tag)), accelerator, index}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.add_multistate_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeCallable<<20)|(gdunsafe.ShapeCallable<<24)|(gdunsafe.ShapeVariant<<28)|(gdunsafe.ShapeInt<<32)|(gdunsafe.ShapeInt<<36)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(label)
 	runtime.KeepAlive(callback)
 	runtime.KeepAlive(key_callback)
@@ -1395,361 +1425,403 @@ func (self class) AddMultistateItem(rid RID.Any, label String.Readable, max_stat
 }
 func (self class) AddSeparator(rid RID.Any, index int64) int64 { //gd:NativeMenu.add_separator
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.add_separator, gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		rid   RID.Any
 		index int64
-	}{rid, index})
+	}{rid, index}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.add_separator, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) FindItemIndexWithText(rid RID.Any, text String.Readable) int64 { //gd:NativeMenu.find_item_index_with_text
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.find_item_index_with_text, gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		rid  RID.Any
-		text gdextension.String
-	}{rid, pointers.Get(gd.InternalString(text))})
+		text gdunsafe.String
+	}{rid, pointers.Get(gd.InternalString(text))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.find_item_index_with_text, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(text)
 	var ret = r_ret
 	return ret
 }
 func (self class) FindItemIndexWithTag(rid RID.Any, tag variant.Any) int64 { //gd:NativeMenu.find_item_index_with_tag
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.find_item_index_with_tag, gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeVariant<<8), &struct {
+	r_args := struct {
 		rid RID.Any
-		tag gdextension.Variant
-	}{rid, gdextension.Variant(pointers.Get(gd.InternalVariant(tag)))})
+		tag gdunsafe.Variant
+	}{rid, pointers.Get(gd.InternalVariant(tag))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.find_item_index_with_tag, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(tag)
 	var ret = r_ret
 	return ret
 }
 func (self class) FindItemIndexWithSubmenu(rid RID.Any, submenu_rid RID.Any) int64 { //gd:NativeMenu.find_item_index_with_submenu
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.find_item_index_with_submenu, gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		rid         RID.Any
 		submenu_rid RID.Any
-	}{rid, submenu_rid})
+	}{rid, submenu_rid}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.find_item_index_with_submenu, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsItemChecked(rid RID.Any, idx int64) bool { //gd:NativeMenu.is_item_checked
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_item_checked, gdextension.SizeBool|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		rid RID.Any
 		idx int64
-	}{rid, idx})
+	}{rid, idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_item_checked, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsItemCheckable(rid RID.Any, idx int64) bool { //gd:NativeMenu.is_item_checkable
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_item_checkable, gdextension.SizeBool|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		rid RID.Any
 		idx int64
-	}{rid, idx})
+	}{rid, idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_item_checkable, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsItemRadioCheckable(rid RID.Any, idx int64) bool { //gd:NativeMenu.is_item_radio_checkable
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_item_radio_checkable, gdextension.SizeBool|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		rid RID.Any
 		idx int64
-	}{rid, idx})
+	}{rid, idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_item_radio_checkable, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetItemCallback(rid RID.Any, idx int64) Callable.Function { //gd:NativeMenu.get_item_callback
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Callable](gdreference.GetObject(self.AsObject()[0]), methods.get_item_callback, gdextension.SizeCallable|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		rid RID.Any
 		idx int64
-	}{rid, idx})
+	}{rid, idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Callable](methods.get_item_callback, gdunsafe.Shape(gdunsafe.ShapeCallable|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = Callable.Through(gd.WrapCallable(pointers.New[gd.Callable](r_ret)))
 	return ret
 }
 func (self class) GetItemKeyCallback(rid RID.Any, idx int64) Callable.Function { //gd:NativeMenu.get_item_key_callback
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Callable](gdreference.GetObject(self.AsObject()[0]), methods.get_item_key_callback, gdextension.SizeCallable|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		rid RID.Any
 		idx int64
-	}{rid, idx})
+	}{rid, idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Callable](methods.get_item_key_callback, gdunsafe.Shape(gdunsafe.ShapeCallable|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = Callable.Through(gd.WrapCallable(pointers.New[gd.Callable](r_ret)))
 	return ret
 }
 func (self class) GetItemTag(rid RID.Any, idx int64) variant.Any { //gd:NativeMenu.get_item_tag
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Variant](gdreference.GetObject(self.AsObject()[0]), methods.get_item_tag, gdextension.SizeVariant|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		rid RID.Any
 		idx int64
-	}{rid, idx})
+	}{rid, idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Variant](methods.get_item_tag, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) GetItemText(rid RID.Any, idx int64) String.Readable { //gd:NativeMenu.get_item_text
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.get_item_text, gdextension.SizeString|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		rid RID.Any
 		idx int64
-	}{rid, idx})
+	}{rid, idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.get_item_text, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetItemSubmenu(rid RID.Any, idx int64) RID.Any { //gd:NativeMenu.get_item_submenu
 	once.Do(singleton)
-	var r_ret = noescape.Call[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.get_item_submenu, gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		rid RID.Any
 		idx int64
-	}{rid, idx})
+	}{rid, idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[RID.Any](methods.get_item_submenu, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetItemAccelerator(rid RID.Any, idx int64) Input.Key { //gd:NativeMenu.get_item_accelerator
 	once.Do(singleton)
-	var r_ret = noescape.Call[Input.Key](gdreference.GetObject(self.AsObject()[0]), methods.get_item_accelerator, gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		rid RID.Any
 		idx int64
-	}{rid, idx})
+	}{rid, idx}
+	var r_ret = gdcast.To[Input.Key](gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_item_accelerator, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsItemDisabled(rid RID.Any, idx int64) bool { //gd:NativeMenu.is_item_disabled
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_item_disabled, gdextension.SizeBool|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		rid RID.Any
 		idx int64
-	}{rid, idx})
+	}{rid, idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_item_disabled, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsItemHidden(rid RID.Any, idx int64) bool { //gd:NativeMenu.is_item_hidden
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_item_hidden, gdextension.SizeBool|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		rid RID.Any
 		idx int64
-	}{rid, idx})
+	}{rid, idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_item_hidden, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetItemTooltip(rid RID.Any, idx int64) String.Readable { //gd:NativeMenu.get_item_tooltip
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.get_item_tooltip, gdextension.SizeString|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		rid RID.Any
 		idx int64
-	}{rid, idx})
+	}{rid, idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.get_item_tooltip, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetItemState(rid RID.Any, idx int64) int64 { //gd:NativeMenu.get_item_state
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.get_item_state, gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		rid RID.Any
 		idx int64
-	}{rid, idx})
+	}{rid, idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_item_state, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetItemMaxStates(rid RID.Any, idx int64) int64 { //gd:NativeMenu.get_item_max_states
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.get_item_max_states, gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		rid RID.Any
 		idx int64
-	}{rid, idx})
+	}{rid, idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_item_max_states, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetItemIcon(rid RID.Any, idx int64) [1]gdclass.Texture2D { //gd:NativeMenu.get_item_icon
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.get_item_icon, gdextension.SizeObject|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		rid RID.Any
 		idx int64
-	}{rid, idx})
+	}{rid, idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Object](methods.get_item_icon, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = [1]gdclass.Texture2D{gdclass.NewTexture2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetItemIndentationLevel(rid RID.Any, idx int64) int64 { //gd:NativeMenu.get_item_indentation_level
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.get_item_indentation_level, gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		rid RID.Any
 		idx int64
-	}{rid, idx})
+	}{rid, idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_item_indentation_level, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SetItemChecked(rid RID.Any, idx int64, checked bool) { //gd:NativeMenu.set_item_checked
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_item_checked, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		rid     RID.Any
 		idx     int64
 		checked bool
-	}{rid, idx, checked})
+	}{rid, idx, checked}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_checked, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SetItemCheckable(rid RID.Any, idx int64, checkable bool) { //gd:NativeMenu.set_item_checkable
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_item_checkable, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		rid       RID.Any
 		idx       int64
 		checkable bool
-	}{rid, idx, checkable})
+	}{rid, idx, checkable}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_checkable, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SetItemRadioCheckable(rid RID.Any, idx int64, checkable bool) { //gd:NativeMenu.set_item_radio_checkable
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_item_radio_checkable, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		rid       RID.Any
 		idx       int64
 		checkable bool
-	}{rid, idx, checkable})
+	}{rid, idx, checkable}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_radio_checkable, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SetItemCallback(rid RID.Any, idx int64, callback Callable.Function) { //gd:NativeMenu.set_item_callback
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_item_callback, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeCallable<<12), &struct {
+	r_args := struct {
 		rid      RID.Any
 		idx      int64
-		callback gdextension.Callable
-	}{rid, idx, pointers.Get(gd.InternalCallable(callback))})
+		callback gdunsafe.Callable
+	}{rid, idx, pointers.Get(gd.InternalCallable(callback))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_callback, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 }
 func (self class) SetItemHoverCallbacks(rid RID.Any, idx int64, callback Callable.Function) { //gd:NativeMenu.set_item_hover_callbacks
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_item_hover_callbacks, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeCallable<<12), &struct {
+	r_args := struct {
 		rid      RID.Any
 		idx      int64
-		callback gdextension.Callable
-	}{rid, idx, pointers.Get(gd.InternalCallable(callback))})
+		callback gdunsafe.Callable
+	}{rid, idx, pointers.Get(gd.InternalCallable(callback))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_hover_callbacks, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 }
 func (self class) SetItemKeyCallback(rid RID.Any, idx int64, key_callback Callable.Function) { //gd:NativeMenu.set_item_key_callback
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_item_key_callback, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeCallable<<12), &struct {
+	r_args := struct {
 		rid          RID.Any
 		idx          int64
-		key_callback gdextension.Callable
-	}{rid, idx, pointers.Get(gd.InternalCallable(key_callback))})
+		key_callback gdunsafe.Callable
+	}{rid, idx, pointers.Get(gd.InternalCallable(key_callback))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_key_callback, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(key_callback)
 }
 func (self class) SetItemTag(rid RID.Any, idx int64, tag variant.Any) { //gd:NativeMenu.set_item_tag
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_item_tag, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVariant<<12), &struct {
+	r_args := struct {
 		rid RID.Any
 		idx int64
-		tag gdextension.Variant
-	}{rid, idx, gdextension.Variant(pointers.Get(gd.InternalVariant(tag)))})
+		tag gdunsafe.Variant
+	}{rid, idx, pointers.Get(gd.InternalVariant(tag))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_tag, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeVariant<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(tag)
 }
 func (self class) SetItemText(rid RID.Any, idx int64, text String.Readable) { //gd:NativeMenu.set_item_text
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_item_text, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12), &struct {
+	r_args := struct {
 		rid  RID.Any
 		idx  int64
-		text gdextension.String
-	}{rid, idx, pointers.Get(gd.InternalString(text))})
+		text gdunsafe.String
+	}{rid, idx, pointers.Get(gd.InternalString(text))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_text, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(text)
 }
 func (self class) SetItemSubmenu(rid RID.Any, idx int64, submenu_rid RID.Any) { //gd:NativeMenu.set_item_submenu
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_item_submenu, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeRID<<12), &struct {
+	r_args := struct {
 		rid         RID.Any
 		idx         int64
 		submenu_rid RID.Any
-	}{rid, idx, submenu_rid})
+	}{rid, idx, submenu_rid}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_submenu, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeRID<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SetItemAccelerator(rid RID.Any, idx int64, keycode Input.Key) { //gd:NativeMenu.set_item_accelerator
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_item_accelerator, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		rid     RID.Any
 		idx     int64
 		keycode Input.Key
-	}{rid, idx, keycode})
+	}{rid, idx, keycode}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_accelerator, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SetItemDisabled(rid RID.Any, idx int64, disabled bool) { //gd:NativeMenu.set_item_disabled
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_item_disabled, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		rid      RID.Any
 		idx      int64
 		disabled bool
-	}{rid, idx, disabled})
+	}{rid, idx, disabled}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_disabled, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SetItemHidden(rid RID.Any, idx int64, hidden bool) { //gd:NativeMenu.set_item_hidden
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_item_hidden, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		rid    RID.Any
 		idx    int64
 		hidden bool
-	}{rid, idx, hidden})
+	}{rid, idx, hidden}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_hidden, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SetItemTooltip(rid RID.Any, idx int64, tooltip String.Readable) { //gd:NativeMenu.set_item_tooltip
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_item_tooltip, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12), &struct {
+	r_args := struct {
 		rid     RID.Any
 		idx     int64
-		tooltip gdextension.String
-	}{rid, idx, pointers.Get(gd.InternalString(tooltip))})
+		tooltip gdunsafe.String
+	}{rid, idx, pointers.Get(gd.InternalString(tooltip))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_tooltip, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(tooltip)
 }
 func (self class) SetItemState(rid RID.Any, idx int64, state int64) { //gd:NativeMenu.set_item_state
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_item_state, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		rid   RID.Any
 		idx   int64
 		state int64
-	}{rid, idx, state})
+	}{rid, idx, state}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_state, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SetItemMaxStates(rid RID.Any, idx int64, max_states int64) { //gd:NativeMenu.set_item_max_states
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_item_max_states, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		rid        RID.Any
 		idx        int64
 		max_states int64
-	}{rid, idx, max_states})
+	}{rid, idx, max_states}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_max_states, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SetItemIcon(rid RID.Any, idx int64, icon [1]gdclass.Texture2D) { //gd:NativeMenu.set_item_icon
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_item_icon, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeObject<<12), &struct {
+	r_args := struct {
 		rid  RID.Any
 		idx  int64
-		icon gdextension.Object
-	}{rid, idx, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]))})
+		icon gdunsafe.Object
+	}{rid, idx, gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_icon, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeObject<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(icon[0].Anchor())
 }
 func (self class) SetItemIndentationLevel(rid RID.Any, idx int64, level int64) { //gd:NativeMenu.set_item_indentation_level
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_item_indentation_level, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		rid   RID.Any
 		idx   int64
 		level int64
-	}{rid, idx, level})
+	}{rid, idx, level}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_indentation_level, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SetItemIndex(rid RID.Any, idx int64, target_idx int64) int64 { //gd:NativeMenu.set_item_index
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.set_item_index, gdextension.SizeInt|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		rid        RID.Any
 		idx        int64
 		target_idx int64
-	}{rid, idx, target_idx})
+	}{rid, idx, target_idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.set_item_index, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetItemCount(rid RID.Any) int64 { //gd:NativeMenu.get_item_count
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.get_item_count, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ rid RID.Any }{rid})
+	r_args := struct{ rid RID.Any }{rid}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_item_count, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsSystemMenu(rid RID.Any) bool { //gd:NativeMenu.is_system_menu
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_system_menu, gdextension.SizeBool|(gdextension.SizeRID<<4), &struct{ rid RID.Any }{rid})
+	r_args := struct{ rid RID.Any }{rid}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_system_menu, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) RemoveItem(rid RID.Any, idx int64) { //gd:NativeMenu.remove_item
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.remove_item, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		rid RID.Any
 		idx int64
-	}{rid, idx})
+	}{rid, idx}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.remove_item, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) Clear(rid RID.Any) { //gd:NativeMenu.clear
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.clear, 0|(gdextension.SizeRID<<4), &struct{ rid RID.Any }{rid})
+	r_args := struct{ rid RID.Any }{rid}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.clear, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 }
 
 func (self class) Virtual(name string) reflect.Value {

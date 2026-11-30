@@ -16,9 +16,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -56,7 +57,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -65,7 +68,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -100,19 +103,19 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.ResourceFormatSaver
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("ResourceFormatSaver")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("ResourceFormatSaver")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -173,11 +176,11 @@ Saves the given resource object to a file at the target 'path'. 'flags' is a bit
 Returns [Ok] on success, or an [Error] constant in case of failure.
 */
 func (Instance) _save(impl func(ptr gdclass.Receiver, resource Resource.Instance, path string, flags int) error) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var resource = [1]gdclass.Resource{gdclass.NewResource(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var resource = [1]gdclass.Resource{gdclass.NewResource(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetResource(resource[0])[0])
-		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 1)))))
+		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(path))
 		var flags = gd.UnsafeGet[int64](p_args, 2)
 		self := gdclass.ReceiverOf(class)
@@ -195,8 +198,8 @@ func (Instance) _save(impl func(ptr gdclass.Receiver, resource Resource.Instance
 Sets a new UID for the resource at the given 'path'. Returns [Ok] on success, or an [Error] constant in case of failure.
 */
 func (Instance) _set_uid(impl func(ptr gdclass.Receiver, path string, uid int) error) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 0)))))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(path))
 		var uid = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -214,8 +217,8 @@ func (Instance) _set_uid(impl func(ptr gdclass.Receiver, path string, uid int) e
 Returns whether the given resource object can be saved by this saver.
 */
 func (Instance) _recognize(impl func(ptr gdclass.Receiver, resource Resource.Instance) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var resource = [1]gdclass.Resource{gdclass.NewResource(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var resource = [1]gdclass.Resource{gdclass.NewResource(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetResource(resource[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -230,8 +233,8 @@ Returns the list of extensions available for saving the resource object, provide
 [Recognize]: https://pkg.go.dev/graphics.gd/classdb/ResourceFormatSaver#Interface
 */
 func (Instance) _get_recognized_extensions(impl func(ptr gdclass.Receiver, resource Resource.Instance) []string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var resource = [1]gdclass.Resource{gdclass.NewResource(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var resource = [1]gdclass.Resource{gdclass.NewResource(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetResource(resource[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -253,11 +256,11 @@ If this method is not implemented, the default behavior returns whether the path
 [GetRecognizedExtensions]: https://pkg.go.dev/graphics.gd/classdb/ResourceFormatSaver#Interface
 */
 func (Instance) _recognize_path(impl func(ptr gdclass.Receiver, resource Resource.Instance, path string) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var resource = [1]gdclass.Resource{gdclass.NewResource(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var resource = [1]gdclass.Resource{gdclass.NewResource(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetResource(resource[0])[0])
-		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 1)))))
+		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(path))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, resource, path.String())
@@ -271,14 +274,14 @@ type class [1]gdclass.ResourceFormatSaver
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewResourceFormatSaver(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewResourceFormatSaver(obj[0])
 		return true
 	}
@@ -294,24 +297,24 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetResourceFormatSaver(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.ResourceFormatSaver{gdclass.NewResourceFormatSaver(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.ResourceFormatSaver{gdclass.NewResourceFormatSaver(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 func (class) _save(impl func(ptr gdclass.Receiver, resource [1]gdclass.Resource, path String.Readable, flags int64) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var resource = [1]gdclass.Resource{gdclass.NewResource(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var resource = [1]gdclass.Resource{gdclass.NewResource(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetResource(resource[0])[0])
-		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 1)))))
+		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(path))
 		var flags = gd.UnsafeGet[int64](p_args, 2)
 		self := gdclass.ReceiverOf(class)
@@ -325,8 +328,8 @@ func (class) _save(impl func(ptr gdclass.Receiver, resource [1]gdclass.Resource,
 	}
 }
 func (class) _set_uid(impl func(ptr gdclass.Receiver, path String.Readable, uid int64) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 0)))))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(path))
 		var uid = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -340,8 +343,8 @@ func (class) _set_uid(impl func(ptr gdclass.Receiver, path String.Readable, uid 
 	}
 }
 func (class) _recognize(impl func(ptr gdclass.Receiver, resource [1]gdclass.Resource) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var resource = [1]gdclass.Resource{gdclass.NewResource(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var resource = [1]gdclass.Resource{gdclass.NewResource(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetResource(resource[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -350,8 +353,8 @@ func (class) _recognize(impl func(ptr gdclass.Receiver, resource [1]gdclass.Reso
 	}
 }
 func (class) _get_recognized_extensions(impl func(ptr gdclass.Receiver, resource [1]gdclass.Resource) Packed.Strings) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var resource = [1]gdclass.Resource{gdclass.NewResource(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var resource = [1]gdclass.Resource{gdclass.NewResource(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetResource(resource[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -365,11 +368,11 @@ func (class) _get_recognized_extensions(impl func(ptr gdclass.Receiver, resource
 	}
 }
 func (class) _recognize_path(impl func(ptr gdclass.Receiver, resource [1]gdclass.Resource, path String.Readable) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var resource = [1]gdclass.Resource{gdclass.NewResource(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var resource = [1]gdclass.Resource{gdclass.NewResource(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetResource(resource[0])[0])
-		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 1)))))
+		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(path))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, resource, path)

@@ -18,9 +18,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -65,7 +66,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -75,7 +78,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -110,56 +113,56 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.PhysicalBone3D
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	apply_central_impulse      gdextension.MethodForClass `hash:"3460891852"`
-	apply_impulse              gdextension.MethodForClass `hash:"2754756483"`
-	set_joint_type             gdextension.MethodForClass `hash:"2289552604"`
-	get_joint_type             gdextension.MethodForClass `hash:"931347320"`
-	set_joint_offset           gdextension.MethodForClass `hash:"2952846383"`
-	get_joint_offset           gdextension.MethodForClass `hash:"3229777777"`
-	set_joint_rotation         gdextension.MethodForClass `hash:"3460891852"`
-	get_joint_rotation         gdextension.MethodForClass `hash:"3360562783"`
-	set_body_offset            gdextension.MethodForClass `hash:"2952846383"`
-	get_body_offset            gdextension.MethodForClass `hash:"3229777777"`
-	get_simulate_physics       gdextension.MethodForClass `hash:"2240911060"`
-	is_simulating_physics      gdextension.MethodForClass `hash:"2240911060"`
-	get_bone_id                gdextension.MethodForClass `hash:"3905245786"`
-	set_mass                   gdextension.MethodForClass `hash:"373806689"`
-	get_mass                   gdextension.MethodForClass `hash:"1740695150"`
-	set_friction               gdextension.MethodForClass `hash:"373806689"`
-	get_friction               gdextension.MethodForClass `hash:"1740695150"`
-	set_bounce                 gdextension.MethodForClass `hash:"373806689"`
-	get_bounce                 gdextension.MethodForClass `hash:"1740695150"`
-	set_gravity_scale          gdextension.MethodForClass `hash:"373806689"`
-	get_gravity_scale          gdextension.MethodForClass `hash:"1740695150"`
-	set_linear_damp_mode       gdextension.MethodForClass `hash:"1244972221"`
-	get_linear_damp_mode       gdextension.MethodForClass `hash:"205884699"`
-	set_angular_damp_mode      gdextension.MethodForClass `hash:"1244972221"`
-	get_angular_damp_mode      gdextension.MethodForClass `hash:"205884699"`
-	set_linear_damp            gdextension.MethodForClass `hash:"373806689"`
-	get_linear_damp            gdextension.MethodForClass `hash:"1740695150"`
-	set_angular_damp           gdextension.MethodForClass `hash:"373806689"`
-	get_angular_damp           gdextension.MethodForClass `hash:"1740695150"`
-	set_linear_velocity        gdextension.MethodForClass `hash:"3460891852"`
-	get_linear_velocity        gdextension.MethodForClass `hash:"3360562783"`
-	set_angular_velocity       gdextension.MethodForClass `hash:"3460891852"`
-	get_angular_velocity       gdextension.MethodForClass `hash:"3360562783"`
-	set_use_custom_integrator  gdextension.MethodForClass `hash:"2586408642"`
-	is_using_custom_integrator gdextension.MethodForClass `hash:"2240911060"`
-	set_can_sleep              gdextension.MethodForClass `hash:"2586408642"`
-	is_able_to_sleep           gdextension.MethodForClass `hash:"36873697"`
+	apply_central_impulse      gdunsafe.Method `hash:"3460891852"`
+	apply_impulse              gdunsafe.Method `hash:"2754756483"`
+	set_joint_type             gdunsafe.Method `hash:"2289552604"`
+	get_joint_type             gdunsafe.Method `hash:"931347320"`
+	set_joint_offset           gdunsafe.Method `hash:"2952846383"`
+	get_joint_offset           gdunsafe.Method `hash:"3229777777"`
+	set_joint_rotation         gdunsafe.Method `hash:"3460891852"`
+	get_joint_rotation         gdunsafe.Method `hash:"3360562783"`
+	set_body_offset            gdunsafe.Method `hash:"2952846383"`
+	get_body_offset            gdunsafe.Method `hash:"3229777777"`
+	get_simulate_physics       gdunsafe.Method `hash:"2240911060"`
+	is_simulating_physics      gdunsafe.Method `hash:"2240911060"`
+	get_bone_id                gdunsafe.Method `hash:"3905245786"`
+	set_mass                   gdunsafe.Method `hash:"373806689"`
+	get_mass                   gdunsafe.Method `hash:"1740695150"`
+	set_friction               gdunsafe.Method `hash:"373806689"`
+	get_friction               gdunsafe.Method `hash:"1740695150"`
+	set_bounce                 gdunsafe.Method `hash:"373806689"`
+	get_bounce                 gdunsafe.Method `hash:"1740695150"`
+	set_gravity_scale          gdunsafe.Method `hash:"373806689"`
+	get_gravity_scale          gdunsafe.Method `hash:"1740695150"`
+	set_linear_damp_mode       gdunsafe.Method `hash:"1244972221"`
+	get_linear_damp_mode       gdunsafe.Method `hash:"205884699"`
+	set_angular_damp_mode      gdunsafe.Method `hash:"1244972221"`
+	get_angular_damp_mode      gdunsafe.Method `hash:"205884699"`
+	set_linear_damp            gdunsafe.Method `hash:"373806689"`
+	get_linear_damp            gdunsafe.Method `hash:"1740695150"`
+	set_angular_damp           gdunsafe.Method `hash:"373806689"`
+	get_angular_damp           gdunsafe.Method `hash:"1740695150"`
+	set_linear_velocity        gdunsafe.Method `hash:"3460891852"`
+	get_linear_velocity        gdunsafe.Method `hash:"3360562783"`
+	set_angular_velocity       gdunsafe.Method `hash:"3460891852"`
+	get_angular_velocity       gdunsafe.Method `hash:"3360562783"`
+	set_use_custom_integrator  gdunsafe.Method `hash:"2586408642"`
+	is_using_custom_integrator gdunsafe.Method `hash:"2240911060"`
+	set_can_sleep              gdunsafe.Method `hash:"2586408642"`
+	is_able_to_sleep           gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("PhysicalBone3D")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("PhysicalBone3D")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -200,8 +203,8 @@ Called during physics processing, allowing you to read and safely modify the sim
 [CustomIntegrator]: https://pkg.go.dev/graphics.gd/classdb/PhysicalBone3D#Instance.CustomIntegrator
 */
 func (Instance) _integrate_forces(impl func(ptr gdclass.Receiver, state PhysicsDirectBodyState3D.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var state = [1]gdclass.PhysicsDirectBodyState3D{gdclass.NewPhysicsDirectBodyState3D(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var state = [1]gdclass.PhysicsDirectBodyState3D{gdclass.NewPhysicsDirectBodyState3D(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetPhysicsDirectBodyState3D(state[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -271,14 +274,14 @@ type class [1]gdclass.PhysicalBone3D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewPhysicalBone3D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewPhysicalBone3D(obj[0])
 		return true
 	}
@@ -294,15 +297,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetPhysicalBone3D(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.PhysicalBone3D{gdclass.NewPhysicalBone3D(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.PhysicalBone3D{gdclass.NewPhysicalBone3D(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -551,8 +554,8 @@ func (self Instance) SetCanSleep(value bool) Instance { //gd:PhysicalBone3D.can_
 	return self
 }
 func (class) _integrate_forces(impl func(ptr gdclass.Receiver, state [1]gdclass.PhysicsDirectBodyState3D)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var state = [1]gdclass.PhysicsDirectBodyState3D{gdclass.NewPhysicsDirectBodyState3D(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var state = [1]gdclass.PhysicsDirectBodyState3D{gdclass.NewPhysicsDirectBodyState3D(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetPhysicsDirectBodyState3D(state[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -561,190 +564,227 @@ func (class) _integrate_forces(impl func(ptr gdclass.Receiver, state [1]gdclass.
 }
 
 func (self class) ApplyCentralImpulse(impulse Vector3.XYZ) { //gd:PhysicalBone3D.apply_central_impulse
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.apply_central_impulse, 0|(gdextension.SizeVector3<<4), &struct{ impulse Vector3.XYZ }{impulse})
+	r_args := struct{ impulse Vector3.XYZ }{impulse}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.apply_central_impulse, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ApplyImpulse(impulse Vector3.XYZ, position Vector3.XYZ) { //gd:PhysicalBone3D.apply_impulse
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.apply_impulse, 0|(gdextension.SizeVector3<<4)|(gdextension.SizeVector3<<8), &struct {
+	r_args := struct {
 		impulse  Vector3.XYZ
 		position Vector3.XYZ
-	}{impulse, position})
+	}{impulse, position}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.apply_impulse, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeVector3<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetJointType(joint_type JointType) { //gd:PhysicalBone3D.set_joint_type
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_joint_type, 0|(gdextension.SizeInt<<4), &struct{ joint_type JointType }{joint_type})
+	r_args := struct{ joint_type JointType }{joint_type}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_joint_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJointType() JointType { //gd:PhysicalBone3D.get_joint_type
-	var r_ret = noescape.Call[JointType](gd.ObjectChecked(self.AsObject()), methods.get_joint_type, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[JointType](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_joint_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetJointOffset(offset Transform3D.BasisOrigin) { //gd:PhysicalBone3D.set_joint_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_joint_offset, 0|(gdextension.SizeTransform3D<<4), &struct{ offset Transform3D.BasisOrigin }{gd.Transposed(offset)})
+	r_args := struct{ offset Transform3D.BasisOrigin }{gd.Transposed(offset)}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_joint_offset, gdunsafe.Shape(0|(gdunsafe.ShapeTransform3D<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJointOffset() Transform3D.BasisOrigin { //gd:PhysicalBone3D.get_joint_offset
-	var r_ret = jumponly.Call[Transform3D.BasisOrigin](gd.ObjectChecked(self.AsObject()), methods.get_joint_offset, gdextension.SizeTransform3D, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Transform3D.BasisOrigin](gd.ObjectChecked(self.AsObject()), methods.get_joint_offset, gdunsafe.Shape(gdunsafe.ShapeTransform3D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
 	return ret
 }
 func (self class) SetJointRotation(euler Vector3.XYZ) { //gd:PhysicalBone3D.set_joint_rotation
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_joint_rotation, 0|(gdextension.SizeVector3<<4), &struct{ euler Vector3.XYZ }{euler})
+	r_args := struct{ euler Vector3.XYZ }{euler}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_joint_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJointRotation() Vector3.XYZ { //gd:PhysicalBone3D.get_joint_rotation
-	var r_ret = noescape.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_joint_rotation, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3.XYZ](methods.get_joint_rotation, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBodyOffset(offset Transform3D.BasisOrigin) { //gd:PhysicalBone3D.set_body_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_body_offset, 0|(gdextension.SizeTransform3D<<4), &struct{ offset Transform3D.BasisOrigin }{gd.Transposed(offset)})
+	r_args := struct{ offset Transform3D.BasisOrigin }{gd.Transposed(offset)}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_body_offset, gdunsafe.Shape(0|(gdunsafe.ShapeTransform3D<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBodyOffset() Transform3D.BasisOrigin { //gd:PhysicalBone3D.get_body_offset
-	var r_ret = jumponly.Call[Transform3D.BasisOrigin](gd.ObjectChecked(self.AsObject()), methods.get_body_offset, gdextension.SizeTransform3D, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Transform3D.BasisOrigin](gd.ObjectChecked(self.AsObject()), methods.get_body_offset, gdunsafe.Shape(gdunsafe.ShapeTransform3D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
 	return ret
 }
 func (self class) GetSimulatePhysics() bool { //gd:PhysicalBone3D.get_simulate_physics
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_simulate_physics, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_simulate_physics, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsSimulatingPhysics() bool { //gd:PhysicalBone3D.is_simulating_physics
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_simulating_physics, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_simulating_physics, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetBoneId() int64 { //gd:PhysicalBone3D.get_bone_id
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_bone_id, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_bone_id, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMass(mass float64) { //gd:PhysicalBone3D.set_mass
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_mass, 0|(gdextension.SizeFloat<<4), &struct{ mass float64 }{mass})
+	r_args := struct{ mass float64 }{mass}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mass, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMass() float64 { //gd:PhysicalBone3D.get_mass
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_mass, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_mass, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFriction(friction float64) { //gd:PhysicalBone3D.set_friction
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_friction, 0|(gdextension.SizeFloat<<4), &struct{ friction float64 }{friction})
+	r_args := struct{ friction float64 }{friction}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_friction, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFriction() float64 { //gd:PhysicalBone3D.get_friction
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_friction, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_friction, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBounce(bounce float64) { //gd:PhysicalBone3D.set_bounce
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_bounce, 0|(gdextension.SizeFloat<<4), &struct{ bounce float64 }{bounce})
+	r_args := struct{ bounce float64 }{bounce}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bounce, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBounce() float64 { //gd:PhysicalBone3D.get_bounce
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_bounce, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_bounce, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetGravityScale(gravity_scale float64) { //gd:PhysicalBone3D.set_gravity_scale
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_gravity_scale, 0|(gdextension.SizeFloat<<4), &struct{ gravity_scale float64 }{gravity_scale})
+	r_args := struct{ gravity_scale float64 }{gravity_scale}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_gravity_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGravityScale() float64 { //gd:PhysicalBone3D.get_gravity_scale
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_gravity_scale, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_gravity_scale, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLinearDampMode(linear_damp_mode DampMode) { //gd:PhysicalBone3D.set_linear_damp_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_linear_damp_mode, 0|(gdextension.SizeInt<<4), &struct{ linear_damp_mode DampMode }{linear_damp_mode})
+	r_args := struct{ linear_damp_mode DampMode }{linear_damp_mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_linear_damp_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLinearDampMode() DampMode { //gd:PhysicalBone3D.get_linear_damp_mode
-	var r_ret = jumponly.Call[DampMode](gd.ObjectChecked(self.AsObject()), methods.get_linear_damp_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[DampMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_linear_damp_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAngularDampMode(angular_damp_mode DampMode) { //gd:PhysicalBone3D.set_angular_damp_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_angular_damp_mode, 0|(gdextension.SizeInt<<4), &struct{ angular_damp_mode DampMode }{angular_damp_mode})
+	r_args := struct{ angular_damp_mode DampMode }{angular_damp_mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_angular_damp_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAngularDampMode() DampMode { //gd:PhysicalBone3D.get_angular_damp_mode
-	var r_ret = jumponly.Call[DampMode](gd.ObjectChecked(self.AsObject()), methods.get_angular_damp_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[DampMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_angular_damp_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLinearDamp(linear_damp float64) { //gd:PhysicalBone3D.set_linear_damp
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_linear_damp, 0|(gdextension.SizeFloat<<4), &struct{ linear_damp float64 }{linear_damp})
+	r_args := struct{ linear_damp float64 }{linear_damp}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_linear_damp, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLinearDamp() float64 { //gd:PhysicalBone3D.get_linear_damp
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_linear_damp, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_linear_damp, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAngularDamp(angular_damp float64) { //gd:PhysicalBone3D.set_angular_damp
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_angular_damp, 0|(gdextension.SizeFloat<<4), &struct{ angular_damp float64 }{angular_damp})
+	r_args := struct{ angular_damp float64 }{angular_damp}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_angular_damp, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAngularDamp() float64 { //gd:PhysicalBone3D.get_angular_damp
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_angular_damp, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_angular_damp, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLinearVelocity(linear_velocity Vector3.XYZ) { //gd:PhysicalBone3D.set_linear_velocity
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_linear_velocity, 0|(gdextension.SizeVector3<<4), &struct{ linear_velocity Vector3.XYZ }{linear_velocity})
+	r_args := struct{ linear_velocity Vector3.XYZ }{linear_velocity}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_linear_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLinearVelocity() Vector3.XYZ { //gd:PhysicalBone3D.get_linear_velocity
-	var r_ret = noescape.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_linear_velocity, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3.XYZ](methods.get_linear_velocity, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAngularVelocity(angular_velocity Vector3.XYZ) { //gd:PhysicalBone3D.set_angular_velocity
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_angular_velocity, 0|(gdextension.SizeVector3<<4), &struct{ angular_velocity Vector3.XYZ }{angular_velocity})
+	r_args := struct{ angular_velocity Vector3.XYZ }{angular_velocity}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_angular_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAngularVelocity() Vector3.XYZ { //gd:PhysicalBone3D.get_angular_velocity
-	var r_ret = noescape.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_angular_velocity, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3.XYZ](methods.get_angular_velocity, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUseCustomIntegrator(enable bool) { //gd:PhysicalBone3D.set_use_custom_integrator
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_custom_integrator, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_custom_integrator, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingCustomIntegrator() bool { //gd:PhysicalBone3D.is_using_custom_integrator
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_using_custom_integrator, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_using_custom_integrator, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCanSleep(able_to_sleep bool) { //gd:PhysicalBone3D.set_can_sleep
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_can_sleep, 0|(gdextension.SizeBool<<4), &struct{ able_to_sleep bool }{able_to_sleep})
+	r_args := struct{ able_to_sleep bool }{able_to_sleep}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_can_sleep, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAbleToSleep() bool { //gd:PhysicalBone3D.is_able_to_sleep
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_able_to_sleep, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_able_to_sleep, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

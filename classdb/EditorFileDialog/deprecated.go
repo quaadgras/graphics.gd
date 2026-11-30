@@ -6,8 +6,8 @@ package EditorFileDialog
 
 import "runtime"
 import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/classdb/Control"
@@ -51,10 +51,11 @@ func (self Instance) SetDisableOverwriteWarning(value bool) Instance { //gd:Edit
 
 // Deprecated: This feature is no longer supported.
 func (self class) AddSideMenu(menu [1]gdclass.Control, title String.Readable) { //gd:EditorFileDialog.add_side_menu
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_side_menu, 0|(gdextension.SizeObject<<4)|(gdextension.SizeString<<8), &struct {
-		menu  gdextension.Object
-		title gdextension.String
-	}{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(menu[0])[0])), pointers.Get(gd.InternalString(title))})
+	r_args := struct {
+		menu  gdunsafe.Object
+		title gdunsafe.String
+	}{gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(menu[0])[0]), pointers.Get(gd.InternalString(title))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_side_menu, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(menu[0].Anchor())
 	runtime.KeepAlive(title)

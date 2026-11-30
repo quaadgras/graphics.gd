@@ -119,9 +119,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -160,7 +161,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -169,7 +172,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -202,37 +205,37 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.WebXRInterface
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	is_session_supported                gdextension.MethodForClass `hash:"83702148"`
-	set_session_mode                    gdextension.MethodForClass `hash:"83702148"`
-	get_session_mode                    gdextension.MethodForClass `hash:"201670096"`
-	set_required_features               gdextension.MethodForClass `hash:"83702148"`
-	get_required_features               gdextension.MethodForClass `hash:"201670096"`
-	set_optional_features               gdextension.MethodForClass `hash:"83702148"`
-	get_optional_features               gdextension.MethodForClass `hash:"201670096"`
-	get_reference_space_type            gdextension.MethodForClass `hash:"201670096"`
-	get_enabled_features                gdextension.MethodForClass `hash:"201670096"`
-	set_requested_reference_space_types gdextension.MethodForClass `hash:"83702148"`
-	get_requested_reference_space_types gdextension.MethodForClass `hash:"201670096"`
-	is_input_source_active              gdextension.MethodForClass `hash:"1116898809"`
-	get_input_source_tracker            gdextension.MethodForClass `hash:"399776966"`
-	get_input_source_target_ray_mode    gdextension.MethodForClass `hash:"2852387453"`
-	get_visibility_state                gdextension.MethodForClass `hash:"201670096"`
-	get_display_refresh_rate            gdextension.MethodForClass `hash:"1740695150"`
-	set_display_refresh_rate            gdextension.MethodForClass `hash:"373806689"`
-	get_available_display_refresh_rates gdextension.MethodForClass `hash:"3995934104"`
+	is_session_supported                gdunsafe.Method `hash:"83702148"`
+	set_session_mode                    gdunsafe.Method `hash:"83702148"`
+	get_session_mode                    gdunsafe.Method `hash:"201670096"`
+	set_required_features               gdunsafe.Method `hash:"83702148"`
+	get_required_features               gdunsafe.Method `hash:"201670096"`
+	set_optional_features               gdunsafe.Method `hash:"83702148"`
+	get_optional_features               gdunsafe.Method `hash:"201670096"`
+	get_reference_space_type            gdunsafe.Method `hash:"201670096"`
+	get_enabled_features                gdunsafe.Method `hash:"201670096"`
+	set_requested_reference_space_types gdunsafe.Method `hash:"83702148"`
+	get_requested_reference_space_types gdunsafe.Method `hash:"201670096"`
+	is_input_source_active              gdunsafe.Method `hash:"1116898809"`
+	get_input_source_tracker            gdunsafe.Method `hash:"399776966"`
+	get_input_source_target_ray_mode    gdunsafe.Method `hash:"2852387453"`
+	get_visibility_state                gdunsafe.Method `hash:"201670096"`
+	get_display_refresh_rate            gdunsafe.Method `hash:"1740695150"`
+	set_display_refresh_rate            gdunsafe.Method `hash:"373806689"`
+	get_available_display_refresh_rates gdunsafe.Method `hash:"3995934104"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("WebXRInterface")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("WebXRInterface")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -342,14 +345,14 @@ type class [1]gdclass.WebXRInterface
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewWebXRInterface(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewWebXRInterface(obj[0])
 		return true
 	}
@@ -365,15 +368,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetWebXRInterface(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.WebXRInterface{gdclass.NewWebXRInterface(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.WebXRInterface{gdclass.NewWebXRInterface(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -511,102 +514,120 @@ func (self Instance) VisibilityState() string { //gd:WebXRInterface.visibility_s
 }
 
 func (self class) IsSessionSupported(session_mode String.Readable) { //gd:WebXRInterface.is_session_supported
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.is_session_supported, 0|(gdextension.SizeString<<4), &struct{ session_mode gdextension.String }{pointers.Get(gd.InternalString(session_mode))})
+	r_args := struct{ session_mode gdunsafe.String }{pointers.Get(gd.InternalString(session_mode))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.is_session_supported, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(session_mode)
 }
 func (self class) SetSessionMode(session_mode String.Readable) { //gd:WebXRInterface.set_session_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_session_mode, 0|(gdextension.SizeString<<4), &struct{ session_mode gdextension.String }{pointers.Get(gd.InternalString(session_mode))})
+	r_args := struct{ session_mode gdunsafe.String }{pointers.Get(gd.InternalString(session_mode))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_session_mode, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(session_mode)
 }
 func (self class) GetSessionMode() String.Readable { //gd:WebXRInterface.get_session_mode
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_session_mode, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_session_mode, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetRequiredFeatures(required_features String.Readable) { //gd:WebXRInterface.set_required_features
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_required_features, 0|(gdextension.SizeString<<4), &struct{ required_features gdextension.String }{pointers.Get(gd.InternalString(required_features))})
+	r_args := struct{ required_features gdunsafe.String }{pointers.Get(gd.InternalString(required_features))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_required_features, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(required_features)
 }
 func (self class) GetRequiredFeatures() String.Readable { //gd:WebXRInterface.get_required_features
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_required_features, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_required_features, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetOptionalFeatures(optional_features String.Readable) { //gd:WebXRInterface.set_optional_features
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_optional_features, 0|(gdextension.SizeString<<4), &struct{ optional_features gdextension.String }{pointers.Get(gd.InternalString(optional_features))})
+	r_args := struct{ optional_features gdunsafe.String }{pointers.Get(gd.InternalString(optional_features))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_optional_features, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(optional_features)
 }
 func (self class) GetOptionalFeatures() String.Readable { //gd:WebXRInterface.get_optional_features
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_optional_features, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_optional_features, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetReferenceSpaceType() String.Readable { //gd:WebXRInterface.get_reference_space_type
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_reference_space_type, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_reference_space_type, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetEnabledFeatures() String.Readable { //gd:WebXRInterface.get_enabled_features
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_enabled_features, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_enabled_features, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetRequestedReferenceSpaceTypes(requested_reference_space_types String.Readable) { //gd:WebXRInterface.set_requested_reference_space_types
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_requested_reference_space_types, 0|(gdextension.SizeString<<4), &struct{ requested_reference_space_types gdextension.String }{pointers.Get(gd.InternalString(requested_reference_space_types))})
+	r_args := struct{ requested_reference_space_types gdunsafe.String }{pointers.Get(gd.InternalString(requested_reference_space_types))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_requested_reference_space_types, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(requested_reference_space_types)
 }
 func (self class) GetRequestedReferenceSpaceTypes() String.Readable { //gd:WebXRInterface.get_requested_reference_space_types
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_requested_reference_space_types, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_requested_reference_space_types, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) IsInputSourceActive(input_source_id int64) bool { //gd:WebXRInterface.is_input_source_active
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_input_source_active, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ input_source_id int64 }{input_source_id})
+	r_args := struct{ input_source_id int64 }{input_source_id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_input_source_active, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetInputSourceTracker(input_source_id int64) [1]gdclass.XRControllerTracker { //gd:WebXRInterface.get_input_source_tracker
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_input_source_tracker, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ input_source_id int64 }{input_source_id})
+	r_args := struct{ input_source_id int64 }{input_source_id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_input_source_tracker, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.XRControllerTracker{gdclass.NewXRControllerTracker(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetInputSourceTargetRayMode(input_source_id int64) TargetRayMode { //gd:WebXRInterface.get_input_source_target_ray_mode
-	var r_ret = noescape.Call[TargetRayMode](gd.ObjectChecked(self.AsObject()), methods.get_input_source_target_ray_mode, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ input_source_id int64 }{input_source_id})
+	r_args := struct{ input_source_id int64 }{input_source_id}
+	var r_ret = gdcast.To[TargetRayMode](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_input_source_target_ray_mode, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetVisibilityState() String.Readable { //gd:WebXRInterface.get_visibility_state
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_visibility_state, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_visibility_state, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetDisplayRefreshRate() float64 { //gd:WebXRInterface.get_display_refresh_rate
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_display_refresh_rate, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_display_refresh_rate, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDisplayRefreshRate(refresh_rate float64) { //gd:WebXRInterface.set_display_refresh_rate
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_display_refresh_rate, 0|(gdextension.SizeFloat<<4), &struct{ refresh_rate float64 }{refresh_rate})
+	r_args := struct{ refresh_rate float64 }{refresh_rate}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_display_refresh_rate, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAvailableDisplayRefreshRates() Array.Any { //gd:WebXRInterface.get_available_display_refresh_rates
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_available_display_refresh_rates, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_available_display_refresh_rates, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret

@@ -7,9 +7,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -48,7 +49,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -57,7 +60,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -92,22 +95,22 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.PhysicsServer3DRenderingServerHandler
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_vertex gdextension.MethodForClass `hash:"1530502735"`
-	set_normal gdextension.MethodForClass `hash:"1530502735"`
-	set_aabb   gdextension.MethodForClass `hash:"259215842"`
+	set_vertex gdunsafe.Method `hash:"1530502735"`
+	set_normal gdunsafe.Method `hash:"1530502735"`
+	set_aabb   gdunsafe.Method `hash:"259215842"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("PhysicsServer3DRenderingServerHandler")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("PhysicsServer3DRenderingServerHandler")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -163,7 +166,7 @@ Note: The 'vertex' parameter used to be of type const void* prior to Godot 4.2.
 [SoftBody3D]: https://pkg.go.dev/graphics.gd/classdb/SoftBody3D
 */
 func (Instance) _set_vertex(impl func(ptr gdclass.Receiver, vertex_id int, vertex Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var vertex_id = gd.UnsafeGet[int64](p_args, 0)
 		var vertex = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -180,7 +183,7 @@ Note: The 'normal' parameter used to be of type const void* prior to Godot 4.2.
 [SoftBody3D]: https://pkg.go.dev/graphics.gd/classdb/SoftBody3D
 */
 func (Instance) _set_normal(impl func(ptr gdclass.Receiver, vertex_id int, normal Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var vertex_id = gd.UnsafeGet[int64](p_args, 0)
 		var normal = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -195,7 +198,7 @@ Called by the [PhysicsServer3D] to set the bounding box for the [SoftBody3D].
 [SoftBody3D]: https://pkg.go.dev/graphics.gd/classdb/SoftBody3D
 */
 func (Instance) _set_aabb(impl func(ptr gdclass.Receiver, aabb AABB.PositionSize)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var aabb = gd.UnsafeGet[AABB.PositionSize](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, aabb)
@@ -244,14 +247,14 @@ type class [1]gdclass.PhysicsServer3DRenderingServerHandler
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewPhysicsServer3DRenderingServerHandler(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewPhysicsServer3DRenderingServerHandler(obj[0])
 		return true
 	}
@@ -267,20 +270,20 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetPhysicsServer3DRenderingServerHandler(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.PhysicsServer3DRenderingServerHandler{gdclass.NewPhysicsServer3DRenderingServerHandler(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.PhysicsServer3DRenderingServerHandler{gdclass.NewPhysicsServer3DRenderingServerHandler(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 func (class) _set_vertex(impl func(ptr gdclass.Receiver, vertex_id int64, vertex Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var vertex_id = gd.UnsafeGet[int64](p_args, 0)
 		var vertex = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -288,7 +291,7 @@ func (class) _set_vertex(impl func(ptr gdclass.Receiver, vertex_id int64, vertex
 	}
 }
 func (class) _set_normal(impl func(ptr gdclass.Receiver, vertex_id int64, normal Vector3.XYZ)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var vertex_id = gd.UnsafeGet[int64](p_args, 0)
 		var normal = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -296,7 +299,7 @@ func (class) _set_normal(impl func(ptr gdclass.Receiver, vertex_id int64, normal
 	}
 }
 func (class) _set_aabb(impl func(ptr gdclass.Receiver, aabb AABB.PositionSize)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var aabb = gd.UnsafeGet[AABB.PositionSize](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, aabb)
@@ -304,21 +307,24 @@ func (class) _set_aabb(impl func(ptr gdclass.Receiver, aabb AABB.PositionSize)) 
 }
 
 func (self class) SetVertex(vertex_id int64, vertex Vector3.XYZ) { //gd:PhysicsServer3DRenderingServerHandler.set_vertex
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_vertex, 0|(gdextension.SizeInt<<4)|(gdextension.SizeVector3<<8), &struct {
+	r_args := struct {
 		vertex_id int64
 		vertex    Vector3.XYZ
-	}{vertex_id, vertex})
+	}{vertex_id, vertex}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertex, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector3<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetNormal(vertex_id int64, normal Vector3.XYZ) { //gd:PhysicsServer3DRenderingServerHandler.set_normal
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_normal, 0|(gdextension.SizeInt<<4)|(gdextension.SizeVector3<<8), &struct {
+	r_args := struct {
 		vertex_id int64
 		normal    Vector3.XYZ
-	}{vertex_id, normal})
+	}{vertex_id, normal}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_normal, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector3<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetAabb(aabb AABB.PositionSize) { //gd:PhysicsServer3DRenderingServerHandler.set_aabb
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_aabb, 0|(gdextension.SizeAABB<<4), &struct{ aabb AABB.PositionSize }{aabb})
+	r_args := struct{ aabb AABB.PositionSize }{aabb}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_aabb, gdunsafe.Shape(0|(gdunsafe.ShapeAABB<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsPhysicsServer3DRenderingServerHandler() Advanced         { return Advanced(o) }

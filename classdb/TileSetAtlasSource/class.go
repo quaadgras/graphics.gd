@@ -23,9 +23,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -70,7 +71,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -80,7 +83,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -113,60 +116,60 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.TileSetAtlasSource
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_texture                       gdextension.MethodForClass `hash:"4051416890"`
-	get_texture                       gdextension.MethodForClass `hash:"3635182373"`
-	set_margins                       gdextension.MethodForClass `hash:"1130785943"`
-	get_margins                       gdextension.MethodForClass `hash:"3690982128"`
-	set_separation                    gdextension.MethodForClass `hash:"1130785943"`
-	get_separation                    gdextension.MethodForClass `hash:"3690982128"`
-	set_texture_region_size           gdextension.MethodForClass `hash:"1130785943"`
-	get_texture_region_size           gdextension.MethodForClass `hash:"3690982128"`
-	set_use_texture_padding           gdextension.MethodForClass `hash:"2586408642"`
-	get_use_texture_padding           gdextension.MethodForClass `hash:"36873697"`
-	create_tile                       gdextension.MethodForClass `hash:"190528769"`
-	remove_tile                       gdextension.MethodForClass `hash:"1130785943"`
-	move_tile_in_atlas                gdextension.MethodForClass `hash:"3870111920"`
-	get_tile_size_in_atlas            gdextension.MethodForClass `hash:"3050897911"`
-	has_room_for_tile                 gdextension.MethodForClass `hash:"3018597268"`
-	get_tiles_to_be_removed_on_change gdextension.MethodForClass `hash:"1240378054"`
-	get_tile_at_coords                gdextension.MethodForClass `hash:"3050897911"`
-	has_tiles_outside_texture         gdextension.MethodForClass `hash:"36873697"`
-	clear_tiles_outside_texture       gdextension.MethodForClass `hash:"3218959716"`
-	set_tile_animation_columns        gdextension.MethodForClass `hash:"3200960707"`
-	get_tile_animation_columns        gdextension.MethodForClass `hash:"2485466453"`
-	set_tile_animation_separation     gdextension.MethodForClass `hash:"1941061099"`
-	get_tile_animation_separation     gdextension.MethodForClass `hash:"3050897911"`
-	set_tile_animation_speed          gdextension.MethodForClass `hash:"2262553149"`
-	get_tile_animation_speed          gdextension.MethodForClass `hash:"719993801"`
-	set_tile_animation_mode           gdextension.MethodForClass `hash:"3192753483"`
-	get_tile_animation_mode           gdextension.MethodForClass `hash:"4025349959"`
-	set_tile_animation_frames_count   gdextension.MethodForClass `hash:"3200960707"`
-	get_tile_animation_frames_count   gdextension.MethodForClass `hash:"2485466453"`
-	set_tile_animation_frame_duration gdextension.MethodForClass `hash:"2843487787"`
-	get_tile_animation_frame_duration gdextension.MethodForClass `hash:"1802448425"`
-	get_tile_animation_total_duration gdextension.MethodForClass `hash:"719993801"`
-	create_alternative_tile           gdextension.MethodForClass `hash:"2226298068"`
-	remove_alternative_tile           gdextension.MethodForClass `hash:"3200960707"`
-	set_alternative_tile_id           gdextension.MethodForClass `hash:"1499785778"`
-	get_next_alternative_tile_id      gdextension.MethodForClass `hash:"2485466453"`
-	get_tile_data                     gdextension.MethodForClass `hash:"3534028207"`
-	get_atlas_grid_size               gdextension.MethodForClass `hash:"3690982128"`
-	get_tile_texture_region           gdextension.MethodForClass `hash:"241857547"`
-	get_runtime_texture               gdextension.MethodForClass `hash:"3635182373"`
-	get_runtime_tile_texture_region   gdextension.MethodForClass `hash:"104874263"`
+	set_texture                       gdunsafe.Method `hash:"4051416890"`
+	get_texture                       gdunsafe.Method `hash:"3635182373"`
+	set_margins                       gdunsafe.Method `hash:"1130785943"`
+	get_margins                       gdunsafe.Method `hash:"3690982128"`
+	set_separation                    gdunsafe.Method `hash:"1130785943"`
+	get_separation                    gdunsafe.Method `hash:"3690982128"`
+	set_texture_region_size           gdunsafe.Method `hash:"1130785943"`
+	get_texture_region_size           gdunsafe.Method `hash:"3690982128"`
+	set_use_texture_padding           gdunsafe.Method `hash:"2586408642"`
+	get_use_texture_padding           gdunsafe.Method `hash:"36873697"`
+	create_tile                       gdunsafe.Method `hash:"190528769"`
+	remove_tile                       gdunsafe.Method `hash:"1130785943"`
+	move_tile_in_atlas                gdunsafe.Method `hash:"3870111920"`
+	get_tile_size_in_atlas            gdunsafe.Method `hash:"3050897911"`
+	has_room_for_tile                 gdunsafe.Method `hash:"3018597268"`
+	get_tiles_to_be_removed_on_change gdunsafe.Method `hash:"1240378054"`
+	get_tile_at_coords                gdunsafe.Method `hash:"3050897911"`
+	has_tiles_outside_texture         gdunsafe.Method `hash:"36873697"`
+	clear_tiles_outside_texture       gdunsafe.Method `hash:"3218959716"`
+	set_tile_animation_columns        gdunsafe.Method `hash:"3200960707"`
+	get_tile_animation_columns        gdunsafe.Method `hash:"2485466453"`
+	set_tile_animation_separation     gdunsafe.Method `hash:"1941061099"`
+	get_tile_animation_separation     gdunsafe.Method `hash:"3050897911"`
+	set_tile_animation_speed          gdunsafe.Method `hash:"2262553149"`
+	get_tile_animation_speed          gdunsafe.Method `hash:"719993801"`
+	set_tile_animation_mode           gdunsafe.Method `hash:"3192753483"`
+	get_tile_animation_mode           gdunsafe.Method `hash:"4025349959"`
+	set_tile_animation_frames_count   gdunsafe.Method `hash:"3200960707"`
+	get_tile_animation_frames_count   gdunsafe.Method `hash:"2485466453"`
+	set_tile_animation_frame_duration gdunsafe.Method `hash:"2843487787"`
+	get_tile_animation_frame_duration gdunsafe.Method `hash:"1802448425"`
+	get_tile_animation_total_duration gdunsafe.Method `hash:"719993801"`
+	create_alternative_tile           gdunsafe.Method `hash:"2226298068"`
+	remove_alternative_tile           gdunsafe.Method `hash:"3200960707"`
+	set_alternative_tile_id           gdunsafe.Method `hash:"1499785778"`
+	get_next_alternative_tile_id      gdunsafe.Method `hash:"2485466453"`
+	get_tile_data                     gdunsafe.Method `hash:"3534028207"`
+	get_atlas_grid_size               gdunsafe.Method `hash:"3690982128"`
+	get_tile_texture_region           gdunsafe.Method `hash:"241857547"`
+	get_runtime_texture               gdunsafe.Method `hash:"3635182373"`
+	get_runtime_tile_texture_region   gdunsafe.Method `hash:"104874263"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("TileSetAtlasSource")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("TileSetAtlasSource")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -509,14 +512,14 @@ type class [1]gdclass.TileSetAtlasSource
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewTileSetAtlasSource(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewTileSetAtlasSource(obj[0])
 		return true
 	}
@@ -532,15 +535,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetTileSetAtlasSource(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.TileSetAtlasSource{gdclass.NewTileSetAtlasSource(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.TileSetAtlasSource{gdclass.NewTileSetAtlasSource(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -613,275 +616,316 @@ func (self Instance) SetUseTexturePadding(value bool) Instance { //gd:TileSetAtl
 }
 
 func (self class) SetTexture(texture [1]gdclass.Texture2D) { //gd:TileSetAtlasSource.set_texture
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_texture, 0|(gdextension.SizeObject<<4), &struct{ texture gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]))})
+	r_args := struct{ texture gdunsafe.Object }{gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(texture[0].Anchor())
 }
 func (self class) GetTexture() [1]gdclass.Texture2D { //gd:TileSetAtlasSource.get_texture
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_texture, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_texture, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Texture2D{gdclass.NewTexture2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetMargins(margins Vector2i.XY) { //gd:TileSetAtlasSource.set_margins
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_margins, 0|(gdextension.SizeVector2i<<4), &struct{ margins Vector2i.XY }{margins})
+	r_args := struct{ margins Vector2i.XY }{margins}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_margins, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMargins() Vector2i.XY { //gd:TileSetAtlasSource.get_margins
-	var r_ret = jumponly.Call[Vector2i.XY](gd.ObjectChecked(self.AsObject()), methods.get_margins, gdextension.SizeVector2i, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector2i.XY](gd.ObjectChecked(self.AsObject()), methods.get_margins, gdunsafe.Shape(gdunsafe.ShapeVector2i), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSeparation(separation Vector2i.XY) { //gd:TileSetAtlasSource.set_separation
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_separation, 0|(gdextension.SizeVector2i<<4), &struct{ separation Vector2i.XY }{separation})
+	r_args := struct{ separation Vector2i.XY }{separation}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_separation, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSeparation() Vector2i.XY { //gd:TileSetAtlasSource.get_separation
-	var r_ret = jumponly.Call[Vector2i.XY](gd.ObjectChecked(self.AsObject()), methods.get_separation, gdextension.SizeVector2i, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector2i.XY](gd.ObjectChecked(self.AsObject()), methods.get_separation, gdunsafe.Shape(gdunsafe.ShapeVector2i), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTextureRegionSize(texture_region_size Vector2i.XY) { //gd:TileSetAtlasSource.set_texture_region_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_texture_region_size, 0|(gdextension.SizeVector2i<<4), &struct{ texture_region_size Vector2i.XY }{texture_region_size})
+	r_args := struct{ texture_region_size Vector2i.XY }{texture_region_size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_region_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureRegionSize() Vector2i.XY { //gd:TileSetAtlasSource.get_texture_region_size
-	var r_ret = jumponly.Call[Vector2i.XY](gd.ObjectChecked(self.AsObject()), methods.get_texture_region_size, gdextension.SizeVector2i, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector2i.XY](gd.ObjectChecked(self.AsObject()), methods.get_texture_region_size, gdunsafe.Shape(gdunsafe.ShapeVector2i), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUseTexturePadding(use_texture_padding bool) { //gd:TileSetAtlasSource.set_use_texture_padding
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_texture_padding, 0|(gdextension.SizeBool<<4), &struct{ use_texture_padding bool }{use_texture_padding})
+	r_args := struct{ use_texture_padding bool }{use_texture_padding}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_texture_padding, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUseTexturePadding() bool { //gd:TileSetAtlasSource.get_use_texture_padding
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_use_texture_padding, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_use_texture_padding, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) CreateTile(atlas_coords Vector2i.XY, size Vector2i.XY) { //gd:TileSetAtlasSource.create_tile
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.create_tile, 0|(gdextension.SizeVector2i<<4)|(gdextension.SizeVector2i<<8), &struct {
+	r_args := struct {
 		atlas_coords Vector2i.XY
 		size         Vector2i.XY
-	}{atlas_coords, size})
+	}{atlas_coords, size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.create_tile, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeVector2i<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveTile(atlas_coords Vector2i.XY) { //gd:TileSetAtlasSource.remove_tile
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_tile, 0|(gdextension.SizeVector2i<<4), &struct{ atlas_coords Vector2i.XY }{atlas_coords})
+	r_args := struct{ atlas_coords Vector2i.XY }{atlas_coords}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_tile, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MoveTileInAtlas(atlas_coords Vector2i.XY, new_atlas_coords Vector2i.XY, new_size Vector2i.XY) { //gd:TileSetAtlasSource.move_tile_in_atlas
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.move_tile_in_atlas, 0|(gdextension.SizeVector2i<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeVector2i<<12), &struct {
+	r_args := struct {
 		atlas_coords     Vector2i.XY
 		new_atlas_coords Vector2i.XY
 		new_size         Vector2i.XY
-	}{atlas_coords, new_atlas_coords, new_size})
+	}{atlas_coords, new_atlas_coords, new_size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.move_tile_in_atlas, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeVector2i<<8)|(gdunsafe.ShapeVector2i<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTileSizeInAtlas(atlas_coords Vector2i.XY) Vector2i.XY { //gd:TileSetAtlasSource.get_tile_size_in_atlas
-	var r_ret = noescape.Call[Vector2i.XY](gd.ObjectChecked(self.AsObject()), methods.get_tile_size_in_atlas, gdextension.SizeVector2i|(gdextension.SizeVector2i<<4), &struct{ atlas_coords Vector2i.XY }{atlas_coords})
+	r_args := struct{ atlas_coords Vector2i.XY }{atlas_coords}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2i.XY](methods.get_tile_size_in_atlas, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) HasRoomForTile(atlas_coords Vector2i.XY, size Vector2i.XY, animation_columns int64, animation_separation Vector2i.XY, frames_count int64, ignored_tile Vector2i.XY) bool { //gd:TileSetAtlasSource.has_room_for_tile
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_room_for_tile, gdextension.SizeBool|(gdextension.SizeVector2i<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeVector2i<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeVector2i<<24), &struct {
+	r_args := struct {
 		atlas_coords         Vector2i.XY
 		size                 Vector2i.XY
 		animation_columns    int64
 		animation_separation Vector2i.XY
 		frames_count         int64
 		ignored_tile         Vector2i.XY
-	}{atlas_coords, size, animation_columns, animation_separation, frames_count, ignored_tile})
+	}{atlas_coords, size, animation_columns, animation_separation, frames_count, ignored_tile}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_room_for_tile, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeVector2i<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeVector2i<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeVector2i<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetTilesToBeRemovedOnChange(texture [1]gdclass.Texture2D, margins Vector2i.XY, separation Vector2i.XY, texture_region_size Vector2i.XY) Packed.Array[Vector2.XY] { //gd:TileSetAtlasSource.get_tiles_to_be_removed_on_change
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_tiles_to_be_removed_on_change, gdextension.SizePackedArray|(gdextension.SizeObject<<4)|(gdextension.SizeVector2i<<8)|(gdextension.SizeVector2i<<12)|(gdextension.SizeVector2i<<16), &struct {
-		texture             gdextension.Object
+	r_args := struct {
+		texture             gdunsafe.Object
 		margins             Vector2i.XY
 		separation          Vector2i.XY
 		texture_region_size Vector2i.XY
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0])), margins, separation, texture_region_size})
+	}{gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]), margins, separation, texture_region_size}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[Vector2.XY]](methods.get_tiles_to_be_removed_on_change, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeVector2i<<8)|(gdunsafe.ShapeVector2i<<12)|(gdunsafe.ShapeVector2i<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(texture[0].Anchor())
 	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
 	return ret
 }
 func (self class) GetTileAtCoords(atlas_coords Vector2i.XY) Vector2i.XY { //gd:TileSetAtlasSource.get_tile_at_coords
-	var r_ret = noescape.Call[Vector2i.XY](gd.ObjectChecked(self.AsObject()), methods.get_tile_at_coords, gdextension.SizeVector2i|(gdextension.SizeVector2i<<4), &struct{ atlas_coords Vector2i.XY }{atlas_coords})
+	r_args := struct{ atlas_coords Vector2i.XY }{atlas_coords}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2i.XY](methods.get_tile_at_coords, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) HasTilesOutsideTexture() bool { //gd:TileSetAtlasSource.has_tiles_outside_texture
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_tiles_outside_texture, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_tiles_outside_texture, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ClearTilesOutsideTexture() { //gd:TileSetAtlasSource.clear_tiles_outside_texture
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_tiles_outside_texture, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_tiles_outside_texture, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetTileAnimationColumns(atlas_coords Vector2i.XY, frame_columns int64) { //gd:TileSetAtlasSource.set_tile_animation_columns
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tile_animation_columns, 0|(gdextension.SizeVector2i<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		atlas_coords  Vector2i.XY
 		frame_columns int64
-	}{atlas_coords, frame_columns})
+	}{atlas_coords, frame_columns}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tile_animation_columns, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTileAnimationColumns(atlas_coords Vector2i.XY) int64 { //gd:TileSetAtlasSource.get_tile_animation_columns
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_tile_animation_columns, gdextension.SizeInt|(gdextension.SizeVector2i<<4), &struct{ atlas_coords Vector2i.XY }{atlas_coords})
+	r_args := struct{ atlas_coords Vector2i.XY }{atlas_coords}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_tile_animation_columns, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTileAnimationSeparation(atlas_coords Vector2i.XY, separation Vector2i.XY) { //gd:TileSetAtlasSource.set_tile_animation_separation
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tile_animation_separation, 0|(gdextension.SizeVector2i<<4)|(gdextension.SizeVector2i<<8), &struct {
+	r_args := struct {
 		atlas_coords Vector2i.XY
 		separation   Vector2i.XY
-	}{atlas_coords, separation})
+	}{atlas_coords, separation}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tile_animation_separation, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeVector2i<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTileAnimationSeparation(atlas_coords Vector2i.XY) Vector2i.XY { //gd:TileSetAtlasSource.get_tile_animation_separation
-	var r_ret = noescape.Call[Vector2i.XY](gd.ObjectChecked(self.AsObject()), methods.get_tile_animation_separation, gdextension.SizeVector2i|(gdextension.SizeVector2i<<4), &struct{ atlas_coords Vector2i.XY }{atlas_coords})
+	r_args := struct{ atlas_coords Vector2i.XY }{atlas_coords}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2i.XY](methods.get_tile_animation_separation, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTileAnimationSpeed(atlas_coords Vector2i.XY, speed float64) { //gd:TileSetAtlasSource.set_tile_animation_speed
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tile_animation_speed, 0|(gdextension.SizeVector2i<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		atlas_coords Vector2i.XY
 		speed        float64
-	}{atlas_coords, speed})
+	}{atlas_coords, speed}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tile_animation_speed, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTileAnimationSpeed(atlas_coords Vector2i.XY) float64 { //gd:TileSetAtlasSource.get_tile_animation_speed
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_tile_animation_speed, gdextension.SizeFloat|(gdextension.SizeVector2i<<4), &struct{ atlas_coords Vector2i.XY }{atlas_coords})
+	r_args := struct{ atlas_coords Vector2i.XY }{atlas_coords}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_tile_animation_speed, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTileAnimationMode(atlas_coords Vector2i.XY, mode TileAnimationMode) { //gd:TileSetAtlasSource.set_tile_animation_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tile_animation_mode, 0|(gdextension.SizeVector2i<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		atlas_coords Vector2i.XY
 		mode         TileAnimationMode
-	}{atlas_coords, mode})
+	}{atlas_coords, mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tile_animation_mode, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTileAnimationMode(atlas_coords Vector2i.XY) TileAnimationMode { //gd:TileSetAtlasSource.get_tile_animation_mode
-	var r_ret = noescape.Call[TileAnimationMode](gd.ObjectChecked(self.AsObject()), methods.get_tile_animation_mode, gdextension.SizeInt|(gdextension.SizeVector2i<<4), &struct{ atlas_coords Vector2i.XY }{atlas_coords})
+	r_args := struct{ atlas_coords Vector2i.XY }{atlas_coords}
+	var r_ret = gdcast.To[TileAnimationMode](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_tile_animation_mode, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTileAnimationFramesCount(atlas_coords Vector2i.XY, frames_count int64) { //gd:TileSetAtlasSource.set_tile_animation_frames_count
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tile_animation_frames_count, 0|(gdextension.SizeVector2i<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		atlas_coords Vector2i.XY
 		frames_count int64
-	}{atlas_coords, frames_count})
+	}{atlas_coords, frames_count}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tile_animation_frames_count, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTileAnimationFramesCount(atlas_coords Vector2i.XY) int64 { //gd:TileSetAtlasSource.get_tile_animation_frames_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_tile_animation_frames_count, gdextension.SizeInt|(gdextension.SizeVector2i<<4), &struct{ atlas_coords Vector2i.XY }{atlas_coords})
+	r_args := struct{ atlas_coords Vector2i.XY }{atlas_coords}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_tile_animation_frames_count, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTileAnimationFrameDuration(atlas_coords Vector2i.XY, frame_index int64, duration float64) { //gd:TileSetAtlasSource.set_tile_animation_frame_duration
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tile_animation_frame_duration, 0|(gdextension.SizeVector2i<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12), &struct {
+	r_args := struct {
 		atlas_coords Vector2i.XY
 		frame_index  int64
 		duration     float64
-	}{atlas_coords, frame_index, duration})
+	}{atlas_coords, frame_index, duration}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tile_animation_frame_duration, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTileAnimationFrameDuration(atlas_coords Vector2i.XY, frame_index int64) float64 { //gd:TileSetAtlasSource.get_tile_animation_frame_duration
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_tile_animation_frame_duration, gdextension.SizeFloat|(gdextension.SizeVector2i<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		atlas_coords Vector2i.XY
 		frame_index  int64
-	}{atlas_coords, frame_index})
+	}{atlas_coords, frame_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_tile_animation_frame_duration, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetTileAnimationTotalDuration(atlas_coords Vector2i.XY) float64 { //gd:TileSetAtlasSource.get_tile_animation_total_duration
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_tile_animation_total_duration, gdextension.SizeFloat|(gdextension.SizeVector2i<<4), &struct{ atlas_coords Vector2i.XY }{atlas_coords})
+	r_args := struct{ atlas_coords Vector2i.XY }{atlas_coords}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_tile_animation_total_duration, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) CreateAlternativeTile(atlas_coords Vector2i.XY, alternative_id_override int64) int64 { //gd:TileSetAtlasSource.create_alternative_tile
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.create_alternative_tile, gdextension.SizeInt|(gdextension.SizeVector2i<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		atlas_coords            Vector2i.XY
 		alternative_id_override int64
-	}{atlas_coords, alternative_id_override})
+	}{atlas_coords, alternative_id_override}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.create_alternative_tile, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) RemoveAlternativeTile(atlas_coords Vector2i.XY, alternative_tile int64) { //gd:TileSetAtlasSource.remove_alternative_tile
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_alternative_tile, 0|(gdextension.SizeVector2i<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		atlas_coords     Vector2i.XY
 		alternative_tile int64
-	}{atlas_coords, alternative_tile})
+	}{atlas_coords, alternative_tile}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_alternative_tile, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetAlternativeTileId(atlas_coords Vector2i.XY, alternative_tile int64, new_id int64) { //gd:TileSetAtlasSource.set_alternative_tile_id
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_alternative_tile_id, 0|(gdextension.SizeVector2i<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		atlas_coords     Vector2i.XY
 		alternative_tile int64
 		new_id           int64
-	}{atlas_coords, alternative_tile, new_id})
+	}{atlas_coords, alternative_tile, new_id}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_alternative_tile_id, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNextAlternativeTileId(atlas_coords Vector2i.XY) int64 { //gd:TileSetAtlasSource.get_next_alternative_tile_id
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_next_alternative_tile_id, gdextension.SizeInt|(gdextension.SizeVector2i<<4), &struct{ atlas_coords Vector2i.XY }{atlas_coords})
+	r_args := struct{ atlas_coords Vector2i.XY }{atlas_coords}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_next_alternative_tile_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetTileData(atlas_coords Vector2i.XY, alternative_tile int64) [1]gdclass.TileData { //gd:TileSetAtlasSource.get_tile_data
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_tile_data, gdextension.SizeObject|(gdextension.SizeVector2i<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		atlas_coords     Vector2i.XY
 		alternative_tile int64
-	}{atlas_coords, alternative_tile})
+	}{atlas_coords, alternative_tile}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_tile_data, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.TileData{gdclass.NewTileData(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) GetAtlasGridSize() Vector2i.XY { //gd:TileSetAtlasSource.get_atlas_grid_size
-	var r_ret = noescape.Call[Vector2i.XY](gd.ObjectChecked(self.AsObject()), methods.get_atlas_grid_size, gdextension.SizeVector2i, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2i.XY](methods.get_atlas_grid_size, gdunsafe.Shape(gdunsafe.ShapeVector2i), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetTileTextureRegion(atlas_coords Vector2i.XY, frame_ int64) Rect2i.PositionSize { //gd:TileSetAtlasSource.get_tile_texture_region
-	var r_ret = noescape.Call[Rect2i.PositionSize](gd.ObjectChecked(self.AsObject()), methods.get_tile_texture_region, gdextension.SizeRect2i|(gdextension.SizeVector2i<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		atlas_coords Vector2i.XY
 		frame_       int64
-	}{atlas_coords, frame_})
+	}{atlas_coords, frame_}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Rect2i.PositionSize](methods.get_tile_texture_region, gdunsafe.Shape(gdunsafe.ShapeRect2i|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetRuntimeTexture() [1]gdclass.Texture2D { //gd:TileSetAtlasSource.get_runtime_texture
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_runtime_texture, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_runtime_texture, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Texture2D{gdclass.NewTexture2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetRuntimeTileTextureRegion(atlas_coords Vector2i.XY, frame_ int64) Rect2i.PositionSize { //gd:TileSetAtlasSource.get_runtime_tile_texture_region
-	var r_ret = noescape.Call[Rect2i.PositionSize](gd.ObjectChecked(self.AsObject()), methods.get_runtime_tile_texture_region, gdextension.SizeRect2i|(gdextension.SizeVector2i<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		atlas_coords Vector2i.XY
 		frame_       int64
-	}{atlas_coords, frame_})
+	}{atlas_coords, frame_}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Rect2i.PositionSize](methods.get_runtime_tile_texture_region, gdunsafe.Shape(gdunsafe.ShapeRect2i|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

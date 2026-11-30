@@ -18,9 +18,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -63,7 +64,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -73,7 +76,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -106,49 +109,49 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.VideoStreamPlayer
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_stream          gdextension.MethodForClass `hash:"2317102564"`
-	get_stream          gdextension.MethodForClass `hash:"438621487"`
-	play                gdextension.MethodForClass `hash:"3218959716"`
-	stop                gdextension.MethodForClass `hash:"3218959716"`
-	is_playing          gdextension.MethodForClass `hash:"36873697"`
-	set_paused          gdextension.MethodForClass `hash:"2586408642"`
-	is_paused           gdextension.MethodForClass `hash:"36873697"`
-	set_loop            gdextension.MethodForClass `hash:"2586408642"`
-	has_loop            gdextension.MethodForClass `hash:"36873697"`
-	set_volume          gdextension.MethodForClass `hash:"373806689"`
-	get_volume          gdextension.MethodForClass `hash:"1740695150"`
-	set_volume_db       gdextension.MethodForClass `hash:"373806689"`
-	get_volume_db       gdextension.MethodForClass `hash:"1740695150"`
-	set_speed_scale     gdextension.MethodForClass `hash:"373806689"`
-	get_speed_scale     gdextension.MethodForClass `hash:"1740695150"`
-	set_audio_track     gdextension.MethodForClass `hash:"1286410249"`
-	get_audio_track     gdextension.MethodForClass `hash:"3905245786"`
-	get_stream_name     gdextension.MethodForClass `hash:"201670096"`
-	get_stream_length   gdextension.MethodForClass `hash:"1740695150"`
-	set_stream_position gdextension.MethodForClass `hash:"373806689"`
-	get_stream_position gdextension.MethodForClass `hash:"1740695150"`
-	set_autoplay        gdextension.MethodForClass `hash:"2586408642"`
-	has_autoplay        gdextension.MethodForClass `hash:"36873697"`
-	set_expand          gdextension.MethodForClass `hash:"2586408642"`
-	has_expand          gdextension.MethodForClass `hash:"36873697"`
-	set_buffering_msec  gdextension.MethodForClass `hash:"1286410249"`
-	get_buffering_msec  gdextension.MethodForClass `hash:"3905245786"`
-	set_bus             gdextension.MethodForClass `hash:"3304788590"`
-	get_bus             gdextension.MethodForClass `hash:"2002593661"`
-	get_video_texture   gdextension.MethodForClass `hash:"3635182373"`
+	set_stream          gdunsafe.Method `hash:"2317102564"`
+	get_stream          gdunsafe.Method `hash:"438621487"`
+	play                gdunsafe.Method `hash:"3218959716"`
+	stop                gdunsafe.Method `hash:"3218959716"`
+	is_playing          gdunsafe.Method `hash:"36873697"`
+	set_paused          gdunsafe.Method `hash:"2586408642"`
+	is_paused           gdunsafe.Method `hash:"36873697"`
+	set_loop            gdunsafe.Method `hash:"2586408642"`
+	has_loop            gdunsafe.Method `hash:"36873697"`
+	set_volume          gdunsafe.Method `hash:"373806689"`
+	get_volume          gdunsafe.Method `hash:"1740695150"`
+	set_volume_db       gdunsafe.Method `hash:"373806689"`
+	get_volume_db       gdunsafe.Method `hash:"1740695150"`
+	set_speed_scale     gdunsafe.Method `hash:"373806689"`
+	get_speed_scale     gdunsafe.Method `hash:"1740695150"`
+	set_audio_track     gdunsafe.Method `hash:"1286410249"`
+	get_audio_track     gdunsafe.Method `hash:"3905245786"`
+	get_stream_name     gdunsafe.Method `hash:"201670096"`
+	get_stream_length   gdunsafe.Method `hash:"1740695150"`
+	set_stream_position gdunsafe.Method `hash:"373806689"`
+	get_stream_position gdunsafe.Method `hash:"1740695150"`
+	set_autoplay        gdunsafe.Method `hash:"2586408642"`
+	has_autoplay        gdunsafe.Method `hash:"36873697"`
+	set_expand          gdunsafe.Method `hash:"2586408642"`
+	has_expand          gdunsafe.Method `hash:"36873697"`
+	set_buffering_msec  gdunsafe.Method `hash:"1286410249"`
+	get_buffering_msec  gdunsafe.Method `hash:"3905245786"`
+	set_bus             gdunsafe.Method `hash:"3304788590"`
+	get_bus             gdunsafe.Method `hash:"2002593661"`
+	get_video_texture   gdunsafe.Method `hash:"3635182373"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("VideoStreamPlayer")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("VideoStreamPlayer")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -215,14 +218,14 @@ type class [1]gdclass.VideoStreamPlayer
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewVideoStreamPlayer(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewVideoStreamPlayer(obj[0])
 		return true
 	}
@@ -238,15 +241,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetVideoStreamPlayer(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.VideoStreamPlayer{gdclass.NewVideoStreamPlayer(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.VideoStreamPlayer{gdclass.NewVideoStreamPlayer(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -410,155 +413,185 @@ func (self Instance) SetBus(value string) Instance { //gd:VideoStreamPlayer.bus
 }
 
 func (self class) SetStream(stream [1]gdclass.VideoStream) { //gd:VideoStreamPlayer.set_stream
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_stream, 0|(gdextension.SizeObject<<4), &struct{ stream gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetVideoStream(stream[0])[0]))})
+	r_args := struct{ stream gdunsafe.Object }{gdreference.GetObject(gdclass.GetVideoStream(stream[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stream, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(stream[0].Anchor())
 }
 func (self class) GetStream() [1]gdclass.VideoStream { //gd:VideoStreamPlayer.get_stream
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_stream, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_stream, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.VideoStream{gdclass.NewVideoStream(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) Play() { //gd:VideoStreamPlayer.play
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.play, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.play, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Stop() { //gd:VideoStreamPlayer.stop
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.stop, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.stop, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPlaying() bool { //gd:VideoStreamPlayer.is_playing
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_playing, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_playing, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPaused(paused bool) { //gd:VideoStreamPlayer.set_paused
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_paused, 0|(gdextension.SizeBool<<4), &struct{ paused bool }{paused})
+	r_args := struct{ paused bool }{paused}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_paused, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPaused() bool { //gd:VideoStreamPlayer.is_paused
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_paused, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_paused, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLoop(loop bool) { //gd:VideoStreamPlayer.set_loop
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_loop, 0|(gdextension.SizeBool<<4), &struct{ loop bool }{loop})
+	r_args := struct{ loop bool }{loop}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_loop, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HasLoop() bool { //gd:VideoStreamPlayer.has_loop
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_loop, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_loop, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVolume(volume float64) { //gd:VideoStreamPlayer.set_volume
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_volume, 0|(gdextension.SizeFloat<<4), &struct{ volume float64 }{volume})
+	r_args := struct{ volume float64 }{volume}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_volume, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVolume() float64 { //gd:VideoStreamPlayer.get_volume
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_volume, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_volume, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVolumeDb(db float64) { //gd:VideoStreamPlayer.set_volume_db
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_volume_db, 0|(gdextension.SizeFloat<<4), &struct{ db float64 }{db})
+	r_args := struct{ db float64 }{db}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_volume_db, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVolumeDb() float64 { //gd:VideoStreamPlayer.get_volume_db
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_volume_db, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_volume_db, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSpeedScale(speed_scale float64) { //gd:VideoStreamPlayer.set_speed_scale
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_speed_scale, 0|(gdextension.SizeFloat<<4), &struct{ speed_scale float64 }{speed_scale})
+	r_args := struct{ speed_scale float64 }{speed_scale}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_speed_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSpeedScale() float64 { //gd:VideoStreamPlayer.get_speed_scale
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_speed_scale, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_speed_scale, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAudioTrack(track int64) { //gd:VideoStreamPlayer.set_audio_track
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_audio_track, 0|(gdextension.SizeInt<<4), &struct{ track int64 }{track})
+	r_args := struct{ track int64 }{track}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_audio_track, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAudioTrack() int64 { //gd:VideoStreamPlayer.get_audio_track
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_audio_track, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_audio_track, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetStreamName() String.Readable { //gd:VideoStreamPlayer.get_stream_name
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_stream_name, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_stream_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetStreamLength() float64 { //gd:VideoStreamPlayer.get_stream_length
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_stream_length, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_stream_length, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetStreamPosition(position float64) { //gd:VideoStreamPlayer.set_stream_position
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_stream_position, 0|(gdextension.SizeFloat<<4), &struct{ position float64 }{position})
+	r_args := struct{ position float64 }{position}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stream_position, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStreamPosition() float64 { //gd:VideoStreamPlayer.get_stream_position
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_stream_position, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_stream_position, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAutoplay(enabled bool) { //gd:VideoStreamPlayer.set_autoplay
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_autoplay, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_autoplay, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HasAutoplay() bool { //gd:VideoStreamPlayer.has_autoplay
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_autoplay, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_autoplay, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetExpand(enable bool) { //gd:VideoStreamPlayer.set_expand
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_expand, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_expand, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HasExpand() bool { //gd:VideoStreamPlayer.has_expand
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_expand, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_expand, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBufferingMsec(msec int64) { //gd:VideoStreamPlayer.set_buffering_msec
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_buffering_msec, 0|(gdextension.SizeInt<<4), &struct{ msec int64 }{msec})
+	r_args := struct{ msec int64 }{msec}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_buffering_msec, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBufferingMsec() int64 { //gd:VideoStreamPlayer.get_buffering_msec
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_buffering_msec, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_buffering_msec, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBus(bus String.Name) { //gd:VideoStreamPlayer.set_bus
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_bus, 0|(gdextension.SizeStringName<<4), &struct{ bus gdextension.StringName }{pointers.Get(gd.InternalStringName(bus))})
+	r_args := struct{ bus gdunsafe.StringName }{pointers.Get(gd.InternalStringName(bus))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bus, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bus)
 }
 func (self class) GetBus() String.Name { //gd:VideoStreamPlayer.get_bus
-	var r_ret = noescape.Call[gdextension.StringName](gd.ObjectChecked(self.AsObject()), methods.get_bus, gdextension.SizeStringName, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.StringName](methods.get_bus, gdunsafe.Shape(gdunsafe.ShapeStringName), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) GetVideoTexture() [1]gdclass.Texture2D { //gd:VideoStreamPlayer.get_video_texture
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_video_texture, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_video_texture, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Texture2D{gdclass.NewTexture2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

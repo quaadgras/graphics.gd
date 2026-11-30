@@ -14,9 +14,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -64,7 +65,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -74,7 +77,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -107,109 +110,109 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.CPUParticles3D
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_emitting                   gdextension.MethodForClass `hash:"2586408642"`
-	set_amount                     gdextension.MethodForClass `hash:"1286410249"`
-	set_lifetime                   gdextension.MethodForClass `hash:"373806689"`
-	set_one_shot                   gdextension.MethodForClass `hash:"2586408642"`
-	set_pre_process_time           gdextension.MethodForClass `hash:"373806689"`
-	set_explosiveness_ratio        gdextension.MethodForClass `hash:"373806689"`
-	set_randomness_ratio           gdextension.MethodForClass `hash:"373806689"`
-	set_visibility_aabb            gdextension.MethodForClass `hash:"259215842"`
-	set_lifetime_randomness        gdextension.MethodForClass `hash:"373806689"`
-	set_use_local_coordinates      gdextension.MethodForClass `hash:"2586408642"`
-	set_fixed_fps                  gdextension.MethodForClass `hash:"1286410249"`
-	set_fractional_delta           gdextension.MethodForClass `hash:"2586408642"`
-	set_speed_scale                gdextension.MethodForClass `hash:"373806689"`
-	is_emitting                    gdextension.MethodForClass `hash:"36873697"`
-	get_amount                     gdextension.MethodForClass `hash:"3905245786"`
-	get_lifetime                   gdextension.MethodForClass `hash:"1740695150"`
-	get_one_shot                   gdextension.MethodForClass `hash:"36873697"`
-	get_pre_process_time           gdextension.MethodForClass `hash:"1740695150"`
-	get_explosiveness_ratio        gdextension.MethodForClass `hash:"1740695150"`
-	get_randomness_ratio           gdextension.MethodForClass `hash:"1740695150"`
-	get_visibility_aabb            gdextension.MethodForClass `hash:"1068685055"`
-	get_lifetime_randomness        gdextension.MethodForClass `hash:"1740695150"`
-	get_use_local_coordinates      gdextension.MethodForClass `hash:"36873697"`
-	get_fixed_fps                  gdextension.MethodForClass `hash:"3905245786"`
-	get_fractional_delta           gdextension.MethodForClass `hash:"36873697"`
-	get_speed_scale                gdextension.MethodForClass `hash:"1740695150"`
-	set_draw_order                 gdextension.MethodForClass `hash:"1427401774"`
-	get_draw_order                 gdextension.MethodForClass `hash:"1321900776"`
-	set_mesh                       gdextension.MethodForClass `hash:"194775623"`
-	get_mesh                       gdextension.MethodForClass `hash:"1808005922"`
-	set_use_fixed_seed             gdextension.MethodForClass `hash:"2586408642"`
-	get_use_fixed_seed             gdextension.MethodForClass `hash:"36873697"`
-	set_seed                       gdextension.MethodForClass `hash:"1286410249"`
-	get_seed                       gdextension.MethodForClass `hash:"3905245786"`
-	restart                        gdextension.MethodForClass `hash:"107499316"`
-	request_particles_process      gdextension.MethodForClass `hash:"66938510"`
-	capture_aabb                   gdextension.MethodForClass `hash:"1068685055"`
-	set_direction                  gdextension.MethodForClass `hash:"3460891852"`
-	get_direction                  gdextension.MethodForClass `hash:"3360562783"`
-	set_spread                     gdextension.MethodForClass `hash:"373806689"`
-	get_spread                     gdextension.MethodForClass `hash:"1740695150"`
-	set_flatness                   gdextension.MethodForClass `hash:"373806689"`
-	get_flatness                   gdextension.MethodForClass `hash:"1740695150"`
-	set_param_min                  gdextension.MethodForClass `hash:"557936109"`
-	get_param_min                  gdextension.MethodForClass `hash:"597646162"`
-	set_param_max                  gdextension.MethodForClass `hash:"557936109"`
-	get_param_max                  gdextension.MethodForClass `hash:"597646162"`
-	set_param_curve                gdextension.MethodForClass `hash:"4044142537"`
-	get_param_curve                gdextension.MethodForClass `hash:"4132790277"`
-	set_color                      gdextension.MethodForClass `hash:"2920490490"`
-	get_color                      gdextension.MethodForClass `hash:"3444240500"`
-	set_color_ramp                 gdextension.MethodForClass `hash:"2756054477"`
-	get_color_ramp                 gdextension.MethodForClass `hash:"132272999"`
-	set_color_initial_ramp         gdextension.MethodForClass `hash:"2756054477"`
-	get_color_initial_ramp         gdextension.MethodForClass `hash:"132272999"`
-	set_particle_flag              gdextension.MethodForClass `hash:"3515406498"`
-	get_particle_flag              gdextension.MethodForClass `hash:"2845201987"`
-	set_emission_shape             gdextension.MethodForClass `hash:"491823814"`
-	get_emission_shape             gdextension.MethodForClass `hash:"2961454842"`
-	set_emission_sphere_radius     gdextension.MethodForClass `hash:"373806689"`
-	get_emission_sphere_radius     gdextension.MethodForClass `hash:"1740695150"`
-	set_emission_box_extents       gdextension.MethodForClass `hash:"3460891852"`
-	get_emission_box_extents       gdextension.MethodForClass `hash:"3360562783"`
-	set_emission_points            gdextension.MethodForClass `hash:"334873810"`
-	get_emission_points            gdextension.MethodForClass `hash:"497664490"`
-	set_emission_normals           gdextension.MethodForClass `hash:"334873810"`
-	get_emission_normals           gdextension.MethodForClass `hash:"497664490"`
-	set_emission_colors            gdextension.MethodForClass `hash:"3546319833"`
-	get_emission_colors            gdextension.MethodForClass `hash:"1392750486"`
-	set_emission_ring_axis         gdextension.MethodForClass `hash:"3460891852"`
-	get_emission_ring_axis         gdextension.MethodForClass `hash:"3360562783"`
-	set_emission_ring_height       gdextension.MethodForClass `hash:"373806689"`
-	get_emission_ring_height       gdextension.MethodForClass `hash:"1740695150"`
-	set_emission_ring_radius       gdextension.MethodForClass `hash:"373806689"`
-	get_emission_ring_radius       gdextension.MethodForClass `hash:"1740695150"`
-	set_emission_ring_inner_radius gdextension.MethodForClass `hash:"373806689"`
-	get_emission_ring_inner_radius gdextension.MethodForClass `hash:"1740695150"`
-	set_emission_ring_cone_angle   gdextension.MethodForClass `hash:"373806689"`
-	get_emission_ring_cone_angle   gdextension.MethodForClass `hash:"1740695150"`
-	get_gravity                    gdextension.MethodForClass `hash:"3360562783"`
-	set_gravity                    gdextension.MethodForClass `hash:"3460891852"`
-	get_split_scale                gdextension.MethodForClass `hash:"2240911060"`
-	set_split_scale                gdextension.MethodForClass `hash:"2586408642"`
-	get_scale_curve_x              gdextension.MethodForClass `hash:"2460114913"`
-	set_scale_curve_x              gdextension.MethodForClass `hash:"270443179"`
-	get_scale_curve_y              gdextension.MethodForClass `hash:"2460114913"`
-	set_scale_curve_y              gdextension.MethodForClass `hash:"270443179"`
-	get_scale_curve_z              gdextension.MethodForClass `hash:"2460114913"`
-	set_scale_curve_z              gdextension.MethodForClass `hash:"270443179"`
-	convert_from_particles         gdextension.MethodForClass `hash:"1078189570"`
+	set_emitting                   gdunsafe.Method `hash:"2586408642"`
+	set_amount                     gdunsafe.Method `hash:"1286410249"`
+	set_lifetime                   gdunsafe.Method `hash:"373806689"`
+	set_one_shot                   gdunsafe.Method `hash:"2586408642"`
+	set_pre_process_time           gdunsafe.Method `hash:"373806689"`
+	set_explosiveness_ratio        gdunsafe.Method `hash:"373806689"`
+	set_randomness_ratio           gdunsafe.Method `hash:"373806689"`
+	set_visibility_aabb            gdunsafe.Method `hash:"259215842"`
+	set_lifetime_randomness        gdunsafe.Method `hash:"373806689"`
+	set_use_local_coordinates      gdunsafe.Method `hash:"2586408642"`
+	set_fixed_fps                  gdunsafe.Method `hash:"1286410249"`
+	set_fractional_delta           gdunsafe.Method `hash:"2586408642"`
+	set_speed_scale                gdunsafe.Method `hash:"373806689"`
+	is_emitting                    gdunsafe.Method `hash:"36873697"`
+	get_amount                     gdunsafe.Method `hash:"3905245786"`
+	get_lifetime                   gdunsafe.Method `hash:"1740695150"`
+	get_one_shot                   gdunsafe.Method `hash:"36873697"`
+	get_pre_process_time           gdunsafe.Method `hash:"1740695150"`
+	get_explosiveness_ratio        gdunsafe.Method `hash:"1740695150"`
+	get_randomness_ratio           gdunsafe.Method `hash:"1740695150"`
+	get_visibility_aabb            gdunsafe.Method `hash:"1068685055"`
+	get_lifetime_randomness        gdunsafe.Method `hash:"1740695150"`
+	get_use_local_coordinates      gdunsafe.Method `hash:"36873697"`
+	get_fixed_fps                  gdunsafe.Method `hash:"3905245786"`
+	get_fractional_delta           gdunsafe.Method `hash:"36873697"`
+	get_speed_scale                gdunsafe.Method `hash:"1740695150"`
+	set_draw_order                 gdunsafe.Method `hash:"1427401774"`
+	get_draw_order                 gdunsafe.Method `hash:"1321900776"`
+	set_mesh                       gdunsafe.Method `hash:"194775623"`
+	get_mesh                       gdunsafe.Method `hash:"1808005922"`
+	set_use_fixed_seed             gdunsafe.Method `hash:"2586408642"`
+	get_use_fixed_seed             gdunsafe.Method `hash:"36873697"`
+	set_seed                       gdunsafe.Method `hash:"1286410249"`
+	get_seed                       gdunsafe.Method `hash:"3905245786"`
+	restart                        gdunsafe.Method `hash:"107499316"`
+	request_particles_process      gdunsafe.Method `hash:"66938510"`
+	capture_aabb                   gdunsafe.Method `hash:"1068685055"`
+	set_direction                  gdunsafe.Method `hash:"3460891852"`
+	get_direction                  gdunsafe.Method `hash:"3360562783"`
+	set_spread                     gdunsafe.Method `hash:"373806689"`
+	get_spread                     gdunsafe.Method `hash:"1740695150"`
+	set_flatness                   gdunsafe.Method `hash:"373806689"`
+	get_flatness                   gdunsafe.Method `hash:"1740695150"`
+	set_param_min                  gdunsafe.Method `hash:"557936109"`
+	get_param_min                  gdunsafe.Method `hash:"597646162"`
+	set_param_max                  gdunsafe.Method `hash:"557936109"`
+	get_param_max                  gdunsafe.Method `hash:"597646162"`
+	set_param_curve                gdunsafe.Method `hash:"4044142537"`
+	get_param_curve                gdunsafe.Method `hash:"4132790277"`
+	set_color                      gdunsafe.Method `hash:"2920490490"`
+	get_color                      gdunsafe.Method `hash:"3444240500"`
+	set_color_ramp                 gdunsafe.Method `hash:"2756054477"`
+	get_color_ramp                 gdunsafe.Method `hash:"132272999"`
+	set_color_initial_ramp         gdunsafe.Method `hash:"2756054477"`
+	get_color_initial_ramp         gdunsafe.Method `hash:"132272999"`
+	set_particle_flag              gdunsafe.Method `hash:"3515406498"`
+	get_particle_flag              gdunsafe.Method `hash:"2845201987"`
+	set_emission_shape             gdunsafe.Method `hash:"491823814"`
+	get_emission_shape             gdunsafe.Method `hash:"2961454842"`
+	set_emission_sphere_radius     gdunsafe.Method `hash:"373806689"`
+	get_emission_sphere_radius     gdunsafe.Method `hash:"1740695150"`
+	set_emission_box_extents       gdunsafe.Method `hash:"3460891852"`
+	get_emission_box_extents       gdunsafe.Method `hash:"3360562783"`
+	set_emission_points            gdunsafe.Method `hash:"334873810"`
+	get_emission_points            gdunsafe.Method `hash:"497664490"`
+	set_emission_normals           gdunsafe.Method `hash:"334873810"`
+	get_emission_normals           gdunsafe.Method `hash:"497664490"`
+	set_emission_colors            gdunsafe.Method `hash:"3546319833"`
+	get_emission_colors            gdunsafe.Method `hash:"1392750486"`
+	set_emission_ring_axis         gdunsafe.Method `hash:"3460891852"`
+	get_emission_ring_axis         gdunsafe.Method `hash:"3360562783"`
+	set_emission_ring_height       gdunsafe.Method `hash:"373806689"`
+	get_emission_ring_height       gdunsafe.Method `hash:"1740695150"`
+	set_emission_ring_radius       gdunsafe.Method `hash:"373806689"`
+	get_emission_ring_radius       gdunsafe.Method `hash:"1740695150"`
+	set_emission_ring_inner_radius gdunsafe.Method `hash:"373806689"`
+	get_emission_ring_inner_radius gdunsafe.Method `hash:"1740695150"`
+	set_emission_ring_cone_angle   gdunsafe.Method `hash:"373806689"`
+	get_emission_ring_cone_angle   gdunsafe.Method `hash:"1740695150"`
+	get_gravity                    gdunsafe.Method `hash:"3360562783"`
+	set_gravity                    gdunsafe.Method `hash:"3460891852"`
+	get_split_scale                gdunsafe.Method `hash:"2240911060"`
+	set_split_scale                gdunsafe.Method `hash:"2586408642"`
+	get_scale_curve_x              gdunsafe.Method `hash:"2460114913"`
+	set_scale_curve_x              gdunsafe.Method `hash:"270443179"`
+	get_scale_curve_y              gdunsafe.Method `hash:"2460114913"`
+	set_scale_curve_y              gdunsafe.Method `hash:"270443179"`
+	get_scale_curve_z              gdunsafe.Method `hash:"2460114913"`
+	set_scale_curve_z              gdunsafe.Method `hash:"270443179"`
+	convert_from_particles         gdunsafe.Method `hash:"1078189570"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("CPUParticles3D")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("CPUParticles3D")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -292,14 +295,14 @@ type class [1]gdclass.CPUParticles3D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewCPUParticles3D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewCPUParticles3D(obj[0])
 		return true
 	}
@@ -315,15 +318,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetCPUParticles3D(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.CPUParticles3D{gdclass.NewCPUParticles3D(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.CPUParticles3D{gdclass.NewCPUParticles3D(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -1411,482 +1414,572 @@ func (self Instance) SetAnimOffsetCurve(value Curve.Instance) Instance { //gd:CP
 }
 
 func (self class) SetEmitting(emitting bool) { //gd:CPUParticles3D.set_emitting
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_emitting, 0|(gdextension.SizeBool<<4), &struct{ emitting bool }{emitting})
+	r_args := struct{ emitting bool }{emitting}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emitting, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetAmount(amount int64) { //gd:CPUParticles3D.set_amount
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_amount, 0|(gdextension.SizeInt<<4), &struct{ amount int64 }{amount})
+	r_args := struct{ amount int64 }{amount}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_amount, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetLifetime(secs float64) { //gd:CPUParticles3D.set_lifetime
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_lifetime, 0|(gdextension.SizeFloat<<4), &struct{ secs float64 }{secs})
+	r_args := struct{ secs float64 }{secs}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_lifetime, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetOneShot(enable bool) { //gd:CPUParticles3D.set_one_shot
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_one_shot, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_one_shot, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetPreProcessTime(secs float64) { //gd:CPUParticles3D.set_pre_process_time
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_pre_process_time, 0|(gdextension.SizeFloat<<4), &struct{ secs float64 }{secs})
+	r_args := struct{ secs float64 }{secs}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_pre_process_time, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetExplosivenessRatio(ratio float64) { //gd:CPUParticles3D.set_explosiveness_ratio
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_explosiveness_ratio, 0|(gdextension.SizeFloat<<4), &struct{ ratio float64 }{ratio})
+	r_args := struct{ ratio float64 }{ratio}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_explosiveness_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetRandomnessRatio(ratio float64) { //gd:CPUParticles3D.set_randomness_ratio
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_randomness_ratio, 0|(gdextension.SizeFloat<<4), &struct{ ratio float64 }{ratio})
+	r_args := struct{ ratio float64 }{ratio}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_randomness_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetVisibilityAabb(aabb AABB.PositionSize) { //gd:CPUParticles3D.set_visibility_aabb
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_visibility_aabb, 0|(gdextension.SizeAABB<<4), &struct{ aabb AABB.PositionSize }{aabb})
+	r_args := struct{ aabb AABB.PositionSize }{aabb}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visibility_aabb, gdunsafe.Shape(0|(gdunsafe.ShapeAABB<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetLifetimeRandomness(random float64) { //gd:CPUParticles3D.set_lifetime_randomness
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_lifetime_randomness, 0|(gdextension.SizeFloat<<4), &struct{ random float64 }{random})
+	r_args := struct{ random float64 }{random}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_lifetime_randomness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetUseLocalCoordinates(enable bool) { //gd:CPUParticles3D.set_use_local_coordinates
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_local_coordinates, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_local_coordinates, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetFixedFps(fps int64) { //gd:CPUParticles3D.set_fixed_fps
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_fixed_fps, 0|(gdextension.SizeInt<<4), &struct{ fps int64 }{fps})
+	r_args := struct{ fps int64 }{fps}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_fixed_fps, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetFractionalDelta(enable bool) { //gd:CPUParticles3D.set_fractional_delta
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_fractional_delta, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_fractional_delta, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetSpeedScale(scale float64) { //gd:CPUParticles3D.set_speed_scale
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_speed_scale, 0|(gdextension.SizeFloat<<4), &struct{ scale float64 }{scale})
+	r_args := struct{ scale float64 }{scale}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_speed_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEmitting() bool { //gd:CPUParticles3D.is_emitting
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_emitting, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_emitting, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetAmount() int64 { //gd:CPUParticles3D.get_amount
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_amount, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_amount, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLifetime() float64 { //gd:CPUParticles3D.get_lifetime
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_lifetime, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_lifetime, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetOneShot() bool { //gd:CPUParticles3D.get_one_shot
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_one_shot, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_one_shot, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPreProcessTime() float64 { //gd:CPUParticles3D.get_pre_process_time
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_pre_process_time, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_pre_process_time, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetExplosivenessRatio() float64 { //gd:CPUParticles3D.get_explosiveness_ratio
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_explosiveness_ratio, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_explosiveness_ratio, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetRandomnessRatio() float64 { //gd:CPUParticles3D.get_randomness_ratio
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_randomness_ratio, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_randomness_ratio, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetVisibilityAabb() AABB.PositionSize { //gd:CPUParticles3D.get_visibility_aabb
-	var r_ret = jumponly.Call[AABB.PositionSize](gd.ObjectChecked(self.AsObject()), methods.get_visibility_aabb, gdextension.SizeAABB, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[AABB.PositionSize](gd.ObjectChecked(self.AsObject()), methods.get_visibility_aabb, gdunsafe.Shape(gdunsafe.ShapeAABB), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLifetimeRandomness() float64 { //gd:CPUParticles3D.get_lifetime_randomness
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_lifetime_randomness, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_lifetime_randomness, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetUseLocalCoordinates() bool { //gd:CPUParticles3D.get_use_local_coordinates
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_use_local_coordinates, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_use_local_coordinates, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetFixedFps() int64 { //gd:CPUParticles3D.get_fixed_fps
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_fixed_fps, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_fixed_fps, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetFractionalDelta() bool { //gd:CPUParticles3D.get_fractional_delta
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_fractional_delta, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_fractional_delta, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSpeedScale() float64 { //gd:CPUParticles3D.get_speed_scale
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_speed_scale, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_speed_scale, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDrawOrder(order DrawOrder) { //gd:CPUParticles3D.set_draw_order
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_draw_order, 0|(gdextension.SizeInt<<4), &struct{ order DrawOrder }{order})
+	r_args := struct{ order DrawOrder }{order}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_draw_order, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDrawOrder() DrawOrder { //gd:CPUParticles3D.get_draw_order
-	var r_ret = jumponly.Call[DrawOrder](gd.ObjectChecked(self.AsObject()), methods.get_draw_order, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[DrawOrder](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_draw_order, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMesh(mesh [1]gdclass.Mesh) { //gd:CPUParticles3D.set_mesh
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_mesh, 0|(gdextension.SizeObject<<4), &struct{ mesh gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetMesh(mesh[0])[0]))})
+	r_args := struct{ mesh gdunsafe.Object }{gdreference.GetObject(gdclass.GetMesh(mesh[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mesh, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(mesh[0].Anchor())
 }
 func (self class) GetMesh() [1]gdclass.Mesh { //gd:CPUParticles3D.get_mesh
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_mesh, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_mesh, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Mesh{gdclass.NewMesh(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetUseFixedSeed(use_fixed_seed bool) { //gd:CPUParticles3D.set_use_fixed_seed
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_fixed_seed, 0|(gdextension.SizeBool<<4), &struct{ use_fixed_seed bool }{use_fixed_seed})
+	r_args := struct{ use_fixed_seed bool }{use_fixed_seed}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_fixed_seed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUseFixedSeed() bool { //gd:CPUParticles3D.get_use_fixed_seed
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_use_fixed_seed, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_use_fixed_seed, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSeed(seed int64) { //gd:CPUParticles3D.set_seed
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_seed, 0|(gdextension.SizeInt<<4), &struct{ seed int64 }{seed})
+	r_args := struct{ seed int64 }{seed}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_seed, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSeed() int64 { //gd:CPUParticles3D.get_seed
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_seed, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_seed, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Restart(keep_seed bool) { //gd:CPUParticles3D.restart
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.restart, 0|(gdextension.SizeBool<<4), &struct{ keep_seed bool }{keep_seed})
+	r_args := struct{ keep_seed bool }{keep_seed}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.restart, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RequestParticlesProcess(process_time float64, process_time_residual float64) { //gd:CPUParticles3D.request_particles_process
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.request_particles_process, 0|(gdextension.SizeFloat<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		process_time          float64
 		process_time_residual float64
-	}{process_time, process_time_residual})
+	}{process_time, process_time_residual}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.request_particles_process, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) CaptureAabb() AABB.PositionSize { //gd:CPUParticles3D.capture_aabb
-	var r_ret = noescape.Call[AABB.PositionSize](gd.ObjectChecked(self.AsObject()), methods.capture_aabb, gdextension.SizeAABB, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[AABB.PositionSize](methods.capture_aabb, gdunsafe.Shape(gdunsafe.ShapeAABB), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDirection(direction Vector3.XYZ) { //gd:CPUParticles3D.set_direction
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_direction, 0|(gdextension.SizeVector3<<4), &struct{ direction Vector3.XYZ }{direction})
+	r_args := struct{ direction Vector3.XYZ }{direction}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_direction, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDirection() Vector3.XYZ { //gd:CPUParticles3D.get_direction
-	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_direction, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_direction, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSpread(degrees float64) { //gd:CPUParticles3D.set_spread
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_spread, 0|(gdextension.SizeFloat<<4), &struct{ degrees float64 }{degrees})
+	r_args := struct{ degrees float64 }{degrees}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_spread, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSpread() float64 { //gd:CPUParticles3D.get_spread
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_spread, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_spread, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFlatness(amount float64) { //gd:CPUParticles3D.set_flatness
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_flatness, 0|(gdextension.SizeFloat<<4), &struct{ amount float64 }{amount})
+	r_args := struct{ amount float64 }{amount}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_flatness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFlatness() float64 { //gd:CPUParticles3D.get_flatness
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_flatness, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_flatness, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetParamMin(param Parameter, value float64) { //gd:CPUParticles3D.set_param_min
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_param_min, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		param Parameter
 		value float64
-	}{param, value})
+	}{param, value}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_param_min, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetParamMin(param Parameter) float64 { //gd:CPUParticles3D.get_param_min
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_param_min, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ param Parameter }{param})
+	r_args := struct{ param Parameter }{param}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_param_min, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetParamMax(param Parameter, value float64) { //gd:CPUParticles3D.set_param_max
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_param_max, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		param Parameter
 		value float64
-	}{param, value})
+	}{param, value}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_param_max, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetParamMax(param Parameter) float64 { //gd:CPUParticles3D.get_param_max
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_param_max, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ param Parameter }{param})
+	r_args := struct{ param Parameter }{param}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_param_max, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetParamCurve(param Parameter, curve [1]gdclass.Curve) { //gd:CPUParticles3D.set_param_curve
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_param_curve, 0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8), &struct {
+	r_args := struct {
 		param Parameter
-		curve gdextension.Object
-	}{param, gdextension.Object(gdreference.GetObject(gdclass.GetCurve(curve[0])[0]))})
+		curve gdunsafe.Object
+	}{param, gdreference.GetObject(gdclass.GetCurve(curve[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_param_curve, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(curve[0].Anchor())
 }
 func (self class) GetParamCurve(param Parameter) [1]gdclass.Curve { //gd:CPUParticles3D.get_param_curve
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_param_curve, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ param Parameter }{param})
+	r_args := struct{ param Parameter }{param}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_param_curve, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Curve{gdclass.NewCurve(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetColor(color Color.RGBA) { //gd:CPUParticles3D.set_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_color, 0|(gdextension.SizeColor<<4), &struct{ color Color.RGBA }{color})
+	r_args := struct{ color Color.RGBA }{color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_color, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetColor() Color.RGBA { //gd:CPUParticles3D.get_color
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_color, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetColorRamp(ramp [1]gdclass.Gradient) { //gd:CPUParticles3D.set_color_ramp
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_color_ramp, 0|(gdextension.SizeObject<<4), &struct{ ramp gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetGradient(ramp[0])[0]))})
+	r_args := struct{ ramp gdunsafe.Object }{gdreference.GetObject(gdclass.GetGradient(ramp[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_color_ramp, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(ramp[0].Anchor())
 }
 func (self class) GetColorRamp() [1]gdclass.Gradient { //gd:CPUParticles3D.get_color_ramp
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_color_ramp, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_color_ramp, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Gradient{gdclass.NewGradient(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetColorInitialRamp(ramp [1]gdclass.Gradient) { //gd:CPUParticles3D.set_color_initial_ramp
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_color_initial_ramp, 0|(gdextension.SizeObject<<4), &struct{ ramp gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetGradient(ramp[0])[0]))})
+	r_args := struct{ ramp gdunsafe.Object }{gdreference.GetObject(gdclass.GetGradient(ramp[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_color_initial_ramp, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(ramp[0].Anchor())
 }
 func (self class) GetColorInitialRamp() [1]gdclass.Gradient { //gd:CPUParticles3D.get_color_initial_ramp
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_color_initial_ramp, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_color_initial_ramp, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Gradient{gdclass.NewGradient(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetParticleFlag(particle_flag ParticleFlags, enable bool) { //gd:CPUParticles3D.set_particle_flag
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_particle_flag, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		particle_flag ParticleFlags
 		enable        bool
-	}{particle_flag, enable})
+	}{particle_flag, enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_particle_flag, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetParticleFlag(particle_flag ParticleFlags) bool { //gd:CPUParticles3D.get_particle_flag
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_particle_flag, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ particle_flag ParticleFlags }{particle_flag})
+	r_args := struct{ particle_flag ParticleFlags }{particle_flag}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_particle_flag, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEmissionShape(shape EmissionShape) { //gd:CPUParticles3D.set_emission_shape
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_emission_shape, 0|(gdextension.SizeInt<<4), &struct{ shape EmissionShape }{shape})
+	r_args := struct{ shape EmissionShape }{shape}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_shape, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmissionShape() EmissionShape { //gd:CPUParticles3D.get_emission_shape
-	var r_ret = jumponly.Call[EmissionShape](gd.ObjectChecked(self.AsObject()), methods.get_emission_shape, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[EmissionShape](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_emission_shape, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEmissionSphereRadius(radius float64) { //gd:CPUParticles3D.set_emission_sphere_radius
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_emission_sphere_radius, 0|(gdextension.SizeFloat<<4), &struct{ radius float64 }{radius})
+	r_args := struct{ radius float64 }{radius}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_sphere_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmissionSphereRadius() float64 { //gd:CPUParticles3D.get_emission_sphere_radius
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_emission_sphere_radius, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_emission_sphere_radius, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEmissionBoxExtents(extents Vector3.XYZ) { //gd:CPUParticles3D.set_emission_box_extents
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_emission_box_extents, 0|(gdextension.SizeVector3<<4), &struct{ extents Vector3.XYZ }{extents})
+	r_args := struct{ extents Vector3.XYZ }{extents}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_box_extents, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmissionBoxExtents() Vector3.XYZ { //gd:CPUParticles3D.get_emission_box_extents
-	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_emission_box_extents, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_emission_box_extents, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEmissionPoints(array Packed.Array[Vector3.XYZ]) { //gd:CPUParticles3D.set_emission_points
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_emission_points, 0|(gdextension.SizePackedArray<<4), &struct {
-		array gdextension.PackedArray[Vector3.XYZ]
-	}{pointers.Get(gd.InternalPacked[gd.PackedVector3Array, Vector3.XYZ](array))})
+	r_args := struct {
+		array gdunsafe.PackedArray[Vector3.XYZ]
+	}{pointers.Get(gd.InternalPacked[gd.PackedVector3Array, Vector3.XYZ](array))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_points, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(array)
 }
 func (self class) GetEmissionPoints() Packed.Array[Vector3.XYZ] { //gd:CPUParticles3D.get_emission_points
-	var r_ret = jumponly.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_emission_points, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](methods.get_emission_points, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector3.XYZ](Array.Through(gd.WrapPacked[gd.PackedVector3Array, Vector3.XYZ](pointers.Let[gd.PackedVector3Array](r_ret))))
 	return ret
 }
 func (self class) SetEmissionNormals(array Packed.Array[Vector3.XYZ]) { //gd:CPUParticles3D.set_emission_normals
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_emission_normals, 0|(gdextension.SizePackedArray<<4), &struct {
-		array gdextension.PackedArray[Vector3.XYZ]
-	}{pointers.Get(gd.InternalPacked[gd.PackedVector3Array, Vector3.XYZ](array))})
+	r_args := struct {
+		array gdunsafe.PackedArray[Vector3.XYZ]
+	}{pointers.Get(gd.InternalPacked[gd.PackedVector3Array, Vector3.XYZ](array))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_normals, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(array)
 }
 func (self class) GetEmissionNormals() Packed.Array[Vector3.XYZ] { //gd:CPUParticles3D.get_emission_normals
-	var r_ret = jumponly.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_emission_normals, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](methods.get_emission_normals, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector3.XYZ](Array.Through(gd.WrapPacked[gd.PackedVector3Array, Vector3.XYZ](pointers.Let[gd.PackedVector3Array](r_ret))))
 	return ret
 }
 func (self class) SetEmissionColors(array Packed.Array[Color.RGBA]) { //gd:CPUParticles3D.set_emission_colors
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_emission_colors, 0|(gdextension.SizePackedArray<<4), &struct {
-		array gdextension.PackedArray[Color.RGBA]
-	}{pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](array))})
+	r_args := struct {
+		array gdunsafe.PackedArray[Color.RGBA]
+	}{pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](array))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_colors, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(array)
 }
 func (self class) GetEmissionColors() Packed.Array[Color.RGBA] { //gd:CPUParticles3D.get_emission_colors
-	var r_ret = jumponly.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_emission_colors, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[Color.RGBA]](methods.get_emission_colors, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Color.RGBA](Array.Through(gd.WrapPacked[gd.PackedColorArray, Color.RGBA](pointers.Let[gd.PackedColorArray](r_ret))))
 	return ret
 }
 func (self class) SetEmissionRingAxis(axis Vector3.XYZ) { //gd:CPUParticles3D.set_emission_ring_axis
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_emission_ring_axis, 0|(gdextension.SizeVector3<<4), &struct{ axis Vector3.XYZ }{axis})
+	r_args := struct{ axis Vector3.XYZ }{axis}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_ring_axis, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmissionRingAxis() Vector3.XYZ { //gd:CPUParticles3D.get_emission_ring_axis
-	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_emission_ring_axis, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_emission_ring_axis, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEmissionRingHeight(height float64) { //gd:CPUParticles3D.set_emission_ring_height
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_emission_ring_height, 0|(gdextension.SizeFloat<<4), &struct{ height float64 }{height})
+	r_args := struct{ height float64 }{height}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_ring_height, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmissionRingHeight() float64 { //gd:CPUParticles3D.get_emission_ring_height
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_emission_ring_height, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_emission_ring_height, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEmissionRingRadius(radius float64) { //gd:CPUParticles3D.set_emission_ring_radius
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_emission_ring_radius, 0|(gdextension.SizeFloat<<4), &struct{ radius float64 }{radius})
+	r_args := struct{ radius float64 }{radius}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_ring_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmissionRingRadius() float64 { //gd:CPUParticles3D.get_emission_ring_radius
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_emission_ring_radius, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_emission_ring_radius, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEmissionRingInnerRadius(inner_radius float64) { //gd:CPUParticles3D.set_emission_ring_inner_radius
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_emission_ring_inner_radius, 0|(gdextension.SizeFloat<<4), &struct{ inner_radius float64 }{inner_radius})
+	r_args := struct{ inner_radius float64 }{inner_radius}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_ring_inner_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmissionRingInnerRadius() float64 { //gd:CPUParticles3D.get_emission_ring_inner_radius
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_emission_ring_inner_radius, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_emission_ring_inner_radius, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEmissionRingConeAngle(cone_angle float64) { //gd:CPUParticles3D.set_emission_ring_cone_angle
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_emission_ring_cone_angle, 0|(gdextension.SizeFloat<<4), &struct{ cone_angle float64 }{cone_angle})
+	r_args := struct{ cone_angle float64 }{cone_angle}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_ring_cone_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmissionRingConeAngle() float64 { //gd:CPUParticles3D.get_emission_ring_cone_angle
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_emission_ring_cone_angle, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_emission_ring_cone_angle, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetGravity() Vector3.XYZ { //gd:CPUParticles3D.get_gravity
-	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_gravity, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_gravity, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetGravity(accel_vec Vector3.XYZ) { //gd:CPUParticles3D.set_gravity
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_gravity, 0|(gdextension.SizeVector3<<4), &struct{ accel_vec Vector3.XYZ }{accel_vec})
+	r_args := struct{ accel_vec Vector3.XYZ }{accel_vec}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_gravity, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSplitScale() bool { //gd:CPUParticles3D.get_split_scale
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_split_scale, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_split_scale, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSplitScale(split_scale bool) { //gd:CPUParticles3D.set_split_scale
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_split_scale, 0|(gdextension.SizeBool<<4), &struct{ split_scale bool }{split_scale})
+	r_args := struct{ split_scale bool }{split_scale}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_split_scale, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetScaleCurveX() [1]gdclass.Curve { //gd:CPUParticles3D.get_scale_curve_x
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_scale_curve_x, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_scale_curve_x, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Curve{gdclass.NewCurve(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetScaleCurveX(scale_curve [1]gdclass.Curve) { //gd:CPUParticles3D.set_scale_curve_x
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_scale_curve_x, 0|(gdextension.SizeObject<<4), &struct{ scale_curve gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetCurve(scale_curve[0])[0]))})
+	r_args := struct{ scale_curve gdunsafe.Object }{gdreference.GetObject(gdclass.GetCurve(scale_curve[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scale_curve_x, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(scale_curve[0].Anchor())
 }
 func (self class) GetScaleCurveY() [1]gdclass.Curve { //gd:CPUParticles3D.get_scale_curve_y
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_scale_curve_y, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_scale_curve_y, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Curve{gdclass.NewCurve(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetScaleCurveY(scale_curve [1]gdclass.Curve) { //gd:CPUParticles3D.set_scale_curve_y
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_scale_curve_y, 0|(gdextension.SizeObject<<4), &struct{ scale_curve gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetCurve(scale_curve[0])[0]))})
+	r_args := struct{ scale_curve gdunsafe.Object }{gdreference.GetObject(gdclass.GetCurve(scale_curve[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scale_curve_y, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(scale_curve[0].Anchor())
 }
 func (self class) GetScaleCurveZ() [1]gdclass.Curve { //gd:CPUParticles3D.get_scale_curve_z
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_scale_curve_z, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_scale_curve_z, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Curve{gdclass.NewCurve(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetScaleCurveZ(scale_curve [1]gdclass.Curve) { //gd:CPUParticles3D.set_scale_curve_z
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_scale_curve_z, 0|(gdextension.SizeObject<<4), &struct{ scale_curve gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetCurve(scale_curve[0])[0]))})
+	r_args := struct{ scale_curve gdunsafe.Object }{gdreference.GetObject(gdclass.GetCurve(scale_curve[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scale_curve_z, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(scale_curve[0].Anchor())
 }
 func (self class) ConvertFromParticles(particles [1]gdclass.Node) { //gd:CPUParticles3D.convert_from_particles
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.convert_from_particles, 0|(gdextension.SizeObject<<4), &struct{ particles gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetNode(particles[0])[0]))})
+	r_args := struct{ particles gdunsafe.Object }{gdreference.GetObject(gdclass.GetNode(particles[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.convert_from_particles, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(particles[0].Anchor())
 }

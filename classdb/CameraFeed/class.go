@@ -18,9 +18,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -60,7 +61,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -70,7 +73,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -105,36 +108,36 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.CameraFeed
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	get_id             gdextension.MethodForClass `hash:"3905245786"`
-	is_active          gdextension.MethodForClass `hash:"36873697"`
-	set_active         gdextension.MethodForClass `hash:"2586408642"`
-	get_name           gdextension.MethodForClass `hash:"201670096"`
-	set_name           gdextension.MethodForClass `hash:"83702148"`
-	get_position       gdextension.MethodForClass `hash:"2711679033"`
-	set_position       gdextension.MethodForClass `hash:"611162623"`
-	get_transform      gdextension.MethodForClass `hash:"3814499831"`
-	set_transform      gdextension.MethodForClass `hash:"2761652528"`
-	set_rgb_image      gdextension.MethodForClass `hash:"532598488"`
-	set_ycbcr_image    gdextension.MethodForClass `hash:"532598488"`
-	set_ycbcr_images   gdextension.MethodForClass `hash:"1986484629"`
-	set_external       gdextension.MethodForClass `hash:"3937882851"`
-	get_texture_tex_id gdextension.MethodForClass `hash:"1135699418"`
-	get_datatype       gdextension.MethodForClass `hash:"1477782850"`
-	get_formats        gdextension.MethodForClass `hash:"3995934104"`
-	set_format         gdextension.MethodForClass `hash:"31872775"`
+	get_id             gdunsafe.Method `hash:"3905245786"`
+	is_active          gdunsafe.Method `hash:"36873697"`
+	set_active         gdunsafe.Method `hash:"2586408642"`
+	get_name           gdunsafe.Method `hash:"201670096"`
+	set_name           gdunsafe.Method `hash:"83702148"`
+	get_position       gdunsafe.Method `hash:"2711679033"`
+	set_position       gdunsafe.Method `hash:"611162623"`
+	get_transform      gdunsafe.Method `hash:"3814499831"`
+	set_transform      gdunsafe.Method `hash:"2761652528"`
+	set_rgb_image      gdunsafe.Method `hash:"532598488"`
+	set_ycbcr_image    gdunsafe.Method `hash:"532598488"`
+	set_ycbcr_images   gdunsafe.Method `hash:"1986484629"`
+	set_external       gdunsafe.Method `hash:"3937882851"`
+	get_texture_tex_id gdunsafe.Method `hash:"1135699418"`
+	get_datatype       gdunsafe.Method `hash:"1477782850"`
+	get_formats        gdunsafe.Method `hash:"3995934104"`
+	set_format         gdunsafe.Method `hash:"31872775"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("CameraFeed")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("CameraFeed")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -179,7 +182,7 @@ func (self implementation) GetFormats() (_ []Format) {
 Called when the camera feed is activated.
 */
 func (Instance) _activate_feed(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
@@ -190,7 +193,7 @@ func (Instance) _activate_feed(impl func(ptr gdclass.Receiver) bool) (cb gd.Exte
 Called when the camera feed is deactivated.
 */
 func (Instance) _deactivate_feed(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -200,9 +203,9 @@ func (Instance) _deactivate_feed(impl func(ptr gdclass.Receiver)) (cb gd.Extensi
 Override this method to set the format of the camera feed.
 */
 func (Instance) _set_format(impl func(ptr gdclass.Receiver, index int, parameters FormatParameters) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
-		var parameters = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdextension.Dictionary](p_args, 1)))))
+		var parameters = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 1)))))
 		defer pointers.End(gd.InternalDictionary(parameters))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(index), gd.DictionaryAs[FormatParameters](parameters))
@@ -214,7 +217,7 @@ func (Instance) _set_format(impl func(ptr gdclass.Receiver, index int, parameter
 Override this method to define supported formats of the camera feed.
 */
 func (Instance) _get_formats(impl func(ptr gdclass.Receiver) []Format) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalArray(gd.EngineArrayFromSlice(ret)))
@@ -342,14 +345,14 @@ type class [1]gdclass.CameraFeed
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewCameraFeed(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewCameraFeed(obj[0])
 		return true
 	}
@@ -365,15 +368,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetCameraFeed(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.CameraFeed{gdclass.NewCameraFeed(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.CameraFeed{gdclass.NewCameraFeed(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -411,22 +414,22 @@ func (self Instance) Formats() []Format { //gd:CameraFeed.formats
 	return []Format(gd.ArrayAs[[]Format](gd.InternalArray(class(self).GetFormats())))
 }
 func (class) _activate_feed(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _deactivate_feed(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _set_format(impl func(ptr gdclass.Receiver, index int64, parameters Dictionary.Any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
-		var parameters = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdextension.Dictionary](p_args, 1)))))
+		var parameters = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.Pin(pointers.New[gd.Dictionary](gd.UnsafeGet[gdunsafe.Dictionary](p_args, 1)))))
 		defer pointers.End(gd.InternalDictionary(parameters))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, index, parameters)
@@ -434,7 +437,7 @@ func (class) _set_format(impl func(ptr gdclass.Receiver, index int64, parameters
 	}
 }
 func (class) _get_formats(impl func(ptr gdclass.Receiver) Array.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalArray(ret))
@@ -447,101 +450,118 @@ func (class) _get_formats(impl func(ptr gdclass.Receiver) Array.Any) (cb gd.Exte
 }
 
 func (self class) GetId() int64 { //gd:CameraFeed.get_id
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_id, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_id, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsActive() bool { //gd:CameraFeed.is_active
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_active, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_active, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetActive(active bool) { //gd:CameraFeed.set_active
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_active, 0|(gdextension.SizeBool<<4), &struct{ active bool }{active})
+	r_args := struct{ active bool }{active}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_active, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetName() String.Readable { //gd:CameraFeed.get_name
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_name, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetName(name String.Readable) { //gd:CameraFeed.set_name
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_name, 0|(gdextension.SizeString<<4), &struct{ name gdextension.String }{pointers.Get(gd.InternalString(name))})
+	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_name, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) GetPosition() FeedPosition { //gd:CameraFeed.get_position
-	var r_ret = jumponly.Call[FeedPosition](gd.ObjectChecked(self.AsObject()), methods.get_position, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[FeedPosition](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_position, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPosition(position FeedPosition) { //gd:CameraFeed.set_position
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_position, 0|(gdextension.SizeInt<<4), &struct{ position FeedPosition }{position})
+	r_args := struct{ position FeedPosition }{position}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_position, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTransform() Transform2D.OriginXY { //gd:CameraFeed.get_transform
-	var r_ret = jumponly.Call[Transform2D.OriginXY](gd.ObjectChecked(self.AsObject()), methods.get_transform, gdextension.SizeTransform2D, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Transform2D.OriginXY](gd.ObjectChecked(self.AsObject()), methods.get_transform, gdunsafe.Shape(gdunsafe.ShapeTransform2D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTransform(transform Transform2D.OriginXY) { //gd:CameraFeed.set_transform
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_transform, 0|(gdextension.SizeTransform2D<<4), &struct{ transform Transform2D.OriginXY }{transform})
+	r_args := struct{ transform Transform2D.OriginXY }{transform}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_transform, gdunsafe.Shape(0|(gdunsafe.ShapeTransform2D<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetRgbImage(rgb_image [1]gdclass.Image) { //gd:CameraFeed.set_rgb_image
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_rgb_image, 0|(gdextension.SizeObject<<4), &struct{ rgb_image gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetImage(rgb_image[0])[0]))})
+	r_args := struct{ rgb_image gdunsafe.Object }{gdreference.GetObject(gdclass.GetImage(rgb_image[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_rgb_image, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(rgb_image[0].Anchor())
 }
 func (self class) SetYcbcrImage(ycbcr_image [1]gdclass.Image) { //gd:CameraFeed.set_ycbcr_image
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_ycbcr_image, 0|(gdextension.SizeObject<<4), &struct{ ycbcr_image gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetImage(ycbcr_image[0])[0]))})
+	r_args := struct{ ycbcr_image gdunsafe.Object }{gdreference.GetObject(gdclass.GetImage(ycbcr_image[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ycbcr_image, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(ycbcr_image[0].Anchor())
 }
 func (self class) SetYcbcrImages(y_image [1]gdclass.Image, cbcr_image [1]gdclass.Image) { //gd:CameraFeed.set_ycbcr_images
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_ycbcr_images, 0|(gdextension.SizeObject<<4)|(gdextension.SizeObject<<8), &struct {
-		y_image    gdextension.Object
-		cbcr_image gdextension.Object
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetImage(y_image[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetImage(cbcr_image[0])[0]))})
+	r_args := struct {
+		y_image    gdunsafe.Object
+		cbcr_image gdunsafe.Object
+	}{gdreference.GetObject(gdclass.GetImage(y_image[0])[0]), gdreference.GetObject(gdclass.GetImage(cbcr_image[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ycbcr_images, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(y_image[0].Anchor())
 	runtime.KeepAlive(cbcr_image[0].Anchor())
 }
 func (self class) SetExternal(width int64, height int64) { //gd:CameraFeed.set_external
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_external, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		width  int64
 		height int64
-	}{width, height})
+	}{width, height}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_external, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureTexId(feed_image_type ImageType) int64 { //gd:CameraFeed.get_texture_tex_id
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_texture_tex_id, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ feed_image_type ImageType }{feed_image_type})
+	r_args := struct{ feed_image_type ImageType }{feed_image_type}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_texture_tex_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetDatatype() FeedDataType { //gd:CameraFeed.get_datatype
-	var r_ret = jumponly.Call[FeedDataType](gd.ObjectChecked(self.AsObject()), methods.get_datatype, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[FeedDataType](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_datatype, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetFormats() Array.Any { //gd:CameraFeed.get_formats
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_formats, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_formats, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetFormat(index int64, parameters Dictionary.Any) bool { //gd:CameraFeed.set_format
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.set_format, gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeDictionary<<8), &struct {
+	r_args := struct {
 		index      int64
-		parameters gdextension.Dictionary
-	}{index, pointers.Get(gd.InternalDictionary(parameters))})
+		parameters gdunsafe.Dictionary
+	}{index, pointers.Get(gd.InternalDictionary(parameters))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.set_format, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeDictionary<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(parameters)
 	var ret = r_ret

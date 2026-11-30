@@ -145,9 +145,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -189,7 +190,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -199,7 +202,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -232,47 +235,47 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.Tween
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	tween_property         gdextension.MethodForClass `hash:"4049770449"`
-	tween_interval         gdextension.MethodForClass `hash:"413360199"`
-	tween_callback         gdextension.MethodForClass `hash:"1540176488"`
-	tween_method           gdextension.MethodForClass `hash:"2337877153"`
-	tween_subtween         gdextension.MethodForClass `hash:"1567358477"`
-	tween_await            gdextension.MethodForClass `hash:"2242837462"`
-	custom_step            gdextension.MethodForClass `hash:"330693286"`
-	stop                   gdextension.MethodForClass `hash:"3218959716"`
-	pause                  gdextension.MethodForClass `hash:"3218959716"`
-	play                   gdextension.MethodForClass `hash:"3218959716"`
-	kill                   gdextension.MethodForClass `hash:"3218959716"`
-	get_total_elapsed_time gdextension.MethodForClass `hash:"1740695150"`
-	has_tweeners           gdextension.MethodForClass `hash:"36873697"`
-	is_running             gdextension.MethodForClass `hash:"2240911060"`
-	is_valid               gdextension.MethodForClass `hash:"2240911060"`
-	bind_node              gdextension.MethodForClass `hash:"2946786331"`
-	set_process_mode       gdextension.MethodForClass `hash:"855258840"`
-	set_pause_mode         gdextension.MethodForClass `hash:"3363368837"`
-	set_ignore_time_scale  gdextension.MethodForClass `hash:"1942052223"`
-	set_parallel           gdextension.MethodForClass `hash:"1942052223"`
-	set_loops              gdextension.MethodForClass `hash:"2670836414"`
-	get_loops_left         gdextension.MethodForClass `hash:"3905245786"`
-	set_speed_scale        gdextension.MethodForClass `hash:"3961971106"`
-	set_trans              gdextension.MethodForClass `hash:"3965963875"`
-	set_ease               gdextension.MethodForClass `hash:"1208117252"`
-	parallel               gdextension.MethodForClass `hash:"3426978995"`
-	chain                  gdextension.MethodForClass `hash:"3426978995"`
-	interpolate_value      gdextension.MethodForClass `hash:"3452526450"`
+	tween_property         gdunsafe.Method `hash:"4049770449"`
+	tween_interval         gdunsafe.Method `hash:"413360199"`
+	tween_callback         gdunsafe.Method `hash:"1540176488"`
+	tween_method           gdunsafe.Method `hash:"2337877153"`
+	tween_subtween         gdunsafe.Method `hash:"1567358477"`
+	tween_await            gdunsafe.Method `hash:"2242837462"`
+	custom_step            gdunsafe.Method `hash:"330693286"`
+	stop                   gdunsafe.Method `hash:"3218959716"`
+	pause                  gdunsafe.Method `hash:"3218959716"`
+	play                   gdunsafe.Method `hash:"3218959716"`
+	kill                   gdunsafe.Method `hash:"3218959716"`
+	get_total_elapsed_time gdunsafe.Method `hash:"1740695150"`
+	has_tweeners           gdunsafe.Method `hash:"36873697"`
+	is_running             gdunsafe.Method `hash:"2240911060"`
+	is_valid               gdunsafe.Method `hash:"2240911060"`
+	bind_node              gdunsafe.Method `hash:"2946786331"`
+	set_process_mode       gdunsafe.Method `hash:"855258840"`
+	set_pause_mode         gdunsafe.Method `hash:"3363368837"`
+	set_ignore_time_scale  gdunsafe.Method `hash:"1942052223"`
+	set_parallel           gdunsafe.Method `hash:"1942052223"`
+	set_loops              gdunsafe.Method `hash:"2670836414"`
+	get_loops_left         gdunsafe.Method `hash:"3905245786"`
+	set_speed_scale        gdunsafe.Method `hash:"3961971106"`
+	set_trans              gdunsafe.Method `hash:"3965963875"`
+	set_ease               gdunsafe.Method `hash:"1208117252"`
+	parallel               gdunsafe.Method `hash:"3426978995"`
+	chain                  gdunsafe.Method `hash:"3426978995"`
+	interpolate_value      gdunsafe.Method `hash:"3452526450"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("Tween")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("Tween")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -888,14 +891,14 @@ type class [1]gdclass.Tween
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewTween(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewTween(obj[0])
 		return true
 	}
@@ -911,26 +914,27 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetTween(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.Tween{gdclass.NewTween(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.Tween{gdclass.NewTween(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 
 func (self class) TweenProperty(obj [1]gdreference.Object, property Path.ToNode, final_val variant.Any, duration float64) [1]gdclass.PropertyTweener { //gd:Tween.tween_property
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.tween_property, gdextension.SizeObject|(gdextension.SizeObject<<4)|(gdextension.SizeNodePath<<8)|(gdextension.SizeVariant<<12)|(gdextension.SizeFloat<<16), &struct {
-		obj       gdextension.Object
-		property  gdextension.NodePath
-		final_val gdextension.Variant
+	r_args := struct {
+		obj       gdunsafe.Object
+		property  gdunsafe.NodePath
+		final_val gdunsafe.Variant
 		duration  float64
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalNodePath(property)), gdextension.Variant(pointers.Get(gd.InternalVariant(final_val))), duration})
+	}{gdreference.GetObject(gdclass.GetObject(obj[0])[0]), pointers.Get(gd.InternalNodePath(property)), pointers.Get(gd.InternalVariant(final_val)), duration}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.tween_property, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeNodePath<<8)|(gdunsafe.ShapeVariant<<12)|(gdunsafe.ShapeFloat<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(obj[0].Anchor())
 	runtime.KeepAlive(property)
@@ -939,25 +943,28 @@ func (self class) TweenProperty(obj [1]gdreference.Object, property Path.ToNode,
 	return ret
 }
 func (self class) TweenInterval(time float64) [1]gdclass.IntervalTweener { //gd:Tween.tween_interval
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.tween_interval, gdextension.SizeObject|(gdextension.SizeFloat<<4), &struct{ time float64 }{time})
+	r_args := struct{ time float64 }{time}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.tween_interval, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.IntervalTweener{gdclass.NewIntervalTweener(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) TweenCallback(callback Callable.Function) [1]gdclass.CallbackTweener { //gd:Tween.tween_callback
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.tween_callback, gdextension.SizeObject|(gdextension.SizeCallable<<4), &struct{ callback gdextension.Callable }{pointers.Get(gd.InternalCallable(callback))})
+	r_args := struct{ callback gdunsafe.Callable }{pointers.Get(gd.InternalCallable(callback))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.tween_callback, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeCallable<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(callback)
 	var ret = [1]gdclass.CallbackTweener{gdclass.NewCallbackTweener(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) TweenMethod(method Callable.Function, from variant.Any, to variant.Any, duration float64) [1]gdclass.MethodTweener { //gd:Tween.tween_method
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.tween_method, gdextension.SizeObject|(gdextension.SizeCallable<<4)|(gdextension.SizeVariant<<8)|(gdextension.SizeVariant<<12)|(gdextension.SizeFloat<<16), &struct {
-		method   gdextension.Callable
-		from     gdextension.Variant
-		to       gdextension.Variant
+	r_args := struct {
+		method   gdunsafe.Callable
+		from     gdunsafe.Variant
+		to       gdunsafe.Variant
 		duration float64
-	}{pointers.Get(gd.InternalCallable(method)), gdextension.Variant(pointers.Get(gd.InternalVariant(from))), gdextension.Variant(pointers.Get(gd.InternalVariant(to))), duration})
+	}{pointers.Get(gd.InternalCallable(method)), pointers.Get(gd.InternalVariant(from)), pointers.Get(gd.InternalVariant(to)), duration}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.tween_method, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeCallable<<4)|(gdunsafe.ShapeVariant<<8)|(gdunsafe.ShapeVariant<<12)|(gdunsafe.ShapeFloat<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(method)
 	runtime.KeepAlive(from)
@@ -966,147 +973,171 @@ func (self class) TweenMethod(method Callable.Function, from variant.Any, to var
 	return ret
 }
 func (self class) TweenSubtween(subtween [1]gdclass.Tween) [1]gdclass.SubtweenTweener { //gd:Tween.tween_subtween
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.tween_subtween, gdextension.SizeObject|(gdextension.SizeObject<<4), &struct{ subtween gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetTween(subtween[0])[0]))})
+	r_args := struct{ subtween gdunsafe.Object }{gdreference.GetObject(gdclass.GetTween(subtween[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.tween_subtween, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(subtween[0].Anchor())
 	var ret = [1]gdclass.SubtweenTweener{gdclass.NewSubtweenTweener(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) TweenAwait(signal Signal.Any) [1]gdclass.AwaitTweener { //gd:Tween.tween_await
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.tween_await, gdextension.SizeObject|(gdextension.SizeSignal<<4), &struct{ signal [2]uint64 }{pointers.Get(gd.InternalSignal(signal))})
+	r_args := struct{ signal gdunsafe.Signal }{pointers.Get(gd.InternalSignal(signal))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.tween_await, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeSignal<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(signal)
 	var ret = [1]gdclass.AwaitTweener{gdclass.NewAwaitTweener(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) CustomStep(delta float64) bool { //gd:Tween.custom_step
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.custom_step, gdextension.SizeBool|(gdextension.SizeFloat<<4), &struct{ delta float64 }{delta})
+	r_args := struct{ delta float64 }{delta}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.custom_step, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Stop() { //gd:Tween.stop
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.stop, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.stop, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Pause() { //gd:Tween.pause
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.pause, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.pause, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Play() { //gd:Tween.play
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.play, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.play, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Kill() { //gd:Tween.kill
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.kill, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.kill, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTotalElapsedTime() float64 { //gd:Tween.get_total_elapsed_time
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_total_elapsed_time, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_total_elapsed_time, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) HasTweeners() bool { //gd:Tween.has_tweeners
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_tweeners, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_tweeners, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsRunning() bool { //gd:Tween.is_running
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_running, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_running, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsValid() bool { //gd:Tween.is_valid
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_valid, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_valid, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) BindNode(node [1]gdclass.Node) [1]gdclass.Tween { //gd:Tween.bind_node
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.bind_node, gdextension.SizeObject|(gdextension.SizeObject<<4), &struct{ node gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetNode(node[0])[0]))})
+	r_args := struct{ node gdunsafe.Object }{gdreference.GetObject(gdclass.GetNode(node[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.bind_node, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(node[0].Anchor())
 	var ret = [1]gdclass.Tween{gdclass.NewTween(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetProcessMode(mode TweenProcessMode) [1]gdclass.Tween { //gd:Tween.set_process_mode
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.set_process_mode, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ mode TweenProcessMode }{mode})
+	r_args := struct{ mode TweenProcessMode }{mode}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.set_process_mode, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Tween{gdclass.NewTween(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetPauseMode(mode TweenPauseMode) [1]gdclass.Tween { //gd:Tween.set_pause_mode
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.set_pause_mode, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ mode TweenPauseMode }{mode})
+	r_args := struct{ mode TweenPauseMode }{mode}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.set_pause_mode, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Tween{gdclass.NewTween(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetIgnoreTimeScale(ignore bool) [1]gdclass.Tween { //gd:Tween.set_ignore_time_scale
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.set_ignore_time_scale, gdextension.SizeObject|(gdextension.SizeBool<<4), &struct{ ignore bool }{ignore})
+	r_args := struct{ ignore bool }{ignore}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.set_ignore_time_scale, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Tween{gdclass.NewTween(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetParallel(parallel bool) [1]gdclass.Tween { //gd:Tween.set_parallel
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.set_parallel, gdextension.SizeObject|(gdextension.SizeBool<<4), &struct{ parallel bool }{parallel})
+	r_args := struct{ parallel bool }{parallel}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.set_parallel, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Tween{gdclass.NewTween(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetLoops(loops int64) [1]gdclass.Tween { //gd:Tween.set_loops
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.set_loops, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ loops int64 }{loops})
+	r_args := struct{ loops int64 }{loops}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.set_loops, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Tween{gdclass.NewTween(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetLoopsLeft() int64 { //gd:Tween.get_loops_left
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_loops_left, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_loops_left, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSpeedScale(speed float64) [1]gdclass.Tween { //gd:Tween.set_speed_scale
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.set_speed_scale, gdextension.SizeObject|(gdextension.SizeFloat<<4), &struct{ speed float64 }{speed})
+	r_args := struct{ speed float64 }{speed}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.set_speed_scale, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Tween{gdclass.NewTween(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetTrans(trans TransitionType) [1]gdclass.Tween { //gd:Tween.set_trans
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.set_trans, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ trans TransitionType }{trans})
+	r_args := struct{ trans TransitionType }{trans}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.set_trans, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Tween{gdclass.NewTween(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetEase(ease EaseType) [1]gdclass.Tween { //gd:Tween.set_ease
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.set_ease, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ ease EaseType }{ease})
+	r_args := struct{ ease EaseType }{ease}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.set_ease, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Tween{gdclass.NewTween(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) Parallel() [1]gdclass.Tween { //gd:Tween.parallel
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.parallel, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.parallel, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Tween{gdclass.NewTween(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) Chain() [1]gdclass.Tween { //gd:Tween.chain
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.chain, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.chain, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Tween{gdclass.NewTween(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) InterpolateValue(initial_value variant.Any, delta_value variant.Any, elapsed_time float64, duration float64, trans_type TransitionType, ease_type EaseType) variant.Any { //gd:Tween.interpolate_value
-	var r_ret = noescape.CallStatic[gdextension.Variant](methods.interpolate_value, gdextension.SizeVariant|(gdextension.SizeVariant<<4)|(gdextension.SizeVariant<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeInt<<24), &struct {
-		initial_value gdextension.Variant
-		delta_value   gdextension.Variant
+	r_args := struct {
+		initial_value gdunsafe.Variant
+		delta_value   gdunsafe.Variant
 		elapsed_time  float64
 		duration      float64
 		trans_type    TransitionType
 		ease_type     EaseType
-	}{gdextension.Variant(pointers.Get(gd.InternalVariant(initial_value))), gdextension.Variant(pointers.Get(gd.InternalVariant(delta_value))), elapsed_time, duration, trans_type, ease_type})
+	}{pointers.Get(gd.InternalVariant(initial_value)), pointers.Get(gd.InternalVariant(delta_value)), elapsed_time, duration, trans_type, ease_type}
+	var r_ret = (gdunsafe.Object{}).CallShaped[gdunsafe.Variant](methods.interpolate_value, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeVariant<<4)|(gdunsafe.ShapeVariant<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeFloat<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeInt<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(initial_value)
 	runtime.KeepAlive(delta_value)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))

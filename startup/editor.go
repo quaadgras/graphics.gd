@@ -10,11 +10,12 @@ import (
 	"slices"
 	"strings"
 
+	gdunsafe "graphics.gd"
+
 	"graphics.gd/classdb"
 	"graphics.gd/classdb/Engine"
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/gdclass"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/variant/Object"
 )
@@ -83,7 +84,7 @@ func (o editorPluginClass) Virtual(name string) reflect.Value {
 }
 
 func (editorPluginClass) _build(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		gd.UnsafeSet(p_back, impl(gdclass.ReceiverOf(class)))
 	}
 }

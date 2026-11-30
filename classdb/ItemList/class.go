@@ -24,9 +24,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -75,7 +76,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -85,7 +88,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -118,104 +121,104 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.ItemList
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	add_item                     gdextension.MethodForClass `hash:"359861678"`
-	add_icon_item                gdextension.MethodForClass `hash:"4256579627"`
-	set_item_text                gdextension.MethodForClass `hash:"501894301"`
-	get_item_text                gdextension.MethodForClass `hash:"844755477"`
-	set_item_icon                gdextension.MethodForClass `hash:"666127730"`
-	get_item_icon                gdextension.MethodForClass `hash:"3536238170"`
-	set_item_text_direction      gdextension.MethodForClass `hash:"1707680378"`
-	get_item_text_direction      gdextension.MethodForClass `hash:"4235602388"`
-	set_item_language            gdextension.MethodForClass `hash:"501894301"`
-	get_item_language            gdextension.MethodForClass `hash:"844755477"`
-	set_item_auto_translate_mode gdextension.MethodForClass `hash:"287402019"`
-	get_item_auto_translate_mode gdextension.MethodForClass `hash:"906302372"`
-	set_item_icon_transposed     gdextension.MethodForClass `hash:"300928843"`
-	is_item_icon_transposed      gdextension.MethodForClass `hash:"1116898809"`
-	set_item_icon_region         gdextension.MethodForClass `hash:"1356297692"`
-	get_item_icon_region         gdextension.MethodForClass `hash:"3327874267"`
-	set_item_icon_modulate       gdextension.MethodForClass `hash:"2878471219"`
-	get_item_icon_modulate       gdextension.MethodForClass `hash:"3457211756"`
-	set_item_selectable          gdextension.MethodForClass `hash:"300928843"`
-	is_item_selectable           gdextension.MethodForClass `hash:"1116898809"`
-	set_item_disabled            gdextension.MethodForClass `hash:"300928843"`
-	is_item_disabled             gdextension.MethodForClass `hash:"1116898809"`
-	set_item_metadata            gdextension.MethodForClass `hash:"2152698145"`
-	get_item_metadata            gdextension.MethodForClass `hash:"4227898402"`
-	set_item_custom_bg_color     gdextension.MethodForClass `hash:"2878471219"`
-	get_item_custom_bg_color     gdextension.MethodForClass `hash:"3457211756"`
-	set_item_custom_fg_color     gdextension.MethodForClass `hash:"2878471219"`
-	get_item_custom_fg_color     gdextension.MethodForClass `hash:"3457211756"`
-	get_item_rect                gdextension.MethodForClass `hash:"159227807"`
-	set_item_tooltip_enabled     gdextension.MethodForClass `hash:"300928843"`
-	is_item_tooltip_enabled      gdextension.MethodForClass `hash:"1116898809"`
-	set_item_tooltip             gdextension.MethodForClass `hash:"501894301"`
-	get_item_tooltip             gdextension.MethodForClass `hash:"844755477"`
-	select_                      gdextension.MethodForClass `hash:"972357352"`
-	deselect                     gdextension.MethodForClass `hash:"1286410249"`
-	deselect_all                 gdextension.MethodForClass `hash:"3218959716"`
-	is_selected                  gdextension.MethodForClass `hash:"1116898809"`
-	get_selected_items           gdextension.MethodForClass `hash:"969006518"`
-	move_item                    gdextension.MethodForClass `hash:"3937882851"`
-	set_item_count               gdextension.MethodForClass `hash:"1286410249"`
-	get_item_count               gdextension.MethodForClass `hash:"3905245786"`
-	remove_item                  gdextension.MethodForClass `hash:"1286410249"`
-	clear                        gdextension.MethodForClass `hash:"3218959716"`
-	sort_items_by_text           gdextension.MethodForClass `hash:"3218959716"`
-	set_fixed_column_width       gdextension.MethodForClass `hash:"1286410249"`
-	get_fixed_column_width       gdextension.MethodForClass `hash:"3905245786"`
-	set_same_column_width        gdextension.MethodForClass `hash:"2586408642"`
-	is_same_column_width         gdextension.MethodForClass `hash:"36873697"`
-	set_max_text_lines           gdextension.MethodForClass `hash:"1286410249"`
-	get_max_text_lines           gdextension.MethodForClass `hash:"3905245786"`
-	set_max_columns              gdextension.MethodForClass `hash:"1286410249"`
-	get_max_columns              gdextension.MethodForClass `hash:"3905245786"`
-	set_select_mode              gdextension.MethodForClass `hash:"928267388"`
-	get_select_mode              gdextension.MethodForClass `hash:"1191945842"`
-	set_icon_mode                gdextension.MethodForClass `hash:"2025053633"`
-	get_icon_mode                gdextension.MethodForClass `hash:"3353929232"`
-	set_fixed_icon_size          gdextension.MethodForClass `hash:"1130785943"`
-	get_fixed_icon_size          gdextension.MethodForClass `hash:"3690982128"`
-	set_icon_scale               gdextension.MethodForClass `hash:"373806689"`
-	get_icon_scale               gdextension.MethodForClass `hash:"1740695150"`
-	set_allow_rmb_select         gdextension.MethodForClass `hash:"2586408642"`
-	get_allow_rmb_select         gdextension.MethodForClass `hash:"36873697"`
-	set_allow_reselect           gdextension.MethodForClass `hash:"2586408642"`
-	get_allow_reselect           gdextension.MethodForClass `hash:"36873697"`
-	set_allow_search             gdextension.MethodForClass `hash:"2586408642"`
-	get_allow_search             gdextension.MethodForClass `hash:"36873697"`
-	set_auto_width               gdextension.MethodForClass `hash:"2586408642"`
-	has_auto_width               gdextension.MethodForClass `hash:"36873697"`
-	set_auto_height              gdextension.MethodForClass `hash:"2586408642"`
-	has_auto_height              gdextension.MethodForClass `hash:"36873697"`
-	is_anything_selected         gdextension.MethodForClass `hash:"2240911060"`
-	get_item_at_position         gdextension.MethodForClass `hash:"2300324924"`
-	ensure_current_is_visible    gdextension.MethodForClass `hash:"3218959716"`
-	center_on_current            gdextension.MethodForClass `hash:"3058350285"`
-	get_v_scroll_bar             gdextension.MethodForClass `hash:"2630340773"`
-	get_h_scroll_bar             gdextension.MethodForClass `hash:"4004517983"`
-	set_scroll_hint_mode         gdextension.MethodForClass `hash:"2917787337"`
-	get_scroll_hint_mode         gdextension.MethodForClass `hash:"2522227939"`
-	set_tile_scroll_hint         gdextension.MethodForClass `hash:"2586408642"`
-	is_scroll_hint_tiled         gdextension.MethodForClass `hash:"2240911060"`
-	set_text_overrun_behavior    gdextension.MethodForClass `hash:"1008890932"`
-	get_text_overrun_behavior    gdextension.MethodForClass `hash:"3779142101"`
-	set_wraparound_items         gdextension.MethodForClass `hash:"2586408642"`
-	has_wraparound_items         gdextension.MethodForClass `hash:"36873697"`
-	force_update_list_size       gdextension.MethodForClass `hash:"3218959716"`
+	add_item                     gdunsafe.Method `hash:"359861678"`
+	add_icon_item                gdunsafe.Method `hash:"4256579627"`
+	set_item_text                gdunsafe.Method `hash:"501894301"`
+	get_item_text                gdunsafe.Method `hash:"844755477"`
+	set_item_icon                gdunsafe.Method `hash:"666127730"`
+	get_item_icon                gdunsafe.Method `hash:"3536238170"`
+	set_item_text_direction      gdunsafe.Method `hash:"1707680378"`
+	get_item_text_direction      gdunsafe.Method `hash:"4235602388"`
+	set_item_language            gdunsafe.Method `hash:"501894301"`
+	get_item_language            gdunsafe.Method `hash:"844755477"`
+	set_item_auto_translate_mode gdunsafe.Method `hash:"287402019"`
+	get_item_auto_translate_mode gdunsafe.Method `hash:"906302372"`
+	set_item_icon_transposed     gdunsafe.Method `hash:"300928843"`
+	is_item_icon_transposed      gdunsafe.Method `hash:"1116898809"`
+	set_item_icon_region         gdunsafe.Method `hash:"1356297692"`
+	get_item_icon_region         gdunsafe.Method `hash:"3327874267"`
+	set_item_icon_modulate       gdunsafe.Method `hash:"2878471219"`
+	get_item_icon_modulate       gdunsafe.Method `hash:"3457211756"`
+	set_item_selectable          gdunsafe.Method `hash:"300928843"`
+	is_item_selectable           gdunsafe.Method `hash:"1116898809"`
+	set_item_disabled            gdunsafe.Method `hash:"300928843"`
+	is_item_disabled             gdunsafe.Method `hash:"1116898809"`
+	set_item_metadata            gdunsafe.Method `hash:"2152698145"`
+	get_item_metadata            gdunsafe.Method `hash:"4227898402"`
+	set_item_custom_bg_color     gdunsafe.Method `hash:"2878471219"`
+	get_item_custom_bg_color     gdunsafe.Method `hash:"3457211756"`
+	set_item_custom_fg_color     gdunsafe.Method `hash:"2878471219"`
+	get_item_custom_fg_color     gdunsafe.Method `hash:"3457211756"`
+	get_item_rect                gdunsafe.Method `hash:"159227807"`
+	set_item_tooltip_enabled     gdunsafe.Method `hash:"300928843"`
+	is_item_tooltip_enabled      gdunsafe.Method `hash:"1116898809"`
+	set_item_tooltip             gdunsafe.Method `hash:"501894301"`
+	get_item_tooltip             gdunsafe.Method `hash:"844755477"`
+	select_                      gdunsafe.Method `hash:"972357352"`
+	deselect                     gdunsafe.Method `hash:"1286410249"`
+	deselect_all                 gdunsafe.Method `hash:"3218959716"`
+	is_selected                  gdunsafe.Method `hash:"1116898809"`
+	get_selected_items           gdunsafe.Method `hash:"969006518"`
+	move_item                    gdunsafe.Method `hash:"3937882851"`
+	set_item_count               gdunsafe.Method `hash:"1286410249"`
+	get_item_count               gdunsafe.Method `hash:"3905245786"`
+	remove_item                  gdunsafe.Method `hash:"1286410249"`
+	clear                        gdunsafe.Method `hash:"3218959716"`
+	sort_items_by_text           gdunsafe.Method `hash:"3218959716"`
+	set_fixed_column_width       gdunsafe.Method `hash:"1286410249"`
+	get_fixed_column_width       gdunsafe.Method `hash:"3905245786"`
+	set_same_column_width        gdunsafe.Method `hash:"2586408642"`
+	is_same_column_width         gdunsafe.Method `hash:"36873697"`
+	set_max_text_lines           gdunsafe.Method `hash:"1286410249"`
+	get_max_text_lines           gdunsafe.Method `hash:"3905245786"`
+	set_max_columns              gdunsafe.Method `hash:"1286410249"`
+	get_max_columns              gdunsafe.Method `hash:"3905245786"`
+	set_select_mode              gdunsafe.Method `hash:"928267388"`
+	get_select_mode              gdunsafe.Method `hash:"1191945842"`
+	set_icon_mode                gdunsafe.Method `hash:"2025053633"`
+	get_icon_mode                gdunsafe.Method `hash:"3353929232"`
+	set_fixed_icon_size          gdunsafe.Method `hash:"1130785943"`
+	get_fixed_icon_size          gdunsafe.Method `hash:"3690982128"`
+	set_icon_scale               gdunsafe.Method `hash:"373806689"`
+	get_icon_scale               gdunsafe.Method `hash:"1740695150"`
+	set_allow_rmb_select         gdunsafe.Method `hash:"2586408642"`
+	get_allow_rmb_select         gdunsafe.Method `hash:"36873697"`
+	set_allow_reselect           gdunsafe.Method `hash:"2586408642"`
+	get_allow_reselect           gdunsafe.Method `hash:"36873697"`
+	set_allow_search             gdunsafe.Method `hash:"2586408642"`
+	get_allow_search             gdunsafe.Method `hash:"36873697"`
+	set_auto_width               gdunsafe.Method `hash:"2586408642"`
+	has_auto_width               gdunsafe.Method `hash:"36873697"`
+	set_auto_height              gdunsafe.Method `hash:"2586408642"`
+	has_auto_height              gdunsafe.Method `hash:"36873697"`
+	is_anything_selected         gdunsafe.Method `hash:"2240911060"`
+	get_item_at_position         gdunsafe.Method `hash:"2300324924"`
+	ensure_current_is_visible    gdunsafe.Method `hash:"3218959716"`
+	center_on_current            gdunsafe.Method `hash:"3058350285"`
+	get_v_scroll_bar             gdunsafe.Method `hash:"2630340773"`
+	get_h_scroll_bar             gdunsafe.Method `hash:"4004517983"`
+	set_scroll_hint_mode         gdunsafe.Method `hash:"2917787337"`
+	get_scroll_hint_mode         gdunsafe.Method `hash:"2522227939"`
+	set_tile_scroll_hint         gdunsafe.Method `hash:"2586408642"`
+	is_scroll_hint_tiled         gdunsafe.Method `hash:"2240911060"`
+	set_text_overrun_behavior    gdunsafe.Method `hash:"1008890932"`
+	get_text_overrun_behavior    gdunsafe.Method `hash:"3779142101"`
+	set_wraparound_items         gdunsafe.Method `hash:"2586408642"`
+	has_wraparound_items         gdunsafe.Method `hash:"36873697"`
+	force_update_list_size       gdunsafe.Method `hash:"3218959716"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("ItemList")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("ItemList")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -739,14 +742,14 @@ type class [1]gdclass.ItemList
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewItemList(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewItemList(obj[0])
 		return true
 	}
@@ -762,15 +765,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetItemList(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.ItemList{gdclass.NewItemList(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.ItemList{gdclass.NewItemList(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -1035,11 +1038,12 @@ func (self Instance) SetFixedIconSize(value Vector2i.XY) Instance { //gd:ItemLis
 }
 
 func (self class) AddItem(text String.Readable, icon [1]gdclass.Texture2D, selectable bool) int64 { //gd:ItemList.add_item
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.add_item, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeBool<<12), &struct {
-		text       gdextension.String
-		icon       gdextension.Object
+	r_args := struct {
+		text       gdunsafe.String
+		icon       gdunsafe.Object
 		selectable bool
-	}{pointers.Get(gd.InternalString(text)), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])), selectable})
+	}{pointers.Get(gd.InternalString(text)), gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]), selectable}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.add_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(text)
 	runtime.KeepAlive(icon[0].Anchor())
@@ -1047,490 +1051,574 @@ func (self class) AddItem(text String.Readable, icon [1]gdclass.Texture2D, selec
 	return ret
 }
 func (self class) AddIconItem(icon [1]gdclass.Texture2D, selectable bool) int64 { //gd:ItemList.add_icon_item
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.add_icon_item, gdextension.SizeInt|(gdextension.SizeObject<<4)|(gdextension.SizeBool<<8), &struct {
-		icon       gdextension.Object
+	r_args := struct {
+		icon       gdunsafe.Object
 		selectable bool
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])), selectable})
+	}{gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]), selectable}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.add_icon_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(icon[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetItemText(idx int64, text String.Readable) { //gd:ItemList.set_item_text
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_item_text, 0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		idx  int64
-		text gdextension.String
-	}{idx, pointers.Get(gd.InternalString(text))})
+		text gdunsafe.String
+	}{idx, pointers.Get(gd.InternalString(text))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_item_text, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(text)
 }
 func (self class) GetItemText(idx int64) String.Readable { //gd:ItemList.get_item_text
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_item_text, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_item_text, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetItemIcon(idx int64, icon [1]gdclass.Texture2D) { //gd:ItemList.set_item_icon
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_item_icon, 0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8), &struct {
+	r_args := struct {
 		idx  int64
-		icon gdextension.Object
-	}{idx, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]))})
+		icon gdunsafe.Object
+	}{idx, gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_item_icon, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(icon[0].Anchor())
 }
 func (self class) GetItemIcon(idx int64) [1]gdclass.Texture2D { //gd:ItemList.get_item_icon
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_item_icon, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_item_icon, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Texture2D{gdclass.NewTexture2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetItemTextDirection(idx int64, direction Control.TextDirection) { //gd:ItemList.set_item_text_direction
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_item_text_direction, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		idx       int64
 		direction Control.TextDirection
-	}{idx, direction})
+	}{idx, direction}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_item_text_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetItemTextDirection(idx int64) Control.TextDirection { //gd:ItemList.get_item_text_direction
-	var r_ret = noescape.Call[Control.TextDirection](gd.ObjectChecked(self.AsObject()), methods.get_item_text_direction, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	var r_ret = gdcast.To[Control.TextDirection](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_item_text_direction, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetItemLanguage(idx int64, language String.Readable) { //gd:ItemList.set_item_language
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_item_language, 0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		idx      int64
-		language gdextension.String
-	}{idx, pointers.Get(gd.InternalString(language))})
+		language gdunsafe.String
+	}{idx, pointers.Get(gd.InternalString(language))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_item_language, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(language)
 }
 func (self class) GetItemLanguage(idx int64) String.Readable { //gd:ItemList.get_item_language
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_item_language, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_item_language, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetItemAutoTranslateMode(idx int64, mode Node.AutoTranslateMode) { //gd:ItemList.set_item_auto_translate_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_item_auto_translate_mode, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		idx  int64
 		mode Node.AutoTranslateMode
-	}{idx, mode})
+	}{idx, mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_item_auto_translate_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetItemAutoTranslateMode(idx int64) Node.AutoTranslateMode { //gd:ItemList.get_item_auto_translate_mode
-	var r_ret = noescape.Call[Node.AutoTranslateMode](gd.ObjectChecked(self.AsObject()), methods.get_item_auto_translate_mode, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	var r_ret = gdcast.To[Node.AutoTranslateMode](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_item_auto_translate_mode, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetItemIconTransposed(idx int64, transposed bool) { //gd:ItemList.set_item_icon_transposed
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_item_icon_transposed, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		idx        int64
 		transposed bool
-	}{idx, transposed})
+	}{idx, transposed}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_item_icon_transposed, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsItemIconTransposed(idx int64) bool { //gd:ItemList.is_item_icon_transposed
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_item_icon_transposed, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_item_icon_transposed, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetItemIconRegion(idx int64, rect Rect2.PositionSize) { //gd:ItemList.set_item_icon_region
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_item_icon_region, 0|(gdextension.SizeInt<<4)|(gdextension.SizeRect2<<8), &struct {
+	r_args := struct {
 		idx  int64
 		rect Rect2.PositionSize
-	}{idx, rect})
+	}{idx, rect}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_item_icon_region, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeRect2<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetItemIconRegion(idx int64) Rect2.PositionSize { //gd:ItemList.get_item_icon_region
-	var r_ret = noescape.Call[Rect2.PositionSize](gd.ObjectChecked(self.AsObject()), methods.get_item_icon_region, gdextension.SizeRect2|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Rect2.PositionSize](methods.get_item_icon_region, gdunsafe.Shape(gdunsafe.ShapeRect2|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetItemIconModulate(idx int64, modulate Color.RGBA) { //gd:ItemList.set_item_icon_modulate
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_item_icon_modulate, 0|(gdextension.SizeInt<<4)|(gdextension.SizeColor<<8), &struct {
+	r_args := struct {
 		idx      int64
 		modulate Color.RGBA
-	}{idx, modulate})
+	}{idx, modulate}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_item_icon_modulate, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetItemIconModulate(idx int64) Color.RGBA { //gd:ItemList.get_item_icon_modulate
-	var r_ret = noescape.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_item_icon_modulate, gdextension.SizeColor|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Color.RGBA](methods.get_item_icon_modulate, gdunsafe.Shape(gdunsafe.ShapeColor|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetItemSelectable(idx int64, selectable bool) { //gd:ItemList.set_item_selectable
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_item_selectable, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		idx        int64
 		selectable bool
-	}{idx, selectable})
+	}{idx, selectable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_item_selectable, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsItemSelectable(idx int64) bool { //gd:ItemList.is_item_selectable
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_item_selectable, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_item_selectable, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetItemDisabled(idx int64, disabled bool) { //gd:ItemList.set_item_disabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_item_disabled, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		idx      int64
 		disabled bool
-	}{idx, disabled})
+	}{idx, disabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_item_disabled, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsItemDisabled(idx int64) bool { //gd:ItemList.is_item_disabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_item_disabled, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_item_disabled, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetItemMetadata(idx int64, metadata variant.Any) { //gd:ItemList.set_item_metadata
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_item_metadata, 0|(gdextension.SizeInt<<4)|(gdextension.SizeVariant<<8), &struct {
+	r_args := struct {
 		idx      int64
-		metadata gdextension.Variant
-	}{idx, gdextension.Variant(pointers.Get(gd.InternalVariant(metadata)))})
+		metadata gdunsafe.Variant
+	}{idx, pointers.Get(gd.InternalVariant(metadata))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_item_metadata, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(metadata)
 }
 func (self class) GetItemMetadata(idx int64) variant.Any { //gd:ItemList.get_item_metadata
-	var r_ret = noescape.Call[gdextension.Variant](gd.ObjectChecked(self.AsObject()), methods.get_item_metadata, gdextension.SizeVariant|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Variant](methods.get_item_metadata, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) SetItemCustomBgColor(idx int64, custom_bg_color Color.RGBA) { //gd:ItemList.set_item_custom_bg_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_item_custom_bg_color, 0|(gdextension.SizeInt<<4)|(gdextension.SizeColor<<8), &struct {
+	r_args := struct {
 		idx             int64
 		custom_bg_color Color.RGBA
-	}{idx, custom_bg_color})
+	}{idx, custom_bg_color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_item_custom_bg_color, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetItemCustomBgColor(idx int64) Color.RGBA { //gd:ItemList.get_item_custom_bg_color
-	var r_ret = noescape.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_item_custom_bg_color, gdextension.SizeColor|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Color.RGBA](methods.get_item_custom_bg_color, gdunsafe.Shape(gdunsafe.ShapeColor|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetItemCustomFgColor(idx int64, custom_fg_color Color.RGBA) { //gd:ItemList.set_item_custom_fg_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_item_custom_fg_color, 0|(gdextension.SizeInt<<4)|(gdextension.SizeColor<<8), &struct {
+	r_args := struct {
 		idx             int64
 		custom_fg_color Color.RGBA
-	}{idx, custom_fg_color})
+	}{idx, custom_fg_color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_item_custom_fg_color, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetItemCustomFgColor(idx int64) Color.RGBA { //gd:ItemList.get_item_custom_fg_color
-	var r_ret = noescape.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_item_custom_fg_color, gdextension.SizeColor|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Color.RGBA](methods.get_item_custom_fg_color, gdunsafe.Shape(gdunsafe.ShapeColor|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetItemRect(idx int64, expand bool) Rect2.PositionSize { //gd:ItemList.get_item_rect
-	var r_ret = noescape.Call[Rect2.PositionSize](gd.ObjectChecked(self.AsObject()), methods.get_item_rect, gdextension.SizeRect2|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		idx    int64
 		expand bool
-	}{idx, expand})
+	}{idx, expand}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Rect2.PositionSize](methods.get_item_rect, gdunsafe.Shape(gdunsafe.ShapeRect2|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetItemTooltipEnabled(idx int64, enable bool) { //gd:ItemList.set_item_tooltip_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_item_tooltip_enabled, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		idx    int64
 		enable bool
-	}{idx, enable})
+	}{idx, enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_item_tooltip_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsItemTooltipEnabled(idx int64) bool { //gd:ItemList.is_item_tooltip_enabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_item_tooltip_enabled, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_item_tooltip_enabled, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetItemTooltip(idx int64, tooltip String.Readable) { //gd:ItemList.set_item_tooltip
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_item_tooltip, 0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		idx     int64
-		tooltip gdextension.String
-	}{idx, pointers.Get(gd.InternalString(tooltip))})
+		tooltip gdunsafe.String
+	}{idx, pointers.Get(gd.InternalString(tooltip))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_item_tooltip, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(tooltip)
 }
 func (self class) GetItemTooltip(idx int64) String.Readable { //gd:ItemList.get_item_tooltip
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_item_tooltip, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_item_tooltip, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) Select(idx int64, single bool) { //gd:ItemList.select_
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.select_, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		idx    int64
 		single bool
-	}{idx, single})
+	}{idx, single}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.select_, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Deselect(idx int64) { //gd:ItemList.deselect
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.deselect, 0|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.deselect, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DeselectAll() { //gd:ItemList.deselect_all
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.deselect_all, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.deselect_all, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSelected(idx int64) bool { //gd:ItemList.is_selected
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_selected, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_selected, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSelectedItems() Packed.Array[int32] { //gd:ItemList.get_selected_items
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_selected_items, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[int32]](methods.get_selected_items, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) MoveItem(from_idx int64, to_idx int64) { //gd:ItemList.move_item
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.move_item, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		from_idx int64
 		to_idx   int64
-	}{from_idx, to_idx})
+	}{from_idx, to_idx}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.move_item, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetItemCount(count int64) { //gd:ItemList.set_item_count
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_item_count, 0|(gdextension.SizeInt<<4), &struct{ count int64 }{count})
+	r_args := struct{ count int64 }{count}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_item_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetItemCount() int64 { //gd:ItemList.get_item_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_item_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_item_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) RemoveItem(idx int64) { //gd:ItemList.remove_item
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_item, 0|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_item, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Clear() { //gd:ItemList.clear
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SortItemsByText() { //gd:ItemList.sort_items_by_text
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.sort_items_by_text, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.sort_items_by_text, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetFixedColumnWidth(width int64) { //gd:ItemList.set_fixed_column_width
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_fixed_column_width, 0|(gdextension.SizeInt<<4), &struct{ width int64 }{width})
+	r_args := struct{ width int64 }{width}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fixed_column_width, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFixedColumnWidth() int64 { //gd:ItemList.get_fixed_column_width
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_fixed_column_width, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_fixed_column_width, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSameColumnWidth(enable bool) { //gd:ItemList.set_same_column_width
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_same_column_width, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_same_column_width, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSameColumnWidth() bool { //gd:ItemList.is_same_column_width
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_same_column_width, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_same_column_width, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMaxTextLines(lines int64) { //gd:ItemList.set_max_text_lines
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_max_text_lines, 0|(gdextension.SizeInt<<4), &struct{ lines int64 }{lines})
+	r_args := struct{ lines int64 }{lines}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_text_lines, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxTextLines() int64 { //gd:ItemList.get_max_text_lines
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_max_text_lines, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_max_text_lines, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMaxColumns(amount int64) { //gd:ItemList.set_max_columns
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_max_columns, 0|(gdextension.SizeInt<<4), &struct{ amount int64 }{amount})
+	r_args := struct{ amount int64 }{amount}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_columns, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxColumns() int64 { //gd:ItemList.get_max_columns
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_max_columns, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_max_columns, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSelectMode(mode SelectMode) { //gd:ItemList.set_select_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_select_mode, 0|(gdextension.SizeInt<<4), &struct{ mode SelectMode }{mode})
+	r_args := struct{ mode SelectMode }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_select_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSelectMode() SelectMode { //gd:ItemList.get_select_mode
-	var r_ret = jumponly.Call[SelectMode](gd.ObjectChecked(self.AsObject()), methods.get_select_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[SelectMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_select_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetIconMode(mode IconMode) { //gd:ItemList.set_icon_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_icon_mode, 0|(gdextension.SizeInt<<4), &struct{ mode IconMode }{mode})
+	r_args := struct{ mode IconMode }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_icon_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetIconMode() IconMode { //gd:ItemList.get_icon_mode
-	var r_ret = jumponly.Call[IconMode](gd.ObjectChecked(self.AsObject()), methods.get_icon_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[IconMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_icon_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFixedIconSize(size Vector2i.XY) { //gd:ItemList.set_fixed_icon_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_fixed_icon_size, 0|(gdextension.SizeVector2i<<4), &struct{ size Vector2i.XY }{size})
+	r_args := struct{ size Vector2i.XY }{size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fixed_icon_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFixedIconSize() Vector2i.XY { //gd:ItemList.get_fixed_icon_size
-	var r_ret = noescape.Call[Vector2i.XY](gd.ObjectChecked(self.AsObject()), methods.get_fixed_icon_size, gdextension.SizeVector2i, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2i.XY](methods.get_fixed_icon_size, gdunsafe.Shape(gdunsafe.ShapeVector2i), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetIconScale(scale float64) { //gd:ItemList.set_icon_scale
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_icon_scale, 0|(gdextension.SizeFloat<<4), &struct{ scale float64 }{scale})
+	r_args := struct{ scale float64 }{scale}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_icon_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetIconScale() float64 { //gd:ItemList.get_icon_scale
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_icon_scale, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_icon_scale, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAllowRmbSelect(allow bool) { //gd:ItemList.set_allow_rmb_select
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_allow_rmb_select, 0|(gdextension.SizeBool<<4), &struct{ allow bool }{allow})
+	r_args := struct{ allow bool }{allow}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_allow_rmb_select, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAllowRmbSelect() bool { //gd:ItemList.get_allow_rmb_select
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_allow_rmb_select, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_allow_rmb_select, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAllowReselect(allow bool) { //gd:ItemList.set_allow_reselect
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_allow_reselect, 0|(gdextension.SizeBool<<4), &struct{ allow bool }{allow})
+	r_args := struct{ allow bool }{allow}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_allow_reselect, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAllowReselect() bool { //gd:ItemList.get_allow_reselect
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_allow_reselect, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_allow_reselect, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAllowSearch(allow bool) { //gd:ItemList.set_allow_search
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_allow_search, 0|(gdextension.SizeBool<<4), &struct{ allow bool }{allow})
+	r_args := struct{ allow bool }{allow}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_allow_search, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAllowSearch() bool { //gd:ItemList.get_allow_search
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_allow_search, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_allow_search, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAutoWidth(enable bool) { //gd:ItemList.set_auto_width
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_auto_width, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_auto_width, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HasAutoWidth() bool { //gd:ItemList.has_auto_width
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_auto_width, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_auto_width, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAutoHeight(enable bool) { //gd:ItemList.set_auto_height
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_auto_height, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_auto_height, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HasAutoHeight() bool { //gd:ItemList.has_auto_height
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_auto_height, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_auto_height, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsAnythingSelected() bool { //gd:ItemList.is_anything_selected
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_anything_selected, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_anything_selected, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetItemAtPosition(position Vector2.XY, exact bool) int64 { //gd:ItemList.get_item_at_position
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_item_at_position, gdextension.SizeInt|(gdextension.SizeVector2<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		position Vector2.XY
 		exact    bool
-	}{position, exact})
+	}{position, exact}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_item_at_position, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) EnsureCurrentIsVisible() { //gd:ItemList.ensure_current_is_visible
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.ensure_current_is_visible, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.ensure_current_is_visible, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) CenterOnCurrent(center_verically bool, center_horizontally bool) { //gd:ItemList.center_on_current
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.center_on_current, 0|(gdextension.SizeBool<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		center_verically    bool
 		center_horizontally bool
-	}{center_verically, center_horizontally})
+	}{center_verically, center_horizontally}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.center_on_current, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVScrollBar() [1]gdclass.VScrollBar { //gd:ItemList.get_v_scroll_bar
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_v_scroll_bar, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_v_scroll_bar, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.VScrollBar{gdclass.NewVScrollBar(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
 	return ret
 }
 func (self class) GetHScrollBar() [1]gdclass.HScrollBar { //gd:ItemList.get_h_scroll_bar
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_h_scroll_bar, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_h_scroll_bar, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.HScrollBar{gdclass.NewHScrollBar(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
 	return ret
 }
 func (self class) SetScrollHintMode(scroll_hint_mode ScrollHintMode) { //gd:ItemList.set_scroll_hint_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_scroll_hint_mode, 0|(gdextension.SizeInt<<4), &struct{ scroll_hint_mode ScrollHintMode }{scroll_hint_mode})
+	r_args := struct{ scroll_hint_mode ScrollHintMode }{scroll_hint_mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scroll_hint_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetScrollHintMode() ScrollHintMode { //gd:ItemList.get_scroll_hint_mode
-	var r_ret = jumponly.Call[ScrollHintMode](gd.ObjectChecked(self.AsObject()), methods.get_scroll_hint_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[ScrollHintMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_scroll_hint_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTileScrollHint(tile_scroll_hint bool) { //gd:ItemList.set_tile_scroll_hint
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tile_scroll_hint, 0|(gdextension.SizeBool<<4), &struct{ tile_scroll_hint bool }{tile_scroll_hint})
+	r_args := struct{ tile_scroll_hint bool }{tile_scroll_hint}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tile_scroll_hint, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsScrollHintTiled() bool { //gd:ItemList.is_scroll_hint_tiled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_scroll_hint_tiled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_scroll_hint_tiled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTextOverrunBehavior(overrun_behavior TextServer.OverrunBehavior) { //gd:ItemList.set_text_overrun_behavior
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_text_overrun_behavior, 0|(gdextension.SizeInt<<4), &struct{ overrun_behavior TextServer.OverrunBehavior }{overrun_behavior})
+	r_args := struct{ overrun_behavior TextServer.OverrunBehavior }{overrun_behavior}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_text_overrun_behavior, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextOverrunBehavior() TextServer.OverrunBehavior { //gd:ItemList.get_text_overrun_behavior
-	var r_ret = jumponly.Call[TextServer.OverrunBehavior](gd.ObjectChecked(self.AsObject()), methods.get_text_overrun_behavior, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[TextServer.OverrunBehavior](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_text_overrun_behavior, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetWraparoundItems(enable bool) { //gd:ItemList.set_wraparound_items
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_wraparound_items, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_wraparound_items, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HasWraparoundItems() bool { //gd:ItemList.has_wraparound_items
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_wraparound_items, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_wraparound_items, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ForceUpdateListSize() { //gd:ItemList.force_update_list_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.force_update_list_size, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.force_update_list_size, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 

@@ -101,9 +101,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -142,7 +143,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -151,7 +154,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -186,19 +189,19 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.MultiplayerAPIExtension
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("MultiplayerAPIExtension")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("MultiplayerAPIExtension")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -288,7 +291,7 @@ Callback for [MultiplayerAPI.Poll].
 [MultiplayerAPI.Poll]: https://pkg.go.dev/graphics.gd/classdb/MultiplayerAPI#Instance.Poll
 */
 func (Instance) _poll(impl func(ptr gdclass.Receiver) error) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := func(e Error.Code) (int64, bool) { return int64(e), true }(Error.New(ret))
@@ -306,8 +309,8 @@ Called when the [MultiplayerAPI.MultiplayerPeer] is set.
 [MultiplayerAPI.MultiplayerPeer]: https://pkg.go.dev/graphics.gd/classdb/MultiplayerAPI#Instance.MultiplayerPeer
 */
 func (Instance) _set_multiplayer_peer(impl func(ptr gdclass.Receiver, multiplayer_peer MultiplayerPeer.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var multiplayer_peer = [1]gdclass.MultiplayerPeer{gdclass.NewMultiplayerPeer(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var multiplayer_peer = [1]gdclass.MultiplayerPeer{gdclass.NewMultiplayerPeer(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetMultiplayerPeer(multiplayer_peer[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -321,15 +324,10 @@ Called when the [MultiplayerAPI.MultiplayerPeer] is retrieved.
 [MultiplayerAPI.MultiplayerPeer]: https://pkg.go.dev/graphics.gd/classdb/MultiplayerAPI#Instance.MultiplayerPeer
 */
 func (Instance) _get_multiplayer_peer(impl func(ptr gdclass.Receiver) MultiplayerPeer.Instance) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := gdreference.EndObject(gdclass.GetMultiplayerPeer(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetMultiplayerPeer(ret[0])[0]))
 	}
 }
 
@@ -339,7 +337,7 @@ Callback for [MultiplayerAPI.GetUniqueId].
 [MultiplayerAPI.GetUniqueId]: https://pkg.go.dev/graphics.gd/classdb/MultiplayerAPI#Instance.GetUniqueId
 */
 func (Instance) _get_unique_id(impl func(ptr gdclass.Receiver) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, int64(ret))
@@ -352,7 +350,7 @@ Callback for [MultiplayerAPI.GetPeers].
 [MultiplayerAPI.GetPeers]: https://pkg.go.dev/graphics.gd/classdb/MultiplayerAPI#Instance.GetPeers
 */
 func (Instance) _get_peer_ids(impl func(ptr gdclass.Receiver) []int32) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalPacked[gd.PackedInt32Array, int32](Packed.New(ret...)))
@@ -370,13 +368,13 @@ Callback for [MultiplayerAPI.Rpc].
 [MultiplayerAPI.Rpc]: https://pkg.go.dev/graphics.gd/classdb/MultiplayerAPI#Instance.Rpc
 */
 func (Instance) _rpc(impl func(ptr gdclass.Receiver, peer int, obj Object.Instance, method string, args []any) error) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var peer = gd.UnsafeGet[int64](p_args, 0)
-		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free)}
+		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free)}
 		defer gdreference.EndObject(obj[0])
-		var method = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdextension.StringName](p_args, 2))))))
+		var method = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 2))))))
 		defer pointers.End(gd.InternalStringName(method))
-		var args = Array.Through(gd.WrapArray[variant.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdextension.Array](p_args, 3)))))
+		var args = Array.Through(gd.WrapArray[variant.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 3)))))
 		defer pointers.End(gd.InternalArray(args))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(peer), obj, method.String(), gd.ArrayAs[[]any](gd.InternalArray(args)))
@@ -395,7 +393,7 @@ Callback for [MultiplayerAPI.GetRemoteSenderId].
 [MultiplayerAPI.GetRemoteSenderId]: https://pkg.go.dev/graphics.gd/classdb/MultiplayerAPI#Instance.GetRemoteSenderId
 */
 func (Instance) _get_remote_sender_id(impl func(ptr gdclass.Receiver) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, int64(ret))
@@ -408,10 +406,10 @@ Callback for [MultiplayerAPI.ObjectConfigurationAdd].
 [MultiplayerAPI.ObjectConfigurationAdd]: https://pkg.go.dev/graphics.gd/classdb/MultiplayerAPI#Instance.ObjectConfigurationAdd
 */
 func (Instance) _object_configuration_add(impl func(ptr gdclass.Receiver, obj Object.Instance, configuration any) error) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
-		var configuration = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 1)))))
+		var configuration = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(configuration))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, obj, configuration.Interface())
@@ -430,10 +428,10 @@ Callback for [MultiplayerAPI.ObjectConfigurationRemove].
 [MultiplayerAPI.ObjectConfigurationRemove]: https://pkg.go.dev/graphics.gd/classdb/MultiplayerAPI#Instance.ObjectConfigurationRemove
 */
 func (Instance) _object_configuration_remove(impl func(ptr gdclass.Receiver, obj Object.Instance, configuration any) error) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
-		var configuration = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 1)))))
+		var configuration = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(configuration))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, obj, configuration.Interface())
@@ -452,14 +450,14 @@ type class [1]gdclass.MultiplayerAPIExtension
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewMultiplayerAPIExtension(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewMultiplayerAPIExtension(obj[0])
 		return true
 	}
@@ -475,20 +473,20 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetMultiplayerAPIExtension(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.MultiplayerAPIExtension{gdclass.NewMultiplayerAPIExtension(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.MultiplayerAPIExtension{gdclass.NewMultiplayerAPIExtension(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 func (class) _poll(impl func(ptr gdclass.Receiver) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := func(e Error.Code) (int64, bool) { return int64(e), true }(ret)
@@ -500,8 +498,8 @@ func (class) _poll(impl func(ptr gdclass.Receiver) Error.Code) (cb gd.ExtensionC
 	}
 }
 func (class) _set_multiplayer_peer(impl func(ptr gdclass.Receiver, multiplayer_peer [1]gdclass.MultiplayerPeer)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var multiplayer_peer = [1]gdclass.MultiplayerPeer{gdclass.NewMultiplayerPeer(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var multiplayer_peer = [1]gdclass.MultiplayerPeer{gdclass.NewMultiplayerPeer(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetMultiplayerPeer(multiplayer_peer[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -509,26 +507,21 @@ func (class) _set_multiplayer_peer(impl func(ptr gdclass.Receiver, multiplayer_p
 	}
 }
 func (class) _get_multiplayer_peer(impl func(ptr gdclass.Receiver) [1]gdclass.MultiplayerPeer) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := gdreference.EndObject(gdclass.GetMultiplayerPeer(ret[0])[0])
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
+		gd.UnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.GetMultiplayerPeer(ret[0])[0]))
 	}
 }
 func (class) _get_unique_id(impl func(ptr gdclass.Receiver) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_peer_ids(impl func(ptr gdclass.Receiver) Packed.Array[int32]) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalPacked[gd.PackedInt32Array, int32](ret))
@@ -540,13 +533,13 @@ func (class) _get_peer_ids(impl func(ptr gdclass.Receiver) Packed.Array[int32]) 
 	}
 }
 func (class) _rpc(impl func(ptr gdclass.Receiver, peer int64, obj [1]gdreference.Object, method String.Name, args Array.Any) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var peer = gd.UnsafeGet[int64](p_args, 0)
-		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free)}
+		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free)}
 		defer gdreference.EndObject(obj[0])
-		var method = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdextension.StringName](p_args, 2))))))
+		var method = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 2))))))
 		defer pointers.End(gd.InternalStringName(method))
-		var args = Array.Through(gd.WrapArray[variant.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdextension.Array](p_args, 3)))))
+		var args = Array.Through(gd.WrapArray[variant.Any](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 3)))))
 		defer pointers.End(gd.InternalArray(args))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, peer, obj, method, args)
@@ -559,17 +552,17 @@ func (class) _rpc(impl func(ptr gdclass.Receiver, peer int64, obj [1]gdreference
 	}
 }
 func (class) _get_remote_sender_id(impl func(ptr gdclass.Receiver) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _object_configuration_add(impl func(ptr gdclass.Receiver, obj [1]gdreference.Object, configuration variant.Any) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
-		var configuration = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 1)))))
+		var configuration = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(configuration))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, obj, configuration)
@@ -582,10 +575,10 @@ func (class) _object_configuration_add(impl func(ptr gdclass.Receiver, obj [1]gd
 	}
 }
 func (class) _object_configuration_remove(impl func(ptr gdclass.Receiver, obj [1]gdreference.Object, configuration variant.Any) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free)}
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var obj = [1]gdreference.Object{gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free)}
 		defer gdreference.EndObject(obj[0])
-		var configuration = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdextension.Variant](p_args, 1)))))
+		var configuration = variant.Implementation(gd.WrapVariant(pointers.Pin(pointers.New[gd.Variant](gd.UnsafeGet[gdunsafe.Variant](p_args, 1)))))
 		defer pointers.End(gd.InternalVariant(configuration))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, obj, configuration)

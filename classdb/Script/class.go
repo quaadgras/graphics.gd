@@ -16,9 +16,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -56,7 +57,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -65,7 +68,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -98,38 +101,38 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.Script
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	can_instantiate            gdextension.MethodForClass `hash:"36873697"`
-	has_source_code            gdextension.MethodForClass `hash:"36873697"`
-	get_source_code            gdextension.MethodForClass `hash:"201670096"`
-	set_source_code            gdextension.MethodForClass `hash:"83702148"`
-	reload                     gdextension.MethodForClass `hash:"1633102583"`
-	get_base_script            gdextension.MethodForClass `hash:"278624046"`
-	get_instance_base_type     gdextension.MethodForClass `hash:"2002593661"`
-	get_global_name            gdextension.MethodForClass `hash:"2002593661"`
-	has_script_method          gdextension.MethodForClass `hash:"2619796661"`
-	has_script_signal          gdextension.MethodForClass `hash:"2619796661"`
-	get_script_property_list   gdextension.MethodForClass `hash:"2915620761"`
-	get_script_method_list     gdextension.MethodForClass `hash:"2915620761"`
-	get_script_signal_list     gdextension.MethodForClass `hash:"2915620761"`
-	get_script_constant_map    gdextension.MethodForClass `hash:"2382534195"`
-	get_property_default_value gdextension.MethodForClass `hash:"2138907829"`
-	is_tool                    gdextension.MethodForClass `hash:"36873697"`
-	is_abstract                gdextension.MethodForClass `hash:"36873697"`
-	get_rpc_config             gdextension.MethodForClass `hash:"1214101251"`
-	instance_has               gdextension.MethodForClass `hash:"397768994"`
+	can_instantiate            gdunsafe.Method `hash:"36873697"`
+	has_source_code            gdunsafe.Method `hash:"36873697"`
+	get_source_code            gdunsafe.Method `hash:"201670096"`
+	set_source_code            gdunsafe.Method `hash:"83702148"`
+	reload                     gdunsafe.Method `hash:"1633102583"`
+	get_base_script            gdunsafe.Method `hash:"278624046"`
+	get_instance_base_type     gdunsafe.Method `hash:"2002593661"`
+	get_global_name            gdunsafe.Method `hash:"2002593661"`
+	has_script_method          gdunsafe.Method `hash:"2619796661"`
+	has_script_signal          gdunsafe.Method `hash:"2619796661"`
+	get_script_property_list   gdunsafe.Method `hash:"2915620761"`
+	get_script_method_list     gdunsafe.Method `hash:"2915620761"`
+	get_script_signal_list     gdunsafe.Method `hash:"2915620761"`
+	get_script_constant_map    gdunsafe.Method `hash:"2382534195"`
+	get_property_default_value gdunsafe.Method `hash:"2138907829"`
+	is_tool                    gdunsafe.Method `hash:"36873697"`
+	is_abstract                gdunsafe.Method `hash:"36873697"`
+	get_rpc_config             gdunsafe.Method `hash:"1214101251"`
+	instance_has               gdunsafe.Method `hash:"397768994"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("Script")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("Script")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -298,14 +301,14 @@ type class [1]gdclass.Script
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewScript(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewScript(obj[0])
 		return true
 	}
@@ -321,15 +324,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetScript(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.Script{gdclass.NewScript(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.Script{gdclass.NewScript(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -348,111 +351,129 @@ func (self Instance) SetSourceCode(value string) Instance { //gd:Script.source_c
 }
 
 func (self class) CanInstantiate() bool { //gd:Script.can_instantiate
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.can_instantiate, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.can_instantiate, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) HasSourceCode() bool { //gd:Script.has_source_code
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_source_code, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_source_code, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSourceCode() String.Readable { //gd:Script.get_source_code
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_source_code, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_source_code, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetSourceCode(source String.Readable) { //gd:Script.set_source_code
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_source_code, 0|(gdextension.SizeString<<4), &struct{ source gdextension.String }{pointers.Get(gd.InternalString(source))})
+	r_args := struct{ source gdunsafe.String }{pointers.Get(gd.InternalString(source))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_source_code, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(source)
 }
 func (self class) Reload(keep_state bool) Error.Code { //gd:Script.reload
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.reload, gdextension.SizeInt|(gdextension.SizeBool<<4), &struct{ keep_state bool }{keep_state})
+	r_args := struct{ keep_state bool }{keep_state}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.reload, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) GetBaseScript() [1]gdclass.Script { //gd:Script.get_base_script
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_base_script, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_base_script, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Script{gdclass.NewScript(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetInstanceBaseType() String.Name { //gd:Script.get_instance_base_type
-	var r_ret = noescape.Call[gdextension.StringName](gd.ObjectChecked(self.AsObject()), methods.get_instance_base_type, gdextension.SizeStringName, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.StringName](methods.get_instance_base_type, gdunsafe.Shape(gdunsafe.ShapeStringName), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) GetGlobalName() String.Name { //gd:Script.get_global_name
-	var r_ret = noescape.Call[gdextension.StringName](gd.ObjectChecked(self.AsObject()), methods.get_global_name, gdextension.SizeStringName, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.StringName](methods.get_global_name, gdunsafe.Shape(gdunsafe.ShapeStringName), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) HasScriptMethod(method_name String.Name) bool { //gd:Script.has_script_method
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_script_method, gdextension.SizeBool|(gdextension.SizeStringName<<4), &struct{ method_name gdextension.StringName }{pointers.Get(gd.InternalStringName(method_name))})
+	r_args := struct{ method_name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(method_name))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_script_method, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(method_name)
 	var ret = r_ret
 	return ret
 }
 func (self class) HasScriptSignal(signal_name String.Name) bool { //gd:Script.has_script_signal
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_script_signal, gdextension.SizeBool|(gdextension.SizeStringName<<4), &struct{ signal_name gdextension.StringName }{pointers.Get(gd.InternalStringName(signal_name))})
+	r_args := struct{ signal_name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(signal_name))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_script_signal, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(signal_name)
 	var ret = r_ret
 	return ret
 }
 func (self class) GetScriptPropertyList() Array.Contains[Dictionary.Any] { //gd:Script.get_script_property_list
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_script_property_list, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_script_property_list, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetScriptMethodList() Array.Contains[Dictionary.Any] { //gd:Script.get_script_method_list
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_script_method_list, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_script_method_list, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetScriptSignalList() Array.Contains[Dictionary.Any] { //gd:Script.get_script_signal_list
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_script_signal_list, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_script_signal_list, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetScriptConstantMap() Dictionary.Any { //gd:Script.get_script_constant_map
-	var r_ret = noescape.Call[gdextension.Dictionary](gd.ObjectChecked(self.AsObject()), methods.get_script_constant_map, gdextension.SizeDictionary, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Dictionary](methods.get_script_constant_map, gdunsafe.Shape(gdunsafe.ShapeDictionary), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) GetPropertyDefaultValue(property String.Name) variant.Any { //gd:Script.get_property_default_value
-	var r_ret = noescape.Call[gdextension.Variant](gd.ObjectChecked(self.AsObject()), methods.get_property_default_value, gdextension.SizeVariant|(gdextension.SizeStringName<<4), &struct{ property gdextension.StringName }{pointers.Get(gd.InternalStringName(property))})
+	r_args := struct{ property gdunsafe.StringName }{pointers.Get(gd.InternalStringName(property))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Variant](methods.get_property_default_value, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(property)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) IsTool() bool { //gd:Script.is_tool
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_tool, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_tool, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsAbstract() bool { //gd:Script.is_abstract
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_abstract, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_abstract, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetRpcConfig() variant.Any { //gd:Script.get_rpc_config
-	var r_ret = noescape.Call[gdextension.Variant](gd.ObjectChecked(self.AsObject()), methods.get_rpc_config, gdextension.SizeVariant, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Variant](methods.get_rpc_config, gdunsafe.Shape(gdunsafe.ShapeVariant), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret

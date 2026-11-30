@@ -13,6 +13,7 @@ import (
 	"graphics.gd/variant"
 	GenericArray "graphics.gd/variant/Array"
 	"graphics.gd/variant/Color"
+	"graphics.gd/variant/Float"
 	"graphics.gd/variant/Vector2"
 	"graphics.gd/variant/Vector3"
 	"graphics.gd/variant/Vector4"
@@ -598,19 +599,14 @@ func (array Bytes) ToInt64s() Array[int64] { //gd:PackedByteArray.to_int64_array
 // new array will be byte_array.size() / (8 or 16)
 // If the original data can't be converted to Vector2s, the resulting data is undefined.
 func (array Bytes) ToVector2s() Array[Vector2.XY] { //gd:PackedByteArray.to_vector2_array
-	if array.Len()%8 != 0 {
+	const size = 2 * realSize
+	if array.Len()%size != 0 {
 		return Array[Vector2.XY]{}
 	}
 	var converted Array[Vector2.XY]
-	converted.Resize(array.Len() / 8)
-	for i := 0; i < array.Len(); i += 8 {
-		var buf [8]byte
-		for j := range 8 {
-			buf[j] = array.Index(i + j)
-		}
-		x := math.Float32frombits(array.ByteOrder().Uint32(buf[0:4]))
-		y := math.Float32frombits(array.ByteOrder().Uint32(buf[4:8]))
-		converted.SetIndex(i/8, Vector2.XY{X: x, Y: y})
+	converted.Resize(array.Len() / size)
+	for i := 0; i < array.Len(); i += size {
+		converted.SetIndex(i/size, Vector2.XY{X: array.real(i + 0*realSize), Y: array.real(i + 1*realSize)})
 	}
 	return converted
 }
@@ -621,20 +617,14 @@ func (array Bytes) ToVector2s() Array[Vector2.XY] { //gd:PackedByteArray.to_vect
 // new array will be byte_array.size() / (12 or 24)
 // If the original data can't be converted to Vector3s, the resulting data is undefined.
 func (array Bytes) ToVector3s() Array[Vector3.XYZ] { //gd:PackedByteArray.to_vector3_array
-	if array.Len()%12 != 0 {
+	const size = 3 * realSize
+	if array.Len()%size != 0 {
 		return Array[Vector3.XYZ]{}
 	}
 	var converted Array[Vector3.XYZ]
-	converted.Resize(array.Len() / 12)
-	for i := 0; i < array.Len(); i += 12 {
-		var buf [12]byte
-		for j := range 12 {
-			buf[j] = array.Index(i + j)
-		}
-		x := math.Float32frombits(array.ByteOrder().Uint32(buf[0:4]))
-		y := math.Float32frombits(array.ByteOrder().Uint32(buf[4:8]))
-		z := math.Float32frombits(array.ByteOrder().Uint32(buf[8:12]))
-		converted.SetIndex(i/12, Vector3.XYZ{X: x, Y: y, Z: z}) // should be Vector3 but not implemented yet
+	converted.Resize(array.Len() / size)
+	for i := 0; i < array.Len(); i += size {
+		converted.SetIndex(i/size, Vector3.XYZ{X: array.real(i + 0*realSize), Y: array.real(i + 1*realSize), Z: array.real(i + 2*realSize)})
 	}
 	return converted
 }
@@ -645,21 +635,14 @@ func (array Bytes) ToVector3s() Array[Vector3.XYZ] { //gd:PackedByteArray.to_vec
 // new array will be byte_array.size() / (16 or 32)
 // If the original data can't be converted to Vector4s, the resulting data is undefined.
 func (array Bytes) ToVector4s() Array[Vector4.XYZW] { //gd:PackedByteArray.to_vector4_array
-	if array.Len()%16 != 0 {
+	const size = 4 * realSize
+	if array.Len()%size != 0 {
 		return Array[Vector4.XYZW]{}
 	}
 	var converted Array[Vector4.XYZW]
-	converted.Resize(array.Len() / 16)
-	for i := 0; i < array.Len(); i += 16 {
-		var buf [16]byte
-		for j := range 16 {
-			buf[j] = array.Index(i + j)
-		}
-		x := math.Float32frombits(array.ByteOrder().Uint32(buf[0:4]))
-		y := math.Float32frombits(array.ByteOrder().Uint32(buf[4:8]))
-		z := math.Float32frombits(array.ByteOrder().Uint32(buf[8:12]))
-		w := math.Float32frombits(array.ByteOrder().Uint32(buf[12:16]))
-		converted.SetIndex(i/16, Vector4.XYZW{X: x, Y: y, Z: z, W: w})
+	converted.Resize(array.Len() / size)
+	for i := 0; i < array.Len(); i += size {
+		converted.SetIndex(i/size, Vector4.XYZW{X: array.real(i + 0*realSize), Y: array.real(i + 1*realSize), Z: array.real(i + 2*realSize), W: array.real(i + 3*realSize)})
 	}
 	return converted
 }
@@ -701,4 +684,20 @@ func (array Bytes) ByteOrder() binary.ByteOrder {
 // SetByteOrder sets the byte order used for encoding and decoding multi-byte values (big endian by default).
 func (array Bytes) SetByteOrder(order binary.ByteOrder) { //gd:PackedByteArray.bswap16 PackedByteArray.bswap32 PackedByteArray.bswap64
 	array.order = order
+}
+
+// realSize is the size of a real in bytes: 8 with precision_double.
+const realSize = int(unsafe.Sizeof(Float.X(0)))
+
+// real returns the real whose bytes start at offset, at the precision that
+// reals have.
+func (array Bytes) real(offset int) Float.X {
+	var buf [8]byte
+	for j := range realSize {
+		buf[j] = array.Index(offset + j)
+	}
+	if realSize == 8 {
+		return Float.X(math.Float64frombits(array.ByteOrder().Uint64(buf[:])))
+	}
+	return Float.X(math.Float32frombits(array.ByteOrder().Uint32(buf[:4])))
 }

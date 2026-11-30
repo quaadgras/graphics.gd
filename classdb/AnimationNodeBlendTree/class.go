@@ -18,9 +18,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -62,7 +63,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -72,7 +75,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -105,31 +108,31 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.AnimationNodeBlendTree
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	add_node          gdextension.MethodForClass `hash:"1980270704"`
-	get_node          gdextension.MethodForClass `hash:"625644256"`
-	remove_node       gdextension.MethodForClass `hash:"3304788590"`
-	rename_node       gdextension.MethodForClass `hash:"3740211285"`
-	has_node          gdextension.MethodForClass `hash:"2619796661"`
-	connect_node      gdextension.MethodForClass `hash:"2168001410"`
-	disconnect_node   gdextension.MethodForClass `hash:"2415702435"`
-	get_node_list     gdextension.MethodForClass `hash:"3995934104"`
-	set_node_position gdextension.MethodForClass `hash:"1999414630"`
-	get_node_position gdextension.MethodForClass `hash:"3100822709"`
-	set_graph_offset  gdextension.MethodForClass `hash:"743155724"`
-	get_graph_offset  gdextension.MethodForClass `hash:"3341600327"`
+	add_node          gdunsafe.Method `hash:"1980270704"`
+	get_node          gdunsafe.Method `hash:"625644256"`
+	remove_node       gdunsafe.Method `hash:"3304788590"`
+	rename_node       gdunsafe.Method `hash:"3740211285"`
+	has_node          gdunsafe.Method `hash:"2619796661"`
+	connect_node      gdunsafe.Method `hash:"2168001410"`
+	disconnect_node   gdunsafe.Method `hash:"2415702435"`
+	get_node_list     gdunsafe.Method `hash:"3995934104"`
+	set_node_position gdunsafe.Method `hash:"1999414630"`
+	get_node_position gdunsafe.Method `hash:"3100822709"`
+	set_graph_offset  gdunsafe.Method `hash:"743155724"`
+	get_graph_offset  gdunsafe.Method `hash:"3341600327"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("AnimationNodeBlendTree")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("AnimationNodeBlendTree")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -241,14 +244,14 @@ type class [1]gdclass.AnimationNodeBlendTree
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewAnimationNodeBlendTree(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewAnimationNodeBlendTree(obj[0])
 		return true
 	}
@@ -264,15 +267,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetAnimationNodeBlendTree(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.AnimationNodeBlendTree{gdclass.NewAnimationNodeBlendTree(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.AnimationNodeBlendTree{gdclass.NewAnimationNodeBlendTree(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -291,88 +294,100 @@ func (self Instance) SetGraphOffset(value Vector2.XY) Instance { //gd:AnimationN
 }
 
 func (self class) AddNode(name String.Name, node [1]gdclass.AnimationNode, position Vector2.XY) { //gd:AnimationNodeBlendTree.add_node
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_node, 0|(gdextension.SizeStringName<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeVector2<<12), &struct {
-		name     gdextension.StringName
-		node     gdextension.Object
+	r_args := struct {
+		name     gdunsafe.StringName
+		node     gdunsafe.Object
 		position Vector2.XY
-	}{pointers.Get(gd.InternalStringName(name)), gdextension.Object(gdreference.GetObject(gdclass.GetAnimationNode(node[0])[0])), position})
+	}{pointers.Get(gd.InternalStringName(name)), gdreference.GetObject(gdclass.GetAnimationNode(node[0])[0]), position}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_node, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeVector2<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(node[0].Anchor())
 }
 func (self class) GetNode(name String.Name) [1]gdclass.AnimationNode { //gd:AnimationNodeBlendTree.get_node
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_node, gdextension.SizeObject|(gdextension.SizeStringName<<4), &struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))})
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_node, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = [1]gdclass.AnimationNode{gdclass.NewAnimationNode(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) RemoveNode(name String.Name) { //gd:AnimationNodeBlendTree.remove_node
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_node, 0|(gdextension.SizeStringName<<4), &struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))})
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_node, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) RenameNode(name String.Name, new_name String.Name) { //gd:AnimationNodeBlendTree.rename_node
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.rename_node, 0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8), &struct {
-		name     gdextension.StringName
-		new_name gdextension.StringName
-	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(new_name))})
+	r_args := struct {
+		name     gdunsafe.StringName
+		new_name gdunsafe.StringName
+	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(new_name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.rename_node, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(new_name)
 }
 func (self class) HasNode(name String.Name) bool { //gd:AnimationNodeBlendTree.has_node
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_node, gdextension.SizeBool|(gdextension.SizeStringName<<4), &struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))})
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_node, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
 	return ret
 }
 func (self class) ConnectNode(input_node String.Name, input_index int64, output_node String.Name) { //gd:AnimationNodeBlendTree.connect_node
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.connect_node, 0|(gdextension.SizeStringName<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeStringName<<12), &struct {
-		input_node  gdextension.StringName
+	r_args := struct {
+		input_node  gdunsafe.StringName
 		input_index int64
-		output_node gdextension.StringName
-	}{pointers.Get(gd.InternalStringName(input_node)), input_index, pointers.Get(gd.InternalStringName(output_node))})
+		output_node gdunsafe.StringName
+	}{pointers.Get(gd.InternalStringName(input_node)), input_index, pointers.Get(gd.InternalStringName(output_node))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.connect_node, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeStringName<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(input_node)
 	runtime.KeepAlive(output_node)
 }
 func (self class) DisconnectNode(input_node String.Name, input_index int64) { //gd:AnimationNodeBlendTree.disconnect_node
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.disconnect_node, 0|(gdextension.SizeStringName<<4)|(gdextension.SizeInt<<8), &struct {
-		input_node  gdextension.StringName
+	r_args := struct {
+		input_node  gdunsafe.StringName
 		input_index int64
-	}{pointers.Get(gd.InternalStringName(input_node)), input_index})
+	}{pointers.Get(gd.InternalStringName(input_node)), input_index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.disconnect_node, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(input_node)
 }
 func (self class) GetNodeList() Array.Contains[String.Name] { //gd:AnimationNodeBlendTree.get_node_list
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_node_list, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_node_list, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[String.Name](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetNodePosition(name String.Name, position Vector2.XY) { //gd:AnimationNodeBlendTree.set_node_position
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_node_position, 0|(gdextension.SizeStringName<<4)|(gdextension.SizeVector2<<8), &struct {
-		name     gdextension.StringName
+	r_args := struct {
+		name     gdunsafe.StringName
 		position Vector2.XY
-	}{pointers.Get(gd.InternalStringName(name)), position})
+	}{pointers.Get(gd.InternalStringName(name)), position}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_node_position, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) GetNodePosition(name String.Name) Vector2.XY { //gd:AnimationNodeBlendTree.get_node_position
-	var r_ret = noescape.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_node_position, gdextension.SizeVector2|(gdextension.SizeStringName<<4), &struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))})
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2.XY](methods.get_node_position, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
 	return ret
 }
 func (self class) SetGraphOffset(offset Vector2.XY) { //gd:AnimationNodeBlendTree.set_graph_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_graph_offset, 0|(gdextension.SizeVector2<<4), &struct{ offset Vector2.XY }{offset})
+	r_args := struct{ offset Vector2.XY }{offset}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_graph_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGraphOffset() Vector2.XY { //gd:AnimationNodeBlendTree.get_graph_offset
-	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_graph_offset, gdextension.SizeVector2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_graph_offset, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

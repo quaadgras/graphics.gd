@@ -17,8 +17,8 @@ func (classDB ClassDB) new(file io.Writer, class gdjson.Class) {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.Get%[1]s(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
@@ -26,7 +26,7 @@ func (classDB ClassDB) new(file io.Writer, class gdjson.Class) {
 		return placeholder
 	}
 `, class.Name)
-	fmt.Fprintf(file, "\tcasted := Instance([1]gdclass.%[1]s{gdclass.New%[1]s(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})\n", class.Name)
+	fmt.Fprintf(file, "\tcasted := Instance([1]gdclass.%[1]s{gdclass.New%[1]s(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})\n", class.Name)
 	// Note: no InitRef here for RefCounted classes — classdb_construct_object3
 	// (Objects.Make) already establishes the initial reference (refcount=1) via
 	// ClassDB::instantiate_without_postinitialization_with_refcount. Calling

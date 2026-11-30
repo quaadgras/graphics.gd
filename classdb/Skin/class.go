@@ -7,9 +7,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -49,7 +50,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -59,7 +62,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -92,30 +95,30 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.Skin
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_bind_count gdextension.MethodForClass `hash:"1286410249"`
-	get_bind_count gdextension.MethodForClass `hash:"3905245786"`
-	add_bind       gdextension.MethodForClass `hash:"3616898986"`
-	add_named_bind gdextension.MethodForClass `hash:"3154712474"`
-	set_bind_pose  gdextension.MethodForClass `hash:"3616898986"`
-	get_bind_pose  gdextension.MethodForClass `hash:"1965739696"`
-	set_bind_name  gdextension.MethodForClass `hash:"3780747571"`
-	get_bind_name  gdextension.MethodForClass `hash:"659327637"`
-	set_bind_bone  gdextension.MethodForClass `hash:"3937882851"`
-	get_bind_bone  gdextension.MethodForClass `hash:"923996154"`
-	clear_binds    gdextension.MethodForClass `hash:"3218959716"`
+	set_bind_count gdunsafe.Method `hash:"1286410249"`
+	get_bind_count gdunsafe.Method `hash:"3905245786"`
+	add_bind       gdunsafe.Method `hash:"3616898986"`
+	add_named_bind gdunsafe.Method `hash:"3154712474"`
+	set_bind_pose  gdunsafe.Method `hash:"3616898986"`
+	get_bind_pose  gdunsafe.Method `hash:"1965739696"`
+	set_bind_name  gdunsafe.Method `hash:"3780747571"`
+	get_bind_name  gdunsafe.Method `hash:"659327637"`
+	set_bind_bone  gdunsafe.Method `hash:"3937882851"`
+	get_bind_bone  gdunsafe.Method `hash:"923996154"`
+	clear_binds    gdunsafe.Method `hash:"3218959716"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("Skin")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("Skin")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -172,14 +175,14 @@ type class [1]gdclass.Skin
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewSkin(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewSkin(obj[0])
 		return true
 	}
@@ -195,86 +198,97 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetSkin(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.Skin{gdclass.NewSkin(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.Skin{gdclass.NewSkin(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 
 func (self class) SetBindCount(bind_count int64) { //gd:Skin.set_bind_count
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_bind_count, 0|(gdextension.SizeInt<<4), &struct{ bind_count int64 }{bind_count})
+	r_args := struct{ bind_count int64 }{bind_count}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bind_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBindCount() int64 { //gd:Skin.get_bind_count
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_bind_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_bind_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AddBind(bone int64, pose Transform3D.BasisOrigin) { //gd:Skin.add_bind
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_bind, 0|(gdextension.SizeInt<<4)|(gdextension.SizeTransform3D<<8), &struct {
+	r_args := struct {
 		bone int64
 		pose Transform3D.BasisOrigin
-	}{bone, gd.Transposed(pose)})
+	}{bone, gd.Transposed(pose)}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_bind, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeTransform3D<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddNamedBind(name String.Readable, pose Transform3D.BasisOrigin) { //gd:Skin.add_named_bind
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_named_bind, 0|(gdextension.SizeString<<4)|(gdextension.SizeTransform3D<<8), &struct {
-		name gdextension.String
+	r_args := struct {
+		name gdunsafe.String
 		pose Transform3D.BasisOrigin
-	}{pointers.Get(gd.InternalString(name)), gd.Transposed(pose)})
+	}{pointers.Get(gd.InternalString(name)), gd.Transposed(pose)}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_named_bind, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeTransform3D<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) SetBindPose(bind_index int64, pose Transform3D.BasisOrigin) { //gd:Skin.set_bind_pose
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_bind_pose, 0|(gdextension.SizeInt<<4)|(gdextension.SizeTransform3D<<8), &struct {
+	r_args := struct {
 		bind_index int64
 		pose       Transform3D.BasisOrigin
-	}{bind_index, gd.Transposed(pose)})
+	}{bind_index, gd.Transposed(pose)}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bind_pose, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeTransform3D<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBindPose(bind_index int64) Transform3D.BasisOrigin { //gd:Skin.get_bind_pose
-	var r_ret = noescape.Call[Transform3D.BasisOrigin](gd.ObjectChecked(self.AsObject()), methods.get_bind_pose, gdextension.SizeTransform3D|(gdextension.SizeInt<<4), &struct{ bind_index int64 }{bind_index})
+	r_args := struct{ bind_index int64 }{bind_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Transform3D.BasisOrigin](methods.get_bind_pose, gdunsafe.Shape(gdunsafe.ShapeTransform3D|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
 	return ret
 }
 func (self class) SetBindName(bind_index int64, name String.Name) { //gd:Skin.set_bind_name
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_bind_name, 0|(gdextension.SizeInt<<4)|(gdextension.SizeStringName<<8), &struct {
+	r_args := struct {
 		bind_index int64
-		name       gdextension.StringName
-	}{bind_index, pointers.Get(gd.InternalStringName(name))})
+		name       gdunsafe.StringName
+	}{bind_index, pointers.Get(gd.InternalStringName(name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bind_name, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) GetBindName(bind_index int64) String.Name { //gd:Skin.get_bind_name
-	var r_ret = noescape.Call[gdextension.StringName](gd.ObjectChecked(self.AsObject()), methods.get_bind_name, gdextension.SizeStringName|(gdextension.SizeInt<<4), &struct{ bind_index int64 }{bind_index})
+	r_args := struct{ bind_index int64 }{bind_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.StringName](methods.get_bind_name, gdunsafe.Shape(gdunsafe.ShapeStringName|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) SetBindBone(bind_index int64, bone int64) { //gd:Skin.set_bind_bone
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_bind_bone, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		bind_index int64
 		bone       int64
-	}{bind_index, bone})
+	}{bind_index, bone}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bind_bone, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBindBone(bind_index int64) int64 { //gd:Skin.get_bind_bone
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_bind_bone, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ bind_index int64 }{bind_index})
+	r_args := struct{ bind_index int64 }{bind_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_bind_bone, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ClearBinds() { //gd:Skin.clear_binds
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_binds, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_binds, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsSkin() Advanced                      { return Advanced(o) }

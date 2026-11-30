@@ -13,9 +13,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -58,7 +59,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -68,7 +71,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -103,54 +106,54 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.EditorProperty
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_label               gdextension.MethodForClass `hash:"83702148"`
-	get_label               gdextension.MethodForClass `hash:"201670096"`
-	set_read_only           gdextension.MethodForClass `hash:"2586408642"`
-	is_read_only            gdextension.MethodForClass `hash:"36873697"`
-	set_draw_label          gdextension.MethodForClass `hash:"2586408642"`
-	is_draw_label           gdextension.MethodForClass `hash:"36873697"`
-	set_draw_background     gdextension.MethodForClass `hash:"2586408642"`
-	is_draw_background      gdextension.MethodForClass `hash:"36873697"`
-	set_checkable           gdextension.MethodForClass `hash:"2586408642"`
-	is_checkable            gdextension.MethodForClass `hash:"36873697"`
-	set_checked             gdextension.MethodForClass `hash:"2586408642"`
-	is_checked              gdextension.MethodForClass `hash:"36873697"`
-	set_draw_warning        gdextension.MethodForClass `hash:"2586408642"`
-	is_draw_warning         gdextension.MethodForClass `hash:"36873697"`
-	set_keying              gdextension.MethodForClass `hash:"2586408642"`
-	is_keying               gdextension.MethodForClass `hash:"36873697"`
-	set_deletable           gdextension.MethodForClass `hash:"2586408642"`
-	is_deletable            gdextension.MethodForClass `hash:"36873697"`
-	get_edited_property     gdextension.MethodForClass `hash:"2002593661"`
-	get_edited_object       gdextension.MethodForClass `hash:"2050059866"`
-	update_property         gdextension.MethodForClass `hash:"3218959716"`
-	add_focusable           gdextension.MethodForClass `hash:"1496901182"`
-	set_bottom_editor       gdextension.MethodForClass `hash:"1496901182"`
-	set_selectable          gdextension.MethodForClass `hash:"2586408642"`
-	is_selectable           gdextension.MethodForClass `hash:"36873697"`
-	set_use_folding         gdextension.MethodForClass `hash:"2586408642"`
-	is_using_folding        gdextension.MethodForClass `hash:"36873697"`
-	set_name_split_ratio    gdextension.MethodForClass `hash:"373806689"`
-	get_name_split_ratio    gdextension.MethodForClass `hash:"1740695150"`
-	deselect                gdextension.MethodForClass `hash:"3218959716"`
-	is_selected             gdextension.MethodForClass `hash:"36873697"`
-	select_                 gdextension.MethodForClass `hash:"1025054187"`
-	set_object_and_property gdextension.MethodForClass `hash:"4157606280"`
-	set_label_reference     gdextension.MethodForClass `hash:"1496901182"`
-	emit_changed            gdextension.MethodForClass `hash:"1822500399"`
+	set_label               gdunsafe.Method `hash:"83702148"`
+	get_label               gdunsafe.Method `hash:"201670096"`
+	set_read_only           gdunsafe.Method `hash:"2586408642"`
+	is_read_only            gdunsafe.Method `hash:"36873697"`
+	set_draw_label          gdunsafe.Method `hash:"2586408642"`
+	is_draw_label           gdunsafe.Method `hash:"36873697"`
+	set_draw_background     gdunsafe.Method `hash:"2586408642"`
+	is_draw_background      gdunsafe.Method `hash:"36873697"`
+	set_checkable           gdunsafe.Method `hash:"2586408642"`
+	is_checkable            gdunsafe.Method `hash:"36873697"`
+	set_checked             gdunsafe.Method `hash:"2586408642"`
+	is_checked              gdunsafe.Method `hash:"36873697"`
+	set_draw_warning        gdunsafe.Method `hash:"2586408642"`
+	is_draw_warning         gdunsafe.Method `hash:"36873697"`
+	set_keying              gdunsafe.Method `hash:"2586408642"`
+	is_keying               gdunsafe.Method `hash:"36873697"`
+	set_deletable           gdunsafe.Method `hash:"2586408642"`
+	is_deletable            gdunsafe.Method `hash:"36873697"`
+	get_edited_property     gdunsafe.Method `hash:"2002593661"`
+	get_edited_object       gdunsafe.Method `hash:"2050059866"`
+	update_property         gdunsafe.Method `hash:"3218959716"`
+	add_focusable           gdunsafe.Method `hash:"1496901182"`
+	set_bottom_editor       gdunsafe.Method `hash:"1496901182"`
+	set_selectable          gdunsafe.Method `hash:"2586408642"`
+	is_selectable           gdunsafe.Method `hash:"36873697"`
+	set_use_folding         gdunsafe.Method `hash:"2586408642"`
+	is_using_folding        gdunsafe.Method `hash:"36873697"`
+	set_name_split_ratio    gdunsafe.Method `hash:"373806689"`
+	get_name_split_ratio    gdunsafe.Method `hash:"1740695150"`
+	deselect                gdunsafe.Method `hash:"3218959716"`
+	is_selected             gdunsafe.Method `hash:"36873697"`
+	select_                 gdunsafe.Method `hash:"1025054187"`
+	set_object_and_property gdunsafe.Method `hash:"4157606280"`
+	set_label_reference     gdunsafe.Method `hash:"1496901182"`
+	emit_changed            gdunsafe.Method `hash:"1822500399"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("EditorProperty")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("EditorProperty")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, true)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -191,7 +194,7 @@ func (self implementation) SetReadOnly(read_only bool) {
 When this virtual function is called, you must update your editor.
 */
 func (Instance) _update_property(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -201,7 +204,7 @@ func (Instance) _update_property(impl func(ptr gdclass.Receiver)) (cb gd.Extensi
 Called when the read-only status of the property is changed. It may be used to change custom controls into a read-only or modifiable state.
 */
 func (Instance) _set_read_only(impl func(ptr gdclass.Receiver, read_only bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var read_only = gd.UnsafeGet[bool](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, read_only)
@@ -327,14 +330,14 @@ type class [1]gdclass.EditorProperty
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewEditorProperty(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewEditorProperty(obj[0])
 		return true
 	}
@@ -350,15 +353,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetEditorProperty(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.EditorProperty{gdclass.NewEditorProperty(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.EditorProperty{gdclass.NewEditorProperty(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -513,13 +516,13 @@ func (self Instance) SetNameSplitRatio(value Float.X) Instance { //gd:EditorProp
 	return self
 }
 func (class) _update_property(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _set_read_only(impl func(ptr gdclass.Receiver, read_only bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var read_only = gd.UnsafeGet[bool](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, read_only)
@@ -527,187 +530,222 @@ func (class) _set_read_only(impl func(ptr gdclass.Receiver, read_only bool)) (cb
 }
 
 func (self class) SetLabel(text String.Readable) { //gd:EditorProperty.set_label
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_label, 0|(gdextension.SizeString<<4), &struct{ text gdextension.String }{pointers.Get(gd.InternalString(text))})
+	r_args := struct{ text gdunsafe.String }{pointers.Get(gd.InternalString(text))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_label, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(text)
 }
 func (self class) GetLabel() String.Readable { //gd:EditorProperty.get_label
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_label, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_label, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetReadOnly(read_only bool) { //gd:EditorProperty.set_read_only
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_read_only, 0|(gdextension.SizeBool<<4), &struct{ read_only bool }{read_only})
+	r_args := struct{ read_only bool }{read_only}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_read_only, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsReadOnly() bool { //gd:EditorProperty.is_read_only
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_read_only, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_read_only, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDrawLabel(draw_label bool) { //gd:EditorProperty.set_draw_label
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_draw_label, 0|(gdextension.SizeBool<<4), &struct{ draw_label bool }{draw_label})
+	r_args := struct{ draw_label bool }{draw_label}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_draw_label, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDrawLabel() bool { //gd:EditorProperty.is_draw_label
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_draw_label, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_draw_label, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDrawBackground(draw_background bool) { //gd:EditorProperty.set_draw_background
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_draw_background, 0|(gdextension.SizeBool<<4), &struct{ draw_background bool }{draw_background})
+	r_args := struct{ draw_background bool }{draw_background}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_draw_background, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDrawBackground() bool { //gd:EditorProperty.is_draw_background
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_draw_background, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_draw_background, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCheckable(checkable bool) { //gd:EditorProperty.set_checkable
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_checkable, 0|(gdextension.SizeBool<<4), &struct{ checkable bool }{checkable})
+	r_args := struct{ checkable bool }{checkable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_checkable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCheckable() bool { //gd:EditorProperty.is_checkable
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_checkable, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_checkable, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetChecked(checked bool) { //gd:EditorProperty.set_checked
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_checked, 0|(gdextension.SizeBool<<4), &struct{ checked bool }{checked})
+	r_args := struct{ checked bool }{checked}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_checked, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsChecked() bool { //gd:EditorProperty.is_checked
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_checked, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_checked, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDrawWarning(draw_warning bool) { //gd:EditorProperty.set_draw_warning
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_draw_warning, 0|(gdextension.SizeBool<<4), &struct{ draw_warning bool }{draw_warning})
+	r_args := struct{ draw_warning bool }{draw_warning}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_draw_warning, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDrawWarning() bool { //gd:EditorProperty.is_draw_warning
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_draw_warning, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_draw_warning, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetKeying(keying bool) { //gd:EditorProperty.set_keying
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_keying, 0|(gdextension.SizeBool<<4), &struct{ keying bool }{keying})
+	r_args := struct{ keying bool }{keying}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_keying, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsKeying() bool { //gd:EditorProperty.is_keying
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_keying, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_keying, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDeletable(deletable bool) { //gd:EditorProperty.set_deletable
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_deletable, 0|(gdextension.SizeBool<<4), &struct{ deletable bool }{deletable})
+	r_args := struct{ deletable bool }{deletable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_deletable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDeletable() bool { //gd:EditorProperty.is_deletable
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_deletable, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_deletable, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetEditedProperty() String.Name { //gd:EditorProperty.get_edited_property
-	var r_ret = noescape.Call[gdextension.StringName](gd.ObjectChecked(self.AsObject()), methods.get_edited_property, gdextension.SizeStringName, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.StringName](methods.get_edited_property, gdunsafe.Shape(gdunsafe.ShapeStringName), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) GetEditedObject() [1]gdreference.Object { //gd:EditorProperty.get_edited_object
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_edited_object, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_edited_object, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdreference.Object{gdreference.LetObject(r_ret)}
 	return ret
 }
 func (self class) UpdateProperty() { //gd:EditorProperty.update_property
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.update_property, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.update_property, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddFocusable(control [1]gdclass.Control) { //gd:EditorProperty.add_focusable
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_focusable, 0|(gdextension.SizeObject<<4), &struct{ control gdextension.Object }{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(control[0])[0]))})
+	r_args := struct{ control gdunsafe.Object }{gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(control[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_focusable, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(control[0].Anchor())
 }
 func (self class) SetBottomEditor(editor [1]gdclass.Control) { //gd:EditorProperty.set_bottom_editor
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_bottom_editor, 0|(gdextension.SizeObject<<4), &struct{ editor gdextension.Object }{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(editor[0])[0]))})
+	r_args := struct{ editor gdunsafe.Object }{gd.PointerWithOwnershipTransferredToGodot(gdclass.GetControl(editor[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bottom_editor, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(editor[0].Anchor())
 }
 func (self class) SetSelectable(selectable bool) { //gd:EditorProperty.set_selectable
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_selectable, 0|(gdextension.SizeBool<<4), &struct{ selectable bool }{selectable})
+	r_args := struct{ selectable bool }{selectable}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_selectable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSelectable() bool { //gd:EditorProperty.is_selectable
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_selectable, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_selectable, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUseFolding(use_folding bool) { //gd:EditorProperty.set_use_folding
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_folding, 0|(gdextension.SizeBool<<4), &struct{ use_folding bool }{use_folding})
+	r_args := struct{ use_folding bool }{use_folding}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_folding, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingFolding() bool { //gd:EditorProperty.is_using_folding
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_using_folding, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_using_folding, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetNameSplitRatio(ratio float64) { //gd:EditorProperty.set_name_split_ratio
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_name_split_ratio, 0|(gdextension.SizeFloat<<4), &struct{ ratio float64 }{ratio})
+	r_args := struct{ ratio float64 }{ratio}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_name_split_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNameSplitRatio() float64 { //gd:EditorProperty.get_name_split_ratio
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_name_split_ratio, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_name_split_ratio, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Deselect() { //gd:EditorProperty.deselect
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.deselect, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.deselect, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSelected() bool { //gd:EditorProperty.is_selected
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_selected, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_selected, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Select(focusable int64) { //gd:EditorProperty.select_
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.select_, 0|(gdextension.SizeInt<<4), &struct{ focusable int64 }{focusable})
+	r_args := struct{ focusable int64 }{focusable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.select_, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetObjectAndProperty(obj [1]gdreference.Object, property String.Name) { //gd:EditorProperty.set_object_and_property
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_object_and_property, 0|(gdextension.SizeObject<<4)|(gdextension.SizeStringName<<8), &struct {
-		obj      gdextension.Object
-		property gdextension.StringName
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalStringName(property))})
+	r_args := struct {
+		obj      gdunsafe.Object
+		property gdunsafe.StringName
+	}{gdreference.GetObject(gdclass.GetObject(obj[0])[0]), pointers.Get(gd.InternalStringName(property))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_object_and_property, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(obj[0].Anchor())
 	runtime.KeepAlive(property)
 }
 func (self class) SetLabelReference(control [1]gdclass.Control) { //gd:EditorProperty.set_label_reference
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_label_reference, 0|(gdextension.SizeObject<<4), &struct{ control gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetControl(control[0])[0]))})
+	r_args := struct{ control gdunsafe.Object }{gdreference.GetObject(gdclass.GetControl(control[0])[0])}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_label_reference, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(control[0].Anchor())
 }
 func (self class) EmitChanged(property String.Name, value variant.Any, field String.Name, changing bool) { //gd:EditorProperty.emit_changed
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.emit_changed, 0|(gdextension.SizeStringName<<4)|(gdextension.SizeVariant<<8)|(gdextension.SizeStringName<<12)|(gdextension.SizeBool<<16), &struct {
-		property gdextension.StringName
-		value    gdextension.Variant
-		field    gdextension.StringName
+	r_args := struct {
+		property gdunsafe.StringName
+		value    gdunsafe.Variant
+		field    gdunsafe.StringName
 		changing bool
-	}{pointers.Get(gd.InternalStringName(property)), gdextension.Variant(pointers.Get(gd.InternalVariant(value))), pointers.Get(gd.InternalStringName(field)), changing})
+	}{pointers.Get(gd.InternalStringName(property)), pointers.Get(gd.InternalVariant(value)), pointers.Get(gd.InternalStringName(field)), changing}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.emit_changed, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeVariant<<8)|(gdunsafe.ShapeStringName<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(property)
 	runtime.KeepAlive(value)

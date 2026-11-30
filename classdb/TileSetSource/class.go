@@ -27,9 +27,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -68,7 +69,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -77,7 +80,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -110,25 +113,25 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.TileSetSource
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	get_tiles_count             gdextension.MethodForClass `hash:"3905245786"`
-	get_tile_id                 gdextension.MethodForClass `hash:"880721226"`
-	has_tile                    gdextension.MethodForClass `hash:"3900751641"`
-	get_alternative_tiles_count gdextension.MethodForClass `hash:"2485466453"`
-	get_alternative_tile_id     gdextension.MethodForClass `hash:"89881719"`
-	has_alternative_tile        gdextension.MethodForClass `hash:"1073731340"`
+	get_tiles_count             gdunsafe.Method `hash:"3905245786"`
+	get_tile_id                 gdunsafe.Method `hash:"880721226"`
+	has_tile                    gdunsafe.Method `hash:"3900751641"`
+	get_alternative_tiles_count gdunsafe.Method `hash:"2485466453"`
+	get_alternative_tile_id     gdunsafe.Method `hash:"89881719"`
+	has_alternative_tile        gdunsafe.Method `hash:"1073731340"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("TileSetSource")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("TileSetSource")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -195,14 +198,14 @@ type class [1]gdclass.TileSetSource
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewTileSetSource(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewTileSetSource(obj[0])
 		return true
 	}
@@ -218,57 +221,63 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetTileSetSource(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.TileSetSource{gdclass.NewTileSetSource(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.TileSetSource{gdclass.NewTileSetSource(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 
 func (self class) GetTilesCount() int64 { //gd:TileSetSource.get_tiles_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_tiles_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_tiles_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetTileId(index int64) Vector2i.XY { //gd:TileSetSource.get_tile_id
-	var r_ret = noescape.Call[Vector2i.XY](gd.ObjectChecked(self.AsObject()), methods.get_tile_id, gdextension.SizeVector2i|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2i.XY](methods.get_tile_id, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) HasTile(atlas_coords Vector2i.XY) bool { //gd:TileSetSource.has_tile
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_tile, gdextension.SizeBool|(gdextension.SizeVector2i<<4), &struct{ atlas_coords Vector2i.XY }{atlas_coords})
+	r_args := struct{ atlas_coords Vector2i.XY }{atlas_coords}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_tile, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetAlternativeTilesCount(atlas_coords Vector2i.XY) int64 { //gd:TileSetSource.get_alternative_tiles_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_alternative_tiles_count, gdextension.SizeInt|(gdextension.SizeVector2i<<4), &struct{ atlas_coords Vector2i.XY }{atlas_coords})
+	r_args := struct{ atlas_coords Vector2i.XY }{atlas_coords}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_alternative_tiles_count, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetAlternativeTileId(atlas_coords Vector2i.XY, index int64) int64 { //gd:TileSetSource.get_alternative_tile_id
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_alternative_tile_id, gdextension.SizeInt|(gdextension.SizeVector2i<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		atlas_coords Vector2i.XY
 		index        int64
-	}{atlas_coords, index})
+	}{atlas_coords, index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_alternative_tile_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) HasAlternativeTile(atlas_coords Vector2i.XY, alternative_tile int64) bool { //gd:TileSetSource.has_alternative_tile
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_alternative_tile, gdextension.SizeBool|(gdextension.SizeVector2i<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		atlas_coords     Vector2i.XY
 		alternative_tile int64
-	}{atlas_coords, alternative_tile})
+	}{atlas_coords, alternative_tile}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_alternative_tile, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

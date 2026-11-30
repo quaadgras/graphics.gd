@@ -14,9 +14,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -56,7 +57,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -65,7 +68,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -98,31 +101,31 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.Generic6DOFJoint3D
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_param_x gdextension.MethodForClass `hash:"2018184242"`
-	get_param_x gdextension.MethodForClass `hash:"2599835054"`
-	set_param_y gdextension.MethodForClass `hash:"2018184242"`
-	get_param_y gdextension.MethodForClass `hash:"2599835054"`
-	set_param_z gdextension.MethodForClass `hash:"2018184242"`
-	get_param_z gdextension.MethodForClass `hash:"2599835054"`
-	set_flag_x  gdextension.MethodForClass `hash:"2451594564"`
-	get_flag_x  gdextension.MethodForClass `hash:"2122427807"`
-	set_flag_y  gdextension.MethodForClass `hash:"2451594564"`
-	get_flag_y  gdextension.MethodForClass `hash:"2122427807"`
-	set_flag_z  gdextension.MethodForClass `hash:"2451594564"`
-	get_flag_z  gdextension.MethodForClass `hash:"2122427807"`
+	set_param_x gdunsafe.Method `hash:"2018184242"`
+	get_param_x gdunsafe.Method `hash:"2599835054"`
+	set_param_y gdunsafe.Method `hash:"2018184242"`
+	get_param_y gdunsafe.Method `hash:"2599835054"`
+	set_param_z gdunsafe.Method `hash:"2018184242"`
+	get_param_z gdunsafe.Method `hash:"2599835054"`
+	set_flag_x  gdunsafe.Method `hash:"2451594564"`
+	get_flag_x  gdunsafe.Method `hash:"2122427807"`
+	set_flag_y  gdunsafe.Method `hash:"2451594564"`
+	get_flag_y  gdunsafe.Method `hash:"2122427807"`
+	set_flag_z  gdunsafe.Method `hash:"2451594564"`
+	get_flag_z  gdunsafe.Method `hash:"2122427807"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("Generic6DOFJoint3D")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("Generic6DOFJoint3D")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -184,14 +187,14 @@ type class [1]gdclass.Generic6DOFJoint3D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewGeneric6DOFJoint3D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewGeneric6DOFJoint3D(obj[0])
 		return true
 	}
@@ -207,93 +210,105 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetGeneric6DOFJoint3D(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.Generic6DOFJoint3D{gdclass.NewGeneric6DOFJoint3D(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.Generic6DOFJoint3D{gdclass.NewGeneric6DOFJoint3D(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 
 func (self class) SetParamX(param Param, value float64) { //gd:Generic6DOFJoint3D.set_param_x
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_param_x, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		param Param
 		value float64
-	}{param, value})
+	}{param, value}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_param_x, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetParamX(param Param) float64 { //gd:Generic6DOFJoint3D.get_param_x
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_param_x, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ param Param }{param})
+	r_args := struct{ param Param }{param}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_param_x, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetParamY(param Param, value float64) { //gd:Generic6DOFJoint3D.set_param_y
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_param_y, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		param Param
 		value float64
-	}{param, value})
+	}{param, value}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_param_y, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetParamY(param Param) float64 { //gd:Generic6DOFJoint3D.get_param_y
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_param_y, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ param Param }{param})
+	r_args := struct{ param Param }{param}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_param_y, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetParamZ(param Param, value float64) { //gd:Generic6DOFJoint3D.set_param_z
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_param_z, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		param Param
 		value float64
-	}{param, value})
+	}{param, value}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_param_z, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetParamZ(param Param) float64 { //gd:Generic6DOFJoint3D.get_param_z
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_param_z, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ param Param }{param})
+	r_args := struct{ param Param }{param}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_param_z, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFlagX(flag Flag, value bool) { //gd:Generic6DOFJoint3D.set_flag_x
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_flag_x, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		flag  Flag
 		value bool
-	}{flag, value})
+	}{flag, value}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flag_x, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFlagX(flag Flag) bool { //gd:Generic6DOFJoint3D.get_flag_x
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_flag_x, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ flag Flag }{flag})
+	r_args := struct{ flag Flag }{flag}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_flag_x, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFlagY(flag Flag, value bool) { //gd:Generic6DOFJoint3D.set_flag_y
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_flag_y, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		flag  Flag
 		value bool
-	}{flag, value})
+	}{flag, value}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flag_y, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFlagY(flag Flag) bool { //gd:Generic6DOFJoint3D.get_flag_y
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_flag_y, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ flag Flag }{flag})
+	r_args := struct{ flag Flag }{flag}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_flag_y, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFlagZ(flag Flag, value bool) { //gd:Generic6DOFJoint3D.set_flag_z
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_flag_z, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		flag  Flag
 		value bool
-	}{flag, value})
+	}{flag, value}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flag_z, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFlagZ(flag Flag) bool { //gd:Generic6DOFJoint3D.get_flag_z
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_flag_z, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ flag Flag }{flag})
+	r_args := struct{ flag Flag }{flag}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_flag_z, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

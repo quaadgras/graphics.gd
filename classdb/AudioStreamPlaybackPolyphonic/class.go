@@ -18,9 +18,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -60,7 +61,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -69,7 +72,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -102,24 +105,24 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.AudioStreamPlaybackPolyphonic
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	play_stream            gdextension.MethodForClass `hash:"1846744803"`
-	set_stream_volume      gdextension.MethodForClass `hash:"1602489585"`
-	set_stream_pitch_scale gdextension.MethodForClass `hash:"1602489585"`
-	is_stream_playing      gdextension.MethodForClass `hash:"1116898809"`
-	stop_stream            gdextension.MethodForClass `hash:"1286410249"`
+	play_stream            gdunsafe.Method `hash:"1846744803"`
+	set_stream_volume      gdunsafe.Method `hash:"1602489585"`
+	set_stream_pitch_scale gdunsafe.Method `hash:"1602489585"`
+	is_stream_playing      gdunsafe.Method `hash:"1116898809"`
+	stop_stream            gdunsafe.Method `hash:"1286410249"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("AudioStreamPlaybackPolyphonic")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("AudioStreamPlaybackPolyphonic")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -223,14 +226,14 @@ type class [1]gdclass.AudioStreamPlaybackPolyphonic
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewAudioStreamPlaybackPolyphonic(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewAudioStreamPlaybackPolyphonic(obj[0])
 		return true
 	}
@@ -246,28 +249,29 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetAudioStreamPlaybackPolyphonic(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.AudioStreamPlaybackPolyphonic{gdclass.NewAudioStreamPlaybackPolyphonic(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.AudioStreamPlaybackPolyphonic{gdclass.NewAudioStreamPlaybackPolyphonic(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 
 func (self class) PlayStream(stream [1]gdclass.AudioStream, from_offset float64, volume_db float64, pitch_scale float64, playback_type AudioServer.PlaybackType, bus String.Name) int64 { //gd:AudioStreamPlaybackPolyphonic.play_stream
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.play_stream, gdextension.SizeInt|(gdextension.SizeObject<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeStringName<<24), &struct {
-		stream        gdextension.Object
+	r_args := struct {
+		stream        gdunsafe.Object
 		from_offset   float64
 		volume_db     float64
 		pitch_scale   float64
 		playback_type AudioServer.PlaybackType
-		bus           gdextension.StringName
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetAudioStream(stream[0])[0])), from_offset, volume_db, pitch_scale, playback_type, pointers.Get(gd.InternalStringName(bus))})
+		bus           gdunsafe.StringName
+	}{gdreference.GetObject(gdclass.GetAudioStream(stream[0])[0]), from_offset, volume_db, pitch_scale, playback_type, pointers.Get(gd.InternalStringName(bus))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.play_stream, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeFloat<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeStringName<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(stream[0].Anchor())
 	runtime.KeepAlive(bus)
@@ -275,27 +279,31 @@ func (self class) PlayStream(stream [1]gdclass.AudioStream, from_offset float64,
 	return ret
 }
 func (self class) SetStreamVolume(stream int64, volume_db float64) { //gd:AudioStreamPlaybackPolyphonic.set_stream_volume
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_stream_volume, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		stream    int64
 		volume_db float64
-	}{stream, volume_db})
+	}{stream, volume_db}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stream_volume, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetStreamPitchScale(stream int64, pitch_scale float64) { //gd:AudioStreamPlaybackPolyphonic.set_stream_pitch_scale
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_stream_pitch_scale, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		stream      int64
 		pitch_scale float64
-	}{stream, pitch_scale})
+	}{stream, pitch_scale}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stream_pitch_scale, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsStreamPlaying(stream int64) bool { //gd:AudioStreamPlaybackPolyphonic.is_stream_playing
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_stream_playing, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ stream int64 }{stream})
+	r_args := struct{ stream int64 }{stream}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_stream_playing, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) StopStream(stream int64) { //gd:AudioStreamPlaybackPolyphonic.stop_stream
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.stop_stream, 0|(gdextension.SizeInt<<4), &struct{ stream int64 }{stream})
+	r_args := struct{ stream int64 }{stream}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.stop_stream, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsAudioStreamPlaybackPolyphonic() Advanced         { return Advanced(o) }

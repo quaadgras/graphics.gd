@@ -13,9 +13,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -61,7 +62,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -71,7 +74,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -104,45 +107,45 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.TextureProgressBar
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_under_texture           gdextension.MethodForClass `hash:"4051416890"`
-	get_under_texture           gdextension.MethodForClass `hash:"3635182373"`
-	set_progress_texture        gdextension.MethodForClass `hash:"4051416890"`
-	get_progress_texture        gdextension.MethodForClass `hash:"3635182373"`
-	set_over_texture            gdextension.MethodForClass `hash:"4051416890"`
-	get_over_texture            gdextension.MethodForClass `hash:"3635182373"`
-	set_fill_mode               gdextension.MethodForClass `hash:"1286410249"`
-	get_fill_mode               gdextension.MethodForClass `hash:"2455072627"`
-	set_tint_under              gdextension.MethodForClass `hash:"2920490490"`
-	get_tint_under              gdextension.MethodForClass `hash:"3444240500"`
-	set_tint_progress           gdextension.MethodForClass `hash:"2920490490"`
-	get_tint_progress           gdextension.MethodForClass `hash:"3444240500"`
-	set_tint_over               gdextension.MethodForClass `hash:"2920490490"`
-	get_tint_over               gdextension.MethodForClass `hash:"3444240500"`
-	set_texture_progress_offset gdextension.MethodForClass `hash:"743155724"`
-	get_texture_progress_offset gdextension.MethodForClass `hash:"3341600327"`
-	set_radial_initial_angle    gdextension.MethodForClass `hash:"373806689"`
-	get_radial_initial_angle    gdextension.MethodForClass `hash:"191475506"`
-	set_radial_center_offset    gdextension.MethodForClass `hash:"743155724"`
-	get_radial_center_offset    gdextension.MethodForClass `hash:"1497962370"`
-	set_fill_degrees            gdextension.MethodForClass `hash:"373806689"`
-	get_fill_degrees            gdextension.MethodForClass `hash:"191475506"`
-	set_stretch_margin          gdextension.MethodForClass `hash:"437707142"`
-	get_stretch_margin          gdextension.MethodForClass `hash:"1983885014"`
-	set_nine_patch_stretch      gdextension.MethodForClass `hash:"2586408642"`
-	get_nine_patch_stretch      gdextension.MethodForClass `hash:"36873697"`
+	set_under_texture           gdunsafe.Method `hash:"4051416890"`
+	get_under_texture           gdunsafe.Method `hash:"3635182373"`
+	set_progress_texture        gdunsafe.Method `hash:"4051416890"`
+	get_progress_texture        gdunsafe.Method `hash:"3635182373"`
+	set_over_texture            gdunsafe.Method `hash:"4051416890"`
+	get_over_texture            gdunsafe.Method `hash:"3635182373"`
+	set_fill_mode               gdunsafe.Method `hash:"1286410249"`
+	get_fill_mode               gdunsafe.Method `hash:"2455072627"`
+	set_tint_under              gdunsafe.Method `hash:"2920490490"`
+	get_tint_under              gdunsafe.Method `hash:"3444240500"`
+	set_tint_progress           gdunsafe.Method `hash:"2920490490"`
+	get_tint_progress           gdunsafe.Method `hash:"3444240500"`
+	set_tint_over               gdunsafe.Method `hash:"2920490490"`
+	get_tint_over               gdunsafe.Method `hash:"3444240500"`
+	set_texture_progress_offset gdunsafe.Method `hash:"743155724"`
+	get_texture_progress_offset gdunsafe.Method `hash:"3341600327"`
+	set_radial_initial_angle    gdunsafe.Method `hash:"373806689"`
+	get_radial_initial_angle    gdunsafe.Method `hash:"191475506"`
+	set_radial_center_offset    gdunsafe.Method `hash:"743155724"`
+	get_radial_center_offset    gdunsafe.Method `hash:"1497962370"`
+	set_fill_degrees            gdunsafe.Method `hash:"373806689"`
+	get_fill_degrees            gdunsafe.Method `hash:"191475506"`
+	set_stretch_margin          gdunsafe.Method `hash:"437707142"`
+	get_stretch_margin          gdunsafe.Method `hash:"1983885014"`
+	set_nine_patch_stretch      gdunsafe.Method `hash:"2586408642"`
+	get_nine_patch_stretch      gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("TextureProgressBar")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("TextureProgressBar")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -161,14 +164,14 @@ type class [1]gdclass.TextureProgressBar
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewTextureProgressBar(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewTextureProgressBar(obj[0])
 		return true
 	}
@@ -184,15 +187,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetTextureProgressBar(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.TextureProgressBar{gdclass.NewTextureProgressBar(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.TextureProgressBar{gdclass.NewTextureProgressBar(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -465,137 +468,163 @@ func (self Instance) SetTintProgress(value Color.RGBA) Instance { //gd:TexturePr
 }
 
 func (self class) SetUnderTexture(tex [1]gdclass.Texture2D) { //gd:TextureProgressBar.set_under_texture
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_under_texture, 0|(gdextension.SizeObject<<4), &struct{ tex gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(tex[0])[0]))})
+	r_args := struct{ tex gdunsafe.Object }{gdreference.GetObject(gdclass.GetTexture2D(tex[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_under_texture, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(tex[0].Anchor())
 }
 func (self class) GetUnderTexture() [1]gdclass.Texture2D { //gd:TextureProgressBar.get_under_texture
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_under_texture, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_under_texture, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Texture2D{gdclass.NewTexture2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetProgressTexture(tex [1]gdclass.Texture2D) { //gd:TextureProgressBar.set_progress_texture
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_progress_texture, 0|(gdextension.SizeObject<<4), &struct{ tex gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(tex[0])[0]))})
+	r_args := struct{ tex gdunsafe.Object }{gdreference.GetObject(gdclass.GetTexture2D(tex[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_progress_texture, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(tex[0].Anchor())
 }
 func (self class) GetProgressTexture() [1]gdclass.Texture2D { //gd:TextureProgressBar.get_progress_texture
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_progress_texture, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_progress_texture, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Texture2D{gdclass.NewTexture2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetOverTexture(tex [1]gdclass.Texture2D) { //gd:TextureProgressBar.set_over_texture
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_over_texture, 0|(gdextension.SizeObject<<4), &struct{ tex gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(tex[0])[0]))})
+	r_args := struct{ tex gdunsafe.Object }{gdreference.GetObject(gdclass.GetTexture2D(tex[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_over_texture, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(tex[0].Anchor())
 }
 func (self class) GetOverTexture() [1]gdclass.Texture2D { //gd:TextureProgressBar.get_over_texture
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_over_texture, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_over_texture, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Texture2D{gdclass.NewTexture2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetFillMode(mode int64) { //gd:TextureProgressBar.set_fill_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_fill_mode, 0|(gdextension.SizeInt<<4), &struct{ mode int64 }{mode})
+	r_args := struct{ mode int64 }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fill_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFillMode() int64 { //gd:TextureProgressBar.get_fill_mode
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_fill_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_fill_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTintUnder(tint Color.RGBA) { //gd:TextureProgressBar.set_tint_under
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tint_under, 0|(gdextension.SizeColor<<4), &struct{ tint Color.RGBA }{tint})
+	r_args := struct{ tint Color.RGBA }{tint}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tint_under, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTintUnder() Color.RGBA { //gd:TextureProgressBar.get_tint_under
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_tint_under, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_tint_under, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTintProgress(tint Color.RGBA) { //gd:TextureProgressBar.set_tint_progress
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tint_progress, 0|(gdextension.SizeColor<<4), &struct{ tint Color.RGBA }{tint})
+	r_args := struct{ tint Color.RGBA }{tint}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tint_progress, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTintProgress() Color.RGBA { //gd:TextureProgressBar.get_tint_progress
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_tint_progress, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_tint_progress, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTintOver(tint Color.RGBA) { //gd:TextureProgressBar.set_tint_over
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tint_over, 0|(gdextension.SizeColor<<4), &struct{ tint Color.RGBA }{tint})
+	r_args := struct{ tint Color.RGBA }{tint}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tint_over, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTintOver() Color.RGBA { //gd:TextureProgressBar.get_tint_over
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_tint_over, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_tint_over, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTextureProgressOffset(offset Vector2.XY) { //gd:TextureProgressBar.set_texture_progress_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_texture_progress_offset, 0|(gdextension.SizeVector2<<4), &struct{ offset Vector2.XY }{offset})
+	r_args := struct{ offset Vector2.XY }{offset}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_progress_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureProgressOffset() Vector2.XY { //gd:TextureProgressBar.get_texture_progress_offset
-	var r_ret = noescape.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_texture_progress_offset, gdextension.SizeVector2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2.XY](methods.get_texture_progress_offset, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRadialInitialAngle(mode float64) { //gd:TextureProgressBar.set_radial_initial_angle
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_radial_initial_angle, 0|(gdextension.SizeFloat<<4), &struct{ mode float64 }{mode})
+	r_args := struct{ mode float64 }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_radial_initial_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRadialInitialAngle() float64 { //gd:TextureProgressBar.get_radial_initial_angle
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_radial_initial_angle, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_radial_initial_angle, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRadialCenterOffset(mode Vector2.XY) { //gd:TextureProgressBar.set_radial_center_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_radial_center_offset, 0|(gdextension.SizeVector2<<4), &struct{ mode Vector2.XY }{mode})
+	r_args := struct{ mode Vector2.XY }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_radial_center_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRadialCenterOffset() Vector2.XY { //gd:TextureProgressBar.get_radial_center_offset
-	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_radial_center_offset, gdextension.SizeVector2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_radial_center_offset, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFillDegrees(mode float64) { //gd:TextureProgressBar.set_fill_degrees
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_fill_degrees, 0|(gdextension.SizeFloat<<4), &struct{ mode float64 }{mode})
+	r_args := struct{ mode float64 }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fill_degrees, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFillDegrees() float64 { //gd:TextureProgressBar.get_fill_degrees
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_fill_degrees, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_fill_degrees, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetStretchMargin(margin Rect2.Side, value int64) { //gd:TextureProgressBar.set_stretch_margin
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_stretch_margin, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		margin Rect2.Side
 		value  int64
-	}{margin, value})
+	}{margin, value}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stretch_margin, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStretchMargin(margin Rect2.Side) int64 { //gd:TextureProgressBar.get_stretch_margin
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_stretch_margin, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ margin Rect2.Side }{margin})
+	r_args := struct{ margin Rect2.Side }{margin}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_stretch_margin, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetNinePatchStretch(stretch bool) { //gd:TextureProgressBar.set_nine_patch_stretch
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_nine_patch_stretch, 0|(gdextension.SizeBool<<4), &struct{ stretch bool }{stretch})
+	r_args := struct{ stretch bool }{stretch}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_nine_patch_stretch, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNinePatchStretch() bool { //gd:TextureProgressBar.get_nine_patch_stretch
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_nine_patch_stretch, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_nine_patch_stretch, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

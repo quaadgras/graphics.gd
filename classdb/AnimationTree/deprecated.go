@@ -5,8 +5,9 @@
 package AnimationTree
 
 import "runtime"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 
 /*
@@ -38,7 +39,8 @@ func (self Instance) GetProcessCallback() AnimationProcessCallback { //gd:Animat
 //
 // [AnimationMixer.CallbackModeProcess]: https://pkg.go.dev/graphics.gd/classdb/AnimationMixer#Instance.CallbackModeProcess
 func (self class) SetProcessCallback(mode AnimationProcessCallback) { //gd:AnimationTree.set_process_callback
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_process_callback, 0|(gdextension.SizeInt<<4), &struct{ mode AnimationProcessCallback }{mode})
+	r_args := struct{ mode AnimationProcessCallback }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_process_callback, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 
@@ -46,7 +48,8 @@ func (self class) SetProcessCallback(mode AnimationProcessCallback) { //gd:Anima
 //
 // [AnimationMixer.CallbackModeProcess]: https://pkg.go.dev/graphics.gd/classdb/AnimationMixer#Instance.CallbackModeProcess
 func (self class) GetProcessCallback() AnimationProcessCallback { //gd:AnimationTree.get_process_callback
-	var r_ret = noescape.Call[AnimationProcessCallback](gd.ObjectChecked(self.AsObject()), methods.get_process_callback, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[AnimationProcessCallback](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_process_callback, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

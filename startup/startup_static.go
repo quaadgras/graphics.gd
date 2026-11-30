@@ -19,9 +19,11 @@ import "C"
 import (
 	"os"
 
+	gdunsafe "graphics.gd"
+
 	"graphics.gd/classdb/Startup"
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdclass"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 )
 
@@ -48,7 +50,7 @@ func createStaticEngine() {
 		return
 	}
 	startup = &engineAsStaticLibrary{engineAsLibrary{
-		Library: Startup.Instance([1]gdclass.Startup{gdclass.NewStartup(gdreference.RawObject(gdextension.Object(uintptr(ptr))))}),
+		Library: Startup.Instance([1]gdclass.Startup{gdclass.NewStartup(gdreference.RawObject(gdcast.To[gdunsafe.Object](uintptr(ptr))))}),
 		destroy: func() { C.libgodot_destroy_godot_instance(ptr) },
 	}}
 }

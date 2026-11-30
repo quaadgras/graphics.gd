@@ -6,9 +6,9 @@ package TranslationServer
 
 import "runtime"
 import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/classdb/Translation"
@@ -28,7 +28,8 @@ func GetTranslationObject(locale string) Translation.Instance { //gd:Translation
 // Deprecated: Use [FindTranslations] instead.
 func (self class) GetTranslationObject(locale String.Readable) [1]gdclass.Translation { //gd:TranslationServer.get_translation_object
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.get_translation_object, gdextension.SizeObject|(gdextension.SizeString<<4), &struct{ locale gdextension.String }{pointers.Get(gd.InternalString(locale))})
+	r_args := struct{ locale gdunsafe.String }{pointers.Get(gd.InternalString(locale))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Object](methods.get_translation_object, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(locale)
 	var ret = [1]gdclass.Translation{gdclass.NewTranslation(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

@@ -5,8 +5,8 @@
 package TileMap
 
 import "runtime"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/variant/RID"
 
@@ -66,10 +66,11 @@ func (self MoreArgs) ForceUpdate(layer int) { //gd:TileMap.force_update
 //
 // [SetLayerNavigationMap]: https://pkg.go.dev/graphics.gd/classdb/TileMap#Instance.SetLayerNavigationMap
 func (self class) SetNavigationMap(layer int64, mapping RID.Any) { //gd:TileMap.set_navigation_map
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_navigation_map, 0|(gdextension.SizeInt<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		layer   int64
 		mapping RID.Any
-	}{layer, mapping})
+	}{layer, mapping}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_navigation_map, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 
@@ -77,7 +78,8 @@ func (self class) SetNavigationMap(layer int64, mapping RID.Any) { //gd:TileMap.
 //
 // [GetLayerNavigationMap]: https://pkg.go.dev/graphics.gd/classdb/TileMap#Instance.GetLayerNavigationMap
 func (self class) GetNavigationMap(layer int64) RID.Any { //gd:TileMap.get_navigation_map
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_navigation_map, gdextension.SizeRID|(gdextension.SizeInt<<4), &struct{ layer int64 }{layer})
+	r_args := struct{ layer int64 }{layer}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.get_navigation_map, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -88,6 +90,7 @@ func (self class) GetNavigationMap(layer int64) RID.Any { //gd:TileMap.get_navig
 // [NotifyRuntimeTileDataUpdate]: https://pkg.go.dev/graphics.gd/classdb/TileMap#Instance.NotifyRuntimeTileDataUpdate
 // [UpdateInternals]: https://pkg.go.dev/graphics.gd/classdb/TileMap#Instance.UpdateInternals
 func (self class) ForceUpdate(layer int64) { //gd:TileMap.force_update
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.force_update, 0|(gdextension.SizeInt<<4), &struct{ layer int64 }{layer})
+	r_args := struct{ layer int64 }{layer}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.force_update, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }

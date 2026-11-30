@@ -27,9 +27,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -69,7 +70,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -79,7 +82,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -112,27 +115,27 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.AudioEffectFilter
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_cutoff    gdextension.MethodForClass `hash:"373806689"`
-	get_cutoff    gdextension.MethodForClass `hash:"1740695150"`
-	set_resonance gdextension.MethodForClass `hash:"373806689"`
-	get_resonance gdextension.MethodForClass `hash:"1740695150"`
-	set_gain      gdextension.MethodForClass `hash:"373806689"`
-	get_gain      gdextension.MethodForClass `hash:"1740695150"`
-	set_db        gdextension.MethodForClass `hash:"771740901"`
-	get_db        gdextension.MethodForClass `hash:"3981721890"`
+	set_cutoff    gdunsafe.Method `hash:"373806689"`
+	get_cutoff    gdunsafe.Method `hash:"1740695150"`
+	set_resonance gdunsafe.Method `hash:"373806689"`
+	get_resonance gdunsafe.Method `hash:"1740695150"`
+	set_gain      gdunsafe.Method `hash:"373806689"`
+	get_gain      gdunsafe.Method `hash:"1740695150"`
+	set_db        gdunsafe.Method `hash:"771740901"`
+	get_db        gdunsafe.Method `hash:"3981721890"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("AudioEffectFilter")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("AudioEffectFilter")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -151,14 +154,14 @@ type class [1]gdclass.AudioEffectFilter
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewAudioEffectFilter(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewAudioEffectFilter(obj[0])
 		return true
 	}
@@ -174,15 +177,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetAudioEffectFilter(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.AudioEffectFilter{gdclass.NewAudioEffectFilter(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.AudioEffectFilter{gdclass.NewAudioEffectFilter(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -255,41 +258,49 @@ func (self Instance) SetDb(value FilterDB) Instance { //gd:AudioEffectFilter.db
 }
 
 func (self class) SetCutoff(freq float64) { //gd:AudioEffectFilter.set_cutoff
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_cutoff, 0|(gdextension.SizeFloat<<4), &struct{ freq float64 }{freq})
+	r_args := struct{ freq float64 }{freq}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_cutoff, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCutoff() float64 { //gd:AudioEffectFilter.get_cutoff
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_cutoff, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_cutoff, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetResonance(amount float64) { //gd:AudioEffectFilter.set_resonance
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_resonance, 0|(gdextension.SizeFloat<<4), &struct{ amount float64 }{amount})
+	r_args := struct{ amount float64 }{amount}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_resonance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetResonance() float64 { //gd:AudioEffectFilter.get_resonance
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_resonance, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_resonance, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetGain(amount float64) { //gd:AudioEffectFilter.set_gain
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_gain, 0|(gdextension.SizeFloat<<4), &struct{ amount float64 }{amount})
+	r_args := struct{ amount float64 }{amount}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_gain, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGain() float64 { //gd:AudioEffectFilter.get_gain
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_gain, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_gain, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDb(amount FilterDB) { //gd:AudioEffectFilter.set_db
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_db, 0|(gdextension.SizeInt<<4), &struct{ amount FilterDB }{amount})
+	r_args := struct{ amount FilterDB }{amount}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_db, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDb() FilterDB { //gd:AudioEffectFilter.get_db
-	var r_ret = jumponly.Call[FilterDB](gd.ObjectChecked(self.AsObject()), methods.get_db, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[FilterDB](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_db, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

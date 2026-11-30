@@ -14,9 +14,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -56,7 +57,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -65,7 +68,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -98,24 +101,24 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.EditorResourcePreview
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	queue_resource_preview        gdextension.MethodForClass `hash:"233177534"`
-	queue_edited_resource_preview gdextension.MethodForClass `hash:"1608376650"`
-	add_preview_generator         gdextension.MethodForClass `hash:"332288124"`
-	remove_preview_generator      gdextension.MethodForClass `hash:"332288124"`
-	check_for_invalidation        gdextension.MethodForClass `hash:"83702148"`
+	queue_resource_preview        gdunsafe.Method `hash:"233177534"`
+	queue_edited_resource_preview gdunsafe.Method `hash:"1608376650"`
+	add_preview_generator         gdunsafe.Method `hash:"332288124"`
+	remove_preview_generator      gdunsafe.Method `hash:"332288124"`
+	check_for_invalidation        gdunsafe.Method `hash:"83702148"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("EditorResourcePreview")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("EditorResourcePreview")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, true)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -177,14 +180,14 @@ type class [1]gdclass.EditorResourcePreview
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewEditorResourcePreview(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewEditorResourcePreview(obj[0])
 		return true
 	}
@@ -200,26 +203,27 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetEditorResourcePreview(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.EditorResourcePreview{gdclass.NewEditorResourcePreview(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.EditorResourcePreview{gdclass.NewEditorResourcePreview(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 
 func (self class) QueueResourcePreview(path String.Readable, receiver [1]gdreference.Object, receiver_func String.Name, userdata variant.Any) { //gd:EditorResourcePreview.queue_resource_preview
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.queue_resource_preview, 0|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeStringName<<12)|(gdextension.SizeVariant<<16), &struct {
-		path          gdextension.String
-		receiver      gdextension.Object
-		receiver_func gdextension.StringName
-		userdata      gdextension.Variant
-	}{pointers.Get(gd.InternalString(path)), gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(receiver[0])[0])), pointers.Get(gd.InternalStringName(receiver_func)), gdextension.Variant(pointers.Get(gd.InternalVariant(userdata)))})
+	r_args := struct {
+		path          gdunsafe.String
+		receiver      gdunsafe.Object
+		receiver_func gdunsafe.StringName
+		userdata      gdunsafe.Variant
+	}{pointers.Get(gd.InternalString(path)), gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(receiver[0])[0]), pointers.Get(gd.InternalStringName(receiver_func)), pointers.Get(gd.InternalVariant(userdata))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.queue_resource_preview, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeStringName<<12)|(gdunsafe.ShapeVariant<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	runtime.KeepAlive(receiver[0].Anchor())
@@ -227,12 +231,13 @@ func (self class) QueueResourcePreview(path String.Readable, receiver [1]gdrefer
 	runtime.KeepAlive(userdata)
 }
 func (self class) QueueEditedResourcePreview(resource [1]gdclass.Resource, receiver [1]gdreference.Object, receiver_func String.Name, userdata variant.Any) { //gd:EditorResourcePreview.queue_edited_resource_preview
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.queue_edited_resource_preview, 0|(gdextension.SizeObject<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeStringName<<12)|(gdextension.SizeVariant<<16), &struct {
-		resource      gdextension.Object
-		receiver      gdextension.Object
-		receiver_func gdextension.StringName
-		userdata      gdextension.Variant
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetResource(resource[0])[0])), gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(receiver[0])[0])), pointers.Get(gd.InternalStringName(receiver_func)), gdextension.Variant(pointers.Get(gd.InternalVariant(userdata)))})
+	r_args := struct {
+		resource      gdunsafe.Object
+		receiver      gdunsafe.Object
+		receiver_func gdunsafe.StringName
+		userdata      gdunsafe.Variant
+	}{gdreference.GetObject(gdclass.GetResource(resource[0])[0]), gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(receiver[0])[0]), pointers.Get(gd.InternalStringName(receiver_func)), pointers.Get(gd.InternalVariant(userdata))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.queue_edited_resource_preview, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeStringName<<12)|(gdunsafe.ShapeVariant<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(resource[0].Anchor())
 	runtime.KeepAlive(receiver[0].Anchor())
@@ -240,17 +245,20 @@ func (self class) QueueEditedResourcePreview(resource [1]gdclass.Resource, recei
 	runtime.KeepAlive(userdata)
 }
 func (self class) AddPreviewGenerator(generator [1]gdclass.EditorResourcePreviewGenerator) { //gd:EditorResourcePreview.add_preview_generator
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_preview_generator, 0|(gdextension.SizeObject<<4), &struct{ generator gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetEditorResourcePreviewGenerator(generator[0])[0]))})
+	r_args := struct{ generator gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorResourcePreviewGenerator(generator[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_preview_generator, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(generator[0].Anchor())
 }
 func (self class) RemovePreviewGenerator(generator [1]gdclass.EditorResourcePreviewGenerator) { //gd:EditorResourcePreview.remove_preview_generator
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_preview_generator, 0|(gdextension.SizeObject<<4), &struct{ generator gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetEditorResourcePreviewGenerator(generator[0])[0]))})
+	r_args := struct{ generator gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorResourcePreviewGenerator(generator[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_preview_generator, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(generator[0].Anchor())
 }
 func (self class) CheckForInvalidation(path String.Readable) { //gd:EditorResourcePreview.check_for_invalidation
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.check_for_invalidation, 0|(gdextension.SizeString<<4), &struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))})
+	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.check_for_invalidation, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }

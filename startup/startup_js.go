@@ -5,12 +5,12 @@ import (
 	"slices"
 	"testing"
 
+	gdunsafe "graphics.gd"
 	"graphics.gd/classdb"
 	EngineClass "graphics.gd/classdb/Engine"
 	"graphics.gd/classdb/SceneTree"
 	gd "graphics.gd/internal"
 	internal "graphics.gd/internal"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/variant/Callable"
@@ -50,9 +50,9 @@ func (engine *engineAsSharedLibrary) Rendering() iter.Seq[Float.X] {
 }
 
 func init() {
-	gdextension.On.Engine = gdextension.CallbacksForEngine{
-		Init: func(level gdextension.InitializationLevel) {
-			gd.Init(level)
+	lifecycle.Engine = engineCallbacks{
+		Init: func(level gdunsafe.InitializationLevel) {
+			gd.Init(gdunsafe.InitializationLevel(level))
 			if level == 2 {
 				for _, fn := range gd.StartupFunctions {
 					fn()
@@ -66,7 +66,7 @@ func init() {
 				}
 			}
 		},
-		Exit: func(level gdextension.InitializationLevel) {
+		Exit: func(level gdunsafe.InitializationLevel) {
 			if level == 2 {
 				for _, cleanup := range slices.Backward(gd.Cleanups()) {
 					cleanup()
@@ -86,7 +86,7 @@ func init() {
 			}
 		},
 	}
-	gdextension.On.MainLoop.FirstFrame = func() {
+	lifecycle.MainLoop.FirstFrame = func() {
 		internal.LinkPlatform() // the platform API classes exist now (see internal.PlatformLinks)
 		Callable.Cycle()
 		if EngineClass.IsEditorHint() {

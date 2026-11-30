@@ -7,8 +7,8 @@ package SurfaceTool
 import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/variant/Array"
 import "graphics.gd/variant/Float"
@@ -40,10 +40,11 @@ func (self MoreArgs) GenerateLod(nd_threshold Float.X, target_index_count int) [
 //
 // [ImporterMesh.GenerateLods]: https://pkg.go.dev/graphics.gd/classdb/ImporterMesh#Instance.GenerateLods
 func (self class) GenerateLod(nd_threshold float64, target_index_count int64) Packed.Array[int32] { //gd:SurfaceTool.generate_lod
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.generate_lod, gdextension.SizePackedArray|(gdextension.SizeFloat<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		nd_threshold       float64
 		target_index_count int64
-	}{nd_threshold, target_index_count})
+	}{nd_threshold, target_index_count}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[int32]](methods.generate_lod, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret

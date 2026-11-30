@@ -19,9 +19,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -64,7 +65,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -74,7 +77,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -107,96 +110,96 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.Input
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	is_anything_pressed                         gdextension.MethodForClass `hash:"36873697"`
-	is_key_pressed                              gdextension.MethodForClass `hash:"1938909964"`
-	is_physical_key_pressed                     gdextension.MethodForClass `hash:"1938909964"`
-	is_key_label_pressed                        gdextension.MethodForClass `hash:"1938909964"`
-	is_mouse_button_pressed                     gdextension.MethodForClass `hash:"1821097125"`
-	is_joy_button_pressed                       gdextension.MethodForClass `hash:"787208542"`
-	is_action_pressed                           gdextension.MethodForClass `hash:"1558498928"`
-	is_action_just_pressed                      gdextension.MethodForClass `hash:"1558498928"`
-	is_action_just_released                     gdextension.MethodForClass `hash:"1558498928"`
-	is_action_just_pressed_by_event             gdextension.MethodForClass `hash:"551972873"`
-	is_action_just_released_by_event            gdextension.MethodForClass `hash:"551972873"`
-	get_action_strength                         gdextension.MethodForClass `hash:"801543509"`
-	get_action_raw_strength                     gdextension.MethodForClass `hash:"801543509"`
-	get_axis                                    gdextension.MethodForClass `hash:"1958752504"`
-	get_vector                                  gdextension.MethodForClass `hash:"2479607902"`
-	add_joy_mapping                             gdextension.MethodForClass `hash:"1168363258"`
-	remove_joy_mapping                          gdextension.MethodForClass `hash:"83702148"`
-	is_joy_known                                gdextension.MethodForClass `hash:"3067735520"`
-	get_joy_axis                                gdextension.MethodForClass `hash:"4063175957"`
-	get_joy_name                                gdextension.MethodForClass `hash:"990163283"`
-	get_joy_guid                                gdextension.MethodForClass `hash:"844755477"`
-	get_joy_info                                gdextension.MethodForClass `hash:"3485342025"`
-	should_ignore_device                        gdextension.MethodForClass `hash:"2522259332"`
-	get_connected_joypads                       gdextension.MethodForClass `hash:"2915620761"`
-	get_joy_vibration_strength                  gdextension.MethodForClass `hash:"3114997196"`
-	get_joy_vibration_duration                  gdextension.MethodForClass `hash:"4025615559"`
-	get_joy_vibration_remaining_duration        gdextension.MethodForClass `hash:"4025615559"`
-	is_joy_vibrating                            gdextension.MethodForClass `hash:"3067735520"`
-	has_joy_vibration                           gdextension.MethodForClass `hash:"1116898809"`
-	start_joy_vibration                         gdextension.MethodForClass `hash:"2576575033"`
-	stop_joy_vibration                          gdextension.MethodForClass `hash:"1286410249"`
-	vibrate_handheld                            gdextension.MethodForClass `hash:"544894297"`
-	set_ignore_joypad_on_unfocused_application  gdextension.MethodForClass `hash:"2586408642"`
-	is_ignoring_joypad_on_unfocused_application gdextension.MethodForClass `hash:"36873697"`
-	get_gravity                                 gdextension.MethodForClass `hash:"3360562783"`
-	get_accelerometer                           gdextension.MethodForClass `hash:"3360562783"`
-	get_magnetometer                            gdextension.MethodForClass `hash:"3360562783"`
-	get_gyroscope                               gdextension.MethodForClass `hash:"3360562783"`
-	get_joy_accelerometer                       gdextension.MethodForClass `hash:"711720468"`
-	get_joy_gravity                             gdextension.MethodForClass `hash:"711720468"`
-	get_joy_gyroscope                           gdextension.MethodForClass `hash:"711720468"`
-	get_joy_motion_sensors_rate                 gdextension.MethodForClass `hash:"2339986948"`
-	is_joy_motion_sensors_enabled               gdextension.MethodForClass `hash:"1116898809"`
-	set_joy_motion_sensors_enabled              gdextension.MethodForClass `hash:"300928843"`
-	has_joy_motion_sensors                      gdextension.MethodForClass `hash:"1116898809"`
-	start_joy_motion_sensors_calibration        gdextension.MethodForClass `hash:"1286410249"`
-	stop_joy_motion_sensors_calibration         gdextension.MethodForClass `hash:"1286410249"`
-	clear_joy_motion_sensors_calibration        gdextension.MethodForClass `hash:"1286410249"`
-	get_joy_motion_sensors_calibration          gdextension.MethodForClass `hash:"3485342025"`
-	set_joy_motion_sensors_calibration          gdextension.MethodForClass `hash:"64545446"`
-	is_joy_motion_sensors_calibrated            gdextension.MethodForClass `hash:"1116898809"`
-	is_joy_motion_sensors_calibrating           gdextension.MethodForClass `hash:"1116898809"`
-	set_gravity                                 gdextension.MethodForClass `hash:"3460891852"`
-	set_accelerometer                           gdextension.MethodForClass `hash:"3460891852"`
-	set_magnetometer                            gdextension.MethodForClass `hash:"3460891852"`
-	set_gyroscope                               gdextension.MethodForClass `hash:"3460891852"`
-	set_joy_light                               gdextension.MethodForClass `hash:"2878471219"`
-	has_joy_light                               gdextension.MethodForClass `hash:"1116898809"`
-	get_last_mouse_velocity                     gdextension.MethodForClass `hash:"1497962370"`
-	get_last_mouse_screen_velocity              gdextension.MethodForClass `hash:"1497962370"`
-	get_mouse_button_mask                       gdextension.MethodForClass `hash:"2512161324"`
-	set_mouse_mode                              gdextension.MethodForClass `hash:"2228490894"`
-	get_mouse_mode                              gdextension.MethodForClass `hash:"965286182"`
-	warp_mouse                                  gdextension.MethodForClass `hash:"743155724"`
-	action_press                                gdextension.MethodForClass `hash:"1713091165"`
-	action_release                              gdextension.MethodForClass `hash:"3304788590"`
-	set_default_cursor_shape                    gdextension.MethodForClass `hash:"2124816902"`
-	get_current_cursor_shape                    gdextension.MethodForClass `hash:"3455658929"`
-	set_custom_mouse_cursor                     gdextension.MethodForClass `hash:"703945977"`
-	parse_input_event                           gdextension.MethodForClass `hash:"3754044979"`
-	set_use_accumulated_input                   gdextension.MethodForClass `hash:"2586408642"`
-	is_using_accumulated_input                  gdextension.MethodForClass `hash:"2240911060"`
-	flush_buffered_events                       gdextension.MethodForClass `hash:"3218959716"`
-	set_emulate_mouse_from_touch                gdextension.MethodForClass `hash:"2586408642"`
-	is_emulating_mouse_from_touch               gdextension.MethodForClass `hash:"36873697"`
-	set_emulate_touch_from_mouse                gdextension.MethodForClass `hash:"2586408642"`
-	is_emulating_touch_from_mouse               gdextension.MethodForClass `hash:"36873697"`
+	is_anything_pressed                         gdunsafe.Method `hash:"36873697"`
+	is_key_pressed                              gdunsafe.Method `hash:"1938909964"`
+	is_physical_key_pressed                     gdunsafe.Method `hash:"1938909964"`
+	is_key_label_pressed                        gdunsafe.Method `hash:"1938909964"`
+	is_mouse_button_pressed                     gdunsafe.Method `hash:"1821097125"`
+	is_joy_button_pressed                       gdunsafe.Method `hash:"787208542"`
+	is_action_pressed                           gdunsafe.Method `hash:"1558498928"`
+	is_action_just_pressed                      gdunsafe.Method `hash:"1558498928"`
+	is_action_just_released                     gdunsafe.Method `hash:"1558498928"`
+	is_action_just_pressed_by_event             gdunsafe.Method `hash:"551972873"`
+	is_action_just_released_by_event            gdunsafe.Method `hash:"551972873"`
+	get_action_strength                         gdunsafe.Method `hash:"801543509"`
+	get_action_raw_strength                     gdunsafe.Method `hash:"801543509"`
+	get_axis                                    gdunsafe.Method `hash:"1958752504"`
+	get_vector                                  gdunsafe.Method `hash:"2479607902"`
+	add_joy_mapping                             gdunsafe.Method `hash:"1168363258"`
+	remove_joy_mapping                          gdunsafe.Method `hash:"83702148"`
+	is_joy_known                                gdunsafe.Method `hash:"3067735520"`
+	get_joy_axis                                gdunsafe.Method `hash:"4063175957"`
+	get_joy_name                                gdunsafe.Method `hash:"990163283"`
+	get_joy_guid                                gdunsafe.Method `hash:"844755477"`
+	get_joy_info                                gdunsafe.Method `hash:"3485342025"`
+	should_ignore_device                        gdunsafe.Method `hash:"2522259332"`
+	get_connected_joypads                       gdunsafe.Method `hash:"2915620761"`
+	get_joy_vibration_strength                  gdunsafe.Method `hash:"3114997196"`
+	get_joy_vibration_duration                  gdunsafe.Method `hash:"4025615559"`
+	get_joy_vibration_remaining_duration        gdunsafe.Method `hash:"4025615559"`
+	is_joy_vibrating                            gdunsafe.Method `hash:"3067735520"`
+	has_joy_vibration                           gdunsafe.Method `hash:"1116898809"`
+	start_joy_vibration                         gdunsafe.Method `hash:"2576575033"`
+	stop_joy_vibration                          gdunsafe.Method `hash:"1286410249"`
+	vibrate_handheld                            gdunsafe.Method `hash:"544894297"`
+	set_ignore_joypad_on_unfocused_application  gdunsafe.Method `hash:"2586408642"`
+	is_ignoring_joypad_on_unfocused_application gdunsafe.Method `hash:"36873697"`
+	get_gravity                                 gdunsafe.Method `hash:"3360562783"`
+	get_accelerometer                           gdunsafe.Method `hash:"3360562783"`
+	get_magnetometer                            gdunsafe.Method `hash:"3360562783"`
+	get_gyroscope                               gdunsafe.Method `hash:"3360562783"`
+	get_joy_accelerometer                       gdunsafe.Method `hash:"711720468"`
+	get_joy_gravity                             gdunsafe.Method `hash:"711720468"`
+	get_joy_gyroscope                           gdunsafe.Method `hash:"711720468"`
+	get_joy_motion_sensors_rate                 gdunsafe.Method `hash:"2339986948"`
+	is_joy_motion_sensors_enabled               gdunsafe.Method `hash:"1116898809"`
+	set_joy_motion_sensors_enabled              gdunsafe.Method `hash:"300928843"`
+	has_joy_motion_sensors                      gdunsafe.Method `hash:"1116898809"`
+	start_joy_motion_sensors_calibration        gdunsafe.Method `hash:"1286410249"`
+	stop_joy_motion_sensors_calibration         gdunsafe.Method `hash:"1286410249"`
+	clear_joy_motion_sensors_calibration        gdunsafe.Method `hash:"1286410249"`
+	get_joy_motion_sensors_calibration          gdunsafe.Method `hash:"3485342025"`
+	set_joy_motion_sensors_calibration          gdunsafe.Method `hash:"64545446"`
+	is_joy_motion_sensors_calibrated            gdunsafe.Method `hash:"1116898809"`
+	is_joy_motion_sensors_calibrating           gdunsafe.Method `hash:"1116898809"`
+	set_gravity                                 gdunsafe.Method `hash:"3460891852"`
+	set_accelerometer                           gdunsafe.Method `hash:"3460891852"`
+	set_magnetometer                            gdunsafe.Method `hash:"3460891852"`
+	set_gyroscope                               gdunsafe.Method `hash:"3460891852"`
+	set_joy_light                               gdunsafe.Method `hash:"2878471219"`
+	has_joy_light                               gdunsafe.Method `hash:"1116898809"`
+	get_last_mouse_velocity                     gdunsafe.Method `hash:"1497962370"`
+	get_last_mouse_screen_velocity              gdunsafe.Method `hash:"1497962370"`
+	get_mouse_button_mask                       gdunsafe.Method `hash:"2512161324"`
+	set_mouse_mode                              gdunsafe.Method `hash:"2228490894"`
+	get_mouse_mode                              gdunsafe.Method `hash:"965286182"`
+	warp_mouse                                  gdunsafe.Method `hash:"743155724"`
+	action_press                                gdunsafe.Method `hash:"1713091165"`
+	action_release                              gdunsafe.Method `hash:"3304788590"`
+	set_default_cursor_shape                    gdunsafe.Method `hash:"2124816902"`
+	get_current_cursor_shape                    gdunsafe.Method `hash:"3455658929"`
+	set_custom_mouse_cursor                     gdunsafe.Method `hash:"703945977"`
+	parse_input_event                           gdunsafe.Method `hash:"3754044979"`
+	set_use_accumulated_input                   gdunsafe.Method `hash:"2586408642"`
+	is_using_accumulated_input                  gdunsafe.Method `hash:"2240911060"`
+	flush_buffered_events                       gdunsafe.Method `hash:"3218959716"`
+	set_emulate_mouse_from_touch                gdunsafe.Method `hash:"2586408642"`
+	is_emulating_mouse_from_touch               gdunsafe.Method `hash:"36873697"`
+	set_emulate_touch_from_mouse                gdunsafe.Method `hash:"2586408642"`
+	is_emulating_touch_from_mouse               gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("Input")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("Input")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -205,7 +208,7 @@ var self [1]gdclass.Input
 var once sync.Once
 
 func singleton() {
-	self[0] = gdclass.NewInput(gdreference.RawObject(gdextension.Host.Objects.Global(sname)))
+	self[0] = gdclass.NewInput(gdreference.RawObject(gdunsafe.Singleton(sname)))
 }
 
 /*
@@ -1254,14 +1257,14 @@ type class [1]gdclass.Input
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewInput(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewInput(obj[0])
 		return true
 	}
@@ -1350,80 +1353,90 @@ func SetIgnoreJoypadOnUnfocusedApplication(value bool) { //gd:Input.ignore_joypa
 
 func (self class) IsAnythingPressed() bool { //gd:Input.is_anything_pressed
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_anything_pressed, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_anything_pressed, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsKeyPressed(keycode Key) bool { //gd:Input.is_key_pressed
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_key_pressed, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ keycode int64 }{int64(keycode)})
+	r_args := struct{ keycode int64 }{int64(keycode)}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_key_pressed, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsPhysicalKeyPressed(keycode Key) bool { //gd:Input.is_physical_key_pressed
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_physical_key_pressed, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ keycode int64 }{int64(keycode)})
+	r_args := struct{ keycode int64 }{int64(keycode)}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_physical_key_pressed, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsKeyLabelPressed(keycode Key) bool { //gd:Input.is_key_label_pressed
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_key_label_pressed, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ keycode int64 }{int64(keycode)})
+	r_args := struct{ keycode int64 }{int64(keycode)}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_key_label_pressed, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsMouseButtonPressed(button MouseButton) bool { //gd:Input.is_mouse_button_pressed
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_mouse_button_pressed, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ button int64 }{int64(button)})
+	r_args := struct{ button int64 }{int64(button)}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_mouse_button_pressed, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsJoyButtonPressed(device int64, button JoyButton) bool { //gd:Input.is_joy_button_pressed
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_joy_button_pressed, gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		device int64
 		button int64
-	}{device, int64(button)})
+	}{device, int64(button)}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_joy_button_pressed, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsActionPressed(action String.Name, exact_match bool) bool { //gd:Input.is_action_pressed
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_action_pressed, gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8), &struct {
-		action      gdextension.StringName
+	r_args := struct {
+		action      gdunsafe.StringName
 		exact_match bool
-	}{pointers.Get(gd.InternalStringName(action)), exact_match})
+	}{pointers.Get(gd.InternalStringName(action)), exact_match}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_action_pressed, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(action)
 	var ret = r_ret
 	return ret
 }
 func (self class) IsActionJustPressed(action String.Name, exact_match bool) bool { //gd:Input.is_action_just_pressed
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_action_just_pressed, gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8), &struct {
-		action      gdextension.StringName
+	r_args := struct {
+		action      gdunsafe.StringName
 		exact_match bool
-	}{pointers.Get(gd.InternalStringName(action)), exact_match})
+	}{pointers.Get(gd.InternalStringName(action)), exact_match}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_action_just_pressed, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(action)
 	var ret = r_ret
 	return ret
 }
 func (self class) IsActionJustReleased(action String.Name, exact_match bool) bool { //gd:Input.is_action_just_released
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_action_just_released, gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8), &struct {
-		action      gdextension.StringName
+	r_args := struct {
+		action      gdunsafe.StringName
 		exact_match bool
-	}{pointers.Get(gd.InternalStringName(action)), exact_match})
+	}{pointers.Get(gd.InternalStringName(action)), exact_match}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_action_just_released, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(action)
 	var ret = r_ret
 	return ret
 }
 func (self class) IsActionJustPressedByEvent(action String.Name, event [1]gdclass.InputEvent, exact_match bool) bool { //gd:Input.is_action_just_pressed_by_event
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_action_just_pressed_by_event, gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeBool<<12), &struct {
-		action      gdextension.StringName
-		event       gdextension.Object
+	r_args := struct {
+		action      gdunsafe.StringName
+		event       gdunsafe.Object
 		exact_match bool
-	}{pointers.Get(gd.InternalStringName(action)), gdextension.Object(gdreference.GetObject(gdclass.GetInputEvent(event[0])[0])), exact_match})
+	}{pointers.Get(gd.InternalStringName(action)), gdreference.GetObject(gdclass.GetInputEvent(event[0])[0]), exact_match}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_action_just_pressed_by_event, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(action)
 	runtime.KeepAlive(event[0].Anchor())
 	var ret = r_ret
@@ -1431,11 +1444,12 @@ func (self class) IsActionJustPressedByEvent(action String.Name, event [1]gdclas
 }
 func (self class) IsActionJustReleasedByEvent(action String.Name, event [1]gdclass.InputEvent, exact_match bool) bool { //gd:Input.is_action_just_released_by_event
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_action_just_released_by_event, gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeBool<<12), &struct {
-		action      gdextension.StringName
-		event       gdextension.Object
+	r_args := struct {
+		action      gdunsafe.StringName
+		event       gdunsafe.Object
 		exact_match bool
-	}{pointers.Get(gd.InternalStringName(action)), gdextension.Object(gdreference.GetObject(gdclass.GetInputEvent(event[0])[0])), exact_match})
+	}{pointers.Get(gd.InternalStringName(action)), gdreference.GetObject(gdclass.GetInputEvent(event[0])[0]), exact_match}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_action_just_released_by_event, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(action)
 	runtime.KeepAlive(event[0].Anchor())
 	var ret = r_ret
@@ -1443,30 +1457,33 @@ func (self class) IsActionJustReleasedByEvent(action String.Name, event [1]gdcla
 }
 func (self class) GetActionStrength(action String.Name, exact_match bool) float64 { //gd:Input.get_action_strength
 	once.Do(singleton)
-	var r_ret = noescape.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.get_action_strength, gdextension.SizeFloat|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8), &struct {
-		action      gdextension.StringName
+	r_args := struct {
+		action      gdunsafe.StringName
 		exact_match bool
-	}{pointers.Get(gd.InternalStringName(action)), exact_match})
+	}{pointers.Get(gd.InternalStringName(action)), exact_match}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.get_action_strength, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(action)
 	var ret = r_ret
 	return ret
 }
 func (self class) GetActionRawStrength(action String.Name, exact_match bool) float64 { //gd:Input.get_action_raw_strength
 	once.Do(singleton)
-	var r_ret = noescape.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.get_action_raw_strength, gdextension.SizeFloat|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8), &struct {
-		action      gdextension.StringName
+	r_args := struct {
+		action      gdunsafe.StringName
 		exact_match bool
-	}{pointers.Get(gd.InternalStringName(action)), exact_match})
+	}{pointers.Get(gd.InternalStringName(action)), exact_match}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.get_action_raw_strength, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(action)
 	var ret = r_ret
 	return ret
 }
 func (self class) GetAxis(negative_action String.Name, positive_action String.Name) float64 { //gd:Input.get_axis
 	once.Do(singleton)
-	var r_ret = noescape.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.get_axis, gdextension.SizeFloat|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8), &struct {
-		negative_action gdextension.StringName
-		positive_action gdextension.StringName
-	}{pointers.Get(gd.InternalStringName(negative_action)), pointers.Get(gd.InternalStringName(positive_action))})
+	r_args := struct {
+		negative_action gdunsafe.StringName
+		positive_action gdunsafe.StringName
+	}{pointers.Get(gd.InternalStringName(negative_action)), pointers.Get(gd.InternalStringName(positive_action))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.get_axis, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(negative_action)
 	runtime.KeepAlive(positive_action)
 	var ret = r_ret
@@ -1474,13 +1491,14 @@ func (self class) GetAxis(negative_action String.Name, positive_action String.Na
 }
 func (self class) GetVector(negative_x String.Name, positive_x String.Name, negative_y String.Name, positive_y String.Name, deadzone float64) Vector2.XY { //gd:Input.get_vector
 	once.Do(singleton)
-	var r_ret = noescape.Call[Vector2.XY](gdreference.GetObject(self.AsObject()[0]), methods.get_vector, gdextension.SizeVector2|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeStringName<<12)|(gdextension.SizeStringName<<16)|(gdextension.SizeFloat<<20), &struct {
-		negative_x gdextension.StringName
-		positive_x gdextension.StringName
-		negative_y gdextension.StringName
-		positive_y gdextension.StringName
+	r_args := struct {
+		negative_x gdunsafe.StringName
+		positive_x gdunsafe.StringName
+		negative_y gdunsafe.StringName
+		positive_y gdunsafe.StringName
 		deadzone   float64
-	}{pointers.Get(gd.InternalStringName(negative_x)), pointers.Get(gd.InternalStringName(positive_x)), pointers.Get(gd.InternalStringName(negative_y)), pointers.Get(gd.InternalStringName(positive_y)), deadzone})
+	}{pointers.Get(gd.InternalStringName(negative_x)), pointers.Get(gd.InternalStringName(positive_x)), pointers.Get(gd.InternalStringName(negative_y)), pointers.Get(gd.InternalStringName(positive_y)), deadzone}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2.XY](methods.get_vector, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)|(gdunsafe.ShapeStringName<<12)|(gdunsafe.ShapeStringName<<16)|(gdunsafe.ShapeFloat<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(negative_x)
 	runtime.KeepAlive(positive_x)
 	runtime.KeepAlive(negative_y)
@@ -1490,359 +1508,421 @@ func (self class) GetVector(negative_x String.Name, positive_x String.Name, nega
 }
 func (self class) AddJoyMapping(mapping String.Readable, update_existing bool) { //gd:Input.add_joy_mapping
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.add_joy_mapping, 0|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8), &struct {
-		mapping         gdextension.String
+	r_args := struct {
+		mapping         gdunsafe.String
 		update_existing bool
-	}{pointers.Get(gd.InternalString(mapping)), update_existing})
+	}{pointers.Get(gd.InternalString(mapping)), update_existing}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.add_joy_mapping, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(mapping)
 }
 func (self class) RemoveJoyMapping(guid String.Readable) { //gd:Input.remove_joy_mapping
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.remove_joy_mapping, 0|(gdextension.SizeString<<4), &struct{ guid gdextension.String }{pointers.Get(gd.InternalString(guid))})
+	r_args := struct{ guid gdunsafe.String }{pointers.Get(gd.InternalString(guid))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.remove_joy_mapping, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(guid)
 }
 func (self class) IsJoyKnown(device int64) bool { //gd:Input.is_joy_known
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_joy_known, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ device int64 }{device})
+	r_args := struct{ device int64 }{device}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_joy_known, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetJoyAxis(device int64, axis JoyAxis) float64 { //gd:Input.get_joy_axis
 	once.Do(singleton)
-	var r_ret = noescape.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.get_joy_axis, gdextension.SizeFloat|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		device int64
 		axis   int64
-	}{device, int64(axis)})
+	}{device, int64(axis)}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.get_joy_axis, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetJoyName(device int64) String.Readable { //gd:Input.get_joy_name
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.get_joy_name, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ device int64 }{device})
+	r_args := struct{ device int64 }{device}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.get_joy_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetJoyGuid(device int64) String.Readable { //gd:Input.get_joy_guid
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.get_joy_guid, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ device int64 }{device})
+	r_args := struct{ device int64 }{device}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.get_joy_guid, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetJoyInfo(device int64) Dictionary.Any { //gd:Input.get_joy_info
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Dictionary](gdreference.GetObject(self.AsObject()[0]), methods.get_joy_info, gdextension.SizeDictionary|(gdextension.SizeInt<<4), &struct{ device int64 }{device})
+	r_args := struct{ device int64 }{device}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Dictionary](methods.get_joy_info, gdunsafe.Shape(gdunsafe.ShapeDictionary|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) ShouldIgnoreDevice(vendor_id int64, product_id int64) bool { //gd:Input.should_ignore_device
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.should_ignore_device, gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		vendor_id  int64
 		product_id int64
-	}{vendor_id, product_id})
+	}{vendor_id, product_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.should_ignore_device, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetConnectedJoypads() Array.Contains[int64] { //gd:Input.get_connected_joypads
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Array](gdreference.GetObject(self.AsObject()[0]), methods.get_connected_joypads, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Array](methods.get_connected_joypads, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[int64](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetJoyVibrationStrength(device int64) Vector2.XY { //gd:Input.get_joy_vibration_strength
 	once.Do(singleton)
-	var r_ret = noescape.Call[Vector2.XY](gdreference.GetObject(self.AsObject()[0]), methods.get_joy_vibration_strength, gdextension.SizeVector2|(gdextension.SizeInt<<4), &struct{ device int64 }{device})
+	r_args := struct{ device int64 }{device}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2.XY](methods.get_joy_vibration_strength, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetJoyVibrationDuration(device int64) float64 { //gd:Input.get_joy_vibration_duration
 	once.Do(singleton)
-	var r_ret = noescape.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.get_joy_vibration_duration, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ device int64 }{device})
+	r_args := struct{ device int64 }{device}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.get_joy_vibration_duration, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetJoyVibrationRemainingDuration(device int64) float64 { //gd:Input.get_joy_vibration_remaining_duration
 	once.Do(singleton)
-	var r_ret = noescape.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.get_joy_vibration_remaining_duration, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ device int64 }{device})
+	r_args := struct{ device int64 }{device}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.get_joy_vibration_remaining_duration, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsJoyVibrating(device int64) bool { //gd:Input.is_joy_vibrating
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_joy_vibrating, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ device int64 }{device})
+	r_args := struct{ device int64 }{device}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_joy_vibrating, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) HasJoyVibration(device int64) bool { //gd:Input.has_joy_vibration
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.has_joy_vibration, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ device int64 }{device})
+	r_args := struct{ device int64 }{device}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.has_joy_vibration, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) StartJoyVibration(device int64, weak_magnitude float64, strong_magnitude float64, duration float64) { //gd:Input.start_joy_vibration
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.start_joy_vibration, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeFloat<<16), &struct {
+	r_args := struct {
 		device           int64
 		weak_magnitude   float64
 		strong_magnitude float64
 		duration         float64
-	}{device, weak_magnitude, strong_magnitude, duration})
+	}{device, weak_magnitude, strong_magnitude, duration}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.start_joy_vibration, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeFloat<<16)), unsafe.Pointer(&r_args))
 }
 func (self class) StopJoyVibration(device int64) { //gd:Input.stop_joy_vibration
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.stop_joy_vibration, 0|(gdextension.SizeInt<<4), &struct{ device int64 }{device})
+	r_args := struct{ device int64 }{device}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.stop_joy_vibration, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) VibrateHandheld(duration_ms int64, amplitude float64) { //gd:Input.vibrate_handheld
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.vibrate_handheld, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		duration_ms int64
 		amplitude   float64
-	}{duration_ms, amplitude})
+	}{duration_ms, amplitude}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.vibrate_handheld, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) SetIgnoreJoypadOnUnfocusedApplication(enable bool) { //gd:Input.set_ignore_joypad_on_unfocused_application
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_ignore_joypad_on_unfocused_application, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_ignore_joypad_on_unfocused_application, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) IsIgnoringJoypadOnUnfocusedApplication() bool { //gd:Input.is_ignoring_joypad_on_unfocused_application
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_ignoring_joypad_on_unfocused_application, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_ignoring_joypad_on_unfocused_application, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetGravity() Vector3.XYZ { //gd:Input.get_gravity
 	once.Do(singleton)
-	var r_ret = jumponly.Call[Vector3.XYZ](gdreference.GetObject(self.AsObject()[0]), methods.get_gravity, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3.XYZ](gdreference.GetObject(self.AsObject()[0]), methods.get_gravity, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetAccelerometer() Vector3.XYZ { //gd:Input.get_accelerometer
 	once.Do(singleton)
-	var r_ret = jumponly.Call[Vector3.XYZ](gdreference.GetObject(self.AsObject()[0]), methods.get_accelerometer, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3.XYZ](gdreference.GetObject(self.AsObject()[0]), methods.get_accelerometer, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetMagnetometer() Vector3.XYZ { //gd:Input.get_magnetometer
 	once.Do(singleton)
-	var r_ret = jumponly.Call[Vector3.XYZ](gdreference.GetObject(self.AsObject()[0]), methods.get_magnetometer, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3.XYZ](gdreference.GetObject(self.AsObject()[0]), methods.get_magnetometer, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetGyroscope() Vector3.XYZ { //gd:Input.get_gyroscope
 	once.Do(singleton)
-	var r_ret = jumponly.Call[Vector3.XYZ](gdreference.GetObject(self.AsObject()[0]), methods.get_gyroscope, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3.XYZ](gdreference.GetObject(self.AsObject()[0]), methods.get_gyroscope, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetJoyAccelerometer(device int64) Vector3.XYZ { //gd:Input.get_joy_accelerometer
 	once.Do(singleton)
-	var r_ret = noescape.Call[Vector3.XYZ](gdreference.GetObject(self.AsObject()[0]), methods.get_joy_accelerometer, gdextension.SizeVector3|(gdextension.SizeInt<<4), &struct{ device int64 }{device})
+	r_args := struct{ device int64 }{device}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector3.XYZ](methods.get_joy_accelerometer, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetJoyGravity(device int64) Vector3.XYZ { //gd:Input.get_joy_gravity
 	once.Do(singleton)
-	var r_ret = noescape.Call[Vector3.XYZ](gdreference.GetObject(self.AsObject()[0]), methods.get_joy_gravity, gdextension.SizeVector3|(gdextension.SizeInt<<4), &struct{ device int64 }{device})
+	r_args := struct{ device int64 }{device}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector3.XYZ](methods.get_joy_gravity, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetJoyGyroscope(device int64) Vector3.XYZ { //gd:Input.get_joy_gyroscope
 	once.Do(singleton)
-	var r_ret = noescape.Call[Vector3.XYZ](gdreference.GetObject(self.AsObject()[0]), methods.get_joy_gyroscope, gdextension.SizeVector3|(gdextension.SizeInt<<4), &struct{ device int64 }{device})
+	r_args := struct{ device int64 }{device}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector3.XYZ](methods.get_joy_gyroscope, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetJoyMotionSensorsRate(device int64) float64 { //gd:Input.get_joy_motion_sensors_rate
 	once.Do(singleton)
-	var r_ret = noescape.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.get_joy_motion_sensors_rate, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ device int64 }{device})
+	r_args := struct{ device int64 }{device}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.get_joy_motion_sensors_rate, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsJoyMotionSensorsEnabled(device int64) bool { //gd:Input.is_joy_motion_sensors_enabled
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_joy_motion_sensors_enabled, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ device int64 }{device})
+	r_args := struct{ device int64 }{device}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_joy_motion_sensors_enabled, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SetJoyMotionSensorsEnabled(device int64, enable bool) { //gd:Input.set_joy_motion_sensors_enabled
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_joy_motion_sensors_enabled, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		device int64
 		enable bool
-	}{device, enable})
+	}{device, enable}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_joy_motion_sensors_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) HasJoyMotionSensors(device int64) bool { //gd:Input.has_joy_motion_sensors
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.has_joy_motion_sensors, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ device int64 }{device})
+	r_args := struct{ device int64 }{device}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.has_joy_motion_sensors, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) StartJoyMotionSensorsCalibration(device int64) { //gd:Input.start_joy_motion_sensors_calibration
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.start_joy_motion_sensors_calibration, 0|(gdextension.SizeInt<<4), &struct{ device int64 }{device})
+	r_args := struct{ device int64 }{device}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.start_joy_motion_sensors_calibration, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) StopJoyMotionSensorsCalibration(device int64) { //gd:Input.stop_joy_motion_sensors_calibration
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.stop_joy_motion_sensors_calibration, 0|(gdextension.SizeInt<<4), &struct{ device int64 }{device})
+	r_args := struct{ device int64 }{device}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.stop_joy_motion_sensors_calibration, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) ClearJoyMotionSensorsCalibration(device int64) { //gd:Input.clear_joy_motion_sensors_calibration
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.clear_joy_motion_sensors_calibration, 0|(gdextension.SizeInt<<4), &struct{ device int64 }{device})
+	r_args := struct{ device int64 }{device}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.clear_joy_motion_sensors_calibration, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) GetJoyMotionSensorsCalibration(device int64) Dictionary.Any { //gd:Input.get_joy_motion_sensors_calibration
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Dictionary](gdreference.GetObject(self.AsObject()[0]), methods.get_joy_motion_sensors_calibration, gdextension.SizeDictionary|(gdextension.SizeInt<<4), &struct{ device int64 }{device})
+	r_args := struct{ device int64 }{device}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Dictionary](methods.get_joy_motion_sensors_calibration, gdunsafe.Shape(gdunsafe.ShapeDictionary|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) SetJoyMotionSensorsCalibration(device int64, calibration_info Dictionary.Any) { //gd:Input.set_joy_motion_sensors_calibration
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_joy_motion_sensors_calibration, 0|(gdextension.SizeInt<<4)|(gdextension.SizeDictionary<<8), &struct {
+	r_args := struct {
 		device           int64
-		calibration_info gdextension.Dictionary
-	}{device, pointers.Get(gd.InternalDictionary(calibration_info))})
+		calibration_info gdunsafe.Dictionary
+	}{device, pointers.Get(gd.InternalDictionary(calibration_info))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_joy_motion_sensors_calibration, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeDictionary<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(calibration_info)
 }
 func (self class) IsJoyMotionSensorsCalibrated(device int64) bool { //gd:Input.is_joy_motion_sensors_calibrated
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_joy_motion_sensors_calibrated, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ device int64 }{device})
+	r_args := struct{ device int64 }{device}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_joy_motion_sensors_calibrated, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsJoyMotionSensorsCalibrating(device int64) bool { //gd:Input.is_joy_motion_sensors_calibrating
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_joy_motion_sensors_calibrating, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ device int64 }{device})
+	r_args := struct{ device int64 }{device}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_joy_motion_sensors_calibrating, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SetGravity(value Vector3.XYZ) { //gd:Input.set_gravity
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_gravity, 0|(gdextension.SizeVector3<<4), &struct{ value Vector3.XYZ }{value})
+	r_args := struct{ value Vector3.XYZ }{value}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_gravity, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) SetAccelerometer(value Vector3.XYZ) { //gd:Input.set_accelerometer
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_accelerometer, 0|(gdextension.SizeVector3<<4), &struct{ value Vector3.XYZ }{value})
+	r_args := struct{ value Vector3.XYZ }{value}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_accelerometer, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) SetMagnetometer(value Vector3.XYZ) { //gd:Input.set_magnetometer
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_magnetometer, 0|(gdextension.SizeVector3<<4), &struct{ value Vector3.XYZ }{value})
+	r_args := struct{ value Vector3.XYZ }{value}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_magnetometer, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) SetGyroscope(value Vector3.XYZ) { //gd:Input.set_gyroscope
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_gyroscope, 0|(gdextension.SizeVector3<<4), &struct{ value Vector3.XYZ }{value})
+	r_args := struct{ value Vector3.XYZ }{value}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_gyroscope, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) SetJoyLight(device int64, color Color.RGBA) { //gd:Input.set_joy_light
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_joy_light, 0|(gdextension.SizeInt<<4)|(gdextension.SizeColor<<8), &struct {
+	r_args := struct {
 		device int64
 		color  Color.RGBA
-	}{device, color})
+	}{device, color}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_joy_light, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) HasJoyLight(device int64) bool { //gd:Input.has_joy_light
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.has_joy_light, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ device int64 }{device})
+	r_args := struct{ device int64 }{device}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.has_joy_light, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLastMouseVelocity() Vector2.XY { //gd:Input.get_last_mouse_velocity
 	once.Do(singleton)
-	var r_ret = noescape.Call[Vector2.XY](gdreference.GetObject(self.AsObject()[0]), methods.get_last_mouse_velocity, gdextension.SizeVector2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2.XY](methods.get_last_mouse_velocity, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLastMouseScreenVelocity() Vector2.XY { //gd:Input.get_last_mouse_screen_velocity
 	once.Do(singleton)
-	var r_ret = noescape.Call[Vector2.XY](gdreference.GetObject(self.AsObject()[0]), methods.get_last_mouse_screen_velocity, gdextension.SizeVector2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2.XY](methods.get_last_mouse_screen_velocity, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetMouseButtonMask() MouseButtonMask { //gd:Input.get_mouse_button_mask
 	once.Do(singleton)
-	var r_ret = jumponly.Call[MouseButtonMask](gdreference.GetObject(self.AsObject()[0]), methods.get_mouse_button_mask, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[MouseButtonMask](jumponly.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.get_mouse_button_mask, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMouseMode(mode MouseModeValue) { //gd:Input.set_mouse_mode
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_mouse_mode, 0|(gdextension.SizeInt<<4), &struct{ mode MouseModeValue }{mode})
+	r_args := struct{ mode MouseModeValue }{mode}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_mouse_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) GetMouseMode() MouseModeValue { //gd:Input.get_mouse_mode
 	once.Do(singleton)
-	var r_ret = noescape.Call[MouseModeValue](gdreference.GetObject(self.AsObject()[0]), methods.get_mouse_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[MouseModeValue](gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_mouse_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
 func (self class) WarpMouse(position Vector2.XY) { //gd:Input.warp_mouse
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.warp_mouse, 0|(gdextension.SizeVector2<<4), &struct{ position Vector2.XY }{position})
+	r_args := struct{ position Vector2.XY }{position}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.warp_mouse, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) ActionPress(action String.Name, strength float64) { //gd:Input.action_press
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.action_press, 0|(gdextension.SizeStringName<<4)|(gdextension.SizeFloat<<8), &struct {
-		action   gdextension.StringName
+	r_args := struct {
+		action   gdunsafe.StringName
 		strength float64
-	}{pointers.Get(gd.InternalStringName(action)), strength})
+	}{pointers.Get(gd.InternalStringName(action)), strength}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.action_press, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(action)
 }
 func (self class) ActionRelease(action String.Name) { //gd:Input.action_release
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.action_release, 0|(gdextension.SizeStringName<<4), &struct{ action gdextension.StringName }{pointers.Get(gd.InternalStringName(action))})
+	r_args := struct{ action gdunsafe.StringName }{pointers.Get(gd.InternalStringName(action))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.action_release, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(action)
 }
 func (self class) SetDefaultCursorShape(shape CursorShape) { //gd:Input.set_default_cursor_shape
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_default_cursor_shape, 0|(gdextension.SizeInt<<4), &struct{ shape CursorShape }{shape})
+	r_args := struct{ shape CursorShape }{shape}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_default_cursor_shape, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) GetCurrentCursorShape() CursorShape { //gd:Input.get_current_cursor_shape
 	once.Do(singleton)
-	var r_ret = noescape.Call[CursorShape](gdreference.GetObject(self.AsObject()[0]), methods.get_current_cursor_shape, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[CursorShape](gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_current_cursor_shape, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCustomMouseCursor(image [1]gdclass.Resource, shape CursorShape, hotspot Vector2.XY) { //gd:Input.set_custom_mouse_cursor
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_custom_mouse_cursor, 0|(gdextension.SizeObject<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVector2<<12), &struct {
-		image   gdextension.Object
+	r_args := struct {
+		image   gdunsafe.Object
 		shape   CursorShape
 		hotspot Vector2.XY
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetResource(image[0])[0])), shape, hotspot})
+	}{gdreference.GetObject(gdclass.GetResource(image[0])[0]), shape, hotspot}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_custom_mouse_cursor, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeVector2<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(image[0].Anchor())
 }
 func (self class) ParseInputEvent(event [1]gdclass.InputEvent) { //gd:Input.parse_input_event
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.parse_input_event, 0|(gdextension.SizeObject<<4), &struct{ event gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetInputEvent(event[0])[0]))})
+	r_args := struct{ event gdunsafe.Object }{gdreference.GetObject(gdclass.GetInputEvent(event[0])[0])}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.parse_input_event, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(event[0].Anchor())
 }
 func (self class) SetUseAccumulatedInput(enable bool) { //gd:Input.set_use_accumulated_input
 	once.Do(singleton)
-	jumponly.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_use_accumulated_input, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	jumponly.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_use_accumulated_input, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) IsUsingAccumulatedInput() bool { //gd:Input.is_using_accumulated_input
 	once.Do(singleton)
-	var r_ret = jumponly.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_using_accumulated_input, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_using_accumulated_input, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) FlushBufferedEvents() { //gd:Input.flush_buffered_events
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.flush_buffered_events, 0, &struct{}{})
+	r_args := struct{}{}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.flush_buffered_events, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) SetEmulateMouseFromTouch(enable bool) { //gd:Input.set_emulate_mouse_from_touch
 	once.Do(singleton)
-	jumponly.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_emulate_mouse_from_touch, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	jumponly.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_emulate_mouse_from_touch, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) IsEmulatingMouseFromTouch() bool { //gd:Input.is_emulating_mouse_from_touch
 	once.Do(singleton)
-	var r_ret = jumponly.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_emulating_mouse_from_touch, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_emulating_mouse_from_touch, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEmulateTouchFromMouse(enable bool) { //gd:Input.set_emulate_touch_from_mouse
 	once.Do(singleton)
-	jumponly.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_emulate_touch_from_mouse, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	jumponly.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_emulate_touch_from_mouse, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) IsEmulatingTouchFromMouse() bool { //gd:Input.is_emulating_touch_from_mouse
 	once.Do(singleton)
-	var r_ret = jumponly.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_emulating_touch_from_mouse, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_emulating_touch_from_mouse, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }

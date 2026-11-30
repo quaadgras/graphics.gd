@@ -64,9 +64,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -107,7 +108,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -117,7 +120,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -150,47 +153,47 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.WebSocketPeer
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	connect_to_url                       gdextension.MethodForClass `hash:"1966198364"`
-	accept_stream                        gdextension.MethodForClass `hash:"255125695"`
-	send                                 gdextension.MethodForClass `hash:"2780360567"`
-	send_text                            gdextension.MethodForClass `hash:"166001499"`
-	was_string_packet                    gdextension.MethodForClass `hash:"36873697"`
-	poll                                 gdextension.MethodForClass `hash:"3218959716"`
-	close                                gdextension.MethodForClass `hash:"1047156615"`
-	get_connected_host                   gdextension.MethodForClass `hash:"201670096"`
-	get_connected_port                   gdextension.MethodForClass `hash:"3905245786"`
-	get_selected_protocol                gdextension.MethodForClass `hash:"201670096"`
-	get_requested_url                    gdextension.MethodForClass `hash:"201670096"`
-	set_no_delay                         gdextension.MethodForClass `hash:"2586408642"`
-	get_current_outbound_buffered_amount gdextension.MethodForClass `hash:"3905245786"`
-	get_ready_state                      gdextension.MethodForClass `hash:"346482985"`
-	get_close_code                       gdextension.MethodForClass `hash:"3905245786"`
-	get_close_reason                     gdextension.MethodForClass `hash:"201670096"`
-	get_supported_protocols              gdextension.MethodForClass `hash:"1139954409"`
-	set_supported_protocols              gdextension.MethodForClass `hash:"4015028928"`
-	get_handshake_headers                gdextension.MethodForClass `hash:"1139954409"`
-	set_handshake_headers                gdextension.MethodForClass `hash:"4015028928"`
-	get_inbound_buffer_size              gdextension.MethodForClass `hash:"3905245786"`
-	set_inbound_buffer_size              gdextension.MethodForClass `hash:"1286410249"`
-	get_outbound_buffer_size             gdextension.MethodForClass `hash:"3905245786"`
-	set_outbound_buffer_size             gdextension.MethodForClass `hash:"1286410249"`
-	set_max_queued_packets               gdextension.MethodForClass `hash:"1286410249"`
-	get_max_queued_packets               gdextension.MethodForClass `hash:"3905245786"`
-	set_heartbeat_interval               gdextension.MethodForClass `hash:"373806689"`
-	get_heartbeat_interval               gdextension.MethodForClass `hash:"1740695150"`
+	connect_to_url                       gdunsafe.Method `hash:"1966198364"`
+	accept_stream                        gdunsafe.Method `hash:"255125695"`
+	send                                 gdunsafe.Method `hash:"2780360567"`
+	send_text                            gdunsafe.Method `hash:"166001499"`
+	was_string_packet                    gdunsafe.Method `hash:"36873697"`
+	poll                                 gdunsafe.Method `hash:"3218959716"`
+	close                                gdunsafe.Method `hash:"1047156615"`
+	get_connected_host                   gdunsafe.Method `hash:"201670096"`
+	get_connected_port                   gdunsafe.Method `hash:"3905245786"`
+	get_selected_protocol                gdunsafe.Method `hash:"201670096"`
+	get_requested_url                    gdunsafe.Method `hash:"201670096"`
+	set_no_delay                         gdunsafe.Method `hash:"2586408642"`
+	get_current_outbound_buffered_amount gdunsafe.Method `hash:"3905245786"`
+	get_ready_state                      gdunsafe.Method `hash:"346482985"`
+	get_close_code                       gdunsafe.Method `hash:"3905245786"`
+	get_close_reason                     gdunsafe.Method `hash:"201670096"`
+	get_supported_protocols              gdunsafe.Method `hash:"1139954409"`
+	set_supported_protocols              gdunsafe.Method `hash:"4015028928"`
+	get_handshake_headers                gdunsafe.Method `hash:"1139954409"`
+	set_handshake_headers                gdunsafe.Method `hash:"4015028928"`
+	get_inbound_buffer_size              gdunsafe.Method `hash:"3905245786"`
+	set_inbound_buffer_size              gdunsafe.Method `hash:"1286410249"`
+	get_outbound_buffer_size             gdunsafe.Method `hash:"3905245786"`
+	set_outbound_buffer_size             gdunsafe.Method `hash:"1286410249"`
+	set_max_queued_packets               gdunsafe.Method `hash:"1286410249"`
+	get_max_queued_packets               gdunsafe.Method `hash:"3905245786"`
+	set_heartbeat_interval               gdunsafe.Method `hash:"373806689"`
+	get_heartbeat_interval               gdunsafe.Method `hash:"1740695150"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("WebSocketPeer")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("WebSocketPeer")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -419,14 +422,14 @@ type class [1]gdclass.WebSocketPeer
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewWebSocketPeer(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewWebSocketPeer(obj[0])
 		return true
 	}
@@ -442,15 +445,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetWebSocketPeer(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.WebSocketPeer{gdclass.NewWebSocketPeer(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.WebSocketPeer{gdclass.NewWebSocketPeer(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -538,10 +541,11 @@ func (self Instance) SetHeartbeatInterval(value Float.X) Instance { //gd:WebSock
 }
 
 func (self class) ConnectToUrl(url String.Readable, tls_client_options [1]gdclass.TLSOptions) Error.Code { //gd:WebSocketPeer.connect_to_url
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.connect_to_url, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8), &struct {
-		url                gdextension.String
-		tls_client_options gdextension.Object
-	}{pointers.Get(gd.InternalString(url)), gdextension.Object(gdreference.GetObject(gdclass.GetTLSOptions(tls_client_options[0])[0]))})
+	r_args := struct {
+		url                gdunsafe.String
+		tls_client_options gdunsafe.Object
+	}{pointers.Get(gd.InternalString(url)), gdreference.GetObject(gdclass.GetTLSOptions(tls_client_options[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.connect_to_url, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(url)
 	runtime.KeepAlive(tls_client_options[0].Anchor())
@@ -549,161 +553,188 @@ func (self class) ConnectToUrl(url String.Readable, tls_client_options [1]gdclas
 	return ret
 }
 func (self class) AcceptStream(stream [1]gdclass.StreamPeer) Error.Code { //gd:WebSocketPeer.accept_stream
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.accept_stream, gdextension.SizeInt|(gdextension.SizeObject<<4), &struct{ stream gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetStreamPeer(stream[0])[0]))})
+	r_args := struct{ stream gdunsafe.Object }{gdreference.GetObject(gdclass.GetStreamPeer(stream[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.accept_stream, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(stream[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) Send(message Packed.Bytes, write_mode WriteMode) Error.Code { //gd:WebSocketPeer.send
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.send, gdextension.SizeInt|(gdextension.SizePackedArray<<4)|(gdextension.SizeInt<<8), &struct {
-		message    gdextension.PackedArray[byte]
+	r_args := struct {
+		message    gdunsafe.PackedArray[byte]
 		write_mode WriteMode
-	}{pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](message.Array))), write_mode})
+	}{pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](message.Array))), write_mode}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.send, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(message)
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) SendText(message String.Readable) Error.Code { //gd:WebSocketPeer.send_text
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.send_text, gdextension.SizeInt|(gdextension.SizeString<<4), &struct{ message gdextension.String }{pointers.Get(gd.InternalString(message))})
+	r_args := struct{ message gdunsafe.String }{pointers.Get(gd.InternalString(message))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.send_text, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(message)
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) WasStringPacket() bool { //gd:WebSocketPeer.was_string_packet
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.was_string_packet, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.was_string_packet, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Poll() { //gd:WebSocketPeer.poll
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.poll, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.poll, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Close(code int64, reason String.Readable) { //gd:WebSocketPeer.close
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.close, 0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		code   int64
-		reason gdextension.String
-	}{code, pointers.Get(gd.InternalString(reason))})
+		reason gdunsafe.String
+	}{code, pointers.Get(gd.InternalString(reason))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.close, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(reason)
 }
 func (self class) GetConnectedHost() String.Readable { //gd:WebSocketPeer.get_connected_host
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_connected_host, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_connected_host, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetConnectedPort() int64 { //gd:WebSocketPeer.get_connected_port
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_connected_port, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_connected_port, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSelectedProtocol() String.Readable { //gd:WebSocketPeer.get_selected_protocol
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_selected_protocol, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_selected_protocol, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetRequestedUrl() String.Readable { //gd:WebSocketPeer.get_requested_url
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_requested_url, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_requested_url, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetNoDelay(enabled bool) { //gd:WebSocketPeer.set_no_delay
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_no_delay, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_no_delay, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCurrentOutboundBufferedAmount() int64 { //gd:WebSocketPeer.get_current_outbound_buffered_amount
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_current_outbound_buffered_amount, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_current_outbound_buffered_amount, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetReadyState() State { //gd:WebSocketPeer.get_ready_state
-	var r_ret = noescape.Call[State](gd.ObjectChecked(self.AsObject()), methods.get_ready_state, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[State](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_ready_state, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCloseCode() int64 { //gd:WebSocketPeer.get_close_code
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_close_code, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_close_code, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCloseReason() String.Readable { //gd:WebSocketPeer.get_close_reason
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_close_reason, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_close_reason, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetSupportedProtocols() Packed.Strings { //gd:WebSocketPeer.get_supported_protocols
-	var r_ret = jumponly.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_supported_protocols, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_supported_protocols, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) SetSupportedProtocols(protocols Packed.Strings) { //gd:WebSocketPeer.set_supported_protocols
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_supported_protocols, 0|(gdextension.SizePackedArray<<4), &struct {
-		protocols gdextension.PackedArray[gdextension.String]
-	}{pointers.Get(gd.InternalPackedStrings(protocols))})
+	r_args := struct {
+		protocols gdunsafe.PackedArray[gdunsafe.String]
+	}{pointers.Get(gd.InternalPackedStrings(protocols))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_supported_protocols, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(protocols)
 }
 func (self class) GetHandshakeHeaders() Packed.Strings { //gd:WebSocketPeer.get_handshake_headers
-	var r_ret = jumponly.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_handshake_headers, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_handshake_headers, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) SetHandshakeHeaders(protocols Packed.Strings) { //gd:WebSocketPeer.set_handshake_headers
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_handshake_headers, 0|(gdextension.SizePackedArray<<4), &struct {
-		protocols gdextension.PackedArray[gdextension.String]
-	}{pointers.Get(gd.InternalPackedStrings(protocols))})
+	r_args := struct {
+		protocols gdunsafe.PackedArray[gdunsafe.String]
+	}{pointers.Get(gd.InternalPackedStrings(protocols))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_handshake_headers, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(protocols)
 }
 func (self class) GetInboundBufferSize() int64 { //gd:WebSocketPeer.get_inbound_buffer_size
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_inbound_buffer_size, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_inbound_buffer_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetInboundBufferSize(buffer_size int64) { //gd:WebSocketPeer.set_inbound_buffer_size
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_inbound_buffer_size, 0|(gdextension.SizeInt<<4), &struct{ buffer_size int64 }{buffer_size})
+	r_args := struct{ buffer_size int64 }{buffer_size}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_inbound_buffer_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOutboundBufferSize() int64 { //gd:WebSocketPeer.get_outbound_buffer_size
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_outbound_buffer_size, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_outbound_buffer_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOutboundBufferSize(buffer_size int64) { //gd:WebSocketPeer.set_outbound_buffer_size
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_outbound_buffer_size, 0|(gdextension.SizeInt<<4), &struct{ buffer_size int64 }{buffer_size})
+	r_args := struct{ buffer_size int64 }{buffer_size}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_outbound_buffer_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetMaxQueuedPackets(buffer_size int64) { //gd:WebSocketPeer.set_max_queued_packets
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_max_queued_packets, 0|(gdextension.SizeInt<<4), &struct{ buffer_size int64 }{buffer_size})
+	r_args := struct{ buffer_size int64 }{buffer_size}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_max_queued_packets, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxQueuedPackets() int64 { //gd:WebSocketPeer.get_max_queued_packets
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_max_queued_packets, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_max_queued_packets, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHeartbeatInterval(interval float64) { //gd:WebSocketPeer.set_heartbeat_interval
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_heartbeat_interval, 0|(gdextension.SizeFloat<<4), &struct{ interval float64 }{interval})
+	r_args := struct{ interval float64 }{interval}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_heartbeat_interval, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHeartbeatInterval() float64 { //gd:WebSocketPeer.get_heartbeat_interval
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_heartbeat_interval, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_heartbeat_interval, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

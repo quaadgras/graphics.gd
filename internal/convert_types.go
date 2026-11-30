@@ -10,7 +10,8 @@ import (
 	"time"
 	"unsafe"
 
-	"graphics.gd/internal/gdextension"
+	gdunsafe "graphics.gd"
+
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 	VariantPkg "graphics.gd/variant"
@@ -28,7 +29,7 @@ func (variant Variant) ConvertTo(rtype reflect.Type) (reflect.Value, error) {
 }
 
 func convertVariantToDesiredGoType(value Variant, rtype reflect.Type) (reflect.Value, error) {
-	if value.Type() == gdextension.TypeNil {
+	if value.Type() == VariantPkg.TypeNil {
 		return reflect.Zero(rtype), nil
 	}
 	switch rtype {
@@ -45,10 +46,10 @@ func convertVariantToDesiredGoType(value Variant, rtype reflect.Type) (reflect.V
 	}
 	switch rtype.Kind() {
 	case reflect.Bool:
-		return reflect.ValueOf(gdextension.Host.Variants.Bool(pointers.Get(value))).Convert(rtype), nil
+		return reflect.ValueOf(pointers.Get(value).Bool()).Convert(rtype), nil
 	case reflect.Array:
 		if reflect.PointerTo(rtype).Implements(reflect.TypeFor[IsClassCastable]()) {
-			if value.Type() != gdextension.TypeObject {
+			if value.Type() != VariantPkg.TypeObject {
 				return reflect.Value{}, xray.New(fmt.Errorf("cannot convert %s to %s", value.Type(), rtype))
 			}
 			var result = reflect.New(rtype)
@@ -68,7 +69,7 @@ func convertVariantToDesiredGoType(value Variant, rtype reflect.Type) (reflect.V
 func VariantAs[T any](value Variant) T {
 	switch reflect.TypeFor[T]() {
 	case reflect.TypeFor[VariantPkg.Any]():
-		if value.Type() == gdextension.TypeNil {
+		if value.Type() == VariantPkg.TypeNil {
 			return any(VariantPkg.Nil).(T)
 		}
 		return any(VariantPkg.New(value.ConvenientInterface())).(T)
@@ -114,7 +115,7 @@ func ConvertToDesiredGoType(value any, rtype reflect.Type) (reflect.Value, error
 	if rtype == reflect.TypeFor[reflect.Type]() {
 		switch value := value.(type) {
 		case int64:
-			return reflect.ValueOf(ConvieniantGoTypeOf(gdextension.VariantType(value))), nil
+			return reflect.ValueOf(ConvieniantGoTypeOf(VariantPkg.Type(value))), nil
 		default:
 			return reflect.Value{}, xray.New(fmt.Errorf("cannot convert %T to %s", value, rtype))
 		}
@@ -135,15 +136,13 @@ func ConvertToDesiredGoType(value any, rtype reflect.Type) (reflect.Value, error
 			return reflect.ValueOf(value).Convert(rtype), nil
 		case gdreference.Object:
 			if rtype.Name() == "ID" {
-				var id gdextension.ObjectID
-				gdextension.Host.Objects.ID.Get(gdreference.GetObject(value), gdextension.CallReturns[gdextension.ObjectID](unsafe.Pointer(&id)))
+				id := gdunsafe.ObjectID(gdreference.GetObject(value).ID())
 				return reflect.ValueOf(id).Convert(rtype), nil
 			}
 			return reflect.Value{}, xray.New(fmt.Errorf("cannot convert %T to %s", value, rtype))
 		case IsClass:
 			if rtype.Name() == "ID" {
-				var id gdextension.ObjectID
-				gdextension.Host.Objects.ID.Get(gdreference.GetObject(value.AsObject()[0]), gdextension.CallReturns[gdextension.ObjectID](unsafe.Pointer(&id)))
+				id := gdunsafe.ObjectID(gdreference.GetObject(value.AsObject()[0]).ID())
 				return reflect.ValueOf(id).Convert(rtype), nil
 			}
 			return reflect.Value{}, xray.New(fmt.Errorf("cannot convert %T to %s", value, rtype))
@@ -151,8 +150,7 @@ func ConvertToDesiredGoType(value any, rtype reflect.Type) (reflect.Value, error
 			rvalue := reflect.ValueOf(value)
 			if rvalue.Kind() == reflect.Array && rvalue.Type().Implements(reflect.TypeFor[IsClass]()) {
 				if rtype.Name() == "ID" {
-					var id gdextension.ObjectID
-					gdextension.Host.Objects.ID.Get(gdreference.GetObject(rvalue.Interface().(IsClass).AsObject()[0]), gdextension.CallReturns[gdextension.ObjectID](unsafe.Pointer(&id)))
+					id := gdunsafe.ObjectID(gdreference.GetObject(rvalue.Interface().(IsClass).AsObject()[0]).ID())
 					return reflect.ValueOf(id).Convert(rtype), nil
 				}
 			}

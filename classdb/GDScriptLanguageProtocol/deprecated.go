@@ -6,9 +6,9 @@ package GDScriptLanguageProtocol
 
 import "runtime"
 import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/variant"
@@ -75,7 +75,8 @@ func NotifyClientOptions(method string, params any, client_id int) { //gd:GDScri
 // [GDScriptTextDocument]: https://pkg.go.dev/graphics.gd/classdb/GDScriptTextDocument
 func (self class) GetTextDocument() [1]gdclass.GDScriptTextDocument { //gd:GDScriptLanguageProtocol.get_text_document
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.get_text_document, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Object](methods.get_text_document, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	var ret = [1]gdclass.GDScriptTextDocument{gdclass.NewGDScriptTextDocument(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
@@ -83,7 +84,8 @@ func (self class) GetTextDocument() [1]gdclass.GDScriptTextDocument { //gd:GDScr
 // Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 func (self class) Initialize(params Dictionary.Any) variant.Any { //gd:GDScriptLanguageProtocol.initialize
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Variant](gdreference.GetObject(self.AsObject()[0]), methods.initialize, gdextension.SizeVariant|(gdextension.SizeDictionary<<4), &struct{ params gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(params))})
+	r_args := struct{ params gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Variant](methods.initialize, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(params)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
@@ -92,14 +94,16 @@ func (self class) Initialize(params Dictionary.Any) variant.Any { //gd:GDScriptL
 // Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 func (self class) Initialized(params variant.Any) { //gd:GDScriptLanguageProtocol.initialized
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.initialized, 0|(gdextension.SizeVariant<<4), &struct{ params gdextension.Variant }{gdextension.Variant(pointers.Get(gd.InternalVariant(params)))})
+	r_args := struct{ params gdunsafe.Variant }{pointers.Get(gd.InternalVariant(params))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.initialized, gdunsafe.Shape(0|(gdunsafe.ShapeVariant<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(params)
 }
 
 // Deprecated: Might result in unwanted side effects for connected clients.
 func (self class) OnClientConnected() Error.Code { //gd:GDScriptLanguageProtocol.on_client_connected
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.on_client_connected, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.on_client_connected, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = Error.Code(r_ret)
 	return ret
 }
@@ -107,17 +111,19 @@ func (self class) OnClientConnected() Error.Code { //gd:GDScriptLanguageProtocol
 // Deprecated: Might result in unwanted side effects for connected clients.
 func (self class) OnClientDisconnected(client_id int64) { //gd:GDScriptLanguageProtocol.on_client_disconnected
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.on_client_disconnected, 0|(gdextension.SizeInt<<4), &struct{ client_id int64 }{client_id})
+	r_args := struct{ client_id int64 }{client_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.on_client_disconnected, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 
 // Deprecated: Might result in unwanted side effects for connected clients.
 func (self class) NotifyClient(method String.Readable, params variant.Any, client_id int64) { //gd:GDScriptLanguageProtocol.notify_client
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.notify_client, 0|(gdextension.SizeString<<4)|(gdextension.SizeVariant<<8)|(gdextension.SizeInt<<12), &struct {
-		method    gdextension.String
-		params    gdextension.Variant
+	r_args := struct {
+		method    gdunsafe.String
+		params    gdunsafe.Variant
 		client_id int64
-	}{pointers.Get(gd.InternalString(method)), gdextension.Variant(pointers.Get(gd.InternalVariant(params))), client_id})
+	}{pointers.Get(gd.InternalString(method)), pointers.Get(gd.InternalVariant(params)), client_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.notify_client, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeVariant<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(method)
 	runtime.KeepAlive(params)
 }

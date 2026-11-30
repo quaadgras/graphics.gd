@@ -31,9 +31,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -78,7 +79,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -88,7 +91,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -121,63 +124,63 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.LightmapGI
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_light_data                gdextension.MethodForClass `hash:"1790597277"`
-	get_light_data                gdextension.MethodForClass `hash:"290354153"`
-	set_bake_quality              gdextension.MethodForClass `hash:"1192215803"`
-	get_bake_quality              gdextension.MethodForClass `hash:"688832735"`
-	set_bounces                   gdextension.MethodForClass `hash:"1286410249"`
-	get_bounces                   gdextension.MethodForClass `hash:"3905245786"`
-	set_bounce_indirect_energy    gdextension.MethodForClass `hash:"373806689"`
-	get_bounce_indirect_energy    gdextension.MethodForClass `hash:"1740695150"`
-	set_generate_probes           gdextension.MethodForClass `hash:"549981046"`
-	get_generate_probes           gdextension.MethodForClass `hash:"3930596226"`
-	set_bias                      gdextension.MethodForClass `hash:"373806689"`
-	get_bias                      gdextension.MethodForClass `hash:"1740695150"`
-	set_environment_mode          gdextension.MethodForClass `hash:"2282650285"`
-	get_environment_mode          gdextension.MethodForClass `hash:"4128646479"`
-	set_environment_custom_sky    gdextension.MethodForClass `hash:"3336722921"`
-	get_environment_custom_sky    gdextension.MethodForClass `hash:"1177136966"`
-	set_environment_custom_color  gdextension.MethodForClass `hash:"2920490490"`
-	get_environment_custom_color  gdextension.MethodForClass `hash:"3444240500"`
-	set_environment_custom_energy gdextension.MethodForClass `hash:"373806689"`
-	get_environment_custom_energy gdextension.MethodForClass `hash:"1740695150"`
-	set_texel_scale               gdextension.MethodForClass `hash:"373806689"`
-	get_texel_scale               gdextension.MethodForClass `hash:"1740695150"`
-	set_max_texture_size          gdextension.MethodForClass `hash:"1286410249"`
-	get_max_texture_size          gdextension.MethodForClass `hash:"3905245786"`
-	set_supersampling_enabled     gdextension.MethodForClass `hash:"2586408642"`
-	is_supersampling_enabled      gdextension.MethodForClass `hash:"36873697"`
-	set_supersampling_factor      gdextension.MethodForClass `hash:"373806689"`
-	get_supersampling_factor      gdextension.MethodForClass `hash:"1740695150"`
-	set_use_denoiser              gdextension.MethodForClass `hash:"2586408642"`
-	is_using_denoiser             gdextension.MethodForClass `hash:"36873697"`
-	set_denoiser_strength         gdextension.MethodForClass `hash:"373806689"`
-	get_denoiser_strength         gdextension.MethodForClass `hash:"1740695150"`
-	set_denoiser_range            gdextension.MethodForClass `hash:"1286410249"`
-	get_denoiser_range            gdextension.MethodForClass `hash:"3905245786"`
-	set_interior                  gdextension.MethodForClass `hash:"2586408642"`
-	is_interior                   gdextension.MethodForClass `hash:"36873697"`
-	set_directional               gdextension.MethodForClass `hash:"2586408642"`
-	is_directional                gdextension.MethodForClass `hash:"36873697"`
-	set_shadowmask_mode           gdextension.MethodForClass `hash:"3451066572"`
-	get_shadowmask_mode           gdextension.MethodForClass `hash:"785478560"`
-	set_use_texture_for_bounces   gdextension.MethodForClass `hash:"2586408642"`
-	is_using_texture_for_bounces  gdextension.MethodForClass `hash:"36873697"`
-	set_camera_attributes         gdextension.MethodForClass `hash:"2817810567"`
-	get_camera_attributes         gdextension.MethodForClass `hash:"3921283215"`
+	set_light_data                gdunsafe.Method `hash:"1790597277"`
+	get_light_data                gdunsafe.Method `hash:"290354153"`
+	set_bake_quality              gdunsafe.Method `hash:"1192215803"`
+	get_bake_quality              gdunsafe.Method `hash:"688832735"`
+	set_bounces                   gdunsafe.Method `hash:"1286410249"`
+	get_bounces                   gdunsafe.Method `hash:"3905245786"`
+	set_bounce_indirect_energy    gdunsafe.Method `hash:"373806689"`
+	get_bounce_indirect_energy    gdunsafe.Method `hash:"1740695150"`
+	set_generate_probes           gdunsafe.Method `hash:"549981046"`
+	get_generate_probes           gdunsafe.Method `hash:"3930596226"`
+	set_bias                      gdunsafe.Method `hash:"373806689"`
+	get_bias                      gdunsafe.Method `hash:"1740695150"`
+	set_environment_mode          gdunsafe.Method `hash:"2282650285"`
+	get_environment_mode          gdunsafe.Method `hash:"4128646479"`
+	set_environment_custom_sky    gdunsafe.Method `hash:"3336722921"`
+	get_environment_custom_sky    gdunsafe.Method `hash:"1177136966"`
+	set_environment_custom_color  gdunsafe.Method `hash:"2920490490"`
+	get_environment_custom_color  gdunsafe.Method `hash:"3444240500"`
+	set_environment_custom_energy gdunsafe.Method `hash:"373806689"`
+	get_environment_custom_energy gdunsafe.Method `hash:"1740695150"`
+	set_texel_scale               gdunsafe.Method `hash:"373806689"`
+	get_texel_scale               gdunsafe.Method `hash:"1740695150"`
+	set_max_texture_size          gdunsafe.Method `hash:"1286410249"`
+	get_max_texture_size          gdunsafe.Method `hash:"3905245786"`
+	set_supersampling_enabled     gdunsafe.Method `hash:"2586408642"`
+	is_supersampling_enabled      gdunsafe.Method `hash:"36873697"`
+	set_supersampling_factor      gdunsafe.Method `hash:"373806689"`
+	get_supersampling_factor      gdunsafe.Method `hash:"1740695150"`
+	set_use_denoiser              gdunsafe.Method `hash:"2586408642"`
+	is_using_denoiser             gdunsafe.Method `hash:"36873697"`
+	set_denoiser_strength         gdunsafe.Method `hash:"373806689"`
+	get_denoiser_strength         gdunsafe.Method `hash:"1740695150"`
+	set_denoiser_range            gdunsafe.Method `hash:"1286410249"`
+	get_denoiser_range            gdunsafe.Method `hash:"3905245786"`
+	set_interior                  gdunsafe.Method `hash:"2586408642"`
+	is_interior                   gdunsafe.Method `hash:"36873697"`
+	set_directional               gdunsafe.Method `hash:"2586408642"`
+	is_directional                gdunsafe.Method `hash:"36873697"`
+	set_shadowmask_mode           gdunsafe.Method `hash:"3451066572"`
+	get_shadowmask_mode           gdunsafe.Method `hash:"785478560"`
+	set_use_texture_for_bounces   gdunsafe.Method `hash:"2586408642"`
+	is_using_texture_for_bounces  gdunsafe.Method `hash:"36873697"`
+	set_camera_attributes         gdunsafe.Method `hash:"2817810567"`
+	get_camera_attributes         gdunsafe.Method `hash:"3921283215"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("LightmapGI")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("LightmapGI")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -196,14 +199,14 @@ type class [1]gdclass.LightmapGI
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewLightmapGI(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewLightmapGI(obj[0])
 		return true
 	}
@@ -219,15 +222,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetLightmapGI(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.LightmapGI{gdclass.NewLightmapGI(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.LightmapGI{gdclass.NewLightmapGI(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -599,224 +602,268 @@ func (self Instance) SetLightData(value LightmapGIData.Instance) Instance { //gd
 }
 
 func (self class) SetLightData(data [1]gdclass.LightmapGIData) { //gd:LightmapGI.set_light_data
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_light_data, 0|(gdextension.SizeObject<<4), &struct{ data gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetLightmapGIData(data[0])[0]))})
+	r_args := struct{ data gdunsafe.Object }{gdreference.GetObject(gdclass.GetLightmapGIData(data[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_light_data, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(data[0].Anchor())
 }
 func (self class) GetLightData() [1]gdclass.LightmapGIData { //gd:LightmapGI.get_light_data
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_light_data, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_light_data, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.LightmapGIData{gdclass.NewLightmapGIData(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetBakeQuality(bake_quality BakeQuality) { //gd:LightmapGI.set_bake_quality
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_bake_quality, 0|(gdextension.SizeInt<<4), &struct{ bake_quality BakeQuality }{bake_quality})
+	r_args := struct{ bake_quality BakeQuality }{bake_quality}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_bake_quality, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBakeQuality() BakeQuality { //gd:LightmapGI.get_bake_quality
-	var r_ret = jumponly.Call[BakeQuality](gd.ObjectChecked(self.AsObject()), methods.get_bake_quality, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[BakeQuality](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_bake_quality, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBounces(bounces int64) { //gd:LightmapGI.set_bounces
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_bounces, 0|(gdextension.SizeInt<<4), &struct{ bounces int64 }{bounces})
+	r_args := struct{ bounces int64 }{bounces}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bounces, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBounces() int64 { //gd:LightmapGI.get_bounces
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_bounces, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_bounces, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBounceIndirectEnergy(bounce_indirect_energy float64) { //gd:LightmapGI.set_bounce_indirect_energy
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_bounce_indirect_energy, 0|(gdextension.SizeFloat<<4), &struct{ bounce_indirect_energy float64 }{bounce_indirect_energy})
+	r_args := struct{ bounce_indirect_energy float64 }{bounce_indirect_energy}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bounce_indirect_energy, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBounceIndirectEnergy() float64 { //gd:LightmapGI.get_bounce_indirect_energy
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_bounce_indirect_energy, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_bounce_indirect_energy, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetGenerateProbes(subdivision GenerateProbes) { //gd:LightmapGI.set_generate_probes
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_generate_probes, 0|(gdextension.SizeInt<<4), &struct{ subdivision GenerateProbes }{subdivision})
+	r_args := struct{ subdivision GenerateProbes }{subdivision}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_generate_probes, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGenerateProbes() GenerateProbes { //gd:LightmapGI.get_generate_probes
-	var r_ret = jumponly.Call[GenerateProbes](gd.ObjectChecked(self.AsObject()), methods.get_generate_probes, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[GenerateProbes](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_generate_probes, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBias(bias float64) { //gd:LightmapGI.set_bias
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_bias, 0|(gdextension.SizeFloat<<4), &struct{ bias float64 }{bias})
+	r_args := struct{ bias float64 }{bias}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bias, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBias() float64 { //gd:LightmapGI.get_bias
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_bias, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_bias, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEnvironmentMode(mode EnvironmentMode) { //gd:LightmapGI.set_environment_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_environment_mode, 0|(gdextension.SizeInt<<4), &struct{ mode EnvironmentMode }{mode})
+	r_args := struct{ mode EnvironmentMode }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_environment_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEnvironmentMode() EnvironmentMode { //gd:LightmapGI.get_environment_mode
-	var r_ret = jumponly.Call[EnvironmentMode](gd.ObjectChecked(self.AsObject()), methods.get_environment_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[EnvironmentMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_environment_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEnvironmentCustomSky(sky [1]gdclass.Sky) { //gd:LightmapGI.set_environment_custom_sky
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_environment_custom_sky, 0|(gdextension.SizeObject<<4), &struct{ sky gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetSky(sky[0])[0]))})
+	r_args := struct{ sky gdunsafe.Object }{gdreference.GetObject(gdclass.GetSky(sky[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_environment_custom_sky, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(sky[0].Anchor())
 }
 func (self class) GetEnvironmentCustomSky() [1]gdclass.Sky { //gd:LightmapGI.get_environment_custom_sky
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_environment_custom_sky, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_environment_custom_sky, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Sky{gdclass.NewSky(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetEnvironmentCustomColor(color Color.RGBA) { //gd:LightmapGI.set_environment_custom_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_environment_custom_color, 0|(gdextension.SizeColor<<4), &struct{ color Color.RGBA }{color})
+	r_args := struct{ color Color.RGBA }{color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_environment_custom_color, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEnvironmentCustomColor() Color.RGBA { //gd:LightmapGI.get_environment_custom_color
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_environment_custom_color, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_environment_custom_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEnvironmentCustomEnergy(energy float64) { //gd:LightmapGI.set_environment_custom_energy
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_environment_custom_energy, 0|(gdextension.SizeFloat<<4), &struct{ energy float64 }{energy})
+	r_args := struct{ energy float64 }{energy}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_environment_custom_energy, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEnvironmentCustomEnergy() float64 { //gd:LightmapGI.get_environment_custom_energy
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_environment_custom_energy, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_environment_custom_energy, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTexelScale(texel_scale float64) { //gd:LightmapGI.set_texel_scale
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_texel_scale, 0|(gdextension.SizeFloat<<4), &struct{ texel_scale float64 }{texel_scale})
+	r_args := struct{ texel_scale float64 }{texel_scale}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texel_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTexelScale() float64 { //gd:LightmapGI.get_texel_scale
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_texel_scale, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_texel_scale, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMaxTextureSize(max_texture_size int64) { //gd:LightmapGI.set_max_texture_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_max_texture_size, 0|(gdextension.SizeInt<<4), &struct{ max_texture_size int64 }{max_texture_size})
+	r_args := struct{ max_texture_size int64 }{max_texture_size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_texture_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxTextureSize() int64 { //gd:LightmapGI.get_max_texture_size
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_max_texture_size, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_max_texture_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSupersamplingEnabled(enable bool) { //gd:LightmapGI.set_supersampling_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_supersampling_enabled, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_supersampling_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSupersamplingEnabled() bool { //gd:LightmapGI.is_supersampling_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_supersampling_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_supersampling_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSupersamplingFactor(factor float64) { //gd:LightmapGI.set_supersampling_factor
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_supersampling_factor, 0|(gdextension.SizeFloat<<4), &struct{ factor float64 }{factor})
+	r_args := struct{ factor float64 }{factor}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_supersampling_factor, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSupersamplingFactor() float64 { //gd:LightmapGI.get_supersampling_factor
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_supersampling_factor, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_supersampling_factor, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUseDenoiser(use_denoiser bool) { //gd:LightmapGI.set_use_denoiser
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_denoiser, 0|(gdextension.SizeBool<<4), &struct{ use_denoiser bool }{use_denoiser})
+	r_args := struct{ use_denoiser bool }{use_denoiser}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_denoiser, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingDenoiser() bool { //gd:LightmapGI.is_using_denoiser
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_using_denoiser, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_using_denoiser, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDenoiserStrength(denoiser_strength float64) { //gd:LightmapGI.set_denoiser_strength
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_denoiser_strength, 0|(gdextension.SizeFloat<<4), &struct{ denoiser_strength float64 }{denoiser_strength})
+	r_args := struct{ denoiser_strength float64 }{denoiser_strength}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_denoiser_strength, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDenoiserStrength() float64 { //gd:LightmapGI.get_denoiser_strength
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_denoiser_strength, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_denoiser_strength, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDenoiserRange(denoiser_range int64) { //gd:LightmapGI.set_denoiser_range
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_denoiser_range, 0|(gdextension.SizeInt<<4), &struct{ denoiser_range int64 }{denoiser_range})
+	r_args := struct{ denoiser_range int64 }{denoiser_range}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_denoiser_range, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDenoiserRange() int64 { //gd:LightmapGI.get_denoiser_range
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_denoiser_range, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_denoiser_range, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetInterior(enable bool) { //gd:LightmapGI.set_interior
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_interior, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_interior, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsInterior() bool { //gd:LightmapGI.is_interior
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_interior, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_interior, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDirectional(directional bool) { //gd:LightmapGI.set_directional
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_directional, 0|(gdextension.SizeBool<<4), &struct{ directional bool }{directional})
+	r_args := struct{ directional bool }{directional}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_directional, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDirectional() bool { //gd:LightmapGI.is_directional
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_directional, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_directional, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetShadowmaskMode(mode LightmapGIData.ShadowmaskMode) { //gd:LightmapGI.set_shadowmask_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_shadowmask_mode, 0|(gdextension.SizeInt<<4), &struct{ mode LightmapGIData.ShadowmaskMode }{mode})
+	r_args := struct{ mode LightmapGIData.ShadowmaskMode }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shadowmask_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetShadowmaskMode() LightmapGIData.ShadowmaskMode { //gd:LightmapGI.get_shadowmask_mode
-	var r_ret = jumponly.Call[LightmapGIData.ShadowmaskMode](gd.ObjectChecked(self.AsObject()), methods.get_shadowmask_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[LightmapGIData.ShadowmaskMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_shadowmask_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUseTextureForBounces(use_texture_for_bounces bool) { //gd:LightmapGI.set_use_texture_for_bounces
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_texture_for_bounces, 0|(gdextension.SizeBool<<4), &struct{ use_texture_for_bounces bool }{use_texture_for_bounces})
+	r_args := struct{ use_texture_for_bounces bool }{use_texture_for_bounces}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_texture_for_bounces, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingTextureForBounces() bool { //gd:LightmapGI.is_using_texture_for_bounces
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_using_texture_for_bounces, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_using_texture_for_bounces, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCameraAttributes(camera_attributes [1]gdclass.CameraAttributes) { //gd:LightmapGI.set_camera_attributes
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_camera_attributes, 0|(gdextension.SizeObject<<4), &struct{ camera_attributes gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetCameraAttributes(camera_attributes[0])[0]))})
+	r_args := struct{ camera_attributes gdunsafe.Object }{gdreference.GetObject(gdclass.GetCameraAttributes(camera_attributes[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_camera_attributes, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(camera_attributes[0].Anchor())
 }
 func (self class) GetCameraAttributes() [1]gdclass.CameraAttributes { //gd:LightmapGI.get_camera_attributes
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_camera_attributes, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_camera_attributes, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.CameraAttributes{gdclass.NewCameraAttributes(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

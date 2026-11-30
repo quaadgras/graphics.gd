@@ -17,9 +17,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -59,7 +60,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -69,7 +72,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -102,42 +105,42 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.AudioStreamInteractive
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_clip_count                  gdextension.MethodForClass `hash:"1286410249"`
-	get_clip_count                  gdextension.MethodForClass `hash:"3905245786"`
-	set_initial_clip                gdextension.MethodForClass `hash:"1286410249"`
-	get_initial_clip                gdextension.MethodForClass `hash:"3905245786"`
-	set_clip_name                   gdextension.MethodForClass `hash:"3780747571"`
-	get_clip_name                   gdextension.MethodForClass `hash:"659327637"`
-	set_clip_stream                 gdextension.MethodForClass `hash:"111075094"`
-	get_clip_stream                 gdextension.MethodForClass `hash:"2739380747"`
-	set_clip_auto_advance           gdextension.MethodForClass `hash:"57217598"`
-	get_clip_auto_advance           gdextension.MethodForClass `hash:"1778634807"`
-	set_clip_auto_advance_next_clip gdextension.MethodForClass `hash:"3937882851"`
-	get_clip_auto_advance_next_clip gdextension.MethodForClass `hash:"923996154"`
-	add_transition                  gdextension.MethodForClass `hash:"1630280552"`
-	has_transition                  gdextension.MethodForClass `hash:"2522259332"`
-	erase_transition                gdextension.MethodForClass `hash:"3937882851"`
-	get_transition_list             gdextension.MethodForClass `hash:"1930428628"`
-	get_transition_from_time        gdextension.MethodForClass `hash:"3453338158"`
-	get_transition_to_time          gdextension.MethodForClass `hash:"1369651373"`
-	get_transition_fade_mode        gdextension.MethodForClass `hash:"4065396087"`
-	get_transition_fade_beats       gdextension.MethodForClass `hash:"3085491603"`
-	is_transition_using_filler_clip gdextension.MethodForClass `hash:"2522259332"`
-	get_transition_filler_clip      gdextension.MethodForClass `hash:"3175239445"`
-	is_transition_holding_previous  gdextension.MethodForClass `hash:"2522259332"`
+	set_clip_count                  gdunsafe.Method `hash:"1286410249"`
+	get_clip_count                  gdunsafe.Method `hash:"3905245786"`
+	set_initial_clip                gdunsafe.Method `hash:"1286410249"`
+	get_initial_clip                gdunsafe.Method `hash:"3905245786"`
+	set_clip_name                   gdunsafe.Method `hash:"3780747571"`
+	get_clip_name                   gdunsafe.Method `hash:"659327637"`
+	set_clip_stream                 gdunsafe.Method `hash:"111075094"`
+	get_clip_stream                 gdunsafe.Method `hash:"2739380747"`
+	set_clip_auto_advance           gdunsafe.Method `hash:"57217598"`
+	get_clip_auto_advance           gdunsafe.Method `hash:"1778634807"`
+	set_clip_auto_advance_next_clip gdunsafe.Method `hash:"3937882851"`
+	get_clip_auto_advance_next_clip gdunsafe.Method `hash:"923996154"`
+	add_transition                  gdunsafe.Method `hash:"1630280552"`
+	has_transition                  gdunsafe.Method `hash:"2522259332"`
+	erase_transition                gdunsafe.Method `hash:"3937882851"`
+	get_transition_list             gdunsafe.Method `hash:"1930428628"`
+	get_transition_from_time        gdunsafe.Method `hash:"3453338158"`
+	get_transition_to_time          gdunsafe.Method `hash:"1369651373"`
+	get_transition_fade_mode        gdunsafe.Method `hash:"4065396087"`
+	get_transition_fade_beats       gdunsafe.Method `hash:"3085491603"`
+	is_transition_using_filler_clip gdunsafe.Method `hash:"2522259332"`
+	get_transition_filler_clip      gdunsafe.Method `hash:"3175239445"`
+	is_transition_holding_previous  gdunsafe.Method `hash:"2522259332"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("AudioStreamInteractive")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("AudioStreamInteractive")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -365,14 +368,14 @@ type class [1]gdclass.AudioStreamInteractive
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewAudioStreamInteractive(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewAudioStreamInteractive(obj[0])
 		return true
 	}
@@ -388,15 +391,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetAudioStreamInteractive(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.AudioStreamInteractive{gdclass.NewAudioStreamInteractive(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.AudioStreamInteractive{gdclass.NewAudioStreamInteractive(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -428,81 +431,93 @@ func (self Instance) SetInitialClip(value Clip) Instance { //gd:AudioStreamInter
 }
 
 func (self class) SetClipCount(clip_count int64) { //gd:AudioStreamInteractive.set_clip_count
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_clip_count, 0|(gdextension.SizeInt<<4), &struct{ clip_count int64 }{clip_count})
+	r_args := struct{ clip_count int64 }{clip_count}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_clip_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetClipCount() int64 { //gd:AudioStreamInteractive.get_clip_count
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_clip_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_clip_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetInitialClip(clip_index int64) { //gd:AudioStreamInteractive.set_initial_clip
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_initial_clip, 0|(gdextension.SizeInt<<4), &struct{ clip_index int64 }{clip_index})
+	r_args := struct{ clip_index int64 }{clip_index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_initial_clip, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInitialClip() int64 { //gd:AudioStreamInteractive.get_initial_clip
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_initial_clip, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_initial_clip, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetClipName(clip_index int64, name String.Name) { //gd:AudioStreamInteractive.set_clip_name
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_clip_name, 0|(gdextension.SizeInt<<4)|(gdextension.SizeStringName<<8), &struct {
+	r_args := struct {
 		clip_index int64
-		name       gdextension.StringName
-	}{clip_index, pointers.Get(gd.InternalStringName(name))})
+		name       gdunsafe.StringName
+	}{clip_index, pointers.Get(gd.InternalStringName(name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_clip_name, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) GetClipName(clip_index int64) String.Name { //gd:AudioStreamInteractive.get_clip_name
-	var r_ret = noescape.Call[gdextension.StringName](gd.ObjectChecked(self.AsObject()), methods.get_clip_name, gdextension.SizeStringName|(gdextension.SizeInt<<4), &struct{ clip_index int64 }{clip_index})
+	r_args := struct{ clip_index int64 }{clip_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.StringName](methods.get_clip_name, gdunsafe.Shape(gdunsafe.ShapeStringName|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) SetClipStream(clip_index int64, stream [1]gdclass.AudioStream) { //gd:AudioStreamInteractive.set_clip_stream
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_clip_stream, 0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8), &struct {
+	r_args := struct {
 		clip_index int64
-		stream     gdextension.Object
-	}{clip_index, gdextension.Object(gdreference.GetObject(gdclass.GetAudioStream(stream[0])[0]))})
+		stream     gdunsafe.Object
+	}{clip_index, gdreference.GetObject(gdclass.GetAudioStream(stream[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_clip_stream, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(stream[0].Anchor())
 }
 func (self class) GetClipStream(clip_index int64) [1]gdclass.AudioStream { //gd:AudioStreamInteractive.get_clip_stream
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_clip_stream, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ clip_index int64 }{clip_index})
+	r_args := struct{ clip_index int64 }{clip_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_clip_stream, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.AudioStream{gdclass.NewAudioStream(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetClipAutoAdvance(clip_index int64, mode AutoAdvanceMode) { //gd:AudioStreamInteractive.set_clip_auto_advance
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_clip_auto_advance, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		clip_index int64
 		mode       AutoAdvanceMode
-	}{clip_index, mode})
+	}{clip_index, mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_clip_auto_advance, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetClipAutoAdvance(clip_index int64) AutoAdvanceMode { //gd:AudioStreamInteractive.get_clip_auto_advance
-	var r_ret = noescape.Call[AutoAdvanceMode](gd.ObjectChecked(self.AsObject()), methods.get_clip_auto_advance, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ clip_index int64 }{clip_index})
+	r_args := struct{ clip_index int64 }{clip_index}
+	var r_ret = gdcast.To[AutoAdvanceMode](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_clip_auto_advance, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetClipAutoAdvanceNextClip(clip_index int64, auto_advance_next_clip int64) { //gd:AudioStreamInteractive.set_clip_auto_advance_next_clip
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_clip_auto_advance_next_clip, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		clip_index             int64
 		auto_advance_next_clip int64
-	}{clip_index, auto_advance_next_clip})
+	}{clip_index, auto_advance_next_clip}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_clip_auto_advance_next_clip, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetClipAutoAdvanceNextClip(clip_index int64) int64 { //gd:AudioStreamInteractive.get_clip_auto_advance_next_clip
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_clip_auto_advance_next_clip, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ clip_index int64 }{clip_index})
+	r_args := struct{ clip_index int64 }{clip_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_clip_auto_advance_next_clip, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AddTransition(from_clip int64, to_clip int64, from_time TransitionFromTime, to_time TransitionToTime, fade_mode FadeMode, fade_beats float64, use_filler_clip bool, filler_clip int64, hold_previous bool) { //gd:AudioStreamInteractive.add_transition
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_transition, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeFloat<<24)|(gdextension.SizeBool<<28)|(gdextension.SizeInt<<32)|(gdextension.SizeBool<<36), &struct {
+	r_args := struct {
 		from_clip       int64
 		to_clip         int64
 		from_time       TransitionFromTime
@@ -512,90 +527,101 @@ func (self class) AddTransition(from_clip int64, to_clip int64, from_time Transi
 		use_filler_clip bool
 		filler_clip     int64
 		hold_previous   bool
-	}{from_clip, to_clip, from_time, to_time, fade_mode, fade_beats, use_filler_clip, filler_clip, hold_previous})
+	}{from_clip, to_clip, from_time, to_time, fade_mode, fade_beats, use_filler_clip, filler_clip, hold_previous}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_transition, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeFloat<<24)|(gdunsafe.ShapeBool<<28)|(gdunsafe.ShapeInt<<32)|(gdunsafe.ShapeBool<<36)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HasTransition(from_clip int64, to_clip int64) bool { //gd:AudioStreamInteractive.has_transition
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_transition, gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		from_clip int64
 		to_clip   int64
-	}{from_clip, to_clip})
+	}{from_clip, to_clip}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_transition, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) EraseTransition(from_clip int64, to_clip int64) { //gd:AudioStreamInteractive.erase_transition
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.erase_transition, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		from_clip int64
 		to_clip   int64
-	}{from_clip, to_clip})
+	}{from_clip, to_clip}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.erase_transition, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTransitionList() Packed.Array[int32] { //gd:AudioStreamInteractive.get_transition_list
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_transition_list, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[int32]](methods.get_transition_list, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) GetTransitionFromTime(from_clip int64, to_clip int64) TransitionFromTime { //gd:AudioStreamInteractive.get_transition_from_time
-	var r_ret = noescape.Call[TransitionFromTime](gd.ObjectChecked(self.AsObject()), methods.get_transition_from_time, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		from_clip int64
 		to_clip   int64
-	}{from_clip, to_clip})
+	}{from_clip, to_clip}
+	var r_ret = gdcast.To[TransitionFromTime](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_transition_from_time, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetTransitionToTime(from_clip int64, to_clip int64) TransitionToTime { //gd:AudioStreamInteractive.get_transition_to_time
-	var r_ret = noescape.Call[TransitionToTime](gd.ObjectChecked(self.AsObject()), methods.get_transition_to_time, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		from_clip int64
 		to_clip   int64
-	}{from_clip, to_clip})
+	}{from_clip, to_clip}
+	var r_ret = gdcast.To[TransitionToTime](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_transition_to_time, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetTransitionFadeMode(from_clip int64, to_clip int64) FadeMode { //gd:AudioStreamInteractive.get_transition_fade_mode
-	var r_ret = noescape.Call[FadeMode](gd.ObjectChecked(self.AsObject()), methods.get_transition_fade_mode, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		from_clip int64
 		to_clip   int64
-	}{from_clip, to_clip})
+	}{from_clip, to_clip}
+	var r_ret = gdcast.To[FadeMode](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_transition_fade_mode, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetTransitionFadeBeats(from_clip int64, to_clip int64) float64 { //gd:AudioStreamInteractive.get_transition_fade_beats
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_transition_fade_beats, gdextension.SizeFloat|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		from_clip int64
 		to_clip   int64
-	}{from_clip, to_clip})
+	}{from_clip, to_clip}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_transition_fade_beats, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsTransitionUsingFillerClip(from_clip int64, to_clip int64) bool { //gd:AudioStreamInteractive.is_transition_using_filler_clip
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_transition_using_filler_clip, gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		from_clip int64
 		to_clip   int64
-	}{from_clip, to_clip})
+	}{from_clip, to_clip}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_transition_using_filler_clip, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetTransitionFillerClip(from_clip int64, to_clip int64) int64 { //gd:AudioStreamInteractive.get_transition_filler_clip
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_transition_filler_clip, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		from_clip int64
 		to_clip   int64
-	}{from_clip, to_clip})
+	}{from_clip, to_clip}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_transition_filler_clip, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsTransitionHoldingPrevious(from_clip int64, to_clip int64) bool { //gd:AudioStreamInteractive.is_transition_holding_previous
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_transition_holding_previous, gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		from_clip int64
 		to_clip   int64
-	}{from_clip, to_clip})
+	}{from_clip, to_clip}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_transition_holding_previous, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

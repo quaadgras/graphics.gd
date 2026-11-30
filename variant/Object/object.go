@@ -5,11 +5,12 @@ import (
 	"reflect"
 	"unsafe"
 
+	gdunsafe "graphics.gd"
+
 	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdclass"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
-	"graphics.gd/internal/noescape"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/variant/Error"
 	"graphics.gd/variant/Signal"
@@ -23,8 +24,8 @@ func (id ID) Instance() Instance { //gd:instance_from_id is_instance_id_valid
 	if id == 0 {
 		return Nil
 	}
-	instance := gdextension.Host.Objects.Lookup(gdextension.ObjectID(id))
-	if instance == 0 {
+	instance := gdunsafe.ObjectID(gdunsafe.ObjectID(id)).Object()
+	if instance == (gdunsafe.Object{}) {
 		return Nil
 	}
 	return Instance([1]gdreference.Object{gdreference.LetObject(instance)})
@@ -73,19 +74,19 @@ type Extension[T gdclass.Interface] struct {
 // that embeds this Extension.
 type Singleton[T gdclass.Interface] = Extension[T]
 
-var otype gdextension.ObjectType
+var otype gdunsafe.ClassTag
 
 func init() {
 	gdclass.Register("Object", func(ptr gdreference.Object) any { return Instance{ptr} })
 	gd.Links = append(gd.Links, func() {
-		sname := gdextension.Host.Strings.Intern.UTF8("Object")
-		otype = gdextension.Host.Objects.Type(sname)
-		noescape.Free(gdextension.TypeStringName, &sname)
+		name := gdunsafe.UTF8.DecodeName("Object")
+		otype = gdunsafe.Class(name).Tag()
+		gdunsafe.Free(name)
 	})
 }
 
 func (self *Instance) SetObject(obj [1]gdclass.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = *(*gdclass.Object)(unsafe.Pointer(&obj))
 		return true
 	}
@@ -127,13 +128,13 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(*(*gdreference.Object)(unsafe.Pointer(&placeholder)), raw)
 				gd.RegisterCleanup(func() {
-					gdextension.Host.Objects.Unsafe.Free(raw)
+					raw.Free()
 				})
 			}
 		})
 		return placeholder
 	}
-	return Instance{gdreference.OwnObject(gdextension.Host.Objects.Make(pointers.Get(gd.NewStringName("Object"))), gd.Free)}
+	return Instance{gdreference.OwnObject(gdunsafe.New(gdcast.Class(pointers.Get(gd.NewStringName("Object")))), gd.Free)}
 }
 
 func (obj Instance) AsObject() [1]gdreference.Object { return obj }
@@ -156,8 +157,8 @@ func (obj Instance) CanTranslateMessages() bool { //gd:Object.can_translate_mess
 // ID returns the object's unique instance ID. This ID can be saved in EncodedObjectAsID, and can be used
 // to retrieve this object instance with [ID.Instance].
 func (obj Instance) ID() ID { //gd:Object.get_instance_id
-	var id gdextension.ObjectID
-	gdextension.Host.Objects.ID.Get(gdreference.GetObject(obj[0]), gdextension.CallReturns[gdextension.ObjectID](&id))
+	var id gdunsafe.ObjectID
+	id = gdunsafe.ObjectID(gdreference.GetObject(obj[0]).ID())
 	return ID(id)
 }
 

@@ -24,9 +24,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -66,7 +67,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -76,7 +79,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -109,29 +112,29 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.OpenXRHand
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_hand          gdextension.MethodForClass `hash:"1849328560"`
-	get_hand          gdextension.MethodForClass `hash:"2850644561"`
-	set_hand_skeleton gdextension.MethodForClass `hash:"1348162250"`
-	get_hand_skeleton gdextension.MethodForClass `hash:"4075236667"`
-	set_motion_range  gdextension.MethodForClass `hash:"3326516003"`
-	get_motion_range  gdextension.MethodForClass `hash:"2191822314"`
-	set_skeleton_rig  gdextension.MethodForClass `hash:"1528072213"`
-	get_skeleton_rig  gdextension.MethodForClass `hash:"968409338"`
-	set_bone_update   gdextension.MethodForClass `hash:"3144625444"`
-	get_bone_update   gdextension.MethodForClass `hash:"1310695248"`
+	set_hand          gdunsafe.Method `hash:"1849328560"`
+	get_hand          gdunsafe.Method `hash:"2850644561"`
+	set_hand_skeleton gdunsafe.Method `hash:"1348162250"`
+	get_hand_skeleton gdunsafe.Method `hash:"4075236667"`
+	set_motion_range  gdunsafe.Method `hash:"3326516003"`
+	get_motion_range  gdunsafe.Method `hash:"2191822314"`
+	set_skeleton_rig  gdunsafe.Method `hash:"1528072213"`
+	get_skeleton_rig  gdunsafe.Method `hash:"968409338"`
+	set_bone_update   gdunsafe.Method `hash:"3144625444"`
+	get_bone_update   gdunsafe.Method `hash:"1310695248"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("OpenXRHand")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("OpenXRHand")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -150,14 +153,14 @@ type class [1]gdclass.OpenXRHand
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewOpenXRHand(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewOpenXRHand(obj[0])
 		return true
 	}
@@ -173,15 +176,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetOpenXRHand(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.OpenXRHand{gdclass.NewOpenXRHand(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.OpenXRHand{gdclass.NewOpenXRHand(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -256,52 +259,62 @@ func (self Instance) SetBoneUpdate(value BoneUpdate) Instance { //gd:OpenXRHand.
 }
 
 func (self class) SetHand(hand Hands) { //gd:OpenXRHand.set_hand
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_hand, 0|(gdextension.SizeInt<<4), &struct{ hand Hands }{hand})
+	r_args := struct{ hand Hands }{hand}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_hand, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHand() Hands { //gd:OpenXRHand.get_hand
-	var r_ret = jumponly.Call[Hands](gd.ObjectChecked(self.AsObject()), methods.get_hand, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Hands](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_hand, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHandSkeleton(hand_skeleton Path.ToNode) { //gd:OpenXRHand.set_hand_skeleton
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_hand_skeleton, 0|(gdextension.SizeNodePath<<4), &struct{ hand_skeleton gdextension.NodePath }{pointers.Get(gd.InternalNodePath(hand_skeleton))})
+	r_args := struct{ hand_skeleton gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(hand_skeleton))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_hand_skeleton, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(hand_skeleton)
 }
 func (self class) GetHandSkeleton() Path.ToNode { //gd:OpenXRHand.get_hand_skeleton
-	var r_ret = noescape.Call[gdextension.NodePath](gd.ObjectChecked(self.AsObject()), methods.get_hand_skeleton, gdextension.SizeNodePath, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.NodePath](methods.get_hand_skeleton, gdunsafe.Shape(gdunsafe.ShapeNodePath), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
 }
 func (self class) SetMotionRange(motion_range MotionRange) { //gd:OpenXRHand.set_motion_range
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_motion_range, 0|(gdextension.SizeInt<<4), &struct{ motion_range MotionRange }{motion_range})
+	r_args := struct{ motion_range MotionRange }{motion_range}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_motion_range, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMotionRange() MotionRange { //gd:OpenXRHand.get_motion_range
-	var r_ret = jumponly.Call[MotionRange](gd.ObjectChecked(self.AsObject()), methods.get_motion_range, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[MotionRange](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_motion_range, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSkeletonRig(skeleton_rig SkeletonRig) { //gd:OpenXRHand.set_skeleton_rig
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_skeleton_rig, 0|(gdextension.SizeInt<<4), &struct{ skeleton_rig SkeletonRig }{skeleton_rig})
+	r_args := struct{ skeleton_rig SkeletonRig }{skeleton_rig}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_skeleton_rig, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSkeletonRig() SkeletonRig { //gd:OpenXRHand.get_skeleton_rig
-	var r_ret = jumponly.Call[SkeletonRig](gd.ObjectChecked(self.AsObject()), methods.get_skeleton_rig, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[SkeletonRig](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_skeleton_rig, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBoneUpdate(bone_update BoneUpdate) { //gd:OpenXRHand.set_bone_update
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_bone_update, 0|(gdextension.SizeInt<<4), &struct{ bone_update BoneUpdate }{bone_update})
+	r_args := struct{ bone_update BoneUpdate }{bone_update}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bone_update, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBoneUpdate() BoneUpdate { //gd:OpenXRHand.get_bone_update
-	var r_ret = jumponly.Call[BoneUpdate](gd.ObjectChecked(self.AsObject()), methods.get_bone_update, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[BoneUpdate](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_bone_update, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

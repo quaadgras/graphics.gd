@@ -17,9 +17,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -60,7 +61,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -69,7 +72,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -102,41 +105,41 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.VirtualJoystick
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_joystick_mode        gdextension.MethodForClass `hash:"1316760817"`
-	get_joystick_mode        gdextension.MethodForClass `hash:"2694680530"`
-	set_joystick_size        gdextension.MethodForClass `hash:"373806689"`
-	get_joystick_size        gdextension.MethodForClass `hash:"1740695150"`
-	set_tip_size             gdextension.MethodForClass `hash:"373806689"`
-	get_tip_size             gdextension.MethodForClass `hash:"1740695150"`
-	set_deadzone_ratio       gdextension.MethodForClass `hash:"373806689"`
-	get_deadzone_ratio       gdextension.MethodForClass `hash:"1740695150"`
-	set_clampzone_ratio      gdextension.MethodForClass `hash:"373806689"`
-	get_clampzone_ratio      gdextension.MethodForClass `hash:"1740695150"`
-	set_initial_offset_ratio gdextension.MethodForClass `hash:"743155724"`
-	get_initial_offset_ratio gdextension.MethodForClass `hash:"3341600327"`
-	set_action_left          gdextension.MethodForClass `hash:"3304788590"`
-	get_action_left          gdextension.MethodForClass `hash:"2002593661"`
-	set_action_right         gdextension.MethodForClass `hash:"3304788590"`
-	get_action_right         gdextension.MethodForClass `hash:"2002593661"`
-	set_action_up            gdextension.MethodForClass `hash:"3304788590"`
-	get_action_up            gdextension.MethodForClass `hash:"2002593661"`
-	set_action_down          gdextension.MethodForClass `hash:"3304788590"`
-	get_action_down          gdextension.MethodForClass `hash:"2002593661"`
-	set_visibility_mode      gdextension.MethodForClass `hash:"2638298545"`
-	get_visibility_mode      gdextension.MethodForClass `hash:"3530872950"`
+	set_joystick_mode        gdunsafe.Method `hash:"1316760817"`
+	get_joystick_mode        gdunsafe.Method `hash:"2694680530"`
+	set_joystick_size        gdunsafe.Method `hash:"373806689"`
+	get_joystick_size        gdunsafe.Method `hash:"1740695150"`
+	set_tip_size             gdunsafe.Method `hash:"373806689"`
+	get_tip_size             gdunsafe.Method `hash:"1740695150"`
+	set_deadzone_ratio       gdunsafe.Method `hash:"373806689"`
+	get_deadzone_ratio       gdunsafe.Method `hash:"1740695150"`
+	set_clampzone_ratio      gdunsafe.Method `hash:"373806689"`
+	get_clampzone_ratio      gdunsafe.Method `hash:"1740695150"`
+	set_initial_offset_ratio gdunsafe.Method `hash:"743155724"`
+	get_initial_offset_ratio gdunsafe.Method `hash:"3341600327"`
+	set_action_left          gdunsafe.Method `hash:"3304788590"`
+	get_action_left          gdunsafe.Method `hash:"2002593661"`
+	set_action_right         gdunsafe.Method `hash:"3304788590"`
+	get_action_right         gdunsafe.Method `hash:"2002593661"`
+	set_action_up            gdunsafe.Method `hash:"3304788590"`
+	get_action_up            gdunsafe.Method `hash:"2002593661"`
+	set_action_down          gdunsafe.Method `hash:"3304788590"`
+	get_action_down          gdunsafe.Method `hash:"2002593661"`
+	set_visibility_mode      gdunsafe.Method `hash:"2638298545"`
+	get_visibility_mode      gdunsafe.Method `hash:"3530872950"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("VirtualJoystick")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("VirtualJoystick")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -155,14 +158,14 @@ type class [1]gdclass.VirtualJoystick
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewVirtualJoystick(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewVirtualJoystick(obj[0])
 		return true
 	}
@@ -178,15 +181,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetVirtualJoystick(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.VirtualJoystick{gdclass.NewVirtualJoystick(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.VirtualJoystick{gdclass.NewVirtualJoystick(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -347,115 +350,137 @@ func (self Instance) SetVisibilityMode(value VisibilityMode) Instance { //gd:Vir
 }
 
 func (self class) SetJoystickMode(mode JoystickMode) { //gd:VirtualJoystick.set_joystick_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_joystick_mode, 0|(gdextension.SizeInt<<4), &struct{ mode JoystickMode }{mode})
+	r_args := struct{ mode JoystickMode }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_joystick_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJoystickMode() JoystickMode { //gd:VirtualJoystick.get_joystick_mode
-	var r_ret = noescape.Call[JoystickMode](gd.ObjectChecked(self.AsObject()), methods.get_joystick_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[JoystickMode](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_joystick_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetJoystickSize(size float64) { //gd:VirtualJoystick.set_joystick_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_joystick_size, 0|(gdextension.SizeFloat<<4), &struct{ size float64 }{size})
+	r_args := struct{ size float64 }{size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_joystick_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJoystickSize() float64 { //gd:VirtualJoystick.get_joystick_size
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_joystick_size, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_joystick_size, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTipSize(size float64) { //gd:VirtualJoystick.set_tip_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tip_size, 0|(gdextension.SizeFloat<<4), &struct{ size float64 }{size})
+	r_args := struct{ size float64 }{size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tip_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTipSize() float64 { //gd:VirtualJoystick.get_tip_size
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_tip_size, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_tip_size, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDeadzoneRatio(ratio float64) { //gd:VirtualJoystick.set_deadzone_ratio
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_deadzone_ratio, 0|(gdextension.SizeFloat<<4), &struct{ ratio float64 }{ratio})
+	r_args := struct{ ratio float64 }{ratio}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_deadzone_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDeadzoneRatio() float64 { //gd:VirtualJoystick.get_deadzone_ratio
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_deadzone_ratio, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_deadzone_ratio, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetClampzoneRatio(ratio float64) { //gd:VirtualJoystick.set_clampzone_ratio
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_clampzone_ratio, 0|(gdextension.SizeFloat<<4), &struct{ ratio float64 }{ratio})
+	r_args := struct{ ratio float64 }{ratio}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_clampzone_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetClampzoneRatio() float64 { //gd:VirtualJoystick.get_clampzone_ratio
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_clampzone_ratio, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_clampzone_ratio, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetInitialOffsetRatio(ratio Vector2.XY) { //gd:VirtualJoystick.set_initial_offset_ratio
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_initial_offset_ratio, 0|(gdextension.SizeVector2<<4), &struct{ ratio Vector2.XY }{ratio})
+	r_args := struct{ ratio Vector2.XY }{ratio}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_initial_offset_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInitialOffsetRatio() Vector2.XY { //gd:VirtualJoystick.get_initial_offset_ratio
-	var r_ret = noescape.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_initial_offset_ratio, gdextension.SizeVector2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2.XY](methods.get_initial_offset_ratio, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetActionLeft(action String.Name) { //gd:VirtualJoystick.set_action_left
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_action_left, 0|(gdextension.SizeStringName<<4), &struct{ action gdextension.StringName }{pointers.Get(gd.InternalStringName(action))})
+	r_args := struct{ action gdunsafe.StringName }{pointers.Get(gd.InternalStringName(action))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_action_left, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(action)
 }
 func (self class) GetActionLeft() String.Name { //gd:VirtualJoystick.get_action_left
-	var r_ret = noescape.Call[gdextension.StringName](gd.ObjectChecked(self.AsObject()), methods.get_action_left, gdextension.SizeStringName, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.StringName](methods.get_action_left, gdunsafe.Shape(gdunsafe.ShapeStringName), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) SetActionRight(action String.Name) { //gd:VirtualJoystick.set_action_right
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_action_right, 0|(gdextension.SizeStringName<<4), &struct{ action gdextension.StringName }{pointers.Get(gd.InternalStringName(action))})
+	r_args := struct{ action gdunsafe.StringName }{pointers.Get(gd.InternalStringName(action))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_action_right, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(action)
 }
 func (self class) GetActionRight() String.Name { //gd:VirtualJoystick.get_action_right
-	var r_ret = noescape.Call[gdextension.StringName](gd.ObjectChecked(self.AsObject()), methods.get_action_right, gdextension.SizeStringName, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.StringName](methods.get_action_right, gdunsafe.Shape(gdunsafe.ShapeStringName), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) SetActionUp(action String.Name) { //gd:VirtualJoystick.set_action_up
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_action_up, 0|(gdextension.SizeStringName<<4), &struct{ action gdextension.StringName }{pointers.Get(gd.InternalStringName(action))})
+	r_args := struct{ action gdunsafe.StringName }{pointers.Get(gd.InternalStringName(action))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_action_up, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(action)
 }
 func (self class) GetActionUp() String.Name { //gd:VirtualJoystick.get_action_up
-	var r_ret = noescape.Call[gdextension.StringName](gd.ObjectChecked(self.AsObject()), methods.get_action_up, gdextension.SizeStringName, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.StringName](methods.get_action_up, gdunsafe.Shape(gdunsafe.ShapeStringName), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) SetActionDown(action String.Name) { //gd:VirtualJoystick.set_action_down
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_action_down, 0|(gdextension.SizeStringName<<4), &struct{ action gdextension.StringName }{pointers.Get(gd.InternalStringName(action))})
+	r_args := struct{ action gdunsafe.StringName }{pointers.Get(gd.InternalStringName(action))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_action_down, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(action)
 }
 func (self class) GetActionDown() String.Name { //gd:VirtualJoystick.get_action_down
-	var r_ret = noescape.Call[gdextension.StringName](gd.ObjectChecked(self.AsObject()), methods.get_action_down, gdextension.SizeStringName, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.StringName](methods.get_action_down, gdunsafe.Shape(gdunsafe.ShapeStringName), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) SetVisibilityMode(mode VisibilityMode) { //gd:VirtualJoystick.set_visibility_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_visibility_mode, 0|(gdextension.SizeInt<<4), &struct{ mode VisibilityMode }{mode})
+	r_args := struct{ mode VisibilityMode }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visibility_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVisibilityMode() VisibilityMode { //gd:VirtualJoystick.get_visibility_mode
-	var r_ret = noescape.Call[VisibilityMode](gd.ObjectChecked(self.AsObject()), methods.get_visibility_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[VisibilityMode](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_visibility_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

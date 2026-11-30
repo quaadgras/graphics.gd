@@ -18,9 +18,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -64,7 +65,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -74,7 +77,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -107,46 +110,46 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.RenderSceneBuffersRD
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	has_texture                gdextension.MethodForClass `hash:"471820014"`
-	create_texture             gdextension.MethodForClass `hash:"2950875024"`
-	create_texture_from_format gdextension.MethodForClass `hash:"3344669382"`
-	create_texture_view        gdextension.MethodForClass `hash:"283055834"`
-	get_texture                gdextension.MethodForClass `hash:"750006389"`
-	get_texture_format         gdextension.MethodForClass `hash:"371461758"`
-	get_texture_slice          gdextension.MethodForClass `hash:"588440706"`
-	get_texture_slice_view     gdextension.MethodForClass `hash:"682451778"`
-	get_texture_slice_size     gdextension.MethodForClass `hash:"2617625368"`
-	clear_context              gdextension.MethodForClass `hash:"3304788590"`
-	get_color_texture          gdextension.MethodForClass `hash:"3050822880"`
-	get_color_layer            gdextension.MethodForClass `hash:"3087988589"`
-	get_depth_texture          gdextension.MethodForClass `hash:"3050822880"`
-	get_depth_layer            gdextension.MethodForClass `hash:"3087988589"`
-	get_velocity_texture       gdextension.MethodForClass `hash:"3050822880"`
-	get_velocity_layer         gdextension.MethodForClass `hash:"3087988589"`
-	get_render_target          gdextension.MethodForClass `hash:"2944877500"`
-	get_view_count             gdextension.MethodForClass `hash:"3905245786"`
-	get_internal_size          gdextension.MethodForClass `hash:"3690982128"`
-	get_target_size            gdextension.MethodForClass `hash:"3690982128"`
-	get_scaling_3d_mode        gdextension.MethodForClass `hash:"976778074"`
-	get_fsr_sharpness          gdextension.MethodForClass `hash:"1740695150"`
-	get_msaa_3d                gdextension.MethodForClass `hash:"3109158617"`
-	get_texture_samples        gdextension.MethodForClass `hash:"407791724"`
-	get_screen_space_aa        gdextension.MethodForClass `hash:"641513172"`
-	get_use_taa                gdextension.MethodForClass `hash:"36873697"`
-	get_use_debanding          gdextension.MethodForClass `hash:"36873697"`
+	has_texture                gdunsafe.Method `hash:"471820014"`
+	create_texture             gdunsafe.Method `hash:"2950875024"`
+	create_texture_from_format gdunsafe.Method `hash:"3344669382"`
+	create_texture_view        gdunsafe.Method `hash:"283055834"`
+	get_texture                gdunsafe.Method `hash:"750006389"`
+	get_texture_format         gdunsafe.Method `hash:"371461758"`
+	get_texture_slice          gdunsafe.Method `hash:"588440706"`
+	get_texture_slice_view     gdunsafe.Method `hash:"682451778"`
+	get_texture_slice_size     gdunsafe.Method `hash:"2617625368"`
+	clear_context              gdunsafe.Method `hash:"3304788590"`
+	get_color_texture          gdunsafe.Method `hash:"3050822880"`
+	get_color_layer            gdunsafe.Method `hash:"3087988589"`
+	get_depth_texture          gdunsafe.Method `hash:"3050822880"`
+	get_depth_layer            gdunsafe.Method `hash:"3087988589"`
+	get_velocity_texture       gdunsafe.Method `hash:"3050822880"`
+	get_velocity_layer         gdunsafe.Method `hash:"3087988589"`
+	get_render_target          gdunsafe.Method `hash:"2944877500"`
+	get_view_count             gdunsafe.Method `hash:"3905245786"`
+	get_internal_size          gdunsafe.Method `hash:"3690982128"`
+	get_target_size            gdunsafe.Method `hash:"3690982128"`
+	get_scaling_3d_mode        gdunsafe.Method `hash:"976778074"`
+	get_fsr_sharpness          gdunsafe.Method `hash:"1740695150"`
+	get_msaa_3d                gdunsafe.Method `hash:"3109158617"`
+	get_texture_samples        gdunsafe.Method `hash:"407791724"`
+	get_screen_space_aa        gdunsafe.Method `hash:"641513172"`
+	get_use_taa                gdunsafe.Method `hash:"36873697"`
+	get_use_debanding          gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("RenderSceneBuffersRD")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("RenderSceneBuffersRD")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -425,14 +428,14 @@ type class [1]gdclass.RenderSceneBuffersRD
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewRenderSceneBuffersRD(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewRenderSceneBuffersRD(obj[0])
 		return true
 	}
@@ -448,24 +451,25 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetRenderSceneBuffersRD(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.RenderSceneBuffersRD{gdclass.NewRenderSceneBuffersRD(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.RenderSceneBuffersRD{gdclass.NewRenderSceneBuffersRD(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 
 func (self class) HasTexture(context String.Name, name String.Name) bool { //gd:RenderSceneBuffersRD.has_texture
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_texture, gdextension.SizeBool|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8), &struct {
-		context gdextension.StringName
-		name    gdextension.StringName
-	}{pointers.Get(gd.InternalStringName(context)), pointers.Get(gd.InternalStringName(name))})
+	r_args := struct {
+		context gdunsafe.StringName
+		name    gdunsafe.StringName
+	}{pointers.Get(gd.InternalStringName(context)), pointers.Get(gd.InternalStringName(name))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_texture, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(context)
 	runtime.KeepAlive(name)
@@ -473,9 +477,9 @@ func (self class) HasTexture(context String.Name, name String.Name) bool { //gd:
 	return ret
 }
 func (self class) CreateTexture(context String.Name, name String.Name, data_format Rendering.DataFormat, usage_bits int64, texture_samples Rendering.TextureSamples, size Vector2i.XY, layers int64, mipmaps int64, unique bool, discardable bool) RID.Any { //gd:RenderSceneBuffersRD.create_texture
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.create_texture, gdextension.SizeRID|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeVector2i<<24)|(gdextension.SizeInt<<28)|(gdextension.SizeInt<<32)|(gdextension.SizeBool<<36)|(gdextension.SizeBool<<40), &struct {
-		context         gdextension.StringName
-		name            gdextension.StringName
+	r_args := struct {
+		context         gdunsafe.StringName
+		name            gdunsafe.StringName
 		data_format     Rendering.DataFormat
 		usage_bits      int64
 		texture_samples Rendering.TextureSamples
@@ -484,7 +488,8 @@ func (self class) CreateTexture(context String.Name, name String.Name, data_form
 		mipmaps         int64
 		unique          bool
 		discardable     bool
-	}{pointers.Get(gd.InternalStringName(context)), pointers.Get(gd.InternalStringName(name)), data_format, usage_bits, texture_samples, size, layers, mipmaps, unique, discardable})
+	}{pointers.Get(gd.InternalStringName(context)), pointers.Get(gd.InternalStringName(name)), data_format, usage_bits, texture_samples, size, layers, mipmaps, unique, discardable}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.create_texture, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeVector2i<<24)|(gdunsafe.ShapeInt<<28)|(gdunsafe.ShapeInt<<32)|(gdunsafe.ShapeBool<<36)|(gdunsafe.ShapeBool<<40)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(context)
 	runtime.KeepAlive(name)
@@ -492,13 +497,14 @@ func (self class) CreateTexture(context String.Name, name String.Name, data_form
 	return ret
 }
 func (self class) CreateTextureFromFormat(context String.Name, name String.Name, format [1]gdclass.RDTextureFormat, view [1]gdclass.RDTextureView, unique bool) RID.Any { //gd:RenderSceneBuffersRD.create_texture_from_format
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.create_texture_from_format, gdextension.SizeRID|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeObject<<12)|(gdextension.SizeObject<<16)|(gdextension.SizeBool<<20), &struct {
-		context gdextension.StringName
-		name    gdextension.StringName
-		format  gdextension.Object
-		view    gdextension.Object
+	r_args := struct {
+		context gdunsafe.StringName
+		name    gdunsafe.StringName
+		format  gdunsafe.Object
+		view    gdunsafe.Object
 		unique  bool
-	}{pointers.Get(gd.InternalStringName(context)), pointers.Get(gd.InternalStringName(name)), gdextension.Object(gdreference.GetObject(gdclass.GetRDTextureFormat(format[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetRDTextureView(view[0])[0])), unique})
+	}{pointers.Get(gd.InternalStringName(context)), pointers.Get(gd.InternalStringName(name)), gdreference.GetObject(gdclass.GetRDTextureFormat(format[0])[0]), gdreference.GetObject(gdclass.GetRDTextureView(view[0])[0]), unique}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.create_texture_from_format, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)|(gdunsafe.ShapeObject<<12)|(gdunsafe.ShapeObject<<16)|(gdunsafe.ShapeBool<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(context)
 	runtime.KeepAlive(name)
@@ -508,12 +514,13 @@ func (self class) CreateTextureFromFormat(context String.Name, name String.Name,
 	return ret
 }
 func (self class) CreateTextureView(context String.Name, name String.Name, view_name String.Name, view [1]gdclass.RDTextureView) RID.Any { //gd:RenderSceneBuffersRD.create_texture_view
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.create_texture_view, gdextension.SizeRID|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeStringName<<12)|(gdextension.SizeObject<<16), &struct {
-		context   gdextension.StringName
-		name      gdextension.StringName
-		view_name gdextension.StringName
-		view      gdextension.Object
-	}{pointers.Get(gd.InternalStringName(context)), pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(view_name)), gdextension.Object(gdreference.GetObject(gdclass.GetRDTextureView(view[0])[0]))})
+	r_args := struct {
+		context   gdunsafe.StringName
+		name      gdunsafe.StringName
+		view_name gdunsafe.StringName
+		view      gdunsafe.Object
+	}{pointers.Get(gd.InternalStringName(context)), pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(view_name)), gdreference.GetObject(gdclass.GetRDTextureView(view[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.create_texture_view, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)|(gdunsafe.ShapeStringName<<12)|(gdunsafe.ShapeObject<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(context)
 	runtime.KeepAlive(name)
@@ -523,10 +530,11 @@ func (self class) CreateTextureView(context String.Name, name String.Name, view_
 	return ret
 }
 func (self class) GetTexture(context String.Name, name String.Name) RID.Any { //gd:RenderSceneBuffersRD.get_texture
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_texture, gdextension.SizeRID|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8), &struct {
-		context gdextension.StringName
-		name    gdextension.StringName
-	}{pointers.Get(gd.InternalStringName(context)), pointers.Get(gd.InternalStringName(name))})
+	r_args := struct {
+		context gdunsafe.StringName
+		name    gdunsafe.StringName
+	}{pointers.Get(gd.InternalStringName(context)), pointers.Get(gd.InternalStringName(name))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.get_texture, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(context)
 	runtime.KeepAlive(name)
@@ -534,10 +542,11 @@ func (self class) GetTexture(context String.Name, name String.Name) RID.Any { //
 	return ret
 }
 func (self class) GetTextureFormat(context String.Name, name String.Name) [1]gdclass.RDTextureFormat { //gd:RenderSceneBuffersRD.get_texture_format
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_texture_format, gdextension.SizeObject|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8), &struct {
-		context gdextension.StringName
-		name    gdextension.StringName
-	}{pointers.Get(gd.InternalStringName(context)), pointers.Get(gd.InternalStringName(name))})
+	r_args := struct {
+		context gdunsafe.StringName
+		name    gdunsafe.StringName
+	}{pointers.Get(gd.InternalStringName(context)), pointers.Get(gd.InternalStringName(name))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_texture_format, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(context)
 	runtime.KeepAlive(name)
@@ -545,14 +554,15 @@ func (self class) GetTextureFormat(context String.Name, name String.Name) [1]gdc
 	return ret
 }
 func (self class) GetTextureSlice(context String.Name, name String.Name, layer int64, mipmap int64, layers int64, mipmaps int64) RID.Any { //gd:RenderSceneBuffersRD.get_texture_slice
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_texture_slice, gdextension.SizeRID|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeInt<<24), &struct {
-		context gdextension.StringName
-		name    gdextension.StringName
+	r_args := struct {
+		context gdunsafe.StringName
+		name    gdunsafe.StringName
 		layer   int64
 		mipmap  int64
 		layers  int64
 		mipmaps int64
-	}{pointers.Get(gd.InternalStringName(context)), pointers.Get(gd.InternalStringName(name)), layer, mipmap, layers, mipmaps})
+	}{pointers.Get(gd.InternalStringName(context)), pointers.Get(gd.InternalStringName(name)), layer, mipmap, layers, mipmaps}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.get_texture_slice, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeInt<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(context)
 	runtime.KeepAlive(name)
@@ -560,15 +570,16 @@ func (self class) GetTextureSlice(context String.Name, name String.Name, layer i
 	return ret
 }
 func (self class) GetTextureSliceView(context String.Name, name String.Name, layer int64, mipmap int64, layers int64, mipmaps int64, view [1]gdclass.RDTextureView) RID.Any { //gd:RenderSceneBuffersRD.get_texture_slice_view
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_texture_slice_view, gdextension.SizeRID|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeInt<<24)|(gdextension.SizeObject<<28), &struct {
-		context gdextension.StringName
-		name    gdextension.StringName
+	r_args := struct {
+		context gdunsafe.StringName
+		name    gdunsafe.StringName
 		layer   int64
 		mipmap  int64
 		layers  int64
 		mipmaps int64
-		view    gdextension.Object
-	}{pointers.Get(gd.InternalStringName(context)), pointers.Get(gd.InternalStringName(name)), layer, mipmap, layers, mipmaps, gdextension.Object(gdreference.GetObject(gdclass.GetRDTextureView(view[0])[0]))})
+		view    gdunsafe.Object
+	}{pointers.Get(gd.InternalStringName(context)), pointers.Get(gd.InternalStringName(name)), layer, mipmap, layers, mipmaps, gdreference.GetObject(gdclass.GetRDTextureView(view[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.get_texture_slice_view, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeObject<<28)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(context)
 	runtime.KeepAlive(name)
@@ -577,11 +588,12 @@ func (self class) GetTextureSliceView(context String.Name, name String.Name, lay
 	return ret
 }
 func (self class) GetTextureSliceSize(context String.Name, name String.Name, mipmap int64) Vector2i.XY { //gd:RenderSceneBuffersRD.get_texture_slice_size
-	var r_ret = noescape.Call[Vector2i.XY](gd.ObjectChecked(self.AsObject()), methods.get_texture_slice_size, gdextension.SizeVector2i|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeInt<<12), &struct {
-		context gdextension.StringName
-		name    gdextension.StringName
+	r_args := struct {
+		context gdunsafe.StringName
+		name    gdunsafe.StringName
 		mipmap  int64
-	}{pointers.Get(gd.InternalStringName(context)), pointers.Get(gd.InternalStringName(name)), mipmap})
+	}{pointers.Get(gd.InternalStringName(context)), pointers.Get(gd.InternalStringName(name)), mipmap}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2i.XY](methods.get_texture_slice_size, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(context)
 	runtime.KeepAlive(name)
@@ -589,117 +601,135 @@ func (self class) GetTextureSliceSize(context String.Name, name String.Name, mip
 	return ret
 }
 func (self class) ClearContext(context String.Name) { //gd:RenderSceneBuffersRD.clear_context
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_context, 0|(gdextension.SizeStringName<<4), &struct{ context gdextension.StringName }{pointers.Get(gd.InternalStringName(context))})
+	r_args := struct{ context gdunsafe.StringName }{pointers.Get(gd.InternalStringName(context))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_context, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(context)
 }
 func (self class) GetColorTexture(msaa bool) RID.Any { //gd:RenderSceneBuffersRD.get_color_texture
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_color_texture, gdextension.SizeRID|(gdextension.SizeBool<<4), &struct{ msaa bool }{msaa})
+	r_args := struct{ msaa bool }{msaa}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.get_color_texture, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetColorLayer(layer int64, msaa bool) RID.Any { //gd:RenderSceneBuffersRD.get_color_layer
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_color_layer, gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		layer int64
 		msaa  bool
-	}{layer, msaa})
+	}{layer, msaa}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.get_color_layer, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetDepthTexture(msaa bool) RID.Any { //gd:RenderSceneBuffersRD.get_depth_texture
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_depth_texture, gdextension.SizeRID|(gdextension.SizeBool<<4), &struct{ msaa bool }{msaa})
+	r_args := struct{ msaa bool }{msaa}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.get_depth_texture, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetDepthLayer(layer int64, msaa bool) RID.Any { //gd:RenderSceneBuffersRD.get_depth_layer
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_depth_layer, gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		layer int64
 		msaa  bool
-	}{layer, msaa})
+	}{layer, msaa}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.get_depth_layer, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetVelocityTexture(msaa bool) RID.Any { //gd:RenderSceneBuffersRD.get_velocity_texture
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_velocity_texture, gdextension.SizeRID|(gdextension.SizeBool<<4), &struct{ msaa bool }{msaa})
+	r_args := struct{ msaa bool }{msaa}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.get_velocity_texture, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetVelocityLayer(layer int64, msaa bool) RID.Any { //gd:RenderSceneBuffersRD.get_velocity_layer
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_velocity_layer, gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		layer int64
 		msaa  bool
-	}{layer, msaa})
+	}{layer, msaa}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.get_velocity_layer, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetRenderTarget() RID.Any { //gd:RenderSceneBuffersRD.get_render_target
-	var r_ret = jumponly.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_render_target, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_render_target, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetViewCount() int64 { //gd:RenderSceneBuffersRD.get_view_count
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_view_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_view_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetInternalSize() Vector2i.XY { //gd:RenderSceneBuffersRD.get_internal_size
-	var r_ret = jumponly.Call[Vector2i.XY](gd.ObjectChecked(self.AsObject()), methods.get_internal_size, gdextension.SizeVector2i, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector2i.XY](gd.ObjectChecked(self.AsObject()), methods.get_internal_size, gdunsafe.Shape(gdunsafe.ShapeVector2i), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetTargetSize() Vector2i.XY { //gd:RenderSceneBuffersRD.get_target_size
-	var r_ret = jumponly.Call[Vector2i.XY](gd.ObjectChecked(self.AsObject()), methods.get_target_size, gdextension.SizeVector2i, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector2i.XY](gd.ObjectChecked(self.AsObject()), methods.get_target_size, gdunsafe.Shape(gdunsafe.ShapeVector2i), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetScaling3dMode() RenderingServer.ViewportScaling3DMode { //gd:RenderSceneBuffersRD.get_scaling_3d_mode
-	var r_ret = jumponly.Call[RenderingServer.ViewportScaling3DMode](gd.ObjectChecked(self.AsObject()), methods.get_scaling_3d_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[RenderingServer.ViewportScaling3DMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_scaling_3d_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetFsrSharpness() float64 { //gd:RenderSceneBuffersRD.get_fsr_sharpness
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_fsr_sharpness, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_fsr_sharpness, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetMsaa3d() RenderingServer.ViewportMSAA { //gd:RenderSceneBuffersRD.get_msaa_3d
-	var r_ret = jumponly.Call[RenderingServer.ViewportMSAA](gd.ObjectChecked(self.AsObject()), methods.get_msaa_3d, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[RenderingServer.ViewportMSAA](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_msaa_3d, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetTextureSamples() Rendering.TextureSamples { //gd:RenderSceneBuffersRD.get_texture_samples
-	var r_ret = jumponly.Call[Rendering.TextureSamples](gd.ObjectChecked(self.AsObject()), methods.get_texture_samples, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.TextureSamples](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_texture_samples, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetScreenSpaceAa() RenderingServer.ViewportScreenSpaceAA { //gd:RenderSceneBuffersRD.get_screen_space_aa
-	var r_ret = jumponly.Call[RenderingServer.ViewportScreenSpaceAA](gd.ObjectChecked(self.AsObject()), methods.get_screen_space_aa, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[RenderingServer.ViewportScreenSpaceAA](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_screen_space_aa, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetUseTaa() bool { //gd:RenderSceneBuffersRD.get_use_taa
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_use_taa, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_use_taa, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetUseDebanding() bool { //gd:RenderSceneBuffersRD.get_use_debanding
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_use_debanding, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_use_debanding, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

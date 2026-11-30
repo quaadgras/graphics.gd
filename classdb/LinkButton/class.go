@@ -14,9 +14,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -59,7 +60,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -69,7 +72,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -102,37 +105,37 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.LinkButton
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_text                                  gdextension.MethodForClass `hash:"83702148"`
-	get_text                                  gdextension.MethodForClass `hash:"201670096"`
-	set_text_overrun_behavior                 gdextension.MethodForClass `hash:"1008890932"`
-	get_text_overrun_behavior                 gdextension.MethodForClass `hash:"3779142101"`
-	set_ellipsis_char                         gdextension.MethodForClass `hash:"83702148"`
-	get_ellipsis_char                         gdextension.MethodForClass `hash:"201670096"`
-	set_text_direction                        gdextension.MethodForClass `hash:"119160795"`
-	get_text_direction                        gdextension.MethodForClass `hash:"797257663"`
-	set_language                              gdextension.MethodForClass `hash:"83702148"`
-	get_language                              gdextension.MethodForClass `hash:"201670096"`
-	set_uri                                   gdextension.MethodForClass `hash:"83702148"`
-	get_uri                                   gdextension.MethodForClass `hash:"201670096"`
-	set_underline_mode                        gdextension.MethodForClass `hash:"4032947085"`
-	get_underline_mode                        gdextension.MethodForClass `hash:"568343738"`
-	set_structured_text_bidi_override         gdextension.MethodForClass `hash:"55961453"`
-	get_structured_text_bidi_override         gdextension.MethodForClass `hash:"3385126229"`
-	set_structured_text_bidi_override_options gdextension.MethodForClass `hash:"381264803"`
-	get_structured_text_bidi_override_options gdextension.MethodForClass `hash:"3995934104"`
+	set_text                                  gdunsafe.Method `hash:"83702148"`
+	get_text                                  gdunsafe.Method `hash:"201670096"`
+	set_text_overrun_behavior                 gdunsafe.Method `hash:"1008890932"`
+	get_text_overrun_behavior                 gdunsafe.Method `hash:"3779142101"`
+	set_ellipsis_char                         gdunsafe.Method `hash:"83702148"`
+	get_ellipsis_char                         gdunsafe.Method `hash:"201670096"`
+	set_text_direction                        gdunsafe.Method `hash:"119160795"`
+	get_text_direction                        gdunsafe.Method `hash:"797257663"`
+	set_language                              gdunsafe.Method `hash:"83702148"`
+	get_language                              gdunsafe.Method `hash:"201670096"`
+	set_uri                                   gdunsafe.Method `hash:"83702148"`
+	get_uri                                   gdunsafe.Method `hash:"201670096"`
+	set_underline_mode                        gdunsafe.Method `hash:"4032947085"`
+	get_underline_mode                        gdunsafe.Method `hash:"568343738"`
+	set_structured_text_bidi_override         gdunsafe.Method `hash:"55961453"`
+	get_structured_text_bidi_override         gdunsafe.Method `hash:"3385126229"`
+	set_structured_text_bidi_override_options gdunsafe.Method `hash:"381264803"`
+	get_structured_text_bidi_override_options gdunsafe.Method `hash:"3995934104"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("LinkButton")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("LinkButton")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -151,14 +154,14 @@ type class [1]gdclass.LinkButton
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewLinkButton(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewLinkButton(obj[0])
 		return true
 	}
@@ -174,15 +177,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetLinkButton(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.LinkButton{gdclass.NewLinkButton(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.LinkButton{gdclass.NewLinkButton(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -309,98 +312,116 @@ func (self Instance) SetStructuredTextBidiOverrideOptions(value []any) Instance 
 }
 
 func (self class) SetText(text String.Readable) { //gd:LinkButton.set_text
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_text, 0|(gdextension.SizeString<<4), &struct{ text gdextension.String }{pointers.Get(gd.InternalString(text))})
+	r_args := struct{ text gdunsafe.String }{pointers.Get(gd.InternalString(text))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_text, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(text)
 }
 func (self class) GetText() String.Readable { //gd:LinkButton.get_text
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_text, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_text, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetTextOverrunBehavior(overrun_behavior TextServer.OverrunBehavior) { //gd:LinkButton.set_text_overrun_behavior
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_text_overrun_behavior, 0|(gdextension.SizeInt<<4), &struct{ overrun_behavior TextServer.OverrunBehavior }{overrun_behavior})
+	r_args := struct{ overrun_behavior TextServer.OverrunBehavior }{overrun_behavior}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_text_overrun_behavior, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextOverrunBehavior() TextServer.OverrunBehavior { //gd:LinkButton.get_text_overrun_behavior
-	var r_ret = jumponly.Call[TextServer.OverrunBehavior](gd.ObjectChecked(self.AsObject()), methods.get_text_overrun_behavior, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[TextServer.OverrunBehavior](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_text_overrun_behavior, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEllipsisChar(char String.Readable) { //gd:LinkButton.set_ellipsis_char
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_ellipsis_char, 0|(gdextension.SizeString<<4), &struct{ char gdextension.String }{pointers.Get(gd.InternalString(char))})
+	r_args := struct{ char gdunsafe.String }{pointers.Get(gd.InternalString(char))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ellipsis_char, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(char)
 }
 func (self class) GetEllipsisChar() String.Readable { //gd:LinkButton.get_ellipsis_char
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_ellipsis_char, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_ellipsis_char, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetTextDirection(direction Control.TextDirection) { //gd:LinkButton.set_text_direction
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_text_direction, 0|(gdextension.SizeInt<<4), &struct{ direction Control.TextDirection }{direction})
+	r_args := struct{ direction Control.TextDirection }{direction}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_text_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextDirection() Control.TextDirection { //gd:LinkButton.get_text_direction
-	var r_ret = jumponly.Call[Control.TextDirection](gd.ObjectChecked(self.AsObject()), methods.get_text_direction, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Control.TextDirection](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_text_direction, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLanguage(language String.Readable) { //gd:LinkButton.set_language
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_language, 0|(gdextension.SizeString<<4), &struct{ language gdextension.String }{pointers.Get(gd.InternalString(language))})
+	r_args := struct{ language gdunsafe.String }{pointers.Get(gd.InternalString(language))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_language, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(language)
 }
 func (self class) GetLanguage() String.Readable { //gd:LinkButton.get_language
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_language, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_language, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetUri(uri String.Readable) { //gd:LinkButton.set_uri
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_uri, 0|(gdextension.SizeString<<4), &struct{ uri gdextension.String }{pointers.Get(gd.InternalString(uri))})
+	r_args := struct{ uri gdunsafe.String }{pointers.Get(gd.InternalString(uri))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_uri, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(uri)
 }
 func (self class) GetUri() String.Readable { //gd:LinkButton.get_uri
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_uri, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_uri, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetUnderlineMode(underline_mode UnderlineMode) { //gd:LinkButton.set_underline_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_underline_mode, 0|(gdextension.SizeInt<<4), &struct{ underline_mode UnderlineMode }{underline_mode})
+	r_args := struct{ underline_mode UnderlineMode }{underline_mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_underline_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUnderlineMode() UnderlineMode { //gd:LinkButton.get_underline_mode
-	var r_ret = jumponly.Call[UnderlineMode](gd.ObjectChecked(self.AsObject()), methods.get_underline_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[UnderlineMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_underline_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetStructuredTextBidiOverride(parser TextServer.StructuredTextParser) { //gd:LinkButton.set_structured_text_bidi_override
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_structured_text_bidi_override, 0|(gdextension.SizeInt<<4), &struct {
+	r_args := struct {
 		parser TextServer.StructuredTextParser
-	}{parser})
+	}{parser}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_structured_text_bidi_override, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStructuredTextBidiOverride() TextServer.StructuredTextParser { //gd:LinkButton.get_structured_text_bidi_override
-	var r_ret = jumponly.Call[TextServer.StructuredTextParser](gd.ObjectChecked(self.AsObject()), methods.get_structured_text_bidi_override, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[TextServer.StructuredTextParser](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_structured_text_bidi_override, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetStructuredTextBidiOverrideOptions(args Array.Any) { //gd:LinkButton.set_structured_text_bidi_override_options
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_structured_text_bidi_override_options, 0|(gdextension.SizeArray<<4), &struct{ args gdextension.Array }{pointers.Get(gd.InternalArray(args))})
+	r_args := struct{ args gdunsafe.Array }{pointers.Get(gd.InternalArray(args))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_structured_text_bidi_override_options, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(args)
 }
 func (self class) GetStructuredTextBidiOverrideOptions() Array.Any { //gd:LinkButton.get_structured_text_bidi_override_options
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_structured_text_bidi_override_options, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_structured_text_bidi_override_options, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret

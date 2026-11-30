@@ -27,9 +27,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -72,7 +73,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -82,7 +85,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -115,71 +118,71 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.Camera2D
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_offset                     gdextension.MethodForClass `hash:"743155724"`
-	get_offset                     gdextension.MethodForClass `hash:"3341600327"`
-	set_anchor_mode                gdextension.MethodForClass `hash:"2050398218"`
-	get_anchor_mode                gdextension.MethodForClass `hash:"155978067"`
-	set_ignore_rotation            gdextension.MethodForClass `hash:"2586408642"`
-	is_ignoring_rotation           gdextension.MethodForClass `hash:"36873697"`
-	set_process_callback           gdextension.MethodForClass `hash:"4201947462"`
-	get_process_callback           gdextension.MethodForClass `hash:"2325344499"`
-	set_enabled                    gdextension.MethodForClass `hash:"2586408642"`
-	is_enabled                     gdextension.MethodForClass `hash:"36873697"`
-	make_current                   gdextension.MethodForClass `hash:"3218959716"`
-	is_current                     gdextension.MethodForClass `hash:"36873697"`
-	set_limit_enabled              gdextension.MethodForClass `hash:"2586408642"`
-	is_limit_enabled               gdextension.MethodForClass `hash:"36873697"`
-	set_limit                      gdextension.MethodForClass `hash:"437707142"`
-	get_limit                      gdextension.MethodForClass `hash:"1983885014"`
-	set_limit_smoothing_enabled    gdextension.MethodForClass `hash:"2586408642"`
-	is_limit_smoothing_enabled     gdextension.MethodForClass `hash:"36873697"`
-	set_drag_vertical_enabled      gdextension.MethodForClass `hash:"2586408642"`
-	is_drag_vertical_enabled       gdextension.MethodForClass `hash:"36873697"`
-	set_drag_horizontal_enabled    gdextension.MethodForClass `hash:"2586408642"`
-	is_drag_horizontal_enabled     gdextension.MethodForClass `hash:"36873697"`
-	set_drag_vertical_offset       gdextension.MethodForClass `hash:"373806689"`
-	get_drag_vertical_offset       gdextension.MethodForClass `hash:"1740695150"`
-	set_drag_horizontal_offset     gdextension.MethodForClass `hash:"373806689"`
-	get_drag_horizontal_offset     gdextension.MethodForClass `hash:"1740695150"`
-	set_drag_margin                gdextension.MethodForClass `hash:"4290182280"`
-	get_drag_margin                gdextension.MethodForClass `hash:"2869120046"`
-	get_target_position            gdextension.MethodForClass `hash:"3341600327"`
-	get_screen_center_position     gdextension.MethodForClass `hash:"3341600327"`
-	get_screen_rotation            gdextension.MethodForClass `hash:"1740695150"`
-	set_zoom                       gdextension.MethodForClass `hash:"743155724"`
-	get_zoom                       gdextension.MethodForClass `hash:"3341600327"`
-	set_custom_viewport            gdextension.MethodForClass `hash:"1078189570"`
-	get_custom_viewport            gdextension.MethodForClass `hash:"3160264692"`
-	set_position_smoothing_speed   gdextension.MethodForClass `hash:"373806689"`
-	get_position_smoothing_speed   gdextension.MethodForClass `hash:"1740695150"`
-	set_position_smoothing_enabled gdextension.MethodForClass `hash:"2586408642"`
-	is_position_smoothing_enabled  gdextension.MethodForClass `hash:"36873697"`
-	set_rotation_smoothing_enabled gdextension.MethodForClass `hash:"2586408642"`
-	is_rotation_smoothing_enabled  gdextension.MethodForClass `hash:"36873697"`
-	set_rotation_smoothing_speed   gdextension.MethodForClass `hash:"373806689"`
-	get_rotation_smoothing_speed   gdextension.MethodForClass `hash:"1740695150"`
-	force_update_scroll            gdextension.MethodForClass `hash:"3218959716"`
-	reset_smoothing                gdextension.MethodForClass `hash:"3218959716"`
-	align                          gdextension.MethodForClass `hash:"3218959716"`
-	set_screen_drawing_enabled     gdextension.MethodForClass `hash:"2586408642"`
-	is_screen_drawing_enabled      gdextension.MethodForClass `hash:"36873697"`
-	set_limit_drawing_enabled      gdextension.MethodForClass `hash:"2586408642"`
-	is_limit_drawing_enabled       gdextension.MethodForClass `hash:"36873697"`
-	set_margin_drawing_enabled     gdextension.MethodForClass `hash:"2586408642"`
-	is_margin_drawing_enabled      gdextension.MethodForClass `hash:"36873697"`
+	set_offset                     gdunsafe.Method `hash:"743155724"`
+	get_offset                     gdunsafe.Method `hash:"3341600327"`
+	set_anchor_mode                gdunsafe.Method `hash:"2050398218"`
+	get_anchor_mode                gdunsafe.Method `hash:"155978067"`
+	set_ignore_rotation            gdunsafe.Method `hash:"2586408642"`
+	is_ignoring_rotation           gdunsafe.Method `hash:"36873697"`
+	set_process_callback           gdunsafe.Method `hash:"4201947462"`
+	get_process_callback           gdunsafe.Method `hash:"2325344499"`
+	set_enabled                    gdunsafe.Method `hash:"2586408642"`
+	is_enabled                     gdunsafe.Method `hash:"36873697"`
+	make_current                   gdunsafe.Method `hash:"3218959716"`
+	is_current                     gdunsafe.Method `hash:"36873697"`
+	set_limit_enabled              gdunsafe.Method `hash:"2586408642"`
+	is_limit_enabled               gdunsafe.Method `hash:"36873697"`
+	set_limit                      gdunsafe.Method `hash:"437707142"`
+	get_limit                      gdunsafe.Method `hash:"1983885014"`
+	set_limit_smoothing_enabled    gdunsafe.Method `hash:"2586408642"`
+	is_limit_smoothing_enabled     gdunsafe.Method `hash:"36873697"`
+	set_drag_vertical_enabled      gdunsafe.Method `hash:"2586408642"`
+	is_drag_vertical_enabled       gdunsafe.Method `hash:"36873697"`
+	set_drag_horizontal_enabled    gdunsafe.Method `hash:"2586408642"`
+	is_drag_horizontal_enabled     gdunsafe.Method `hash:"36873697"`
+	set_drag_vertical_offset       gdunsafe.Method `hash:"373806689"`
+	get_drag_vertical_offset       gdunsafe.Method `hash:"1740695150"`
+	set_drag_horizontal_offset     gdunsafe.Method `hash:"373806689"`
+	get_drag_horizontal_offset     gdunsafe.Method `hash:"1740695150"`
+	set_drag_margin                gdunsafe.Method `hash:"4290182280"`
+	get_drag_margin                gdunsafe.Method `hash:"2869120046"`
+	get_target_position            gdunsafe.Method `hash:"3341600327"`
+	get_screen_center_position     gdunsafe.Method `hash:"3341600327"`
+	get_screen_rotation            gdunsafe.Method `hash:"1740695150"`
+	set_zoom                       gdunsafe.Method `hash:"743155724"`
+	get_zoom                       gdunsafe.Method `hash:"3341600327"`
+	set_custom_viewport            gdunsafe.Method `hash:"1078189570"`
+	get_custom_viewport            gdunsafe.Method `hash:"3160264692"`
+	set_position_smoothing_speed   gdunsafe.Method `hash:"373806689"`
+	get_position_smoothing_speed   gdunsafe.Method `hash:"1740695150"`
+	set_position_smoothing_enabled gdunsafe.Method `hash:"2586408642"`
+	is_position_smoothing_enabled  gdunsafe.Method `hash:"36873697"`
+	set_rotation_smoothing_enabled gdunsafe.Method `hash:"2586408642"`
+	is_rotation_smoothing_enabled  gdunsafe.Method `hash:"36873697"`
+	set_rotation_smoothing_speed   gdunsafe.Method `hash:"373806689"`
+	get_rotation_smoothing_speed   gdunsafe.Method `hash:"1740695150"`
+	force_update_scroll            gdunsafe.Method `hash:"3218959716"`
+	reset_smoothing                gdunsafe.Method `hash:"3218959716"`
+	align                          gdunsafe.Method `hash:"3218959716"`
+	set_screen_drawing_enabled     gdunsafe.Method `hash:"2586408642"`
+	is_screen_drawing_enabled      gdunsafe.Method `hash:"36873697"`
+	set_limit_drawing_enabled      gdunsafe.Method `hash:"2586408642"`
+	is_limit_drawing_enabled       gdunsafe.Method `hash:"36873697"`
+	set_margin_drawing_enabled     gdunsafe.Method `hash:"2586408642"`
+	is_margin_drawing_enabled      gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("Camera2D")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("Camera2D")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -283,14 +286,14 @@ type class [1]gdclass.Camera2D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewCamera2D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewCamera2D(obj[0])
 		return true
 	}
@@ -306,15 +309,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetCamera2D(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.Camera2D{gdclass.NewCamera2D(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.Camera2D{gdclass.NewCamera2D(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -743,268 +746,320 @@ func (self Instance) SetEditorDrawDragMargin(value bool) Instance { //gd:Camera2
 }
 
 func (self class) SetOffset(offset Vector2.XY) { //gd:Camera2D.set_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_offset, 0|(gdextension.SizeVector2<<4), &struct{ offset Vector2.XY }{offset})
+	r_args := struct{ offset Vector2.XY }{offset}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffset() Vector2.XY { //gd:Camera2D.get_offset
-	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_offset, gdextension.SizeVector2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_offset, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAnchorMode(anchor_mode AnchorMode) { //gd:Camera2D.set_anchor_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_anchor_mode, 0|(gdextension.SizeInt<<4), &struct{ anchor_mode AnchorMode }{anchor_mode})
+	r_args := struct{ anchor_mode AnchorMode }{anchor_mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_anchor_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAnchorMode() AnchorMode { //gd:Camera2D.get_anchor_mode
-	var r_ret = jumponly.Call[AnchorMode](gd.ObjectChecked(self.AsObject()), methods.get_anchor_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[AnchorMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_anchor_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetIgnoreRotation(ignore bool) { //gd:Camera2D.set_ignore_rotation
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_ignore_rotation, 0|(gdextension.SizeBool<<4), &struct{ ignore bool }{ignore})
+	r_args := struct{ ignore bool }{ignore}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ignore_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsIgnoringRotation() bool { //gd:Camera2D.is_ignoring_rotation
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_ignoring_rotation, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_ignoring_rotation, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetProcessCallback(mode Camera2DProcessCallback) { //gd:Camera2D.set_process_callback
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_process_callback, 0|(gdextension.SizeInt<<4), &struct{ mode Camera2DProcessCallback }{mode})
+	r_args := struct{ mode Camera2DProcessCallback }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_process_callback, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetProcessCallback() Camera2DProcessCallback { //gd:Camera2D.get_process_callback
-	var r_ret = jumponly.Call[Camera2DProcessCallback](gd.ObjectChecked(self.AsObject()), methods.get_process_callback, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Camera2DProcessCallback](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_process_callback, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEnabled(enabled bool) { //gd:Camera2D.set_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEnabled() bool { //gd:Camera2D.is_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) MakeCurrent() { //gd:Camera2D.make_current
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.make_current, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.make_current, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCurrent() bool { //gd:Camera2D.is_current
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_current, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_current, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLimitEnabled(limit_enabled bool) { //gd:Camera2D.set_limit_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_limit_enabled, 0|(gdextension.SizeBool<<4), &struct{ limit_enabled bool }{limit_enabled})
+	r_args := struct{ limit_enabled bool }{limit_enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_limit_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsLimitEnabled() bool { //gd:Camera2D.is_limit_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_limit_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_limit_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLimit(margin Rect2.Side, limit int64) { //gd:Camera2D.set_limit
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_limit, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		margin Rect2.Side
 		limit  int64
-	}{margin, limit})
+	}{margin, limit}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_limit, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLimit(margin Rect2.Side) int64 { //gd:Camera2D.get_limit
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_limit, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ margin Rect2.Side }{margin})
+	r_args := struct{ margin Rect2.Side }{margin}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_limit, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLimitSmoothingEnabled(limit_smoothing_enabled bool) { //gd:Camera2D.set_limit_smoothing_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_limit_smoothing_enabled, 0|(gdextension.SizeBool<<4), &struct{ limit_smoothing_enabled bool }{limit_smoothing_enabled})
+	r_args := struct{ limit_smoothing_enabled bool }{limit_smoothing_enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_limit_smoothing_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsLimitSmoothingEnabled() bool { //gd:Camera2D.is_limit_smoothing_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_limit_smoothing_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_limit_smoothing_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDragVerticalEnabled(enabled bool) { //gd:Camera2D.set_drag_vertical_enabled
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_drag_vertical_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_drag_vertical_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDragVerticalEnabled() bool { //gd:Camera2D.is_drag_vertical_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_drag_vertical_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_drag_vertical_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDragHorizontalEnabled(enabled bool) { //gd:Camera2D.set_drag_horizontal_enabled
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_drag_horizontal_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_drag_horizontal_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDragHorizontalEnabled() bool { //gd:Camera2D.is_drag_horizontal_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_drag_horizontal_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_drag_horizontal_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDragVerticalOffset(offset float64) { //gd:Camera2D.set_drag_vertical_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_drag_vertical_offset, 0|(gdextension.SizeFloat<<4), &struct{ offset float64 }{offset})
+	r_args := struct{ offset float64 }{offset}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_drag_vertical_offset, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDragVerticalOffset() float64 { //gd:Camera2D.get_drag_vertical_offset
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_drag_vertical_offset, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_drag_vertical_offset, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDragHorizontalOffset(offset float64) { //gd:Camera2D.set_drag_horizontal_offset
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_drag_horizontal_offset, 0|(gdextension.SizeFloat<<4), &struct{ offset float64 }{offset})
+	r_args := struct{ offset float64 }{offset}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_drag_horizontal_offset, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDragHorizontalOffset() float64 { //gd:Camera2D.get_drag_horizontal_offset
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_drag_horizontal_offset, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_drag_horizontal_offset, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDragMargin(margin Rect2.Side, drag_margin float64) { //gd:Camera2D.set_drag_margin
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_drag_margin, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		margin      Rect2.Side
 		drag_margin float64
-	}{margin, drag_margin})
+	}{margin, drag_margin}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_drag_margin, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDragMargin(margin Rect2.Side) float64 { //gd:Camera2D.get_drag_margin
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_drag_margin, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ margin Rect2.Side }{margin})
+	r_args := struct{ margin Rect2.Side }{margin}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_drag_margin, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetTargetPosition() Vector2.XY { //gd:Camera2D.get_target_position
-	var r_ret = noescape.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_target_position, gdextension.SizeVector2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2.XY](methods.get_target_position, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetScreenCenterPosition() Vector2.XY { //gd:Camera2D.get_screen_center_position
-	var r_ret = noescape.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_screen_center_position, gdextension.SizeVector2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2.XY](methods.get_screen_center_position, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetScreenRotation() float64 { //gd:Camera2D.get_screen_rotation
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_screen_rotation, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_screen_rotation, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetZoom(zoom Vector2.XY) { //gd:Camera2D.set_zoom
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_zoom, 0|(gdextension.SizeVector2<<4), &struct{ zoom Vector2.XY }{zoom})
+	r_args := struct{ zoom Vector2.XY }{zoom}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_zoom, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetZoom() Vector2.XY { //gd:Camera2D.get_zoom
-	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_zoom, gdextension.SizeVector2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_zoom, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCustomViewport(viewport [1]gdclass.Node) { //gd:Camera2D.set_custom_viewport
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_custom_viewport, 0|(gdextension.SizeObject<<4), &struct{ viewport gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetNode(viewport[0])[0]))})
+	r_args := struct{ viewport gdunsafe.Object }{gdreference.GetObject(gdclass.GetNode(viewport[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_custom_viewport, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(viewport[0].Anchor())
 }
 func (self class) GetCustomViewport() [1]gdclass.Node { //gd:Camera2D.get_custom_viewport
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_custom_viewport, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_custom_viewport, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Node{gdclass.NewNode(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) SetPositionSmoothingSpeed(position_smoothing_speed float64) { //gd:Camera2D.set_position_smoothing_speed
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_position_smoothing_speed, 0|(gdextension.SizeFloat<<4), &struct{ position_smoothing_speed float64 }{position_smoothing_speed})
+	r_args := struct{ position_smoothing_speed float64 }{position_smoothing_speed}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_position_smoothing_speed, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPositionSmoothingSpeed() float64 { //gd:Camera2D.get_position_smoothing_speed
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_position_smoothing_speed, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_position_smoothing_speed, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPositionSmoothingEnabled(enabled bool) { //gd:Camera2D.set_position_smoothing_enabled
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_position_smoothing_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_position_smoothing_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPositionSmoothingEnabled() bool { //gd:Camera2D.is_position_smoothing_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_position_smoothing_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_position_smoothing_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRotationSmoothingEnabled(enabled bool) { //gd:Camera2D.set_rotation_smoothing_enabled
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_rotation_smoothing_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_rotation_smoothing_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsRotationSmoothingEnabled() bool { //gd:Camera2D.is_rotation_smoothing_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_rotation_smoothing_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_rotation_smoothing_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRotationSmoothingSpeed(speed float64) { //gd:Camera2D.set_rotation_smoothing_speed
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_rotation_smoothing_speed, 0|(gdextension.SizeFloat<<4), &struct{ speed float64 }{speed})
+	r_args := struct{ speed float64 }{speed}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_rotation_smoothing_speed, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRotationSmoothingSpeed() float64 { //gd:Camera2D.get_rotation_smoothing_speed
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_rotation_smoothing_speed, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_rotation_smoothing_speed, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ForceUpdateScroll() { //gd:Camera2D.force_update_scroll
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.force_update_scroll, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.force_update_scroll, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ResetSmoothing() { //gd:Camera2D.reset_smoothing
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.reset_smoothing, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.reset_smoothing, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Align() { //gd:Camera2D.align
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.align, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.align, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetScreenDrawingEnabled(screen_drawing_enabled bool) { //gd:Camera2D.set_screen_drawing_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_screen_drawing_enabled, 0|(gdextension.SizeBool<<4), &struct{ screen_drawing_enabled bool }{screen_drawing_enabled})
+	r_args := struct{ screen_drawing_enabled bool }{screen_drawing_enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_screen_drawing_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsScreenDrawingEnabled() bool { //gd:Camera2D.is_screen_drawing_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_screen_drawing_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_screen_drawing_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLimitDrawingEnabled(limit_drawing_enabled bool) { //gd:Camera2D.set_limit_drawing_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_limit_drawing_enabled, 0|(gdextension.SizeBool<<4), &struct{ limit_drawing_enabled bool }{limit_drawing_enabled})
+	r_args := struct{ limit_drawing_enabled bool }{limit_drawing_enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_limit_drawing_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsLimitDrawingEnabled() bool { //gd:Camera2D.is_limit_drawing_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_limit_drawing_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_limit_drawing_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMarginDrawingEnabled(margin_drawing_enabled bool) { //gd:Camera2D.set_margin_drawing_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_margin_drawing_enabled, 0|(gdextension.SizeBool<<4), &struct{ margin_drawing_enabled bool }{margin_drawing_enabled})
+	r_args := struct{ margin_drawing_enabled bool }{margin_drawing_enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_margin_drawing_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsMarginDrawingEnabled() bool { //gd:Camera2D.is_margin_drawing_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_margin_drawing_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_margin_drawing_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

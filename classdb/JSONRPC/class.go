@@ -13,9 +13,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -52,7 +53,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -61,7 +64,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -94,26 +97,26 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.JSONRPC
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_method          gdextension.MethodForClass `hash:"2137474292"`
-	process_action      gdextension.MethodForClass `hash:"2963479484"`
-	process_string      gdextension.MethodForClass `hash:"1703090593"`
-	make_request        gdextension.MethodForClass `hash:"3423508980"`
-	make_response       gdextension.MethodForClass `hash:"5053918"`
-	make_notification   gdextension.MethodForClass `hash:"2949127017"`
-	make_response_error gdextension.MethodForClass `hash:"928596297"`
+	set_method          gdunsafe.Method `hash:"2137474292"`
+	process_action      gdunsafe.Method `hash:"2963479484"`
+	process_string      gdunsafe.Method `hash:"1703090593"`
+	make_request        gdunsafe.Method `hash:"3423508980"`
+	make_response       gdunsafe.Method `hash:"5053918"`
+	make_notification   gdunsafe.Method `hash:"2949127017"`
+	make_response_error gdunsafe.Method `hash:"928596297"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("JSONRPC")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("JSONRPC")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -243,14 +246,14 @@ type class [1]gdclass.JSONRPC
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewJSONRPC(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewJSONRPC(obj[0])
 		return true
 	}
@@ -266,51 +269,55 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetJSONRPC(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.JSONRPC{gdclass.NewJSONRPC(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.JSONRPC{gdclass.NewJSONRPC(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 
 func (self class) SetMethod(name String.Readable, callback Callable.Function) { //gd:JSONRPC.set_method
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_method, 0|(gdextension.SizeString<<4)|(gdextension.SizeCallable<<8), &struct {
-		name     gdextension.String
-		callback gdextension.Callable
-	}{pointers.Get(gd.InternalString(name)), pointers.Get(gd.InternalCallable(callback))})
+	r_args := struct {
+		name     gdunsafe.String
+		callback gdunsafe.Callable
+	}{pointers.Get(gd.InternalString(name)), pointers.Get(gd.InternalCallable(callback))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_method, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(callback)
 }
 func (self class) ProcessAction(action variant.Any, recurse bool) variant.Any { //gd:JSONRPC.process_action
-	var r_ret = noescape.Call[gdextension.Variant](gd.ObjectChecked(self.AsObject()), methods.process_action, gdextension.SizeVariant|(gdextension.SizeVariant<<4)|(gdextension.SizeBool<<8), &struct {
-		action  gdextension.Variant
+	r_args := struct {
+		action  gdunsafe.Variant
 		recurse bool
-	}{gdextension.Variant(pointers.Get(gd.InternalVariant(action))), recurse})
+	}{pointers.Get(gd.InternalVariant(action)), recurse}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Variant](methods.process_action, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeVariant<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(action)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) ProcessString(action String.Readable) String.Readable { //gd:JSONRPC.process_string
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.process_string, gdextension.SizeString|(gdextension.SizeString<<4), &struct{ action gdextension.String }{pointers.Get(gd.InternalString(action))})
+	r_args := struct{ action gdunsafe.String }{pointers.Get(gd.InternalString(action))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.process_string, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(action)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) MakeRequest(method String.Readable, params variant.Any, id variant.Any) Dictionary.Any { //gd:JSONRPC.make_request
-	var r_ret = noescape.Call[gdextension.Dictionary](gd.ObjectChecked(self.AsObject()), methods.make_request, gdextension.SizeDictionary|(gdextension.SizeString<<4)|(gdextension.SizeVariant<<8)|(gdextension.SizeVariant<<12), &struct {
-		method gdextension.String
-		params gdextension.Variant
-		id     gdextension.Variant
-	}{pointers.Get(gd.InternalString(method)), gdextension.Variant(pointers.Get(gd.InternalVariant(params))), gdextension.Variant(pointers.Get(gd.InternalVariant(id)))})
+	r_args := struct {
+		method gdunsafe.String
+		params gdunsafe.Variant
+		id     gdunsafe.Variant
+	}{pointers.Get(gd.InternalString(method)), pointers.Get(gd.InternalVariant(params)), pointers.Get(gd.InternalVariant(id))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Dictionary](methods.make_request, gdunsafe.Shape(gdunsafe.ShapeDictionary|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeVariant<<8)|(gdunsafe.ShapeVariant<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(method)
 	runtime.KeepAlive(params)
@@ -319,10 +326,11 @@ func (self class) MakeRequest(method String.Readable, params variant.Any, id var
 	return ret
 }
 func (self class) MakeResponse(result variant.Any, id variant.Any) Dictionary.Any { //gd:JSONRPC.make_response
-	var r_ret = noescape.Call[gdextension.Dictionary](gd.ObjectChecked(self.AsObject()), methods.make_response, gdextension.SizeDictionary|(gdextension.SizeVariant<<4)|(gdextension.SizeVariant<<8), &struct {
-		result gdextension.Variant
-		id     gdextension.Variant
-	}{gdextension.Variant(pointers.Get(gd.InternalVariant(result))), gdextension.Variant(pointers.Get(gd.InternalVariant(id)))})
+	r_args := struct {
+		result gdunsafe.Variant
+		id     gdunsafe.Variant
+	}{pointers.Get(gd.InternalVariant(result)), pointers.Get(gd.InternalVariant(id))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Dictionary](methods.make_response, gdunsafe.Shape(gdunsafe.ShapeDictionary|(gdunsafe.ShapeVariant<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(result)
 	runtime.KeepAlive(id)
@@ -330,10 +338,11 @@ func (self class) MakeResponse(result variant.Any, id variant.Any) Dictionary.An
 	return ret
 }
 func (self class) MakeNotification(method String.Readable, params variant.Any) Dictionary.Any { //gd:JSONRPC.make_notification
-	var r_ret = noescape.Call[gdextension.Dictionary](gd.ObjectChecked(self.AsObject()), methods.make_notification, gdextension.SizeDictionary|(gdextension.SizeString<<4)|(gdextension.SizeVariant<<8), &struct {
-		method gdextension.String
-		params gdextension.Variant
-	}{pointers.Get(gd.InternalString(method)), gdextension.Variant(pointers.Get(gd.InternalVariant(params)))})
+	r_args := struct {
+		method gdunsafe.String
+		params gdunsafe.Variant
+	}{pointers.Get(gd.InternalString(method)), pointers.Get(gd.InternalVariant(params))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Dictionary](methods.make_notification, gdunsafe.Shape(gdunsafe.ShapeDictionary|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(method)
 	runtime.KeepAlive(params)
@@ -341,11 +350,12 @@ func (self class) MakeNotification(method String.Readable, params variant.Any) D
 	return ret
 }
 func (self class) MakeResponseError(code int64, message String.Readable, id variant.Any) Dictionary.Any { //gd:JSONRPC.make_response_error
-	var r_ret = noescape.Call[gdextension.Dictionary](gd.ObjectChecked(self.AsObject()), methods.make_response_error, gdextension.SizeDictionary|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)|(gdextension.SizeVariant<<12), &struct {
+	r_args := struct {
 		code    int64
-		message gdextension.String
-		id      gdextension.Variant
-	}{code, pointers.Get(gd.InternalString(message)), gdextension.Variant(pointers.Get(gd.InternalVariant(id)))})
+		message gdunsafe.String
+		id      gdunsafe.Variant
+	}{code, pointers.Get(gd.InternalString(message)), pointers.Get(gd.InternalVariant(id))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Dictionary](methods.make_response_error, gdunsafe.Shape(gdunsafe.ShapeDictionary|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeVariant<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(message)
 	runtime.KeepAlive(id)

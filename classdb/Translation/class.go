@@ -15,9 +15,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -56,7 +57,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -66,7 +69,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -101,31 +104,31 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.Translation
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_locale                  gdextension.MethodForClass `hash:"83702148"`
-	get_locale                  gdextension.MethodForClass `hash:"201670096"`
-	add_message                 gdextension.MethodForClass `hash:"3898530326"`
-	add_plural_message          gdextension.MethodForClass `hash:"2356982266"`
-	get_message                 gdextension.MethodForClass `hash:"1829228469"`
-	get_plural_message          gdextension.MethodForClass `hash:"229954002"`
-	erase_message               gdextension.MethodForClass `hash:"3959009644"`
-	get_message_list            gdextension.MethodForClass `hash:"1139954409"`
-	get_translated_message_list gdextension.MethodForClass `hash:"1139954409"`
-	get_message_count           gdextension.MethodForClass `hash:"3905245786"`
-	set_plural_rules_override   gdextension.MethodForClass `hash:"83702148"`
-	get_plural_rules_override   gdextension.MethodForClass `hash:"201670096"`
+	set_locale                  gdunsafe.Method `hash:"83702148"`
+	get_locale                  gdunsafe.Method `hash:"201670096"`
+	add_message                 gdunsafe.Method `hash:"3898530326"`
+	add_plural_message          gdunsafe.Method `hash:"2356982266"`
+	get_message                 gdunsafe.Method `hash:"1829228469"`
+	get_plural_message          gdunsafe.Method `hash:"229954002"`
+	erase_message               gdunsafe.Method `hash:"3959009644"`
+	get_message_list            gdunsafe.Method `hash:"1139954409"`
+	get_translated_message_list gdunsafe.Method `hash:"1139954409"`
+	get_message_count           gdunsafe.Method `hash:"3905245786"`
+	set_plural_rules_override   gdunsafe.Method `hash:"83702148"`
+	get_plural_rules_override   gdunsafe.Method `hash:"201670096"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("Translation")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("Translation")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -174,13 +177,13 @@ Virtual method to override [GetPluralMessage].
 [GetPluralMessage]: https://pkg.go.dev/graphics.gd/classdb/Translation#Instance.GetPluralMessage
 */
 func (Instance) _get_plural_message(impl func(ptr gdclass.Receiver, src_message string, src_plural_message string, n int, context string) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var src_message = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdextension.StringName](p_args, 0))))))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var src_message = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(src_message))
-		var src_plural_message = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdextension.StringName](p_args, 1))))))
+		var src_plural_message = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 1))))))
 		defer pointers.End(gd.InternalStringName(src_plural_message))
 		var n = gd.UnsafeGet[int64](p_args, 2)
-		var context = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdextension.StringName](p_args, 3))))))
+		var context = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 3))))))
 		defer pointers.End(gd.InternalStringName(context))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, src_message.String(), src_plural_message.String(), int(n), context.String())
@@ -199,10 +202,10 @@ Virtual method to override [GetMessage].
 [GetMessage]: https://pkg.go.dev/graphics.gd/classdb/Translation#Instance.GetMessage
 */
 func (Instance) _get_message(impl func(ptr gdclass.Receiver, src_message string, context string) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var src_message = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdextension.StringName](p_args, 0))))))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var src_message = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(src_message))
-		var context = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdextension.StringName](p_args, 1))))))
+		var context = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 1))))))
 		defer pointers.End(gd.InternalStringName(context))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, src_message.String(), context.String())
@@ -346,14 +349,14 @@ type class [1]gdclass.Translation
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewTranslation(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewTranslation(obj[0])
 		return true
 	}
@@ -369,15 +372,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetTranslation(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.Translation{gdclass.NewTranslation(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.Translation{gdclass.NewTranslation(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -413,13 +416,13 @@ func (self Instance) SetPluralRulesOverride(value string) Instance { //gd:Transl
 	return self
 }
 func (class) _get_plural_message(impl func(ptr gdclass.Receiver, src_message String.Name, src_plural_message String.Name, n int64, context String.Name) String.Name) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var src_message = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdextension.StringName](p_args, 0))))))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var src_message = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(src_message))
-		var src_plural_message = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdextension.StringName](p_args, 1))))))
+		var src_plural_message = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 1))))))
 		defer pointers.End(gd.InternalStringName(src_plural_message))
 		var n = gd.UnsafeGet[int64](p_args, 2)
-		var context = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdextension.StringName](p_args, 3))))))
+		var context = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 3))))))
 		defer pointers.End(gd.InternalStringName(context))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, src_message, src_plural_message, n, context)
@@ -432,10 +435,10 @@ func (class) _get_plural_message(impl func(ptr gdclass.Receiver, src_message Str
 	}
 }
 func (class) _get_message(impl func(ptr gdclass.Receiver, src_message String.Name, context String.Name) String.Name) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var src_message = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdextension.StringName](p_args, 0))))))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var src_message = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
 		defer pointers.End(gd.InternalStringName(src_message))
-		var context = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdextension.StringName](p_args, 1))))))
+		var context = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 1))))))
 		defer pointers.End(gd.InternalStringName(context))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, src_message, context)
@@ -449,43 +452,48 @@ func (class) _get_message(impl func(ptr gdclass.Receiver, src_message String.Nam
 }
 
 func (self class) SetLocale(locale String.Readable) { //gd:Translation.set_locale
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_locale, 0|(gdextension.SizeString<<4), &struct{ locale gdextension.String }{pointers.Get(gd.InternalString(locale))})
+	r_args := struct{ locale gdunsafe.String }{pointers.Get(gd.InternalString(locale))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_locale, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(locale)
 }
 func (self class) GetLocale() String.Readable { //gd:Translation.get_locale
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_locale, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_locale, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) AddMessage(src_message String.Name, xlated_message String.Name, context String.Name) { //gd:Translation.add_message
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_message, 0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeStringName<<12), &struct {
-		src_message    gdextension.StringName
-		xlated_message gdextension.StringName
-		context        gdextension.StringName
-	}{pointers.Get(gd.InternalStringName(src_message)), pointers.Get(gd.InternalStringName(xlated_message)), pointers.Get(gd.InternalStringName(context))})
+	r_args := struct {
+		src_message    gdunsafe.StringName
+		xlated_message gdunsafe.StringName
+		context        gdunsafe.StringName
+	}{pointers.Get(gd.InternalStringName(src_message)), pointers.Get(gd.InternalStringName(xlated_message)), pointers.Get(gd.InternalStringName(context))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_message, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)|(gdunsafe.ShapeStringName<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(src_message)
 	runtime.KeepAlive(xlated_message)
 	runtime.KeepAlive(context)
 }
 func (self class) AddPluralMessage(src_message String.Name, xlated_messages Packed.Strings, context String.Name) { //gd:Translation.add_plural_message
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_plural_message, 0|(gdextension.SizeStringName<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeStringName<<12), &struct {
-		src_message     gdextension.StringName
-		xlated_messages gdextension.PackedArray[gdextension.String]
-		context         gdextension.StringName
-	}{pointers.Get(gd.InternalStringName(src_message)), pointers.Get(gd.InternalPackedStrings(xlated_messages)), pointers.Get(gd.InternalStringName(context))})
+	r_args := struct {
+		src_message     gdunsafe.StringName
+		xlated_messages gdunsafe.PackedArray[gdunsafe.String]
+		context         gdunsafe.StringName
+	}{pointers.Get(gd.InternalStringName(src_message)), pointers.Get(gd.InternalPackedStrings(xlated_messages)), pointers.Get(gd.InternalStringName(context))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_plural_message, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeStringName<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(src_message)
 	runtime.KeepAlive(xlated_messages)
 	runtime.KeepAlive(context)
 }
 func (self class) GetMessage(src_message String.Name, context String.Name) String.Name { //gd:Translation.get_message
-	var r_ret = noescape.Call[gdextension.StringName](gd.ObjectChecked(self.AsObject()), methods.get_message, gdextension.SizeStringName|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8), &struct {
-		src_message gdextension.StringName
-		context     gdextension.StringName
-	}{pointers.Get(gd.InternalStringName(src_message)), pointers.Get(gd.InternalStringName(context))})
+	r_args := struct {
+		src_message gdunsafe.StringName
+		context     gdunsafe.StringName
+	}{pointers.Get(gd.InternalStringName(src_message)), pointers.Get(gd.InternalStringName(context))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.StringName](methods.get_message, gdunsafe.Shape(gdunsafe.ShapeStringName|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(src_message)
 	runtime.KeepAlive(context)
@@ -493,12 +501,13 @@ func (self class) GetMessage(src_message String.Name, context String.Name) Strin
 	return ret
 }
 func (self class) GetPluralMessage(src_message String.Name, src_plural_message String.Name, n int64, context String.Name) String.Name { //gd:Translation.get_plural_message
-	var r_ret = noescape.Call[gdextension.StringName](gd.ObjectChecked(self.AsObject()), methods.get_plural_message, gdextension.SizeStringName|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeStringName<<16), &struct {
-		src_message        gdextension.StringName
-		src_plural_message gdextension.StringName
+	r_args := struct {
+		src_message        gdunsafe.StringName
+		src_plural_message gdunsafe.StringName
 		n                  int64
-		context            gdextension.StringName
-	}{pointers.Get(gd.InternalStringName(src_message)), pointers.Get(gd.InternalStringName(src_plural_message)), n, pointers.Get(gd.InternalStringName(context))})
+		context            gdunsafe.StringName
+	}{pointers.Get(gd.InternalStringName(src_message)), pointers.Get(gd.InternalStringName(src_plural_message)), n, pointers.Get(gd.InternalStringName(context))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.StringName](methods.get_plural_message, gdunsafe.Shape(gdunsafe.ShapeStringName|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeStringName<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(src_message)
 	runtime.KeepAlive(src_plural_message)
@@ -507,39 +516,45 @@ func (self class) GetPluralMessage(src_message String.Name, src_plural_message S
 	return ret
 }
 func (self class) EraseMessage(src_message String.Name, context String.Name) { //gd:Translation.erase_message
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.erase_message, 0|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8), &struct {
-		src_message gdextension.StringName
-		context     gdextension.StringName
-	}{pointers.Get(gd.InternalStringName(src_message)), pointers.Get(gd.InternalStringName(context))})
+	r_args := struct {
+		src_message gdunsafe.StringName
+		context     gdunsafe.StringName
+	}{pointers.Get(gd.InternalStringName(src_message)), pointers.Get(gd.InternalStringName(context))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.erase_message, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(src_message)
 	runtime.KeepAlive(context)
 }
 func (self class) GetMessageList() Packed.Strings { //gd:Translation.get_message_list
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_message_list, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_message_list, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) GetTranslatedMessageList() Packed.Strings { //gd:Translation.get_translated_message_list
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_translated_message_list, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_translated_message_list, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) GetMessageCount() int64 { //gd:Translation.get_message_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_message_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_message_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPluralRulesOverride(rules String.Readable) { //gd:Translation.set_plural_rules_override
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_plural_rules_override, 0|(gdextension.SizeString<<4), &struct{ rules gdextension.String }{pointers.Get(gd.InternalString(rules))})
+	r_args := struct{ rules gdunsafe.String }{pointers.Get(gd.InternalString(rules))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_plural_rules_override, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(rules)
 }
 func (self class) GetPluralRulesOverride() String.Readable { //gd:Translation.get_plural_rules_override
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_plural_rules_override, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_plural_rules_override, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

@@ -2,7 +2,7 @@
 // library when it built it on an Android device (Termux), where the app is
 // launched by the system and inherits nothing from the shell that ran gd.
 //
-// It is imported by internal/gdextension, which every package touching the
+// It is imported by graphics.gd (gdunsafe), which every package touching the
 // engine depends on, so the variables are set before any package-level
 // variable of the program reads them.
 package bakedenv

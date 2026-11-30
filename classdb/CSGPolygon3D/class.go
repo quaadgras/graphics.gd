@@ -16,9 +16,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -64,7 +65,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -74,7 +77,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -107,53 +110,53 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.CSGPolygon3D
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_polygon                gdextension.MethodForClass `hash:"1509147220"`
-	get_polygon                gdextension.MethodForClass `hash:"2961356807"`
-	set_mode                   gdextension.MethodForClass `hash:"3158377035"`
-	get_mode                   gdextension.MethodForClass `hash:"1201612222"`
-	set_depth                  gdextension.MethodForClass `hash:"373806689"`
-	get_depth                  gdextension.MethodForClass `hash:"1740695150"`
-	set_spin_degrees           gdextension.MethodForClass `hash:"373806689"`
-	get_spin_degrees           gdextension.MethodForClass `hash:"1740695150"`
-	set_spin_sides             gdextension.MethodForClass `hash:"1286410249"`
-	get_spin_sides             gdextension.MethodForClass `hash:"3905245786"`
-	set_path_node              gdextension.MethodForClass `hash:"1348162250"`
-	get_path_node              gdextension.MethodForClass `hash:"4075236667"`
-	set_path_interval_type     gdextension.MethodForClass `hash:"3744240707"`
-	get_path_interval_type     gdextension.MethodForClass `hash:"3434618397"`
-	set_path_interval          gdextension.MethodForClass `hash:"373806689"`
-	get_path_interval          gdextension.MethodForClass `hash:"1740695150"`
-	set_path_simplify_angle    gdextension.MethodForClass `hash:"373806689"`
-	get_path_simplify_angle    gdextension.MethodForClass `hash:"1740695150"`
-	set_path_rotation          gdextension.MethodForClass `hash:"1412947288"`
-	get_path_rotation          gdextension.MethodForClass `hash:"647219346"`
-	set_path_rotation_accurate gdextension.MethodForClass `hash:"2586408642"`
-	get_path_rotation_accurate gdextension.MethodForClass `hash:"36873697"`
-	set_path_local             gdextension.MethodForClass `hash:"2586408642"`
-	is_path_local              gdextension.MethodForClass `hash:"36873697"`
-	set_path_continuous_u      gdextension.MethodForClass `hash:"2586408642"`
-	is_path_continuous_u       gdextension.MethodForClass `hash:"36873697"`
-	set_path_u_distance        gdextension.MethodForClass `hash:"373806689"`
-	get_path_u_distance        gdextension.MethodForClass `hash:"1740695150"`
-	set_path_joined            gdextension.MethodForClass `hash:"2586408642"`
-	is_path_joined             gdextension.MethodForClass `hash:"36873697"`
-	set_material               gdextension.MethodForClass `hash:"2757459619"`
-	get_material               gdextension.MethodForClass `hash:"5934680"`
-	set_smooth_faces           gdextension.MethodForClass `hash:"2586408642"`
-	get_smooth_faces           gdextension.MethodForClass `hash:"36873697"`
+	set_polygon                gdunsafe.Method `hash:"1509147220"`
+	get_polygon                gdunsafe.Method `hash:"2961356807"`
+	set_mode                   gdunsafe.Method `hash:"3158377035"`
+	get_mode                   gdunsafe.Method `hash:"1201612222"`
+	set_depth                  gdunsafe.Method `hash:"373806689"`
+	get_depth                  gdunsafe.Method `hash:"1740695150"`
+	set_spin_degrees           gdunsafe.Method `hash:"373806689"`
+	get_spin_degrees           gdunsafe.Method `hash:"1740695150"`
+	set_spin_sides             gdunsafe.Method `hash:"1286410249"`
+	get_spin_sides             gdunsafe.Method `hash:"3905245786"`
+	set_path_node              gdunsafe.Method `hash:"1348162250"`
+	get_path_node              gdunsafe.Method `hash:"4075236667"`
+	set_path_interval_type     gdunsafe.Method `hash:"3744240707"`
+	get_path_interval_type     gdunsafe.Method `hash:"3434618397"`
+	set_path_interval          gdunsafe.Method `hash:"373806689"`
+	get_path_interval          gdunsafe.Method `hash:"1740695150"`
+	set_path_simplify_angle    gdunsafe.Method `hash:"373806689"`
+	get_path_simplify_angle    gdunsafe.Method `hash:"1740695150"`
+	set_path_rotation          gdunsafe.Method `hash:"1412947288"`
+	get_path_rotation          gdunsafe.Method `hash:"647219346"`
+	set_path_rotation_accurate gdunsafe.Method `hash:"2586408642"`
+	get_path_rotation_accurate gdunsafe.Method `hash:"36873697"`
+	set_path_local             gdunsafe.Method `hash:"2586408642"`
+	is_path_local              gdunsafe.Method `hash:"36873697"`
+	set_path_continuous_u      gdunsafe.Method `hash:"2586408642"`
+	is_path_continuous_u       gdunsafe.Method `hash:"36873697"`
+	set_path_u_distance        gdunsafe.Method `hash:"373806689"`
+	get_path_u_distance        gdunsafe.Method `hash:"1740695150"`
+	set_path_joined            gdunsafe.Method `hash:"2586408642"`
+	is_path_joined             gdunsafe.Method `hash:"36873697"`
+	set_material               gdunsafe.Method `hash:"2757459619"`
+	get_material               gdunsafe.Method `hash:"5934680"`
+	set_smooth_faces           gdunsafe.Method `hash:"2586408642"`
+	get_smooth_faces           gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("CSGPolygon3D")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("CSGPolygon3D")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -172,14 +175,14 @@ type class [1]gdclass.CSGPolygon3D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewCSGPolygon3D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewCSGPolygon3D(obj[0])
 		return true
 	}
@@ -195,15 +198,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetCSGPolygon3D(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.CSGPolygon3D{gdclass.NewCSGPolygon3D(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.CSGPolygon3D{gdclass.NewCSGPolygon3D(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -473,176 +476,210 @@ func (self Instance) SetMaterial(value Material.Instance) Instance { //gd:CSGPol
 }
 
 func (self class) SetPolygon(polygon Packed.Array[Vector2.XY]) { //gd:CSGPolygon3D.set_polygon
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_polygon, 0|(gdextension.SizePackedArray<<4), &struct {
-		polygon gdextension.PackedArray[Vector2.XY]
-	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](polygon))})
+	r_args := struct {
+		polygon gdunsafe.PackedArray[Vector2.XY]
+	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](polygon))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_polygon, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(polygon)
 }
 func (self class) GetPolygon() Packed.Array[Vector2.XY] { //gd:CSGPolygon3D.get_polygon
-	var r_ret = jumponly.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_polygon, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[Vector2.XY]](methods.get_polygon, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
 	return ret
 }
 func (self class) SetMode(mode Mode) { //gd:CSGPolygon3D.set_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_mode, 0|(gdextension.SizeInt<<4), &struct{ mode Mode }{mode})
+	r_args := struct{ mode Mode }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMode() Mode { //gd:CSGPolygon3D.get_mode
-	var r_ret = jumponly.Call[Mode](gd.ObjectChecked(self.AsObject()), methods.get_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Mode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDepth(depth float64) { //gd:CSGPolygon3D.set_depth
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_depth, 0|(gdextension.SizeFloat<<4), &struct{ depth float64 }{depth})
+	r_args := struct{ depth float64 }{depth}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_depth, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDepth() float64 { //gd:CSGPolygon3D.get_depth
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_depth, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_depth, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSpinDegrees(degrees float64) { //gd:CSGPolygon3D.set_spin_degrees
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_spin_degrees, 0|(gdextension.SizeFloat<<4), &struct{ degrees float64 }{degrees})
+	r_args := struct{ degrees float64 }{degrees}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_spin_degrees, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSpinDegrees() float64 { //gd:CSGPolygon3D.get_spin_degrees
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_spin_degrees, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_spin_degrees, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSpinSides(spin_sides int64) { //gd:CSGPolygon3D.set_spin_sides
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_spin_sides, 0|(gdextension.SizeInt<<4), &struct{ spin_sides int64 }{spin_sides})
+	r_args := struct{ spin_sides int64 }{spin_sides}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_spin_sides, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSpinSides() int64 { //gd:CSGPolygon3D.get_spin_sides
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_spin_sides, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_spin_sides, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPathNode(path Path.ToNode) { //gd:CSGPolygon3D.set_path_node
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_path_node, 0|(gdextension.SizeNodePath<<4), &struct{ path gdextension.NodePath }{pointers.Get(gd.InternalNodePath(path))})
+	r_args := struct{ path gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(path))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_node, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
 func (self class) GetPathNode() Path.ToNode { //gd:CSGPolygon3D.get_path_node
-	var r_ret = noescape.Call[gdextension.NodePath](gd.ObjectChecked(self.AsObject()), methods.get_path_node, gdextension.SizeNodePath, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.NodePath](methods.get_path_node, gdunsafe.Shape(gdunsafe.ShapeNodePath), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
 }
 func (self class) SetPathIntervalType(interval_type PathIntervalType) { //gd:CSGPolygon3D.set_path_interval_type
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_path_interval_type, 0|(gdextension.SizeInt<<4), &struct{ interval_type PathIntervalType }{interval_type})
+	r_args := struct{ interval_type PathIntervalType }{interval_type}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_interval_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathIntervalType() PathIntervalType { //gd:CSGPolygon3D.get_path_interval_type
-	var r_ret = jumponly.Call[PathIntervalType](gd.ObjectChecked(self.AsObject()), methods.get_path_interval_type, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[PathIntervalType](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_path_interval_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPathInterval(interval float64) { //gd:CSGPolygon3D.set_path_interval
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_path_interval, 0|(gdextension.SizeFloat<<4), &struct{ interval float64 }{interval})
+	r_args := struct{ interval float64 }{interval}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_interval, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathInterval() float64 { //gd:CSGPolygon3D.get_path_interval
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_path_interval, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_path_interval, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPathSimplifyAngle(degrees float64) { //gd:CSGPolygon3D.set_path_simplify_angle
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_path_simplify_angle, 0|(gdextension.SizeFloat<<4), &struct{ degrees float64 }{degrees})
+	r_args := struct{ degrees float64 }{degrees}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_simplify_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathSimplifyAngle() float64 { //gd:CSGPolygon3D.get_path_simplify_angle
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_path_simplify_angle, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_path_simplify_angle, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPathRotation(path_rotation PathRotation) { //gd:CSGPolygon3D.set_path_rotation
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_path_rotation, 0|(gdextension.SizeInt<<4), &struct{ path_rotation PathRotation }{path_rotation})
+	r_args := struct{ path_rotation PathRotation }{path_rotation}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathRotation() PathRotation { //gd:CSGPolygon3D.get_path_rotation
-	var r_ret = jumponly.Call[PathRotation](gd.ObjectChecked(self.AsObject()), methods.get_path_rotation, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[PathRotation](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_path_rotation, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPathRotationAccurate(enable bool) { //gd:CSGPolygon3D.set_path_rotation_accurate
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_path_rotation_accurate, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_rotation_accurate, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathRotationAccurate() bool { //gd:CSGPolygon3D.get_path_rotation_accurate
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_path_rotation_accurate, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_path_rotation_accurate, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPathLocal(enable bool) { //gd:CSGPolygon3D.set_path_local
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_path_local, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_local, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPathLocal() bool { //gd:CSGPolygon3D.is_path_local
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_path_local, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_path_local, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPathContinuousU(enable bool) { //gd:CSGPolygon3D.set_path_continuous_u
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_path_continuous_u, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_continuous_u, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPathContinuousU() bool { //gd:CSGPolygon3D.is_path_continuous_u
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_path_continuous_u, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_path_continuous_u, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPathUDistance(distance float64) { //gd:CSGPolygon3D.set_path_u_distance
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_path_u_distance, 0|(gdextension.SizeFloat<<4), &struct{ distance float64 }{distance})
+	r_args := struct{ distance float64 }{distance}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_u_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathUDistance() float64 { //gd:CSGPolygon3D.get_path_u_distance
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_path_u_distance, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_path_u_distance, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPathJoined(enable bool) { //gd:CSGPolygon3D.set_path_joined
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_path_joined, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_joined, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPathJoined() bool { //gd:CSGPolygon3D.is_path_joined
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_path_joined, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_path_joined, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMaterial(material [1]gdclass.Material) { //gd:CSGPolygon3D.set_material
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_material, 0|(gdextension.SizeObject<<4), &struct{ material gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetMaterial(material[0])[0]))})
+	r_args := struct{ material gdunsafe.Object }{gdreference.GetObject(gdclass.GetMaterial(material[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_material, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(material[0].Anchor())
 }
 func (self class) GetMaterial() [1]gdclass.Material { //gd:CSGPolygon3D.get_material
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_material, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_material, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Material{gdclass.NewMaterial(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetSmoothFaces(smooth_faces bool) { //gd:CSGPolygon3D.set_smooth_faces
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_smooth_faces, 0|(gdextension.SizeBool<<4), &struct{ smooth_faces bool }{smooth_faces})
+	r_args := struct{ smooth_faces bool }{smooth_faces}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_smooth_faces, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSmoothFaces() bool { //gd:CSGPolygon3D.get_smooth_faces
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_smooth_faces, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_smooth_faces, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -12,9 +12,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -53,7 +54,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -63,7 +66,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -96,43 +99,43 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.RDTextureFormat
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_format              gdextension.MethodForClass `hash:"565531219"`
-	get_format              gdextension.MethodForClass `hash:"2235804183"`
-	set_width               gdextension.MethodForClass `hash:"1286410249"`
-	get_width               gdextension.MethodForClass `hash:"3905245786"`
-	set_height              gdextension.MethodForClass `hash:"1286410249"`
-	get_height              gdextension.MethodForClass `hash:"3905245786"`
-	set_depth               gdextension.MethodForClass `hash:"1286410249"`
-	get_depth               gdextension.MethodForClass `hash:"3905245786"`
-	set_array_layers        gdextension.MethodForClass `hash:"1286410249"`
-	get_array_layers        gdextension.MethodForClass `hash:"3905245786"`
-	set_mipmaps             gdextension.MethodForClass `hash:"1286410249"`
-	get_mipmaps             gdextension.MethodForClass `hash:"3905245786"`
-	set_texture_type        gdextension.MethodForClass `hash:"652343381"`
-	get_texture_type        gdextension.MethodForClass `hash:"4036357416"`
-	set_samples             gdextension.MethodForClass `hash:"3774171498"`
-	get_samples             gdextension.MethodForClass `hash:"407791724"`
-	set_usage_bits          gdextension.MethodForClass `hash:"245642367"`
-	get_usage_bits          gdextension.MethodForClass `hash:"1313398998"`
-	set_is_resolve_buffer   gdextension.MethodForClass `hash:"2586408642"`
-	get_is_resolve_buffer   gdextension.MethodForClass `hash:"36873697"`
-	set_is_discardable      gdextension.MethodForClass `hash:"2586408642"`
-	get_is_discardable      gdextension.MethodForClass `hash:"36873697"`
-	add_shareable_format    gdextension.MethodForClass `hash:"565531219"`
-	remove_shareable_format gdextension.MethodForClass `hash:"565531219"`
+	set_format              gdunsafe.Method `hash:"565531219"`
+	get_format              gdunsafe.Method `hash:"2235804183"`
+	set_width               gdunsafe.Method `hash:"1286410249"`
+	get_width               gdunsafe.Method `hash:"3905245786"`
+	set_height              gdunsafe.Method `hash:"1286410249"`
+	get_height              gdunsafe.Method `hash:"3905245786"`
+	set_depth               gdunsafe.Method `hash:"1286410249"`
+	get_depth               gdunsafe.Method `hash:"3905245786"`
+	set_array_layers        gdunsafe.Method `hash:"1286410249"`
+	get_array_layers        gdunsafe.Method `hash:"3905245786"`
+	set_mipmaps             gdunsafe.Method `hash:"1286410249"`
+	get_mipmaps             gdunsafe.Method `hash:"3905245786"`
+	set_texture_type        gdunsafe.Method `hash:"652343381"`
+	get_texture_type        gdunsafe.Method `hash:"4036357416"`
+	set_samples             gdunsafe.Method `hash:"3774171498"`
+	get_samples             gdunsafe.Method `hash:"407791724"`
+	set_usage_bits          gdunsafe.Method `hash:"245642367"`
+	get_usage_bits          gdunsafe.Method `hash:"1313398998"`
+	set_is_resolve_buffer   gdunsafe.Method `hash:"2586408642"`
+	get_is_resolve_buffer   gdunsafe.Method `hash:"36873697"`
+	set_is_discardable      gdunsafe.Method `hash:"2586408642"`
+	get_is_discardable      gdunsafe.Method `hash:"36873697"`
+	add_shareable_format    gdunsafe.Method `hash:"565531219"`
+	remove_shareable_format gdunsafe.Method `hash:"565531219"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("RDTextureFormat")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("RDTextureFormat")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -172,14 +175,14 @@ type class [1]gdclass.RDTextureFormat
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewRDTextureFormat(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewRDTextureFormat(obj[0])
 		return true
 	}
@@ -195,15 +198,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetRDTextureFormat(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.RDTextureFormat{gdclass.NewRDTextureFormat(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.RDTextureFormat{gdclass.NewRDTextureFormat(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -356,121 +359,145 @@ func (self Instance) SetIsDiscardable(value bool) Instance { //gd:RDTextureForma
 }
 
 func (self class) SetFormat(p_member Rendering.DataFormat) { //gd:RDTextureFormat.set_format
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_format, 0|(gdextension.SizeInt<<4), &struct{ p_member Rendering.DataFormat }{p_member})
+	r_args := struct{ p_member Rendering.DataFormat }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_format, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFormat() Rendering.DataFormat { //gd:RDTextureFormat.get_format
-	var r_ret = jumponly.Call[Rendering.DataFormat](gd.ObjectChecked(self.AsObject()), methods.get_format, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.DataFormat](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_format, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetWidth(p_member int64) { //gd:RDTextureFormat.set_width
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_width, 0|(gdextension.SizeInt<<4), &struct{ p_member int64 }{p_member})
+	r_args := struct{ p_member int64 }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_width, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetWidth() int64 { //gd:RDTextureFormat.get_width
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_width, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_width, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHeight(p_member int64) { //gd:RDTextureFormat.set_height
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_height, 0|(gdextension.SizeInt<<4), &struct{ p_member int64 }{p_member})
+	r_args := struct{ p_member int64 }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_height, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHeight() int64 { //gd:RDTextureFormat.get_height
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_height, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_height, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDepth(p_member int64) { //gd:RDTextureFormat.set_depth
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_depth, 0|(gdextension.SizeInt<<4), &struct{ p_member int64 }{p_member})
+	r_args := struct{ p_member int64 }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_depth, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDepth() int64 { //gd:RDTextureFormat.get_depth
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_depth, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_depth, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetArrayLayers(p_member int64) { //gd:RDTextureFormat.set_array_layers
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_array_layers, 0|(gdextension.SizeInt<<4), &struct{ p_member int64 }{p_member})
+	r_args := struct{ p_member int64 }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_array_layers, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetArrayLayers() int64 { //gd:RDTextureFormat.get_array_layers
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_array_layers, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_array_layers, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMipmaps(p_member int64) { //gd:RDTextureFormat.set_mipmaps
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_mipmaps, 0|(gdextension.SizeInt<<4), &struct{ p_member int64 }{p_member})
+	r_args := struct{ p_member int64 }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_mipmaps, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMipmaps() int64 { //gd:RDTextureFormat.get_mipmaps
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_mipmaps, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_mipmaps, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTextureType(p_member Rendering.TextureType) { //gd:RDTextureFormat.set_texture_type
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_texture_type, 0|(gdextension.SizeInt<<4), &struct{ p_member Rendering.TextureType }{p_member})
+	r_args := struct{ p_member Rendering.TextureType }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_texture_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureType() Rendering.TextureType { //gd:RDTextureFormat.get_texture_type
-	var r_ret = jumponly.Call[Rendering.TextureType](gd.ObjectChecked(self.AsObject()), methods.get_texture_type, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.TextureType](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_texture_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSamples(p_member Rendering.TextureSamples) { //gd:RDTextureFormat.set_samples
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_samples, 0|(gdextension.SizeInt<<4), &struct{ p_member Rendering.TextureSamples }{p_member})
+	r_args := struct{ p_member Rendering.TextureSamples }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_samples, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSamples() Rendering.TextureSamples { //gd:RDTextureFormat.get_samples
-	var r_ret = jumponly.Call[Rendering.TextureSamples](gd.ObjectChecked(self.AsObject()), methods.get_samples, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.TextureSamples](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_samples, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUsageBits(p_member Rendering.TextureUsageBits) { //gd:RDTextureFormat.set_usage_bits
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_usage_bits, 0|(gdextension.SizeInt<<4), &struct{ p_member Rendering.TextureUsageBits }{p_member})
+	r_args := struct{ p_member Rendering.TextureUsageBits }{p_member}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_usage_bits, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUsageBits() Rendering.TextureUsageBits { //gd:RDTextureFormat.get_usage_bits
-	var r_ret = jumponly.Call[Rendering.TextureUsageBits](gd.ObjectChecked(self.AsObject()), methods.get_usage_bits, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.TextureUsageBits](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_usage_bits, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetIsResolveBuffer(p_member bool) { //gd:RDTextureFormat.set_is_resolve_buffer
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_is_resolve_buffer, 0|(gdextension.SizeBool<<4), &struct{ p_member bool }{p_member})
+	r_args := struct{ p_member bool }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_is_resolve_buffer, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetIsResolveBuffer() bool { //gd:RDTextureFormat.get_is_resolve_buffer
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_is_resolve_buffer, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_is_resolve_buffer, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetIsDiscardable(p_member bool) { //gd:RDTextureFormat.set_is_discardable
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_is_discardable, 0|(gdextension.SizeBool<<4), &struct{ p_member bool }{p_member})
+	r_args := struct{ p_member bool }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_is_discardable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetIsDiscardable() bool { //gd:RDTextureFormat.get_is_discardable
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_is_discardable, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_is_discardable, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AddShareableFormat(format Rendering.DataFormat) { //gd:RDTextureFormat.add_shareable_format
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_shareable_format, 0|(gdextension.SizeInt<<4), &struct{ format Rendering.DataFormat }{format})
+	r_args := struct{ format Rendering.DataFormat }{format}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_shareable_format, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveShareableFormat(format Rendering.DataFormat) { //gd:RDTextureFormat.remove_shareable_format
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_shareable_format, 0|(gdextension.SizeInt<<4), &struct{ format Rendering.DataFormat }{format})
+	r_args := struct{ format Rendering.DataFormat }{format}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_shareable_format, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsRDTextureFormat() Advanced         { return Advanced(o) }

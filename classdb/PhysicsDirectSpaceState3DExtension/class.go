@@ -14,9 +14,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -58,7 +59,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -67,7 +70,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -102,20 +105,20 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.PhysicsDirectSpaceState3DExtension
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	is_body_excluded_from_query gdextension.MethodForClass `hash:"4155700596"`
+	is_body_excluded_from_query gdunsafe.Method `hash:"4155700596"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("PhysicsDirectSpaceState3DExtension")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("PhysicsDirectSpaceState3DExtension")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -165,7 +168,7 @@ func (self implementation) GetClosestPointToObjectVolume(obj RID.Body3D, point V
 	return
 }
 func (Instance) _intersect_ray(impl func(ptr gdclass.Receiver, from Vector3.XYZ, to Vector3.XYZ, collision_mask int, collide_with_bodies bool, collide_with_areas bool, hit_from_inside bool, hit_back_faces bool, pick_ray bool, r_result Engine.Pointer[RayResult]) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var from = gd.UnsafeGet[Vector3.XYZ](p_args, 0)
 		var to = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		var collision_mask = gd.UnsafeGet[int64](p_args, 2)
@@ -174,7 +177,7 @@ func (Instance) _intersect_ray(impl func(ptr gdclass.Receiver, from Vector3.XYZ,
 		var hit_from_inside = gd.UnsafeGet[bool](p_args, 5)
 		var hit_back_faces = gd.UnsafeGet[bool](p_args, 6)
 		var pick_ray = gd.UnsafeGet[bool](p_args, 7)
-		var r_result = gdmemory.WrapPointer[RayResult](gd.UnsafeGet[gdextension.Pointer](p_args, 8))
+		var r_result = gdmemory.WrapPointer[RayResult](gd.UnsafeGet[gdunsafe.Pointer](p_args, 8))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, from, to, int(collision_mask), collide_with_bodies, collide_with_areas, hit_from_inside, hit_back_faces, pick_ray, r_result)
@@ -182,12 +185,12 @@ func (Instance) _intersect_ray(impl func(ptr gdclass.Receiver, from Vector3.XYZ,
 	}
 }
 func (Instance) _intersect_point(impl func(ptr gdclass.Receiver, position Vector3.XYZ, collision_mask int, collide_with_bodies bool, collide_with_areas bool, r_results Array.Contains[ShapeResult]) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var position = gd.UnsafeGet[Vector3.XYZ](p_args, 0)
 		var collision_mask = gd.UnsafeGet[int64](p_args, 1)
 		var collide_with_bodies = gd.UnsafeGet[bool](p_args, 2)
 		var collide_with_areas = gd.UnsafeGet[bool](p_args, 3)
-		var r_results_ptr = gd.UnsafeGet[gdextension.Pointer](p_args, 4)
+		var r_results_ptr = gd.UnsafeGet[gdunsafe.Pointer](p_args, 4)
 		var max_results = gd.UnsafeGet[int64](p_args, 5)
 		var r_results = gdmemory.ArrayContains[ShapeResult](r_results_ptr, int(max_results))
 		self := gdclass.ReceiverOf(class)
@@ -196,7 +199,7 @@ func (Instance) _intersect_point(impl func(ptr gdclass.Receiver, position Vector
 	}
 }
 func (Instance) _intersect_shape(impl func(ptr gdclass.Receiver, shape_rid RID.Shape3D, transform Transform3D.BasisOrigin, motion Vector3.XYZ, margin Float.X, collision_mask int, collide_with_bodies bool, collide_with_areas bool, r_result_count Array.Contains[ShapeResult]) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var transform = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 1))
 		var motion = gd.UnsafeGet[Vector3.XYZ](p_args, 2)
@@ -204,7 +207,7 @@ func (Instance) _intersect_shape(impl func(ptr gdclass.Receiver, shape_rid RID.S
 		var collision_mask = gd.UnsafeGet[int64](p_args, 4)
 		var collide_with_bodies = gd.UnsafeGet[bool](p_args, 5)
 		var collide_with_areas = gd.UnsafeGet[bool](p_args, 6)
-		var r_result_count_ptr = gd.UnsafeGet[gdextension.Pointer](p_args, 7)
+		var r_result_count_ptr = gd.UnsafeGet[gdunsafe.Pointer](p_args, 7)
 		var max_results = gd.UnsafeGet[int64](p_args, 8)
 		var r_result_count = gdmemory.ArrayContains[ShapeResult](r_result_count_ptr, int(max_results))
 		self := gdclass.ReceiverOf(class)
@@ -213,7 +216,7 @@ func (Instance) _intersect_shape(impl func(ptr gdclass.Receiver, shape_rid RID.S
 	}
 }
 func (Instance) _cast_motion(impl func(ptr gdclass.Receiver, shape_rid RID.Shape3D, transform Transform3D.BasisOrigin, motion Vector3.XYZ, margin Float.X, collision_mask int, collide_with_bodies bool, collide_with_areas bool, r_closest_safe Engine.Pointer[float32], r_closest_unsafe Engine.Pointer[float32], r_info Engine.Pointer[ShapeRestInfo]) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var transform = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 1))
 		var motion = gd.UnsafeGet[Vector3.XYZ](p_args, 2)
@@ -221,11 +224,11 @@ func (Instance) _cast_motion(impl func(ptr gdclass.Receiver, shape_rid RID.Shape
 		var collision_mask = gd.UnsafeGet[int64](p_args, 4)
 		var collide_with_bodies = gd.UnsafeGet[bool](p_args, 5)
 		var collide_with_areas = gd.UnsafeGet[bool](p_args, 6)
-		var r_closest_safe = gdmemory.WrapPointer[float32](gd.UnsafeGet[gdextension.Pointer](p_args, 7))
+		var r_closest_safe = gdmemory.WrapPointer[float32](gd.UnsafeGet[gdunsafe.Pointer](p_args, 7))
 		defer gdmemory.Barrier()
-		var r_closest_unsafe = gdmemory.WrapPointer[float32](gd.UnsafeGet[gdextension.Pointer](p_args, 8))
+		var r_closest_unsafe = gdmemory.WrapPointer[float32](gd.UnsafeGet[gdunsafe.Pointer](p_args, 8))
 		defer gdmemory.Barrier()
-		var r_info = gdmemory.WrapPointer[ShapeRestInfo](gd.UnsafeGet[gdextension.Pointer](p_args, 9))
+		var r_info = gdmemory.WrapPointer[ShapeRestInfo](gd.UnsafeGet[gdunsafe.Pointer](p_args, 9))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Shape3D(shape_rid), transform, motion, Float.X(margin), int(collision_mask), collide_with_bodies, collide_with_areas, r_closest_safe, r_closest_unsafe, r_info)
@@ -233,7 +236,7 @@ func (Instance) _cast_motion(impl func(ptr gdclass.Receiver, shape_rid RID.Shape
 	}
 }
 func (Instance) _collide_shape(impl func(ptr gdclass.Receiver, shape_rid RID.Shape3D, transform Transform3D.BasisOrigin, motion Vector3.XYZ, margin Float.X, collision_mask int, collide_with_bodies bool, collide_with_areas bool, r_results Packed.Array[Vector3.XYZ], r_result_count Engine.Pointer[int32]) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var transform = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 1))
 		var motion = gd.UnsafeGet[Vector3.XYZ](p_args, 2)
@@ -241,9 +244,9 @@ func (Instance) _collide_shape(impl func(ptr gdclass.Receiver, shape_rid RID.Sha
 		var collision_mask = gd.UnsafeGet[int64](p_args, 4)
 		var collide_with_bodies = gd.UnsafeGet[bool](p_args, 5)
 		var collide_with_areas = gd.UnsafeGet[bool](p_args, 6)
-		var r_results_ptr = gd.UnsafeGet[gdextension.Pointer](p_args, 7)
+		var r_results_ptr = gd.UnsafeGet[gdunsafe.Pointer](p_args, 7)
 		var max_results = gd.UnsafeGet[int64](p_args, 8)
-		var r_result_count = gdmemory.WrapPointer[int32](gd.UnsafeGet[gdextension.Pointer](p_args, 9))
+		var r_result_count = gdmemory.WrapPointer[int32](gd.UnsafeGet[gdunsafe.Pointer](p_args, 9))
 		defer gdmemory.Barrier()
 		var r_results = Packed.Array[Vector3.XYZ](gdmemory.ArrayContains[Vector3.XYZ](r_results_ptr, int(max_results)))
 		self := gdclass.ReceiverOf(class)
@@ -252,7 +255,7 @@ func (Instance) _collide_shape(impl func(ptr gdclass.Receiver, shape_rid RID.Sha
 	}
 }
 func (Instance) _rest_info(impl func(ptr gdclass.Receiver, shape_rid RID.Shape3D, transform Transform3D.BasisOrigin, motion Vector3.XYZ, margin Float.X, collision_mask int, collide_with_bodies bool, collide_with_areas bool, r_rest_info Engine.Pointer[ShapeRestInfo]) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var transform = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 1))
 		var motion = gd.UnsafeGet[Vector3.XYZ](p_args, 2)
@@ -260,7 +263,7 @@ func (Instance) _rest_info(impl func(ptr gdclass.Receiver, shape_rid RID.Shape3D
 		var collision_mask = gd.UnsafeGet[int64](p_args, 4)
 		var collide_with_bodies = gd.UnsafeGet[bool](p_args, 5)
 		var collide_with_areas = gd.UnsafeGet[bool](p_args, 6)
-		var r_rest_info = gdmemory.WrapPointer[ShapeRestInfo](gd.UnsafeGet[gdextension.Pointer](p_args, 7))
+		var r_rest_info = gdmemory.WrapPointer[ShapeRestInfo](gd.UnsafeGet[gdunsafe.Pointer](p_args, 7))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Shape3D(shape_rid), transform, motion, Float.X(margin), int(collision_mask), collide_with_bodies, collide_with_areas, r_rest_info)
@@ -268,7 +271,7 @@ func (Instance) _rest_info(impl func(ptr gdclass.Receiver, shape_rid RID.Shape3D
 	}
 }
 func (Instance) _get_closest_point_to_object_volume(impl func(ptr gdclass.Receiver, obj RID.Body3D, point Vector3.XYZ) Vector3.XYZ) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var obj = gd.UnsafeGet[RID.Any](p_args, 0)
 		var point = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -286,14 +289,14 @@ type class [1]gdclass.PhysicsDirectSpaceState3DExtension
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewPhysicsDirectSpaceState3DExtension(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewPhysicsDirectSpaceState3DExtension(obj[0])
 		return true
 	}
@@ -309,20 +312,20 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetPhysicsDirectSpaceState3DExtension(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.PhysicsDirectSpaceState3DExtension{gdclass.NewPhysicsDirectSpaceState3DExtension(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.PhysicsDirectSpaceState3DExtension{gdclass.NewPhysicsDirectSpaceState3DExtension(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 func (class) _intersect_ray(impl func(ptr gdclass.Receiver, from Vector3.XYZ, to Vector3.XYZ, collision_mask int64, collide_with_bodies bool, collide_with_areas bool, hit_from_inside bool, hit_back_faces bool, pick_ray bool, r_result Engine.Pointer[RayResult]) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var from = gd.UnsafeGet[Vector3.XYZ](p_args, 0)
 		var to = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		var collision_mask = gd.UnsafeGet[int64](p_args, 2)
@@ -331,7 +334,7 @@ func (class) _intersect_ray(impl func(ptr gdclass.Receiver, from Vector3.XYZ, to
 		var hit_from_inside = gd.UnsafeGet[bool](p_args, 5)
 		var hit_back_faces = gd.UnsafeGet[bool](p_args, 6)
 		var pick_ray = gd.UnsafeGet[bool](p_args, 7)
-		var r_result = gdmemory.WrapPointer[RayResult](gd.UnsafeGet[gdextension.Pointer](p_args, 8))
+		var r_result = gdmemory.WrapPointer[RayResult](gd.UnsafeGet[gdunsafe.Pointer](p_args, 8))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, from, to, collision_mask, collide_with_bodies, collide_with_areas, hit_from_inside, hit_back_faces, pick_ray, r_result)
@@ -339,12 +342,12 @@ func (class) _intersect_ray(impl func(ptr gdclass.Receiver, from Vector3.XYZ, to
 	}
 }
 func (class) _intersect_point(impl func(ptr gdclass.Receiver, position Vector3.XYZ, collision_mask int64, collide_with_bodies bool, collide_with_areas bool, r_results Engine.Pointer[ShapeResult], max_results int64) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var position = gd.UnsafeGet[Vector3.XYZ](p_args, 0)
 		var collision_mask = gd.UnsafeGet[int64](p_args, 1)
 		var collide_with_bodies = gd.UnsafeGet[bool](p_args, 2)
 		var collide_with_areas = gd.UnsafeGet[bool](p_args, 3)
-		var r_results = gdmemory.WrapPointer[ShapeResult](gd.UnsafeGet[gdextension.Pointer](p_args, 4))
+		var r_results = gdmemory.WrapPointer[ShapeResult](gd.UnsafeGet[gdunsafe.Pointer](p_args, 4))
 		defer gdmemory.Barrier()
 		var max_results = gd.UnsafeGet[int64](p_args, 5)
 		self := gdclass.ReceiverOf(class)
@@ -353,7 +356,7 @@ func (class) _intersect_point(impl func(ptr gdclass.Receiver, position Vector3.X
 	}
 }
 func (class) _intersect_shape(impl func(ptr gdclass.Receiver, shape_rid RID.Any, transform Transform3D.BasisOrigin, motion Vector3.XYZ, margin float64, collision_mask int64, collide_with_bodies bool, collide_with_areas bool, r_result_count Engine.Pointer[ShapeResult], max_results int64) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var transform = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 1))
 		var motion = gd.UnsafeGet[Vector3.XYZ](p_args, 2)
@@ -361,7 +364,7 @@ func (class) _intersect_shape(impl func(ptr gdclass.Receiver, shape_rid RID.Any,
 		var collision_mask = gd.UnsafeGet[int64](p_args, 4)
 		var collide_with_bodies = gd.UnsafeGet[bool](p_args, 5)
 		var collide_with_areas = gd.UnsafeGet[bool](p_args, 6)
-		var r_result_count = gdmemory.WrapPointer[ShapeResult](gd.UnsafeGet[gdextension.Pointer](p_args, 7))
+		var r_result_count = gdmemory.WrapPointer[ShapeResult](gd.UnsafeGet[gdunsafe.Pointer](p_args, 7))
 		defer gdmemory.Barrier()
 		var max_results = gd.UnsafeGet[int64](p_args, 8)
 		self := gdclass.ReceiverOf(class)
@@ -370,7 +373,7 @@ func (class) _intersect_shape(impl func(ptr gdclass.Receiver, shape_rid RID.Any,
 	}
 }
 func (class) _cast_motion(impl func(ptr gdclass.Receiver, shape_rid RID.Any, transform Transform3D.BasisOrigin, motion Vector3.XYZ, margin float64, collision_mask int64, collide_with_bodies bool, collide_with_areas bool, r_closest_safe Engine.Pointer[float32], r_closest_unsafe Engine.Pointer[float32], r_info Engine.Pointer[ShapeRestInfo]) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var transform = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 1))
 		var motion = gd.UnsafeGet[Vector3.XYZ](p_args, 2)
@@ -378,17 +381,17 @@ func (class) _cast_motion(impl func(ptr gdclass.Receiver, shape_rid RID.Any, tra
 		var collision_mask = gd.UnsafeGet[int64](p_args, 4)
 		var collide_with_bodies = gd.UnsafeGet[bool](p_args, 5)
 		var collide_with_areas = gd.UnsafeGet[bool](p_args, 6)
-		var r_closest_safe = gdmemory.WrapPointer[float32](gd.UnsafeGet[gdextension.Pointer](p_args, 7))
+		var r_closest_safe = gdmemory.WrapPointer[float32](gd.UnsafeGet[gdunsafe.Pointer](p_args, 7))
 		defer gdmemory.Barrier()
-		var r_closest_unsafe = gdmemory.WrapPointer[float32](gd.UnsafeGet[gdextension.Pointer](p_args, 8))
-		var r_info = gdmemory.WrapPointer[ShapeRestInfo](gd.UnsafeGet[gdextension.Pointer](p_args, 9))
+		var r_closest_unsafe = gdmemory.WrapPointer[float32](gd.UnsafeGet[gdunsafe.Pointer](p_args, 8))
+		var r_info = gdmemory.WrapPointer[ShapeRestInfo](gd.UnsafeGet[gdunsafe.Pointer](p_args, 9))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shape_rid, transform, motion, margin, collision_mask, collide_with_bodies, collide_with_areas, r_closest_safe, r_closest_unsafe, r_info)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _collide_shape(impl func(ptr gdclass.Receiver, shape_rid RID.Any, transform Transform3D.BasisOrigin, motion Vector3.XYZ, margin float64, collision_mask int64, collide_with_bodies bool, collide_with_areas bool, r_results Engine.Pointer[Vector3.XYZ], max_results int64, r_result_count Engine.Pointer[int32]) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var transform = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 1))
 		var motion = gd.UnsafeGet[Vector3.XYZ](p_args, 2)
@@ -396,17 +399,17 @@ func (class) _collide_shape(impl func(ptr gdclass.Receiver, shape_rid RID.Any, t
 		var collision_mask = gd.UnsafeGet[int64](p_args, 4)
 		var collide_with_bodies = gd.UnsafeGet[bool](p_args, 5)
 		var collide_with_areas = gd.UnsafeGet[bool](p_args, 6)
-		var r_results = gdmemory.WrapPointer[Vector3.XYZ](gd.UnsafeGet[gdextension.Pointer](p_args, 7))
+		var r_results = gdmemory.WrapPointer[Vector3.XYZ](gd.UnsafeGet[gdunsafe.Pointer](p_args, 7))
 		defer gdmemory.Barrier()
 		var max_results = gd.UnsafeGet[int64](p_args, 8)
-		var r_result_count = gdmemory.WrapPointer[int32](gd.UnsafeGet[gdextension.Pointer](p_args, 9))
+		var r_result_count = gdmemory.WrapPointer[int32](gd.UnsafeGet[gdunsafe.Pointer](p_args, 9))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shape_rid, transform, motion, margin, collision_mask, collide_with_bodies, collide_with_areas, r_results, max_results, r_result_count)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _rest_info(impl func(ptr gdclass.Receiver, shape_rid RID.Any, transform Transform3D.BasisOrigin, motion Vector3.XYZ, margin float64, collision_mask int64, collide_with_bodies bool, collide_with_areas bool, r_rest_info Engine.Pointer[ShapeRestInfo]) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape_rid = gd.UnsafeGet[RID.Any](p_args, 0)
 		var transform = gd.Transposed(gd.UnsafeGet[Transform3D.BasisOrigin](p_args, 1))
 		var motion = gd.UnsafeGet[Vector3.XYZ](p_args, 2)
@@ -414,7 +417,7 @@ func (class) _rest_info(impl func(ptr gdclass.Receiver, shape_rid RID.Any, trans
 		var collision_mask = gd.UnsafeGet[int64](p_args, 4)
 		var collide_with_bodies = gd.UnsafeGet[bool](p_args, 5)
 		var collide_with_areas = gd.UnsafeGet[bool](p_args, 6)
-		var r_rest_info = gdmemory.WrapPointer[ShapeRestInfo](gd.UnsafeGet[gdextension.Pointer](p_args, 7))
+		var r_rest_info = gdmemory.WrapPointer[ShapeRestInfo](gd.UnsafeGet[gdunsafe.Pointer](p_args, 7))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, shape_rid, transform, motion, margin, collision_mask, collide_with_bodies, collide_with_areas, r_rest_info)
@@ -422,7 +425,7 @@ func (class) _rest_info(impl func(ptr gdclass.Receiver, shape_rid RID.Any, trans
 	}
 }
 func (class) _get_closest_point_to_object_volume(impl func(ptr gdclass.Receiver, obj RID.Any, point Vector3.XYZ) Vector3.XYZ) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var obj = gd.UnsafeGet[RID.Any](p_args, 0)
 		var point = gd.UnsafeGet[Vector3.XYZ](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -432,7 +435,8 @@ func (class) _get_closest_point_to_object_volume(impl func(ptr gdclass.Receiver,
 }
 
 func (self class) IsBodyExcludedFromQuery(body RID.Any) bool { //gd:PhysicsDirectSpaceState3DExtension.is_body_excluded_from_query
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_body_excluded_from_query, gdextension.SizeBool|(gdextension.SizeRID<<4), &struct{ body RID.Any }{body})
+	r_args := struct{ body RID.Any }{body}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_body_excluded_from_query, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

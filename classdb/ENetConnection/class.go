@@ -10,9 +10,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -51,7 +52,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -60,7 +63,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -93,37 +96,37 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.ENetConnection
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	create_host_bound      gdextension.MethodForClass `hash:"1515002313"`
-	create_host            gdextension.MethodForClass `hash:"117198950"`
-	destroy                gdextension.MethodForClass `hash:"3218959716"`
-	connect_to_host        gdextension.MethodForClass `hash:"2171300490"`
-	service                gdextension.MethodForClass `hash:"2402345344"`
-	flush                  gdextension.MethodForClass `hash:"3218959716"`
-	bandwidth_limit        gdextension.MethodForClass `hash:"2302169788"`
-	channel_limit          gdextension.MethodForClass `hash:"1286410249"`
-	broadcast              gdextension.MethodForClass `hash:"2772371345"`
-	compress               gdextension.MethodForClass `hash:"2660215187"`
-	dtls_server_setup      gdextension.MethodForClass `hash:"1262296096"`
-	dtls_client_setup      gdextension.MethodForClass `hash:"1966198364"`
-	refuse_new_connections gdextension.MethodForClass `hash:"2586408642"`
-	pop_statistic          gdextension.MethodForClass `hash:"2166904170"`
-	get_max_channels       gdextension.MethodForClass `hash:"3905245786"`
-	get_local_port         gdextension.MethodForClass `hash:"3905245786"`
-	get_peers              gdextension.MethodForClass `hash:"2915620761"`
-	socket_send            gdextension.MethodForClass `hash:"1100646812"`
+	create_host_bound      gdunsafe.Method `hash:"1515002313"`
+	create_host            gdunsafe.Method `hash:"117198950"`
+	destroy                gdunsafe.Method `hash:"3218959716"`
+	connect_to_host        gdunsafe.Method `hash:"2171300490"`
+	service                gdunsafe.Method `hash:"2402345344"`
+	flush                  gdunsafe.Method `hash:"3218959716"`
+	bandwidth_limit        gdunsafe.Method `hash:"2302169788"`
+	channel_limit          gdunsafe.Method `hash:"1286410249"`
+	broadcast              gdunsafe.Method `hash:"2772371345"`
+	compress               gdunsafe.Method `hash:"2660215187"`
+	dtls_server_setup      gdunsafe.Method `hash:"1262296096"`
+	dtls_client_setup      gdunsafe.Method `hash:"1966198364"`
+	refuse_new_connections gdunsafe.Method `hash:"2586408642"`
+	pop_statistic          gdunsafe.Method `hash:"2166904170"`
+	get_max_channels       gdunsafe.Method `hash:"3905245786"`
+	get_local_port         gdunsafe.Method `hash:"3905245786"`
+	get_peers              gdunsafe.Method `hash:"2915620761"`
+	socket_send            gdunsafe.Method `hash:"1100646812"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("ENetConnection")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("ENetConnection")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -386,14 +389,14 @@ type class [1]gdclass.ENetConnection
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewENetConnection(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewENetConnection(obj[0])
 		return true
 	}
@@ -409,106 +412,118 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetENetConnection(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.ENetConnection{gdclass.NewENetConnection(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.ENetConnection{gdclass.NewENetConnection(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 
 func (self class) CreateHostBound(bind_address String.Readable, bind_port int64, max_peers int64, max_channels int64, in_bandwidth int64, out_bandwidth int64) Error.Code { //gd:ENetConnection.create_host_bound
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.create_host_bound, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeInt<<24), &struct {
-		bind_address  gdextension.String
+	r_args := struct {
+		bind_address  gdunsafe.String
 		bind_port     int64
 		max_peers     int64
 		max_channels  int64
 		in_bandwidth  int64
 		out_bandwidth int64
-	}{pointers.Get(gd.InternalString(bind_address)), bind_port, max_peers, max_channels, in_bandwidth, out_bandwidth})
+	}{pointers.Get(gd.InternalString(bind_address)), bind_port, max_peers, max_channels, in_bandwidth, out_bandwidth}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.create_host_bound, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeInt<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bind_address)
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) CreateHost(max_peers int64, max_channels int64, in_bandwidth int64, out_bandwidth int64) Error.Code { //gd:ENetConnection.create_host
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.create_host, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16), &struct {
+	r_args := struct {
 		max_peers     int64
 		max_channels  int64
 		in_bandwidth  int64
 		out_bandwidth int64
-	}{max_peers, max_channels, in_bandwidth, out_bandwidth})
+	}{max_peers, max_channels, in_bandwidth, out_bandwidth}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.create_host, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) Destroy() { //gd:ENetConnection.destroy
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.destroy, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.destroy, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ConnectToHost(address String.Readable, port int64, channels int64, data int64) [1]gdclass.ENetPacketPeer { //gd:ENetConnection.connect_to_host
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.connect_to_host, gdextension.SizeObject|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16), &struct {
-		address  gdextension.String
+	r_args := struct {
+		address  gdunsafe.String
 		port     int64
 		channels int64
 		data     int64
-	}{pointers.Get(gd.InternalString(address)), port, channels, data})
+	}{pointers.Get(gd.InternalString(address)), port, channels, data}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.connect_to_host, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(address)
 	var ret = [1]gdclass.ENetPacketPeer{gdclass.NewENetPacketPeer(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) Service(timeout int64) Array.Any { //gd:ENetConnection.service
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.service, gdextension.SizeArray|(gdextension.SizeInt<<4), &struct{ timeout int64 }{timeout})
+	r_args := struct{ timeout int64 }{timeout}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.service, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) Flush() { //gd:ENetConnection.flush
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.flush, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.flush, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) BandwidthLimit(in_bandwidth int64, out_bandwidth int64) { //gd:ENetConnection.bandwidth_limit
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.bandwidth_limit, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		in_bandwidth  int64
 		out_bandwidth int64
-	}{in_bandwidth, out_bandwidth})
+	}{in_bandwidth, out_bandwidth}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.bandwidth_limit, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ChannelLimit(limit int64) { //gd:ENetConnection.channel_limit
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.channel_limit, 0|(gdextension.SizeInt<<4), &struct{ limit int64 }{limit})
+	r_args := struct{ limit int64 }{limit}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.channel_limit, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Broadcast(channel int64, packet Packed.Bytes, flags int64) { //gd:ENetConnection.broadcast
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.broadcast, 0|(gdextension.SizeInt<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		channel int64
-		packet  gdextension.PackedArray[byte]
+		packet  gdunsafe.PackedArray[byte]
 		flags   int64
-	}{channel, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](packet.Array))), flags})
+	}{channel, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](packet.Array))), flags}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.broadcast, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(packet)
 }
 func (self class) Compress(mode CompressionMode) { //gd:ENetConnection.compress
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.compress, 0|(gdextension.SizeInt<<4), &struct{ mode CompressionMode }{mode})
+	r_args := struct{ mode CompressionMode }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.compress, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DtlsServerSetup(server_options [1]gdclass.TLSOptions) Error.Code { //gd:ENetConnection.dtls_server_setup
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.dtls_server_setup, gdextension.SizeInt|(gdextension.SizeObject<<4), &struct{ server_options gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetTLSOptions(server_options[0])[0]))})
+	r_args := struct{ server_options gdunsafe.Object }{gdreference.GetObject(gdclass.GetTLSOptions(server_options[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.dtls_server_setup, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(server_options[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) DtlsClientSetup(hostname String.Readable, client_options [1]gdclass.TLSOptions) Error.Code { //gd:ENetConnection.dtls_client_setup
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.dtls_client_setup, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8), &struct {
-		hostname       gdextension.String
-		client_options gdextension.Object
-	}{pointers.Get(gd.InternalString(hostname)), gdextension.Object(gdreference.GetObject(gdclass.GetTLSOptions(client_options[0])[0]))})
+	r_args := struct {
+		hostname       gdunsafe.String
+		client_options gdunsafe.Object
+	}{pointers.Get(gd.InternalString(hostname)), gdreference.GetObject(gdclass.GetTLSOptions(client_options[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.dtls_client_setup, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(hostname)
 	runtime.KeepAlive(client_options[0].Anchor())
@@ -516,39 +531,45 @@ func (self class) DtlsClientSetup(hostname String.Readable, client_options [1]gd
 	return ret
 }
 func (self class) RefuseNewConnections(refuse bool) { //gd:ENetConnection.refuse_new_connections
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.refuse_new_connections, 0|(gdextension.SizeBool<<4), &struct{ refuse bool }{refuse})
+	r_args := struct{ refuse bool }{refuse}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.refuse_new_connections, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) PopStatistic(statistic HostStatistic) float64 { //gd:ENetConnection.pop_statistic
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.pop_statistic, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ statistic HostStatistic }{statistic})
+	r_args := struct{ statistic HostStatistic }{statistic}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.pop_statistic, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetMaxChannels() int64 { //gd:ENetConnection.get_max_channels
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_max_channels, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_max_channels, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLocalPort() int64 { //gd:ENetConnection.get_local_port
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_local_port, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_local_port, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPeers() Array.Contains[[1]gdclass.ENetPacketPeer] { //gd:ENetConnection.get_peers
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_peers, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_peers, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.ENetPacketPeer](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SocketSend(destination_address String.Readable, destination_port int64, packet Packed.Bytes) { //gd:ENetConnection.socket_send
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.socket_send, 0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizePackedArray<<12), &struct {
-		destination_address gdextension.String
+	r_args := struct {
+		destination_address gdunsafe.String
 		destination_port    int64
-		packet              gdextension.PackedArray[byte]
-	}{pointers.Get(gd.InternalString(destination_address)), destination_port, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](packet.Array)))})
+		packet              gdunsafe.PackedArray[byte]
+	}{pointers.Get(gd.InternalString(destination_address)), destination_port, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](packet.Array)))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.socket_send, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapePackedArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(destination_address)
 	runtime.KeepAlive(packet)

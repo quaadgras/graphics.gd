@@ -1,0 +1,55 @@
+//go:build wasip1 || js
+
+package gdmemory
+
+import (
+	"unsafe"
+
+	gdunsafe "graphics.gd"
+)
+
+// Where the engine's memory is not this program's (the web, and the guest
+// of the reloads host), it is read and written through graphics.gd.
+
+func Get[T gdunsafe.Addressable](frame gdunsafe.Pointer) (value T) {
+	if frame == 0 {
+		panic("nil pointer dereference")
+	}
+	value = gdunsafe.PointerTo[T](frame).Get()
+	return value
+}
+
+func Set[T gdunsafe.Addressable](frame gdunsafe.Pointer, value T) {
+	if frame == 0 {
+		panic("nil pointer dereference")
+	}
+	gdunsafe.MutablePointerTo[T](frame).Set(value)
+}
+
+func IntoSlice[T gdunsafe.Packable](ptr gdunsafe.Pointer, len int) []T {
+	if len == 0 {
+		return []T{}
+	}
+	if ptr == 0 {
+		panic("nil pointer dereference")
+	}
+	var slice = make([]T, len)
+	r := gdunsafe.Pointer(ptr)
+	r.Read(unsafe.Slice((*byte)(unsafe.Pointer(&slice[0])), uintptr(len)*unsafe.Sizeof(slice[0])))
+	return slice
+}
+
+func LoadSlice[T gdunsafe.Packable](ptr gdunsafe.Pointer, slice []T) {
+	if len(slice) == 0 {
+		return
+	}
+	if ptr == 0 {
+		panic("nil pointer dereference")
+	}
+	w := gdunsafe.MutablePointer(ptr)
+	w.Write(unsafe.Slice((*byte)(unsafe.Pointer(&slice[0])), uintptr(len(slice))*unsafe.Sizeof(slice[0])))
+}
+
+func (ptr *Pointer[T]) UnsafePointer() (unsafe.Pointer, bool) {
+	return nil, false
+}

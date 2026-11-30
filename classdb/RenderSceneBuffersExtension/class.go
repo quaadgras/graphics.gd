@@ -10,9 +10,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -51,7 +52,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -60,7 +63,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -95,19 +98,19 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.RenderSceneBuffersExtension
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("RenderSceneBuffersExtension")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("RenderSceneBuffersExtension")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -153,8 +156,8 @@ func (self implementation) SetUseDebanding(use_debanding bool) {
 Implement this in GDExtension to handle the (re)sizing of a viewport.
 */
 func (Instance) _configure(impl func(ptr gdclass.Receiver, config RenderSceneBuffersConfiguration.Instance)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var config = [1]gdclass.RenderSceneBuffersConfiguration{gdclass.NewRenderSceneBuffersConfiguration(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var config = [1]gdclass.RenderSceneBuffersConfiguration{gdclass.NewRenderSceneBuffersConfiguration(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetRenderSceneBuffersConfiguration(config[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -166,7 +169,7 @@ func (Instance) _configure(impl func(ptr gdclass.Receiver, config RenderSceneBuf
 Implement this in GDExtension to record a new FSR sharpness value.
 */
 func (Instance) _set_fsr_sharpness(impl func(ptr gdclass.Receiver, fsr_sharpness Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var fsr_sharpness = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, Float.X(fsr_sharpness))
@@ -177,7 +180,7 @@ func (Instance) _set_fsr_sharpness(impl func(ptr gdclass.Receiver, fsr_sharpness
 Implement this in GDExtension to change the texture mipmap bias.
 */
 func (Instance) _set_texture_mipmap_bias(impl func(ptr gdclass.Receiver, texture_mipmap_bias Float.X)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var texture_mipmap_bias = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, Float.X(texture_mipmap_bias))
@@ -188,7 +191,7 @@ func (Instance) _set_texture_mipmap_bias(impl func(ptr gdclass.Receiver, texture
 Implement this in GDExtension to change the anisotropic filtering level.
 */
 func (Instance) _set_anisotropic_filtering_level(impl func(ptr gdclass.Receiver, anisotropic_filtering_level int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var anisotropic_filtering_level = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, int(anisotropic_filtering_level))
@@ -199,7 +202,7 @@ func (Instance) _set_anisotropic_filtering_level(impl func(ptr gdclass.Receiver,
 Implement this in GDExtension to react to the debanding flag changing.
 */
 func (Instance) _set_use_debanding(impl func(ptr gdclass.Receiver, use_debanding bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var use_debanding = gd.UnsafeGet[bool](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, use_debanding)
@@ -212,14 +215,14 @@ type class [1]gdclass.RenderSceneBuffersExtension
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewRenderSceneBuffersExtension(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewRenderSceneBuffersExtension(obj[0])
 		return true
 	}
@@ -235,21 +238,21 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetRenderSceneBuffersExtension(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.RenderSceneBuffersExtension{gdclass.NewRenderSceneBuffersExtension(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.RenderSceneBuffersExtension{gdclass.NewRenderSceneBuffersExtension(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 func (class) _configure(impl func(ptr gdclass.Receiver, config [1]gdclass.RenderSceneBuffersConfiguration)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var config = [1]gdclass.RenderSceneBuffersConfiguration{gdclass.NewRenderSceneBuffersConfiguration(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var config = [1]gdclass.RenderSceneBuffersConfiguration{gdclass.NewRenderSceneBuffersConfiguration(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetRenderSceneBuffersConfiguration(config[0])[0])
 		self := gdclass.ReceiverOf(class)
@@ -257,28 +260,28 @@ func (class) _configure(impl func(ptr gdclass.Receiver, config [1]gdclass.Render
 	}
 }
 func (class) _set_fsr_sharpness(impl func(ptr gdclass.Receiver, fsr_sharpness float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var fsr_sharpness = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, fsr_sharpness)
 	}
 }
 func (class) _set_texture_mipmap_bias(impl func(ptr gdclass.Receiver, texture_mipmap_bias float64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var texture_mipmap_bias = gd.UnsafeGet[float64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, texture_mipmap_bias)
 	}
 }
 func (class) _set_anisotropic_filtering_level(impl func(ptr gdclass.Receiver, anisotropic_filtering_level int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var anisotropic_filtering_level = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, anisotropic_filtering_level)
 	}
 }
 func (class) _set_use_debanding(impl func(ptr gdclass.Receiver, use_debanding bool)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var use_debanding = gd.UnsafeGet[bool](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, use_debanding)

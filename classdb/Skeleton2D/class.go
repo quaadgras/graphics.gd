@@ -17,9 +17,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -63,7 +64,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -73,7 +76,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -106,27 +109,27 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.Skeleton2D
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	get_bone_count               gdextension.MethodForClass `hash:"3905245786"`
-	get_bone                     gdextension.MethodForClass `hash:"2556267111"`
-	get_skeleton                 gdextension.MethodForClass `hash:"2944877500"`
-	set_modification_stack       gdextension.MethodForClass `hash:"3907307132"`
-	get_modification_stack       gdextension.MethodForClass `hash:"2107508396"`
-	execute_modifications        gdextension.MethodForClass `hash:"1005356550"`
-	set_bone_local_pose_override gdextension.MethodForClass `hash:"555457532"`
-	get_bone_local_pose_override gdextension.MethodForClass `hash:"2995540667"`
+	get_bone_count               gdunsafe.Method `hash:"3905245786"`
+	get_bone                     gdunsafe.Method `hash:"2556267111"`
+	get_skeleton                 gdunsafe.Method `hash:"2944877500"`
+	set_modification_stack       gdunsafe.Method `hash:"3907307132"`
+	get_modification_stack       gdunsafe.Method `hash:"2107508396"`
+	execute_modifications        gdunsafe.Method `hash:"1005356550"`
+	set_bone_local_pose_override gdunsafe.Method `hash:"555457532"`
+	get_bone_local_pose_override gdunsafe.Method `hash:"2995540667"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("Skeleton2D")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("Skeleton2D")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -232,14 +235,14 @@ type class [1]gdclass.Skeleton2D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewSkeleton2D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewSkeleton2D(obj[0])
 		return true
 	}
@@ -255,66 +258,74 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetSkeleton2D(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.Skeleton2D{gdclass.NewSkeleton2D(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.Skeleton2D{gdclass.NewSkeleton2D(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 
 func (self class) GetBoneCount() int64 { //gd:Skeleton2D.get_bone_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_bone_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_bone_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetBone(idx int64) [1]gdclass.Bone2D { //gd:Skeleton2D.get_bone
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_bone, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_bone, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Bone2D{gdclass.NewBone2D(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) GetSkeleton() RID.Any { //gd:Skeleton2D.get_skeleton
-	var r_ret = jumponly.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_skeleton, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_skeleton, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetModificationStack(modification_stack [1]gdclass.SkeletonModificationStack2D) { //gd:Skeleton2D.set_modification_stack
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_modification_stack, 0|(gdextension.SizeObject<<4), &struct{ modification_stack gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetSkeletonModificationStack2D(modification_stack[0])[0]))})
+	r_args := struct{ modification_stack gdunsafe.Object }{gdreference.GetObject(gdclass.GetSkeletonModificationStack2D(modification_stack[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_modification_stack, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(modification_stack[0].Anchor())
 }
 func (self class) GetModificationStack() [1]gdclass.SkeletonModificationStack2D { //gd:Skeleton2D.get_modification_stack
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_modification_stack, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_modification_stack, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.SkeletonModificationStack2D{gdclass.NewSkeletonModificationStack2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) ExecuteModifications(delta float64, execution_mode int64) { //gd:Skeleton2D.execute_modifications
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.execute_modifications, 0|(gdextension.SizeFloat<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		delta          float64
 		execution_mode int64
-	}{delta, execution_mode})
+	}{delta, execution_mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.execute_modifications, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetBoneLocalPoseOverride(bone_idx int64, override_pose Transform2D.OriginXY, strength float64, persistent bool) { //gd:Skeleton2D.set_bone_local_pose_override
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_bone_local_pose_override, 0|(gdextension.SizeInt<<4)|(gdextension.SizeTransform2D<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeBool<<16), &struct {
+	r_args := struct {
 		bone_idx      int64
 		override_pose Transform2D.OriginXY
 		strength      float64
 		persistent    bool
-	}{bone_idx, override_pose, strength, persistent})
+	}{bone_idx, override_pose, strength, persistent}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bone_local_pose_override, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeTransform2D<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBoneLocalPoseOverride(bone_idx int64) Transform2D.OriginXY { //gd:Skeleton2D.get_bone_local_pose_override
-	var r_ret = noescape.Call[Transform2D.OriginXY](gd.ObjectChecked(self.AsObject()), methods.get_bone_local_pose_override, gdextension.SizeTransform2D|(gdextension.SizeInt<<4), &struct{ bone_idx int64 }{bone_idx})
+	r_args := struct{ bone_idx int64 }{bone_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Transform2D.OriginXY](methods.get_bone_local_pose_override, gdunsafe.Shape(gdunsafe.ShapeTransform2D|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

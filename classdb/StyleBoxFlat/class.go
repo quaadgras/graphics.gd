@@ -14,9 +14,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -59,7 +60,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -69,7 +72,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -102,51 +105,51 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.StyleBoxFlat
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_bg_color           gdextension.MethodForClass `hash:"2920490490"`
-	get_bg_color           gdextension.MethodForClass `hash:"3444240500"`
-	set_border_color       gdextension.MethodForClass `hash:"2920490490"`
-	get_border_color       gdextension.MethodForClass `hash:"3444240500"`
-	set_border_width_all   gdextension.MethodForClass `hash:"1286410249"`
-	get_border_width_min   gdextension.MethodForClass `hash:"3905245786"`
-	set_border_width       gdextension.MethodForClass `hash:"437707142"`
-	get_border_width       gdextension.MethodForClass `hash:"1983885014"`
-	set_border_blend       gdextension.MethodForClass `hash:"2586408642"`
-	get_border_blend       gdextension.MethodForClass `hash:"36873697"`
-	set_corner_radius_all  gdextension.MethodForClass `hash:"1286410249"`
-	set_corner_radius      gdextension.MethodForClass `hash:"2696158768"`
-	get_corner_radius      gdextension.MethodForClass `hash:"3982397690"`
-	set_expand_margin      gdextension.MethodForClass `hash:"4290182280"`
-	set_expand_margin_all  gdextension.MethodForClass `hash:"373806689"`
-	get_expand_margin      gdextension.MethodForClass `hash:"2869120046"`
-	set_draw_center        gdextension.MethodForClass `hash:"2586408642"`
-	is_draw_center_enabled gdextension.MethodForClass `hash:"36873697"`
-	set_skew               gdextension.MethodForClass `hash:"743155724"`
-	get_skew               gdextension.MethodForClass `hash:"3341600327"`
-	set_shadow_color       gdextension.MethodForClass `hash:"2920490490"`
-	get_shadow_color       gdextension.MethodForClass `hash:"3444240500"`
-	set_shadow_size        gdextension.MethodForClass `hash:"1286410249"`
-	get_shadow_size        gdextension.MethodForClass `hash:"3905245786"`
-	set_shadow_offset      gdextension.MethodForClass `hash:"743155724"`
-	get_shadow_offset      gdextension.MethodForClass `hash:"3341600327"`
-	set_anti_aliased       gdextension.MethodForClass `hash:"2586408642"`
-	is_anti_aliased        gdextension.MethodForClass `hash:"36873697"`
-	set_aa_size            gdextension.MethodForClass `hash:"373806689"`
-	get_aa_size            gdextension.MethodForClass `hash:"1740695150"`
-	set_corner_detail      gdextension.MethodForClass `hash:"1286410249"`
-	get_corner_detail      gdextension.MethodForClass `hash:"3905245786"`
+	set_bg_color           gdunsafe.Method `hash:"2920490490"`
+	get_bg_color           gdunsafe.Method `hash:"3444240500"`
+	set_border_color       gdunsafe.Method `hash:"2920490490"`
+	get_border_color       gdunsafe.Method `hash:"3444240500"`
+	set_border_width_all   gdunsafe.Method `hash:"1286410249"`
+	get_border_width_min   gdunsafe.Method `hash:"3905245786"`
+	set_border_width       gdunsafe.Method `hash:"437707142"`
+	get_border_width       gdunsafe.Method `hash:"1983885014"`
+	set_border_blend       gdunsafe.Method `hash:"2586408642"`
+	get_border_blend       gdunsafe.Method `hash:"36873697"`
+	set_corner_radius_all  gdunsafe.Method `hash:"1286410249"`
+	set_corner_radius      gdunsafe.Method `hash:"2696158768"`
+	get_corner_radius      gdunsafe.Method `hash:"3982397690"`
+	set_expand_margin      gdunsafe.Method `hash:"4290182280"`
+	set_expand_margin_all  gdunsafe.Method `hash:"373806689"`
+	get_expand_margin      gdunsafe.Method `hash:"2869120046"`
+	set_draw_center        gdunsafe.Method `hash:"2586408642"`
+	is_draw_center_enabled gdunsafe.Method `hash:"36873697"`
+	set_skew               gdunsafe.Method `hash:"743155724"`
+	get_skew               gdunsafe.Method `hash:"3341600327"`
+	set_shadow_color       gdunsafe.Method `hash:"2920490490"`
+	get_shadow_color       gdunsafe.Method `hash:"3444240500"`
+	set_shadow_size        gdunsafe.Method `hash:"1286410249"`
+	get_shadow_size        gdunsafe.Method `hash:"3905245786"`
+	set_shadow_offset      gdunsafe.Method `hash:"743155724"`
+	get_shadow_offset      gdunsafe.Method `hash:"3341600327"`
+	set_anti_aliased       gdunsafe.Method `hash:"2586408642"`
+	is_anti_aliased        gdunsafe.Method `hash:"36873697"`
+	set_aa_size            gdunsafe.Method `hash:"373806689"`
+	get_aa_size            gdunsafe.Method `hash:"1740695150"`
+	set_corner_detail      gdunsafe.Method `hash:"1286410249"`
+	get_corner_detail      gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("StyleBoxFlat")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("StyleBoxFlat")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -202,14 +205,14 @@ type class [1]gdclass.StyleBoxFlat
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewStyleBoxFlat(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewStyleBoxFlat(obj[0])
 		return true
 	}
@@ -225,15 +228,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetStyleBoxFlat(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.StyleBoxFlat{gdclass.NewStyleBoxFlat(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.StyleBoxFlat{gdclass.NewStyleBoxFlat(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -590,168 +593,200 @@ func (self Instance) SetAntiAliasingSize(value Float.X) Instance { //gd:StyleBox
 }
 
 func (self class) SetBgColor(color Color.RGBA) { //gd:StyleBoxFlat.set_bg_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_bg_color, 0|(gdextension.SizeColor<<4), &struct{ color Color.RGBA }{color})
+	r_args := struct{ color Color.RGBA }{color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bg_color, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBgColor() Color.RGBA { //gd:StyleBoxFlat.get_bg_color
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_bg_color, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_bg_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBorderColor(color Color.RGBA) { //gd:StyleBoxFlat.set_border_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_border_color, 0|(gdextension.SizeColor<<4), &struct{ color Color.RGBA }{color})
+	r_args := struct{ color Color.RGBA }{color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_border_color, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBorderColor() Color.RGBA { //gd:StyleBoxFlat.get_border_color
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_border_color, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_border_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBorderWidthAll(width int64) { //gd:StyleBoxFlat.set_border_width_all
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_border_width_all, 0|(gdextension.SizeInt<<4), &struct{ width int64 }{width})
+	r_args := struct{ width int64 }{width}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_border_width_all, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBorderWidthMin() int64 { //gd:StyleBoxFlat.get_border_width_min
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_border_width_min, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_border_width_min, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBorderWidth(margin Rect2.Side, width int64) { //gd:StyleBoxFlat.set_border_width
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_border_width, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		margin Rect2.Side
 		width  int64
-	}{margin, width})
+	}{margin, width}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_border_width, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBorderWidth(margin Rect2.Side) int64 { //gd:StyleBoxFlat.get_border_width
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_border_width, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ margin Rect2.Side }{margin})
+	r_args := struct{ margin Rect2.Side }{margin}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_border_width, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBorderBlend(blend bool) { //gd:StyleBoxFlat.set_border_blend
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_border_blend, 0|(gdextension.SizeBool<<4), &struct{ blend bool }{blend})
+	r_args := struct{ blend bool }{blend}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_border_blend, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBorderBlend() bool { //gd:StyleBoxFlat.get_border_blend
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_border_blend, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_border_blend, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCornerRadiusAll(radius int64) { //gd:StyleBoxFlat.set_corner_radius_all
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_corner_radius_all, 0|(gdextension.SizeInt<<4), &struct{ radius int64 }{radius})
+	r_args := struct{ radius int64 }{radius}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_corner_radius_all, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetCornerRadius(corner Rect2.Corner, radius int64) { //gd:StyleBoxFlat.set_corner_radius
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_corner_radius, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		corner Rect2.Corner
 		radius int64
-	}{corner, radius})
+	}{corner, radius}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_corner_radius, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCornerRadius(corner Rect2.Corner) int64 { //gd:StyleBoxFlat.get_corner_radius
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_corner_radius, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ corner Rect2.Corner }{corner})
+	r_args := struct{ corner Rect2.Corner }{corner}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_corner_radius, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetExpandMargin(margin Rect2.Side, size float64) { //gd:StyleBoxFlat.set_expand_margin
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_expand_margin, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		margin Rect2.Side
 		size   float64
-	}{margin, size})
+	}{margin, size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_expand_margin, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetExpandMarginAll(size float64) { //gd:StyleBoxFlat.set_expand_margin_all
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_expand_margin_all, 0|(gdextension.SizeFloat<<4), &struct{ size float64 }{size})
+	r_args := struct{ size float64 }{size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_expand_margin_all, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetExpandMargin(margin Rect2.Side) float64 { //gd:StyleBoxFlat.get_expand_margin
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_expand_margin, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ margin Rect2.Side }{margin})
+	r_args := struct{ margin Rect2.Side }{margin}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_expand_margin, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDrawCenter(draw_center bool) { //gd:StyleBoxFlat.set_draw_center
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_draw_center, 0|(gdextension.SizeBool<<4), &struct{ draw_center bool }{draw_center})
+	r_args := struct{ draw_center bool }{draw_center}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_draw_center, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDrawCenterEnabled() bool { //gd:StyleBoxFlat.is_draw_center_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_draw_center_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_draw_center_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSkew(skew Vector2.XY) { //gd:StyleBoxFlat.set_skew
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_skew, 0|(gdextension.SizeVector2<<4), &struct{ skew Vector2.XY }{skew})
+	r_args := struct{ skew Vector2.XY }{skew}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_skew, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSkew() Vector2.XY { //gd:StyleBoxFlat.get_skew
-	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_skew, gdextension.SizeVector2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_skew, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetShadowColor(color Color.RGBA) { //gd:StyleBoxFlat.set_shadow_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_shadow_color, 0|(gdextension.SizeColor<<4), &struct{ color Color.RGBA }{color})
+	r_args := struct{ color Color.RGBA }{color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shadow_color, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetShadowColor() Color.RGBA { //gd:StyleBoxFlat.get_shadow_color
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_shadow_color, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_shadow_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetShadowSize(size int64) { //gd:StyleBoxFlat.set_shadow_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_shadow_size, 0|(gdextension.SizeInt<<4), &struct{ size int64 }{size})
+	r_args := struct{ size int64 }{size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shadow_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetShadowSize() int64 { //gd:StyleBoxFlat.get_shadow_size
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_shadow_size, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_shadow_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetShadowOffset(offset Vector2.XY) { //gd:StyleBoxFlat.set_shadow_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_shadow_offset, 0|(gdextension.SizeVector2<<4), &struct{ offset Vector2.XY }{offset})
+	r_args := struct{ offset Vector2.XY }{offset}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shadow_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetShadowOffset() Vector2.XY { //gd:StyleBoxFlat.get_shadow_offset
-	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_shadow_offset, gdextension.SizeVector2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_shadow_offset, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAntiAliased(anti_aliased bool) { //gd:StyleBoxFlat.set_anti_aliased
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_anti_aliased, 0|(gdextension.SizeBool<<4), &struct{ anti_aliased bool }{anti_aliased})
+	r_args := struct{ anti_aliased bool }{anti_aliased}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_anti_aliased, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAntiAliased() bool { //gd:StyleBoxFlat.is_anti_aliased
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_anti_aliased, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_anti_aliased, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAaSize(size float64) { //gd:StyleBoxFlat.set_aa_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_aa_size, 0|(gdextension.SizeFloat<<4), &struct{ size float64 }{size})
+	r_args := struct{ size float64 }{size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_aa_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAaSize() float64 { //gd:StyleBoxFlat.get_aa_size
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_aa_size, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_aa_size, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCornerDetail(detail int64) { //gd:StyleBoxFlat.set_corner_detail
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_corner_detail, 0|(gdextension.SizeInt<<4), &struct{ detail int64 }{detail})
+	r_args := struct{ detail int64 }{detail}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_corner_detail, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCornerDetail() int64 { //gd:StyleBoxFlat.get_corner_detail
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_corner_detail, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_corner_detail, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -36,9 +36,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -77,7 +78,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -86,7 +89,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -119,41 +122,41 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.HTTPClient
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	connect_to_host                    gdextension.MethodForClass `hash:"504540374"`
-	set_connection                     gdextension.MethodForClass `hash:"3281897016"`
-	get_connection                     gdextension.MethodForClass `hash:"2741655269"`
-	request_raw                        gdextension.MethodForClass `hash:"540161961"`
-	request                            gdextension.MethodForClass `hash:"3778990155"`
-	close                              gdextension.MethodForClass `hash:"3218959716"`
-	has_response                       gdextension.MethodForClass `hash:"36873697"`
-	is_response_chunked                gdextension.MethodForClass `hash:"36873697"`
-	get_response_code                  gdextension.MethodForClass `hash:"3905245786"`
-	get_response_headers               gdextension.MethodForClass `hash:"2981934095"`
-	get_response_headers_as_dictionary gdextension.MethodForClass `hash:"2382534195"`
-	get_response_body_length           gdextension.MethodForClass `hash:"3905245786"`
-	read_response_body_chunk           gdextension.MethodForClass `hash:"2115431945"`
-	set_read_chunk_size                gdextension.MethodForClass `hash:"1286410249"`
-	get_read_chunk_size                gdextension.MethodForClass `hash:"3905245786"`
-	set_blocking_mode                  gdextension.MethodForClass `hash:"2586408642"`
-	is_blocking_mode_enabled           gdextension.MethodForClass `hash:"36873697"`
-	get_status                         gdextension.MethodForClass `hash:"1426656811"`
-	poll                               gdextension.MethodForClass `hash:"166280745"`
-	set_http_proxy                     gdextension.MethodForClass `hash:"2956805083"`
-	set_https_proxy                    gdextension.MethodForClass `hash:"2956805083"`
-	query_string_from_dict             gdextension.MethodForClass `hash:"2538086567"`
+	connect_to_host                    gdunsafe.Method `hash:"504540374"`
+	set_connection                     gdunsafe.Method `hash:"3281897016"`
+	get_connection                     gdunsafe.Method `hash:"2741655269"`
+	request_raw                        gdunsafe.Method `hash:"540161961"`
+	request                            gdunsafe.Method `hash:"3778990155"`
+	close                              gdunsafe.Method `hash:"3218959716"`
+	has_response                       gdunsafe.Method `hash:"36873697"`
+	is_response_chunked                gdunsafe.Method `hash:"36873697"`
+	get_response_code                  gdunsafe.Method `hash:"3905245786"`
+	get_response_headers               gdunsafe.Method `hash:"2981934095"`
+	get_response_headers_as_dictionary gdunsafe.Method `hash:"2382534195"`
+	get_response_body_length           gdunsafe.Method `hash:"3905245786"`
+	read_response_body_chunk           gdunsafe.Method `hash:"2115431945"`
+	set_read_chunk_size                gdunsafe.Method `hash:"1286410249"`
+	get_read_chunk_size                gdunsafe.Method `hash:"3905245786"`
+	set_blocking_mode                  gdunsafe.Method `hash:"2586408642"`
+	is_blocking_mode_enabled           gdunsafe.Method `hash:"36873697"`
+	get_status                         gdunsafe.Method `hash:"1426656811"`
+	poll                               gdunsafe.Method `hash:"166280745"`
+	set_http_proxy                     gdunsafe.Method `hash:"2956805083"`
+	set_https_proxy                    gdunsafe.Method `hash:"2956805083"`
+	query_string_from_dict             gdunsafe.Method `hash:"2538086567"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("HTTPClient")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("HTTPClient")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -397,14 +400,14 @@ type class [1]gdclass.HTTPClient
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewHTTPClient(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewHTTPClient(obj[0])
 		return true
 	}
@@ -420,15 +423,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetHTTPClient(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.HTTPClient{gdclass.NewHTTPClient(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.HTTPClient{gdclass.NewHTTPClient(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -475,11 +478,12 @@ func (self Instance) SetReadChunkSize(value int) Instance { //gd:HTTPClient.read
 }
 
 func (self class) ConnectToHost(host String.Readable, port int64, tls_options [1]gdclass.TLSOptions) Error.Code { //gd:HTTPClient.connect_to_host
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.connect_to_host, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeObject<<12), &struct {
-		host        gdextension.String
+	r_args := struct {
+		host        gdunsafe.String
 		port        int64
-		tls_options gdextension.Object
-	}{pointers.Get(gd.InternalString(host)), port, gdextension.Object(gdreference.GetObject(gdclass.GetTLSOptions(tls_options[0])[0]))})
+		tls_options gdunsafe.Object
+	}{pointers.Get(gd.InternalString(host)), port, gdreference.GetObject(gdclass.GetTLSOptions(tls_options[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.connect_to_host, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeObject<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(host)
 	runtime.KeepAlive(tls_options[0].Anchor())
@@ -487,23 +491,26 @@ func (self class) ConnectToHost(host String.Readable, port int64, tls_options [1
 	return ret
 }
 func (self class) SetConnection(connection [1]gdclass.StreamPeer) { //gd:HTTPClient.set_connection
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_connection, 0|(gdextension.SizeObject<<4), &struct{ connection gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetStreamPeer(connection[0])[0]))})
+	r_args := struct{ connection gdunsafe.Object }{gdreference.GetObject(gdclass.GetStreamPeer(connection[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_connection, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(connection[0].Anchor())
 }
 func (self class) GetConnection() [1]gdclass.StreamPeer { //gd:HTTPClient.get_connection
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_connection, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_connection, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.StreamPeer{gdclass.NewStreamPeer(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) RequestRaw(method Method, url String.Readable, headers Packed.Strings, body Packed.Bytes) Error.Code { //gd:HTTPClient.request_raw
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.request_raw, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizePackedArray<<16), &struct {
+	r_args := struct {
 		method  Method
-		url     gdextension.String
-		headers gdextension.PackedArray[gdextension.String]
-		body    gdextension.PackedArray[byte]
-	}{method, pointers.Get(gd.InternalString(url)), pointers.Get(gd.InternalPackedStrings(headers)), pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](body.Array)))})
+		url     gdunsafe.String
+		headers gdunsafe.PackedArray[gdunsafe.String]
+		body    gdunsafe.PackedArray[byte]
+	}{method, pointers.Get(gd.InternalString(url)), pointers.Get(gd.InternalPackedStrings(headers)), pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](body.Array)))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.request_raw, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapePackedArray<<12)|(gdunsafe.ShapePackedArray<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(url)
 	runtime.KeepAlive(headers)
@@ -512,12 +519,13 @@ func (self class) RequestRaw(method Method, url String.Readable, headers Packed.
 	return ret
 }
 func (self class) Request(method Method, url String.Readable, headers Packed.Strings, body String.Readable) Error.Code { //gd:HTTPClient.request
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.request, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizeString<<16), &struct {
+	r_args := struct {
 		method  Method
-		url     gdextension.String
-		headers gdextension.PackedArray[gdextension.String]
-		body    gdextension.String
-	}{method, pointers.Get(gd.InternalString(url)), pointers.Get(gd.InternalPackedStrings(headers)), pointers.Get(gd.InternalString(body))})
+		url     gdunsafe.String
+		headers gdunsafe.PackedArray[gdunsafe.String]
+		body    gdunsafe.String
+	}{method, pointers.Get(gd.InternalString(url)), pointers.Get(gd.InternalPackedStrings(headers)), pointers.Get(gd.InternalString(body))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.request, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapePackedArray<<12)|(gdunsafe.ShapeString<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(url)
 	runtime.KeepAlive(headers)
@@ -526,101 +534,118 @@ func (self class) Request(method Method, url String.Readable, headers Packed.Str
 	return ret
 }
 func (self class) Close() { //gd:HTTPClient.close
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.close, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.close, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HasResponse() bool { //gd:HTTPClient.has_response
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_response, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_response, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsResponseChunked() bool { //gd:HTTPClient.is_response_chunked
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_response_chunked, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_response_chunked, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetResponseCode() int64 { //gd:HTTPClient.get_response_code
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_response_code, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_response_code, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetResponseHeaders() Packed.Strings { //gd:HTTPClient.get_response_headers
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_response_headers, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_response_headers, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) GetResponseHeadersAsDictionary() Dictionary.Any { //gd:HTTPClient.get_response_headers_as_dictionary
-	var r_ret = noescape.Call[gdextension.Dictionary](gd.ObjectChecked(self.AsObject()), methods.get_response_headers_as_dictionary, gdextension.SizeDictionary, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Dictionary](methods.get_response_headers_as_dictionary, gdunsafe.Shape(gdunsafe.ShapeDictionary), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) GetResponseBodyLength() int64 { //gd:HTTPClient.get_response_body_length
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_response_body_length, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_response_body_length, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ReadResponseBodyChunk() Packed.Bytes { //gd:HTTPClient.read_response_body_chunk
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.read_response_body_chunk, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[byte]](methods.read_response_body_chunk, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
 }
 func (self class) SetReadChunkSize(bytes int64) { //gd:HTTPClient.set_read_chunk_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_read_chunk_size, 0|(gdextension.SizeInt<<4), &struct{ bytes int64 }{bytes})
+	r_args := struct{ bytes int64 }{bytes}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_read_chunk_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetReadChunkSize() int64 { //gd:HTTPClient.get_read_chunk_size
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_read_chunk_size, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_read_chunk_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBlockingMode(enabled bool) { //gd:HTTPClient.set_blocking_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_blocking_mode, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_blocking_mode, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsBlockingModeEnabled() bool { //gd:HTTPClient.is_blocking_mode_enabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_blocking_mode_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_blocking_mode_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetStatus() Status { //gd:HTTPClient.get_status
-	var r_ret = noescape.Call[Status](gd.ObjectChecked(self.AsObject()), methods.get_status, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Status](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_status, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Poll() Error.Code { //gd:HTTPClient.poll
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.poll, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.poll, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) SetHttpProxy(host String.Readable, port int64) { //gd:HTTPClient.set_http_proxy
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_http_proxy, 0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8), &struct {
-		host gdextension.String
+	r_args := struct {
+		host gdunsafe.String
 		port int64
-	}{pointers.Get(gd.InternalString(host)), port})
+	}{pointers.Get(gd.InternalString(host)), port}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_http_proxy, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(host)
 }
 func (self class) SetHttpsProxy(host String.Readable, port int64) { //gd:HTTPClient.set_https_proxy
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_https_proxy, 0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8), &struct {
-		host gdextension.String
+	r_args := struct {
+		host gdunsafe.String
 		port int64
-	}{pointers.Get(gd.InternalString(host)), port})
+	}{pointers.Get(gd.InternalString(host)), port}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_https_proxy, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(host)
 }
 func (self class) QueryStringFromDict(fields Dictionary.Any) String.Readable { //gd:HTTPClient.query_string_from_dict
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.query_string_from_dict, gdextension.SizeString|(gdextension.SizeDictionary<<4), &struct{ fields gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(fields))})
+	r_args := struct{ fields gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(fields))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.query_string_from_dict, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(fields)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))

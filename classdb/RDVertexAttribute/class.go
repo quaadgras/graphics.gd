@@ -12,9 +12,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -53,7 +54,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -63,7 +66,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -96,31 +99,31 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.RDVertexAttribute
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_binding   gdextension.MethodForClass `hash:"1286410249"`
-	get_binding   gdextension.MethodForClass `hash:"3905245786"`
-	set_location  gdextension.MethodForClass `hash:"1286410249"`
-	get_location  gdextension.MethodForClass `hash:"3905245786"`
-	set_offset    gdextension.MethodForClass `hash:"1286410249"`
-	get_offset    gdextension.MethodForClass `hash:"3905245786"`
-	set_format    gdextension.MethodForClass `hash:"565531219"`
-	get_format    gdextension.MethodForClass `hash:"2235804183"`
-	set_stride    gdextension.MethodForClass `hash:"1286410249"`
-	get_stride    gdextension.MethodForClass `hash:"3905245786"`
-	set_frequency gdextension.MethodForClass `hash:"522141836"`
-	get_frequency gdextension.MethodForClass `hash:"4154106413"`
+	set_binding   gdunsafe.Method `hash:"1286410249"`
+	get_binding   gdunsafe.Method `hash:"3905245786"`
+	set_location  gdunsafe.Method `hash:"1286410249"`
+	get_location  gdunsafe.Method `hash:"3905245786"`
+	set_offset    gdunsafe.Method `hash:"1286410249"`
+	get_offset    gdunsafe.Method `hash:"3905245786"`
+	set_format    gdunsafe.Method `hash:"565531219"`
+	get_format    gdunsafe.Method `hash:"2235804183"`
+	set_stride    gdunsafe.Method `hash:"1286410249"`
+	get_stride    gdunsafe.Method `hash:"3905245786"`
+	set_frequency gdunsafe.Method `hash:"522141836"`
+	get_frequency gdunsafe.Method `hash:"4154106413"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("RDVertexAttribute")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("RDVertexAttribute")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -139,14 +142,14 @@ type class [1]gdclass.RDVertexAttribute
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewRDVertexAttribute(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewRDVertexAttribute(obj[0])
 		return true
 	}
@@ -162,15 +165,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetRDVertexAttribute(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.RDVertexAttribute{gdclass.NewRDVertexAttribute(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.RDVertexAttribute{gdclass.NewRDVertexAttribute(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -256,61 +259,73 @@ func (self Instance) SetFrequency(value Rendering.VertexFrequency) Instance { //
 }
 
 func (self class) SetBinding(p_member int64) { //gd:RDVertexAttribute.set_binding
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_binding, 0|(gdextension.SizeInt<<4), &struct{ p_member int64 }{p_member})
+	r_args := struct{ p_member int64 }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_binding, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBinding() int64 { //gd:RDVertexAttribute.get_binding
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_binding, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_binding, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLocation(p_member int64) { //gd:RDVertexAttribute.set_location
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_location, 0|(gdextension.SizeInt<<4), &struct{ p_member int64 }{p_member})
+	r_args := struct{ p_member int64 }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_location, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLocation() int64 { //gd:RDVertexAttribute.get_location
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_location, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_location, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOffset(p_member int64) { //gd:RDVertexAttribute.set_offset
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_offset, 0|(gdextension.SizeInt<<4), &struct{ p_member int64 }{p_member})
+	r_args := struct{ p_member int64 }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_offset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffset() int64 { //gd:RDVertexAttribute.get_offset
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_offset, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_offset, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFormat(p_member Rendering.DataFormat) { //gd:RDVertexAttribute.set_format
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_format, 0|(gdextension.SizeInt<<4), &struct{ p_member Rendering.DataFormat }{p_member})
+	r_args := struct{ p_member Rendering.DataFormat }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_format, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFormat() Rendering.DataFormat { //gd:RDVertexAttribute.get_format
-	var r_ret = jumponly.Call[Rendering.DataFormat](gd.ObjectChecked(self.AsObject()), methods.get_format, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.DataFormat](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_format, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetStride(p_member int64) { //gd:RDVertexAttribute.set_stride
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_stride, 0|(gdextension.SizeInt<<4), &struct{ p_member int64 }{p_member})
+	r_args := struct{ p_member int64 }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_stride, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStride() int64 { //gd:RDVertexAttribute.get_stride
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_stride, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_stride, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFrequency(p_member Rendering.VertexFrequency) { //gd:RDVertexAttribute.set_frequency
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_frequency, 0|(gdextension.SizeInt<<4), &struct{ p_member Rendering.VertexFrequency }{p_member})
+	r_args := struct{ p_member Rendering.VertexFrequency }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_frequency, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFrequency() Rendering.VertexFrequency { //gd:RDVertexAttribute.get_frequency
-	var r_ret = jumponly.Call[Rendering.VertexFrequency](gd.ObjectChecked(self.AsObject()), methods.get_frequency, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.VertexFrequency](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_frequency, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

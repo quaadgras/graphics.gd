@@ -37,9 +37,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -81,7 +82,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -90,7 +93,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -125,20 +128,20 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.MovieWriter
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	add_writer gdextension.MethodForClass `hash:"4023702871"`
+	add_writer gdunsafe.Method `hash:"4023702871"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("MovieWriter")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("MovieWriter")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -228,7 +231,7 @@ Called when the audio sample rate used for recording the audio is requested by t
 [GetAudioMixRate]: https://pkg.go.dev/graphics.gd/classdb/MovieWriter#Interface
 */
 func (Instance) _get_audio_mix_rate(impl func(ptr gdclass.Receiver) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, int64(ret))
@@ -241,7 +244,7 @@ Called when the audio speaker mode used for recording the audio is requested by 
 [GetAudioSpeakerMode]: https://pkg.go.dev/graphics.gd/classdb/MovieWriter#Interface
 */
 func (Instance) _get_audio_speaker_mode(impl func(ptr gdclass.Receiver) AudioServer.SpeakerMode) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
@@ -259,8 +262,8 @@ Called when the engine determines whether this [MovieWriter] is able to handle t
 [MovieWriter]: https://pkg.go.dev/graphics.gd/classdb/MovieWriter
 */
 func (Instance) _handles_file(impl func(ptr gdclass.Receiver, path string) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 0)))))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(path))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, path.String())
@@ -274,7 +277,7 @@ Returns the list of supported filename extensions for movies written with this [
 [MovieWriter]: https://pkg.go.dev/graphics.gd/classdb/MovieWriter
 */
 func (Instance) _get_supported_extensions(impl func(ptr gdclass.Receiver) []string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalPackedStrings(Packed.MakeStrings(ret...)))
@@ -292,10 +295,10 @@ Called once before the engine starts writing video and audio data. 'movie_size' 
 [command line argument]: https://docs.godotengine.org/tutorials/editor/command_line_tutorial.html
 */
 func (Instance) _write_begin(impl func(ptr gdclass.Receiver, movie_size Vector2i.XY, fps int, base_path string) error) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var movie_size = gd.UnsafeGet[Vector2i.XY](p_args, 0)
 		var fps = gd.UnsafeGet[int64](p_args, 1)
-		var base_path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 2)))))
+		var base_path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 2)))))
 		defer pointers.End(gd.InternalString(base_path))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, movie_size, int(fps), base_path.String())
@@ -312,11 +315,11 @@ func (Instance) _write_begin(impl func(ptr gdclass.Receiver, movie_size Vector2i
 Called at the end of every rendered frame. The 'frame_image' and 'audio_frame_block' function arguments should be written to.
 */
 func (Instance) _write_frame(impl func(ptr gdclass.Receiver, frame_image Image.Instance, audio_frame_block Engine.Pointer[int32]) error) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var frame_image = [1]gdclass.Image{gdclass.NewImage(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var frame_image = [1]gdclass.Image{gdclass.NewImage(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetImage(frame_image[0])[0])
-		var audio_frame_block = gdmemory.WrapPointer[int32](gd.UnsafeGet[gdextension.Pointer](p_args, 1))
+		var audio_frame_block = gdmemory.WrapPointer[int32](gd.UnsafeGet[gdunsafe.Pointer](p_args, 1))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, frame_image, audio_frame_block)
@@ -338,7 +341,7 @@ Note: Pressing Ctrl + C on the terminal running the editor/project does not resu
 [WriteEnd]: https://pkg.go.dev/graphics.gd/classdb/MovieWriter#Interface
 */
 func (Instance) _write_end(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -362,14 +365,14 @@ type class [1]gdclass.MovieWriter
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewMovieWriter(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewMovieWriter(obj[0])
 		return true
 	}
@@ -385,35 +388,35 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetMovieWriter(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.MovieWriter{gdclass.NewMovieWriter(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.MovieWriter{gdclass.NewMovieWriter(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 func (class) _get_audio_mix_rate(impl func(ptr gdclass.Receiver) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_audio_speaker_mode(impl func(ptr gdclass.Receiver) AudioServer.SpeakerMode) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _handles_file(impl func(ptr gdclass.Receiver, path String.Readable) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 0)))))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 0)))))
 		defer pointers.End(gd.InternalString(path))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, path)
@@ -421,7 +424,7 @@ func (class) _handles_file(impl func(ptr gdclass.Receiver, path String.Readable)
 	}
 }
 func (class) _get_supported_extensions(impl func(ptr gdclass.Receiver) Packed.Strings) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalPackedStrings(ret))
@@ -433,10 +436,10 @@ func (class) _get_supported_extensions(impl func(ptr gdclass.Receiver) Packed.St
 	}
 }
 func (class) _write_begin(impl func(ptr gdclass.Receiver, movie_size Vector2i.XY, fps int64, base_path String.Readable) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var movie_size = gd.UnsafeGet[Vector2i.XY](p_args, 0)
 		var fps = gd.UnsafeGet[int64](p_args, 1)
-		var base_path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 2)))))
+		var base_path = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 2)))))
 		defer pointers.End(gd.InternalString(base_path))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, movie_size, fps, base_path)
@@ -449,11 +452,11 @@ func (class) _write_begin(impl func(ptr gdclass.Receiver, movie_size Vector2i.XY
 	}
 }
 func (class) _write_frame(impl func(ptr gdclass.Receiver, frame_image [1]gdclass.Image, audio_frame_block Engine.Pointer[int32]) Error.Code) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var frame_image = [1]gdclass.Image{gdclass.NewImage(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var frame_image = [1]gdclass.Image{gdclass.NewImage(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetImage(frame_image[0])[0])
-		var audio_frame_block = gdmemory.WrapPointer[int32](gd.UnsafeGet[gdextension.Pointer](p_args, 1))
+		var audio_frame_block = gdmemory.WrapPointer[int32](gd.UnsafeGet[gdunsafe.Pointer](p_args, 1))
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, frame_image, audio_frame_block)
@@ -466,14 +469,15 @@ func (class) _write_frame(impl func(ptr gdclass.Receiver, frame_image [1]gdclass
 	}
 }
 func (class) _write_end(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 
 func (self class) AddWriter(writer [1]gdclass.MovieWriter) { //gd:MovieWriter.add_writer
-	noescape.CallStatic[struct{}](methods.add_writer, 0|(gdextension.SizeObject<<4), &struct{ writer gdextension.Object }{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetMovieWriter(writer[0])[0]))})
+	r_args := struct{ writer gdunsafe.Object }{gd.PointerWithOwnershipTransferredToGodot(gdclass.GetMovieWriter(writer[0])[0])}
+	(gdunsafe.Object{}).CallShaped[struct{}](methods.add_writer, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(writer[0].Anchor())
 }
 func (o class) AsMovieWriter() Advanced         { return Advanced(o) }

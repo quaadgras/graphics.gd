@@ -13,9 +13,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -58,7 +59,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -68,7 +71,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -101,76 +104,76 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.AudioServer
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_bus_count                         gdextension.MethodForClass `hash:"1286410249"`
-	get_bus_count                         gdextension.MethodForClass `hash:"3905245786"`
-	remove_bus                            gdextension.MethodForClass `hash:"1286410249"`
-	add_bus                               gdextension.MethodForClass `hash:"1025054187"`
-	move_bus                              gdextension.MethodForClass `hash:"3937882851"`
-	set_bus_name                          gdextension.MethodForClass `hash:"501894301"`
-	get_bus_name                          gdextension.MethodForClass `hash:"844755477"`
-	get_bus_index                         gdextension.MethodForClass `hash:"2458036349"`
-	get_bus_channels                      gdextension.MethodForClass `hash:"923996154"`
-	set_bus_volume_db                     gdextension.MethodForClass `hash:"1602489585"`
-	get_bus_volume_db                     gdextension.MethodForClass `hash:"2339986948"`
-	set_bus_volume_linear                 gdextension.MethodForClass `hash:"1602489585"`
-	get_bus_volume_linear                 gdextension.MethodForClass `hash:"2339986948"`
-	set_bus_send                          gdextension.MethodForClass `hash:"3780747571"`
-	get_bus_send                          gdextension.MethodForClass `hash:"659327637"`
-	set_bus_solo                          gdextension.MethodForClass `hash:"300928843"`
-	is_bus_solo                           gdextension.MethodForClass `hash:"1116898809"`
-	set_bus_mute                          gdextension.MethodForClass `hash:"300928843"`
-	is_bus_mute                           gdextension.MethodForClass `hash:"1116898809"`
-	set_bus_bypass_effects                gdextension.MethodForClass `hash:"300928843"`
-	is_bus_bypassing_effects              gdextension.MethodForClass `hash:"1116898809"`
-	add_bus_effect                        gdextension.MethodForClass `hash:"4068819785"`
-	remove_bus_effect                     gdextension.MethodForClass `hash:"3937882851"`
-	get_bus_effect_count                  gdextension.MethodForClass `hash:"3744713108"`
-	get_bus_effect                        gdextension.MethodForClass `hash:"726064442"`
-	get_bus_effect_instance               gdextension.MethodForClass `hash:"1829771234"`
-	swap_bus_effects                      gdextension.MethodForClass `hash:"1649997291"`
-	set_bus_effect_enabled                gdextension.MethodForClass `hash:"1383440665"`
-	is_bus_effect_enabled                 gdextension.MethodForClass `hash:"2522259332"`
-	get_bus_peak_volume_left_db           gdextension.MethodForClass `hash:"3085491603"`
-	get_bus_peak_volume_right_db          gdextension.MethodForClass `hash:"3085491603"`
-	set_playback_speed_scale              gdextension.MethodForClass `hash:"373806689"`
-	get_playback_speed_scale              gdextension.MethodForClass `hash:"1740695150"`
-	lock                                  gdextension.MethodForClass `hash:"3218959716"`
-	unlock                                gdextension.MethodForClass `hash:"3218959716"`
-	get_speaker_mode                      gdextension.MethodForClass `hash:"2549190337"`
-	get_mix_rate                          gdextension.MethodForClass `hash:"1740695150"`
-	get_input_mix_rate                    gdextension.MethodForClass `hash:"1740695150"`
-	get_driver_name                       gdextension.MethodForClass `hash:"201670096"`
-	get_output_device_list                gdextension.MethodForClass `hash:"2981934095"`
-	get_output_device                     gdextension.MethodForClass `hash:"2841200299"`
-	set_output_device                     gdextension.MethodForClass `hash:"83702148"`
-	get_time_to_next_mix                  gdextension.MethodForClass `hash:"1740695150"`
-	get_time_since_last_mix               gdextension.MethodForClass `hash:"1740695150"`
-	get_output_latency                    gdextension.MethodForClass `hash:"1740695150"`
-	get_input_device_list                 gdextension.MethodForClass `hash:"2981934095"`
-	get_input_device                      gdextension.MethodForClass `hash:"2841200299"`
-	set_input_device                      gdextension.MethodForClass `hash:"83702148"`
-	set_input_device_active               gdextension.MethodForClass `hash:"1413768114"`
-	get_input_frames_available            gdextension.MethodForClass `hash:"2455072627"`
-	get_input_buffer_length_frames        gdextension.MethodForClass `hash:"2455072627"`
-	get_input_frames                      gdextension.MethodForClass `hash:"2649534757"`
-	set_bus_layout                        gdextension.MethodForClass `hash:"3319058824"`
-	generate_bus_layout                   gdextension.MethodForClass `hash:"3769973890"`
-	set_enable_tagging_used_audio_streams gdextension.MethodForClass `hash:"2586408642"`
-	is_stream_registered_as_sample        gdextension.MethodForClass `hash:"500225754"`
-	register_stream_as_sample             gdextension.MethodForClass `hash:"2210767741"`
+	set_bus_count                         gdunsafe.Method `hash:"1286410249"`
+	get_bus_count                         gdunsafe.Method `hash:"3905245786"`
+	remove_bus                            gdunsafe.Method `hash:"1286410249"`
+	add_bus                               gdunsafe.Method `hash:"1025054187"`
+	move_bus                              gdunsafe.Method `hash:"3937882851"`
+	set_bus_name                          gdunsafe.Method `hash:"501894301"`
+	get_bus_name                          gdunsafe.Method `hash:"844755477"`
+	get_bus_index                         gdunsafe.Method `hash:"2458036349"`
+	get_bus_channels                      gdunsafe.Method `hash:"923996154"`
+	set_bus_volume_db                     gdunsafe.Method `hash:"1602489585"`
+	get_bus_volume_db                     gdunsafe.Method `hash:"2339986948"`
+	set_bus_volume_linear                 gdunsafe.Method `hash:"1602489585"`
+	get_bus_volume_linear                 gdunsafe.Method `hash:"2339986948"`
+	set_bus_send                          gdunsafe.Method `hash:"3780747571"`
+	get_bus_send                          gdunsafe.Method `hash:"659327637"`
+	set_bus_solo                          gdunsafe.Method `hash:"300928843"`
+	is_bus_solo                           gdunsafe.Method `hash:"1116898809"`
+	set_bus_mute                          gdunsafe.Method `hash:"300928843"`
+	is_bus_mute                           gdunsafe.Method `hash:"1116898809"`
+	set_bus_bypass_effects                gdunsafe.Method `hash:"300928843"`
+	is_bus_bypassing_effects              gdunsafe.Method `hash:"1116898809"`
+	add_bus_effect                        gdunsafe.Method `hash:"4068819785"`
+	remove_bus_effect                     gdunsafe.Method `hash:"3937882851"`
+	get_bus_effect_count                  gdunsafe.Method `hash:"3744713108"`
+	get_bus_effect                        gdunsafe.Method `hash:"726064442"`
+	get_bus_effect_instance               gdunsafe.Method `hash:"1829771234"`
+	swap_bus_effects                      gdunsafe.Method `hash:"1649997291"`
+	set_bus_effect_enabled                gdunsafe.Method `hash:"1383440665"`
+	is_bus_effect_enabled                 gdunsafe.Method `hash:"2522259332"`
+	get_bus_peak_volume_left_db           gdunsafe.Method `hash:"3085491603"`
+	get_bus_peak_volume_right_db          gdunsafe.Method `hash:"3085491603"`
+	set_playback_speed_scale              gdunsafe.Method `hash:"373806689"`
+	get_playback_speed_scale              gdunsafe.Method `hash:"1740695150"`
+	lock                                  gdunsafe.Method `hash:"3218959716"`
+	unlock                                gdunsafe.Method `hash:"3218959716"`
+	get_speaker_mode                      gdunsafe.Method `hash:"2549190337"`
+	get_mix_rate                          gdunsafe.Method `hash:"1740695150"`
+	get_input_mix_rate                    gdunsafe.Method `hash:"1740695150"`
+	get_driver_name                       gdunsafe.Method `hash:"201670096"`
+	get_output_device_list                gdunsafe.Method `hash:"2981934095"`
+	get_output_device                     gdunsafe.Method `hash:"2841200299"`
+	set_output_device                     gdunsafe.Method `hash:"83702148"`
+	get_time_to_next_mix                  gdunsafe.Method `hash:"1740695150"`
+	get_time_since_last_mix               gdunsafe.Method `hash:"1740695150"`
+	get_output_latency                    gdunsafe.Method `hash:"1740695150"`
+	get_input_device_list                 gdunsafe.Method `hash:"2981934095"`
+	get_input_device                      gdunsafe.Method `hash:"2841200299"`
+	set_input_device                      gdunsafe.Method `hash:"83702148"`
+	set_input_device_active               gdunsafe.Method `hash:"1413768114"`
+	get_input_frames_available            gdunsafe.Method `hash:"2455072627"`
+	get_input_buffer_length_frames        gdunsafe.Method `hash:"2455072627"`
+	get_input_frames                      gdunsafe.Method `hash:"2649534757"`
+	set_bus_layout                        gdunsafe.Method `hash:"3319058824"`
+	generate_bus_layout                   gdunsafe.Method `hash:"3769973890"`
+	set_enable_tagging_used_audio_streams gdunsafe.Method `hash:"2586408642"`
+	is_stream_registered_as_sample        gdunsafe.Method `hash:"500225754"`
+	register_stream_as_sample             gdunsafe.Method `hash:"2210767741"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("AudioServer")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("AudioServer")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -179,7 +182,7 @@ var self [1]gdclass.AudioServer
 var once sync.Once
 
 func singleton() {
-	self[0] = gdclass.NewAudioServer(gdreference.RawObject(gdextension.Host.Objects.Global(sname)))
+	self[0] = gdclass.NewAudioServer(gdreference.RawObject(gdunsafe.Singleton(sname)))
 }
 
 /*
@@ -600,14 +603,14 @@ type class [1]gdclass.AudioServer
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewAudioServer(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewAudioServer(obj[0])
 		return true
 	}
@@ -681,362 +684,419 @@ func SetPlaybackSpeedScale(value Float.X) { //gd:AudioServer.playback_speed_scal
 
 func (self class) SetBusCount(amount int64) { //gd:AudioServer.set_bus_count
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_bus_count, 0|(gdextension.SizeInt<<4), &struct{ amount int64 }{amount})
+	r_args := struct{ amount int64 }{amount}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_bus_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) GetBusCount() int64 { //gd:AudioServer.get_bus_count
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.get_bus_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_bus_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) RemoveBus(index int64) { //gd:AudioServer.remove_bus
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.remove_bus, 0|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.remove_bus, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) AddBus(at_position int64) { //gd:AudioServer.add_bus
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.add_bus, 0|(gdextension.SizeInt<<4), &struct{ at_position int64 }{at_position})
+	r_args := struct{ at_position int64 }{at_position}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.add_bus, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) MoveBus(index int64, to_index int64) { //gd:AudioServer.move_bus
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.move_bus, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		index    int64
 		to_index int64
-	}{index, to_index})
+	}{index, to_index}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.move_bus, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) SetBusName(bus_idx int64, name String.Readable) { //gd:AudioServer.set_bus_name
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_bus_name, 0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		bus_idx int64
-		name    gdextension.String
-	}{bus_idx, pointers.Get(gd.InternalString(name))})
+		name    gdunsafe.String
+	}{bus_idx, pointers.Get(gd.InternalString(name))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_bus_name, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 func (self class) GetBusName(bus_idx int64) String.Readable { //gd:AudioServer.get_bus_name
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.get_bus_name, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ bus_idx int64 }{bus_idx})
+	r_args := struct{ bus_idx int64 }{bus_idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.get_bus_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetBusIndex(bus_name String.Name) int64 { //gd:AudioServer.get_bus_index
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.get_bus_index, gdextension.SizeInt|(gdextension.SizeStringName<<4), &struct{ bus_name gdextension.StringName }{pointers.Get(gd.InternalStringName(bus_name))})
+	r_args := struct{ bus_name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(bus_name))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_bus_index, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(bus_name)
 	var ret = r_ret
 	return ret
 }
 func (self class) GetBusChannels(bus_idx int64) int64 { //gd:AudioServer.get_bus_channels
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.get_bus_channels, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ bus_idx int64 }{bus_idx})
+	r_args := struct{ bus_idx int64 }{bus_idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_bus_channels, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBusVolumeDb(bus_idx int64, volume_db float64) { //gd:AudioServer.set_bus_volume_db
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_bus_volume_db, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		bus_idx   int64
 		volume_db float64
-	}{bus_idx, volume_db})
+	}{bus_idx, volume_db}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_bus_volume_db, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) GetBusVolumeDb(bus_idx int64) float64 { //gd:AudioServer.get_bus_volume_db
 	once.Do(singleton)
-	var r_ret = noescape.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.get_bus_volume_db, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ bus_idx int64 }{bus_idx})
+	r_args := struct{ bus_idx int64 }{bus_idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.get_bus_volume_db, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBusVolumeLinear(bus_idx int64, volume_linear float64) { //gd:AudioServer.set_bus_volume_linear
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_bus_volume_linear, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		bus_idx       int64
 		volume_linear float64
-	}{bus_idx, volume_linear})
+	}{bus_idx, volume_linear}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_bus_volume_linear, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) GetBusVolumeLinear(bus_idx int64) float64 { //gd:AudioServer.get_bus_volume_linear
 	once.Do(singleton)
-	var r_ret = noescape.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.get_bus_volume_linear, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ bus_idx int64 }{bus_idx})
+	r_args := struct{ bus_idx int64 }{bus_idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.get_bus_volume_linear, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBusSend(bus_idx int64, send String.Name) { //gd:AudioServer.set_bus_send
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_bus_send, 0|(gdextension.SizeInt<<4)|(gdextension.SizeStringName<<8), &struct {
+	r_args := struct {
 		bus_idx int64
-		send    gdextension.StringName
-	}{bus_idx, pointers.Get(gd.InternalStringName(send))})
+		send    gdunsafe.StringName
+	}{bus_idx, pointers.Get(gd.InternalStringName(send))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_bus_send, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(send)
 }
 func (self class) GetBusSend(bus_idx int64) String.Name { //gd:AudioServer.get_bus_send
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.StringName](gdreference.GetObject(self.AsObject()[0]), methods.get_bus_send, gdextension.SizeStringName|(gdextension.SizeInt<<4), &struct{ bus_idx int64 }{bus_idx})
+	r_args := struct{ bus_idx int64 }{bus_idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.StringName](methods.get_bus_send, gdunsafe.Shape(gdunsafe.ShapeStringName|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) SetBusSolo(bus_idx int64, enable bool) { //gd:AudioServer.set_bus_solo
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_bus_solo, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		bus_idx int64
 		enable  bool
-	}{bus_idx, enable})
+	}{bus_idx, enable}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_bus_solo, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) IsBusSolo(bus_idx int64) bool { //gd:AudioServer.is_bus_solo
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_bus_solo, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ bus_idx int64 }{bus_idx})
+	r_args := struct{ bus_idx int64 }{bus_idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_bus_solo, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBusMute(bus_idx int64, enable bool) { //gd:AudioServer.set_bus_mute
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_bus_mute, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		bus_idx int64
 		enable  bool
-	}{bus_idx, enable})
+	}{bus_idx, enable}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_bus_mute, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) IsBusMute(bus_idx int64) bool { //gd:AudioServer.is_bus_mute
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_bus_mute, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ bus_idx int64 }{bus_idx})
+	r_args := struct{ bus_idx int64 }{bus_idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_bus_mute, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBusBypassEffects(bus_idx int64, enable bool) { //gd:AudioServer.set_bus_bypass_effects
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_bus_bypass_effects, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		bus_idx int64
 		enable  bool
-	}{bus_idx, enable})
+	}{bus_idx, enable}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_bus_bypass_effects, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) IsBusBypassingEffects(bus_idx int64) bool { //gd:AudioServer.is_bus_bypassing_effects
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_bus_bypassing_effects, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ bus_idx int64 }{bus_idx})
+	r_args := struct{ bus_idx int64 }{bus_idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_bus_bypassing_effects, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AddBusEffect(bus_idx int64, effect [1]gdclass.AudioEffect, at_position int64) { //gd:AudioServer.add_bus_effect
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.add_bus_effect, 0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		bus_idx     int64
-		effect      gdextension.Object
+		effect      gdunsafe.Object
 		at_position int64
-	}{bus_idx, gdextension.Object(gdreference.GetObject(gdclass.GetAudioEffect(effect[0])[0])), at_position})
+	}{bus_idx, gdreference.GetObject(gdclass.GetAudioEffect(effect[0])[0]), at_position}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.add_bus_effect, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(effect[0].Anchor())
 }
 func (self class) RemoveBusEffect(bus_idx int64, effect_idx int64) { //gd:AudioServer.remove_bus_effect
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.remove_bus_effect, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		bus_idx    int64
 		effect_idx int64
-	}{bus_idx, effect_idx})
+	}{bus_idx, effect_idx}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.remove_bus_effect, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) GetBusEffectCount(bus_idx int64) int64 { //gd:AudioServer.get_bus_effect_count
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.get_bus_effect_count, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ bus_idx int64 }{bus_idx})
+	r_args := struct{ bus_idx int64 }{bus_idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_bus_effect_count, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetBusEffect(bus_idx int64, effect_idx int64) [1]gdclass.AudioEffect { //gd:AudioServer.get_bus_effect
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.get_bus_effect, gdextension.SizeObject|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		bus_idx    int64
 		effect_idx int64
-	}{bus_idx, effect_idx})
+	}{bus_idx, effect_idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Object](methods.get_bus_effect, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = [1]gdclass.AudioEffect{gdclass.NewAudioEffect(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetBusEffectInstance(bus_idx int64, effect_idx int64, channel int64) [1]gdclass.AudioEffectInstance { //gd:AudioServer.get_bus_effect_instance
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.get_bus_effect_instance, gdextension.SizeObject|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		bus_idx    int64
 		effect_idx int64
 		channel    int64
-	}{bus_idx, effect_idx, channel})
+	}{bus_idx, effect_idx, channel}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Object](methods.get_bus_effect_instance, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	var ret = [1]gdclass.AudioEffectInstance{gdclass.NewAudioEffectInstance(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SwapBusEffects(bus_idx int64, effect_idx int64, by_effect_idx int64) { //gd:AudioServer.swap_bus_effects
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.swap_bus_effects, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		bus_idx       int64
 		effect_idx    int64
 		by_effect_idx int64
-	}{bus_idx, effect_idx, by_effect_idx})
+	}{bus_idx, effect_idx, by_effect_idx}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.swap_bus_effects, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SetBusEffectEnabled(bus_idx int64, effect_idx int64, enabled bool) { //gd:AudioServer.set_bus_effect_enabled
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_bus_effect_enabled, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		bus_idx    int64
 		effect_idx int64
 		enabled    bool
-	}{bus_idx, effect_idx, enabled})
+	}{bus_idx, effect_idx, enabled}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_bus_effect_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) IsBusEffectEnabled(bus_idx int64, effect_idx int64) bool { //gd:AudioServer.is_bus_effect_enabled
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_bus_effect_enabled, gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		bus_idx    int64
 		effect_idx int64
-	}{bus_idx, effect_idx})
+	}{bus_idx, effect_idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_bus_effect_enabled, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetBusPeakVolumeLeftDb(bus_idx int64, channel int64) float64 { //gd:AudioServer.get_bus_peak_volume_left_db
 	once.Do(singleton)
-	var r_ret = noescape.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.get_bus_peak_volume_left_db, gdextension.SizeFloat|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		bus_idx int64
 		channel int64
-	}{bus_idx, channel})
+	}{bus_idx, channel}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.get_bus_peak_volume_left_db, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetBusPeakVolumeRightDb(bus_idx int64, channel int64) float64 { //gd:AudioServer.get_bus_peak_volume_right_db
 	once.Do(singleton)
-	var r_ret = noescape.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.get_bus_peak_volume_right_db, gdextension.SizeFloat|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		bus_idx int64
 		channel int64
-	}{bus_idx, channel})
+	}{bus_idx, channel}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.get_bus_peak_volume_right_db, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPlaybackSpeedScale(scale float64) { //gd:AudioServer.set_playback_speed_scale
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_playback_speed_scale, 0|(gdextension.SizeFloat<<4), &struct{ scale float64 }{scale})
+	r_args := struct{ scale float64 }{scale}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_playback_speed_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) GetPlaybackSpeedScale() float64 { //gd:AudioServer.get_playback_speed_scale
 	once.Do(singleton)
-	var r_ret = jumponly.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.get_playback_speed_scale, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.get_playback_speed_scale, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) Lock() { //gd:AudioServer.lock
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.lock, 0, &struct{}{})
+	r_args := struct{}{}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.lock, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) Unlock() { //gd:AudioServer.unlock
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.unlock, 0, &struct{}{})
+	r_args := struct{}{}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.unlock, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) GetSpeakerMode() SpeakerMode { //gd:AudioServer.get_speaker_mode
 	once.Do(singleton)
-	var r_ret = noescape.Call[SpeakerMode](gdreference.GetObject(self.AsObject()[0]), methods.get_speaker_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[SpeakerMode](gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_speaker_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetMixRate() float64 { //gd:AudioServer.get_mix_rate
 	once.Do(singleton)
-	var r_ret = noescape.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.get_mix_rate, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.get_mix_rate, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetInputMixRate() float64 { //gd:AudioServer.get_input_mix_rate
 	once.Do(singleton)
-	var r_ret = noescape.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.get_input_mix_rate, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.get_input_mix_rate, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetDriverName() String.Readable { //gd:AudioServer.get_driver_name
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.get_driver_name, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.get_driver_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetOutputDeviceList() Packed.Strings { //gd:AudioServer.get_output_device_list
 	once.Do(singleton)
-	var r_ret = noescape.Call[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.get_output_device_list, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_output_device_list, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) GetOutputDevice() String.Readable { //gd:AudioServer.get_output_device
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.get_output_device, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.get_output_device, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetOutputDevice(name String.Readable) { //gd:AudioServer.set_output_device
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_output_device, 0|(gdextension.SizeString<<4), &struct{ name gdextension.String }{pointers.Get(gd.InternalString(name))})
+	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_output_device, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 func (self class) GetTimeToNextMix() float64 { //gd:AudioServer.get_time_to_next_mix
 	once.Do(singleton)
-	var r_ret = noescape.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.get_time_to_next_mix, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.get_time_to_next_mix, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetTimeSinceLastMix() float64 { //gd:AudioServer.get_time_since_last_mix
 	once.Do(singleton)
-	var r_ret = noescape.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.get_time_since_last_mix, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.get_time_since_last_mix, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetOutputLatency() float64 { //gd:AudioServer.get_output_latency
 	once.Do(singleton)
-	var r_ret = noescape.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.get_output_latency, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.get_output_latency, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetInputDeviceList() Packed.Strings { //gd:AudioServer.get_input_device_list
 	once.Do(singleton)
-	var r_ret = noescape.Call[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.get_input_device_list, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_input_device_list, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) GetInputDevice() String.Readable { //gd:AudioServer.get_input_device
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.get_input_device, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.get_input_device, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetInputDevice(name String.Readable) { //gd:AudioServer.set_input_device
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_input_device, 0|(gdextension.SizeString<<4), &struct{ name gdextension.String }{pointers.Get(gd.InternalString(name))})
+	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_input_device, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 func (self class) SetInputDeviceActive(active bool) Error.Code { //gd:AudioServer.set_input_device_active
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.set_input_device_active, gdextension.SizeInt|(gdextension.SizeBool<<4), &struct{ active bool }{active})
+	r_args := struct{ active bool }{active}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.set_input_device_active, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) GetInputFramesAvailable() int64 { //gd:AudioServer.get_input_frames_available
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.get_input_frames_available, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_input_frames_available, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetInputBufferLengthFrames() int64 { //gd:AudioServer.get_input_buffer_length_frames
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.get_input_buffer_length_frames, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_input_buffer_length_frames, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetInputFrames(frames int64) Packed.Array[Vector2.XY] { //gd:AudioServer.get_input_frames
 	once.Do(singleton)
-	var r_ret = noescape.Call[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.get_input_frames, gdextension.SizePackedArray|(gdextension.SizeInt<<4), &struct{ frames int64 }{frames})
+	r_args := struct{ frames int64 }{frames}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.PackedArray[Vector2.XY]](methods.get_input_frames, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
 	return ret
 }
 func (self class) SetBusLayout(bus_layout [1]gdclass.AudioBusLayout) { //gd:AudioServer.set_bus_layout
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_bus_layout, 0|(gdextension.SizeObject<<4), &struct{ bus_layout gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetAudioBusLayout(bus_layout[0])[0]))})
+	r_args := struct{ bus_layout gdunsafe.Object }{gdreference.GetObject(gdclass.GetAudioBusLayout(bus_layout[0])[0])}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_bus_layout, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(bus_layout[0].Anchor())
 }
 func (self class) GenerateBusLayout() [1]gdclass.AudioBusLayout { //gd:AudioServer.generate_bus_layout
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.generate_bus_layout, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Object](methods.generate_bus_layout, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	var ret = [1]gdclass.AudioBusLayout{gdclass.NewAudioBusLayout(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetEnableTaggingUsedAudioStreams(enable bool) { //gd:AudioServer.set_enable_tagging_used_audio_streams
 	once.Do(singleton)
-	jumponly.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_enable_tagging_used_audio_streams, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	jumponly.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_enable_tagging_used_audio_streams, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) IsStreamRegisteredAsSample(stream [1]gdclass.AudioStream) bool { //gd:AudioServer.is_stream_registered_as_sample
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_stream_registered_as_sample, gdextension.SizeBool|(gdextension.SizeObject<<4), &struct{ stream gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetAudioStream(stream[0])[0]))})
+	r_args := struct{ stream gdunsafe.Object }{gdreference.GetObject(gdclass.GetAudioStream(stream[0])[0])}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_stream_registered_as_sample, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(stream[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) RegisterStreamAsSample(stream [1]gdclass.AudioStream) { //gd:AudioServer.register_stream_as_sample
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.register_stream_as_sample, 0|(gdextension.SizeObject<<4), &struct{ stream gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetAudioStream(stream[0])[0]))})
+	r_args := struct{ stream gdunsafe.Object }{gdreference.GetObject(gdclass.GetAudioStream(stream[0])[0])}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.register_stream_as_sample, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(stream[0].Anchor())
 }
 

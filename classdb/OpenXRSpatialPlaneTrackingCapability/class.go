@@ -10,9 +10,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -54,7 +55,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -64,7 +67,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -97,21 +100,21 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.OpenXRSpatialPlaneTrackingCapability
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	is_supported           gdextension.MethodForClass `hash:"2240911060"`
-	start_entity_discovery gdextension.MethodForClass `hash:"3452714169"`
+	is_supported           gdunsafe.Method `hash:"2240911060"`
+	start_entity_discovery gdunsafe.Method `hash:"3452714169"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("OpenXRSpatialPlaneTrackingCapability")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("OpenXRSpatialPlaneTrackingCapability")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -190,14 +193,14 @@ type class [1]gdclass.OpenXRSpatialPlaneTrackingCapability
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewOpenXRSpatialPlaneTrackingCapability(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewOpenXRSpatialPlaneTrackingCapability(obj[0])
 		return true
 	}
@@ -213,33 +216,35 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetOpenXRSpatialPlaneTrackingCapability(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.OpenXRSpatialPlaneTrackingCapability{gdclass.NewOpenXRSpatialPlaneTrackingCapability(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.OpenXRSpatialPlaneTrackingCapability{gdclass.NewOpenXRSpatialPlaneTrackingCapability(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 
 func (self class) IsSupported() bool { //gd:OpenXRSpatialPlaneTrackingCapability.is_supported
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_supported, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_supported, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) StartEntityDiscovery(spatial_context RID.Any, component_data Array.Contains[[1]gdclass.OpenXRSpatialComponentData], next_snapshot_create [1]gdclass.OpenXRStructureBase, next_snapshot_query [1]gdclass.OpenXRStructureBase, user_callback Callable.Function) [1]gdclass.OpenXRFutureResult { //gd:OpenXRSpatialPlaneTrackingCapability.start_entity_discovery
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.start_entity_discovery, gdextension.SizeObject|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeObject<<12)|(gdextension.SizeObject<<16)|(gdextension.SizeCallable<<20), &struct {
+	r_args := struct {
 		spatial_context      RID.Any
-		component_data       gdextension.Array
-		next_snapshot_create gdextension.Object
-		next_snapshot_query  gdextension.Object
-		user_callback        gdextension.Callable
-	}{spatial_context, pointers.Get(gd.InternalArray(component_data)), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next_snapshot_create[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next_snapshot_query[0])[0])), pointers.Get(gd.InternalCallable(user_callback))})
+		component_data       gdunsafe.Array
+		next_snapshot_create gdunsafe.Object
+		next_snapshot_query  gdunsafe.Object
+		user_callback        gdunsafe.Callable
+	}{spatial_context, pointers.Get(gd.InternalArray(component_data)), gdreference.GetObject(gdclass.GetOpenXRStructureBase(next_snapshot_create[0])[0]), gdreference.GetObject(gdclass.GetOpenXRStructureBase(next_snapshot_query[0])[0]), pointers.Get(gd.InternalCallable(user_callback))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.start_entity_discovery, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeArray<<8)|(gdunsafe.ShapeObject<<12)|(gdunsafe.ShapeObject<<16)|(gdunsafe.ShapeCallable<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(component_data)
 	runtime.KeepAlive(next_snapshot_create[0].Anchor())

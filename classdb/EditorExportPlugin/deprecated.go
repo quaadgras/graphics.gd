@@ -6,8 +6,8 @@ package EditorExportPlugin
 
 import "runtime"
 import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/variant/String"
 
@@ -97,7 +97,8 @@ func (self Instance) AddIosCppCode(code string) { //gd:EditorExportPlugin.add_io
 //
 // [AddAppleEmbeddedPlatformProjectStaticLib]: https://pkg.go.dev/graphics.gd/classdb/EditorExportPlugin#Instance.AddAppleEmbeddedPlatformProjectStaticLib
 func (self class) AddIosProjectStaticLib(path String.Readable) { //gd:EditorExportPlugin.add_ios_project_static_lib
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_ios_project_static_lib, 0|(gdextension.SizeString<<4), &struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))})
+	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_ios_project_static_lib, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
@@ -106,7 +107,8 @@ func (self class) AddIosProjectStaticLib(path String.Readable) { //gd:EditorExpo
 //
 // [AddAppleEmbeddedPlatformFramework]: https://pkg.go.dev/graphics.gd/classdb/EditorExportPlugin#Instance.AddAppleEmbeddedPlatformFramework
 func (self class) AddIosFramework(path String.Readable) { //gd:EditorExportPlugin.add_ios_framework
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_ios_framework, 0|(gdextension.SizeString<<4), &struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))})
+	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_ios_framework, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
@@ -115,7 +117,8 @@ func (self class) AddIosFramework(path String.Readable) { //gd:EditorExportPlugi
 //
 // [AddAppleEmbeddedPlatformEmbeddedFramework]: https://pkg.go.dev/graphics.gd/classdb/EditorExportPlugin#Instance.AddAppleEmbeddedPlatformEmbeddedFramework
 func (self class) AddIosEmbeddedFramework(path String.Readable) { //gd:EditorExportPlugin.add_ios_embedded_framework
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_ios_embedded_framework, 0|(gdextension.SizeString<<4), &struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))})
+	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_ios_embedded_framework, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
@@ -124,7 +127,8 @@ func (self class) AddIosEmbeddedFramework(path String.Readable) { //gd:EditorExp
 //
 // [AddAppleEmbeddedPlatformPlistContent]: https://pkg.go.dev/graphics.gd/classdb/EditorExportPlugin#Instance.AddAppleEmbeddedPlatformPlistContent
 func (self class) AddIosPlistContent(plist_content String.Readable) { //gd:EditorExportPlugin.add_ios_plist_content
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_ios_plist_content, 0|(gdextension.SizeString<<4), &struct{ plist_content gdextension.String }{pointers.Get(gd.InternalString(plist_content))})
+	r_args := struct{ plist_content gdunsafe.String }{pointers.Get(gd.InternalString(plist_content))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_ios_plist_content, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(plist_content)
 }
@@ -133,7 +137,8 @@ func (self class) AddIosPlistContent(plist_content String.Readable) { //gd:Edito
 //
 // [AddAppleEmbeddedPlatformLinkerFlags]: https://pkg.go.dev/graphics.gd/classdb/EditorExportPlugin#Instance.AddAppleEmbeddedPlatformLinkerFlags
 func (self class) AddIosLinkerFlags(flags String.Readable) { //gd:EditorExportPlugin.add_ios_linker_flags
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_ios_linker_flags, 0|(gdextension.SizeString<<4), &struct{ flags gdextension.String }{pointers.Get(gd.InternalString(flags))})
+	r_args := struct{ flags gdunsafe.String }{pointers.Get(gd.InternalString(flags))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_ios_linker_flags, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(flags)
 }
@@ -142,7 +147,8 @@ func (self class) AddIosLinkerFlags(flags String.Readable) { //gd:EditorExportPl
 //
 // [AddAppleEmbeddedPlatformBundleFile]: https://pkg.go.dev/graphics.gd/classdb/EditorExportPlugin#Instance.AddAppleEmbeddedPlatformBundleFile
 func (self class) AddIosBundleFile(path String.Readable) { //gd:EditorExportPlugin.add_ios_bundle_file
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_ios_bundle_file, 0|(gdextension.SizeString<<4), &struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))})
+	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_ios_bundle_file, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
@@ -151,7 +157,8 @@ func (self class) AddIosBundleFile(path String.Readable) { //gd:EditorExportPlug
 //
 // [AddAppleEmbeddedPlatformCppCode]: https://pkg.go.dev/graphics.gd/classdb/EditorExportPlugin#Instance.AddAppleEmbeddedPlatformCppCode
 func (self class) AddIosCppCode(code String.Readable) { //gd:EditorExportPlugin.add_ios_cpp_code
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_ios_cpp_code, 0|(gdextension.SizeString<<4), &struct{ code gdextension.String }{pointers.Get(gd.InternalString(code))})
+	r_args := struct{ code gdunsafe.String }{pointers.Get(gd.InternalString(code))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_ios_cpp_code, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(code)
 }

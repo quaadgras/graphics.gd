@@ -31,9 +31,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -79,7 +80,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -89,7 +92,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -122,156 +125,156 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.NavigationServer2D
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	get_maps                             gdextension.MethodForClass `hash:"3995934104"`
-	map_create                           gdextension.MethodForClass `hash:"529393457"`
-	map_set_active                       gdextension.MethodForClass `hash:"1265174801"`
-	map_is_active                        gdextension.MethodForClass `hash:"4155700596"`
-	map_set_cell_size                    gdextension.MethodForClass `hash:"1794382983"`
-	map_get_cell_size                    gdextension.MethodForClass `hash:"866169185"`
-	map_set_merge_rasterizer_cell_scale  gdextension.MethodForClass `hash:"1794382983"`
-	map_get_merge_rasterizer_cell_scale  gdextension.MethodForClass `hash:"866169185"`
-	map_set_use_edge_connections         gdextension.MethodForClass `hash:"1265174801"`
-	map_get_use_edge_connections         gdextension.MethodForClass `hash:"4155700596"`
-	map_set_edge_connection_margin       gdextension.MethodForClass `hash:"1794382983"`
-	map_get_edge_connection_margin       gdextension.MethodForClass `hash:"866169185"`
-	map_set_link_connection_radius       gdextension.MethodForClass `hash:"1794382983"`
-	map_get_link_connection_radius       gdextension.MethodForClass `hash:"866169185"`
-	map_get_path                         gdextension.MethodForClass `hash:"1279824844"`
-	map_get_closest_point                gdextension.MethodForClass `hash:"1358334418"`
-	map_get_closest_point_owner          gdextension.MethodForClass `hash:"1353467510"`
-	map_get_links                        gdextension.MethodForClass `hash:"2684255073"`
-	map_get_regions                      gdextension.MethodForClass `hash:"2684255073"`
-	map_get_agents                       gdextension.MethodForClass `hash:"2684255073"`
-	map_get_obstacles                    gdextension.MethodForClass `hash:"2684255073"`
-	map_force_update                     gdextension.MethodForClass `hash:"2722037293"`
-	map_get_iteration_id                 gdextension.MethodForClass `hash:"2198884583"`
-	map_set_use_async_iterations         gdextension.MethodForClass `hash:"1265174801"`
-	map_get_use_async_iterations         gdextension.MethodForClass `hash:"4155700596"`
-	map_get_random_point                 gdextension.MethodForClass `hash:"3271000763"`
-	query_path                           gdextension.MethodForClass `hash:"1254915886"`
-	region_create                        gdextension.MethodForClass `hash:"529393457"`
-	region_get_iteration_id              gdextension.MethodForClass `hash:"2198884583"`
-	region_set_use_async_iterations      gdextension.MethodForClass `hash:"1265174801"`
-	region_get_use_async_iterations      gdextension.MethodForClass `hash:"4155700596"`
-	region_set_enabled                   gdextension.MethodForClass `hash:"1265174801"`
-	region_get_enabled                   gdextension.MethodForClass `hash:"4155700596"`
-	region_set_use_edge_connections      gdextension.MethodForClass `hash:"1265174801"`
-	region_get_use_edge_connections      gdextension.MethodForClass `hash:"4155700596"`
-	region_set_enter_cost                gdextension.MethodForClass `hash:"1794382983"`
-	region_get_enter_cost                gdextension.MethodForClass `hash:"866169185"`
-	region_set_travel_cost               gdextension.MethodForClass `hash:"1794382983"`
-	region_get_travel_cost               gdextension.MethodForClass `hash:"866169185"`
-	region_set_owner_id                  gdextension.MethodForClass `hash:"3411492887"`
-	region_get_owner_id                  gdextension.MethodForClass `hash:"2198884583"`
-	region_owns_point                    gdextension.MethodForClass `hash:"219849798"`
-	region_set_map                       gdextension.MethodForClass `hash:"395945892"`
-	region_get_map                       gdextension.MethodForClass `hash:"3814569979"`
-	region_set_navigation_layers         gdextension.MethodForClass `hash:"3411492887"`
-	region_get_navigation_layers         gdextension.MethodForClass `hash:"2198884583"`
-	region_set_transform                 gdextension.MethodForClass `hash:"1246044741"`
-	region_get_transform                 gdextension.MethodForClass `hash:"213527486"`
-	region_set_navigation_polygon        gdextension.MethodForClass `hash:"3633623451"`
-	region_get_connections_count         gdextension.MethodForClass `hash:"2198884583"`
-	region_get_connection_pathway_start  gdextension.MethodForClass `hash:"2546185844"`
-	region_get_connection_pathway_end    gdextension.MethodForClass `hash:"2546185844"`
-	region_get_closest_point             gdextension.MethodForClass `hash:"1358334418"`
-	region_get_random_point              gdextension.MethodForClass `hash:"3271000763"`
-	region_get_bounds                    gdextension.MethodForClass `hash:"1097232729"`
-	link_create                          gdextension.MethodForClass `hash:"529393457"`
-	link_get_iteration_id                gdextension.MethodForClass `hash:"2198884583"`
-	link_set_map                         gdextension.MethodForClass `hash:"395945892"`
-	link_get_map                         gdextension.MethodForClass `hash:"3814569979"`
-	link_set_enabled                     gdextension.MethodForClass `hash:"1265174801"`
-	link_get_enabled                     gdextension.MethodForClass `hash:"4155700596"`
-	link_set_bidirectional               gdextension.MethodForClass `hash:"1265174801"`
-	link_is_bidirectional                gdextension.MethodForClass `hash:"4155700596"`
-	link_set_navigation_layers           gdextension.MethodForClass `hash:"3411492887"`
-	link_get_navigation_layers           gdextension.MethodForClass `hash:"2198884583"`
-	link_set_start_position              gdextension.MethodForClass `hash:"3201125042"`
-	link_get_start_position              gdextension.MethodForClass `hash:"2440833711"`
-	link_set_end_position                gdextension.MethodForClass `hash:"3201125042"`
-	link_get_end_position                gdextension.MethodForClass `hash:"2440833711"`
-	link_set_enter_cost                  gdextension.MethodForClass `hash:"1794382983"`
-	link_get_enter_cost                  gdextension.MethodForClass `hash:"866169185"`
-	link_set_travel_cost                 gdextension.MethodForClass `hash:"1794382983"`
-	link_get_travel_cost                 gdextension.MethodForClass `hash:"866169185"`
-	link_set_owner_id                    gdextension.MethodForClass `hash:"3411492887"`
-	link_get_owner_id                    gdextension.MethodForClass `hash:"2198884583"`
-	agent_create                         gdextension.MethodForClass `hash:"529393457"`
-	agent_set_avoidance_enabled          gdextension.MethodForClass `hash:"1265174801"`
-	agent_get_avoidance_enabled          gdextension.MethodForClass `hash:"4155700596"`
-	agent_set_map                        gdextension.MethodForClass `hash:"395945892"`
-	agent_get_map                        gdextension.MethodForClass `hash:"3814569979"`
-	agent_set_paused                     gdextension.MethodForClass `hash:"1265174801"`
-	agent_get_paused                     gdextension.MethodForClass `hash:"4155700596"`
-	agent_set_neighbor_distance          gdextension.MethodForClass `hash:"1794382983"`
-	agent_get_neighbor_distance          gdextension.MethodForClass `hash:"866169185"`
-	agent_set_max_neighbors              gdextension.MethodForClass `hash:"3411492887"`
-	agent_get_max_neighbors              gdextension.MethodForClass `hash:"2198884583"`
-	agent_set_time_horizon_agents        gdextension.MethodForClass `hash:"1794382983"`
-	agent_get_time_horizon_agents        gdextension.MethodForClass `hash:"866169185"`
-	agent_set_time_horizon_obstacles     gdextension.MethodForClass `hash:"1794382983"`
-	agent_get_time_horizon_obstacles     gdextension.MethodForClass `hash:"866169185"`
-	agent_set_radius                     gdextension.MethodForClass `hash:"1794382983"`
-	agent_get_radius                     gdextension.MethodForClass `hash:"866169185"`
-	agent_set_max_speed                  gdextension.MethodForClass `hash:"1794382983"`
-	agent_get_max_speed                  gdextension.MethodForClass `hash:"866169185"`
-	agent_set_velocity_forced            gdextension.MethodForClass `hash:"3201125042"`
-	agent_set_velocity                   gdextension.MethodForClass `hash:"3201125042"`
-	agent_get_velocity                   gdextension.MethodForClass `hash:"2440833711"`
-	agent_set_position                   gdextension.MethodForClass `hash:"3201125042"`
-	agent_get_position                   gdextension.MethodForClass `hash:"2440833711"`
-	agent_is_map_changed                 gdextension.MethodForClass `hash:"4155700596"`
-	agent_set_avoidance_callback         gdextension.MethodForClass `hash:"3379118538"`
-	agent_has_avoidance_callback         gdextension.MethodForClass `hash:"4155700596"`
-	agent_set_avoidance_layers           gdextension.MethodForClass `hash:"3411492887"`
-	agent_get_avoidance_layers           gdextension.MethodForClass `hash:"2198884583"`
-	agent_set_avoidance_mask             gdextension.MethodForClass `hash:"3411492887"`
-	agent_get_avoidance_mask             gdextension.MethodForClass `hash:"2198884583"`
-	agent_set_avoidance_priority         gdextension.MethodForClass `hash:"1794382983"`
-	agent_get_avoidance_priority         gdextension.MethodForClass `hash:"866169185"`
-	obstacle_create                      gdextension.MethodForClass `hash:"529393457"`
-	obstacle_set_avoidance_enabled       gdextension.MethodForClass `hash:"1265174801"`
-	obstacle_get_avoidance_enabled       gdextension.MethodForClass `hash:"4155700596"`
-	obstacle_set_map                     gdextension.MethodForClass `hash:"395945892"`
-	obstacle_get_map                     gdextension.MethodForClass `hash:"3814569979"`
-	obstacle_set_paused                  gdextension.MethodForClass `hash:"1265174801"`
-	obstacle_get_paused                  gdextension.MethodForClass `hash:"4155700596"`
-	obstacle_set_radius                  gdextension.MethodForClass `hash:"1794382983"`
-	obstacle_get_radius                  gdextension.MethodForClass `hash:"866169185"`
-	obstacle_set_velocity                gdextension.MethodForClass `hash:"3201125042"`
-	obstacle_get_velocity                gdextension.MethodForClass `hash:"2440833711"`
-	obstacle_set_position                gdextension.MethodForClass `hash:"3201125042"`
-	obstacle_get_position                gdextension.MethodForClass `hash:"2440833711"`
-	obstacle_set_vertices                gdextension.MethodForClass `hash:"29476483"`
-	obstacle_get_vertices                gdextension.MethodForClass `hash:"2222557395"`
-	obstacle_set_avoidance_layers        gdextension.MethodForClass `hash:"3411492887"`
-	obstacle_get_avoidance_layers        gdextension.MethodForClass `hash:"2198884583"`
-	parse_source_geometry_data           gdextension.MethodForClass `hash:"1766905497"`
-	bake_from_source_geometry_data       gdextension.MethodForClass `hash:"2179660022"`
-	bake_from_source_geometry_data_async gdextension.MethodForClass `hash:"2179660022"`
-	is_baking_navigation_polygon         gdextension.MethodForClass `hash:"3729405808"`
-	source_geometry_parser_create        gdextension.MethodForClass `hash:"529393457"`
-	source_geometry_parser_set_callback  gdextension.MethodForClass `hash:"3379118538"`
-	simplify_path                        gdextension.MethodForClass `hash:"2457191505"`
-	free_rid                             gdextension.MethodForClass `hash:"2722037293"`
-	set_active                           gdextension.MethodForClass `hash:"2586408642"`
-	set_debug_enabled                    gdextension.MethodForClass `hash:"2586408642"`
-	get_debug_enabled                    gdextension.MethodForClass `hash:"36873697"`
-	get_process_info                     gdextension.MethodForClass `hash:"1640219858"`
+	get_maps                             gdunsafe.Method `hash:"3995934104"`
+	map_create                           gdunsafe.Method `hash:"529393457"`
+	map_set_active                       gdunsafe.Method `hash:"1265174801"`
+	map_is_active                        gdunsafe.Method `hash:"4155700596"`
+	map_set_cell_size                    gdunsafe.Method `hash:"1794382983"`
+	map_get_cell_size                    gdunsafe.Method `hash:"866169185"`
+	map_set_merge_rasterizer_cell_scale  gdunsafe.Method `hash:"1794382983"`
+	map_get_merge_rasterizer_cell_scale  gdunsafe.Method `hash:"866169185"`
+	map_set_use_edge_connections         gdunsafe.Method `hash:"1265174801"`
+	map_get_use_edge_connections         gdunsafe.Method `hash:"4155700596"`
+	map_set_edge_connection_margin       gdunsafe.Method `hash:"1794382983"`
+	map_get_edge_connection_margin       gdunsafe.Method `hash:"866169185"`
+	map_set_link_connection_radius       gdunsafe.Method `hash:"1794382983"`
+	map_get_link_connection_radius       gdunsafe.Method `hash:"866169185"`
+	map_get_path                         gdunsafe.Method `hash:"1279824844"`
+	map_get_closest_point                gdunsafe.Method `hash:"1358334418"`
+	map_get_closest_point_owner          gdunsafe.Method `hash:"1353467510"`
+	map_get_links                        gdunsafe.Method `hash:"2684255073"`
+	map_get_regions                      gdunsafe.Method `hash:"2684255073"`
+	map_get_agents                       gdunsafe.Method `hash:"2684255073"`
+	map_get_obstacles                    gdunsafe.Method `hash:"2684255073"`
+	map_force_update                     gdunsafe.Method `hash:"2722037293"`
+	map_get_iteration_id                 gdunsafe.Method `hash:"2198884583"`
+	map_set_use_async_iterations         gdunsafe.Method `hash:"1265174801"`
+	map_get_use_async_iterations         gdunsafe.Method `hash:"4155700596"`
+	map_get_random_point                 gdunsafe.Method `hash:"3271000763"`
+	query_path                           gdunsafe.Method `hash:"1254915886"`
+	region_create                        gdunsafe.Method `hash:"529393457"`
+	region_get_iteration_id              gdunsafe.Method `hash:"2198884583"`
+	region_set_use_async_iterations      gdunsafe.Method `hash:"1265174801"`
+	region_get_use_async_iterations      gdunsafe.Method `hash:"4155700596"`
+	region_set_enabled                   gdunsafe.Method `hash:"1265174801"`
+	region_get_enabled                   gdunsafe.Method `hash:"4155700596"`
+	region_set_use_edge_connections      gdunsafe.Method `hash:"1265174801"`
+	region_get_use_edge_connections      gdunsafe.Method `hash:"4155700596"`
+	region_set_enter_cost                gdunsafe.Method `hash:"1794382983"`
+	region_get_enter_cost                gdunsafe.Method `hash:"866169185"`
+	region_set_travel_cost               gdunsafe.Method `hash:"1794382983"`
+	region_get_travel_cost               gdunsafe.Method `hash:"866169185"`
+	region_set_owner_id                  gdunsafe.Method `hash:"3411492887"`
+	region_get_owner_id                  gdunsafe.Method `hash:"2198884583"`
+	region_owns_point                    gdunsafe.Method `hash:"219849798"`
+	region_set_map                       gdunsafe.Method `hash:"395945892"`
+	region_get_map                       gdunsafe.Method `hash:"3814569979"`
+	region_set_navigation_layers         gdunsafe.Method `hash:"3411492887"`
+	region_get_navigation_layers         gdunsafe.Method `hash:"2198884583"`
+	region_set_transform                 gdunsafe.Method `hash:"1246044741"`
+	region_get_transform                 gdunsafe.Method `hash:"213527486"`
+	region_set_navigation_polygon        gdunsafe.Method `hash:"3633623451"`
+	region_get_connections_count         gdunsafe.Method `hash:"2198884583"`
+	region_get_connection_pathway_start  gdunsafe.Method `hash:"2546185844"`
+	region_get_connection_pathway_end    gdunsafe.Method `hash:"2546185844"`
+	region_get_closest_point             gdunsafe.Method `hash:"1358334418"`
+	region_get_random_point              gdunsafe.Method `hash:"3271000763"`
+	region_get_bounds                    gdunsafe.Method `hash:"1097232729"`
+	link_create                          gdunsafe.Method `hash:"529393457"`
+	link_get_iteration_id                gdunsafe.Method `hash:"2198884583"`
+	link_set_map                         gdunsafe.Method `hash:"395945892"`
+	link_get_map                         gdunsafe.Method `hash:"3814569979"`
+	link_set_enabled                     gdunsafe.Method `hash:"1265174801"`
+	link_get_enabled                     gdunsafe.Method `hash:"4155700596"`
+	link_set_bidirectional               gdunsafe.Method `hash:"1265174801"`
+	link_is_bidirectional                gdunsafe.Method `hash:"4155700596"`
+	link_set_navigation_layers           gdunsafe.Method `hash:"3411492887"`
+	link_get_navigation_layers           gdunsafe.Method `hash:"2198884583"`
+	link_set_start_position              gdunsafe.Method `hash:"3201125042"`
+	link_get_start_position              gdunsafe.Method `hash:"2440833711"`
+	link_set_end_position                gdunsafe.Method `hash:"3201125042"`
+	link_get_end_position                gdunsafe.Method `hash:"2440833711"`
+	link_set_enter_cost                  gdunsafe.Method `hash:"1794382983"`
+	link_get_enter_cost                  gdunsafe.Method `hash:"866169185"`
+	link_set_travel_cost                 gdunsafe.Method `hash:"1794382983"`
+	link_get_travel_cost                 gdunsafe.Method `hash:"866169185"`
+	link_set_owner_id                    gdunsafe.Method `hash:"3411492887"`
+	link_get_owner_id                    gdunsafe.Method `hash:"2198884583"`
+	agent_create                         gdunsafe.Method `hash:"529393457"`
+	agent_set_avoidance_enabled          gdunsafe.Method `hash:"1265174801"`
+	agent_get_avoidance_enabled          gdunsafe.Method `hash:"4155700596"`
+	agent_set_map                        gdunsafe.Method `hash:"395945892"`
+	agent_get_map                        gdunsafe.Method `hash:"3814569979"`
+	agent_set_paused                     gdunsafe.Method `hash:"1265174801"`
+	agent_get_paused                     gdunsafe.Method `hash:"4155700596"`
+	agent_set_neighbor_distance          gdunsafe.Method `hash:"1794382983"`
+	agent_get_neighbor_distance          gdunsafe.Method `hash:"866169185"`
+	agent_set_max_neighbors              gdunsafe.Method `hash:"3411492887"`
+	agent_get_max_neighbors              gdunsafe.Method `hash:"2198884583"`
+	agent_set_time_horizon_agents        gdunsafe.Method `hash:"1794382983"`
+	agent_get_time_horizon_agents        gdunsafe.Method `hash:"866169185"`
+	agent_set_time_horizon_obstacles     gdunsafe.Method `hash:"1794382983"`
+	agent_get_time_horizon_obstacles     gdunsafe.Method `hash:"866169185"`
+	agent_set_radius                     gdunsafe.Method `hash:"1794382983"`
+	agent_get_radius                     gdunsafe.Method `hash:"866169185"`
+	agent_set_max_speed                  gdunsafe.Method `hash:"1794382983"`
+	agent_get_max_speed                  gdunsafe.Method `hash:"866169185"`
+	agent_set_velocity_forced            gdunsafe.Method `hash:"3201125042"`
+	agent_set_velocity                   gdunsafe.Method `hash:"3201125042"`
+	agent_get_velocity                   gdunsafe.Method `hash:"2440833711"`
+	agent_set_position                   gdunsafe.Method `hash:"3201125042"`
+	agent_get_position                   gdunsafe.Method `hash:"2440833711"`
+	agent_is_map_changed                 gdunsafe.Method `hash:"4155700596"`
+	agent_set_avoidance_callback         gdunsafe.Method `hash:"3379118538"`
+	agent_has_avoidance_callback         gdunsafe.Method `hash:"4155700596"`
+	agent_set_avoidance_layers           gdunsafe.Method `hash:"3411492887"`
+	agent_get_avoidance_layers           gdunsafe.Method `hash:"2198884583"`
+	agent_set_avoidance_mask             gdunsafe.Method `hash:"3411492887"`
+	agent_get_avoidance_mask             gdunsafe.Method `hash:"2198884583"`
+	agent_set_avoidance_priority         gdunsafe.Method `hash:"1794382983"`
+	agent_get_avoidance_priority         gdunsafe.Method `hash:"866169185"`
+	obstacle_create                      gdunsafe.Method `hash:"529393457"`
+	obstacle_set_avoidance_enabled       gdunsafe.Method `hash:"1265174801"`
+	obstacle_get_avoidance_enabled       gdunsafe.Method `hash:"4155700596"`
+	obstacle_set_map                     gdunsafe.Method `hash:"395945892"`
+	obstacle_get_map                     gdunsafe.Method `hash:"3814569979"`
+	obstacle_set_paused                  gdunsafe.Method `hash:"1265174801"`
+	obstacle_get_paused                  gdunsafe.Method `hash:"4155700596"`
+	obstacle_set_radius                  gdunsafe.Method `hash:"1794382983"`
+	obstacle_get_radius                  gdunsafe.Method `hash:"866169185"`
+	obstacle_set_velocity                gdunsafe.Method `hash:"3201125042"`
+	obstacle_get_velocity                gdunsafe.Method `hash:"2440833711"`
+	obstacle_set_position                gdunsafe.Method `hash:"3201125042"`
+	obstacle_get_position                gdunsafe.Method `hash:"2440833711"`
+	obstacle_set_vertices                gdunsafe.Method `hash:"29476483"`
+	obstacle_get_vertices                gdunsafe.Method `hash:"2222557395"`
+	obstacle_set_avoidance_layers        gdunsafe.Method `hash:"3411492887"`
+	obstacle_get_avoidance_layers        gdunsafe.Method `hash:"2198884583"`
+	parse_source_geometry_data           gdunsafe.Method `hash:"1766905497"`
+	bake_from_source_geometry_data       gdunsafe.Method `hash:"2179660022"`
+	bake_from_source_geometry_data_async gdunsafe.Method `hash:"2179660022"`
+	is_baking_navigation_polygon         gdunsafe.Method `hash:"3729405808"`
+	source_geometry_parser_create        gdunsafe.Method `hash:"529393457"`
+	source_geometry_parser_set_callback  gdunsafe.Method `hash:"3379118538"`
+	simplify_path                        gdunsafe.Method `hash:"2457191505"`
+	free_rid                             gdunsafe.Method `hash:"2722037293"`
+	set_active                           gdunsafe.Method `hash:"2586408642"`
+	set_debug_enabled                    gdunsafe.Method `hash:"2586408642"`
+	get_debug_enabled                    gdunsafe.Method `hash:"36873697"`
+	get_process_info                     gdunsafe.Method `hash:"1640219858"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("NavigationServer2D")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("NavigationServer2D")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -280,7 +283,7 @@ var self [1]gdclass.NavigationServer2D
 var once sync.Once
 
 func singleton() {
-	self[0] = gdclass.NewNavigationServer2D(gdreference.RawObject(gdextension.Host.Objects.Global(sname)))
+	self[0] = gdclass.NewNavigationServer2D(gdreference.RawObject(gdunsafe.Singleton(sname)))
 }
 
 /*
@@ -1320,14 +1323,14 @@ type class [1]gdclass.NavigationServer2D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewNavigationServer2D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewNavigationServer2D(obj[0])
 		return true
 	}
@@ -1338,846 +1341,971 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 
 func (self class) GetMaps() Array.Contains[RID.Any] { //gd:NavigationServer2D.get_maps
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Array](gdreference.GetObject(self.AsObject()[0]), methods.get_maps, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[gdunsafe.Array](methods.get_maps, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[RID.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) MapCreate() RID.Any { //gd:NavigationServer2D.map_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.map_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[RID.Any](methods.map_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MapSetActive(mapping RID.Any, active bool) { //gd:NavigationServer2D.map_set_active
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.map_set_active, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		mapping RID.Any
 		active  bool
-	}{mapping, active})
+	}{mapping, active}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.map_set_active, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) MapIsActive(mapping RID.Any) bool { //gd:NavigationServer2D.map_is_active
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.map_is_active, gdextension.SizeBool|(gdextension.SizeRID<<4), &struct{ mapping RID.Any }{mapping})
+	r_args := struct{ mapping RID.Any }{mapping}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[bool](methods.map_is_active, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MapSetCellSize(mapping RID.Any, cell_size float64) { //gd:NavigationServer2D.map_set_cell_size
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.map_set_cell_size, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		mapping   RID.Any
 		cell_size float64
-	}{mapping, cell_size})
+	}{mapping, cell_size}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.map_set_cell_size, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) MapGetCellSize(mapping RID.Any) float64 { //gd:NavigationServer2D.map_get_cell_size
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[float64](gdreference.GetObject(self.AsObject()[0]), methods.map_get_cell_size, gdextension.SizeFloat|(gdextension.SizeRID<<4), &struct{ mapping RID.Any }{mapping})
+	r_args := struct{ mapping RID.Any }{mapping}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[float64](methods.map_get_cell_size, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MapSetMergeRasterizerCellScale(mapping RID.Any, scale float64) { //gd:NavigationServer2D.map_set_merge_rasterizer_cell_scale
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.map_set_merge_rasterizer_cell_scale, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		mapping RID.Any
 		scale   float64
-	}{mapping, scale})
+	}{mapping, scale}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.map_set_merge_rasterizer_cell_scale, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) MapGetMergeRasterizerCellScale(mapping RID.Any) float64 { //gd:NavigationServer2D.map_get_merge_rasterizer_cell_scale
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[float64](gdreference.GetObject(self.AsObject()[0]), methods.map_get_merge_rasterizer_cell_scale, gdextension.SizeFloat|(gdextension.SizeRID<<4), &struct{ mapping RID.Any }{mapping})
+	r_args := struct{ mapping RID.Any }{mapping}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[float64](methods.map_get_merge_rasterizer_cell_scale, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MapSetUseEdgeConnections(mapping RID.Any, enabled bool) { //gd:NavigationServer2D.map_set_use_edge_connections
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.map_set_use_edge_connections, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		mapping RID.Any
 		enabled bool
-	}{mapping, enabled})
+	}{mapping, enabled}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.map_set_use_edge_connections, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) MapGetUseEdgeConnections(mapping RID.Any) bool { //gd:NavigationServer2D.map_get_use_edge_connections
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.map_get_use_edge_connections, gdextension.SizeBool|(gdextension.SizeRID<<4), &struct{ mapping RID.Any }{mapping})
+	r_args := struct{ mapping RID.Any }{mapping}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[bool](methods.map_get_use_edge_connections, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MapSetEdgeConnectionMargin(mapping RID.Any, margin float64) { //gd:NavigationServer2D.map_set_edge_connection_margin
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.map_set_edge_connection_margin, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		mapping RID.Any
 		margin  float64
-	}{mapping, margin})
+	}{mapping, margin}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.map_set_edge_connection_margin, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) MapGetEdgeConnectionMargin(mapping RID.Any) float64 { //gd:NavigationServer2D.map_get_edge_connection_margin
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[float64](gdreference.GetObject(self.AsObject()[0]), methods.map_get_edge_connection_margin, gdextension.SizeFloat|(gdextension.SizeRID<<4), &struct{ mapping RID.Any }{mapping})
+	r_args := struct{ mapping RID.Any }{mapping}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[float64](methods.map_get_edge_connection_margin, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MapSetLinkConnectionRadius(mapping RID.Any, radius float64) { //gd:NavigationServer2D.map_set_link_connection_radius
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.map_set_link_connection_radius, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		mapping RID.Any
 		radius  float64
-	}{mapping, radius})
+	}{mapping, radius}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.map_set_link_connection_radius, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) MapGetLinkConnectionRadius(mapping RID.Any) float64 { //gd:NavigationServer2D.map_get_link_connection_radius
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[float64](gdreference.GetObject(self.AsObject()[0]), methods.map_get_link_connection_radius, gdextension.SizeFloat|(gdextension.SizeRID<<4), &struct{ mapping RID.Any }{mapping})
+	r_args := struct{ mapping RID.Any }{mapping}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[float64](methods.map_get_link_connection_radius, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MapGetPath(mapping RID.Any, origin Vector2.XY, destination Vector2.XY, optimize bool, navigation_layers int64) Packed.Array[Vector2.XY] { //gd:NavigationServer2D.map_get_path
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.map_get_path, gdextension.SizePackedArray|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8)|(gdextension.SizeVector2<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeInt<<20), &struct {
+	r_args := struct {
 		mapping           RID.Any
 		origin            Vector2.XY
 		destination       Vector2.XY
 		optimize          bool
 		navigation_layers int64
-	}{mapping, origin, destination, optimize, navigation_layers})
+	}{mapping, origin, destination, optimize, navigation_layers}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[gdunsafe.PackedArray[Vector2.XY]](methods.map_get_path, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)|(gdunsafe.ShapeVector2<<12)|(gdunsafe.ShapeBool<<16)|(gdunsafe.ShapeInt<<20)), unsafe.Pointer(&r_args))
 	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
 	return ret
 }
 func (self class) MapGetClosestPoint(mapping RID.Any, to_point Vector2.XY) Vector2.XY { //gd:NavigationServer2D.map_get_closest_point
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[Vector2.XY](gdreference.GetObject(self.AsObject()[0]), methods.map_get_closest_point, gdextension.SizeVector2|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8), &struct {
+	r_args := struct {
 		mapping  RID.Any
 		to_point Vector2.XY
-	}{mapping, to_point})
+	}{mapping, to_point}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[Vector2.XY](methods.map_get_closest_point, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MapGetClosestPointOwner(mapping RID.Any, to_point Vector2.XY) RID.Any { //gd:NavigationServer2D.map_get_closest_point_owner
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.map_get_closest_point_owner, gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8), &struct {
+	r_args := struct {
 		mapping  RID.Any
 		to_point Vector2.XY
-	}{mapping, to_point})
+	}{mapping, to_point}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[RID.Any](methods.map_get_closest_point_owner, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MapGetLinks(mapping RID.Any) Array.Contains[RID.Any] { //gd:NavigationServer2D.map_get_links
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Array](gdreference.GetObject(self.AsObject()[0]), methods.map_get_links, gdextension.SizeArray|(gdextension.SizeRID<<4), &struct{ mapping RID.Any }{mapping})
+	r_args := struct{ mapping RID.Any }{mapping}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[gdunsafe.Array](methods.map_get_links, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[RID.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) MapGetRegions(mapping RID.Any) Array.Contains[RID.Any] { //gd:NavigationServer2D.map_get_regions
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Array](gdreference.GetObject(self.AsObject()[0]), methods.map_get_regions, gdextension.SizeArray|(gdextension.SizeRID<<4), &struct{ mapping RID.Any }{mapping})
+	r_args := struct{ mapping RID.Any }{mapping}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[gdunsafe.Array](methods.map_get_regions, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[RID.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) MapGetAgents(mapping RID.Any) Array.Contains[RID.Any] { //gd:NavigationServer2D.map_get_agents
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Array](gdreference.GetObject(self.AsObject()[0]), methods.map_get_agents, gdextension.SizeArray|(gdextension.SizeRID<<4), &struct{ mapping RID.Any }{mapping})
+	r_args := struct{ mapping RID.Any }{mapping}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[gdunsafe.Array](methods.map_get_agents, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[RID.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) MapGetObstacles(mapping RID.Any) Array.Contains[RID.Any] { //gd:NavigationServer2D.map_get_obstacles
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gdextension.Array](gdreference.GetObject(self.AsObject()[0]), methods.map_get_obstacles, gdextension.SizeArray|(gdextension.SizeRID<<4), &struct{ mapping RID.Any }{mapping})
+	r_args := struct{ mapping RID.Any }{mapping}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[gdunsafe.Array](methods.map_get_obstacles, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[RID.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) MapGetIterationId(mapping RID.Any) int64 { //gd:NavigationServer2D.map_get_iteration_id
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.map_get_iteration_id, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ mapping RID.Any }{mapping})
+	r_args := struct{ mapping RID.Any }{mapping}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[int64](methods.map_get_iteration_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MapSetUseAsyncIterations(mapping RID.Any, enabled bool) { //gd:NavigationServer2D.map_set_use_async_iterations
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.map_set_use_async_iterations, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		mapping RID.Any
 		enabled bool
-	}{mapping, enabled})
+	}{mapping, enabled}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.map_set_use_async_iterations, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) MapGetUseAsyncIterations(mapping RID.Any) bool { //gd:NavigationServer2D.map_get_use_async_iterations
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.map_get_use_async_iterations, gdextension.SizeBool|(gdextension.SizeRID<<4), &struct{ mapping RID.Any }{mapping})
+	r_args := struct{ mapping RID.Any }{mapping}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[bool](methods.map_get_use_async_iterations, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) MapGetRandomPoint(mapping RID.Any, navigation_layers int64, uniformly bool) Vector2.XY { //gd:NavigationServer2D.map_get_random_point
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[Vector2.XY](gdreference.GetObject(self.AsObject()[0]), methods.map_get_random_point, gdextension.SizeVector2|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		mapping           RID.Any
 		navigation_layers int64
 		uniformly         bool
-	}{mapping, navigation_layers, uniformly})
+	}{mapping, navigation_layers, uniformly}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[Vector2.XY](methods.map_get_random_point, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) QueryPath(parameters [1]gdclass.NavigationPathQueryParameters2D, result [1]gdclass.NavigationPathQueryResult2D, callback Callable.Function) { //gd:NavigationServer2D.query_path
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.query_path, 0|(gdextension.SizeObject<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeCallable<<12), &struct {
-		parameters gdextension.Object
-		result     gdextension.Object
-		callback   gdextension.Callable
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetNavigationPathQueryParameters2D(parameters[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetNavigationPathQueryResult2D(result[0])[0])), pointers.Get(gd.InternalCallable(callback))})
+	r_args := struct {
+		parameters gdunsafe.Object
+		result     gdunsafe.Object
+		callback   gdunsafe.Callable
+	}{gdreference.GetObject(gdclass.GetNavigationPathQueryParameters2D(parameters[0])[0]), gdreference.GetObject(gdclass.GetNavigationPathQueryResult2D(result[0])[0]), pointers.Get(gd.InternalCallable(callback))}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.query_path, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(parameters[0].Anchor())
 	runtime.KeepAlive(result[0].Anchor())
 	runtime.KeepAlive(callback)
 }
 func (self class) RegionCreate() RID.Any { //gd:NavigationServer2D.region_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.region_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[RID.Any](methods.region_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) RegionGetIterationId(region RID.Any) int64 { //gd:NavigationServer2D.region_get_iteration_id
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.region_get_iteration_id, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ region RID.Any }{region})
+	r_args := struct{ region RID.Any }{region}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[int64](methods.region_get_iteration_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) RegionSetUseAsyncIterations(region RID.Any, enabled bool) { //gd:NavigationServer2D.region_set_use_async_iterations
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.region_set_use_async_iterations, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		region  RID.Any
 		enabled bool
-	}{region, enabled})
+	}{region, enabled}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.region_set_use_async_iterations, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) RegionGetUseAsyncIterations(region RID.Any) bool { //gd:NavigationServer2D.region_get_use_async_iterations
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.region_get_use_async_iterations, gdextension.SizeBool|(gdextension.SizeRID<<4), &struct{ region RID.Any }{region})
+	r_args := struct{ region RID.Any }{region}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[bool](methods.region_get_use_async_iterations, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) RegionSetEnabled(region RID.Any, enabled bool) { //gd:NavigationServer2D.region_set_enabled
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.region_set_enabled, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		region  RID.Any
 		enabled bool
-	}{region, enabled})
+	}{region, enabled}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.region_set_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) RegionGetEnabled(region RID.Any) bool { //gd:NavigationServer2D.region_get_enabled
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.region_get_enabled, gdextension.SizeBool|(gdextension.SizeRID<<4), &struct{ region RID.Any }{region})
+	r_args := struct{ region RID.Any }{region}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[bool](methods.region_get_enabled, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) RegionSetUseEdgeConnections(region RID.Any, enabled bool) { //gd:NavigationServer2D.region_set_use_edge_connections
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.region_set_use_edge_connections, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		region  RID.Any
 		enabled bool
-	}{region, enabled})
+	}{region, enabled}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.region_set_use_edge_connections, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) RegionGetUseEdgeConnections(region RID.Any) bool { //gd:NavigationServer2D.region_get_use_edge_connections
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.region_get_use_edge_connections, gdextension.SizeBool|(gdextension.SizeRID<<4), &struct{ region RID.Any }{region})
+	r_args := struct{ region RID.Any }{region}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[bool](methods.region_get_use_edge_connections, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) RegionSetEnterCost(region RID.Any, enter_cost float64) { //gd:NavigationServer2D.region_set_enter_cost
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.region_set_enter_cost, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		region     RID.Any
 		enter_cost float64
-	}{region, enter_cost})
+	}{region, enter_cost}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.region_set_enter_cost, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) RegionGetEnterCost(region RID.Any) float64 { //gd:NavigationServer2D.region_get_enter_cost
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[float64](gdreference.GetObject(self.AsObject()[0]), methods.region_get_enter_cost, gdextension.SizeFloat|(gdextension.SizeRID<<4), &struct{ region RID.Any }{region})
+	r_args := struct{ region RID.Any }{region}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[float64](methods.region_get_enter_cost, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) RegionSetTravelCost(region RID.Any, travel_cost float64) { //gd:NavigationServer2D.region_set_travel_cost
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.region_set_travel_cost, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		region      RID.Any
 		travel_cost float64
-	}{region, travel_cost})
+	}{region, travel_cost}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.region_set_travel_cost, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) RegionGetTravelCost(region RID.Any) float64 { //gd:NavigationServer2D.region_get_travel_cost
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[float64](gdreference.GetObject(self.AsObject()[0]), methods.region_get_travel_cost, gdextension.SizeFloat|(gdextension.SizeRID<<4), &struct{ region RID.Any }{region})
+	r_args := struct{ region RID.Any }{region}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[float64](methods.region_get_travel_cost, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) RegionSetOwnerId(region RID.Any, owner_id int64) { //gd:NavigationServer2D.region_set_owner_id
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.region_set_owner_id, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		region   RID.Any
 		owner_id int64
-	}{region, owner_id})
+	}{region, owner_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.region_set_owner_id, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) RegionGetOwnerId(region RID.Any) int64 { //gd:NavigationServer2D.region_get_owner_id
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.region_get_owner_id, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ region RID.Any }{region})
+	r_args := struct{ region RID.Any }{region}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[int64](methods.region_get_owner_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) RegionOwnsPoint(region RID.Any, point Vector2.XY) bool { //gd:NavigationServer2D.region_owns_point
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.region_owns_point, gdextension.SizeBool|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8), &struct {
+	r_args := struct {
 		region RID.Any
 		point  Vector2.XY
-	}{region, point})
+	}{region, point}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[bool](methods.region_owns_point, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) RegionSetMap(region RID.Any, mapping RID.Any) { //gd:NavigationServer2D.region_set_map
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.region_set_map, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		region  RID.Any
 		mapping RID.Any
-	}{region, mapping})
+	}{region, mapping}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.region_set_map, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) RegionGetMap(region RID.Any) RID.Any { //gd:NavigationServer2D.region_get_map
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.region_get_map, gdextension.SizeRID|(gdextension.SizeRID<<4), &struct{ region RID.Any }{region})
+	r_args := struct{ region RID.Any }{region}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[RID.Any](methods.region_get_map, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) RegionSetNavigationLayers(region RID.Any, navigation_layers int64) { //gd:NavigationServer2D.region_set_navigation_layers
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.region_set_navigation_layers, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		region            RID.Any
 		navigation_layers int64
-	}{region, navigation_layers})
+	}{region, navigation_layers}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.region_set_navigation_layers, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) RegionGetNavigationLayers(region RID.Any) int64 { //gd:NavigationServer2D.region_get_navigation_layers
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.region_get_navigation_layers, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ region RID.Any }{region})
+	r_args := struct{ region RID.Any }{region}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[int64](methods.region_get_navigation_layers, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) RegionSetTransform(region RID.Any, transform Transform2D.OriginXY) { //gd:NavigationServer2D.region_set_transform
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.region_set_transform, 0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform2D<<8), &struct {
+	r_args := struct {
 		region    RID.Any
 		transform Transform2D.OriginXY
-	}{region, transform})
+	}{region, transform}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.region_set_transform, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeTransform2D<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) RegionGetTransform(region RID.Any) Transform2D.OriginXY { //gd:NavigationServer2D.region_get_transform
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[Transform2D.OriginXY](gdreference.GetObject(self.AsObject()[0]), methods.region_get_transform, gdextension.SizeTransform2D|(gdextension.SizeRID<<4), &struct{ region RID.Any }{region})
+	r_args := struct{ region RID.Any }{region}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[Transform2D.OriginXY](methods.region_get_transform, gdunsafe.Shape(gdunsafe.ShapeTransform2D|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) RegionSetNavigationPolygon(region RID.Any, navigation_polygon [1]gdclass.NavigationPolygon) { //gd:NavigationServer2D.region_set_navigation_polygon
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.region_set_navigation_polygon, 0|(gdextension.SizeRID<<4)|(gdextension.SizeObject<<8), &struct {
+	r_args := struct {
 		region             RID.Any
-		navigation_polygon gdextension.Object
-	}{region, gdextension.Object(gdreference.GetObject(gdclass.GetNavigationPolygon(navigation_polygon[0])[0]))})
+		navigation_polygon gdunsafe.Object
+	}{region, gdreference.GetObject(gdclass.GetNavigationPolygon(navigation_polygon[0])[0])}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.region_set_navigation_polygon, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(navigation_polygon[0].Anchor())
 }
 func (self class) RegionGetConnectionsCount(region RID.Any) int64 { //gd:NavigationServer2D.region_get_connections_count
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.region_get_connections_count, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ region RID.Any }{region})
+	r_args := struct{ region RID.Any }{region}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[int64](methods.region_get_connections_count, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) RegionGetConnectionPathwayStart(region RID.Any, connection int64) Vector2.XY { //gd:NavigationServer2D.region_get_connection_pathway_start
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[Vector2.XY](gdreference.GetObject(self.AsObject()[0]), methods.region_get_connection_pathway_start, gdextension.SizeVector2|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		region     RID.Any
 		connection int64
-	}{region, connection})
+	}{region, connection}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[Vector2.XY](methods.region_get_connection_pathway_start, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) RegionGetConnectionPathwayEnd(region RID.Any, connection int64) Vector2.XY { //gd:NavigationServer2D.region_get_connection_pathway_end
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[Vector2.XY](gdreference.GetObject(self.AsObject()[0]), methods.region_get_connection_pathway_end, gdextension.SizeVector2|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		region     RID.Any
 		connection int64
-	}{region, connection})
+	}{region, connection}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[Vector2.XY](methods.region_get_connection_pathway_end, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) RegionGetClosestPoint(region RID.Any, to_point Vector2.XY) Vector2.XY { //gd:NavigationServer2D.region_get_closest_point
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[Vector2.XY](gdreference.GetObject(self.AsObject()[0]), methods.region_get_closest_point, gdextension.SizeVector2|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8), &struct {
+	r_args := struct {
 		region   RID.Any
 		to_point Vector2.XY
-	}{region, to_point})
+	}{region, to_point}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[Vector2.XY](methods.region_get_closest_point, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) RegionGetRandomPoint(region RID.Any, navigation_layers int64, uniformly bool) Vector2.XY { //gd:NavigationServer2D.region_get_random_point
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[Vector2.XY](gdreference.GetObject(self.AsObject()[0]), methods.region_get_random_point, gdextension.SizeVector2|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		region            RID.Any
 		navigation_layers int64
 		uniformly         bool
-	}{region, navigation_layers, uniformly})
+	}{region, navigation_layers, uniformly}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[Vector2.XY](methods.region_get_random_point, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) RegionGetBounds(region RID.Any) Rect2.PositionSize { //gd:NavigationServer2D.region_get_bounds
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[Rect2.PositionSize](gdreference.GetObject(self.AsObject()[0]), methods.region_get_bounds, gdextension.SizeRect2|(gdextension.SizeRID<<4), &struct{ region RID.Any }{region})
+	r_args := struct{ region RID.Any }{region}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[Rect2.PositionSize](methods.region_get_bounds, gdunsafe.Shape(gdunsafe.ShapeRect2|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) LinkCreate() RID.Any { //gd:NavigationServer2D.link_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.link_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[RID.Any](methods.link_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) LinkGetIterationId(link RID.Any) int64 { //gd:NavigationServer2D.link_get_iteration_id
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.link_get_iteration_id, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ link RID.Any }{link})
+	r_args := struct{ link RID.Any }{link}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[int64](methods.link_get_iteration_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) LinkSetMap(link RID.Any, mapping RID.Any) { //gd:NavigationServer2D.link_set_map
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.link_set_map, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		link    RID.Any
 		mapping RID.Any
-	}{link, mapping})
+	}{link, mapping}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.link_set_map, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LinkGetMap(link RID.Any) RID.Any { //gd:NavigationServer2D.link_get_map
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.link_get_map, gdextension.SizeRID|(gdextension.SizeRID<<4), &struct{ link RID.Any }{link})
+	r_args := struct{ link RID.Any }{link}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[RID.Any](methods.link_get_map, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) LinkSetEnabled(link RID.Any, enabled bool) { //gd:NavigationServer2D.link_set_enabled
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.link_set_enabled, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		link    RID.Any
 		enabled bool
-	}{link, enabled})
+	}{link, enabled}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.link_set_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LinkGetEnabled(link RID.Any) bool { //gd:NavigationServer2D.link_get_enabled
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.link_get_enabled, gdextension.SizeBool|(gdextension.SizeRID<<4), &struct{ link RID.Any }{link})
+	r_args := struct{ link RID.Any }{link}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[bool](methods.link_get_enabled, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) LinkSetBidirectional(link RID.Any, bidirectional bool) { //gd:NavigationServer2D.link_set_bidirectional
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.link_set_bidirectional, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		link          RID.Any
 		bidirectional bool
-	}{link, bidirectional})
+	}{link, bidirectional}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.link_set_bidirectional, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LinkIsBidirectional(link RID.Any) bool { //gd:NavigationServer2D.link_is_bidirectional
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.link_is_bidirectional, gdextension.SizeBool|(gdextension.SizeRID<<4), &struct{ link RID.Any }{link})
+	r_args := struct{ link RID.Any }{link}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[bool](methods.link_is_bidirectional, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) LinkSetNavigationLayers(link RID.Any, navigation_layers int64) { //gd:NavigationServer2D.link_set_navigation_layers
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.link_set_navigation_layers, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		link              RID.Any
 		navigation_layers int64
-	}{link, navigation_layers})
+	}{link, navigation_layers}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.link_set_navigation_layers, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LinkGetNavigationLayers(link RID.Any) int64 { //gd:NavigationServer2D.link_get_navigation_layers
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.link_get_navigation_layers, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ link RID.Any }{link})
+	r_args := struct{ link RID.Any }{link}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[int64](methods.link_get_navigation_layers, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) LinkSetStartPosition(link RID.Any, position Vector2.XY) { //gd:NavigationServer2D.link_set_start_position
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.link_set_start_position, 0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8), &struct {
+	r_args := struct {
 		link     RID.Any
 		position Vector2.XY
-	}{link, position})
+	}{link, position}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.link_set_start_position, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LinkGetStartPosition(link RID.Any) Vector2.XY { //gd:NavigationServer2D.link_get_start_position
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[Vector2.XY](gdreference.GetObject(self.AsObject()[0]), methods.link_get_start_position, gdextension.SizeVector2|(gdextension.SizeRID<<4), &struct{ link RID.Any }{link})
+	r_args := struct{ link RID.Any }{link}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[Vector2.XY](methods.link_get_start_position, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) LinkSetEndPosition(link RID.Any, position Vector2.XY) { //gd:NavigationServer2D.link_set_end_position
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.link_set_end_position, 0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8), &struct {
+	r_args := struct {
 		link     RID.Any
 		position Vector2.XY
-	}{link, position})
+	}{link, position}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.link_set_end_position, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LinkGetEndPosition(link RID.Any) Vector2.XY { //gd:NavigationServer2D.link_get_end_position
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[Vector2.XY](gdreference.GetObject(self.AsObject()[0]), methods.link_get_end_position, gdextension.SizeVector2|(gdextension.SizeRID<<4), &struct{ link RID.Any }{link})
+	r_args := struct{ link RID.Any }{link}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[Vector2.XY](methods.link_get_end_position, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) LinkSetEnterCost(link RID.Any, enter_cost float64) { //gd:NavigationServer2D.link_set_enter_cost
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.link_set_enter_cost, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		link       RID.Any
 		enter_cost float64
-	}{link, enter_cost})
+	}{link, enter_cost}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.link_set_enter_cost, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LinkGetEnterCost(link RID.Any) float64 { //gd:NavigationServer2D.link_get_enter_cost
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[float64](gdreference.GetObject(self.AsObject()[0]), methods.link_get_enter_cost, gdextension.SizeFloat|(gdextension.SizeRID<<4), &struct{ link RID.Any }{link})
+	r_args := struct{ link RID.Any }{link}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[float64](methods.link_get_enter_cost, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) LinkSetTravelCost(link RID.Any, travel_cost float64) { //gd:NavigationServer2D.link_set_travel_cost
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.link_set_travel_cost, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		link        RID.Any
 		travel_cost float64
-	}{link, travel_cost})
+	}{link, travel_cost}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.link_set_travel_cost, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LinkGetTravelCost(link RID.Any) float64 { //gd:NavigationServer2D.link_get_travel_cost
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[float64](gdreference.GetObject(self.AsObject()[0]), methods.link_get_travel_cost, gdextension.SizeFloat|(gdextension.SizeRID<<4), &struct{ link RID.Any }{link})
+	r_args := struct{ link RID.Any }{link}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[float64](methods.link_get_travel_cost, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) LinkSetOwnerId(link RID.Any, owner_id int64) { //gd:NavigationServer2D.link_set_owner_id
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.link_set_owner_id, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		link     RID.Any
 		owner_id int64
-	}{link, owner_id})
+	}{link, owner_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.link_set_owner_id, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LinkGetOwnerId(link RID.Any) int64 { //gd:NavigationServer2D.link_get_owner_id
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.link_get_owner_id, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ link RID.Any }{link})
+	r_args := struct{ link RID.Any }{link}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[int64](methods.link_get_owner_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AgentCreate() RID.Any { //gd:NavigationServer2D.agent_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.agent_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[RID.Any](methods.agent_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AgentSetAvoidanceEnabled(agent RID.Any, enabled bool) { //gd:NavigationServer2D.agent_set_avoidance_enabled
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.agent_set_avoidance_enabled, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		agent   RID.Any
 		enabled bool
-	}{agent, enabled})
+	}{agent, enabled}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.agent_set_avoidance_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) AgentGetAvoidanceEnabled(agent RID.Any) bool { //gd:NavigationServer2D.agent_get_avoidance_enabled
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.agent_get_avoidance_enabled, gdextension.SizeBool|(gdextension.SizeRID<<4), &struct{ agent RID.Any }{agent})
+	r_args := struct{ agent RID.Any }{agent}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[bool](methods.agent_get_avoidance_enabled, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AgentSetMap(agent RID.Any, mapping RID.Any) { //gd:NavigationServer2D.agent_set_map
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.agent_set_map, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		agent   RID.Any
 		mapping RID.Any
-	}{agent, mapping})
+	}{agent, mapping}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.agent_set_map, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) AgentGetMap(agent RID.Any) RID.Any { //gd:NavigationServer2D.agent_get_map
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.agent_get_map, gdextension.SizeRID|(gdextension.SizeRID<<4), &struct{ agent RID.Any }{agent})
+	r_args := struct{ agent RID.Any }{agent}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[RID.Any](methods.agent_get_map, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AgentSetPaused(agent RID.Any, paused bool) { //gd:NavigationServer2D.agent_set_paused
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.agent_set_paused, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		agent  RID.Any
 		paused bool
-	}{agent, paused})
+	}{agent, paused}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.agent_set_paused, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) AgentGetPaused(agent RID.Any) bool { //gd:NavigationServer2D.agent_get_paused
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.agent_get_paused, gdextension.SizeBool|(gdextension.SizeRID<<4), &struct{ agent RID.Any }{agent})
+	r_args := struct{ agent RID.Any }{agent}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[bool](methods.agent_get_paused, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AgentSetNeighborDistance(agent RID.Any, distance float64) { //gd:NavigationServer2D.agent_set_neighbor_distance
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.agent_set_neighbor_distance, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		agent    RID.Any
 		distance float64
-	}{agent, distance})
+	}{agent, distance}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.agent_set_neighbor_distance, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) AgentGetNeighborDistance(agent RID.Any) float64 { //gd:NavigationServer2D.agent_get_neighbor_distance
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[float64](gdreference.GetObject(self.AsObject()[0]), methods.agent_get_neighbor_distance, gdextension.SizeFloat|(gdextension.SizeRID<<4), &struct{ agent RID.Any }{agent})
+	r_args := struct{ agent RID.Any }{agent}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[float64](methods.agent_get_neighbor_distance, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AgentSetMaxNeighbors(agent RID.Any, count int64) { //gd:NavigationServer2D.agent_set_max_neighbors
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.agent_set_max_neighbors, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		agent RID.Any
 		count int64
-	}{agent, count})
+	}{agent, count}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.agent_set_max_neighbors, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) AgentGetMaxNeighbors(agent RID.Any) int64 { //gd:NavigationServer2D.agent_get_max_neighbors
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.agent_get_max_neighbors, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ agent RID.Any }{agent})
+	r_args := struct{ agent RID.Any }{agent}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[int64](methods.agent_get_max_neighbors, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AgentSetTimeHorizonAgents(agent RID.Any, time_horizon float64) { //gd:NavigationServer2D.agent_set_time_horizon_agents
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.agent_set_time_horizon_agents, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		agent        RID.Any
 		time_horizon float64
-	}{agent, time_horizon})
+	}{agent, time_horizon}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.agent_set_time_horizon_agents, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) AgentGetTimeHorizonAgents(agent RID.Any) float64 { //gd:NavigationServer2D.agent_get_time_horizon_agents
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[float64](gdreference.GetObject(self.AsObject()[0]), methods.agent_get_time_horizon_agents, gdextension.SizeFloat|(gdextension.SizeRID<<4), &struct{ agent RID.Any }{agent})
+	r_args := struct{ agent RID.Any }{agent}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[float64](methods.agent_get_time_horizon_agents, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AgentSetTimeHorizonObstacles(agent RID.Any, time_horizon float64) { //gd:NavigationServer2D.agent_set_time_horizon_obstacles
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.agent_set_time_horizon_obstacles, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		agent        RID.Any
 		time_horizon float64
-	}{agent, time_horizon})
+	}{agent, time_horizon}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.agent_set_time_horizon_obstacles, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) AgentGetTimeHorizonObstacles(agent RID.Any) float64 { //gd:NavigationServer2D.agent_get_time_horizon_obstacles
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[float64](gdreference.GetObject(self.AsObject()[0]), methods.agent_get_time_horizon_obstacles, gdextension.SizeFloat|(gdextension.SizeRID<<4), &struct{ agent RID.Any }{agent})
+	r_args := struct{ agent RID.Any }{agent}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[float64](methods.agent_get_time_horizon_obstacles, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AgentSetRadius(agent RID.Any, radius float64) { //gd:NavigationServer2D.agent_set_radius
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.agent_set_radius, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		agent  RID.Any
 		radius float64
-	}{agent, radius})
+	}{agent, radius}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.agent_set_radius, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) AgentGetRadius(agent RID.Any) float64 { //gd:NavigationServer2D.agent_get_radius
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[float64](gdreference.GetObject(self.AsObject()[0]), methods.agent_get_radius, gdextension.SizeFloat|(gdextension.SizeRID<<4), &struct{ agent RID.Any }{agent})
+	r_args := struct{ agent RID.Any }{agent}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[float64](methods.agent_get_radius, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AgentSetMaxSpeed(agent RID.Any, max_speed float64) { //gd:NavigationServer2D.agent_set_max_speed
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.agent_set_max_speed, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		agent     RID.Any
 		max_speed float64
-	}{agent, max_speed})
+	}{agent, max_speed}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.agent_set_max_speed, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) AgentGetMaxSpeed(agent RID.Any) float64 { //gd:NavigationServer2D.agent_get_max_speed
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[float64](gdreference.GetObject(self.AsObject()[0]), methods.agent_get_max_speed, gdextension.SizeFloat|(gdextension.SizeRID<<4), &struct{ agent RID.Any }{agent})
+	r_args := struct{ agent RID.Any }{agent}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[float64](methods.agent_get_max_speed, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AgentSetVelocityForced(agent RID.Any, velocity Vector2.XY) { //gd:NavigationServer2D.agent_set_velocity_forced
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.agent_set_velocity_forced, 0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8), &struct {
+	r_args := struct {
 		agent    RID.Any
 		velocity Vector2.XY
-	}{agent, velocity})
+	}{agent, velocity}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.agent_set_velocity_forced, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) AgentSetVelocity(agent RID.Any, velocity Vector2.XY) { //gd:NavigationServer2D.agent_set_velocity
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.agent_set_velocity, 0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8), &struct {
+	r_args := struct {
 		agent    RID.Any
 		velocity Vector2.XY
-	}{agent, velocity})
+	}{agent, velocity}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.agent_set_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) AgentGetVelocity(agent RID.Any) Vector2.XY { //gd:NavigationServer2D.agent_get_velocity
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[Vector2.XY](gdreference.GetObject(self.AsObject()[0]), methods.agent_get_velocity, gdextension.SizeVector2|(gdextension.SizeRID<<4), &struct{ agent RID.Any }{agent})
+	r_args := struct{ agent RID.Any }{agent}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[Vector2.XY](methods.agent_get_velocity, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AgentSetPosition(agent RID.Any, position Vector2.XY) { //gd:NavigationServer2D.agent_set_position
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.agent_set_position, 0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8), &struct {
+	r_args := struct {
 		agent    RID.Any
 		position Vector2.XY
-	}{agent, position})
+	}{agent, position}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.agent_set_position, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) AgentGetPosition(agent RID.Any) Vector2.XY { //gd:NavigationServer2D.agent_get_position
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[Vector2.XY](gdreference.GetObject(self.AsObject()[0]), methods.agent_get_position, gdextension.SizeVector2|(gdextension.SizeRID<<4), &struct{ agent RID.Any }{agent})
+	r_args := struct{ agent RID.Any }{agent}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[Vector2.XY](methods.agent_get_position, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AgentIsMapChanged(agent RID.Any) bool { //gd:NavigationServer2D.agent_is_map_changed
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.agent_is_map_changed, gdextension.SizeBool|(gdextension.SizeRID<<4), &struct{ agent RID.Any }{agent})
+	r_args := struct{ agent RID.Any }{agent}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[bool](methods.agent_is_map_changed, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AgentSetAvoidanceCallback(agent RID.Any, callback Callable.Function) { //gd:NavigationServer2D.agent_set_avoidance_callback
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.agent_set_avoidance_callback, 0|(gdextension.SizeRID<<4)|(gdextension.SizeCallable<<8), &struct {
+	r_args := struct {
 		agent    RID.Any
-		callback gdextension.Callable
-	}{agent, pointers.Get(gd.InternalCallable(callback))})
+		callback gdunsafe.Callable
+	}{agent, pointers.Get(gd.InternalCallable(callback))}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.agent_set_avoidance_callback, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 }
 func (self class) AgentHasAvoidanceCallback(agent RID.Any) bool { //gd:NavigationServer2D.agent_has_avoidance_callback
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.agent_has_avoidance_callback, gdextension.SizeBool|(gdextension.SizeRID<<4), &struct{ agent RID.Any }{agent})
+	r_args := struct{ agent RID.Any }{agent}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[bool](methods.agent_has_avoidance_callback, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AgentSetAvoidanceLayers(agent RID.Any, layers int64) { //gd:NavigationServer2D.agent_set_avoidance_layers
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.agent_set_avoidance_layers, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		agent  RID.Any
 		layers int64
-	}{agent, layers})
+	}{agent, layers}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.agent_set_avoidance_layers, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) AgentGetAvoidanceLayers(agent RID.Any) int64 { //gd:NavigationServer2D.agent_get_avoidance_layers
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.agent_get_avoidance_layers, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ agent RID.Any }{agent})
+	r_args := struct{ agent RID.Any }{agent}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[int64](methods.agent_get_avoidance_layers, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AgentSetAvoidanceMask(agent RID.Any, mask int64) { //gd:NavigationServer2D.agent_set_avoidance_mask
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.agent_set_avoidance_mask, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		agent RID.Any
 		mask  int64
-	}{agent, mask})
+	}{agent, mask}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.agent_set_avoidance_mask, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) AgentGetAvoidanceMask(agent RID.Any) int64 { //gd:NavigationServer2D.agent_get_avoidance_mask
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.agent_get_avoidance_mask, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ agent RID.Any }{agent})
+	r_args := struct{ agent RID.Any }{agent}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[int64](methods.agent_get_avoidance_mask, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AgentSetAvoidancePriority(agent RID.Any, priority float64) { //gd:NavigationServer2D.agent_set_avoidance_priority
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.agent_set_avoidance_priority, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		agent    RID.Any
 		priority float64
-	}{agent, priority})
+	}{agent, priority}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.agent_set_avoidance_priority, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) AgentGetAvoidancePriority(agent RID.Any) float64 { //gd:NavigationServer2D.agent_get_avoidance_priority
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[float64](gdreference.GetObject(self.AsObject()[0]), methods.agent_get_avoidance_priority, gdextension.SizeFloat|(gdextension.SizeRID<<4), &struct{ agent RID.Any }{agent})
+	r_args := struct{ agent RID.Any }{agent}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[float64](methods.agent_get_avoidance_priority, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ObstacleCreate() RID.Any { //gd:NavigationServer2D.obstacle_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.obstacle_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[RID.Any](methods.obstacle_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ObstacleSetAvoidanceEnabled(obstacle RID.Any, enabled bool) { //gd:NavigationServer2D.obstacle_set_avoidance_enabled
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.obstacle_set_avoidance_enabled, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		obstacle RID.Any
 		enabled  bool
-	}{obstacle, enabled})
+	}{obstacle, enabled}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.obstacle_set_avoidance_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ObstacleGetAvoidanceEnabled(obstacle RID.Any) bool { //gd:NavigationServer2D.obstacle_get_avoidance_enabled
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.obstacle_get_avoidance_enabled, gdextension.SizeBool|(gdextension.SizeRID<<4), &struct{ obstacle RID.Any }{obstacle})
+	r_args := struct{ obstacle RID.Any }{obstacle}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[bool](methods.obstacle_get_avoidance_enabled, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ObstacleSetMap(obstacle RID.Any, mapping RID.Any) { //gd:NavigationServer2D.obstacle_set_map
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.obstacle_set_map, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		obstacle RID.Any
 		mapping  RID.Any
-	}{obstacle, mapping})
+	}{obstacle, mapping}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.obstacle_set_map, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ObstacleGetMap(obstacle RID.Any) RID.Any { //gd:NavigationServer2D.obstacle_get_map
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.obstacle_get_map, gdextension.SizeRID|(gdextension.SizeRID<<4), &struct{ obstacle RID.Any }{obstacle})
+	r_args := struct{ obstacle RID.Any }{obstacle}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[RID.Any](methods.obstacle_get_map, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ObstacleSetPaused(obstacle RID.Any, paused bool) { //gd:NavigationServer2D.obstacle_set_paused
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.obstacle_set_paused, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		obstacle RID.Any
 		paused   bool
-	}{obstacle, paused})
+	}{obstacle, paused}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.obstacle_set_paused, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ObstacleGetPaused(obstacle RID.Any) bool { //gd:NavigationServer2D.obstacle_get_paused
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.obstacle_get_paused, gdextension.SizeBool|(gdextension.SizeRID<<4), &struct{ obstacle RID.Any }{obstacle})
+	r_args := struct{ obstacle RID.Any }{obstacle}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[bool](methods.obstacle_get_paused, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ObstacleSetRadius(obstacle RID.Any, radius float64) { //gd:NavigationServer2D.obstacle_set_radius
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.obstacle_set_radius, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		obstacle RID.Any
 		radius   float64
-	}{obstacle, radius})
+	}{obstacle, radius}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.obstacle_set_radius, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ObstacleGetRadius(obstacle RID.Any) float64 { //gd:NavigationServer2D.obstacle_get_radius
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[float64](gdreference.GetObject(self.AsObject()[0]), methods.obstacle_get_radius, gdextension.SizeFloat|(gdextension.SizeRID<<4), &struct{ obstacle RID.Any }{obstacle})
+	r_args := struct{ obstacle RID.Any }{obstacle}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[float64](methods.obstacle_get_radius, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ObstacleSetVelocity(obstacle RID.Any, velocity Vector2.XY) { //gd:NavigationServer2D.obstacle_set_velocity
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.obstacle_set_velocity, 0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8), &struct {
+	r_args := struct {
 		obstacle RID.Any
 		velocity Vector2.XY
-	}{obstacle, velocity})
+	}{obstacle, velocity}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.obstacle_set_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ObstacleGetVelocity(obstacle RID.Any) Vector2.XY { //gd:NavigationServer2D.obstacle_get_velocity
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[Vector2.XY](gdreference.GetObject(self.AsObject()[0]), methods.obstacle_get_velocity, gdextension.SizeVector2|(gdextension.SizeRID<<4), &struct{ obstacle RID.Any }{obstacle})
+	r_args := struct{ obstacle RID.Any }{obstacle}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[Vector2.XY](methods.obstacle_get_velocity, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ObstacleSetPosition(obstacle RID.Any, position Vector2.XY) { //gd:NavigationServer2D.obstacle_set_position
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.obstacle_set_position, 0|(gdextension.SizeRID<<4)|(gdextension.SizeVector2<<8), &struct {
+	r_args := struct {
 		obstacle RID.Any
 		position Vector2.XY
-	}{obstacle, position})
+	}{obstacle, position}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.obstacle_set_position, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ObstacleGetPosition(obstacle RID.Any) Vector2.XY { //gd:NavigationServer2D.obstacle_get_position
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[Vector2.XY](gdreference.GetObject(self.AsObject()[0]), methods.obstacle_get_position, gdextension.SizeVector2|(gdextension.SizeRID<<4), &struct{ obstacle RID.Any }{obstacle})
+	r_args := struct{ obstacle RID.Any }{obstacle}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[Vector2.XY](methods.obstacle_get_position, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ObstacleSetVertices(obstacle RID.Any, vertices Packed.Array[Vector2.XY]) { //gd:NavigationServer2D.obstacle_set_vertices
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.obstacle_set_vertices, 0|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8), &struct {
+	r_args := struct {
 		obstacle RID.Any
-		vertices gdextension.PackedArray[Vector2.XY]
-	}{obstacle, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](vertices))})
+		vertices gdunsafe.PackedArray[Vector2.XY]
+	}{obstacle, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](vertices))}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.obstacle_set_vertices, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(vertices)
 }
 func (self class) ObstacleGetVertices(obstacle RID.Any) Packed.Array[Vector2.XY] { //gd:NavigationServer2D.obstacle_get_vertices
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.obstacle_get_vertices, gdextension.SizePackedArray|(gdextension.SizeRID<<4), &struct{ obstacle RID.Any }{obstacle})
+	r_args := struct{ obstacle RID.Any }{obstacle}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[gdunsafe.PackedArray[Vector2.XY]](methods.obstacle_get_vertices, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
 	return ret
 }
 func (self class) ObstacleSetAvoidanceLayers(obstacle RID.Any, layers int64) { //gd:NavigationServer2D.obstacle_set_avoidance_layers
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.obstacle_set_avoidance_layers, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		obstacle RID.Any
 		layers   int64
-	}{obstacle, layers})
+	}{obstacle, layers}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.obstacle_set_avoidance_layers, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ObstacleGetAvoidanceLayers(obstacle RID.Any) int64 { //gd:NavigationServer2D.obstacle_get_avoidance_layers
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.obstacle_get_avoidance_layers, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ obstacle RID.Any }{obstacle})
+	r_args := struct{ obstacle RID.Any }{obstacle}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[int64](methods.obstacle_get_avoidance_layers, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) ParseSourceGeometryData(navigation_polygon [1]gdclass.NavigationPolygon, source_geometry_data [1]gdclass.NavigationMeshSourceGeometryData2D, root_node [1]gdclass.Node, callback Callable.Function) { //gd:NavigationServer2D.parse_source_geometry_data
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.parse_source_geometry_data, 0|(gdextension.SizeObject<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeObject<<12)|(gdextension.SizeCallable<<16), &struct {
-		navigation_polygon   gdextension.Object
-		source_geometry_data gdextension.Object
-		root_node            gdextension.Object
-		callback             gdextension.Callable
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetNavigationPolygon(navigation_polygon[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetNavigationMeshSourceGeometryData2D(source_geometry_data[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetNode(root_node[0])[0])), pointers.Get(gd.InternalCallable(callback))})
+	r_args := struct {
+		navigation_polygon   gdunsafe.Object
+		source_geometry_data gdunsafe.Object
+		root_node            gdunsafe.Object
+		callback             gdunsafe.Callable
+	}{gdreference.GetObject(gdclass.GetNavigationPolygon(navigation_polygon[0])[0]), gdreference.GetObject(gdclass.GetNavigationMeshSourceGeometryData2D(source_geometry_data[0])[0]), gdreference.GetObject(gdclass.GetNode(root_node[0])[0]), pointers.Get(gd.InternalCallable(callback))}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.parse_source_geometry_data, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeObject<<12)|(gdunsafe.ShapeCallable<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(navigation_polygon[0].Anchor())
 	runtime.KeepAlive(source_geometry_data[0].Anchor())
 	runtime.KeepAlive(root_node[0].Anchor())
@@ -2185,78 +2313,89 @@ func (self class) ParseSourceGeometryData(navigation_polygon [1]gdclass.Navigati
 }
 func (self class) BakeFromSourceGeometryData(navigation_polygon [1]gdclass.NavigationPolygon, source_geometry_data [1]gdclass.NavigationMeshSourceGeometryData2D, callback Callable.Function) { //gd:NavigationServer2D.bake_from_source_geometry_data
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.bake_from_source_geometry_data, 0|(gdextension.SizeObject<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeCallable<<12), &struct {
-		navigation_polygon   gdextension.Object
-		source_geometry_data gdextension.Object
-		callback             gdextension.Callable
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetNavigationPolygon(navigation_polygon[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetNavigationMeshSourceGeometryData2D(source_geometry_data[0])[0])), pointers.Get(gd.InternalCallable(callback))})
+	r_args := struct {
+		navigation_polygon   gdunsafe.Object
+		source_geometry_data gdunsafe.Object
+		callback             gdunsafe.Callable
+	}{gdreference.GetObject(gdclass.GetNavigationPolygon(navigation_polygon[0])[0]), gdreference.GetObject(gdclass.GetNavigationMeshSourceGeometryData2D(source_geometry_data[0])[0]), pointers.Get(gd.InternalCallable(callback))}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.bake_from_source_geometry_data, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(navigation_polygon[0].Anchor())
 	runtime.KeepAlive(source_geometry_data[0].Anchor())
 	runtime.KeepAlive(callback)
 }
 func (self class) BakeFromSourceGeometryDataAsync(navigation_polygon [1]gdclass.NavigationPolygon, source_geometry_data [1]gdclass.NavigationMeshSourceGeometryData2D, callback Callable.Function) { //gd:NavigationServer2D.bake_from_source_geometry_data_async
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.bake_from_source_geometry_data_async, 0|(gdextension.SizeObject<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeCallable<<12), &struct {
-		navigation_polygon   gdextension.Object
-		source_geometry_data gdextension.Object
-		callback             gdextension.Callable
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetNavigationPolygon(navigation_polygon[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetNavigationMeshSourceGeometryData2D(source_geometry_data[0])[0])), pointers.Get(gd.InternalCallable(callback))})
+	r_args := struct {
+		navigation_polygon   gdunsafe.Object
+		source_geometry_data gdunsafe.Object
+		callback             gdunsafe.Callable
+	}{gdreference.GetObject(gdclass.GetNavigationPolygon(navigation_polygon[0])[0]), gdreference.GetObject(gdclass.GetNavigationMeshSourceGeometryData2D(source_geometry_data[0])[0]), pointers.Get(gd.InternalCallable(callback))}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.bake_from_source_geometry_data_async, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(navigation_polygon[0].Anchor())
 	runtime.KeepAlive(source_geometry_data[0].Anchor())
 	runtime.KeepAlive(callback)
 }
 func (self class) IsBakingNavigationPolygon(navigation_polygon [1]gdclass.NavigationPolygon) bool { //gd:NavigationServer2D.is_baking_navigation_polygon
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_baking_navigation_polygon, gdextension.SizeBool|(gdextension.SizeObject<<4), &struct{ navigation_polygon gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetNavigationPolygon(navigation_polygon[0])[0]))})
+	r_args := struct{ navigation_polygon gdunsafe.Object }{gdreference.GetObject(gdclass.GetNavigationPolygon(navigation_polygon[0])[0])}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[bool](methods.is_baking_navigation_polygon, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(navigation_polygon[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SourceGeometryParserCreate() RID.Any { //gd:NavigationServer2D.source_geometry_parser_create
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.source_geometry_parser_create, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[RID.Any](methods.source_geometry_parser_create, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SourceGeometryParserSetCallback(parser RID.Any, callback Callable.Function) { //gd:NavigationServer2D.source_geometry_parser_set_callback
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.source_geometry_parser_set_callback, 0|(gdextension.SizeRID<<4)|(gdextension.SizeCallable<<8), &struct {
+	r_args := struct {
 		parser   RID.Any
-		callback gdextension.Callable
-	}{parser, pointers.Get(gd.InternalCallable(callback))})
+		callback gdunsafe.Callable
+	}{parser, pointers.Get(gd.InternalCallable(callback))}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.source_geometry_parser_set_callback, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 }
 func (self class) SimplifyPath(path Packed.Array[Vector2.XY], epsilon float64) Packed.Array[Vector2.XY] { //gd:NavigationServer2D.simplify_path
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.simplify_path, gdextension.SizePackedArray|(gdextension.SizePackedArray<<4)|(gdextension.SizeFloat<<8), &struct {
-		path    gdextension.PackedArray[Vector2.XY]
+	r_args := struct {
+		path    gdunsafe.PackedArray[Vector2.XY]
 		epsilon float64
-	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](path)), epsilon})
+	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](path)), epsilon}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[gdunsafe.PackedArray[Vector2.XY]](methods.simplify_path, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
 	return ret
 }
 func (self class) FreeRid(rid RID.Any) { //gd:NavigationServer2D.free_rid
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.free_rid, 0|(gdextension.SizeRID<<4), &struct{ rid RID.Any }{rid})
+	r_args := struct{ rid RID.Any }{rid}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.free_rid, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) SetActive(active bool) { //gd:NavigationServer2D.set_active
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_active, 0|(gdextension.SizeBool<<4), &struct{ active bool }{active})
+	r_args := struct{ active bool }{active}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.set_active, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) SetDebugEnabled(enabled bool) { //gd:NavigationServer2D.set_debug_enabled
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_debug_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.set_debug_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) GetDebugEnabled() bool { //gd:NavigationServer2D.get_debug_enabled
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.get_debug_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[bool](methods.get_debug_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetProcessInfo(process_info ProcessInfo) int64 { //gd:NavigationServer2D.get_process_info
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.get_process_info, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ process_info ProcessInfo }{process_info})
+	r_args := struct{ process_info ProcessInfo }{process_info}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[int64](methods.get_process_info, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }

@@ -44,9 +44,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -83,7 +84,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -92,7 +95,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -125,28 +128,28 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.WorkerThreadPool
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	add_task                          gdextension.MethodForClass `hash:"3745067146"`
-	is_task_completed                 gdextension.MethodForClass `hash:"1116898809"`
-	wait_for_task_completion          gdextension.MethodForClass `hash:"844576869"`
-	get_caller_task_id                gdextension.MethodForClass `hash:"3905245786"`
-	add_group_task                    gdextension.MethodForClass `hash:"1801953219"`
-	is_group_task_completed           gdextension.MethodForClass `hash:"1116898809"`
-	get_group_processed_element_count gdextension.MethodForClass `hash:"923996154"`
-	wait_for_group_task_completion    gdextension.MethodForClass `hash:"1286410249"`
-	get_caller_group_id               gdextension.MethodForClass `hash:"3905245786"`
+	add_task                          gdunsafe.Method `hash:"3745067146"`
+	is_task_completed                 gdunsafe.Method `hash:"1116898809"`
+	wait_for_task_completion          gdunsafe.Method `hash:"844576869"`
+	get_caller_task_id                gdunsafe.Method `hash:"3905245786"`
+	add_group_task                    gdunsafe.Method `hash:"1801953219"`
+	is_group_task_completed           gdunsafe.Method `hash:"1116898809"`
+	get_group_processed_element_count gdunsafe.Method `hash:"923996154"`
+	wait_for_group_task_completion    gdunsafe.Method `hash:"1286410249"`
+	get_caller_group_id               gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("WorkerThreadPool")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("WorkerThreadPool")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -155,7 +158,7 @@ var self [1]gdclass.WorkerThreadPool
 var once sync.Once
 
 func singleton() {
-	self[0] = gdclass.NewWorkerThreadPool(gdreference.RawObject(gdextension.Host.Objects.Global(sname)))
+	self[0] = gdclass.NewWorkerThreadPool(gdreference.RawObject(gdunsafe.Singleton(sname)))
 }
 
 /*
@@ -267,14 +270,14 @@ type class [1]gdclass.WorkerThreadPool
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewWorkerThreadPool(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewWorkerThreadPool(obj[0])
 		return true
 	}
@@ -285,11 +288,12 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 
 func (self class) AddTask(action Callable.Function, high_priority bool, description String.Readable) int64 { //gd:WorkerThreadPool.add_task
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.add_task, gdextension.SizeInt|(gdextension.SizeCallable<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeString<<12), &struct {
-		action        gdextension.Callable
+	r_args := struct {
+		action        gdunsafe.Callable
 		high_priority bool
-		description   gdextension.String
-	}{pointers.Get(gd.InternalCallable(action)), high_priority, pointers.Get(gd.InternalString(description))})
+		description   gdunsafe.String
+	}{pointers.Get(gd.InternalCallable(action)), high_priority, pointers.Get(gd.InternalString(description))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[int64](methods.add_task, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeCallable<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(action)
 	runtime.KeepAlive(description)
 	var ret = r_ret
@@ -297,31 +301,35 @@ func (self class) AddTask(action Callable.Function, high_priority bool, descript
 }
 func (self class) IsTaskCompleted(task_id int64) bool { //gd:WorkerThreadPool.is_task_completed
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_task_completed, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ task_id int64 }{task_id})
+	r_args := struct{ task_id int64 }{task_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[bool](methods.is_task_completed, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WaitForTaskCompletion(task_id int64) Error.Code { //gd:WorkerThreadPool.wait_for_task_completion
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.wait_for_task_completion, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ task_id int64 }{task_id})
+	r_args := struct{ task_id int64 }{task_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[int64](methods.wait_for_task_completion, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) GetCallerTaskId() int64 { //gd:WorkerThreadPool.get_caller_task_id
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.get_caller_task_id, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[int64](methods.get_caller_task_id, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AddGroupTask(action Callable.Function, elements int64, tasks_needed int64, high_priority bool, description String.Readable) int64 { //gd:WorkerThreadPool.add_group_task
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.add_group_task, gdextension.SizeInt|(gdextension.SizeCallable<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeString<<20), &struct {
-		action        gdextension.Callable
+	r_args := struct {
+		action        gdunsafe.Callable
 		elements      int64
 		tasks_needed  int64
 		high_priority bool
-		description   gdextension.String
-	}{pointers.Get(gd.InternalCallable(action)), elements, tasks_needed, high_priority, pointers.Get(gd.InternalString(description))})
+		description   gdunsafe.String
+	}{pointers.Get(gd.InternalCallable(action)), elements, tasks_needed, high_priority, pointers.Get(gd.InternalString(description))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[int64](methods.add_group_task, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeCallable<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeBool<<16)|(gdunsafe.ShapeString<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(action)
 	runtime.KeepAlive(description)
 	var ret = r_ret
@@ -329,23 +337,27 @@ func (self class) AddGroupTask(action Callable.Function, elements int64, tasks_n
 }
 func (self class) IsGroupTaskCompleted(group_id int64) bool { //gd:WorkerThreadPool.is_group_task_completed
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_group_task_completed, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ group_id int64 }{group_id})
+	r_args := struct{ group_id int64 }{group_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[bool](methods.is_group_task_completed, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetGroupProcessedElementCount(group_id int64) int64 { //gd:WorkerThreadPool.get_group_processed_element_count
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.get_group_processed_element_count, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ group_id int64 }{group_id})
+	r_args := struct{ group_id int64 }{group_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[int64](methods.get_group_processed_element_count, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) WaitForGroupTaskCompletion(group_id int64) { //gd:WorkerThreadPool.wait_for_group_task_completion
 	once.Do(singleton)
-	noescape.CallThreadSafe[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.wait_for_group_task_completion, 0|(gdextension.SizeInt<<4), &struct{ group_id int64 }{group_id})
+	r_args := struct{ group_id int64 }{group_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.wait_for_group_task_completion, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) GetCallerGroupId() int64 { //gd:WorkerThreadPool.get_caller_group_id
 	once.Do(singleton)
-	var r_ret = noescape.CallThreadSafe[int64](gdreference.GetObject(self.AsObject()[0]), methods.get_caller_group_id, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[int64](methods.get_caller_group_id, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }

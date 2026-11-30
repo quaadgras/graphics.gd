@@ -11,7 +11,7 @@ import (
 
 // TrivialMethods maps class name → set of method names that are trivial
 // (zero function calls in C++ body). When set, Generate emits jumponly.Call
-// for these methods instead of noescape.Call.
+// for these methods instead of gdunsafe.Object.CallShaped.
 var TrivialMethods map[string]map[string]bool
 
 // ThreadSafeSingletons are the engine singletons whose methods the engine
@@ -28,9 +28,46 @@ var ThreadSafeSingletons = map[string]string{
 	"NavigationServer3D": "",
 	"ResourceLoader":     "", // loading resources from threads is supported
 	"ResourceSaver":      "",
-	"WorkerThreadPool":   "", // built for use from threads
+	"WorkerThreadPool":   "",                          // built for use from threads
 	"PhysicsServer2D":    "PhysicsServer2DThreadSafe", // only when run_on_separate_thread is enabled
 	"PhysicsServer3D":    "PhysicsServer3DThreadSafe",
+}
+
+// UnsafeResult returns the type of gdunsafe's that the engine returns a
+// result of the type here in: the same type for the values that gdunsafe
+// has, the gdunsafe type of a handle, and an int64 for an enumeration or a
+// bitfield, which is what the engine returns them as.
+func UnsafeResult(result string) string {
+	switch result {
+	case "struct{}", "bool", "int64", "float64", "RID.Any", "Color.RGBA",
+		"Vector2.XY", "Vector2i.XY", "Rect2.PositionSize", "Rect2i.PositionSize",
+		"Vector3.XYZ", "Vector3i.XYZ", "Transform2D.OriginXY", "Vector4.XYZW", "Vector4i.XYZW",
+		"Plane.NormalD", "Quaternion.IJKX", "AABB.PositionSize", "Basis.XYZ",
+		"Transform3D.BasisOrigin", "Projection.XYZW":
+		return result
+	case "gdunsafe.Object":
+		return "gdunsafe.Object"
+	case "gdunsafe.String":
+		return "gdunsafe.String"
+	case "gdunsafe.StringName":
+		return "gdunsafe.StringName"
+	case "gdunsafe.NodePath":
+		return "gdunsafe.NodePath"
+	case "gdunsafe.Array":
+		return "gdunsafe.Array"
+	case "gdunsafe.Dictionary":
+		return "gdunsafe.Dictionary"
+	case "gdunsafe.Variant":
+		return "gdunsafe.Variant"
+	case "gdunsafe.Callable":
+		return "gdunsafe.Callable"
+	case "gdunsafe.Signal":
+		return "gdunsafe.Signal"
+	}
+	if strings.HasPrefix(result, "gdunsafe.PackedArray[") {
+		return result
+	}
+	return "int64"
 }
 
 // allocatingResults are engine return types whose value is *constructed* into
@@ -43,22 +80,12 @@ var ThreadSafeSingletons = map[string]string{
 // TypedArray<GLTFNode>). Object/value-type returns are a plain store and stay on
 // the fast path; these never do.
 var allocatingResults = map[string]bool{
-	"gdextension.String":             true,
-	"gdextension.StringName":         true,
-	"gdextension.NodePath":           true,
-	"gdextension.Array":              true,
-	"gdextension.Dictionary":         true,
-	"gdextension.Variant":            true,
-	"gdextension.PackedByteArray":    true,
-	"gdextension.PackedInt32Array":   true,
-	"gdextension.PackedInt64Array":   true,
-	"gdextension.PackedFloat32Array": true,
-	"gdextension.PackedFloat64Array": true,
-	"gdextension.PackedStringArray":  true,
-	"gdextension.PackedVector2Array": true,
-	"gdextension.PackedVector3Array": true,
-	"gdextension.PackedColorArray":   true,
-	"gdextension.PackedVector4Array": true,
+	"gdunsafe.Array":      true,
+	"gdunsafe.String":     true,
+	"gdunsafe.StringName": true,
+	"gdunsafe.NodePath":   true,
+	"gdunsafe.Dictionary": true,
+	"gdunsafe.Variant":    true,
 }
 
 type Type int
@@ -192,7 +219,7 @@ func Generate(w io.Writer, classDB map[string]gdjson.Class, pkg string, class gd
 			fmt.Fprintf(w, "%v %v", fixReserved(arg.Name), gdtype.EngineTypeAsAddressable(class.Name, method.Name, arg.Name, arg.Meta, arg.Type))
 		}
 		fmt.Fprintf(w, ") %v) (cb "+prefix+"ExtensionClassCallVirtualFunc) {\n", result)
-		fmt.Fprint(w, "\treturn func(class any, p_args, p_back gdextension.Pointer) {\n")
+		fmt.Fprint(w, "\treturn func(class any, p_args, p_back gdunsafe.Pointer) {\n")
 		var hasPointerBarrier bool
 		for i, arg := range method.Arguments {
 			var argType = gdtype.EngineTypeAsAddressable(class.Name, method.Name, arg.Name, arg.Meta, arg.Type)
@@ -228,8 +255,10 @@ func Generate(w io.Writer, classDB map[string]gdjson.Class, pkg string, class gd
 		fmt.Fprintf(w, ")\n")
 		if result != "" {
 			ret := gdtype.Name(result).ToUnderlying("ret")
-			if strings.HasPrefix(result, "Engine.Pointer[") {
-				// Engine.Pointer returns are unwrapped back to gdextension.Pointer.
+			if set, ok := gdtype.Name(result).SetRefCountedResult(prefix, ret); ok {
+				fmt.Fprintf(w, "\t\t%s\n", set)
+			} else if strings.HasPrefix(result, "Engine.Pointer[") {
+				// Engine.Pointer returns are unwrapped back to gdunsafe.Pointer.
 				fmt.Fprintf(w, "\t\t"+prefix+"UnsafeSet(p_back, %s)\n", gdtype.Name(result).CallframeValue(ret))
 			} else if isPtr {
 				fmt.Fprintf(w, "ptr, ok := %s\n", gdtype.Name(result).EndPointer(ret))
@@ -285,10 +314,6 @@ func Generate(w io.Writer, classDB map[string]gdjson.Class, pkg string, class gd
 	if singleton {
 		fmt.Fprintf(w, "once.Do(singleton)\n\t")
 	}
-	var static = ""
-	if method.IsStatic {
-		static = "Static"
-	}
 	var self = " gd.ObjectChecked(self.AsObject()),"
 	if singleton {
 		self = " gdreference.GetObject(self.AsObject()[0])," // singletons don't need to be checked.
@@ -318,14 +343,19 @@ func Generate(w io.Writer, classDB map[string]gdjson.Class, pkg string, class gd
 		fmt.Fprintln(w, "for _, arg := range args {")
 		fmt.Fprintf(w, "\tdynamic = append(dynamic, %sNewVariant(arg))\n", prefix)
 		fmt.Fprintln(w, "}")
-		fmt.Fprintln(w, "var packed = make([]gdextension.Variant, 0, len(fixed)+len(dynamic))")
+		fmt.Fprintln(w, "var packed = make([]gdunsafe.Variant, 0, len(fixed)+len(dynamic))")
 		fmt.Fprintln(w, "for _, arg := range fixed {")
-		fmt.Fprintln(w, "\tpacked = append(packed, gdextension.Variant(pointers.Get(arg)))")
+		fmt.Fprintln(w, "\tpacked = append(packed, pointers.Get(arg))")
 		fmt.Fprintln(w, "}")
 		fmt.Fprintln(w, "for _, arg := range dynamic {")
-		fmt.Fprintln(w, "\tpacked = append(packed, gdextension.Variant(pointers.Get(arg)))")
+		fmt.Fprintln(w, "\tpacked = append(packed, pointers.Get(arg))")
 		fmt.Fprintln(w, "}")
-		fmt.Fprintf(w, "\tret, err := noescape.MethodForClass(methods.%v).Call%s(%s packed...)\n", method.Name, static, self)
+		callSelf := strings.TrimSuffix(strings.TrimSpace(self), ",")
+		if callSelf == "" {
+			callSelf = "(gdunsafe.Object{})"
+		}
+		fmt.Fprintf(w, "\tret, failure := %s.Call(methods.%v, packed...)\n", callSelf, method.Name)
+		fmt.Fprintf(w, "\tvar err error\n\tif failure.Failed() {\n\t\terr = failure\n\t}\n")
 		keepalives(w, classDB, method, singleton)
 		fmt.Fprintln(w, "\truntime.KeepAlive(fixed)")
 		fmt.Fprintln(w, "\truntime.KeepAlive(dynamic)")
@@ -333,64 +363,90 @@ func Generate(w io.Writer, classDB map[string]gdjson.Class, pkg string, class gd
 		fmt.Fprintf(w, "\t\tpanic(err)\n")
 		fmt.Fprintf(w, "\t}\n")
 		if result != "" {
-			fmt.Fprintf(w, "\treturn gd.VariantAs[%s](pointers.New[gd.Variant]([3]uint64(ret)))\n", result)
+			fmt.Fprintf(w, "\treturn gd.VariantAs[%s](pointers.New[gd.Variant](ret))\n", result)
 		} else {
 			fmt.Fprintf(w, "\t_ = ret\n")
 		}
 		fmt.Fprintf(w, "}\n")
 		return
 	}
-	if result != "" {
-		fmt.Fprintf(w, "\tvar r_ret = ")
-	} else {
+	if result == "" {
 		callResult = "struct{}"
 	}
-	callPkg := "noescape"
-	callName := "Call" + static
-	callFlag := ""
-	if flag, threadSafe := ThreadSafeSingletons[class.Name]; threadSafe && !method.IsStatic {
-		// thread-safe singleton: cross into the engine directly from any
-		// thread instead of routing through the cross-thread dispatch ring.
-		if flag == "" {
-			callName = "CallThreadSafe"
-		} else {
-			callName = "CallThreadSafeIf"
-			callFlag = " &" + prefix + flag + ","
-		}
-	} else if TrivialMethods != nil && TrivialMethods[class.Name][method.Name] && !allocatingResults[callResult] {
-		callPkg = "jumponly"
+	// The call is made with the type of gdunsafe's that the engine returns
+	// for the result, which is converted to the one here.
+	unsafeResult := UnsafeResult(callResult)
+	callSelf := strings.TrimSuffix(strings.TrimSpace(self), ",")
+	if callSelf == "" {
+		callSelf = "(gdunsafe.Object{})"
 	}
-	fmt.Fprintf(w, "%s.%s[%s](%s%s methods.%v, %v, &struct{", callPkg, callName, callResult, callFlag, self, method.Name, shapeOf(class, method))
+	var args strings.Builder
+	args.WriteString("struct{")
 	for i, arg := range method.Arguments {
 		if i > 0 {
-			fmt.Fprint(w, "; ")
+			args.WriteString("; ")
 		}
 		argType := gdtype.EngineTypeAsAddressable(class.Name, method.Name, arg.Name, arg.Meta, arg.Type)
-		fmt.Fprintf(w, "%s %s", fixReserved(arg.Name), gdtype.Name(argType).CallframeType())
+		fmt.Fprintf(&args, "%s %s", fixReserved(arg.Name), gdtype.Name(argType).CallframeType())
 	}
-	fmt.Fprint(w, "}{")
+	args.WriteString("}{")
 	for i, arg := range method.Arguments {
 		if i > 0 {
-			fmt.Fprint(w, ", ")
+			args.WriteString(", ")
 		}
 		_, ok := classDB[arg.Type]
 		if ok {
 			switch semantics := gdjson.ClassMethodOwnership[class.Name][method.Name][arg.Name]; semantics {
 			case gdjson.OwnershipTransferred, gdjson.LifetimeBoundToClass:
-				fmt.Fprintf(w, "\tgdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.Get%v(%v[0])[0]))", arg.Type, fixReserved(arg.Name))
+				fmt.Fprintf(&args, "\tgd.PointerWithOwnershipTransferredToGodot(gdclass.Get%v(%v[0])[0])", arg.Type, fixReserved(arg.Name))
 			case gdjson.IsTemporaryReference, gdjson.MustAssertInstanceID, gdjson.ReversesTheOwnership:
-				fmt.Fprintf(w, "\tgdextension.Object(gdreference.GetObject(gdclass.Get%v(%v[0])[0]))", arg.Type, fixReserved(arg.Name))
+				fmt.Fprintf(&args, "\tgdreference.GetObject(gdclass.Get%v(%v[0])[0])", arg.Type, fixReserved(arg.Name))
 			case gdjson.RefCountedManagement:
-				fmt.Fprintf(w, "\tgdextension.Object(gdreference.GetObject(gdclass.Get%v(%v[0])[0]))", arg.Type, fixReserved(arg.Name))
+				fmt.Fprintf(&args, "\tgdreference.GetObject(gdclass.Get%v(%v[0])[0])", arg.Type, fixReserved(arg.Name))
 			default:
 				panic("unknown ownership: " + fmt.Sprint(semantics))
 			}
 			continue
 		}
 		argType := gdtype.EngineTypeAsAddressable(class.Name, method.Name, arg.Name, arg.Meta, arg.Type)
-		fmt.Fprint(w, gdtype.Name(argType).CallframeValue(fixReserved(arg.Name)))
+		args.WriteString(gdtype.Name(argType).CallframeValue(fixReserved(arg.Name)))
 	}
-	fmt.Fprint(w, "})\n")
+	args.WriteString("}")
+	call := func(fn string) string {
+		return fmt.Sprintf("%s[%s](methods.%v, gdunsafe.Shape(%v), unsafe.Pointer(&r_args))", fn, unsafeResult, method.Name, shapeOf(class, method))
+	}
+	fmt.Fprintf(w, "r_args := %s\n", args.String())
+	var made string
+	if flag, threadSafe := ThreadSafeSingletons[class.Name]; threadSafe && !method.IsStatic {
+		// thread-safe singleton: cross into the engine directly from any
+		// thread instead of routing through the cross-thread dispatch ring.
+		if flag == "" {
+			made = callSelf + "." + call("CallShapedAnywhere")
+		} else {
+			if result == "" {
+				fmt.Fprintf(w, "\tif %s%s.Load() {\n\t\t%s.%s\n\t} else {\n\t\t%s.%s\n\t}\n",
+					prefix, flag, callSelf, call("CallShapedAnywhere"), callSelf, call("CallShaped"))
+			} else {
+				fmt.Fprintf(w, "\tvar r_made %s\n", unsafeResult)
+				fmt.Fprintf(w, "\tif %s%s.Load() {\n\t\tr_made = %s.%s\n\t} else {\n\t\tr_made = %s.%s\n\t}\n",
+					prefix, flag, callSelf, call("CallShapedAnywhere"), callSelf, call("CallShaped"))
+			}
+			made = "r_made"
+		}
+	} else if TrivialMethods != nil && TrivialMethods[class.Name][method.Name] && !allocatingResults[callResult] && !strings.HasPrefix(callResult, "gdunsafe.PackedArray[") {
+		made = fmt.Sprintf("jumponly.Call[%s](%s, methods.%v, gdunsafe.Shape(%v), unsafe.Pointer(&r_args))", unsafeResult, callSelf, method.Name, shapeOf(class, method))
+	} else {
+		made = callSelf + "." + call("CallShaped")
+	}
+	if result == "" {
+		if made != "r_made" {
+			fmt.Fprintf(w, "\t%s\n", made)
+		}
+	} else if unsafeResult == callResult {
+		fmt.Fprintf(w, "\tvar r_ret = %s\n", made)
+	} else {
+		fmt.Fprintf(w, "\tvar r_ret = gdcast.To[%s](%s)\n", callResult, made)
+	}
 	keepalives(w, classDB, method, singleton)
 	if gdjson.Flushables[class.Name+"."+method.Name] {
 		fmt.Fprint(w, "\tgd.Flush()\n")
@@ -469,28 +525,28 @@ func shapeOf(class gdjson.Class, method gdjson.Method) string {
 
 func sizeOf(name, meta, gdType string) string {
 	if strings.HasPrefix(gdType, "typedarray::") {
-		return "gdextension.SizeArray"
+		return "gdunsafe.ShapeArray"
 	}
 	switch gdType {
 	case "int", "Int":
-		return "gdextension.SizeInt"
+		return "gdunsafe.ShapeInt"
 	case "float", "Float":
-		return "gdextension.SizeFloat"
+		return "gdunsafe.ShapeFloat"
 	case "bool", "Bool":
-		return "gdextension.SizeBool"
+		return "gdunsafe.ShapeBool"
 	case "StringName", "Vector2", "Vector2i", "Rect2", "Rect2i", "Vector3", "Vector3i", "Transform2D",
 		"Vector4", "Vector4i", "Plane", "Quaternion", "AABB", "Basis", "Transform3D", "Projection", "Color", "RID",
 		"NodePath", "Signal", "Array", "Dictionary", "String", "Callable", "Variant", "Object":
-		return "gdextension.Size" + gdType
+		return "gdunsafe.Shape" + gdType
 	case "PackedInt32Array", "PackedInt64Array", "PackedFloat32Array", "PackedFloat64Array", "PackedVector2Array", "PackedVector3Array", "PackedVector4Array", "PackedColorArray", "PackedStringArray", "PackedByteArray":
-		return "gdextension.SizePackedArray"
+		return "gdunsafe.ShapePackedArray"
 	// strange C++ cases
 	case "const uint8_t **", "const void*", "const uint8_t*", "const uint8_t *", "float*", "int32_t*", "void*", "uint8_t*":
-		return "gdextension.SizePointer"
+		return "gdunsafe.ShapePointer"
 	default:
 		if strings.HasPrefix(gdType, "enum::") || strings.HasPrefix(gdType, "bitfield::") {
-			return "gdextension.SizeInt"
+			return "gdunsafe.ShapeInt"
 		}
-		return "gdextension.SizeObject"
+		return "gdunsafe.ShapeObject"
 	}
 }

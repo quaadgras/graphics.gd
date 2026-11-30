@@ -18,10 +18,14 @@ import (
 	"unsafe"
 	"weak"
 
+	gdunsafe "graphics.gd"
+
 	"golang.org/x/text/cases"
 	"golang.org/x/text/language"
 
+	"graphics.gd/classdb/Editor"
 	"graphics.gd/classdb/Engine"
+	"graphics.gd/classdb/GDExtension"
 	"graphics.gd/classdb/MainLoop"
 	"graphics.gd/classdb/Node"
 	"graphics.gd/classdb/SceneTree"
@@ -39,8 +43,8 @@ import (
 
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/docgen"
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdclass"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/notifyfilter"
 	"graphics.gd/internal/pointers"
@@ -48,7 +52,7 @@ import (
 	"graphics.gd/internal/threadsafe"
 )
 
-var classes threadsafe.Handles[*classImplementation, gdextension.ExtensionClassID]
+var classes threadsafe.Handles[*classImplementation, uintptr]
 
 // pendingRegistrations holds registration functions that are waiting for their parent
 // extension class to be registered first. Key is the parent's reflect.Type.
@@ -248,7 +252,7 @@ func Register[T Class](exports ...any) {
 			Constructor: func() reflect.Value {
 				return reflect.New(classType)
 			},
-			virtuals: new(threadsafe.Map[gdextension.StringName, resolvedVirtual]),
+			virtuals: new(threadsafe.Map[gdunsafe.StringName, resolvedVirtual]),
 		}
 		for _, field := range reflect.VisibleFields(classType) {
 			if field.Type.Kind() == reflect.Pointer && field.Type.Elem().Kind() == reflect.Struct && field.Type.Elem().NumField() > 0 {
@@ -264,10 +268,15 @@ func Register[T Class](exports ...any) {
 		if icon, ok := tags.Lookup("icon"); ok {
 			iconString = gd.NewString(icon)
 		}
-		gdextension.Host.ClassDB.Register.Class(pointers.Get(className), pointers.Get(superName), classes.New(impl), false, false, true, false, pointers.Get(iconString))
+		registered := gdunsafe.RegisterClass(className.String(), classByID{
+			id:     uintptr(classes.New(impl)) << 1,
+			parent: gdcast.Class(pointers.Get(superName)),
+			icon:   pointers.Get(iconString),
+		})
 
 		gd.RegisterCleanup(func() {
-			gdextension.Host.ClassDB.Register.Removal(pointers.Get(className))
+			registered.Unregister()
+			gdunsafe.Free(gdunsafe.StringName(registered))
 			gdclass.Registered.Delete(classType)
 			className.Free()
 			superName.Free()
@@ -285,18 +294,12 @@ func Register[T Class](exports ...any) {
 				maps.Copy(documentation, export)
 			case map[string]int:
 				for name, value := range export {
-					gdextension.Host.ClassDB.Register.Constant(
-						pointers.Get(className),
-						pointers.Get(gd.NewStringName("")),
-						pointers.Get(gd.NewStringName(name)),
-						int64(value),
-						false,
-					)
+					gdcast.Class(pointers.Get(className)).RegisterConstant(gdunsafe.StringName{}, pointers.Get(gd.NewStringName(name)), int64(value), false)
 				}
 			case map[string]any:
 				for name, fn := range export {
 					if reflect.TypeOf(fn).Kind() != reflect.Func {
-						panic(fmt.Sprintf("gdextension.RegisterClass: invalid map elem type %T (expected function)", fn))
+						panic(fmt.Sprintf("classdb.Register: invalid map elem type %T (expected function)", fn))
 					}
 					rvalue := reflect.ValueOf(fn)
 					pc := rvalue.Pointer()
@@ -336,7 +339,7 @@ func Register[T Class](exports ...any) {
 						registerStaticMethod(className, String.ToSnakeCase(name), rvalue)
 					}
 				default:
-					panic(fmt.Sprintf("gdextension.RegisterClass: invalid argument type %T (expected function or map)", export))
+					panic(fmt.Sprintf("classdb.Register: invalid argument type %T (expected function or map)", export))
 				}
 			}
 		}
@@ -359,7 +362,7 @@ func Register[T Class](exports ...any) {
 		}
 		if Engine.IsEditorHint() {
 			if isEditorPlugin(super) {
-				gdextension.Host.Editor.AddPlugin(pointers.Get(className))
+				Editor.AddPlugin(className.String())
 			}
 		}
 		if embedded_name == "Singleton" {
@@ -456,8 +459,7 @@ var preloaded_documentation = make(map[string]docgen.Class)
 func init() {
 	gd.StartupFunctions = append(gd.StartupFunctions, func() {
 		if Engine.IsEditorHint() {
-			path := pointers.New[gd.String](gdextension.Host.Library.Location())
-			data, err := os.Open(filepath.Join(filepath.Dir(path.String()), "library_documentation.xml"))
+			data, err := os.Open(filepath.Join(filepath.Dir(GDExtension.LibraryPath()), "library_documentation.xml"))
 			if err != nil {
 				if errors.Is(err, os.ErrNotExist) {
 					return
@@ -543,8 +545,8 @@ func registerClassInformation(className gd.StringName, classNameString string, i
 			class.Signals = append(class.Signals, signal)
 			return
 		}
-		var ptype gdextension.PropertyList
-		ptype = gdextension.Host.ClassDB.PropertyList.Make(1)
+		var ptype gdunsafe.PropertyList
+		ptype = gdunsafe.NewPropertyList(1)
 		if propertyOf(className, field, ptype) {
 			var exists bool
 			var member = new(docgen.Member)
@@ -565,23 +567,24 @@ func registerClassInformation(className gd.StringName, classNameString string, i
 			if docs, ok := docs[member.Name]; ok {
 				member.Description = extractDoc(docs)
 			}
-			member.Type = gdextension.Host.ClassDB.PropertyList.Info.Type(ptype).String()
+			typeName := gdunsafe.TypeFrom(ptype.Info().Type).Name()
+			member.Type = gdunsafe.UTF8.EncodeToString(typeName)
+			gdunsafe.Free(typeName)
 			if !exists {
 				class.Members = append(class.Members, *member)
 			}
-			gdextension.Host.ClassDB.Register.Property(pointers.Get(className), ptype, pointers.Get(gd.NewStringName("")), pointers.Get(gd.NewStringName("")))
+			gdcast.Class(pointers.Get(className)).RegisterProperty(ptype.Info(), gdunsafe.StringName{}, gdunsafe.StringName{})
 		}
-		gdextension.Host.ClassDB.PropertyList.Free(ptype)
+		ptype.Free()
 	}
 	for _, field := range ungroupedFields {
 		registerField(field)
 	}
 	for groupName, fields := range groupedFields {
-		gdextension.Host.ClassDB.Register.PropertyGroup(
-			pointers.Get(className),
-			pointers.Get(gd.NewString(groupName)),
-			pointers.Get(gd.NewString("")),
-		)
+		group, prefix := gdunsafe.UTF8.Decode(groupName), gdunsafe.UTF8.Decode("")
+		gdcast.Class(pointers.Get(className)).RegisterPropertyGroup(group, prefix)
+		gdunsafe.Free(group)
+		gdunsafe.Free(prefix)
 		for _, field := range fields {
 			registerField(field)
 		}
@@ -615,7 +618,7 @@ func registerClassInformation(className gd.StringName, classNameString string, i
 	gd.NewCallable(func() {
 		if Engine.IsEditorHint() {
 			docs, _ := xml.Marshal(class)
-			gdextension.Host.Editor.AddDocumentation(string(docs))
+			Editor.AddDocumentation(string(docs))
 		}
 	}).CallDeferred()
 }
@@ -651,7 +654,7 @@ type classImplementation struct {
 	// every node entering the tree pays a name conversion and a String
 	// round-trip per virtual method queried. The result is boxed so a
 	// cached "no such virtual" is distinguishable from a missing entry.
-	virtuals *threadsafe.Map[gdextension.StringName, resolvedVirtual]
+	virtuals *threadsafe.Map[gdunsafe.StringName, resolvedVirtual]
 }
 
 // findEngineClass walks up the inheritance chain and returns the name of the
@@ -703,8 +706,8 @@ func (class classImplementation) CreateInstanceFrom(value reflect.Value, notify_
 	// pinned — leaking the pin (a fatal runtime.Pinner finalizer panic once
 	// the orphan is collected) and an engine object — so hand back the
 	// existing instance instead.
-	if raw := gdreference.GetObject(*super); raw != 0 {
-		if id := gdextension.Host.Objects.Extension.Fetch(raw); id != 0 {
+	if raw := gdreference.GetObject(*super); raw != (gdunsafe.Object{}) {
+		if id := uintptr(objectInstanceID(gdcast.To[uintptr](raw))); id != 0 {
 			if existing := instances.Get(id); existing != nil {
 				if add_root {
 					s, _ := reflect.TypeAssert[gdclass.Pointer](value)
@@ -718,10 +721,10 @@ func (class classImplementation) CreateInstanceFrom(value reflect.Value, notify_
 	// initial reference (refcount=1) for RefCounted built-in ancestors. This also
 	// satisfies the create_instance3 contract (Godot expects the creation func to
 	// return RefCounted with refcount=1), so we must NOT InitRef again here.
-	gdreference.PinObject(super, gdextension.Host.Objects.Make(pointers.Get(class.EngineClass)))
+	gdreference.PinObject(super, gdunsafe.New(gdcast.Class(pointers.Get(class.EngineClass))))
 	instance := class.reloadInstance(value, super)
-	id := instances.New(instance, value)
-	gdextension.Host.Objects.Extension.Setup(gdreference.GetObject(*super), pointers.Get(class.Name), id)
+	instances.New(instance, value)
+	gdreference.GetObject(*super).SetInstance(gdcast.Class(pointers.Get(class.Name)), (*instanceByID)(instance))
 	instance.carrySignals()
 	if keepalive := compile_keepalive_for_class(reflect.PointerTo(class.Type)); keepalive != nil {
 		roots.Insert(value, keepalive)
@@ -738,12 +741,12 @@ func (class classImplementation) CreateInstanceFrom(value reflect.Value, notify_
 	// too late, so the deferred free looks the object up by its instance ID
 	// and leaves it alone when it is already gone.
 	type owned struct {
-		raw gdextension.Object
-		id  gdextension.ObjectID
+		raw gdunsafe.Object
+		id  gdunsafe.ObjectID
 	}
 	instance.cleanup = runtime.AddCleanup(super, func(obj owned) {
 		Callable.Defer(Callable.New(func() {
-			if gdextension.Host.Objects.Lookup(obj.id) != obj.raw {
+			if gdunsafe.ObjectID(obj.id).Object() != obj.raw {
 				return
 			}
 			gd.Free(obj.raw)
@@ -843,7 +846,7 @@ func (instance *instanceImplementation) carrySignals() {
 type resolvedVirtual struct{ value any }
 
 func (class classImplementation) GetVirtual(name gd.StringName) any {
-	key := gdextension.StringName(pointers.Get(name))
+	key := pointers.Get(name)
 	if cached, ok := class.virtuals.Lookup(key); ok {
 		return cached.value
 	}
@@ -915,23 +918,23 @@ func (class classImplementation) getVirtual(name gd.StringName) any {
 		return nil
 	}
 	if method.Type.NumIn() != vtype.NumIn() {
-		panic(fmt.Sprintf("gdextension.RegisterClass: Method %s.%s does not match %s.%s\nis %s want %s", class.Type.Name(), GoName, virtual.Type().Name(), name, method.Type, vtype))
+		panic(fmt.Sprintf("classdb.Register: Method %s.%s does not match %s.%s\nis %s want %s", class.Type.Name(), GoName, virtual.Type().Name(), name, method.Type, vtype))
 	}
 	for i := 1; i < method.Type.NumIn(); i++ {
 		atype := method.Type.In(i)
 		btype := vtype.In(i)
 		if atype != btype && !(atype.ConvertibleTo(btype) && atype.Kind() == btype.Kind()) {
-			panic(fmt.Sprintf("gdextension.RegisterClass: Method %s.%s does not match %s.%s\nis %s want %s", class.Type.Name(), GoName, virtual.Type().Name(), name, method.Type, vtype))
+			panic(fmt.Sprintf("classdb.Register: Method %s.%s does not match %s.%s\nis %s want %s", class.Type.Name(), GoName, virtual.Type().Name(), name, method.Type, vtype))
 		}
 	}
 	if method.Type.NumOut() != vtype.NumOut() {
-		panic(fmt.Sprintf("gdextension.RegisterClass: Method %s.%s does not match %s.%s\nis %s want %s", class.Type.Name(), GoName, virtual.Type().Name(), name, method.Type, vtype))
+		panic(fmt.Sprintf("classdb.Register: Method %s.%s does not match %s.%s\nis %s want %s", class.Type.Name(), GoName, virtual.Type().Name(), name, method.Type, vtype))
 	}
 	if method.Type.NumOut() > 0 {
 		atype := method.Type.Out(0)
 		btype := vtype.Out(0)
 		if atype != btype && !(atype.ConvertibleTo(btype) && atype.Kind() == btype.Kind()) {
-			panic(fmt.Sprintf("gdextension.RegisterClass: Method %s.%s does not match %s.%s\nis %s want %s", class.Type.Name(), GoName, virtual.Type().Name(), name, method.Type, vtype))
+			panic(fmt.Sprintf("classdb.Register: Method %s.%s does not match %s.%s\nis %s want %s", class.Type.Name(), GoName, virtual.Type().Name(), name, method.Type, vtype))
 		}
 	}
 	var copy = reflect.New(method.Type)
@@ -941,7 +944,8 @@ func (class classImplementation) getVirtual(name gd.StringName) any {
 }
 
 type instanceImplementation struct {
-	object gdextension.Object
+	id     uintptr // what the engine knows the instance by (see instanceID)
+	object gdunsafe.Object
 	Type   reflect.Type
 	// strong roots the wrapper against Go's GC while the engine owns
 	// references. Accessed via strongInterface/setStrong: ownership
@@ -959,7 +963,7 @@ type instanceImplementation struct {
 	// engineMemory holds the allocations behind the class's
 	// [Engine.Allocated] fields, handed back when the engine frees the
 	// instance (instanceTable.Del).
-	engineMemory []gdextension.Pointer
+	engineMemory []gdunsafe.Pointer
 
 	// itab caches the interface type-word for (*Type, gdclass.Pointer). It is
 	// static per class, so once resolved every subsequent [Interface] call can
@@ -1172,7 +1176,7 @@ func (instance *instanceImplementation) ownedByEngine(engine bool) {
 	instance.pinner.Unpin()
 }
 
-func (instance *instanceImplementation) CallVirtual(virtual gd.ExtensionClassCallVirtualFunc, args, back gdextension.Pointer) {
+func (instance *instanceImplementation) CallVirtual(virtual gd.ExtensionClassCallVirtualFunc, args, back gdunsafe.Pointer) {
 	val, ok := instance.Interface()
 	if !ok {
 		return
@@ -1218,7 +1222,7 @@ func (instance *instanceImplementation) Free() {
 			ref := rvalue.FieldByIndex(field.Index).Interface().(RefCounted.Any).AsRefCounted()[0]
 			if ref.Unreference() {
 				gdreference.EndObject(gdreference.Object(ref))
-				gdextension.Host.Objects.Unsafe.Free(gdreference.GetObject(gdreference.Object(ref)))
+				gdreference.GetObject(gdreference.Object(ref)).Free()
 			}
 		}
 	}
@@ -1493,7 +1497,7 @@ func (instance *instanceImplementation) assertChild(value any, field reflect.Str
 	path := Path.ToNode(String.New(name))
 	if !Node.Advanced(parent).HasNode(path) {
 		if not_initialised {
-			child := [1]gdreference.Object{gdreference.OwnObject(gdextension.Host.Objects.Make(pointers.Get(gd.NewStringName(nameOf(field.Type)))), gd.Free)}
+			child := [1]gdreference.Object{gdreference.OwnObject(gdunsafe.New(gdcast.Class(pointers.Get(gd.NewStringName(nameOf(field.Type))))), gd.Free)}
 			gd.ObjectNotification(child[0], 0, false)
 			defer gdreference.EndObject(child[0])
 			native := gd.ExtensionInstanceLookup(gdreference.GetObject(child[0]))
@@ -1534,7 +1538,7 @@ func (instance *instanceImplementation) assertChild(value any, field reflect.Str
 	Engine.RaiseWarning("graphics.gd DeclarativeChildren[" + nameOf(instance.Type) + "]: converting " + string(Node.Advanced(parent).GetPath().String()) + "/" + field.Name +
 		" into " + nameOf(field.Type) + " (previously " + Object.Instance(node.AsObject()).ClassName() + ")")
 	if not_initialised {
-		child := [1]gdreference.Object{gdreference.OwnObject(gdextension.Host.Objects.Make(pointers.Get(gd.NewStringName(nameOf(field.Type)))), gd.Free)}
+		child := [1]gdreference.Object{gdreference.OwnObject(gdunsafe.New(gdcast.Class(pointers.Get(gd.NewStringName(nameOf(field.Type))))), gd.Free)}
 		gd.ObjectNotification(child[0], 0, false)
 		defer gdreference.EndObject(child[0])
 		native := gd.ExtensionInstanceLookup(gdreference.GetObject(child[0]))

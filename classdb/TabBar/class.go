@@ -12,9 +12,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -58,7 +59,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -68,7 +71,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -101,79 +104,79 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.TabBar
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_tab_count                 gdextension.MethodForClass `hash:"1286410249"`
-	get_tab_count                 gdextension.MethodForClass `hash:"3905245786"`
-	set_current_tab               gdextension.MethodForClass `hash:"1286410249"`
-	get_current_tab               gdextension.MethodForClass `hash:"3905245786"`
-	get_previous_tab              gdextension.MethodForClass `hash:"3905245786"`
-	select_previous_available     gdextension.MethodForClass `hash:"2240911060"`
-	select_next_available         gdextension.MethodForClass `hash:"2240911060"`
-	set_tab_title                 gdextension.MethodForClass `hash:"501894301"`
-	get_tab_title                 gdextension.MethodForClass `hash:"844755477"`
-	set_tab_tooltip               gdextension.MethodForClass `hash:"501894301"`
-	get_tab_tooltip               gdextension.MethodForClass `hash:"844755477"`
-	set_tab_text_direction        gdextension.MethodForClass `hash:"1707680378"`
-	get_tab_text_direction        gdextension.MethodForClass `hash:"4235602388"`
-	set_tab_language              gdextension.MethodForClass `hash:"501894301"`
-	get_tab_language              gdextension.MethodForClass `hash:"844755477"`
-	set_tab_icon                  gdextension.MethodForClass `hash:"666127730"`
-	get_tab_icon                  gdextension.MethodForClass `hash:"3536238170"`
-	set_tab_icon_max_width        gdextension.MethodForClass `hash:"3937882851"`
-	get_tab_icon_max_width        gdextension.MethodForClass `hash:"923996154"`
-	set_tab_button_icon           gdextension.MethodForClass `hash:"666127730"`
-	get_tab_button_icon           gdextension.MethodForClass `hash:"3536238170"`
-	set_tab_disabled              gdextension.MethodForClass `hash:"300928843"`
-	is_tab_disabled               gdextension.MethodForClass `hash:"1116898809"`
-	set_tab_hidden                gdextension.MethodForClass `hash:"300928843"`
-	is_tab_hidden                 gdextension.MethodForClass `hash:"1116898809"`
-	set_tab_metadata              gdextension.MethodForClass `hash:"2152698145"`
-	get_tab_metadata              gdextension.MethodForClass `hash:"4227898402"`
-	remove_tab                    gdextension.MethodForClass `hash:"1286410249"`
-	add_tab                       gdextension.MethodForClass `hash:"1465444425"`
-	get_tab_idx_at_point          gdextension.MethodForClass `hash:"3820158470"`
-	set_tab_alignment             gdextension.MethodForClass `hash:"2413632353"`
-	get_tab_alignment             gdextension.MethodForClass `hash:"2178122193"`
-	set_clip_tabs                 gdextension.MethodForClass `hash:"2586408642"`
-	get_clip_tabs                 gdextension.MethodForClass `hash:"36873697"`
-	get_tab_offset                gdextension.MethodForClass `hash:"3905245786"`
-	get_offset_buttons_visible    gdextension.MethodForClass `hash:"36873697"`
-	ensure_tab_visible            gdextension.MethodForClass `hash:"1286410249"`
-	get_tab_rect                  gdextension.MethodForClass `hash:"3327874267"`
-	move_tab                      gdextension.MethodForClass `hash:"3937882851"`
-	set_close_with_middle_mouse   gdextension.MethodForClass `hash:"2586408642"`
-	get_close_with_middle_mouse   gdextension.MethodForClass `hash:"36873697"`
-	set_tab_close_display_policy  gdextension.MethodForClass `hash:"2212906737"`
-	get_tab_close_display_policy  gdextension.MethodForClass `hash:"2956568028"`
-	set_max_tab_width             gdextension.MethodForClass `hash:"1286410249"`
-	get_max_tab_width             gdextension.MethodForClass `hash:"3905245786"`
-	set_scrolling_enabled         gdextension.MethodForClass `hash:"2586408642"`
-	get_scrolling_enabled         gdextension.MethodForClass `hash:"36873697"`
-	set_drag_to_rearrange_enabled gdextension.MethodForClass `hash:"2586408642"`
-	get_drag_to_rearrange_enabled gdextension.MethodForClass `hash:"36873697"`
-	set_switch_on_drag_hover      gdextension.MethodForClass `hash:"2586408642"`
-	get_switch_on_drag_hover      gdextension.MethodForClass `hash:"36873697"`
-	set_tabs_rearrange_group      gdextension.MethodForClass `hash:"1286410249"`
-	get_tabs_rearrange_group      gdextension.MethodForClass `hash:"3905245786"`
-	set_scroll_to_selected        gdextension.MethodForClass `hash:"2586408642"`
-	get_scroll_to_selected        gdextension.MethodForClass `hash:"36873697"`
-	set_select_with_rmb           gdextension.MethodForClass `hash:"2586408642"`
-	get_select_with_rmb           gdextension.MethodForClass `hash:"36873697"`
-	set_deselect_enabled          gdextension.MethodForClass `hash:"2586408642"`
-	get_deselect_enabled          gdextension.MethodForClass `hash:"36873697"`
-	clear_tabs                    gdextension.MethodForClass `hash:"3218959716"`
+	set_tab_count                 gdunsafe.Method `hash:"1286410249"`
+	get_tab_count                 gdunsafe.Method `hash:"3905245786"`
+	set_current_tab               gdunsafe.Method `hash:"1286410249"`
+	get_current_tab               gdunsafe.Method `hash:"3905245786"`
+	get_previous_tab              gdunsafe.Method `hash:"3905245786"`
+	select_previous_available     gdunsafe.Method `hash:"2240911060"`
+	select_next_available         gdunsafe.Method `hash:"2240911060"`
+	set_tab_title                 gdunsafe.Method `hash:"501894301"`
+	get_tab_title                 gdunsafe.Method `hash:"844755477"`
+	set_tab_tooltip               gdunsafe.Method `hash:"501894301"`
+	get_tab_tooltip               gdunsafe.Method `hash:"844755477"`
+	set_tab_text_direction        gdunsafe.Method `hash:"1707680378"`
+	get_tab_text_direction        gdunsafe.Method `hash:"4235602388"`
+	set_tab_language              gdunsafe.Method `hash:"501894301"`
+	get_tab_language              gdunsafe.Method `hash:"844755477"`
+	set_tab_icon                  gdunsafe.Method `hash:"666127730"`
+	get_tab_icon                  gdunsafe.Method `hash:"3536238170"`
+	set_tab_icon_max_width        gdunsafe.Method `hash:"3937882851"`
+	get_tab_icon_max_width        gdunsafe.Method `hash:"923996154"`
+	set_tab_button_icon           gdunsafe.Method `hash:"666127730"`
+	get_tab_button_icon           gdunsafe.Method `hash:"3536238170"`
+	set_tab_disabled              gdunsafe.Method `hash:"300928843"`
+	is_tab_disabled               gdunsafe.Method `hash:"1116898809"`
+	set_tab_hidden                gdunsafe.Method `hash:"300928843"`
+	is_tab_hidden                 gdunsafe.Method `hash:"1116898809"`
+	set_tab_metadata              gdunsafe.Method `hash:"2152698145"`
+	get_tab_metadata              gdunsafe.Method `hash:"4227898402"`
+	remove_tab                    gdunsafe.Method `hash:"1286410249"`
+	add_tab                       gdunsafe.Method `hash:"1465444425"`
+	get_tab_idx_at_point          gdunsafe.Method `hash:"3820158470"`
+	set_tab_alignment             gdunsafe.Method `hash:"2413632353"`
+	get_tab_alignment             gdunsafe.Method `hash:"2178122193"`
+	set_clip_tabs                 gdunsafe.Method `hash:"2586408642"`
+	get_clip_tabs                 gdunsafe.Method `hash:"36873697"`
+	get_tab_offset                gdunsafe.Method `hash:"3905245786"`
+	get_offset_buttons_visible    gdunsafe.Method `hash:"36873697"`
+	ensure_tab_visible            gdunsafe.Method `hash:"1286410249"`
+	get_tab_rect                  gdunsafe.Method `hash:"3327874267"`
+	move_tab                      gdunsafe.Method `hash:"3937882851"`
+	set_close_with_middle_mouse   gdunsafe.Method `hash:"2586408642"`
+	get_close_with_middle_mouse   gdunsafe.Method `hash:"36873697"`
+	set_tab_close_display_policy  gdunsafe.Method `hash:"2212906737"`
+	get_tab_close_display_policy  gdunsafe.Method `hash:"2956568028"`
+	set_max_tab_width             gdunsafe.Method `hash:"1286410249"`
+	get_max_tab_width             gdunsafe.Method `hash:"3905245786"`
+	set_scrolling_enabled         gdunsafe.Method `hash:"2586408642"`
+	get_scrolling_enabled         gdunsafe.Method `hash:"36873697"`
+	set_drag_to_rearrange_enabled gdunsafe.Method `hash:"2586408642"`
+	get_drag_to_rearrange_enabled gdunsafe.Method `hash:"36873697"`
+	set_switch_on_drag_hover      gdunsafe.Method `hash:"2586408642"`
+	get_switch_on_drag_hover      gdunsafe.Method `hash:"36873697"`
+	set_tabs_rearrange_group      gdunsafe.Method `hash:"1286410249"`
+	get_tabs_rearrange_group      gdunsafe.Method `hash:"3905245786"`
+	set_scroll_to_selected        gdunsafe.Method `hash:"2586408642"`
+	get_scroll_to_selected        gdunsafe.Method `hash:"36873697"`
+	set_select_with_rmb           gdunsafe.Method `hash:"2586408642"`
+	get_select_with_rmb           gdunsafe.Method `hash:"36873697"`
+	set_deselect_enabled          gdunsafe.Method `hash:"2586408642"`
+	get_deselect_enabled          gdunsafe.Method `hash:"36873697"`
+	clear_tabs                    gdunsafe.Method `hash:"3218959716"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("TabBar")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("TabBar")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -470,14 +473,14 @@ type class [1]gdclass.TabBar
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewTabBar(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewTabBar(obj[0])
 		return true
 	}
@@ -493,15 +496,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetTabBar(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.TabBar{gdclass.NewTabBar(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.TabBar{gdclass.NewTabBar(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -698,349 +701,409 @@ func (self Instance) SetTabCount(value int) Instance { //gd:TabBar.tab_count
 }
 
 func (self class) SetTabCount(count int64) { //gd:TabBar.set_tab_count
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tab_count, 0|(gdextension.SizeInt<<4), &struct{ count int64 }{count})
+	r_args := struct{ count int64 }{count}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tab_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTabCount() int64 { //gd:TabBar.get_tab_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_tab_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_tab_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCurrentTab(tab_idx int64) { //gd:TabBar.set_current_tab
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_current_tab, 0|(gdextension.SizeInt<<4), &struct{ tab_idx int64 }{tab_idx})
+	r_args := struct{ tab_idx int64 }{tab_idx}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_current_tab, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCurrentTab() int64 { //gd:TabBar.get_current_tab
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_current_tab, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_current_tab, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPreviousTab() int64 { //gd:TabBar.get_previous_tab
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_previous_tab, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_previous_tab, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SelectPreviousAvailable() bool { //gd:TabBar.select_previous_available
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.select_previous_available, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.select_previous_available, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SelectNextAvailable() bool { //gd:TabBar.select_next_available
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.select_next_available, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.select_next_available, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTabTitle(tab_idx int64, title String.Readable) { //gd:TabBar.set_tab_title
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tab_title, 0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		tab_idx int64
-		title   gdextension.String
-	}{tab_idx, pointers.Get(gd.InternalString(title))})
+		title   gdunsafe.String
+	}{tab_idx, pointers.Get(gd.InternalString(title))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tab_title, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(title)
 }
 func (self class) GetTabTitle(tab_idx int64) String.Readable { //gd:TabBar.get_tab_title
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_tab_title, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ tab_idx int64 }{tab_idx})
+	r_args := struct{ tab_idx int64 }{tab_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_tab_title, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetTabTooltip(tab_idx int64, tooltip String.Readable) { //gd:TabBar.set_tab_tooltip
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tab_tooltip, 0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		tab_idx int64
-		tooltip gdextension.String
-	}{tab_idx, pointers.Get(gd.InternalString(tooltip))})
+		tooltip gdunsafe.String
+	}{tab_idx, pointers.Get(gd.InternalString(tooltip))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tab_tooltip, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(tooltip)
 }
 func (self class) GetTabTooltip(tab_idx int64) String.Readable { //gd:TabBar.get_tab_tooltip
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_tab_tooltip, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ tab_idx int64 }{tab_idx})
+	r_args := struct{ tab_idx int64 }{tab_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_tab_tooltip, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetTabTextDirection(tab_idx int64, direction Control.TextDirection) { //gd:TabBar.set_tab_text_direction
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tab_text_direction, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		tab_idx   int64
 		direction Control.TextDirection
-	}{tab_idx, direction})
+	}{tab_idx, direction}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tab_text_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTabTextDirection(tab_idx int64) Control.TextDirection { //gd:TabBar.get_tab_text_direction
-	var r_ret = noescape.Call[Control.TextDirection](gd.ObjectChecked(self.AsObject()), methods.get_tab_text_direction, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ tab_idx int64 }{tab_idx})
+	r_args := struct{ tab_idx int64 }{tab_idx}
+	var r_ret = gdcast.To[Control.TextDirection](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_tab_text_direction, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTabLanguage(tab_idx int64, language String.Readable) { //gd:TabBar.set_tab_language
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tab_language, 0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		tab_idx  int64
-		language gdextension.String
-	}{tab_idx, pointers.Get(gd.InternalString(language))})
+		language gdunsafe.String
+	}{tab_idx, pointers.Get(gd.InternalString(language))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tab_language, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(language)
 }
 func (self class) GetTabLanguage(tab_idx int64) String.Readable { //gd:TabBar.get_tab_language
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_tab_language, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ tab_idx int64 }{tab_idx})
+	r_args := struct{ tab_idx int64 }{tab_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_tab_language, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetTabIcon(tab_idx int64, icon [1]gdclass.Texture2D) { //gd:TabBar.set_tab_icon
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tab_icon, 0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8), &struct {
+	r_args := struct {
 		tab_idx int64
-		icon    gdextension.Object
-	}{tab_idx, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]))})
+		icon    gdunsafe.Object
+	}{tab_idx, gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tab_icon, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(icon[0].Anchor())
 }
 func (self class) GetTabIcon(tab_idx int64) [1]gdclass.Texture2D { //gd:TabBar.get_tab_icon
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_tab_icon, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ tab_idx int64 }{tab_idx})
+	r_args := struct{ tab_idx int64 }{tab_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_tab_icon, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Texture2D{gdclass.NewTexture2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetTabIconMaxWidth(tab_idx int64, width int64) { //gd:TabBar.set_tab_icon_max_width
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tab_icon_max_width, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		tab_idx int64
 		width   int64
-	}{tab_idx, width})
+	}{tab_idx, width}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tab_icon_max_width, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTabIconMaxWidth(tab_idx int64) int64 { //gd:TabBar.get_tab_icon_max_width
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_tab_icon_max_width, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ tab_idx int64 }{tab_idx})
+	r_args := struct{ tab_idx int64 }{tab_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_tab_icon_max_width, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTabButtonIcon(tab_idx int64, icon [1]gdclass.Texture2D) { //gd:TabBar.set_tab_button_icon
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tab_button_icon, 0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8), &struct {
+	r_args := struct {
 		tab_idx int64
-		icon    gdextension.Object
-	}{tab_idx, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]))})
+		icon    gdunsafe.Object
+	}{tab_idx, gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tab_button_icon, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(icon[0].Anchor())
 }
 func (self class) GetTabButtonIcon(tab_idx int64) [1]gdclass.Texture2D { //gd:TabBar.get_tab_button_icon
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_tab_button_icon, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ tab_idx int64 }{tab_idx})
+	r_args := struct{ tab_idx int64 }{tab_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_tab_button_icon, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Texture2D{gdclass.NewTexture2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetTabDisabled(tab_idx int64, disabled bool) { //gd:TabBar.set_tab_disabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tab_disabled, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		tab_idx  int64
 		disabled bool
-	}{tab_idx, disabled})
+	}{tab_idx, disabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tab_disabled, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsTabDisabled(tab_idx int64) bool { //gd:TabBar.is_tab_disabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_tab_disabled, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ tab_idx int64 }{tab_idx})
+	r_args := struct{ tab_idx int64 }{tab_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_tab_disabled, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTabHidden(tab_idx int64, hidden bool) { //gd:TabBar.set_tab_hidden
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tab_hidden, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		tab_idx int64
 		hidden  bool
-	}{tab_idx, hidden})
+	}{tab_idx, hidden}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tab_hidden, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsTabHidden(tab_idx int64) bool { //gd:TabBar.is_tab_hidden
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_tab_hidden, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ tab_idx int64 }{tab_idx})
+	r_args := struct{ tab_idx int64 }{tab_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_tab_hidden, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTabMetadata(tab_idx int64, metadata variant.Any) { //gd:TabBar.set_tab_metadata
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tab_metadata, 0|(gdextension.SizeInt<<4)|(gdextension.SizeVariant<<8), &struct {
+	r_args := struct {
 		tab_idx  int64
-		metadata gdextension.Variant
-	}{tab_idx, gdextension.Variant(pointers.Get(gd.InternalVariant(metadata)))})
+		metadata gdunsafe.Variant
+	}{tab_idx, pointers.Get(gd.InternalVariant(metadata))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tab_metadata, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(metadata)
 }
 func (self class) GetTabMetadata(tab_idx int64) variant.Any { //gd:TabBar.get_tab_metadata
-	var r_ret = noescape.Call[gdextension.Variant](gd.ObjectChecked(self.AsObject()), methods.get_tab_metadata, gdextension.SizeVariant|(gdextension.SizeInt<<4), &struct{ tab_idx int64 }{tab_idx})
+	r_args := struct{ tab_idx int64 }{tab_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Variant](methods.get_tab_metadata, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) RemoveTab(tab_idx int64) { //gd:TabBar.remove_tab
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_tab, 0|(gdextension.SizeInt<<4), &struct{ tab_idx int64 }{tab_idx})
+	r_args := struct{ tab_idx int64 }{tab_idx}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_tab, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddTab(title String.Readable, icon [1]gdclass.Texture2D) { //gd:TabBar.add_tab
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_tab, 0|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8), &struct {
-		title gdextension.String
-		icon  gdextension.Object
-	}{pointers.Get(gd.InternalString(title)), gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]))})
+	r_args := struct {
+		title gdunsafe.String
+		icon  gdunsafe.Object
+	}{pointers.Get(gd.InternalString(title)), gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_tab, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(title)
 	runtime.KeepAlive(icon[0].Anchor())
 }
 func (self class) GetTabIdxAtPoint(point Vector2.XY) int64 { //gd:TabBar.get_tab_idx_at_point
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_tab_idx_at_point, gdextension.SizeInt|(gdextension.SizeVector2<<4), &struct{ point Vector2.XY }{point})
+	r_args := struct{ point Vector2.XY }{point}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_tab_idx_at_point, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTabAlignment(alignment AlignmentMode) { //gd:TabBar.set_tab_alignment
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tab_alignment, 0|(gdextension.SizeInt<<4), &struct{ alignment AlignmentMode }{alignment})
+	r_args := struct{ alignment AlignmentMode }{alignment}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tab_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTabAlignment() AlignmentMode { //gd:TabBar.get_tab_alignment
-	var r_ret = jumponly.Call[AlignmentMode](gd.ObjectChecked(self.AsObject()), methods.get_tab_alignment, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[AlignmentMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_tab_alignment, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetClipTabs(clip_tabs bool) { //gd:TabBar.set_clip_tabs
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_clip_tabs, 0|(gdextension.SizeBool<<4), &struct{ clip_tabs bool }{clip_tabs})
+	r_args := struct{ clip_tabs bool }{clip_tabs}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_clip_tabs, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetClipTabs() bool { //gd:TabBar.get_clip_tabs
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_clip_tabs, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_clip_tabs, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetTabOffset() int64 { //gd:TabBar.get_tab_offset
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_tab_offset, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_tab_offset, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetOffsetButtonsVisible() bool { //gd:TabBar.get_offset_buttons_visible
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_offset_buttons_visible, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_offset_buttons_visible, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) EnsureTabVisible(idx int64) { //gd:TabBar.ensure_tab_visible
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.ensure_tab_visible, 0|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.ensure_tab_visible, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTabRect(tab_idx int64) Rect2.PositionSize { //gd:TabBar.get_tab_rect
-	var r_ret = noescape.Call[Rect2.PositionSize](gd.ObjectChecked(self.AsObject()), methods.get_tab_rect, gdextension.SizeRect2|(gdextension.SizeInt<<4), &struct{ tab_idx int64 }{tab_idx})
+	r_args := struct{ tab_idx int64 }{tab_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Rect2.PositionSize](methods.get_tab_rect, gdunsafe.Shape(gdunsafe.ShapeRect2|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) MoveTab(from int64, to int64) { //gd:TabBar.move_tab
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.move_tab, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		from int64
 		to   int64
-	}{from, to})
+	}{from, to}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.move_tab, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetCloseWithMiddleMouse(enabled bool) { //gd:TabBar.set_close_with_middle_mouse
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_close_with_middle_mouse, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_close_with_middle_mouse, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCloseWithMiddleMouse() bool { //gd:TabBar.get_close_with_middle_mouse
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_close_with_middle_mouse, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_close_with_middle_mouse, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTabCloseDisplayPolicy(policy CloseButtonDisplayPolicy) { //gd:TabBar.set_tab_close_display_policy
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tab_close_display_policy, 0|(gdextension.SizeInt<<4), &struct{ policy CloseButtonDisplayPolicy }{policy})
+	r_args := struct{ policy CloseButtonDisplayPolicy }{policy}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tab_close_display_policy, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTabCloseDisplayPolicy() CloseButtonDisplayPolicy { //gd:TabBar.get_tab_close_display_policy
-	var r_ret = jumponly.Call[CloseButtonDisplayPolicy](gd.ObjectChecked(self.AsObject()), methods.get_tab_close_display_policy, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[CloseButtonDisplayPolicy](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_tab_close_display_policy, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMaxTabWidth(width int64) { //gd:TabBar.set_max_tab_width
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_max_tab_width, 0|(gdextension.SizeInt<<4), &struct{ width int64 }{width})
+	r_args := struct{ width int64 }{width}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_tab_width, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxTabWidth() int64 { //gd:TabBar.get_max_tab_width
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_max_tab_width, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_max_tab_width, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetScrollingEnabled(enabled bool) { //gd:TabBar.set_scrolling_enabled
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_scrolling_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_scrolling_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetScrollingEnabled() bool { //gd:TabBar.get_scrolling_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_scrolling_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_scrolling_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDragToRearrangeEnabled(enabled bool) { //gd:TabBar.set_drag_to_rearrange_enabled
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_drag_to_rearrange_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_drag_to_rearrange_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDragToRearrangeEnabled() bool { //gd:TabBar.get_drag_to_rearrange_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_drag_to_rearrange_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_drag_to_rearrange_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSwitchOnDragHover(enabled bool) { //gd:TabBar.set_switch_on_drag_hover
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_switch_on_drag_hover, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_switch_on_drag_hover, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSwitchOnDragHover() bool { //gd:TabBar.get_switch_on_drag_hover
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_switch_on_drag_hover, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_switch_on_drag_hover, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTabsRearrangeGroup(group_id int64) { //gd:TabBar.set_tabs_rearrange_group
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tabs_rearrange_group, 0|(gdextension.SizeInt<<4), &struct{ group_id int64 }{group_id})
+	r_args := struct{ group_id int64 }{group_id}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tabs_rearrange_group, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTabsRearrangeGroup() int64 { //gd:TabBar.get_tabs_rearrange_group
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_tabs_rearrange_group, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_tabs_rearrange_group, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetScrollToSelected(enabled bool) { //gd:TabBar.set_scroll_to_selected
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_scroll_to_selected, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scroll_to_selected, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetScrollToSelected() bool { //gd:TabBar.get_scroll_to_selected
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_scroll_to_selected, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_scroll_to_selected, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSelectWithRmb(enabled bool) { //gd:TabBar.set_select_with_rmb
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_select_with_rmb, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_select_with_rmb, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSelectWithRmb() bool { //gd:TabBar.get_select_with_rmb
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_select_with_rmb, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_select_with_rmb, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDeselectEnabled(enabled bool) { //gd:TabBar.set_deselect_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_deselect_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_deselect_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDeselectEnabled() bool { //gd:TabBar.get_deselect_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_deselect_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_deselect_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ClearTabs() { //gd:TabBar.clear_tabs
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_tabs, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_tabs, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 

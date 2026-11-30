@@ -15,9 +15,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -57,7 +58,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -67,7 +70,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -100,51 +103,51 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.Curve
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	get_point_count         gdextension.MethodForClass `hash:"3905245786"`
-	set_point_count         gdextension.MethodForClass `hash:"1286410249"`
-	add_point               gdextension.MethodForClass `hash:"434072736"`
-	remove_point            gdextension.MethodForClass `hash:"1286410249"`
-	clear_points            gdextension.MethodForClass `hash:"3218959716"`
-	get_point_position      gdextension.MethodForClass `hash:"2299179447"`
-	set_point_value         gdextension.MethodForClass `hash:"1602489585"`
-	set_point_offset        gdextension.MethodForClass `hash:"3780573764"`
-	sample                  gdextension.MethodForClass `hash:"3919130443"`
-	sample_baked            gdextension.MethodForClass `hash:"3919130443"`
-	get_point_left_tangent  gdextension.MethodForClass `hash:"2339986948"`
-	get_point_right_tangent gdextension.MethodForClass `hash:"2339986948"`
-	get_point_left_mode     gdextension.MethodForClass `hash:"426950354"`
-	get_point_right_mode    gdextension.MethodForClass `hash:"426950354"`
-	set_point_left_tangent  gdextension.MethodForClass `hash:"1602489585"`
-	set_point_right_tangent gdextension.MethodForClass `hash:"1602489585"`
-	set_point_left_mode     gdextension.MethodForClass `hash:"1217242874"`
-	set_point_right_mode    gdextension.MethodForClass `hash:"1217242874"`
-	get_min_value           gdextension.MethodForClass `hash:"1740695150"`
-	set_min_value           gdextension.MethodForClass `hash:"373806689"`
-	get_max_value           gdextension.MethodForClass `hash:"1740695150"`
-	set_max_value           gdextension.MethodForClass `hash:"373806689"`
-	get_value_range         gdextension.MethodForClass `hash:"1740695150"`
-	get_min_domain          gdextension.MethodForClass `hash:"1740695150"`
-	set_min_domain          gdextension.MethodForClass `hash:"373806689"`
-	get_max_domain          gdextension.MethodForClass `hash:"1740695150"`
-	set_max_domain          gdextension.MethodForClass `hash:"373806689"`
-	get_domain_range        gdextension.MethodForClass `hash:"1740695150"`
-	clean_dupes             gdextension.MethodForClass `hash:"3218959716"`
-	bake                    gdextension.MethodForClass `hash:"3218959716"`
-	get_bake_resolution     gdextension.MethodForClass `hash:"3905245786"`
-	set_bake_resolution     gdextension.MethodForClass `hash:"1286410249"`
+	get_point_count         gdunsafe.Method `hash:"3905245786"`
+	set_point_count         gdunsafe.Method `hash:"1286410249"`
+	add_point               gdunsafe.Method `hash:"434072736"`
+	remove_point            gdunsafe.Method `hash:"1286410249"`
+	clear_points            gdunsafe.Method `hash:"3218959716"`
+	get_point_position      gdunsafe.Method `hash:"2299179447"`
+	set_point_value         gdunsafe.Method `hash:"1602489585"`
+	set_point_offset        gdunsafe.Method `hash:"3780573764"`
+	sample                  gdunsafe.Method `hash:"3919130443"`
+	sample_baked            gdunsafe.Method `hash:"3919130443"`
+	get_point_left_tangent  gdunsafe.Method `hash:"2339986948"`
+	get_point_right_tangent gdunsafe.Method `hash:"2339986948"`
+	get_point_left_mode     gdunsafe.Method `hash:"426950354"`
+	get_point_right_mode    gdunsafe.Method `hash:"426950354"`
+	set_point_left_tangent  gdunsafe.Method `hash:"1602489585"`
+	set_point_right_tangent gdunsafe.Method `hash:"1602489585"`
+	set_point_left_mode     gdunsafe.Method `hash:"1217242874"`
+	set_point_right_mode    gdunsafe.Method `hash:"1217242874"`
+	get_min_value           gdunsafe.Method `hash:"1740695150"`
+	set_min_value           gdunsafe.Method `hash:"373806689"`
+	get_max_value           gdunsafe.Method `hash:"1740695150"`
+	set_max_value           gdunsafe.Method `hash:"373806689"`
+	get_value_range         gdunsafe.Method `hash:"1740695150"`
+	get_min_domain          gdunsafe.Method `hash:"1740695150"`
+	set_min_domain          gdunsafe.Method `hash:"373806689"`
+	get_max_domain          gdunsafe.Method `hash:"1740695150"`
+	set_max_domain          gdunsafe.Method `hash:"373806689"`
+	get_domain_range        gdunsafe.Method `hash:"1740695150"`
+	clean_dupes             gdunsafe.Method `hash:"3218959716"`
+	bake                    gdunsafe.Method `hash:"3218959716"`
+	get_bake_resolution     gdunsafe.Method `hash:"3905245786"`
+	set_bake_resolution     gdunsafe.Method `hash:"1286410249"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("Curve")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("Curve")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -338,14 +341,14 @@ type class [1]gdclass.Curve
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewCurve(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewCurve(obj[0])
 		return true
 	}
@@ -361,15 +364,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetCurve(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.Curve{gdclass.NewCurve(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.Curve{gdclass.NewCurve(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -453,189 +456,221 @@ func (self Instance) SetPointCount(value int) Instance { //gd:Curve.point_count
 }
 
 func (self class) GetPointCount() int64 { //gd:Curve.get_point_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_point_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_point_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPointCount(count int64) { //gd:Curve.set_point_count
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_point_count, 0|(gdextension.SizeInt<<4), &struct{ count int64 }{count})
+	r_args := struct{ count int64 }{count}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_point_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddPoint(position Vector2.XY, left_tangent float64, right_tangent float64, left_mode TangentMode, right_mode TangentMode) int64 { //gd:Curve.add_point
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.add_point, gdextension.SizeInt|(gdextension.SizeVector2<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20), &struct {
+	r_args := struct {
 		position      Vector2.XY
 		left_tangent  float64
 		right_tangent float64
 		left_mode     TangentMode
 		right_mode    TangentMode
-	}{position, left_tangent, right_tangent, left_mode, right_mode})
+	}{position, left_tangent, right_tangent, left_mode, right_mode}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.add_point, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) RemovePoint(index int64) { //gd:Curve.remove_point
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_point, 0|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_point, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ClearPoints() { //gd:Curve.clear_points
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_points, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_points, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPointPosition(index int64) Vector2.XY { //gd:Curve.get_point_position
-	var r_ret = noescape.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_point_position, gdextension.SizeVector2|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2.XY](methods.get_point_position, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPointValue(index int64, y float64) { //gd:Curve.set_point_value
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_point_value, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		index int64
 		y     float64
-	}{index, y})
+	}{index, y}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_point_value, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetPointOffset(index int64, offset float64) int64 { //gd:Curve.set_point_offset
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.set_point_offset, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		index  int64
 		offset float64
-	}{index, offset})
+	}{index, offset}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.set_point_offset, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Sample(offset float64) float64 { //gd:Curve.sample
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.sample, gdextension.SizeFloat|(gdextension.SizeFloat<<4), &struct{ offset float64 }{offset})
+	r_args := struct{ offset float64 }{offset}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.sample, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SampleBaked(offset float64) float64 { //gd:Curve.sample_baked
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.sample_baked, gdextension.SizeFloat|(gdextension.SizeFloat<<4), &struct{ offset float64 }{offset})
+	r_args := struct{ offset float64 }{offset}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.sample_baked, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPointLeftTangent(index int64) float64 { //gd:Curve.get_point_left_tangent
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_point_left_tangent, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_point_left_tangent, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPointRightTangent(index int64) float64 { //gd:Curve.get_point_right_tangent
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_point_right_tangent, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_point_right_tangent, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPointLeftMode(index int64) TangentMode { //gd:Curve.get_point_left_mode
-	var r_ret = noescape.Call[TangentMode](gd.ObjectChecked(self.AsObject()), methods.get_point_left_mode, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gdcast.To[TangentMode](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_point_left_mode, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPointRightMode(index int64) TangentMode { //gd:Curve.get_point_right_mode
-	var r_ret = noescape.Call[TangentMode](gd.ObjectChecked(self.AsObject()), methods.get_point_right_mode, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gdcast.To[TangentMode](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_point_right_mode, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPointLeftTangent(index int64, tangent float64) { //gd:Curve.set_point_left_tangent
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_point_left_tangent, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		index   int64
 		tangent float64
-	}{index, tangent})
+	}{index, tangent}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_point_left_tangent, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetPointRightTangent(index int64, tangent float64) { //gd:Curve.set_point_right_tangent
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_point_right_tangent, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		index   int64
 		tangent float64
-	}{index, tangent})
+	}{index, tangent}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_point_right_tangent, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetPointLeftMode(index int64, mode TangentMode) { //gd:Curve.set_point_left_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_point_left_mode, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		index int64
 		mode  TangentMode
-	}{index, mode})
+	}{index, mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_point_left_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetPointRightMode(index int64, mode TangentMode) { //gd:Curve.set_point_right_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_point_right_mode, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		index int64
 		mode  TangentMode
-	}{index, mode})
+	}{index, mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_point_right_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMinValue() float64 { //gd:Curve.get_min_value
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_min_value, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_min_value, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMinValue(min float64) { //gd:Curve.set_min_value
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_min_value, 0|(gdextension.SizeFloat<<4), &struct{ min float64 }{min})
+	r_args := struct{ min float64 }{min}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_min_value, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxValue() float64 { //gd:Curve.get_max_value
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_max_value, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_max_value, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMaxValue(max float64) { //gd:Curve.set_max_value
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_max_value, 0|(gdextension.SizeFloat<<4), &struct{ max float64 }{max})
+	r_args := struct{ max float64 }{max}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_value, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetValueRange() float64 { //gd:Curve.get_value_range
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_value_range, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_value_range, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetMinDomain() float64 { //gd:Curve.get_min_domain
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_min_domain, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_min_domain, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMinDomain(min float64) { //gd:Curve.set_min_domain
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_min_domain, 0|(gdextension.SizeFloat<<4), &struct{ min float64 }{min})
+	r_args := struct{ min float64 }{min}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_min_domain, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxDomain() float64 { //gd:Curve.get_max_domain
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_max_domain, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_max_domain, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMaxDomain(max float64) { //gd:Curve.set_max_domain
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_max_domain, 0|(gdextension.SizeFloat<<4), &struct{ max float64 }{max})
+	r_args := struct{ max float64 }{max}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_domain, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDomainRange() float64 { //gd:Curve.get_domain_range
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_domain_range, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_domain_range, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) CleanDupes() { //gd:Curve.clean_dupes
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clean_dupes, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clean_dupes, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Bake() { //gd:Curve.bake
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.bake, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.bake, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBakeResolution() int64 { //gd:Curve.get_bake_resolution
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_bake_resolution, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_bake_resolution, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBakeResolution(resolution int64) { //gd:Curve.set_bake_resolution
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_bake_resolution, 0|(gdextension.SizeInt<<4), &struct{ resolution int64 }{resolution})
+	r_args := struct{ resolution int64 }{resolution}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bake_resolution, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 

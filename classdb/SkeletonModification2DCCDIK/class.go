@@ -19,9 +19,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -61,7 +62,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -71,7 +74,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -104,39 +107,39 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.SkeletonModification2DCCDIK
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_target_node                         gdextension.MethodForClass `hash:"1348162250"`
-	get_target_node                         gdextension.MethodForClass `hash:"4075236667"`
-	set_tip_node                            gdextension.MethodForClass `hash:"1348162250"`
-	get_tip_node                            gdextension.MethodForClass `hash:"4075236667"`
-	set_ccdik_data_chain_length             gdextension.MethodForClass `hash:"1286410249"`
-	get_ccdik_data_chain_length             gdextension.MethodForClass `hash:"2455072627"`
-	set_ccdik_joint_bone2d_node             gdextension.MethodForClass `hash:"2761262315"`
-	get_ccdik_joint_bone2d_node             gdextension.MethodForClass `hash:"408788394"`
-	set_ccdik_joint_bone_index              gdextension.MethodForClass `hash:"3937882851"`
-	get_ccdik_joint_bone_index              gdextension.MethodForClass `hash:"923996154"`
-	set_ccdik_joint_rotate_from_joint       gdextension.MethodForClass `hash:"300928843"`
-	get_ccdik_joint_rotate_from_joint       gdextension.MethodForClass `hash:"1116898809"`
-	set_ccdik_joint_enable_constraint       gdextension.MethodForClass `hash:"300928843"`
-	get_ccdik_joint_enable_constraint       gdextension.MethodForClass `hash:"1116898809"`
-	set_ccdik_joint_constraint_angle_min    gdextension.MethodForClass `hash:"1602489585"`
-	get_ccdik_joint_constraint_angle_min    gdextension.MethodForClass `hash:"2339986948"`
-	set_ccdik_joint_constraint_angle_max    gdextension.MethodForClass `hash:"1602489585"`
-	get_ccdik_joint_constraint_angle_max    gdextension.MethodForClass `hash:"2339986948"`
-	set_ccdik_joint_constraint_angle_invert gdextension.MethodForClass `hash:"300928843"`
-	get_ccdik_joint_constraint_angle_invert gdextension.MethodForClass `hash:"1116898809"`
+	set_target_node                         gdunsafe.Method `hash:"1348162250"`
+	get_target_node                         gdunsafe.Method `hash:"4075236667"`
+	set_tip_node                            gdunsafe.Method `hash:"1348162250"`
+	get_tip_node                            gdunsafe.Method `hash:"4075236667"`
+	set_ccdik_data_chain_length             gdunsafe.Method `hash:"1286410249"`
+	get_ccdik_data_chain_length             gdunsafe.Method `hash:"2455072627"`
+	set_ccdik_joint_bone2d_node             gdunsafe.Method `hash:"2761262315"`
+	get_ccdik_joint_bone2d_node             gdunsafe.Method `hash:"408788394"`
+	set_ccdik_joint_bone_index              gdunsafe.Method `hash:"3937882851"`
+	get_ccdik_joint_bone_index              gdunsafe.Method `hash:"923996154"`
+	set_ccdik_joint_rotate_from_joint       gdunsafe.Method `hash:"300928843"`
+	get_ccdik_joint_rotate_from_joint       gdunsafe.Method `hash:"1116898809"`
+	set_ccdik_joint_enable_constraint       gdunsafe.Method `hash:"300928843"`
+	get_ccdik_joint_enable_constraint       gdunsafe.Method `hash:"1116898809"`
+	set_ccdik_joint_constraint_angle_min    gdunsafe.Method `hash:"1602489585"`
+	get_ccdik_joint_constraint_angle_min    gdunsafe.Method `hash:"2339986948"`
+	set_ccdik_joint_constraint_angle_max    gdunsafe.Method `hash:"1602489585"`
+	get_ccdik_joint_constraint_angle_max    gdunsafe.Method `hash:"2339986948"`
+	set_ccdik_joint_constraint_angle_invert gdunsafe.Method `hash:"300928843"`
+	get_ccdik_joint_constraint_angle_invert gdunsafe.Method `hash:"1116898809"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("SkeletonModification2DCCDIK")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("SkeletonModification2DCCDIK")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -284,14 +287,14 @@ type class [1]gdclass.SkeletonModification2DCCDIK
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewSkeletonModification2DCCDIK(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewSkeletonModification2DCCDIK(obj[0])
 		return true
 	}
@@ -307,15 +310,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetSkeletonModification2DCCDIK(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.SkeletonModification2DCCDIK{gdclass.NewSkeletonModification2DCCDIK(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.SkeletonModification2DCCDIK{gdclass.NewSkeletonModification2DCCDIK(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -362,125 +365,145 @@ func (self Instance) SetCcdikDataChainLength(value int) Instance { //gd:Skeleton
 }
 
 func (self class) SetTargetNode(target_nodepath Path.ToNode) { //gd:SkeletonModification2DCCDIK.set_target_node
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_target_node, 0|(gdextension.SizeNodePath<<4), &struct{ target_nodepath gdextension.NodePath }{pointers.Get(gd.InternalNodePath(target_nodepath))})
+	r_args := struct{ target_nodepath gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(target_nodepath))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_target_node, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(target_nodepath)
 }
 func (self class) GetTargetNode() Path.ToNode { //gd:SkeletonModification2DCCDIK.get_target_node
-	var r_ret = noescape.Call[gdextension.NodePath](gd.ObjectChecked(self.AsObject()), methods.get_target_node, gdextension.SizeNodePath, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.NodePath](methods.get_target_node, gdunsafe.Shape(gdunsafe.ShapeNodePath), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
 }
 func (self class) SetTipNode(tip_nodepath Path.ToNode) { //gd:SkeletonModification2DCCDIK.set_tip_node
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tip_node, 0|(gdextension.SizeNodePath<<4), &struct{ tip_nodepath gdextension.NodePath }{pointers.Get(gd.InternalNodePath(tip_nodepath))})
+	r_args := struct{ tip_nodepath gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(tip_nodepath))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tip_node, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(tip_nodepath)
 }
 func (self class) GetTipNode() Path.ToNode { //gd:SkeletonModification2DCCDIK.get_tip_node
-	var r_ret = noescape.Call[gdextension.NodePath](gd.ObjectChecked(self.AsObject()), methods.get_tip_node, gdextension.SizeNodePath, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.NodePath](methods.get_tip_node, gdunsafe.Shape(gdunsafe.ShapeNodePath), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
 }
 func (self class) SetCcdikDataChainLength(length int64) { //gd:SkeletonModification2DCCDIK.set_ccdik_data_chain_length
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_ccdik_data_chain_length, 0|(gdextension.SizeInt<<4), &struct{ length int64 }{length})
+	r_args := struct{ length int64 }{length}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ccdik_data_chain_length, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCcdikDataChainLength() int64 { //gd:SkeletonModification2DCCDIK.get_ccdik_data_chain_length
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_ccdik_data_chain_length, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_ccdik_data_chain_length, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCcdikJointBone2dNode(joint_idx int64, bone2d_nodepath Path.ToNode) { //gd:SkeletonModification2DCCDIK.set_ccdik_joint_bone2d_node
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_ccdik_joint_bone2d_node, 0|(gdextension.SizeInt<<4)|(gdextension.SizeNodePath<<8), &struct {
+	r_args := struct {
 		joint_idx       int64
-		bone2d_nodepath gdextension.NodePath
-	}{joint_idx, pointers.Get(gd.InternalNodePath(bone2d_nodepath))})
+		bone2d_nodepath gdunsafe.NodePath
+	}{joint_idx, pointers.Get(gd.InternalNodePath(bone2d_nodepath))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ccdik_joint_bone2d_node, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeNodePath<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bone2d_nodepath)
 }
 func (self class) GetCcdikJointBone2dNode(joint_idx int64) Path.ToNode { //gd:SkeletonModification2DCCDIK.get_ccdik_joint_bone2d_node
-	var r_ret = noescape.Call[gdextension.NodePath](gd.ObjectChecked(self.AsObject()), methods.get_ccdik_joint_bone2d_node, gdextension.SizeNodePath|(gdextension.SizeInt<<4), &struct{ joint_idx int64 }{joint_idx})
+	r_args := struct{ joint_idx int64 }{joint_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.NodePath](methods.get_ccdik_joint_bone2d_node, gdunsafe.Shape(gdunsafe.ShapeNodePath|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
 }
 func (self class) SetCcdikJointBoneIndex(joint_idx int64, bone_idx int64) { //gd:SkeletonModification2DCCDIK.set_ccdik_joint_bone_index
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_ccdik_joint_bone_index, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		joint_idx int64
 		bone_idx  int64
-	}{joint_idx, bone_idx})
+	}{joint_idx, bone_idx}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ccdik_joint_bone_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCcdikJointBoneIndex(joint_idx int64) int64 { //gd:SkeletonModification2DCCDIK.get_ccdik_joint_bone_index
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_ccdik_joint_bone_index, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ joint_idx int64 }{joint_idx})
+	r_args := struct{ joint_idx int64 }{joint_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_ccdik_joint_bone_index, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCcdikJointRotateFromJoint(joint_idx int64, rotate_from_joint bool) { //gd:SkeletonModification2DCCDIK.set_ccdik_joint_rotate_from_joint
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_ccdik_joint_rotate_from_joint, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		joint_idx         int64
 		rotate_from_joint bool
-	}{joint_idx, rotate_from_joint})
+	}{joint_idx, rotate_from_joint}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ccdik_joint_rotate_from_joint, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCcdikJointRotateFromJoint(joint_idx int64) bool { //gd:SkeletonModification2DCCDIK.get_ccdik_joint_rotate_from_joint
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_ccdik_joint_rotate_from_joint, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ joint_idx int64 }{joint_idx})
+	r_args := struct{ joint_idx int64 }{joint_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_ccdik_joint_rotate_from_joint, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCcdikJointEnableConstraint(joint_idx int64, enable_constraint bool) { //gd:SkeletonModification2DCCDIK.set_ccdik_joint_enable_constraint
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_ccdik_joint_enable_constraint, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		joint_idx         int64
 		enable_constraint bool
-	}{joint_idx, enable_constraint})
+	}{joint_idx, enable_constraint}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ccdik_joint_enable_constraint, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCcdikJointEnableConstraint(joint_idx int64) bool { //gd:SkeletonModification2DCCDIK.get_ccdik_joint_enable_constraint
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_ccdik_joint_enable_constraint, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ joint_idx int64 }{joint_idx})
+	r_args := struct{ joint_idx int64 }{joint_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_ccdik_joint_enable_constraint, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCcdikJointConstraintAngleMin(joint_idx int64, angle_min float64) { //gd:SkeletonModification2DCCDIK.set_ccdik_joint_constraint_angle_min
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_ccdik_joint_constraint_angle_min, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		joint_idx int64
 		angle_min float64
-	}{joint_idx, angle_min})
+	}{joint_idx, angle_min}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ccdik_joint_constraint_angle_min, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCcdikJointConstraintAngleMin(joint_idx int64) float64 { //gd:SkeletonModification2DCCDIK.get_ccdik_joint_constraint_angle_min
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_ccdik_joint_constraint_angle_min, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ joint_idx int64 }{joint_idx})
+	r_args := struct{ joint_idx int64 }{joint_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_ccdik_joint_constraint_angle_min, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCcdikJointConstraintAngleMax(joint_idx int64, angle_max float64) { //gd:SkeletonModification2DCCDIK.set_ccdik_joint_constraint_angle_max
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_ccdik_joint_constraint_angle_max, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		joint_idx int64
 		angle_max float64
-	}{joint_idx, angle_max})
+	}{joint_idx, angle_max}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ccdik_joint_constraint_angle_max, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCcdikJointConstraintAngleMax(joint_idx int64) float64 { //gd:SkeletonModification2DCCDIK.get_ccdik_joint_constraint_angle_max
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_ccdik_joint_constraint_angle_max, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ joint_idx int64 }{joint_idx})
+	r_args := struct{ joint_idx int64 }{joint_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_ccdik_joint_constraint_angle_max, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCcdikJointConstraintAngleInvert(joint_idx int64, invert bool) { //gd:SkeletonModification2DCCDIK.set_ccdik_joint_constraint_angle_invert
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_ccdik_joint_constraint_angle_invert, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		joint_idx int64
 		invert    bool
-	}{joint_idx, invert})
+	}{joint_idx, invert}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ccdik_joint_constraint_angle_invert, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCcdikJointConstraintAngleInvert(joint_idx int64) bool { //gd:SkeletonModification2DCCDIK.get_ccdik_joint_constraint_angle_invert
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_ccdik_joint_constraint_angle_invert, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ joint_idx int64 }{joint_idx})
+	r_args := struct{ joint_idx int64 }{joint_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_ccdik_joint_constraint_angle_invert, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

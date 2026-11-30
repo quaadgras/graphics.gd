@@ -22,9 +22,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -63,7 +64,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -73,7 +76,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -106,33 +109,33 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.MultiplayerAPI
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	has_multiplayer_peer        gdextension.MethodForClass `hash:"2240911060"`
-	get_multiplayer_peer        gdextension.MethodForClass `hash:"3223692825"`
-	set_multiplayer_peer        gdextension.MethodForClass `hash:"3694835298"`
-	get_unique_id               gdextension.MethodForClass `hash:"2455072627"`
-	is_server                   gdextension.MethodForClass `hash:"2240911060"`
-	get_remote_sender_id        gdextension.MethodForClass `hash:"2455072627"`
-	poll                        gdextension.MethodForClass `hash:"166280745"`
-	rpc                         gdextension.MethodForClass `hash:"2077486355"`
-	object_configuration_add    gdextension.MethodForClass `hash:"1171879464"`
-	object_configuration_remove gdextension.MethodForClass `hash:"1171879464"`
-	get_peers                   gdextension.MethodForClass `hash:"969006518"`
-	set_default_interface       gdextension.MethodForClass `hash:"3304788590"`
-	get_default_interface       gdextension.MethodForClass `hash:"2737447660"`
-	create_default_interface    gdextension.MethodForClass `hash:"3294156723"`
+	has_multiplayer_peer        gdunsafe.Method `hash:"2240911060"`
+	get_multiplayer_peer        gdunsafe.Method `hash:"3223692825"`
+	set_multiplayer_peer        gdunsafe.Method `hash:"3694835298"`
+	get_unique_id               gdunsafe.Method `hash:"2455072627"`
+	is_server                   gdunsafe.Method `hash:"2240911060"`
+	get_remote_sender_id        gdunsafe.Method `hash:"2455072627"`
+	poll                        gdunsafe.Method `hash:"166280745"`
+	rpc                         gdunsafe.Method `hash:"2077486355"`
+	object_configuration_add    gdunsafe.Method `hash:"1171879464"`
+	object_configuration_remove gdunsafe.Method `hash:"1171879464"`
+	get_peers                   gdunsafe.Method `hash:"969006518"`
+	set_default_interface       gdunsafe.Method `hash:"3304788590"`
+	get_default_interface       gdunsafe.Method `hash:"2737447660"`
+	create_default_interface    gdunsafe.Method `hash:"3294156723"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("MultiplayerAPI")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("MultiplayerAPI")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -298,14 +301,14 @@ type class [1]gdclass.MultiplayerAPI
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewMultiplayerAPI(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewMultiplayerAPI(obj[0])
 		return true
 	}
@@ -321,15 +324,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetMultiplayerAPI(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.MultiplayerAPI{gdclass.NewMultiplayerAPI(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.MultiplayerAPI{gdclass.NewMultiplayerAPI(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -350,53 +353,61 @@ func (self Instance) SetMultiplayerPeer(value MultiplayerPeer.Instance) Instance
 }
 
 func (self class) HasMultiplayerPeer() bool { //gd:MultiplayerAPI.has_multiplayer_peer
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_multiplayer_peer, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_multiplayer_peer, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetMultiplayerPeer() [1]gdclass.MultiplayerPeer { //gd:MultiplayerAPI.get_multiplayer_peer
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_multiplayer_peer, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_multiplayer_peer, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.MultiplayerPeer{gdclass.NewMultiplayerPeer(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetMultiplayerPeer(peer [1]gdclass.MultiplayerPeer) { //gd:MultiplayerAPI.set_multiplayer_peer
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_multiplayer_peer, 0|(gdextension.SizeObject<<4), &struct{ peer gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetMultiplayerPeer(peer[0])[0]))})
+	r_args := struct{ peer gdunsafe.Object }{gdreference.GetObject(gdclass.GetMultiplayerPeer(peer[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_multiplayer_peer, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(peer[0].Anchor())
 }
 func (self class) GetUniqueId() int64 { //gd:MultiplayerAPI.get_unique_id
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_unique_id, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_unique_id, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsServer() bool { //gd:MultiplayerAPI.is_server
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_server, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_server, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetRemoteSenderId() int64 { //gd:MultiplayerAPI.get_remote_sender_id
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_remote_sender_id, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_remote_sender_id, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Poll() Error.Code { //gd:MultiplayerAPI.poll
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.poll, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.poll, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) Rpc(peer int64, obj [1]gdreference.Object, method String.Name, arguments Array.Any) Error.Code { //gd:MultiplayerAPI.rpc
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.rpc, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeStringName<<12)|(gdextension.SizeArray<<16), &struct {
+	r_args := struct {
 		peer      int64
-		obj       gdextension.Object
-		method    gdextension.StringName
-		arguments gdextension.Array
-	}{peer, gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalStringName(method)), pointers.Get(gd.InternalArray(arguments))})
+		obj       gdunsafe.Object
+		method    gdunsafe.StringName
+		arguments gdunsafe.Array
+	}{peer, gdreference.GetObject(gdclass.GetObject(obj[0])[0]), pointers.Get(gd.InternalStringName(method)), pointers.Get(gd.InternalArray(arguments))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.rpc, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeStringName<<12)|(gdunsafe.ShapeArray<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(obj[0].Anchor())
 	runtime.KeepAlive(method)
@@ -405,10 +416,11 @@ func (self class) Rpc(peer int64, obj [1]gdreference.Object, method String.Name,
 	return ret
 }
 func (self class) ObjectConfigurationAdd(obj [1]gdreference.Object, configuration variant.Any) Error.Code { //gd:MultiplayerAPI.object_configuration_add
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.object_configuration_add, gdextension.SizeInt|(gdextension.SizeObject<<4)|(gdextension.SizeVariant<<8), &struct {
-		obj           gdextension.Object
-		configuration gdextension.Variant
-	}{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(obj[0])[0])), gdextension.Variant(pointers.Get(gd.InternalVariant(configuration)))})
+	r_args := struct {
+		obj           gdunsafe.Object
+		configuration gdunsafe.Variant
+	}{gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(obj[0])[0]), pointers.Get(gd.InternalVariant(configuration))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.object_configuration_add, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(obj[0].Anchor())
 	runtime.KeepAlive(configuration)
@@ -416,10 +428,11 @@ func (self class) ObjectConfigurationAdd(obj [1]gdreference.Object, configuratio
 	return ret
 }
 func (self class) ObjectConfigurationRemove(obj [1]gdreference.Object, configuration variant.Any) Error.Code { //gd:MultiplayerAPI.object_configuration_remove
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.object_configuration_remove, gdextension.SizeInt|(gdextension.SizeObject<<4)|(gdextension.SizeVariant<<8), &struct {
-		obj           gdextension.Object
-		configuration gdextension.Variant
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0])), gdextension.Variant(pointers.Get(gd.InternalVariant(configuration)))})
+	r_args := struct {
+		obj           gdunsafe.Object
+		configuration gdunsafe.Variant
+	}{gdreference.GetObject(gdclass.GetObject(obj[0])[0]), pointers.Get(gd.InternalVariant(configuration))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.object_configuration_remove, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(obj[0].Anchor())
 	runtime.KeepAlive(configuration)
@@ -427,22 +440,26 @@ func (self class) ObjectConfigurationRemove(obj [1]gdreference.Object, configura
 	return ret
 }
 func (self class) GetPeers() Packed.Array[int32] { //gd:MultiplayerAPI.get_peers
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_peers, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[int32]](methods.get_peers, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) SetDefaultInterface(interface_name String.Name) { //gd:MultiplayerAPI.set_default_interface
-	noescape.CallStatic[struct{}](methods.set_default_interface, 0|(gdextension.SizeStringName<<4), &struct{ interface_name gdextension.StringName }{pointers.Get(gd.InternalStringName(interface_name))})
+	r_args := struct{ interface_name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(interface_name))}
+	(gdunsafe.Object{}).CallShaped[struct{}](methods.set_default_interface, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(interface_name)
 }
 func (self class) GetDefaultInterface() String.Name { //gd:MultiplayerAPI.get_default_interface
-	var r_ret = noescape.CallStatic[gdextension.StringName](methods.get_default_interface, gdextension.SizeStringName, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = (gdunsafe.Object{}).CallShaped[gdunsafe.StringName](methods.get_default_interface, gdunsafe.Shape(gdunsafe.ShapeStringName), unsafe.Pointer(&r_args))
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) CreateDefaultInterface() [1]gdclass.MultiplayerAPI { //gd:MultiplayerAPI.create_default_interface
-	var r_ret = noescape.CallStatic[gdextension.Object](methods.create_default_interface, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = (gdunsafe.Object{}).CallShaped[gdunsafe.Object](methods.create_default_interface, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	var ret = [1]gdclass.MultiplayerAPI{gdclass.NewMultiplayerAPI(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }

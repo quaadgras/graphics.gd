@@ -15,9 +15,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -59,7 +60,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -69,7 +72,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -102,34 +105,34 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.DPITexture
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	create_from_string   gdextension.MethodForClass `hash:"755140520"`
-	set_source           gdextension.MethodForClass `hash:"83702148"`
-	get_source           gdextension.MethodForClass `hash:"201670096"`
-	set_fix_alpha_border gdextension.MethodForClass `hash:"2586408642"`
-	get_fix_alpha_border gdextension.MethodForClass `hash:"36873697"`
-	set_premult_alpha    gdextension.MethodForClass `hash:"2586408642"`
-	get_premult_alpha    gdextension.MethodForClass `hash:"36873697"`
-	set_base_scale       gdextension.MethodForClass `hash:"373806689"`
-	get_base_scale       gdextension.MethodForClass `hash:"1740695150"`
-	set_saturation       gdextension.MethodForClass `hash:"373806689"`
-	get_saturation       gdextension.MethodForClass `hash:"1740695150"`
-	set_color_map        gdextension.MethodForClass `hash:"4155329257"`
-	get_color_map        gdextension.MethodForClass `hash:"3102165223"`
-	set_size_override    gdextension.MethodForClass `hash:"1130785943"`
-	get_scaled_rid       gdextension.MethodForClass `hash:"2944877500"`
+	create_from_string   gdunsafe.Method `hash:"755140520"`
+	set_source           gdunsafe.Method `hash:"83702148"`
+	get_source           gdunsafe.Method `hash:"201670096"`
+	set_fix_alpha_border gdunsafe.Method `hash:"2586408642"`
+	get_fix_alpha_border gdunsafe.Method `hash:"36873697"`
+	set_premult_alpha    gdunsafe.Method `hash:"2586408642"`
+	get_premult_alpha    gdunsafe.Method `hash:"36873697"`
+	set_base_scale       gdunsafe.Method `hash:"373806689"`
+	get_base_scale       gdunsafe.Method `hash:"1740695150"`
+	set_saturation       gdunsafe.Method `hash:"373806689"`
+	get_saturation       gdunsafe.Method `hash:"1740695150"`
+	set_color_map        gdunsafe.Method `hash:"4155329257"`
+	get_color_map        gdunsafe.Method `hash:"3102165223"`
+	set_size_override    gdunsafe.Method `hash:"1130785943"`
+	get_scaled_rid       gdunsafe.Method `hash:"2944877500"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("DPITexture")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("DPITexture")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -224,14 +227,14 @@ type class [1]gdclass.DPITexture
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewDPITexture(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewDPITexture(obj[0])
 		return true
 	}
@@ -247,15 +250,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetDPITexture(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.DPITexture{gdclass.NewDPITexture(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.DPITexture{gdclass.NewDPITexture(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -377,85 +380,100 @@ func (self Instance) SetColorMap(value map[struct {
 }
 
 func (self class) CreateFromString(source String.Readable, scale float64, saturation float64, color_map Dictionary.Any) [1]gdclass.DPITexture { //gd:DPITexture.create_from_string
-	var r_ret = noescape.CallStatic[gdextension.Object](methods.create_from_string, gdextension.SizeObject|(gdextension.SizeString<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeDictionary<<16), &struct {
-		source     gdextension.String
+	r_args := struct {
+		source     gdunsafe.String
 		scale      float64
 		saturation float64
-		color_map  gdextension.Dictionary
-	}{pointers.Get(gd.InternalString(source)), scale, saturation, pointers.Get(gd.InternalDictionary(color_map))})
+		color_map  gdunsafe.Dictionary
+	}{pointers.Get(gd.InternalString(source)), scale, saturation, pointers.Get(gd.InternalDictionary(color_map))}
+	var r_ret = (gdunsafe.Object{}).CallShaped[gdunsafe.Object](methods.create_from_string, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeDictionary<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(source)
 	runtime.KeepAlive(color_map)
 	var ret = [1]gdclass.DPITexture{gdclass.NewDPITexture(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetSource(source String.Readable) { //gd:DPITexture.set_source
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_source, 0|(gdextension.SizeString<<4), &struct{ source gdextension.String }{pointers.Get(gd.InternalString(source))})
+	r_args := struct{ source gdunsafe.String }{pointers.Get(gd.InternalString(source))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_source, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(source)
 }
 func (self class) GetSource() String.Readable { //gd:DPITexture.get_source
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_source, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_source, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetFixAlphaBorder(fix_alpha_border bool) { //gd:DPITexture.set_fix_alpha_border
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_fix_alpha_border, 0|(gdextension.SizeBool<<4), &struct{ fix_alpha_border bool }{fix_alpha_border})
+	r_args := struct{ fix_alpha_border bool }{fix_alpha_border}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fix_alpha_border, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFixAlphaBorder() bool { //gd:DPITexture.get_fix_alpha_border
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_fix_alpha_border, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_fix_alpha_border, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPremultAlpha(premult_alpha bool) { //gd:DPITexture.set_premult_alpha
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_premult_alpha, 0|(gdextension.SizeBool<<4), &struct{ premult_alpha bool }{premult_alpha})
+	r_args := struct{ premult_alpha bool }{premult_alpha}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_premult_alpha, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPremultAlpha() bool { //gd:DPITexture.get_premult_alpha
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_premult_alpha, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_premult_alpha, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBaseScale(base_scale float64) { //gd:DPITexture.set_base_scale
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_base_scale, 0|(gdextension.SizeFloat<<4), &struct{ base_scale float64 }{base_scale})
+	r_args := struct{ base_scale float64 }{base_scale}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_base_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBaseScale() float64 { //gd:DPITexture.get_base_scale
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_base_scale, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_base_scale, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSaturation(saturation float64) { //gd:DPITexture.set_saturation
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_saturation, 0|(gdextension.SizeFloat<<4), &struct{ saturation float64 }{saturation})
+	r_args := struct{ saturation float64 }{saturation}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_saturation, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSaturation() float64 { //gd:DPITexture.get_saturation
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_saturation, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_saturation, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetColorMap(color_map Dictionary.Any) { //gd:DPITexture.set_color_map
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_color_map, 0|(gdextension.SizeDictionary<<4), &struct{ color_map gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(color_map))})
+	r_args := struct{ color_map gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(color_map))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_color_map, gdunsafe.Shape(0|(gdunsafe.ShapeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(color_map)
 }
 func (self class) GetColorMap() Dictionary.Any { //gd:DPITexture.get_color_map
-	var r_ret = noescape.Call[gdextension.Dictionary](gd.ObjectChecked(self.AsObject()), methods.get_color_map, gdextension.SizeDictionary, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Dictionary](methods.get_color_map, gdunsafe.Shape(gdunsafe.ShapeDictionary), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) SetSizeOverride(size Vector2i.XY) { //gd:DPITexture.set_size_override
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_size_override, 0|(gdextension.SizeVector2i<<4), &struct{ size Vector2i.XY }{size})
+	r_args := struct{ size Vector2i.XY }{size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_size_override, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetScaledRid() RID.Any { //gd:DPITexture.get_scaled_rid
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_scaled_rid, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.get_scaled_rid, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -5,33 +5,32 @@ import (
 	"iter"
 	"reflect"
 
-	"graphics.gd/internal/gdextension"
-	"graphics.gd/internal/noescape"
+	gdunsafe "graphics.gd"
 	"graphics.gd/internal/pointers"
 	VariantPkg "graphics.gd/variant"
 	DictionaryType "graphics.gd/variant/Dictionary"
 )
 
 func (d Dictionary) Index(key Variant) Variant {
-	var raw [3]uint64
-	// Dictionaries.Get fills a shallow variant header; Copy() is required for
-	// independent ownership (same as Array.Index).
-	gdextension.Host.Dictionaries.Get(pointers.Get(d), pointers.Get(key), gdextension.CallReturns[gdextension.Variant](&raw))
-	return pointers.Raw[Variant](raw).Copy()
+	// the value comes back as a copy, which the result owns (Nil if the key
+	// is missing).
+	value, _ := pointers.Get(d).Lookup(pointers.Get(key))
+	return pointers.New[Variant](value)
 }
 
 func (d Dictionary) SetIndex(key Variant, value Variant) {
-	gdextension.Host.Dictionaries.Set(pointers.Get(d), pointers.Get(key), pointers.Cut(value.Copy(), true))
+	// the dictionary takes a copy of the value.
+	pointers.Get(d).Insert(pointers.Get(key), pointers.Get(value))
 }
 
 func (d Dictionary) Free() {
 	if ptr, ok := pointers.End(d); ok {
-		noescape.Free(gdextension.TypeDictionary, &ptr)
+		free(ptr)
 	}
 }
 
 func NewDictionary() Dictionary {
-	return pointers.New[Dictionary](noescape.Make[gdextension.Dictionary](builtin.creation.Dictionary[0], 0, nil))
+	return pointers.New[Dictionary](makeValue[gdunsafe.Dictionary](builtin.creation.Dictionary[0], gdunsafe.ShapeDictionary, nil))
 }
 
 func InternalDictionary[K comparable, V any](dict DictionaryType.Map[K, V]) Dictionary {
@@ -54,7 +53,7 @@ func NewDictionaryProxy[K comparable, V any]() (DictionaryProxy[K, V], complex12
 func DictionaryAs[T any](dictionary DictionaryType.Any) T {
 	_, state := DictionaryType.As(dictionary, NewDictionaryProxy[VariantPkg.Any, VariantPkg.Any])
 	dict := pointers.Load[Dictionary](state)
-	if pointers.Get(dict) == (gdextension.Dictionary{}) {
+	if pointers.Get(dict) == (gdunsafe.Dictionary{}) {
 		return [1]T{}[0]
 	}
 	if dict.Size() == 0 {

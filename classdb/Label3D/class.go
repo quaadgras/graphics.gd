@@ -10,9 +10,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -61,7 +62,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -71,7 +74,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -104,80 +107,80 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.Label3D
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_horizontal_alignment                  gdextension.MethodForClass `hash:"2312603777"`
-	get_horizontal_alignment                  gdextension.MethodForClass `hash:"341400642"`
-	set_vertical_alignment                    gdextension.MethodForClass `hash:"1796458609"`
-	get_vertical_alignment                    gdextension.MethodForClass `hash:"3274884059"`
-	set_modulate                              gdextension.MethodForClass `hash:"2920490490"`
-	get_modulate                              gdextension.MethodForClass `hash:"3444240500"`
-	set_outline_modulate                      gdextension.MethodForClass `hash:"2920490490"`
-	get_outline_modulate                      gdextension.MethodForClass `hash:"3444240500"`
-	set_text                                  gdextension.MethodForClass `hash:"83702148"`
-	get_text                                  gdextension.MethodForClass `hash:"201670096"`
-	set_text_direction                        gdextension.MethodForClass `hash:"1418190634"`
-	get_text_direction                        gdextension.MethodForClass `hash:"2516697328"`
-	set_language                              gdextension.MethodForClass `hash:"83702148"`
-	get_language                              gdextension.MethodForClass `hash:"201670096"`
-	set_structured_text_bidi_override         gdextension.MethodForClass `hash:"55961453"`
-	get_structured_text_bidi_override         gdextension.MethodForClass `hash:"3385126229"`
-	set_structured_text_bidi_override_options gdextension.MethodForClass `hash:"381264803"`
-	get_structured_text_bidi_override_options gdextension.MethodForClass `hash:"3995934104"`
-	set_uppercase                             gdextension.MethodForClass `hash:"2586408642"`
-	is_uppercase                              gdextension.MethodForClass `hash:"36873697"`
-	set_render_priority                       gdextension.MethodForClass `hash:"1286410249"`
-	get_render_priority                       gdextension.MethodForClass `hash:"3905245786"`
-	set_outline_render_priority               gdextension.MethodForClass `hash:"1286410249"`
-	get_outline_render_priority               gdextension.MethodForClass `hash:"3905245786"`
-	set_font                                  gdextension.MethodForClass `hash:"1262170328"`
-	get_font                                  gdextension.MethodForClass `hash:"3229501585"`
-	set_font_size                             gdextension.MethodForClass `hash:"1286410249"`
-	get_font_size                             gdextension.MethodForClass `hash:"3905245786"`
-	set_outline_size                          gdextension.MethodForClass `hash:"1286410249"`
-	get_outline_size                          gdextension.MethodForClass `hash:"3905245786"`
-	set_line_spacing                          gdextension.MethodForClass `hash:"373806689"`
-	get_line_spacing                          gdextension.MethodForClass `hash:"1740695150"`
-	set_autowrap_mode                         gdextension.MethodForClass `hash:"3289138044"`
-	get_autowrap_mode                         gdextension.MethodForClass `hash:"1549071663"`
-	set_autowrap_trim_flags                   gdextension.MethodForClass `hash:"2809697122"`
-	get_autowrap_trim_flags                   gdextension.MethodForClass `hash:"2340632602"`
-	set_justification_flags                   gdextension.MethodForClass `hash:"2877345813"`
-	get_justification_flags                   gdextension.MethodForClass `hash:"1583363614"`
-	set_width                                 gdextension.MethodForClass `hash:"373806689"`
-	get_width                                 gdextension.MethodForClass `hash:"1740695150"`
-	set_pixel_size                            gdextension.MethodForClass `hash:"373806689"`
-	get_pixel_size                            gdextension.MethodForClass `hash:"1740695150"`
-	set_offset                                gdextension.MethodForClass `hash:"743155724"`
-	get_offset                                gdextension.MethodForClass `hash:"3341600327"`
-	set_draw_flag                             gdextension.MethodForClass `hash:"1285833066"`
-	get_draw_flag                             gdextension.MethodForClass `hash:"259226453"`
-	set_billboard_mode                        gdextension.MethodForClass `hash:"4202036497"`
-	get_billboard_mode                        gdextension.MethodForClass `hash:"1283840139"`
-	set_alpha_cut_mode                        gdextension.MethodForClass `hash:"2549142916"`
-	get_alpha_cut_mode                        gdextension.MethodForClass `hash:"219468601"`
-	set_alpha_scissor_threshold               gdextension.MethodForClass `hash:"373806689"`
-	get_alpha_scissor_threshold               gdextension.MethodForClass `hash:"1740695150"`
-	set_alpha_hash_scale                      gdextension.MethodForClass `hash:"373806689"`
-	get_alpha_hash_scale                      gdextension.MethodForClass `hash:"1740695150"`
-	set_alpha_antialiasing                    gdextension.MethodForClass `hash:"3212649852"`
-	get_alpha_antialiasing                    gdextension.MethodForClass `hash:"2889939400"`
-	set_alpha_antialiasing_edge               gdextension.MethodForClass `hash:"373806689"`
-	get_alpha_antialiasing_edge               gdextension.MethodForClass `hash:"1740695150"`
-	set_texture_filter                        gdextension.MethodForClass `hash:"22904437"`
-	get_texture_filter                        gdextension.MethodForClass `hash:"3289213076"`
-	generate_triangle_mesh                    gdextension.MethodForClass `hash:"3476533166"`
+	set_horizontal_alignment                  gdunsafe.Method `hash:"2312603777"`
+	get_horizontal_alignment                  gdunsafe.Method `hash:"341400642"`
+	set_vertical_alignment                    gdunsafe.Method `hash:"1796458609"`
+	get_vertical_alignment                    gdunsafe.Method `hash:"3274884059"`
+	set_modulate                              gdunsafe.Method `hash:"2920490490"`
+	get_modulate                              gdunsafe.Method `hash:"3444240500"`
+	set_outline_modulate                      gdunsafe.Method `hash:"2920490490"`
+	get_outline_modulate                      gdunsafe.Method `hash:"3444240500"`
+	set_text                                  gdunsafe.Method `hash:"83702148"`
+	get_text                                  gdunsafe.Method `hash:"201670096"`
+	set_text_direction                        gdunsafe.Method `hash:"1418190634"`
+	get_text_direction                        gdunsafe.Method `hash:"2516697328"`
+	set_language                              gdunsafe.Method `hash:"83702148"`
+	get_language                              gdunsafe.Method `hash:"201670096"`
+	set_structured_text_bidi_override         gdunsafe.Method `hash:"55961453"`
+	get_structured_text_bidi_override         gdunsafe.Method `hash:"3385126229"`
+	set_structured_text_bidi_override_options gdunsafe.Method `hash:"381264803"`
+	get_structured_text_bidi_override_options gdunsafe.Method `hash:"3995934104"`
+	set_uppercase                             gdunsafe.Method `hash:"2586408642"`
+	is_uppercase                              gdunsafe.Method `hash:"36873697"`
+	set_render_priority                       gdunsafe.Method `hash:"1286410249"`
+	get_render_priority                       gdunsafe.Method `hash:"3905245786"`
+	set_outline_render_priority               gdunsafe.Method `hash:"1286410249"`
+	get_outline_render_priority               gdunsafe.Method `hash:"3905245786"`
+	set_font                                  gdunsafe.Method `hash:"1262170328"`
+	get_font                                  gdunsafe.Method `hash:"3229501585"`
+	set_font_size                             gdunsafe.Method `hash:"1286410249"`
+	get_font_size                             gdunsafe.Method `hash:"3905245786"`
+	set_outline_size                          gdunsafe.Method `hash:"1286410249"`
+	get_outline_size                          gdunsafe.Method `hash:"3905245786"`
+	set_line_spacing                          gdunsafe.Method `hash:"373806689"`
+	get_line_spacing                          gdunsafe.Method `hash:"1740695150"`
+	set_autowrap_mode                         gdunsafe.Method `hash:"3289138044"`
+	get_autowrap_mode                         gdunsafe.Method `hash:"1549071663"`
+	set_autowrap_trim_flags                   gdunsafe.Method `hash:"2809697122"`
+	get_autowrap_trim_flags                   gdunsafe.Method `hash:"2340632602"`
+	set_justification_flags                   gdunsafe.Method `hash:"2877345813"`
+	get_justification_flags                   gdunsafe.Method `hash:"1583363614"`
+	set_width                                 gdunsafe.Method `hash:"373806689"`
+	get_width                                 gdunsafe.Method `hash:"1740695150"`
+	set_pixel_size                            gdunsafe.Method `hash:"373806689"`
+	get_pixel_size                            gdunsafe.Method `hash:"1740695150"`
+	set_offset                                gdunsafe.Method `hash:"743155724"`
+	get_offset                                gdunsafe.Method `hash:"3341600327"`
+	set_draw_flag                             gdunsafe.Method `hash:"1285833066"`
+	get_draw_flag                             gdunsafe.Method `hash:"259226453"`
+	set_billboard_mode                        gdunsafe.Method `hash:"4202036497"`
+	get_billboard_mode                        gdunsafe.Method `hash:"1283840139"`
+	set_alpha_cut_mode                        gdunsafe.Method `hash:"2549142916"`
+	get_alpha_cut_mode                        gdunsafe.Method `hash:"219468601"`
+	set_alpha_scissor_threshold               gdunsafe.Method `hash:"373806689"`
+	get_alpha_scissor_threshold               gdunsafe.Method `hash:"1740695150"`
+	set_alpha_hash_scale                      gdunsafe.Method `hash:"373806689"`
+	get_alpha_hash_scale                      gdunsafe.Method `hash:"1740695150"`
+	set_alpha_antialiasing                    gdunsafe.Method `hash:"3212649852"`
+	get_alpha_antialiasing                    gdunsafe.Method `hash:"2889939400"`
+	set_alpha_antialiasing_edge               gdunsafe.Method `hash:"373806689"`
+	get_alpha_antialiasing_edge               gdunsafe.Method `hash:"1740695150"`
+	set_texture_filter                        gdunsafe.Method `hash:"22904437"`
+	get_texture_filter                        gdunsafe.Method `hash:"3289213076"`
+	generate_triangle_mesh                    gdunsafe.Method `hash:"3476533166"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("Label3D")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("Label3D")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -206,14 +209,14 @@ type class [1]gdclass.Label3D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewLabel3D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewLabel3D(obj[0])
 		return true
 	}
@@ -229,15 +232,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetLabel3D(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.Label3D{gdclass.NewLabel3D(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.Label3D{gdclass.NewLabel3D(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -702,318 +705,379 @@ func (self Instance) SetStructuredTextBidiOverrideOptions(value []any) Instance 
 }
 
 func (self class) SetHorizontalAlignment(alignment GUI.HorizontalAlignment) { //gd:Label3D.set_horizontal_alignment
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_horizontal_alignment, 0|(gdextension.SizeInt<<4), &struct{ alignment GUI.HorizontalAlignment }{alignment})
+	r_args := struct{ alignment GUI.HorizontalAlignment }{alignment}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_horizontal_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHorizontalAlignment() GUI.HorizontalAlignment { //gd:Label3D.get_horizontal_alignment
-	var r_ret = jumponly.Call[GUI.HorizontalAlignment](gd.ObjectChecked(self.AsObject()), methods.get_horizontal_alignment, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[GUI.HorizontalAlignment](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_horizontal_alignment, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVerticalAlignment(alignment GUI.VerticalAlignment) { //gd:Label3D.set_vertical_alignment
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_vertical_alignment, 0|(gdextension.SizeInt<<4), &struct{ alignment GUI.VerticalAlignment }{alignment})
+	r_args := struct{ alignment GUI.VerticalAlignment }{alignment}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertical_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVerticalAlignment() GUI.VerticalAlignment { //gd:Label3D.get_vertical_alignment
-	var r_ret = jumponly.Call[GUI.VerticalAlignment](gd.ObjectChecked(self.AsObject()), methods.get_vertical_alignment, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[GUI.VerticalAlignment](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_vertical_alignment, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetModulate(modulate Color.RGBA) { //gd:Label3D.set_modulate
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_modulate, 0|(gdextension.SizeColor<<4), &struct{ modulate Color.RGBA }{modulate})
+	r_args := struct{ modulate Color.RGBA }{modulate}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_modulate, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetModulate() Color.RGBA { //gd:Label3D.get_modulate
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_modulate, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_modulate, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOutlineModulate(modulate Color.RGBA) { //gd:Label3D.set_outline_modulate
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_outline_modulate, 0|(gdextension.SizeColor<<4), &struct{ modulate Color.RGBA }{modulate})
+	r_args := struct{ modulate Color.RGBA }{modulate}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_outline_modulate, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOutlineModulate() Color.RGBA { //gd:Label3D.get_outline_modulate
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_outline_modulate, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_outline_modulate, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetText(text String.Readable) { //gd:Label3D.set_text
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_text, 0|(gdextension.SizeString<<4), &struct{ text gdextension.String }{pointers.Get(gd.InternalString(text))})
+	r_args := struct{ text gdunsafe.String }{pointers.Get(gd.InternalString(text))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_text, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(text)
 }
 func (self class) GetText() String.Readable { //gd:Label3D.get_text
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_text, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_text, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetTextDirection(direction TextServer.Direction) { //gd:Label3D.set_text_direction
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_text_direction, 0|(gdextension.SizeInt<<4), &struct{ direction TextServer.Direction }{direction})
+	r_args := struct{ direction TextServer.Direction }{direction}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_text_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextDirection() TextServer.Direction { //gd:Label3D.get_text_direction
-	var r_ret = jumponly.Call[TextServer.Direction](gd.ObjectChecked(self.AsObject()), methods.get_text_direction, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[TextServer.Direction](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_text_direction, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLanguage(language String.Readable) { //gd:Label3D.set_language
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_language, 0|(gdextension.SizeString<<4), &struct{ language gdextension.String }{pointers.Get(gd.InternalString(language))})
+	r_args := struct{ language gdunsafe.String }{pointers.Get(gd.InternalString(language))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_language, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(language)
 }
 func (self class) GetLanguage() String.Readable { //gd:Label3D.get_language
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_language, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_language, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetStructuredTextBidiOverride(parser TextServer.StructuredTextParser) { //gd:Label3D.set_structured_text_bidi_override
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_structured_text_bidi_override, 0|(gdextension.SizeInt<<4), &struct {
+	r_args := struct {
 		parser TextServer.StructuredTextParser
-	}{parser})
+	}{parser}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_structured_text_bidi_override, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStructuredTextBidiOverride() TextServer.StructuredTextParser { //gd:Label3D.get_structured_text_bidi_override
-	var r_ret = jumponly.Call[TextServer.StructuredTextParser](gd.ObjectChecked(self.AsObject()), methods.get_structured_text_bidi_override, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[TextServer.StructuredTextParser](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_structured_text_bidi_override, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetStructuredTextBidiOverrideOptions(args Array.Any) { //gd:Label3D.set_structured_text_bidi_override_options
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_structured_text_bidi_override_options, 0|(gdextension.SizeArray<<4), &struct{ args gdextension.Array }{pointers.Get(gd.InternalArray(args))})
+	r_args := struct{ args gdunsafe.Array }{pointers.Get(gd.InternalArray(args))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_structured_text_bidi_override_options, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(args)
 }
 func (self class) GetStructuredTextBidiOverrideOptions() Array.Any { //gd:Label3D.get_structured_text_bidi_override_options
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_structured_text_bidi_override_options, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_structured_text_bidi_override_options, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetUppercase(enable bool) { //gd:Label3D.set_uppercase
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_uppercase, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_uppercase, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUppercase() bool { //gd:Label3D.is_uppercase
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_uppercase, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_uppercase, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRenderPriority(priority int64) { //gd:Label3D.set_render_priority
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_render_priority, 0|(gdextension.SizeInt<<4), &struct{ priority int64 }{priority})
+	r_args := struct{ priority int64 }{priority}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_render_priority, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRenderPriority() int64 { //gd:Label3D.get_render_priority
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_render_priority, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_render_priority, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOutlineRenderPriority(priority int64) { //gd:Label3D.set_outline_render_priority
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_outline_render_priority, 0|(gdextension.SizeInt<<4), &struct{ priority int64 }{priority})
+	r_args := struct{ priority int64 }{priority}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_outline_render_priority, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOutlineRenderPriority() int64 { //gd:Label3D.get_outline_render_priority
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_outline_render_priority, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_outline_render_priority, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFont(font [1]gdclass.Font) { //gd:Label3D.set_font
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_font, 0|(gdextension.SizeObject<<4), &struct{ font gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetFont(font[0])[0]))})
+	r_args := struct{ font gdunsafe.Object }{gdreference.GetObject(gdclass.GetFont(font[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_font, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(font[0].Anchor())
 }
 func (self class) GetFont() [1]gdclass.Font { //gd:Label3D.get_font
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_font, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_font, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Font{gdclass.NewFont(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetFontSize(size int64) { //gd:Label3D.set_font_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_font_size, 0|(gdextension.SizeInt<<4), &struct{ size int64 }{size})
+	r_args := struct{ size int64 }{size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_font_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFontSize() int64 { //gd:Label3D.get_font_size
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_font_size, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_font_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOutlineSize(outline_size int64) { //gd:Label3D.set_outline_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_outline_size, 0|(gdextension.SizeInt<<4), &struct{ outline_size int64 }{outline_size})
+	r_args := struct{ outline_size int64 }{outline_size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_outline_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOutlineSize() int64 { //gd:Label3D.get_outline_size
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_outline_size, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_outline_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLineSpacing(line_spacing float64) { //gd:Label3D.set_line_spacing
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_line_spacing, 0|(gdextension.SizeFloat<<4), &struct{ line_spacing float64 }{line_spacing})
+	r_args := struct{ line_spacing float64 }{line_spacing}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_line_spacing, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLineSpacing() float64 { //gd:Label3D.get_line_spacing
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_line_spacing, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_line_spacing, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAutowrapMode(autowrap_mode TextServer.AutowrapMode) { //gd:Label3D.set_autowrap_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_autowrap_mode, 0|(gdextension.SizeInt<<4), &struct{ autowrap_mode TextServer.AutowrapMode }{autowrap_mode})
+	r_args := struct{ autowrap_mode TextServer.AutowrapMode }{autowrap_mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_autowrap_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAutowrapMode() TextServer.AutowrapMode { //gd:Label3D.get_autowrap_mode
-	var r_ret = jumponly.Call[TextServer.AutowrapMode](gd.ObjectChecked(self.AsObject()), methods.get_autowrap_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[TextServer.AutowrapMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_autowrap_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAutowrapTrimFlags(autowrap_trim_flags TextServer.LineBreakFlag) { //gd:Label3D.set_autowrap_trim_flags
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_autowrap_trim_flags, 0|(gdextension.SizeInt<<4), &struct{ autowrap_trim_flags TextServer.LineBreakFlag }{autowrap_trim_flags})
+	r_args := struct{ autowrap_trim_flags TextServer.LineBreakFlag }{autowrap_trim_flags}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_autowrap_trim_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAutowrapTrimFlags() TextServer.LineBreakFlag { //gd:Label3D.get_autowrap_trim_flags
-	var r_ret = jumponly.Call[TextServer.LineBreakFlag](gd.ObjectChecked(self.AsObject()), methods.get_autowrap_trim_flags, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[TextServer.LineBreakFlag](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_autowrap_trim_flags, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetJustificationFlags(justification_flags TextServer.JustificationFlag) { //gd:Label3D.set_justification_flags
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_justification_flags, 0|(gdextension.SizeInt<<4), &struct{ justification_flags TextServer.JustificationFlag }{justification_flags})
+	r_args := struct{ justification_flags TextServer.JustificationFlag }{justification_flags}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_justification_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJustificationFlags() TextServer.JustificationFlag { //gd:Label3D.get_justification_flags
-	var r_ret = jumponly.Call[TextServer.JustificationFlag](gd.ObjectChecked(self.AsObject()), methods.get_justification_flags, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[TextServer.JustificationFlag](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_justification_flags, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetWidth(width float64) { //gd:Label3D.set_width
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_width, 0|(gdextension.SizeFloat<<4), &struct{ width float64 }{width})
+	r_args := struct{ width float64 }{width}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_width, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetWidth() float64 { //gd:Label3D.get_width
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_width, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_width, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPixelSize(pixel_size float64) { //gd:Label3D.set_pixel_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_pixel_size, 0|(gdextension.SizeFloat<<4), &struct{ pixel_size float64 }{pixel_size})
+	r_args := struct{ pixel_size float64 }{pixel_size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_pixel_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPixelSize() float64 { //gd:Label3D.get_pixel_size
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_pixel_size, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_pixel_size, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOffset(offset Vector2.XY) { //gd:Label3D.set_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_offset, 0|(gdextension.SizeVector2<<4), &struct{ offset Vector2.XY }{offset})
+	r_args := struct{ offset Vector2.XY }{offset}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffset() Vector2.XY { //gd:Label3D.get_offset
-	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_offset, gdextension.SizeVector2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_offset, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDrawFlag(flag DrawFlags, enabled bool) { //gd:Label3D.set_draw_flag
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_draw_flag, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		flag    DrawFlags
 		enabled bool
-	}{flag, enabled})
+	}{flag, enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_draw_flag, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDrawFlag(flag DrawFlags) bool { //gd:Label3D.get_draw_flag
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_draw_flag, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ flag DrawFlags }{flag})
+	r_args := struct{ flag DrawFlags }{flag}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_draw_flag, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBillboardMode(mode BaseMaterial3D.BillboardMode) { //gd:Label3D.set_billboard_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_billboard_mode, 0|(gdextension.SizeInt<<4), &struct{ mode BaseMaterial3D.BillboardMode }{mode})
+	r_args := struct{ mode BaseMaterial3D.BillboardMode }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_billboard_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBillboardMode() BaseMaterial3D.BillboardMode { //gd:Label3D.get_billboard_mode
-	var r_ret = jumponly.Call[BaseMaterial3D.BillboardMode](gd.ObjectChecked(self.AsObject()), methods.get_billboard_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[BaseMaterial3D.BillboardMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_billboard_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAlphaCutMode(mode AlphaCutMode) { //gd:Label3D.set_alpha_cut_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_alpha_cut_mode, 0|(gdextension.SizeInt<<4), &struct{ mode AlphaCutMode }{mode})
+	r_args := struct{ mode AlphaCutMode }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_alpha_cut_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAlphaCutMode() AlphaCutMode { //gd:Label3D.get_alpha_cut_mode
-	var r_ret = jumponly.Call[AlphaCutMode](gd.ObjectChecked(self.AsObject()), methods.get_alpha_cut_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[AlphaCutMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_alpha_cut_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAlphaScissorThreshold(threshold float64) { //gd:Label3D.set_alpha_scissor_threshold
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_alpha_scissor_threshold, 0|(gdextension.SizeFloat<<4), &struct{ threshold float64 }{threshold})
+	r_args := struct{ threshold float64 }{threshold}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_alpha_scissor_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAlphaScissorThreshold() float64 { //gd:Label3D.get_alpha_scissor_threshold
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_alpha_scissor_threshold, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_alpha_scissor_threshold, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAlphaHashScale(threshold float64) { //gd:Label3D.set_alpha_hash_scale
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_alpha_hash_scale, 0|(gdextension.SizeFloat<<4), &struct{ threshold float64 }{threshold})
+	r_args := struct{ threshold float64 }{threshold}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_alpha_hash_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAlphaHashScale() float64 { //gd:Label3D.get_alpha_hash_scale
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_alpha_hash_scale, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_alpha_hash_scale, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAlphaAntialiasing(alpha_aa BaseMaterial3D.AlphaAntiAliasing) { //gd:Label3D.set_alpha_antialiasing
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_alpha_antialiasing, 0|(gdextension.SizeInt<<4), &struct {
+	r_args := struct {
 		alpha_aa BaseMaterial3D.AlphaAntiAliasing
-	}{alpha_aa})
+	}{alpha_aa}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_alpha_antialiasing, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAlphaAntialiasing() BaseMaterial3D.AlphaAntiAliasing { //gd:Label3D.get_alpha_antialiasing
-	var r_ret = jumponly.Call[BaseMaterial3D.AlphaAntiAliasing](gd.ObjectChecked(self.AsObject()), methods.get_alpha_antialiasing, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[BaseMaterial3D.AlphaAntiAliasing](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_alpha_antialiasing, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAlphaAntialiasingEdge(edge float64) { //gd:Label3D.set_alpha_antialiasing_edge
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_alpha_antialiasing_edge, 0|(gdextension.SizeFloat<<4), &struct{ edge float64 }{edge})
+	r_args := struct{ edge float64 }{edge}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_alpha_antialiasing_edge, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAlphaAntialiasingEdge() float64 { //gd:Label3D.get_alpha_antialiasing_edge
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_alpha_antialiasing_edge, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_alpha_antialiasing_edge, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTextureFilter(mode BaseMaterial3D.TextureFilter) { //gd:Label3D.set_texture_filter
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_texture_filter, 0|(gdextension.SizeInt<<4), &struct{ mode BaseMaterial3D.TextureFilter }{mode})
+	r_args := struct{ mode BaseMaterial3D.TextureFilter }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureFilter() BaseMaterial3D.TextureFilter { //gd:Label3D.get_texture_filter
-	var r_ret = jumponly.Call[BaseMaterial3D.TextureFilter](gd.ObjectChecked(self.AsObject()), methods.get_texture_filter, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[BaseMaterial3D.TextureFilter](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_texture_filter, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GenerateTriangleMesh() [1]gdclass.TriangleMesh { //gd:Label3D.generate_triangle_mesh
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.generate_triangle_mesh, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.generate_triangle_mesh, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.TriangleMesh{gdclass.NewTriangleMesh(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

@@ -19,9 +19,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -61,7 +62,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -71,7 +74,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -104,37 +107,37 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.GLTFObjectModelProperty
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	append_node_path             gdextension.MethodForClass `hash:"1348162250"`
-	append_path_to_property      gdextension.MethodForClass `hash:"1331931644"`
-	get_accessor_type            gdextension.MethodForClass `hash:"1998183368"`
-	get_gltf_to_godot_expression gdextension.MethodForClass `hash:"2240072449"`
-	set_gltf_to_godot_expression gdextension.MethodForClass `hash:"1815845073"`
-	get_godot_to_gltf_expression gdextension.MethodForClass `hash:"2240072449"`
-	set_godot_to_gltf_expression gdextension.MethodForClass `hash:"1815845073"`
-	get_node_paths               gdextension.MethodForClass `hash:"3995934104"`
-	has_node_paths               gdextension.MethodForClass `hash:"36873697"`
-	set_node_paths               gdextension.MethodForClass `hash:"381264803"`
-	get_object_model_type        gdextension.MethodForClass `hash:"1094778507"`
-	set_object_model_type        gdextension.MethodForClass `hash:"4108684086"`
-	get_json_pointers            gdextension.MethodForClass `hash:"3995934104"`
-	has_json_pointers            gdextension.MethodForClass `hash:"36873697"`
-	set_json_pointers            gdextension.MethodForClass `hash:"381264803"`
-	get_variant_type             gdextension.MethodForClass `hash:"3416842102"`
-	set_variant_type             gdextension.MethodForClass `hash:"2887708385"`
-	set_types                    gdextension.MethodForClass `hash:"4150728237"`
+	append_node_path             gdunsafe.Method `hash:"1348162250"`
+	append_path_to_property      gdunsafe.Method `hash:"1331931644"`
+	get_accessor_type            gdunsafe.Method `hash:"1998183368"`
+	get_gltf_to_godot_expression gdunsafe.Method `hash:"2240072449"`
+	set_gltf_to_godot_expression gdunsafe.Method `hash:"1815845073"`
+	get_godot_to_gltf_expression gdunsafe.Method `hash:"2240072449"`
+	set_godot_to_gltf_expression gdunsafe.Method `hash:"1815845073"`
+	get_node_paths               gdunsafe.Method `hash:"3995934104"`
+	has_node_paths               gdunsafe.Method `hash:"36873697"`
+	set_node_paths               gdunsafe.Method `hash:"381264803"`
+	get_object_model_type        gdunsafe.Method `hash:"1094778507"`
+	set_object_model_type        gdunsafe.Method `hash:"4108684086"`
+	get_json_pointers            gdunsafe.Method `hash:"3995934104"`
+	has_json_pointers            gdunsafe.Method `hash:"36873697"`
+	set_json_pointers            gdunsafe.Method `hash:"381264803"`
+	get_variant_type             gdunsafe.Method `hash:"3416842102"`
+	set_variant_type             gdunsafe.Method `hash:"2887708385"`
+	set_types                    gdunsafe.Method `hash:"4150728237"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("GLTFObjectModelProperty")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("GLTFObjectModelProperty")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -218,14 +221,14 @@ type class [1]gdclass.GLTFObjectModelProperty
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewGLTFObjectModelProperty(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewGLTFObjectModelProperty(obj[0])
 		return true
 	}
@@ -241,15 +244,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetGLTFObjectModelProperty(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.GLTFObjectModelProperty{gdclass.NewGLTFObjectModelProperty(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.GLTFObjectModelProperty{gdclass.NewGLTFObjectModelProperty(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -348,106 +351,124 @@ func (self Instance) SetVariantType(value variant.Type) Instance { //gd:GLTFObje
 }
 
 func (self class) AppendNodePath(node_path Path.ToNode) { //gd:GLTFObjectModelProperty.append_node_path
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.append_node_path, 0|(gdextension.SizeNodePath<<4), &struct{ node_path gdextension.NodePath }{pointers.Get(gd.InternalNodePath(node_path))})
+	r_args := struct{ node_path gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(node_path))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.append_node_path, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(node_path)
 }
 func (self class) AppendPathToProperty(node_path Path.ToNode, prop_name String.Name) { //gd:GLTFObjectModelProperty.append_path_to_property
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.append_path_to_property, 0|(gdextension.SizeNodePath<<4)|(gdextension.SizeStringName<<8), &struct {
-		node_path gdextension.NodePath
-		prop_name gdextension.StringName
-	}{pointers.Get(gd.InternalNodePath(node_path)), pointers.Get(gd.InternalStringName(prop_name))})
+	r_args := struct {
+		node_path gdunsafe.NodePath
+		prop_name gdunsafe.StringName
+	}{pointers.Get(gd.InternalNodePath(node_path)), pointers.Get(gd.InternalStringName(prop_name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.append_path_to_property, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(node_path)
 	runtime.KeepAlive(prop_name)
 }
 func (self class) GetAccessorType() GLTFAccessor.GLTFAccessorType { //gd:GLTFObjectModelProperty.get_accessor_type
-	var r_ret = jumponly.Call[GLTFAccessor.GLTFAccessorType](gd.ObjectChecked(self.AsObject()), methods.get_accessor_type, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[GLTFAccessor.GLTFAccessorType](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_accessor_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetGltfToGodotExpression() [1]gdclass.Expression { //gd:GLTFObjectModelProperty.get_gltf_to_godot_expression
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_gltf_to_godot_expression, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_gltf_to_godot_expression, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Expression{gdclass.NewExpression(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetGltfToGodotExpression(gltf_to_godot_expr [1]gdclass.Expression) { //gd:GLTFObjectModelProperty.set_gltf_to_godot_expression
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_gltf_to_godot_expression, 0|(gdextension.SizeObject<<4), &struct{ gltf_to_godot_expr gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetExpression(gltf_to_godot_expr[0])[0]))})
+	r_args := struct{ gltf_to_godot_expr gdunsafe.Object }{gdreference.GetObject(gdclass.GetExpression(gltf_to_godot_expr[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_gltf_to_godot_expression, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(gltf_to_godot_expr[0].Anchor())
 }
 func (self class) GetGodotToGltfExpression() [1]gdclass.Expression { //gd:GLTFObjectModelProperty.get_godot_to_gltf_expression
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_godot_to_gltf_expression, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_godot_to_gltf_expression, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Expression{gdclass.NewExpression(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetGodotToGltfExpression(godot_to_gltf_expr [1]gdclass.Expression) { //gd:GLTFObjectModelProperty.set_godot_to_gltf_expression
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_godot_to_gltf_expression, 0|(gdextension.SizeObject<<4), &struct{ godot_to_gltf_expr gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetExpression(godot_to_gltf_expr[0])[0]))})
+	r_args := struct{ godot_to_gltf_expr gdunsafe.Object }{gdreference.GetObject(gdclass.GetExpression(godot_to_gltf_expr[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_godot_to_gltf_expression, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(godot_to_gltf_expr[0].Anchor())
 }
 func (self class) GetNodePaths() Array.Contains[Path.ToNode] { //gd:GLTFObjectModelProperty.get_node_paths
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_node_paths, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_node_paths, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Path.ToNode](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) HasNodePaths() bool { //gd:GLTFObjectModelProperty.has_node_paths
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_node_paths, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_node_paths, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetNodePaths(node_paths Array.Contains[Path.ToNode]) { //gd:GLTFObjectModelProperty.set_node_paths
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_node_paths, 0|(gdextension.SizeArray<<4), &struct{ node_paths gdextension.Array }{pointers.Get(gd.InternalArray(node_paths))})
+	r_args := struct{ node_paths gdunsafe.Array }{pointers.Get(gd.InternalArray(node_paths))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_node_paths, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(node_paths)
 }
 func (self class) GetObjectModelType() GLTFObjectModelType { //gd:GLTFObjectModelProperty.get_object_model_type
-	var r_ret = jumponly.Call[GLTFObjectModelType](gd.ObjectChecked(self.AsObject()), methods.get_object_model_type, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[GLTFObjectModelType](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_object_model_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetObjectModelType(atype GLTFObjectModelType) { //gd:GLTFObjectModelProperty.set_object_model_type
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_object_model_type, 0|(gdextension.SizeInt<<4), &struct{ atype GLTFObjectModelType }{atype})
+	r_args := struct{ atype GLTFObjectModelType }{atype}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_object_model_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJsonPointers() Array.Contains[Packed.Strings] { //gd:GLTFObjectModelProperty.get_json_pointers
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_json_pointers, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_json_pointers, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Packed.Strings](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) HasJsonPointers() bool { //gd:GLTFObjectModelProperty.has_json_pointers
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_json_pointers, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_json_pointers, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetJsonPointers(json_pointers Array.Contains[Packed.Strings]) { //gd:GLTFObjectModelProperty.set_json_pointers
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_json_pointers, 0|(gdextension.SizeArray<<4), &struct{ json_pointers gdextension.Array }{pointers.Get(gd.InternalArray(json_pointers))})
+	r_args := struct{ json_pointers gdunsafe.Array }{pointers.Get(gd.InternalArray(json_pointers))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_json_pointers, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(json_pointers)
 }
 func (self class) GetVariantType() variant.Type { //gd:GLTFObjectModelProperty.get_variant_type
-	var r_ret = jumponly.Call[variant.Type](gd.ObjectChecked(self.AsObject()), methods.get_variant_type, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[variant.Type](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_variant_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVariantType(variant_type variant.Type) { //gd:GLTFObjectModelProperty.set_variant_type
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_variant_type, 0|(gdextension.SizeInt<<4), &struct{ variant_type variant.Type }{variant_type})
+	r_args := struct{ variant_type variant.Type }{variant_type}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_variant_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetTypes(variant_type variant.Type, obj_model_type GLTFObjectModelType) { //gd:GLTFObjectModelProperty.set_types
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_types, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		variant_type   variant.Type
 		obj_model_type GLTFObjectModelType
-	}{variant_type, obj_model_type})
+	}{variant_type, obj_model_type}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_types, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsGLTFObjectModelProperty() Advanced         { return Advanced(o) }

@@ -5,7 +5,7 @@ package classdb
 import (
 	"unsafe"
 
-	"graphics.gd/internal/gdextension"
+	gdunsafe "graphics.gd"
 )
 
 // virtualWord returns the word the engine holds for a virtual function and
@@ -13,6 +13,6 @@ import (
 func virtualWord(pv *pinnedVirtualFunc) uintptr { return uintptr(unsafe.Pointer(pv)) }
 
 // virtualOf returns the virtual function that the engine's word is for.
-func virtualOf(callData gdextension.Pointer) *pinnedVirtualFunc {
+func virtualOf(callData gdunsafe.Pointer) *pinnedVirtualFunc {
 	return (*pinnedVirtualFunc)(*(*unsafe.Pointer)(unsafe.Pointer(&callData))) // runtime.Pinned, so this is ok.
 }

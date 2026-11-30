@@ -6,7 +6,8 @@ import (
 	"runtime"
 	"sync"
 
-	"graphics.gd/internal/gdextension"
+	gdunsafe "graphics.gd"
+
 	"graphics.gd/internal/pointers"
 	"graphics.gd/internal/threadcheck"
 )
@@ -21,7 +22,7 @@ import (
 // Cycle) and its lifetime is handed to the Go garbage collector through a
 // heap-allocated anchor carried inside the proxy value. When the proxy
 // becomes unreachable, a [runtime.AddCleanup] cleanup releases the engine
-// value — via [noescape.Free]'s cross-thread path, which queues the free in
+// value — via free's cross-thread path, which queues the free in
 // the dispatch ring FIFO behind any of the value's still-buffered uses.
 //
 // The anchor is only reachable through the proxy. Internal code that
@@ -161,11 +162,11 @@ func WrapDictionary[K comparable, V any](d Dictionary) (DictionaryProxy[K, V], c
 }
 
 // WrapPacked prepares proxy state for a packed array wrapper, see [WrapString].
-func WrapPacked[P Packed[P, V], V gdextension.Packable](p P) (PackedProxy[P, V], complex128) {
+func WrapPacked[P Packed[P, V], V gdunsafe.Packable](p P) (PackedProxy[P, V], complex128) {
 	if threadcheck.FrameTemporaries() {
-		return PackedProxy[P, V]{}, pointers.Pack[P, PackedPointers](p)
+		return PackedProxy[P, V]{}, pointers.Pack[P, gdunsafe.PackedArray[V]](p)
 	}
-	anchor, state := anchored[P, PackedPointers](p)
+	anchor, state := anchored[P, gdunsafe.PackedArray[V]](p)
 	return PackedProxy[P, V]{anchor: anchor}, state
 }
 

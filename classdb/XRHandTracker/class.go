@@ -16,9 +16,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -60,7 +61,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -70,7 +73,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -103,33 +106,33 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.XRHandTracker
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_has_tracking_data           gdextension.MethodForClass `hash:"2586408642"`
-	get_has_tracking_data           gdextension.MethodForClass `hash:"36873697"`
-	set_hand_tracking_source        gdextension.MethodForClass `hash:"2958308861"`
-	get_hand_tracking_source        gdextension.MethodForClass `hash:"2475045250"`
-	set_hand_joint_flags            gdextension.MethodForClass `hash:"3028437365"`
-	get_hand_joint_flags            gdextension.MethodForClass `hash:"1730972401"`
-	set_hand_joint_transform        gdextension.MethodForClass `hash:"2529959613"`
-	get_hand_joint_transform        gdextension.MethodForClass `hash:"1090840196"`
-	set_hand_joint_radius           gdextension.MethodForClass `hash:"2723659615"`
-	get_hand_joint_radius           gdextension.MethodForClass `hash:"3400025734"`
-	set_hand_joint_linear_velocity  gdextension.MethodForClass `hash:"1978646737"`
-	get_hand_joint_linear_velocity  gdextension.MethodForClass `hash:"547240792"`
-	set_hand_joint_angular_velocity gdextension.MethodForClass `hash:"1978646737"`
-	get_hand_joint_angular_velocity gdextension.MethodForClass `hash:"547240792"`
+	set_has_tracking_data           gdunsafe.Method `hash:"2586408642"`
+	get_has_tracking_data           gdunsafe.Method `hash:"36873697"`
+	set_hand_tracking_source        gdunsafe.Method `hash:"2958308861"`
+	get_hand_tracking_source        gdunsafe.Method `hash:"2475045250"`
+	set_hand_joint_flags            gdunsafe.Method `hash:"3028437365"`
+	get_hand_joint_flags            gdunsafe.Method `hash:"1730972401"`
+	set_hand_joint_transform        gdunsafe.Method `hash:"2529959613"`
+	get_hand_joint_transform        gdunsafe.Method `hash:"1090840196"`
+	set_hand_joint_radius           gdunsafe.Method `hash:"2723659615"`
+	get_hand_joint_radius           gdunsafe.Method `hash:"3400025734"`
+	set_hand_joint_linear_velocity  gdunsafe.Method `hash:"1978646737"`
+	get_hand_joint_linear_velocity  gdunsafe.Method `hash:"547240792"`
+	set_hand_joint_angular_velocity gdunsafe.Method `hash:"1978646737"`
+	get_hand_joint_angular_velocity gdunsafe.Method `hash:"547240792"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("XRHandTracker")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("XRHandTracker")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -233,14 +236,14 @@ type class [1]gdclass.XRHandTracker
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewXRHandTracker(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewXRHandTracker(obj[0])
 		return true
 	}
@@ -256,15 +259,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetXRHandTracker(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.XRHandTracker{gdclass.NewXRHandTracker(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.XRHandTracker{gdclass.NewXRHandTracker(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -296,86 +299,100 @@ func (self Instance) SetHandTrackingSource(value HandTrackingSource) Instance { 
 }
 
 func (self class) SetHasTrackingData(has_data bool) { //gd:XRHandTracker.set_has_tracking_data
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_has_tracking_data, 0|(gdextension.SizeBool<<4), &struct{ has_data bool }{has_data})
+	r_args := struct{ has_data bool }{has_data}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_has_tracking_data, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHasTrackingData() bool { //gd:XRHandTracker.get_has_tracking_data
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_has_tracking_data, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_has_tracking_data, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHandTrackingSource(source HandTrackingSource) { //gd:XRHandTracker.set_hand_tracking_source
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_hand_tracking_source, 0|(gdextension.SizeInt<<4), &struct{ source HandTrackingSource }{source})
+	r_args := struct{ source HandTrackingSource }{source}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_hand_tracking_source, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHandTrackingSource() HandTrackingSource { //gd:XRHandTracker.get_hand_tracking_source
-	var r_ret = jumponly.Call[HandTrackingSource](gd.ObjectChecked(self.AsObject()), methods.get_hand_tracking_source, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[HandTrackingSource](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_hand_tracking_source, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHandJointFlags(joint HandJoint, flags HandJointFlags) { //gd:XRHandTracker.set_hand_joint_flags
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_hand_joint_flags, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		joint HandJoint
 		flags HandJointFlags
-	}{joint, flags})
+	}{joint, flags}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_hand_joint_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHandJointFlags(joint HandJoint) HandJointFlags { //gd:XRHandTracker.get_hand_joint_flags
-	var r_ret = noescape.Call[HandJointFlags](gd.ObjectChecked(self.AsObject()), methods.get_hand_joint_flags, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ joint HandJoint }{joint})
+	r_args := struct{ joint HandJoint }{joint}
+	var r_ret = gdcast.To[HandJointFlags](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_hand_joint_flags, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHandJointTransform(joint HandJoint, transform Transform3D.BasisOrigin) { //gd:XRHandTracker.set_hand_joint_transform
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_hand_joint_transform, 0|(gdextension.SizeInt<<4)|(gdextension.SizeTransform3D<<8), &struct {
+	r_args := struct {
 		joint     HandJoint
 		transform Transform3D.BasisOrigin
-	}{joint, gd.Transposed(transform)})
+	}{joint, gd.Transposed(transform)}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_hand_joint_transform, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeTransform3D<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHandJointTransform(joint HandJoint) Transform3D.BasisOrigin { //gd:XRHandTracker.get_hand_joint_transform
-	var r_ret = noescape.Call[Transform3D.BasisOrigin](gd.ObjectChecked(self.AsObject()), methods.get_hand_joint_transform, gdextension.SizeTransform3D|(gdextension.SizeInt<<4), &struct{ joint HandJoint }{joint})
+	r_args := struct{ joint HandJoint }{joint}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Transform3D.BasisOrigin](methods.get_hand_joint_transform, gdunsafe.Shape(gdunsafe.ShapeTransform3D|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
 	return ret
 }
 func (self class) SetHandJointRadius(joint HandJoint, radius float64) { //gd:XRHandTracker.set_hand_joint_radius
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_hand_joint_radius, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		joint  HandJoint
 		radius float64
-	}{joint, radius})
+	}{joint, radius}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_hand_joint_radius, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHandJointRadius(joint HandJoint) float64 { //gd:XRHandTracker.get_hand_joint_radius
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_hand_joint_radius, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ joint HandJoint }{joint})
+	r_args := struct{ joint HandJoint }{joint}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_hand_joint_radius, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHandJointLinearVelocity(joint HandJoint, linear_velocity Vector3.XYZ) { //gd:XRHandTracker.set_hand_joint_linear_velocity
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_hand_joint_linear_velocity, 0|(gdextension.SizeInt<<4)|(gdextension.SizeVector3<<8), &struct {
+	r_args := struct {
 		joint           HandJoint
 		linear_velocity Vector3.XYZ
-	}{joint, linear_velocity})
+	}{joint, linear_velocity}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_hand_joint_linear_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector3<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHandJointLinearVelocity(joint HandJoint) Vector3.XYZ { //gd:XRHandTracker.get_hand_joint_linear_velocity
-	var r_ret = noescape.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_hand_joint_linear_velocity, gdextension.SizeVector3|(gdextension.SizeInt<<4), &struct{ joint HandJoint }{joint})
+	r_args := struct{ joint HandJoint }{joint}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3.XYZ](methods.get_hand_joint_linear_velocity, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHandJointAngularVelocity(joint HandJoint, angular_velocity Vector3.XYZ) { //gd:XRHandTracker.set_hand_joint_angular_velocity
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_hand_joint_angular_velocity, 0|(gdextension.SizeInt<<4)|(gdextension.SizeVector3<<8), &struct {
+	r_args := struct {
 		joint            HandJoint
 		angular_velocity Vector3.XYZ
-	}{joint, angular_velocity})
+	}{joint, angular_velocity}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_hand_joint_angular_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector3<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHandJointAngularVelocity(joint HandJoint) Vector3.XYZ { //gd:XRHandTracker.get_hand_joint_angular_velocity
-	var r_ret = noescape.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_hand_joint_angular_velocity, gdextension.SizeVector3|(gdextension.SizeInt<<4), &struct{ joint HandJoint }{joint})
+	r_args := struct{ joint HandJoint }{joint}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3.XYZ](methods.get_hand_joint_angular_velocity, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

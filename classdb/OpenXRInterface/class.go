@@ -12,9 +12,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -54,7 +55,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -64,7 +67,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -97,55 +100,55 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.OpenXRInterface
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	get_session_state                    gdextension.MethodForClass `hash:"896364779"`
-	is_user_presence_supported           gdextension.MethodForClass `hash:"36873697"`
-	is_user_present                      gdextension.MethodForClass `hash:"36873697"`
-	get_display_refresh_rate             gdextension.MethodForClass `hash:"1740695150"`
-	set_display_refresh_rate             gdextension.MethodForClass `hash:"373806689"`
-	get_render_target_size_multiplier    gdextension.MethodForClass `hash:"1740695150"`
-	set_render_target_size_multiplier    gdextension.MethodForClass `hash:"373806689"`
-	is_foveation_supported               gdextension.MethodForClass `hash:"36873697"`
-	get_foveation_level                  gdextension.MethodForClass `hash:"3905245786"`
-	set_foveation_level                  gdextension.MethodForClass `hash:"1286410249"`
-	get_foveation_dynamic                gdextension.MethodForClass `hash:"36873697"`
-	set_foveation_dynamic                gdextension.MethodForClass `hash:"2586408642"`
-	get_foveation_with_subsampled_images gdextension.MethodForClass `hash:"36873697"`
-	set_foveation_with_subsampled_images gdextension.MethodForClass `hash:"2586408642"`
-	is_action_set_active                 gdextension.MethodForClass `hash:"3927539163"`
-	set_action_set_active                gdextension.MethodForClass `hash:"2678287736"`
-	get_action_sets                      gdextension.MethodForClass `hash:"3995934104"`
-	get_available_display_refresh_rates  gdextension.MethodForClass `hash:"3995934104"`
-	set_motion_range                     gdextension.MethodForClass `hash:"855158159"`
-	get_motion_range                     gdextension.MethodForClass `hash:"3955838114"`
-	get_hand_tracking_source             gdextension.MethodForClass `hash:"4092421202"`
-	get_hand_joint_flags                 gdextension.MethodForClass `hash:"720567706"`
-	get_hand_joint_rotation              gdextension.MethodForClass `hash:"1974618321"`
-	get_hand_joint_position              gdextension.MethodForClass `hash:"3529194242"`
-	get_hand_joint_radius                gdextension.MethodForClass `hash:"901522724"`
-	get_hand_joint_linear_velocity       gdextension.MethodForClass `hash:"3529194242"`
-	get_hand_joint_angular_velocity      gdextension.MethodForClass `hash:"3529194242"`
-	is_hand_tracking_supported           gdextension.MethodForClass `hash:"2240911060"`
-	is_hand_interaction_supported        gdextension.MethodForClass `hash:"36873697"`
-	is_eye_gaze_interaction_supported    gdextension.MethodForClass `hash:"2240911060"`
-	get_vrs_min_radius                   gdextension.MethodForClass `hash:"1740695150"`
-	set_vrs_min_radius                   gdextension.MethodForClass `hash:"373806689"`
-	get_vrs_strength                     gdextension.MethodForClass `hash:"1740695150"`
-	set_vrs_strength                     gdextension.MethodForClass `hash:"373806689"`
-	set_cpu_level                        gdextension.MethodForClass `hash:"2940842095"`
-	set_gpu_level                        gdextension.MethodForClass `hash:"2940842095"`
+	get_session_state                    gdunsafe.Method `hash:"896364779"`
+	is_user_presence_supported           gdunsafe.Method `hash:"36873697"`
+	is_user_present                      gdunsafe.Method `hash:"36873697"`
+	get_display_refresh_rate             gdunsafe.Method `hash:"1740695150"`
+	set_display_refresh_rate             gdunsafe.Method `hash:"373806689"`
+	get_render_target_size_multiplier    gdunsafe.Method `hash:"1740695150"`
+	set_render_target_size_multiplier    gdunsafe.Method `hash:"373806689"`
+	is_foveation_supported               gdunsafe.Method `hash:"36873697"`
+	get_foveation_level                  gdunsafe.Method `hash:"3905245786"`
+	set_foveation_level                  gdunsafe.Method `hash:"1286410249"`
+	get_foveation_dynamic                gdunsafe.Method `hash:"36873697"`
+	set_foveation_dynamic                gdunsafe.Method `hash:"2586408642"`
+	get_foveation_with_subsampled_images gdunsafe.Method `hash:"36873697"`
+	set_foveation_with_subsampled_images gdunsafe.Method `hash:"2586408642"`
+	is_action_set_active                 gdunsafe.Method `hash:"3927539163"`
+	set_action_set_active                gdunsafe.Method `hash:"2678287736"`
+	get_action_sets                      gdunsafe.Method `hash:"3995934104"`
+	get_available_display_refresh_rates  gdunsafe.Method `hash:"3995934104"`
+	set_motion_range                     gdunsafe.Method `hash:"855158159"`
+	get_motion_range                     gdunsafe.Method `hash:"3955838114"`
+	get_hand_tracking_source             gdunsafe.Method `hash:"4092421202"`
+	get_hand_joint_flags                 gdunsafe.Method `hash:"720567706"`
+	get_hand_joint_rotation              gdunsafe.Method `hash:"1974618321"`
+	get_hand_joint_position              gdunsafe.Method `hash:"3529194242"`
+	get_hand_joint_radius                gdunsafe.Method `hash:"901522724"`
+	get_hand_joint_linear_velocity       gdunsafe.Method `hash:"3529194242"`
+	get_hand_joint_angular_velocity      gdunsafe.Method `hash:"3529194242"`
+	is_hand_tracking_supported           gdunsafe.Method `hash:"2240911060"`
+	is_hand_interaction_supported        gdunsafe.Method `hash:"36873697"`
+	is_eye_gaze_interaction_supported    gdunsafe.Method `hash:"2240911060"`
+	get_vrs_min_radius                   gdunsafe.Method `hash:"1740695150"`
+	set_vrs_min_radius                   gdunsafe.Method `hash:"373806689"`
+	get_vrs_strength                     gdunsafe.Method `hash:"1740695150"`
+	set_vrs_strength                     gdunsafe.Method `hash:"373806689"`
+	set_cpu_level                        gdunsafe.Method `hash:"2940842095"`
+	set_gpu_level                        gdunsafe.Method `hash:"2940842095"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("OpenXRInterface")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("OpenXRInterface")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -293,14 +296,14 @@ type class [1]gdclass.OpenXRInterface
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewOpenXRInterface(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewOpenXRInterface(obj[0])
 		return true
 	}
@@ -316,15 +319,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetOpenXRInterface(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.OpenXRInterface{gdclass.NewOpenXRInterface(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.OpenXRInterface{gdclass.NewOpenXRInterface(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -431,163 +434,192 @@ func (self Instance) SetVrsStrength(value Float.X) Instance { //gd:OpenXRInterfa
 }
 
 func (self class) GetSessionState() SessionState { //gd:OpenXRInterface.get_session_state
-	var r_ret = noescape.Call[SessionState](gd.ObjectChecked(self.AsObject()), methods.get_session_state, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[SessionState](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_session_state, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsUserPresenceSupported() bool { //gd:OpenXRInterface.is_user_presence_supported
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_user_presence_supported, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_user_presence_supported, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsUserPresent() bool { //gd:OpenXRInterface.is_user_present
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_user_present, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_user_present, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetDisplayRefreshRate() float64 { //gd:OpenXRInterface.get_display_refresh_rate
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_display_refresh_rate, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_display_refresh_rate, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDisplayRefreshRate(refresh_rate float64) { //gd:OpenXRInterface.set_display_refresh_rate
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_display_refresh_rate, 0|(gdextension.SizeFloat<<4), &struct{ refresh_rate float64 }{refresh_rate})
+	r_args := struct{ refresh_rate float64 }{refresh_rate}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_display_refresh_rate, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRenderTargetSizeMultiplier() float64 { //gd:OpenXRInterface.get_render_target_size_multiplier
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_render_target_size_multiplier, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_render_target_size_multiplier, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRenderTargetSizeMultiplier(multiplier float64) { //gd:OpenXRInterface.set_render_target_size_multiplier
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_render_target_size_multiplier, 0|(gdextension.SizeFloat<<4), &struct{ multiplier float64 }{multiplier})
+	r_args := struct{ multiplier float64 }{multiplier}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_render_target_size_multiplier, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFoveationSupported() bool { //gd:OpenXRInterface.is_foveation_supported
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_foveation_supported, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_foveation_supported, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetFoveationLevel() int64 { //gd:OpenXRInterface.get_foveation_level
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_foveation_level, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_foveation_level, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFoveationLevel(foveation_level int64) { //gd:OpenXRInterface.set_foveation_level
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_foveation_level, 0|(gdextension.SizeInt<<4), &struct{ foveation_level int64 }{foveation_level})
+	r_args := struct{ foveation_level int64 }{foveation_level}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_foveation_level, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFoveationDynamic() bool { //gd:OpenXRInterface.get_foveation_dynamic
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_foveation_dynamic, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_foveation_dynamic, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFoveationDynamic(foveation_dynamic bool) { //gd:OpenXRInterface.set_foveation_dynamic
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_foveation_dynamic, 0|(gdextension.SizeBool<<4), &struct{ foveation_dynamic bool }{foveation_dynamic})
+	r_args := struct{ foveation_dynamic bool }{foveation_dynamic}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_foveation_dynamic, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFoveationWithSubsampledImages() bool { //gd:OpenXRInterface.get_foveation_with_subsampled_images
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_foveation_with_subsampled_images, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_foveation_with_subsampled_images, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFoveationWithSubsampledImages(enabled bool) { //gd:OpenXRInterface.set_foveation_with_subsampled_images
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_foveation_with_subsampled_images, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_foveation_with_subsampled_images, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsActionSetActive(name String.Readable) bool { //gd:OpenXRInterface.is_action_set_active
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_action_set_active, gdextension.SizeBool|(gdextension.SizeString<<4), &struct{ name gdextension.String }{pointers.Get(gd.InternalString(name))})
+	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_action_set_active, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
 	return ret
 }
 func (self class) SetActionSetActive(name String.Readable, active bool) { //gd:OpenXRInterface.set_action_set_active
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_action_set_active, 0|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8), &struct {
-		name   gdextension.String
+	r_args := struct {
+		name   gdunsafe.String
 		active bool
-	}{pointers.Get(gd.InternalString(name)), active})
+	}{pointers.Get(gd.InternalString(name)), active}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_action_set_active, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) GetActionSets() Array.Any { //gd:OpenXRInterface.get_action_sets
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_action_sets, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_action_sets, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetAvailableDisplayRefreshRates() Array.Any { //gd:OpenXRInterface.get_available_display_refresh_rates
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_available_display_refresh_rates, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_available_display_refresh_rates, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetMotionRange(hand Hand, motion_range HandMotionRange) { //gd:OpenXRInterface.set_motion_range
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_motion_range, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		hand         Hand
 		motion_range HandMotionRange
-	}{hand, motion_range})
+	}{hand, motion_range}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_motion_range, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMotionRange(hand Hand) HandMotionRange { //gd:OpenXRInterface.get_motion_range
-	var r_ret = noescape.Call[HandMotionRange](gd.ObjectChecked(self.AsObject()), methods.get_motion_range, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ hand Hand }{hand})
+	r_args := struct{ hand Hand }{hand}
+	var r_ret = gdcast.To[HandMotionRange](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_motion_range, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsHandTrackingSupported() bool { //gd:OpenXRInterface.is_hand_tracking_supported
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_hand_tracking_supported, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_hand_tracking_supported, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsHandInteractionSupported() bool { //gd:OpenXRInterface.is_hand_interaction_supported
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_hand_interaction_supported, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_hand_interaction_supported, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsEyeGazeInteractionSupported() bool { //gd:OpenXRInterface.is_eye_gaze_interaction_supported
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_eye_gaze_interaction_supported, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_eye_gaze_interaction_supported, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetVrsMinRadius() float64 { //gd:OpenXRInterface.get_vrs_min_radius
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_vrs_min_radius, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_vrs_min_radius, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVrsMinRadius(radius float64) { //gd:OpenXRInterface.set_vrs_min_radius
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_vrs_min_radius, 0|(gdextension.SizeFloat<<4), &struct{ radius float64 }{radius})
+	r_args := struct{ radius float64 }{radius}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vrs_min_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVrsStrength() float64 { //gd:OpenXRInterface.get_vrs_strength
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_vrs_strength, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_vrs_strength, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVrsStrength(strength float64) { //gd:OpenXRInterface.set_vrs_strength
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_vrs_strength, 0|(gdextension.SizeFloat<<4), &struct{ strength float64 }{strength})
+	r_args := struct{ strength float64 }{strength}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vrs_strength, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetCpuLevel(level PerfSettingsLevel) { //gd:OpenXRInterface.set_cpu_level
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_cpu_level, 0|(gdextension.SizeInt<<4), &struct{ level PerfSettingsLevel }{level})
+	r_args := struct{ level PerfSettingsLevel }{level}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cpu_level, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetGpuLevel(level PerfSettingsLevel) { //gd:OpenXRInterface.set_gpu_level
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_gpu_level, 0|(gdextension.SizeInt<<4), &struct{ level PerfSettingsLevel }{level})
+	r_args := struct{ level PerfSettingsLevel }{level}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_gpu_level, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 

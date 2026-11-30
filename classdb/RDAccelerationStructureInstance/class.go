@@ -13,9 +13,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -54,7 +55,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -63,7 +66,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -96,31 +99,31 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.RDAccelerationStructureInstance
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_transform     gdextension.MethodForClass `hash:"2952846383"`
-	get_transform     gdextension.MethodForClass `hash:"3229777777"`
-	set_id            gdextension.MethodForClass `hash:"1286410249"`
-	get_id            gdextension.MethodForClass `hash:"3905245786"`
-	set_mask          gdextension.MethodForClass `hash:"1286410249"`
-	get_mask          gdextension.MethodForClass `hash:"3905245786"`
-	set_hit_sbt_range gdextension.MethodForClass `hash:"1286410249"`
-	get_hit_sbt_range gdextension.MethodForClass `hash:"3905245786"`
-	set_flags         gdextension.MethodForClass `hash:"2971840141"`
-	get_flags         gdextension.MethodForClass `hash:"2410182637"`
-	set_blas          gdextension.MethodForClass `hash:"2722037293"`
-	get_blas          gdextension.MethodForClass `hash:"2944877500"`
+	set_transform     gdunsafe.Method `hash:"2952846383"`
+	get_transform     gdunsafe.Method `hash:"3229777777"`
+	set_id            gdunsafe.Method `hash:"1286410249"`
+	get_id            gdunsafe.Method `hash:"3905245786"`
+	set_mask          gdunsafe.Method `hash:"1286410249"`
+	get_mask          gdunsafe.Method `hash:"3905245786"`
+	set_hit_sbt_range gdunsafe.Method `hash:"1286410249"`
+	get_hit_sbt_range gdunsafe.Method `hash:"3905245786"`
+	set_flags         gdunsafe.Method `hash:"2971840141"`
+	get_flags         gdunsafe.Method `hash:"2410182637"`
+	set_blas          gdunsafe.Method `hash:"2722037293"`
+	get_blas          gdunsafe.Method `hash:"2944877500"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("RDAccelerationStructureInstance")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("RDAccelerationStructureInstance")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -139,14 +142,14 @@ type class [1]gdclass.RDAccelerationStructureInstance
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewRDAccelerationStructureInstance(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewRDAccelerationStructureInstance(obj[0])
 		return true
 	}
@@ -162,15 +165,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetRDAccelerationStructureInstance(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.RDAccelerationStructureInstance{gdclass.NewRDAccelerationStructureInstance(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.RDAccelerationStructureInstance{gdclass.NewRDAccelerationStructureInstance(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -256,63 +259,75 @@ func (self Instance) SetBlas(value RID.Any) Instance { //gd:RDAccelerationStruct
 }
 
 func (self class) SetTransform(p_member Transform3D.BasisOrigin) { //gd:RDAccelerationStructureInstance.set_transform
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_transform, 0|(gdextension.SizeTransform3D<<4), &struct{ p_member Transform3D.BasisOrigin }{gd.Transposed(p_member)})
+	r_args := struct{ p_member Transform3D.BasisOrigin }{gd.Transposed(p_member)}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_transform, gdunsafe.Shape(0|(gdunsafe.ShapeTransform3D<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTransform() Transform3D.BasisOrigin { //gd:RDAccelerationStructureInstance.get_transform
-	var r_ret = noescape.Call[Transform3D.BasisOrigin](gd.ObjectChecked(self.AsObject()), methods.get_transform, gdextension.SizeTransform3D, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Transform3D.BasisOrigin](methods.get_transform, gdunsafe.Shape(gdunsafe.ShapeTransform3D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
 	return ret
 }
 func (self class) SetId(p_member int64) { //gd:RDAccelerationStructureInstance.set_id
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_id, 0|(gdextension.SizeInt<<4), &struct{ p_member int64 }{p_member})
+	r_args := struct{ p_member int64 }{p_member}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_id, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetId() int64 { //gd:RDAccelerationStructureInstance.get_id
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_id, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_id, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMask(p_member int64) { //gd:RDAccelerationStructureInstance.set_mask
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_mask, 0|(gdextension.SizeInt<<4), &struct{ p_member int64 }{p_member})
+	r_args := struct{ p_member int64 }{p_member}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMask() int64 { //gd:RDAccelerationStructureInstance.get_mask
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_mask, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_mask, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHitSbtRange(p_member int64) { //gd:RDAccelerationStructureInstance.set_hit_sbt_range
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_hit_sbt_range, 0|(gdextension.SizeInt<<4), &struct{ p_member int64 }{p_member})
+	r_args := struct{ p_member int64 }{p_member}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_hit_sbt_range, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHitSbtRange() int64 { //gd:RDAccelerationStructureInstance.get_hit_sbt_range
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_hit_sbt_range, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_hit_sbt_range, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFlags(p_member Rendering.AccelerationStructureInstanceFlagBits) { //gd:RDAccelerationStructureInstance.set_flags
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_flags, 0|(gdextension.SizeInt<<4), &struct {
+	r_args := struct {
 		p_member Rendering.AccelerationStructureInstanceFlagBits
-	}{p_member})
+	}{p_member}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFlags() Rendering.AccelerationStructureInstanceFlagBits { //gd:RDAccelerationStructureInstance.get_flags
-	var r_ret = noescape.Call[Rendering.AccelerationStructureInstanceFlagBits](gd.ObjectChecked(self.AsObject()), methods.get_flags, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.AccelerationStructureInstanceFlagBits](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_flags, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBlas(p_member RID.Any) { //gd:RDAccelerationStructureInstance.set_blas
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_blas, 0|(gdextension.SizeRID<<4), &struct{ p_member RID.Any }{p_member})
+	r_args := struct{ p_member RID.Any }{p_member}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_blas, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBlas() RID.Any { //gd:RDAccelerationStructureInstance.get_blas
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_blas, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.get_blas, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -6,11 +6,9 @@ import (
 	"fmt"
 	"reflect"
 	"time"
-	"unsafe"
 
-	"graphics.gd/internal/gdextension"
+	gdunsafe "graphics.gd"
 	"graphics.gd/internal/gdreference"
-	"graphics.gd/internal/noescape"
 	"graphics.gd/internal/pointers"
 	VariantPkg "graphics.gd/variant"
 	ArrayType "graphics.gd/variant/Array"
@@ -40,7 +38,7 @@ func CutVariant(v any, cut bool) Variant {
 	if v == nil {
 		return Variant{}
 	}
-	var ret gdextension.Variant
+	var ret gdunsafe.Variant
 	if enum, ok := v.(Enum.Any); ok {
 		v = enum.Int()
 	}
@@ -48,14 +46,11 @@ func CutVariant(v any, cut bool) Variant {
 	value := reflect.ValueOf(v)
 	switch rtype.Kind() {
 	case reflect.Bool:
-		var arg = value.Bool()
-		((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeBool, gdextension.SizeBool, unsafe.Pointer(&arg))
+		ret = gdunsafe.NewVariant(value.Bool())
 	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
-		var arg = Int(value.Int())
-		((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeInt, gdextension.SizeInt, unsafe.Pointer(&arg))
+		ret = gdunsafe.NewVariant(Int(value.Int()))
 	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32:
-		var arg = Int(value.Uint())
-		((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeInt, gdextension.SizeInt, unsafe.Pointer(&arg))
+		ret = gdunsafe.NewVariant(Int(value.Uint()))
 	case reflect.Uint64:
 		if instance := value.MethodByName("Instance"); instance.IsValid() && instance.Type().NumOut() == 2 && instance.Type().NumIn() == 0 {
 			result := instance.Call(nil)
@@ -63,41 +58,39 @@ func CutVariant(v any, cut bool) Variant {
 				return Variant{}
 			}
 			obj := result[0].Interface().(IsClass).AsObject()
-			if gdreference.GetObject(gdreference.Object(obj[0])) == 0 {
+			if gdreference.GetObject(gdreference.Object(obj[0])) == (gdunsafe.Object{}) {
 				return Variant{}
 			}
 			var arg = gdreference.CutObject(gdreference.Object(obj[0]), cut)
 			if cut {
 				ExtensionInstanceGoOnly(arg, false)
 			}
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeObject, gdextension.SizeObject, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(arg)
 		} else {
-			var arg = RID(value.Uint())
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeRID, gdextension.SizeRID, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(RID(value.Uint()))
 		}
 	case reflect.Float32, reflect.Float64:
-		var arg = Float(value.Float())
-		((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeFloat, gdextension.SizeFloat, unsafe.Pointer(&arg))
+		ret = gdunsafe.NewVariant(Float(value.Float()))
 	case reflect.Complex64, reflect.Complex128:
 		var arg = Vector2{
 			X: FloatType.X(real(value.Complex())),
 			Y: FloatType.X(imag(value.Complex())),
 		}
-		((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeVector2, gdextension.SizeVector2, unsafe.Pointer(&arg))
+		ret = gdunsafe.NewVariant(arg)
 	case reflect.Pointer:
 		if value.IsNil() {
 			return Variant{}
 		}
 		if rtype.Implements(reflect.TypeFor[[0]IsClass]().Elem()) {
 			obj := value.Interface().(IsClass).AsObject()
-			if gdreference.GetObject(obj[0]) == 0 {
+			if gdreference.GetObject(obj[0]) == (gdunsafe.Object{}) {
 				return Variant{}
 			}
 			var arg = gdreference.GetObject(obj[0])
 			if cut {
 				ExtensionInstanceGoOnly(arg, false)
 			}
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeObject, gdextension.SizeObject, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(arg)
 		} else {
 			return NewVariant(value.Elem().Interface())
 		}
@@ -109,150 +102,111 @@ func CutVariant(v any, cut bool) Variant {
 		if rtype.Implements(reflect.TypeFor[ObjectAny]()) {
 			anyobj, _ := reflect.TypeAssert[ObjectAny](value)
 			obj := anyobj.AsObject()
-			if gdreference.GetObject(obj[0]) == 0 {
+			if gdreference.GetObject(obj[0]) == (gdunsafe.Object{}) {
 				return Variant{}
 			}
 			var arg = gdreference.CutObject(obj[0], cut)
 			if cut {
 				ExtensionInstanceGoOnly(arg, false)
 			}
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeObject, gdextension.SizeObject, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(arg)
 		} else {
-			var arg = pointers.Cut(newArray(value), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeArray, gdextension.SizeArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(newArray(value), cut))
 		}
 	case reflect.Slice:
 		switch value := value.Interface().(type) {
 		case []byte:
-			var arg = pointers.Cut(NewPackedByteSlice(value), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedByteArray, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(NewPackedByteSlice(value), cut))
 		case []int32:
-			var arg = pointers.Cut(NewPackedInt32Slice(value), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedInt32Array, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(NewPackedInt32Slice(value), cut))
 		case []int64:
-			var arg = pointers.Cut(NewPackedInt64Slice(value), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedInt64Array, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(NewPackedInt64Slice(value), cut))
 		case []float32:
-			var arg = pointers.Cut(NewPackedFloat32Slice(value), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedFloat32Array, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(NewPackedFloat32Slice(value), cut))
 		case []float64:
-			var arg = pointers.Cut(NewPackedFloat64Slice(value), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedFloat64Array, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(NewPackedFloat64Slice(value), cut))
 		case []string:
-			var arg = pointers.Cut(NewPackedStringSlice(value), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedStringArray, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(NewPackedStringSlice(value), cut))
 		case []StringType.Unicode:
-			var arg = pointers.Cut(NewPackedReadableStringSlice(value), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedStringArray, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(NewPackedReadableStringSlice(value), cut))
 		case []Vector2:
-			var arg = pointers.Cut(NewPackedVector2Slice(value), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedVector2Array, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(NewPackedVector2Slice(value), cut))
 		case []Vector3:
-			var arg = pointers.Cut(NewPackedVector3Slice(value), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedVector3Array, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(NewPackedVector3Slice(value), cut))
 		case []Color:
-			var arg = pointers.Cut(NewPackedColorSlice(value), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedColorArray, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(NewPackedColorSlice(value), cut))
 		case []Vector4:
-			var arg = pointers.Cut(NewPackedVector4Slice(value), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedVector4Array, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(NewPackedVector4Slice(value), cut))
 		default:
-			var arg = pointers.Cut(newArray(reflect.ValueOf(value)), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeArray, gdextension.SizeArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(newArray(reflect.ValueOf(value)), cut))
 		}
 	case reflect.Func:
 		if value.IsNil() {
 			return Variant{}
 		}
-		var arg = gdextension.Callable(pointers.Get(NewCallable(value)))
-		((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeCallable, gdextension.SizeCallable, unsafe.Pointer(&arg))
+		ret = gdunsafe.NewVariant(pointers.Get(NewCallable(value)))
 	case reflect.Map:
 		if value.IsNil() {
 			return Variant{}
 		}
-		var arg = pointers.Cut(newDictionary(value), cut)
-		((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeDictionary, gdextension.SizeDictionary, unsafe.Pointer(&arg))
+		ret = gdunsafe.NewVariant(pointers.Cut(newDictionary(value), cut))
 	case reflect.String:
 		switch rtype {
 		case reflect.TypeFor[Path.ToNode]():
 			var s = NewString(value.String()).NodePath()
-			var arg = pointers.Cut(s, true)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeNodePath, gdextension.SizeNodePath, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(s, true))
 		case reflect.TypeFor[StringType.Name]():
 			var s = NewStringName(value.String())
-			var arg = pointers.Cut(s, true)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeStringName, gdextension.SizeStringName, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(s, true))
 		case reflect.TypeFor[StringType.Unicode]():
 			var s = NewString(value.String())
-			var arg = pointers.Cut(s, true)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeString, gdextension.SizeString, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(s, true))
 		default:
 			var s = NewString(value.String())
-			var arg = pointers.Cut(s, cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeString, gdextension.SizeString, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(s, cut))
 		}
 	case reflect.Struct:
 		switch val := v.(type) {
 		case PackedType.Bytes:
-			var arg = pointers.Cut(InternalPacked[PackedByteArray, byte](PackedType.Array[byte](val.Array)), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedByteArray, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalPacked[PackedByteArray, byte](PackedType.Array[byte](val.Array)), cut))
 		case PackedType.Array[byte]:
-			var arg = pointers.Cut(InternalPacked[PackedByteArray, byte](val), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedByteArray, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalPacked[PackedByteArray, byte](val), cut))
 		case PackedType.Array[int32]:
-			var arg = pointers.Cut(InternalPacked[PackedInt32Array, int32](val), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedInt32Array, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalPacked[PackedInt32Array, int32](val), cut))
 		case PackedType.Array[int64]:
-			var arg = pointers.Cut(InternalPacked[PackedInt64Array, int64](val), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedInt64Array, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalPacked[PackedInt64Array, int64](val), cut))
 		case PackedType.Array[float32]:
-			var arg = pointers.Cut(InternalPacked[PackedFloat32Array, float32](val), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedFloat32Array, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalPacked[PackedFloat32Array, float32](val), cut))
 		case PackedType.Array[float64]:
-			var arg = pointers.Cut(InternalPacked[PackedFloat64Array, float64](val), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedFloat64Array, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalPacked[PackedFloat64Array, float64](val), cut))
 		case PackedType.Strings:
-			var arg = pointers.Cut(InternalPackedStrings(val), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedStringArray, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalPackedStrings(val), cut))
 		case PackedType.Array[Vector2]:
-			var arg = pointers.Cut(InternalPacked[PackedVector2Array, Vector2](val), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedVector2Array, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalPacked[PackedVector2Array, Vector2](val), cut))
 		case PackedType.Array[Vector3]:
-			var arg = pointers.Cut(InternalPacked[PackedVector3Array, Vector3](val), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedVector3Array, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalPacked[PackedVector3Array, Vector3](val), cut))
 		case PackedType.Array[Color]:
-			var arg = pointers.Cut(InternalPacked[PackedColorArray, Color](val), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedColorArray, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalPacked[PackedColorArray, Color](val), cut))
 		case PackedType.Array[Vector4]:
-			var arg = pointers.Cut(InternalPacked[PackedVector4Array, Vector4](val), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedVector4Array, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalPacked[PackedVector4Array, Vector4](val), cut))
 		case ArrayType.Any:
-			var arg = pointers.Cut(InternalArray(val), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeArray, gdextension.SizeArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalArray(val), cut))
 		case ArrayType.Interface:
-			var arg = pointers.Cut(InternalArray(val.Any()), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeArray, gdextension.SizeArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalArray(val.Any()), cut))
 		case DictionaryType.Any:
-			var arg = pointers.Cut(InternalDictionary(val), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeDictionary, gdextension.SizeDictionary, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalDictionary(val), cut))
 		case DictionaryType.Interface:
-			var arg = pointers.Cut(InternalDictionary(val.Any()), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeDictionary, gdextension.SizeDictionary, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalDictionary(val.Any()), cut))
 		case StringType.Unicode:
-			var arg = pointers.Cut(InternalString(val), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeString, gdextension.SizeString, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalString(val), cut))
 		case Path.ToNode:
-			var arg = pointers.Cut(InternalNodePath(val), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeNodePath, gdextension.SizeNodePath, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalNodePath(val), cut))
 		case StringType.Name:
-			var arg = pointers.Cut(InternalStringName(val), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeStringName, gdextension.SizeStringName, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalStringName(val), cut))
 		case CallableType.Function:
-			var arg = gdextension.Callable(pointers.Cut(InternalCallable(val), cut))
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeCallable, gdextension.SizeCallable, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalCallable(val), cut))
 		case SignalType.Any:
-			var arg = gdextension.Signal(pointers.Cut(InternalSignal(val), cut))
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeSignal, gdextension.SizeSignal, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(InternalSignal(val), cut))
 		case Variant:
 			return val
 		case VariantPkg.Any:
@@ -262,173 +216,136 @@ func CutVariant(v any, cut bool) Variant {
 			// caused wasm memory corruption when the same handle was still live.
 			return CutVariant(val.Interface(), cut)
 		case Vector2:
-			var arg = val
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeVector2, gdextension.SizeVector2, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case Vector2i:
-			var arg = val
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeVector2i, gdextension.SizeVector2i, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case Rect2:
-			var arg = val
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeRect2, gdextension.SizeRect2, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case Rect2i:
-			var arg = val
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeRect2i, gdextension.SizeRect2i, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case Vector3:
-			var arg = val
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeVector3, gdextension.SizeVector3, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case Euler.Radians:
-			var arg = val
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeVector3, gdextension.SizeVector3, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(Vector3{X: FloatType.X(val.X), Y: FloatType.X(val.Y), Z: FloatType.X(val.Z)})
 		case Euler.Degrees:
-			var arg = val
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeVector3, gdextension.SizeVector3, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(Vector3{X: FloatType.X(val.X), Y: FloatType.X(val.Y), Z: FloatType.X(val.Z)})
 		case Vector3i:
-			var arg = val
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeVector3i, gdextension.SizeVector3i, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case Transform2D:
-			var arg = val
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeTransform2D, gdextension.SizeTransform2D, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case Vector4:
-			var arg = val
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeVector4, gdextension.SizeVector4, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case Vector4i:
-			var arg = val
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeVector4i, gdextension.SizeVector4i, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case Plane:
-			var arg = val
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePlane, gdextension.SizePlane, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case Quaternion:
-			var arg = val
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeQuaternion, gdextension.SizeQuaternion, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case AABB:
-			var arg = val
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeAABB, gdextension.SizeAABB, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case Basis:
-			var arg = BasisType.Transposed(val)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeBasis, gdextension.SizeBasis, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(BasisType.Transposed(val))
 		case Transform3D:
-			var arg = Transposed(val)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeTransform3D, gdextension.SizeTransform3D, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(Transposed(val))
 		case Projection:
-			var arg = val
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeProjection, gdextension.SizeProjection, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case Color:
-			var arg = val
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeColor, gdextension.SizeColor, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val)
 		case String:
-			var arg = pointers.Cut(val, cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeString, gdextension.SizeString, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case StringName:
-			var arg = pointers.Cut(val, cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeStringName, gdextension.SizeStringName, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case NodePath:
-			var arg = pointers.Cut(val, cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeNodePath, gdextension.SizeNodePath, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case gdreference.Object:
 			var arg = gdreference.CutObject(val, cut)
 			if cut {
 				ExtensionInstanceGoOnly(arg, false)
 			}
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeObject, gdextension.SizeObject, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(arg)
 		case Callable:
-			if pointers.Get(val) == ([2]uint64{}) {
+			if pointers.Get(val) == (gdunsafe.Callable{}) {
 				return Variant{}
 			}
-			var arg = gdextension.Callable(pointers.Cut(val, cut))
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeCallable, gdextension.SizeCallable, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case Signal:
-			if pointers.Get(val) == ([2]uint64{}) {
+			if pointers.Get(val) == (gdunsafe.Signal{}) {
 				return Variant{}
 			}
-			var arg = gdextension.Signal(pointers.Cut(val, cut))
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeSignal, gdextension.SizeSignal, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case Dictionary:
-			if pointers.Get(val) == (gdextension.Dictionary{}) {
+			if pointers.Get(val) == (gdunsafe.Dictionary{}) {
 				return Variant{}
 			}
-			var arg = pointers.Cut(val, cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeDictionary, gdextension.SizeDictionary, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case Array:
-			if pointers.Get(val) == (gdextension.Array{}) {
+			if pointers.Get(val) == (gdunsafe.Array{}) {
 				return Variant{}
 			}
-			var arg = pointers.Cut(val, cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeArray, gdextension.SizeArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case PackedByteArray:
-			if pointers.Get(val) == (PackedPointers{}) {
+			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
-			var arg = pointers.Cut(val, cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedByteArray, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case PackedInt32Array:
-			if pointers.Get(val) == (PackedPointers{}) {
+			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
-			var arg = pointers.Cut(val, cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedInt32Array, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case PackedInt64Array:
-			if pointers.Get(val) == (PackedPointers{}) {
+			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
-			var arg = pointers.Cut(val, cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedInt64Array, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case PackedFloat32Array:
-			if pointers.Get(val) == (PackedPointers{}) {
+			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
-			var arg = pointers.Cut(val, cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedFloat32Array, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case PackedFloat64Array:
-			if pointers.Get(val) == (PackedPointers{}) {
+			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
-			var arg = pointers.Cut(val, cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedFloat64Array, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case PackedStringArray:
-			if pointers.Get(val) == (PackedPointers{}) {
+			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
-			var arg = pointers.Cut(val, cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedStringArray, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case PackedVector2Array:
-			if pointers.Get(val) == (PackedPointers{}) {
+			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
-			var arg = pointers.Cut(val, cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedVector2Array, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case PackedVector3Array:
-			if pointers.Get(val) == (PackedPointers{}) {
+			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
-			var arg = pointers.Cut(val, cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedVector3Array, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case PackedVector4Array:
-			if pointers.Get(val) == (PackedPointers{}) {
+			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
-			var arg = pointers.Cut(val, cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedVector4Array, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case PackedColorArray:
-			if pointers.Get(val) == (PackedPointers{}) {
+			if isZero(pointers.Get(val)) {
 				return Variant{}
 			}
-			var arg = pointers.Cut(val, cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypePackedColorArray, gdextension.SizePackedArray, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(val, cut))
 		case time.Time:
-			var arg = val.UnixNano()
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeInt, gdextension.SizeInt, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(val.UnixNano())
 		default:
-			var arg = pointers.Cut(newDictionary(value), cut)
-			((*noescape.Variant)(&ret)).LoadNative(gdextension.TypeDictionary, gdextension.SizeDictionary, unsafe.Pointer(&arg))
+			ret = gdunsafe.NewVariant(pointers.Cut(newDictionary(value), cut))
 		}
 
 	default:
 		panic("gd.Variant: unsupported type " + reflect.TypeOf(v).String())
 	}
 	if cut {
-		return pointers.Let[Variant]([3]uint64(ret))
+		return pointers.Let[Variant](ret)
 	} else {
-		return pointers.New[Variant]([3]uint64(ret))
+		return pointers.New[Variant](ret)
 	}
 }
 
@@ -460,7 +377,7 @@ func newArray(val reflect.Value) Array {
 		panic("gd.Variant: unsupported array element type " + val.Type().Elem().String())
 	}
 	var array = NewArray()
-	gdextension.Host.Builtin.Types.SetupArray(pointers.Get(array), vtype, gdextension.StringName{}, [3]uint64{})
+	pointers.Get(array).SetType(gdunsafe.TypeFrom(VariantPkg.Type(vtype)))
 	array.Resize(Int(val.Len()))
 	for i := 0; i < val.Len(); i++ {
 		array.SetIndex(Int(i), NewVariant(val.Index(i).Interface()))
@@ -472,104 +389,104 @@ func newArray(val reflect.Value) Array {
 // (as defined) in the gd package.
 func (variant Variant) Interface() any {
 	switch vtype := variant.Type(); vtype {
-	case gdextension.TypeNil:
+	case VariantPkg.TypeNil:
 		return nil
-	case gdextension.TypeBool:
-		return variantAsValueType[bool](variant, vtype)
-	case gdextension.TypeInt:
-		return variantAsValueType[Int](variant, vtype)
-	case gdextension.TypeFloat:
-		return variantAsValueType[Float](variant, vtype)
-	case gdextension.TypeString:
-		s := variantAsPointerType[String](variant, vtype)
+	case VariantPkg.TypeBool:
+		return variantAsValueType[bool](variant)
+	case VariantPkg.TypeInt:
+		return variantAsValueType[Int](variant)
+	case VariantPkg.TypeFloat:
+		return variantAsValueType[Float](variant)
+	case VariantPkg.TypeString:
+		s := variantAsPointerType[String](variant)
 		return StringType.Via(WrapString(s))
-	case gdextension.TypeVector2:
-		return variantAsValueType[Vector2](variant, vtype)
-	case gdextension.TypeVector2i:
-		return variantAsValueType[Vector2i](variant, vtype)
-	case gdextension.TypeRect2:
-		return variantAsValueType[Rect2](variant, vtype)
-	case gdextension.TypeRect2i:
-		return variantAsValueType[Rect2i](variant, vtype)
-	case gdextension.TypeVector3:
-		return variantAsValueType[Vector3](variant, vtype)
-	case gdextension.TypeVector3i:
-		return variantAsValueType[Vector3i](variant, vtype)
-	case gdextension.TypeTransform2D:
-		return variantAsValueType[Transform2D](variant, vtype)
-	case gdextension.TypeVector4:
-		return variantAsValueType[Vector4](variant, vtype)
-	case gdextension.TypeVector4i:
-		return variantAsValueType[Vector4i](variant, vtype)
-	case gdextension.TypePlane:
-		return variantAsValueType[Plane](variant, vtype)
-	case gdextension.TypeQuaternion:
-		return variantAsValueType[Quaternion](variant, vtype)
-	case gdextension.TypeAABB:
-		return variantAsValueType[AABB](variant, vtype)
-	case gdextension.TypeBasis:
-		return BasisType.Transposed(variantAsValueType[Basis](variant, vtype))
-	case gdextension.TypeTransform3D:
-		return Transposed(variantAsValueType[Transform3D](variant, vtype))
-	case gdextension.TypeProjection:
-		return variantAsValueType[Projection](variant, vtype)
-	case gdextension.TypeColor:
-		return variantAsValueType[Color](variant, vtype)
-	case gdextension.TypeStringName:
-		s := variantAsPointerType[StringName](variant, vtype)
+	case VariantPkg.TypeVector2:
+		return variantAsValueType[Vector2](variant)
+	case VariantPkg.TypeVector2i:
+		return variantAsValueType[Vector2i](variant)
+	case VariantPkg.TypeRect2:
+		return variantAsValueType[Rect2](variant)
+	case VariantPkg.TypeRect2i:
+		return variantAsValueType[Rect2i](variant)
+	case VariantPkg.TypeVector3:
+		return variantAsValueType[Vector3](variant)
+	case VariantPkg.TypeVector3i:
+		return variantAsValueType[Vector3i](variant)
+	case VariantPkg.TypeTransform2D:
+		return variantAsValueType[Transform2D](variant)
+	case VariantPkg.TypeVector4:
+		return variantAsValueType[Vector4](variant)
+	case VariantPkg.TypeVector4i:
+		return variantAsValueType[Vector4i](variant)
+	case VariantPkg.TypePlane:
+		return variantAsValueType[Plane](variant)
+	case VariantPkg.TypeQuaternion:
+		return variantAsValueType[Quaternion](variant)
+	case VariantPkg.TypeAABB:
+		return variantAsValueType[AABB](variant)
+	case VariantPkg.TypeBasis:
+		return BasisType.Transposed(variantAsValueType[Basis](variant))
+	case VariantPkg.TypeTransform3D:
+		return Transposed(variantAsValueType[Transform3D](variant))
+	case VariantPkg.TypeProjection:
+		return variantAsValueType[Projection](variant)
+	case VariantPkg.TypeColor:
+		return variantAsValueType[Color](variant)
+	case VariantPkg.TypeStringName:
+		s := variantAsPointerType[StringName](variant)
 		return StringType.Name(StringType.Via(WrapStringName(s)))
-	case gdextension.TypeNodePath:
-		s := variantAsPointerType[NodePath](variant, vtype)
+	case VariantPkg.TypeNodePath:
+		s := variantAsPointerType[NodePath](variant)
 		return Path.ToNode(StringType.Via(WrapNodePath(s)))
-	case gdextension.TypeRID:
-		return variantAsValueType[RID](variant, vtype)
-	case gdextension.TypeObject:
+	case VariantPkg.TypeRID:
+		return variantAsValueType[RID](variant)
+	case VariantPkg.TypeObject:
 		var obj = VariantAsObject(variant)
 		if gdreference.BadObject(obj) {
 			return nil
 		}
 		return ObjectAs(ObjectGetClass(obj).String(), obj)
-	case gdextension.TypeCallable:
-		callable := variantAsPointerType[Callable](variant, vtype)
+	case VariantPkg.TypeCallable:
+		callable := variantAsPointerType[Callable](variant)
 		return CallableType.Through(WrapCallable(callable))
-	case gdextension.TypeSignal:
-		signal := variantAsPointerType[Signal](variant, vtype)
+	case VariantPkg.TypeSignal:
+		signal := variantAsPointerType[Signal](variant)
 		return SignalType.Via(WrapSignal(signal))
-	case gdextension.TypeDictionary:
-		dict := variantAsPointerType[Dictionary](variant, vtype)
+	case VariantPkg.TypeDictionary:
+		dict := variantAsPointerType[Dictionary](variant)
 		return DictionaryType.Through(WrapDictionary[VariantPkg.Any, VariantPkg.Any](dict))
-	case gdextension.TypeArray:
-		array := variantAsPointerType[Array](variant, vtype)
+	case VariantPkg.TypeArray:
+		array := variantAsPointerType[Array](variant)
 		return ArrayType.Through(WrapArray[VariantPkg.Any](array))
-	case gdextension.TypePackedByteArray:
-		array := variantAsPointerType[PackedByteArray](variant, vtype)
+	case VariantPkg.TypePackedByteArray:
+		array := variantAsPointerType[PackedByteArray](variant)
 		return PackedType.Bytes{Array: PackedType.Array[byte](ArrayType.Through(WrapPacked[PackedByteArray, byte](array)))}
-	case gdextension.TypePackedInt32Array:
-		array := variantAsPointerType[PackedInt32Array](variant, vtype)
+	case VariantPkg.TypePackedInt32Array:
+		array := variantAsPointerType[PackedInt32Array](variant)
 		return PackedType.Array[int32](ArrayType.Through(WrapPacked[PackedInt32Array, int32](array)))
-	case gdextension.TypePackedInt64Array:
-		array := variantAsPointerType[PackedInt64Array](variant, vtype)
+	case VariantPkg.TypePackedInt64Array:
+		array := variantAsPointerType[PackedInt64Array](variant)
 		return PackedType.Array[int64](ArrayType.Through(WrapPacked[PackedInt64Array, int64](array)))
-	case gdextension.TypePackedFloat32Array:
-		array := variantAsPointerType[PackedFloat32Array](variant, vtype)
+	case VariantPkg.TypePackedFloat32Array:
+		array := variantAsPointerType[PackedFloat32Array](variant)
 		return PackedType.Array[float32](ArrayType.Through(WrapPacked[PackedFloat32Array, float32](array)))
-	case gdextension.TypePackedFloat64Array:
-		array := variantAsPointerType[PackedFloat64Array](variant, vtype)
+	case VariantPkg.TypePackedFloat64Array:
+		array := variantAsPointerType[PackedFloat64Array](variant)
 		return PackedType.Array[float64](ArrayType.Through(WrapPacked[PackedFloat64Array, float64](array)))
-	case gdextension.TypePackedStringArray:
-		array := variantAsPointerType[PackedStringArray](variant, vtype)
+	case VariantPkg.TypePackedStringArray:
+		array := variantAsPointerType[PackedStringArray](variant)
 		return PackedType.Strings(ArrayType.Through(WrapPackedStrings(array)))
-	case gdextension.TypePackedVector2Array:
-		array := variantAsPointerType[PackedVector2Array](variant, vtype)
+	case VariantPkg.TypePackedVector2Array:
+		array := variantAsPointerType[PackedVector2Array](variant)
 		return PackedType.Array[Vector2](ArrayType.Through(WrapPacked[PackedVector2Array, Vector2](array)))
-	case gdextension.TypePackedVector3Array:
-		array := variantAsPointerType[PackedVector3Array](variant, vtype)
+	case VariantPkg.TypePackedVector3Array:
+		array := variantAsPointerType[PackedVector3Array](variant)
 		return PackedType.Array[Vector3](ArrayType.Through(WrapPacked[PackedVector3Array, Vector3](array)))
-	case gdextension.TypePackedVector4Array:
-		array := variantAsPointerType[PackedVector4Array](variant, vtype)
+	case VariantPkg.TypePackedVector4Array:
+		array := variantAsPointerType[PackedVector4Array](variant)
 		return PackedType.Array[Vector4](ArrayType.Through(WrapPacked[PackedVector4Array, Vector4](array)))
-	case gdextension.TypePackedColorArray:
-		array := variantAsPointerType[PackedColorArray](variant, vtype)
+	case VariantPkg.TypePackedColorArray:
+		array := variantAsPointerType[PackedColorArray](variant)
 		return PackedType.Array[Color](ArrayType.Through(WrapPacked[PackedColorArray, Color](array)))
 	default:
 		panic("gd.Variant.Interface: invalid variant type " + fmt.Sprint(uint32(vtype)))
@@ -584,18 +501,18 @@ func (variant Variant) Interface() any {
 // specific convenience representation are returned as their [Interface] value.
 func (variant Variant) ConvenientInterface() any {
 	switch vtype := variant.Type(); vtype {
-	case gdextension.TypeNil:
+	case VariantPkg.TypeNil:
 		return nil
-	case gdextension.TypeInt:
-		return int(variantAsValueType[Int](variant, vtype))
-	case gdextension.TypeString:
-		return variantAsPointerType[String](variant, vtype).String()
-	case gdextension.TypeStringName:
-		return variantAsPointerType[StringName](variant, vtype).String()
-	case gdextension.TypeNodePath:
-		return variantAsPointerType[NodePath](variant, vtype).String()
-	case gdextension.TypeDictionary:
-		dictionary := variantAsPointerType[Dictionary](variant, vtype)
+	case VariantPkg.TypeInt:
+		return int(variantAsValueType[Int](variant))
+	case VariantPkg.TypeString:
+		return variantAsPointerType[String](variant).String()
+	case VariantPkg.TypeStringName:
+		return variantAsPointerType[StringName](variant).String()
+	case VariantPkg.TypeNodePath:
+		return variantAsPointerType[NodePath](variant).String()
+	case VariantPkg.TypeDictionary:
+		dictionary := variantAsPointerType[Dictionary](variant)
 		// Array.Get / Dictionaries.Get return shallow variant headers (memcpy of
 		// the engine's in-place element, no refcount bump — see gd_array_get).
 		// Convert through Raw so we never Free a shallow header and never call
@@ -604,75 +521,75 @@ func (variant Variant) ConvenientInterface() any {
 		n := int(keys.Size())
 		converted := make(map[any]any, n)
 		for i := 0; i < n; i++ {
-			var keyRaw [3]uint64
-			gdextension.Host.Array.Get(pointers.Get(keys), i, gdextension.CallReturns[gdextension.Variant](&keyRaw[0]))
+			keyRaw := pointers.Get(keys).Index(i)
 			key := pointers.Raw[Variant](keyRaw)
 			index := key.ConvenientInterface()
 			if index != nil && !reflect.TypeOf(index).Comparable() {
 				index = key.Interface()
 			}
-			var valRaw [3]uint64
-			gdextension.Host.Dictionaries.Get(pointers.Get(dictionary), pointers.Get(key), gdextension.CallReturns[gdextension.Variant](&valRaw))
+			valRaw, _ := pointers.Get(dictionary).Lookup(keyRaw)
 			converted[index] = pointers.Raw[Variant](valRaw).ConvenientInterface()
+			valRaw.Free()
+			keyRaw.Free()
 		}
 		return converted
-	case gdextension.TypeArray:
-		array := variantAsPointerType[Array](variant, vtype)
+	case VariantPkg.TypeArray:
+		array := variantAsPointerType[Array](variant)
 		n := int(array.Size())
 		converted := make([]any, n)
 		for i := 0; i < n; i++ {
-			var raw [3]uint64
-			gdextension.Host.Array.Get(pointers.Get(array), i, gdextension.CallReturns[gdextension.Variant](&raw[0]))
+			raw := pointers.Get(array).Index(i)
 			converted[i] = pointers.Raw[Variant](raw).ConvenientInterface()
+			raw.Free()
 		}
 		return converted
-	case gdextension.TypePackedByteArray:
-		tmp := variantAsPointerType[PackedByteArray](variant, vtype)
+	case VariantPkg.TypePackedByteArray:
+		tmp := variantAsPointerType[PackedByteArray](variant)
 		out := tmp.Bytes()
 		tmp.Free()
 		return out
-	case gdextension.TypePackedInt32Array:
-		tmp := variantAsPointerType[PackedInt32Array](variant, vtype)
+	case VariantPkg.TypePackedInt32Array:
+		tmp := variantAsPointerType[PackedInt32Array](variant)
 		out := append([]int32(nil), tmp.AsSlice()...)
 		tmp.Free()
 		return out
-	case gdextension.TypePackedInt64Array:
-		tmp := variantAsPointerType[PackedInt64Array](variant, vtype)
+	case VariantPkg.TypePackedInt64Array:
+		tmp := variantAsPointerType[PackedInt64Array](variant)
 		out := append([]int64(nil), tmp.AsSlice()...)
 		tmp.Free()
 		return out
-	case gdextension.TypePackedFloat32Array:
-		tmp := variantAsPointerType[PackedFloat32Array](variant, vtype)
+	case VariantPkg.TypePackedFloat32Array:
+		tmp := variantAsPointerType[PackedFloat32Array](variant)
 		out := append([]float32(nil), tmp.AsSlice()...)
 		tmp.Free()
 		return out
-	case gdextension.TypePackedFloat64Array:
-		tmp := variantAsPointerType[PackedFloat64Array](variant, vtype)
+	case VariantPkg.TypePackedFloat64Array:
+		tmp := variantAsPointerType[PackedFloat64Array](variant)
 		out := append([]float64(nil), tmp.AsSlice()...)
 		tmp.Free()
 		return out
-	case gdextension.TypePackedStringArray:
-		tmp := variantAsPointerType[PackedStringArray](variant, vtype)
+	case VariantPkg.TypePackedStringArray:
+		tmp := variantAsPointerType[PackedStringArray](variant)
 		out := tmp.Strings()
 		tmp.Free()
 		return out
-	case gdextension.TypePackedVector2Array:
-		tmp := variantAsPointerType[PackedVector2Array](variant, vtype)
+	case VariantPkg.TypePackedVector2Array:
+		tmp := variantAsPointerType[PackedVector2Array](variant)
 		out := append([]Vector2(nil), tmp.AsSlice()...)
 		tmp.Free()
 		return out
-	case gdextension.TypePackedVector3Array:
-		tmp := variantAsPointerType[PackedVector3Array](variant, vtype)
+	case VariantPkg.TypePackedVector3Array:
+		tmp := variantAsPointerType[PackedVector3Array](variant)
 		out := append([]Vector3(nil), tmp.AsSlice()...)
 		tmp.Free()
 		return out
-	case gdextension.TypePackedVector4Array:
-		tmp := variantAsPointerType[PackedVector4Array](variant, vtype)
+	case VariantPkg.TypePackedVector4Array:
+		tmp := variantAsPointerType[PackedVector4Array](variant)
 		out := append([]Vector4(nil), tmp.AsSlice()...)
 		tmp.Free()
 		return out
-	case gdextension.TypePackedColorArray:
-		tmp := variantAsPointerType[PackedColorArray](variant, vtype)
+	case VariantPkg.TypePackedColorArray:
+		tmp := variantAsPointerType[PackedColorArray](variant)
 		out := append([]Color(nil), tmp.AsSlice()...)
 		tmp.Free()
 		return out
@@ -681,20 +598,26 @@ func (variant Variant) ConvenientInterface() any {
 	}
 }
 
-func variantAsValueType[T gdextension.AnyVariant](variant Variant, vtype gdextension.VariantType) T {
-	return noescape.LoadNative[T](vtype, gdextension.Variant(pointers.Get(variant)))
+func variantAsValueType[T gdunsafe.Any](variant Variant) T {
+	return pointers.Get(variant).To[T]()
 }
 
-func variantAsPointerType[T pointers.Generic[T, Size], Size gdextension.AnyPointer](variant Variant, vtype gdextension.VariantType) T {
-	return pointers.New[T](noescape.LoadNative[Size](vtype, gdextension.Variant(pointers.Get(variant))))
+func variantAsPointerType[T pointers.Generic[T, Size], Size interface {
+	gdunsafe.Any
+	comparable
+}](variant Variant) T {
+	return pointers.New[T](pointers.Get(variant).To[Size]())
 }
 
 func VariantAsObject(variant Variant) gdreference.Object {
-	return gdreference.LetObject(noescape.LoadNative[gdextension.Object](gdextension.TypeObject, pointers.Get(variant)))
+	return gdreference.LetObject(pointers.Get(variant).To[gdunsafe.Object]())
 }
 
-func LetVariantAsPointerType[T pointers.Generic[T, Size], Size gdextension.AnyPointer](variant Variant, vtype gdextension.VariantType) T {
-	return pointers.Let[T](noescape.LoadNative[Size](vtype, gdextension.Variant(pointers.Get(variant))))
+func LetVariantAsPointerType[T pointers.Generic[T, Size], Size interface {
+	gdunsafe.Any
+	comparable
+}](variant Variant) T {
+	return pointers.Let[T](pointers.Get(variant).To[Size]())
 }
 
 var ObjectAs = func(name string, ptr gdreference.Object) any {

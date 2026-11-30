@@ -2,7 +2,6 @@ package startup
 
 import (
 	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/internal/ring"
@@ -15,7 +14,7 @@ import (
 func keep_reachable_instances_alive()
 
 func init() {
-	gdextension.On.MainLoop.EveryFrame = func() {
+	lifecycle.MainLoop.EveryFrame = func() {
 		// Engage/refresh resident-callback mode for engine-owns-loop builds
 		// (no-op on static builds and without the fastcb runtime patch).
 		fastcbFrame()
@@ -40,7 +39,7 @@ func init() {
 		gdreference.GC(gd.Free)
 		pointers.Cycle()
 	}
-	gdextension.On.MainLoop.FinalFrame = func() {
+	lifecycle.MainLoop.FinalFrame = func() {
 		fastcbShutdown()
 	}
 }

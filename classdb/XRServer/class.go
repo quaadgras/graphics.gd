@@ -11,9 +11,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -54,7 +55,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -64,7 +67,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -97,41 +100,41 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.XRServer
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	get_world_scale             gdextension.MethodForClass `hash:"1740695150"`
-	set_world_scale             gdextension.MethodForClass `hash:"373806689"`
-	get_world_origin            gdextension.MethodForClass `hash:"3229777777"`
-	set_world_origin            gdextension.MethodForClass `hash:"2952846383"`
-	get_reference_frame         gdextension.MethodForClass `hash:"3229777777"`
-	clear_reference_frame       gdextension.MethodForClass `hash:"3218959716"`
-	center_on_hmd               gdextension.MethodForClass `hash:"1450904707"`
-	get_hmd_transform           gdextension.MethodForClass `hash:"4183770049"`
-	set_camera_locked_to_origin gdextension.MethodForClass `hash:"2586408642"`
-	is_camera_locked_to_origin  gdextension.MethodForClass `hash:"36873697"`
-	add_interface               gdextension.MethodForClass `hash:"1898711491"`
-	get_interface_count         gdextension.MethodForClass `hash:"3905245786"`
-	remove_interface            gdextension.MethodForClass `hash:"1898711491"`
-	get_interface               gdextension.MethodForClass `hash:"4237347919"`
-	get_interfaces              gdextension.MethodForClass `hash:"3995934104"`
-	find_interface              gdextension.MethodForClass `hash:"1395192955"`
-	add_tracker                 gdextension.MethodForClass `hash:"684804553"`
-	remove_tracker              gdextension.MethodForClass `hash:"684804553"`
-	get_trackers                gdextension.MethodForClass `hash:"3554694381"`
-	get_tracker                 gdextension.MethodForClass `hash:"147382240"`
-	get_primary_interface       gdextension.MethodForClass `hash:"2143545064"`
-	set_primary_interface       gdextension.MethodForClass `hash:"1898711491"`
+	get_world_scale             gdunsafe.Method `hash:"1740695150"`
+	set_world_scale             gdunsafe.Method `hash:"373806689"`
+	get_world_origin            gdunsafe.Method `hash:"3229777777"`
+	set_world_origin            gdunsafe.Method `hash:"2952846383"`
+	get_reference_frame         gdunsafe.Method `hash:"3229777777"`
+	clear_reference_frame       gdunsafe.Method `hash:"3218959716"`
+	center_on_hmd               gdunsafe.Method `hash:"1450904707"`
+	get_hmd_transform           gdunsafe.Method `hash:"4183770049"`
+	set_camera_locked_to_origin gdunsafe.Method `hash:"2586408642"`
+	is_camera_locked_to_origin  gdunsafe.Method `hash:"36873697"`
+	add_interface               gdunsafe.Method `hash:"1898711491"`
+	get_interface_count         gdunsafe.Method `hash:"3905245786"`
+	remove_interface            gdunsafe.Method `hash:"1898711491"`
+	get_interface               gdunsafe.Method `hash:"4237347919"`
+	get_interfaces              gdunsafe.Method `hash:"3995934104"`
+	find_interface              gdunsafe.Method `hash:"1395192955"`
+	add_tracker                 gdunsafe.Method `hash:"684804553"`
+	remove_tracker              gdunsafe.Method `hash:"684804553"`
+	get_trackers                gdunsafe.Method `hash:"3554694381"`
+	get_tracker                 gdunsafe.Method `hash:"147382240"`
+	get_primary_interface       gdunsafe.Method `hash:"2143545064"`
+	set_primary_interface       gdunsafe.Method `hash:"1898711491"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("XRServer")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("XRServer")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -140,7 +143,7 @@ var self [1]gdclass.XRServer
 var once sync.Once
 
 func singleton() {
-	self[0] = gdclass.NewXRServer(gdreference.RawObject(gdextension.Host.Objects.Global(sname)))
+	self[0] = gdclass.NewXRServer(gdreference.RawObject(gdunsafe.Singleton(sname)))
 }
 
 /*
@@ -262,14 +265,14 @@ type class [1]gdclass.XRServer
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewXRServer(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewXRServer(obj[0])
 		return true
 	}
@@ -347,124 +350,146 @@ func SetPrimaryInterface(value XRInterface.Instance) { //gd:XRServer.primary_int
 
 func (self class) GetWorldScale() float64 { //gd:XRServer.get_world_scale
 	once.Do(singleton)
-	var r_ret = noescape.Call[float64](gdreference.GetObject(self.AsObject()[0]), methods.get_world_scale, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.get_world_scale, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SetWorldScale(scale float64) { //gd:XRServer.set_world_scale
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_world_scale, 0|(gdextension.SizeFloat<<4), &struct{ scale float64 }{scale})
+	r_args := struct{ scale float64 }{scale}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_world_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) GetWorldOrigin() Transform3D.BasisOrigin { //gd:XRServer.get_world_origin
 	once.Do(singleton)
-	var r_ret = noescape.Call[Transform3D.BasisOrigin](gdreference.GetObject(self.AsObject()[0]), methods.get_world_origin, gdextension.SizeTransform3D, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Transform3D.BasisOrigin](methods.get_world_origin, gdunsafe.Shape(gdunsafe.ShapeTransform3D), unsafe.Pointer(&r_args))
 	var ret = gd.Transposed(r_ret)
 	return ret
 }
 func (self class) SetWorldOrigin(world_origin Transform3D.BasisOrigin) { //gd:XRServer.set_world_origin
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_world_origin, 0|(gdextension.SizeTransform3D<<4), &struct{ world_origin Transform3D.BasisOrigin }{gd.Transposed(world_origin)})
+	r_args := struct{ world_origin Transform3D.BasisOrigin }{gd.Transposed(world_origin)}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_world_origin, gdunsafe.Shape(0|(gdunsafe.ShapeTransform3D<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) GetReferenceFrame() Transform3D.BasisOrigin { //gd:XRServer.get_reference_frame
 	once.Do(singleton)
-	var r_ret = noescape.Call[Transform3D.BasisOrigin](gdreference.GetObject(self.AsObject()[0]), methods.get_reference_frame, gdextension.SizeTransform3D, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Transform3D.BasisOrigin](methods.get_reference_frame, gdunsafe.Shape(gdunsafe.ShapeTransform3D), unsafe.Pointer(&r_args))
 	var ret = gd.Transposed(r_ret)
 	return ret
 }
 func (self class) ClearReferenceFrame() { //gd:XRServer.clear_reference_frame
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.clear_reference_frame, 0, &struct{}{})
+	r_args := struct{}{}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.clear_reference_frame, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) CenterOnHmd(rotation_mode RotationMode, keep_height bool) { //gd:XRServer.center_on_hmd
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.center_on_hmd, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		rotation_mode RotationMode
 		keep_height   bool
-	}{rotation_mode, keep_height})
+	}{rotation_mode, keep_height}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.center_on_hmd, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) GetHmdTransform() Transform3D.BasisOrigin { //gd:XRServer.get_hmd_transform
 	once.Do(singleton)
-	var r_ret = noescape.Call[Transform3D.BasisOrigin](gdreference.GetObject(self.AsObject()[0]), methods.get_hmd_transform, gdextension.SizeTransform3D, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Transform3D.BasisOrigin](methods.get_hmd_transform, gdunsafe.Shape(gdunsafe.ShapeTransform3D), unsafe.Pointer(&r_args))
 	var ret = gd.Transposed(r_ret)
 	return ret
 }
 func (self class) SetCameraLockedToOrigin(enabled bool) { //gd:XRServer.set_camera_locked_to_origin
 	once.Do(singleton)
-	jumponly.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_camera_locked_to_origin, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_camera_locked_to_origin, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) IsCameraLockedToOrigin() bool { //gd:XRServer.is_camera_locked_to_origin
 	once.Do(singleton)
-	var r_ret = jumponly.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_camera_locked_to_origin, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_camera_locked_to_origin, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) AddInterface(intf [1]gdclass.XRInterface) { //gd:XRServer.add_interface
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.add_interface, 0|(gdextension.SizeObject<<4), &struct{ intf gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetXRInterface(intf[0])[0]))})
+	r_args := struct{ intf gdunsafe.Object }{gdreference.GetObject(gdclass.GetXRInterface(intf[0])[0])}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.add_interface, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(intf[0].Anchor())
 }
 func (self class) GetInterfaceCount() int64 { //gd:XRServer.get_interface_count
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.get_interface_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_interface_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) RemoveInterface(intf [1]gdclass.XRInterface) { //gd:XRServer.remove_interface
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.remove_interface, 0|(gdextension.SizeObject<<4), &struct{ intf gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetXRInterface(intf[0])[0]))})
+	r_args := struct{ intf gdunsafe.Object }{gdreference.GetObject(gdclass.GetXRInterface(intf[0])[0])}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.remove_interface, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(intf[0].Anchor())
 }
 func (self class) GetInterface(idx int64) [1]gdclass.XRInterface { //gd:XRServer.get_interface
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.get_interface, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Object](methods.get_interface, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = [1]gdclass.XRInterface{gdclass.NewXRInterface(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetInterfaces() Array.Contains[Dictionary.Any] { //gd:XRServer.get_interfaces
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Array](gdreference.GetObject(self.AsObject()[0]), methods.get_interfaces, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Array](methods.get_interfaces, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) FindInterface(name String.Readable) [1]gdclass.XRInterface { //gd:XRServer.find_interface
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.find_interface, gdextension.SizeObject|(gdextension.SizeString<<4), &struct{ name gdextension.String }{pointers.Get(gd.InternalString(name))})
+	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Object](methods.find_interface, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	var ret = [1]gdclass.XRInterface{gdclass.NewXRInterface(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) AddTracker(tracker [1]gdclass.XRTracker) { //gd:XRServer.add_tracker
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.add_tracker, 0|(gdextension.SizeObject<<4), &struct{ tracker gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetXRTracker(tracker[0])[0]))})
+	r_args := struct{ tracker gdunsafe.Object }{gdreference.GetObject(gdclass.GetXRTracker(tracker[0])[0])}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.add_tracker, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(tracker[0].Anchor())
 }
 func (self class) RemoveTracker(tracker [1]gdclass.XRTracker) { //gd:XRServer.remove_tracker
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.remove_tracker, 0|(gdextension.SizeObject<<4), &struct{ tracker gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetXRTracker(tracker[0])[0]))})
+	r_args := struct{ tracker gdunsafe.Object }{gdreference.GetObject(gdclass.GetXRTracker(tracker[0])[0])}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.remove_tracker, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(tracker[0].Anchor())
 }
 func (self class) GetTrackers(tracker_types int64) Dictionary.Any { //gd:XRServer.get_trackers
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Dictionary](gdreference.GetObject(self.AsObject()[0]), methods.get_trackers, gdextension.SizeDictionary|(gdextension.SizeInt<<4), &struct{ tracker_types int64 }{tracker_types})
+	r_args := struct{ tracker_types int64 }{tracker_types}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Dictionary](methods.get_trackers, gdunsafe.Shape(gdunsafe.ShapeDictionary|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) GetTracker(tracker_name String.Name) [1]gdclass.XRTracker { //gd:XRServer.get_tracker
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.get_tracker, gdextension.SizeObject|(gdextension.SizeStringName<<4), &struct{ tracker_name gdextension.StringName }{pointers.Get(gd.InternalStringName(tracker_name))})
+	r_args := struct{ tracker_name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(tracker_name))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Object](methods.get_tracker, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(tracker_name)
 	var ret = [1]gdclass.XRTracker{gdclass.NewXRTracker(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetPrimaryInterface() [1]gdclass.XRInterface { //gd:XRServer.get_primary_interface
 	once.Do(singleton)
-	var r_ret = jumponly.Call[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.get_primary_interface, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gdreference.GetObject(self.AsObject()[0]), methods.get_primary_interface, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	var ret = [1]gdclass.XRInterface{gdclass.NewXRInterface(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetPrimaryInterface(intf [1]gdclass.XRInterface) { //gd:XRServer.set_primary_interface
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_primary_interface, 0|(gdextension.SizeObject<<4), &struct{ intf gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetXRInterface(intf[0])[0]))})
+	r_args := struct{ intf gdunsafe.Object }{gdreference.GetObject(gdclass.GetXRInterface(intf[0])[0])}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_primary_interface, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(intf[0].Anchor())
 }
 

@@ -30,9 +30,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -71,7 +72,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -81,7 +84,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -114,32 +117,32 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.EditorUndoRedoManager
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	create_action         gdextension.MethodForClass `hash:"796197507"`
-	commit_action         gdextension.MethodForClass `hash:"3216645846"`
-	is_committing_action  gdextension.MethodForClass `hash:"36873697"`
-	force_fixed_history   gdextension.MethodForClass `hash:"3218959716"`
-	add_do_method         gdextension.MethodForClass `hash:"1517810467"`
-	add_undo_method       gdextension.MethodForClass `hash:"1517810467"`
-	add_do_property       gdextension.MethodForClass `hash:"1017172818"`
-	add_undo_property     gdextension.MethodForClass `hash:"1017172818"`
-	add_do_reference      gdextension.MethodForClass `hash:"3975164845"`
-	add_undo_reference    gdextension.MethodForClass `hash:"3975164845"`
-	get_object_history_id gdextension.MethodForClass `hash:"1107568780"`
-	get_history_undo_redo gdextension.MethodForClass `hash:"2417974513"`
-	clear_history         gdextension.MethodForClass `hash:"2020603371"`
+	create_action         gdunsafe.Method `hash:"796197507"`
+	commit_action         gdunsafe.Method `hash:"3216645846"`
+	is_committing_action  gdunsafe.Method `hash:"36873697"`
+	force_fixed_history   gdunsafe.Method `hash:"3218959716"`
+	add_do_method         gdunsafe.Method `hash:"1517810467"`
+	add_undo_method       gdunsafe.Method `hash:"1517810467"`
+	add_do_property       gdunsafe.Method `hash:"1017172818"`
+	add_undo_property     gdunsafe.Method `hash:"1017172818"`
+	add_do_reference      gdunsafe.Method `hash:"3975164845"`
+	add_undo_reference    gdunsafe.Method `hash:"3975164845"`
+	get_object_history_id gdunsafe.Method `hash:"1107568780"`
+	get_history_undo_redo gdunsafe.Method `hash:"2417974513"`
+	clear_history         gdunsafe.Method `hash:"2020603371"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("EditorUndoRedoManager")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("EditorUndoRedoManager")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, true)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -358,14 +361,14 @@ type class [1]gdclass.EditorUndoRedoManager
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewEditorUndoRedoManager(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewEditorUndoRedoManager(obj[0])
 		return true
 	}
@@ -381,43 +384,47 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetEditorUndoRedoManager(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.EditorUndoRedoManager{gdclass.NewEditorUndoRedoManager(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.EditorUndoRedoManager{gdclass.NewEditorUndoRedoManager(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 
 func (self class) CreateAction(name String.Readable, merge_mode UndoRedo.MergeMode, custom_context [1]gdreference.Object, backward_undo_ops bool, mark_unsaved bool) { //gd:EditorUndoRedoManager.create_action
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.create_action, 0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeObject<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeBool<<20), &struct {
-		name              gdextension.String
+	r_args := struct {
+		name              gdunsafe.String
 		merge_mode        UndoRedo.MergeMode
-		custom_context    gdextension.Object
+		custom_context    gdunsafe.Object
 		backward_undo_ops bool
 		mark_unsaved      bool
-	}{pointers.Get(gd.InternalString(name)), merge_mode, gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(custom_context[0])[0])), backward_undo_ops, mark_unsaved})
+	}{pointers.Get(gd.InternalString(name)), merge_mode, gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(custom_context[0])[0]), backward_undo_ops, mark_unsaved}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.create_action, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeObject<<12)|(gdunsafe.ShapeBool<<16)|(gdunsafe.ShapeBool<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(custom_context[0].Anchor())
 }
 func (self class) CommitAction(execute bool) { //gd:EditorUndoRedoManager.commit_action
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.commit_action, 0|(gdextension.SizeBool<<4), &struct{ execute bool }{execute})
+	r_args := struct{ execute bool }{execute}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.commit_action, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCommittingAction() bool { //gd:EditorUndoRedoManager.is_committing_action
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_committing_action, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_committing_action, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ForceFixedHistory() { //gd:EditorUndoRedoManager.force_fixed_history
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.force_fixed_history, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.force_fixed_history, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddDoMethod(obj [1]gdreference.Object, method String.Name, args ...gd.Variant) { //gd:EditorUndoRedoManager.add_do_method
@@ -426,14 +433,18 @@ func (self class) AddDoMethod(obj [1]gdreference.Object, method String.Name, arg
 	for _, arg := range args {
 		dynamic = append(dynamic, gd.NewVariant(arg))
 	}
-	var packed = make([]gdextension.Variant, 0, len(fixed)+len(dynamic))
+	var packed = make([]gdunsafe.Variant, 0, len(fixed)+len(dynamic))
 	for _, arg := range fixed {
-		packed = append(packed, gdextension.Variant(pointers.Get(arg)))
+		packed = append(packed, pointers.Get(arg))
 	}
 	for _, arg := range dynamic {
-		packed = append(packed, gdextension.Variant(pointers.Get(arg)))
+		packed = append(packed, pointers.Get(arg))
 	}
-	ret, err := noescape.MethodForClass(methods.add_do_method).Call(gd.ObjectChecked(self.AsObject()), packed...)
+	ret, failure := gd.ObjectChecked(self.AsObject()).Call(methods.add_do_method, packed...)
+	var err error
+	if failure.Failed() {
+		err = failure
+	}
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(obj[0].Anchor())
 	runtime.KeepAlive(method)
@@ -451,14 +462,18 @@ func (self class) AddUndoMethod(obj [1]gdreference.Object, method String.Name, a
 	for _, arg := range args {
 		dynamic = append(dynamic, gd.NewVariant(arg))
 	}
-	var packed = make([]gdextension.Variant, 0, len(fixed)+len(dynamic))
+	var packed = make([]gdunsafe.Variant, 0, len(fixed)+len(dynamic))
 	for _, arg := range fixed {
-		packed = append(packed, gdextension.Variant(pointers.Get(arg)))
+		packed = append(packed, pointers.Get(arg))
 	}
 	for _, arg := range dynamic {
-		packed = append(packed, gdextension.Variant(pointers.Get(arg)))
+		packed = append(packed, pointers.Get(arg))
 	}
-	ret, err := noescape.MethodForClass(methods.add_undo_method).Call(gd.ObjectChecked(self.AsObject()), packed...)
+	ret, failure := gd.ObjectChecked(self.AsObject()).Call(methods.add_undo_method, packed...)
+	var err error
+	if failure.Failed() {
+		err = failure
+	}
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(obj[0].Anchor())
 	runtime.KeepAlive(method)
@@ -471,55 +486,62 @@ func (self class) AddUndoMethod(obj [1]gdreference.Object, method String.Name, a
 }
 
 func (self class) AddDoProperty(obj [1]gdreference.Object, property String.Name, value variant.Any) { //gd:EditorUndoRedoManager.add_do_property
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_do_property, 0|(gdextension.SizeObject<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeVariant<<12), &struct {
-		obj      gdextension.Object
-		property gdextension.StringName
-		value    gdextension.Variant
-	}{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalStringName(property)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))})
+	r_args := struct {
+		obj      gdunsafe.Object
+		property gdunsafe.StringName
+		value    gdunsafe.Variant
+	}{gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(obj[0])[0]), pointers.Get(gd.InternalStringName(property)), pointers.Get(gd.InternalVariant(value))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_do_property, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeStringName<<8)|(gdunsafe.ShapeVariant<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(obj[0].Anchor())
 	runtime.KeepAlive(property)
 	runtime.KeepAlive(value)
 }
 func (self class) AddUndoProperty(obj [1]gdreference.Object, property String.Name, value variant.Any) { //gd:EditorUndoRedoManager.add_undo_property
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_undo_property, 0|(gdextension.SizeObject<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeVariant<<12), &struct {
-		obj      gdextension.Object
-		property gdextension.StringName
-		value    gdextension.Variant
-	}{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(obj[0])[0])), pointers.Get(gd.InternalStringName(property)), gdextension.Variant(pointers.Get(gd.InternalVariant(value)))})
+	r_args := struct {
+		obj      gdunsafe.Object
+		property gdunsafe.StringName
+		value    gdunsafe.Variant
+	}{gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(obj[0])[0]), pointers.Get(gd.InternalStringName(property)), pointers.Get(gd.InternalVariant(value))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_undo_property, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeStringName<<8)|(gdunsafe.ShapeVariant<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(obj[0].Anchor())
 	runtime.KeepAlive(property)
 	runtime.KeepAlive(value)
 }
 func (self class) AddDoReference(obj [1]gdreference.Object) { //gd:EditorUndoRedoManager.add_do_reference
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_do_reference, 0|(gdextension.SizeObject<<4), &struct{ obj gdextension.Object }{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(obj[0])[0]))})
+	r_args := struct{ obj gdunsafe.Object }{gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(obj[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_do_reference, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(obj[0].Anchor())
 }
 func (self class) AddUndoReference(obj [1]gdreference.Object) { //gd:EditorUndoRedoManager.add_undo_reference
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_undo_reference, 0|(gdextension.SizeObject<<4), &struct{ obj gdextension.Object }{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(obj[0])[0]))})
+	r_args := struct{ obj gdunsafe.Object }{gd.PointerWithOwnershipTransferredToGodot(gdclass.GetObject(obj[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_undo_reference, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(obj[0].Anchor())
 }
 func (self class) GetObjectHistoryId(obj [1]gdreference.Object) int64 { //gd:EditorUndoRedoManager.get_object_history_id
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_object_history_id, gdextension.SizeInt|(gdextension.SizeObject<<4), &struct{ obj gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetObject(obj[0])[0]))})
+	r_args := struct{ obj gdunsafe.Object }{gdreference.GetObject(gdclass.GetObject(obj[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_object_history_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(obj[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetHistoryUndoRedo(id int64) [1]gdclass.UndoRedo { //gd:EditorUndoRedoManager.get_history_undo_redo
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_history_undo_redo, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ id int64 }{id})
+	r_args := struct{ id int64 }{id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_history_undo_redo, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.UndoRedo{gdclass.NewUndoRedo(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
 	return ret
 }
 func (self class) ClearHistory(id int64, increase_version bool) { //gd:EditorUndoRedoManager.clear_history
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_history, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		id               int64
 		increase_version bool
-	}{id, increase_version})
+	}{id, increase_version}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_history, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 

@@ -14,9 +14,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -58,7 +59,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -68,7 +71,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -101,59 +104,59 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.LabelSettings
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_line_spacing                gdextension.MethodForClass `hash:"373806689"`
-	get_line_spacing                gdextension.MethodForClass `hash:"1740695150"`
-	set_paragraph_spacing           gdextension.MethodForClass `hash:"373806689"`
-	get_paragraph_spacing           gdextension.MethodForClass `hash:"1740695150"`
-	set_font                        gdextension.MethodForClass `hash:"1262170328"`
-	get_font                        gdextension.MethodForClass `hash:"3229501585"`
-	set_font_size                   gdextension.MethodForClass `hash:"1286410249"`
-	get_font_size                   gdextension.MethodForClass `hash:"3905245786"`
-	set_font_color                  gdextension.MethodForClass `hash:"2920490490"`
-	get_font_color                  gdextension.MethodForClass `hash:"3444240500"`
-	set_outline_size                gdextension.MethodForClass `hash:"1286410249"`
-	get_outline_size                gdextension.MethodForClass `hash:"3905245786"`
-	set_outline_color               gdextension.MethodForClass `hash:"2920490490"`
-	get_outline_color               gdextension.MethodForClass `hash:"3444240500"`
-	set_shadow_size                 gdextension.MethodForClass `hash:"1286410249"`
-	get_shadow_size                 gdextension.MethodForClass `hash:"3905245786"`
-	set_shadow_color                gdextension.MethodForClass `hash:"2920490490"`
-	get_shadow_color                gdextension.MethodForClass `hash:"3444240500"`
-	set_shadow_offset               gdextension.MethodForClass `hash:"743155724"`
-	get_shadow_offset               gdextension.MethodForClass `hash:"3341600327"`
-	get_stacked_outline_count       gdextension.MethodForClass `hash:"3905245786"`
-	set_stacked_outline_count       gdextension.MethodForClass `hash:"1286410249"`
-	add_stacked_outline             gdextension.MethodForClass `hash:"1025054187"`
-	move_stacked_outline            gdextension.MethodForClass `hash:"3937882851"`
-	remove_stacked_outline          gdextension.MethodForClass `hash:"1286410249"`
-	set_stacked_outline_size        gdextension.MethodForClass `hash:"3937882851"`
-	get_stacked_outline_size        gdextension.MethodForClass `hash:"923996154"`
-	set_stacked_outline_color       gdextension.MethodForClass `hash:"2878471219"`
-	get_stacked_outline_color       gdextension.MethodForClass `hash:"3457211756"`
-	get_stacked_shadow_count        gdextension.MethodForClass `hash:"3905245786"`
-	set_stacked_shadow_count        gdextension.MethodForClass `hash:"1286410249"`
-	add_stacked_shadow              gdextension.MethodForClass `hash:"1025054187"`
-	move_stacked_shadow             gdextension.MethodForClass `hash:"3937882851"`
-	remove_stacked_shadow           gdextension.MethodForClass `hash:"1286410249"`
-	set_stacked_shadow_offset       gdextension.MethodForClass `hash:"163021252"`
-	get_stacked_shadow_offset       gdextension.MethodForClass `hash:"2299179447"`
-	set_stacked_shadow_color        gdextension.MethodForClass `hash:"2878471219"`
-	get_stacked_shadow_color        gdextension.MethodForClass `hash:"3457211756"`
-	set_stacked_shadow_outline_size gdextension.MethodForClass `hash:"3937882851"`
-	get_stacked_shadow_outline_size gdextension.MethodForClass `hash:"923996154"`
+	set_line_spacing                gdunsafe.Method `hash:"373806689"`
+	get_line_spacing                gdunsafe.Method `hash:"1740695150"`
+	set_paragraph_spacing           gdunsafe.Method `hash:"373806689"`
+	get_paragraph_spacing           gdunsafe.Method `hash:"1740695150"`
+	set_font                        gdunsafe.Method `hash:"1262170328"`
+	get_font                        gdunsafe.Method `hash:"3229501585"`
+	set_font_size                   gdunsafe.Method `hash:"1286410249"`
+	get_font_size                   gdunsafe.Method `hash:"3905245786"`
+	set_font_color                  gdunsafe.Method `hash:"2920490490"`
+	get_font_color                  gdunsafe.Method `hash:"3444240500"`
+	set_outline_size                gdunsafe.Method `hash:"1286410249"`
+	get_outline_size                gdunsafe.Method `hash:"3905245786"`
+	set_outline_color               gdunsafe.Method `hash:"2920490490"`
+	get_outline_color               gdunsafe.Method `hash:"3444240500"`
+	set_shadow_size                 gdunsafe.Method `hash:"1286410249"`
+	get_shadow_size                 gdunsafe.Method `hash:"3905245786"`
+	set_shadow_color                gdunsafe.Method `hash:"2920490490"`
+	get_shadow_color                gdunsafe.Method `hash:"3444240500"`
+	set_shadow_offset               gdunsafe.Method `hash:"743155724"`
+	get_shadow_offset               gdunsafe.Method `hash:"3341600327"`
+	get_stacked_outline_count       gdunsafe.Method `hash:"3905245786"`
+	set_stacked_outline_count       gdunsafe.Method `hash:"1286410249"`
+	add_stacked_outline             gdunsafe.Method `hash:"1025054187"`
+	move_stacked_outline            gdunsafe.Method `hash:"3937882851"`
+	remove_stacked_outline          gdunsafe.Method `hash:"1286410249"`
+	set_stacked_outline_size        gdunsafe.Method `hash:"3937882851"`
+	get_stacked_outline_size        gdunsafe.Method `hash:"923996154"`
+	set_stacked_outline_color       gdunsafe.Method `hash:"2878471219"`
+	get_stacked_outline_color       gdunsafe.Method `hash:"3457211756"`
+	get_stacked_shadow_count        gdunsafe.Method `hash:"3905245786"`
+	set_stacked_shadow_count        gdunsafe.Method `hash:"1286410249"`
+	add_stacked_shadow              gdunsafe.Method `hash:"1025054187"`
+	move_stacked_shadow             gdunsafe.Method `hash:"3937882851"`
+	remove_stacked_shadow           gdunsafe.Method `hash:"1286410249"`
+	set_stacked_shadow_offset       gdunsafe.Method `hash:"163021252"`
+	get_stacked_shadow_offset       gdunsafe.Method `hash:"2299179447"`
+	set_stacked_shadow_color        gdunsafe.Method `hash:"2878471219"`
+	get_stacked_shadow_color        gdunsafe.Method `hash:"3457211756"`
+	set_stacked_shadow_outline_size gdunsafe.Method `hash:"3937882851"`
+	get_stacked_shadow_outline_size gdunsafe.Method `hash:"923996154"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("LabelSettings")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("LabelSettings")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -320,14 +323,14 @@ type class [1]gdclass.LabelSettings
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewLabelSettings(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewLabelSettings(obj[0])
 		return true
 	}
@@ -343,15 +346,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetLabelSettings(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.LabelSettings{gdclass.NewLabelSettings(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.LabelSettings{gdclass.NewLabelSettings(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -517,217 +520,257 @@ func (self Instance) SetStackedShadowCount(value int) Instance { //gd:LabelSetti
 }
 
 func (self class) SetLineSpacing(spacing float64) { //gd:LabelSettings.set_line_spacing
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_line_spacing, 0|(gdextension.SizeFloat<<4), &struct{ spacing float64 }{spacing})
+	r_args := struct{ spacing float64 }{spacing}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_line_spacing, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLineSpacing() float64 { //gd:LabelSettings.get_line_spacing
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_line_spacing, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_line_spacing, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetParagraphSpacing(spacing float64) { //gd:LabelSettings.set_paragraph_spacing
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_paragraph_spacing, 0|(gdextension.SizeFloat<<4), &struct{ spacing float64 }{spacing})
+	r_args := struct{ spacing float64 }{spacing}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_paragraph_spacing, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetParagraphSpacing() float64 { //gd:LabelSettings.get_paragraph_spacing
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_paragraph_spacing, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_paragraph_spacing, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFont(font [1]gdclass.Font) { //gd:LabelSettings.set_font
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_font, 0|(gdextension.SizeObject<<4), &struct{ font gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetFont(font[0])[0]))})
+	r_args := struct{ font gdunsafe.Object }{gdreference.GetObject(gdclass.GetFont(font[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_font, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(font[0].Anchor())
 }
 func (self class) GetFont() [1]gdclass.Font { //gd:LabelSettings.get_font
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_font, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_font, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Font{gdclass.NewFont(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetFontSize(size int64) { //gd:LabelSettings.set_font_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_font_size, 0|(gdextension.SizeInt<<4), &struct{ size int64 }{size})
+	r_args := struct{ size int64 }{size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_font_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFontSize() int64 { //gd:LabelSettings.get_font_size
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_font_size, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_font_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFontColor(color Color.RGBA) { //gd:LabelSettings.set_font_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_font_color, 0|(gdextension.SizeColor<<4), &struct{ color Color.RGBA }{color})
+	r_args := struct{ color Color.RGBA }{color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_font_color, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFontColor() Color.RGBA { //gd:LabelSettings.get_font_color
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_font_color, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_font_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOutlineSize(size int64) { //gd:LabelSettings.set_outline_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_outline_size, 0|(gdextension.SizeInt<<4), &struct{ size int64 }{size})
+	r_args := struct{ size int64 }{size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_outline_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOutlineSize() int64 { //gd:LabelSettings.get_outline_size
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_outline_size, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_outline_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOutlineColor(color Color.RGBA) { //gd:LabelSettings.set_outline_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_outline_color, 0|(gdextension.SizeColor<<4), &struct{ color Color.RGBA }{color})
+	r_args := struct{ color Color.RGBA }{color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_outline_color, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOutlineColor() Color.RGBA { //gd:LabelSettings.get_outline_color
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_outline_color, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_outline_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetShadowSize(size int64) { //gd:LabelSettings.set_shadow_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_shadow_size, 0|(gdextension.SizeInt<<4), &struct{ size int64 }{size})
+	r_args := struct{ size int64 }{size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shadow_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetShadowSize() int64 { //gd:LabelSettings.get_shadow_size
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_shadow_size, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_shadow_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetShadowColor(color Color.RGBA) { //gd:LabelSettings.set_shadow_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_shadow_color, 0|(gdextension.SizeColor<<4), &struct{ color Color.RGBA }{color})
+	r_args := struct{ color Color.RGBA }{color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shadow_color, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetShadowColor() Color.RGBA { //gd:LabelSettings.get_shadow_color
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_shadow_color, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_shadow_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetShadowOffset(offset Vector2.XY) { //gd:LabelSettings.set_shadow_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_shadow_offset, 0|(gdextension.SizeVector2<<4), &struct{ offset Vector2.XY }{offset})
+	r_args := struct{ offset Vector2.XY }{offset}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shadow_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetShadowOffset() Vector2.XY { //gd:LabelSettings.get_shadow_offset
-	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_shadow_offset, gdextension.SizeVector2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_shadow_offset, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetStackedOutlineCount() int64 { //gd:LabelSettings.get_stacked_outline_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_stacked_outline_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_stacked_outline_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetStackedOutlineCount(count int64) { //gd:LabelSettings.set_stacked_outline_count
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_stacked_outline_count, 0|(gdextension.SizeInt<<4), &struct{ count int64 }{count})
+	r_args := struct{ count int64 }{count}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stacked_outline_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddStackedOutline(index int64) { //gd:LabelSettings.add_stacked_outline
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_stacked_outline, 0|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_stacked_outline, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MoveStackedOutline(from_index int64, to_position int64) { //gd:LabelSettings.move_stacked_outline
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.move_stacked_outline, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		from_index  int64
 		to_position int64
-	}{from_index, to_position})
+	}{from_index, to_position}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.move_stacked_outline, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveStackedOutline(index int64) { //gd:LabelSettings.remove_stacked_outline
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_stacked_outline, 0|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_stacked_outline, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetStackedOutlineSize(index int64, size int64) { //gd:LabelSettings.set_stacked_outline_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_stacked_outline_size, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		index int64
 		size  int64
-	}{index, size})
+	}{index, size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stacked_outline_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStackedOutlineSize(index int64) int64 { //gd:LabelSettings.get_stacked_outline_size
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_stacked_outline_size, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_stacked_outline_size, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetStackedOutlineColor(index int64, color Color.RGBA) { //gd:LabelSettings.set_stacked_outline_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_stacked_outline_color, 0|(gdextension.SizeInt<<4)|(gdextension.SizeColor<<8), &struct {
+	r_args := struct {
 		index int64
 		color Color.RGBA
-	}{index, color})
+	}{index, color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stacked_outline_color, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStackedOutlineColor(index int64) Color.RGBA { //gd:LabelSettings.get_stacked_outline_color
-	var r_ret = noescape.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_stacked_outline_color, gdextension.SizeColor|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Color.RGBA](methods.get_stacked_outline_color, gdunsafe.Shape(gdunsafe.ShapeColor|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetStackedShadowCount() int64 { //gd:LabelSettings.get_stacked_shadow_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_stacked_shadow_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_stacked_shadow_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetStackedShadowCount(count int64) { //gd:LabelSettings.set_stacked_shadow_count
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_stacked_shadow_count, 0|(gdextension.SizeInt<<4), &struct{ count int64 }{count})
+	r_args := struct{ count int64 }{count}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stacked_shadow_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddStackedShadow(index int64) { //gd:LabelSettings.add_stacked_shadow
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_stacked_shadow, 0|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_stacked_shadow, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MoveStackedShadow(from_index int64, to_position int64) { //gd:LabelSettings.move_stacked_shadow
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.move_stacked_shadow, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		from_index  int64
 		to_position int64
-	}{from_index, to_position})
+	}{from_index, to_position}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.move_stacked_shadow, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveStackedShadow(index int64) { //gd:LabelSettings.remove_stacked_shadow
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_stacked_shadow, 0|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_stacked_shadow, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetStackedShadowOffset(index int64, offset Vector2.XY) { //gd:LabelSettings.set_stacked_shadow_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_stacked_shadow_offset, 0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2<<8), &struct {
+	r_args := struct {
 		index  int64
 		offset Vector2.XY
-	}{index, offset})
+	}{index, offset}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stacked_shadow_offset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStackedShadowOffset(index int64) Vector2.XY { //gd:LabelSettings.get_stacked_shadow_offset
-	var r_ret = noescape.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_stacked_shadow_offset, gdextension.SizeVector2|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2.XY](methods.get_stacked_shadow_offset, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetStackedShadowColor(index int64, color Color.RGBA) { //gd:LabelSettings.set_stacked_shadow_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_stacked_shadow_color, 0|(gdextension.SizeInt<<4)|(gdextension.SizeColor<<8), &struct {
+	r_args := struct {
 		index int64
 		color Color.RGBA
-	}{index, color})
+	}{index, color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stacked_shadow_color, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStackedShadowColor(index int64) Color.RGBA { //gd:LabelSettings.get_stacked_shadow_color
-	var r_ret = noescape.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_stacked_shadow_color, gdextension.SizeColor|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Color.RGBA](methods.get_stacked_shadow_color, gdunsafe.Shape(gdunsafe.ShapeColor|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetStackedShadowOutlineSize(index int64, size int64) { //gd:LabelSettings.set_stacked_shadow_outline_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_stacked_shadow_outline_size, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		index int64
 		size  int64
-	}{index, size})
+	}{index, size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stacked_shadow_outline_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStackedShadowOutlineSize(index int64) int64 { //gd:LabelSettings.get_stacked_shadow_outline_size
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_stacked_shadow_outline_size, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_stacked_shadow_outline_size, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

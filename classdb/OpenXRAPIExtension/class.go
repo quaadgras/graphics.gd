@@ -16,9 +16,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -62,7 +63,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -71,7 +74,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -104,70 +107,70 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.OpenXRAPIExtension
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	get_openxr_version                             gdextension.MethodForClass `hash:"2455072627"`
-	get_instance                                   gdextension.MethodForClass `hash:"2455072627"`
-	get_system_id                                  gdextension.MethodForClass `hash:"2455072627"`
-	get_session                                    gdextension.MethodForClass `hash:"2455072627"`
-	transform_from_pose                            gdextension.MethodForClass `hash:"2963875352"`
-	xr_result                                      gdextension.MethodForClass `hash:"3886436197"`
-	openxr_is_enabled                              gdextension.MethodForClass `hash:"2703660260"`
-	get_instance_proc_addr                         gdextension.MethodForClass `hash:"1597066294"`
-	get_error_string                               gdextension.MethodForClass `hash:"990163283"`
-	get_swapchain_format_name                      gdextension.MethodForClass `hash:"990163283"`
-	set_object_name                                gdextension.MethodForClass `hash:"2285447957"`
-	begin_debug_label_region                       gdextension.MethodForClass `hash:"83702148"`
-	end_debug_label_region                         gdextension.MethodForClass `hash:"3218959716"`
-	insert_debug_label                             gdextension.MethodForClass `hash:"83702148"`
-	get_view_count                                 gdextension.MethodForClass `hash:"3905245786"`
-	get_view_configuration                         gdextension.MethodForClass `hash:"3905245786"`
-	is_initialized                                 gdextension.MethodForClass `hash:"2240911060"`
-	is_running                                     gdextension.MethodForClass `hash:"2240911060"`
-	set_custom_play_space                          gdextension.MethodForClass `hash:"1286410249"`
-	get_play_space                                 gdextension.MethodForClass `hash:"2455072627"`
-	get_predicted_display_time                     gdextension.MethodForClass `hash:"2455072627"`
-	get_next_frame_time                            gdextension.MethodForClass `hash:"2455072627"`
-	can_render                                     gdextension.MethodForClass `hash:"2240911060"`
-	find_action                                    gdextension.MethodForClass `hash:"4106179378"`
-	action_get_handle                              gdextension.MethodForClass `hash:"3917799429"`
-	get_hand_tracker                               gdextension.MethodForClass `hash:"3744713108"`
-	register_composition_layer_provider            gdextension.MethodForClass `hash:"1477360496"`
-	unregister_composition_layer_provider          gdextension.MethodForClass `hash:"1477360496"`
-	register_projection_views_extension            gdextension.MethodForClass `hash:"1477360496"`
-	unregister_projection_views_extension          gdextension.MethodForClass `hash:"1477360496"`
-	register_frame_info_extension                  gdextension.MethodForClass `hash:"1477360496"`
-	unregister_frame_info_extension                gdextension.MethodForClass `hash:"1477360496"`
-	register_projection_layer_extension            gdextension.MethodForClass `hash:"1477360496"`
-	unregister_projection_layer_extension          gdextension.MethodForClass `hash:"1477360496"`
-	get_render_state_z_near                        gdextension.MethodForClass `hash:"191475506"`
-	get_render_state_z_far                         gdextension.MethodForClass `hash:"191475506"`
-	set_velocity_texture                           gdextension.MethodForClass `hash:"2722037293"`
-	set_velocity_depth_texture                     gdextension.MethodForClass `hash:"2722037293"`
-	set_velocity_target_size                       gdextension.MethodForClass `hash:"1130785943"`
-	get_supported_swapchain_formats                gdextension.MethodForClass `hash:"3851388692"`
-	openxr_swapchain_create                        gdextension.MethodForClass `hash:"2162228999"`
-	openxr_swapchain_free                          gdextension.MethodForClass `hash:"1286410249"`
-	openxr_swapchain_get_swapchain                 gdextension.MethodForClass `hash:"3744713108"`
-	openxr_swapchain_acquire                       gdextension.MethodForClass `hash:"1286410249"`
-	openxr_swapchain_get_image                     gdextension.MethodForClass `hash:"937000113"`
-	openxr_swapchain_release                       gdextension.MethodForClass `hash:"1286410249"`
-	get_projection_layer                           gdextension.MethodForClass `hash:"2455072627"`
-	set_render_region                              gdextension.MethodForClass `hash:"1763793166"`
-	set_emulate_environment_blend_mode_alpha_blend gdextension.MethodForClass `hash:"2586408642"`
-	is_environment_blend_mode_alpha_supported      gdextension.MethodForClass `hash:"1579290861"`
-	update_main_swapchain_size                     gdextension.MethodForClass `hash:"3218959716"`
+	get_openxr_version                             gdunsafe.Method `hash:"2455072627"`
+	get_instance                                   gdunsafe.Method `hash:"2455072627"`
+	get_system_id                                  gdunsafe.Method `hash:"2455072627"`
+	get_session                                    gdunsafe.Method `hash:"2455072627"`
+	transform_from_pose                            gdunsafe.Method `hash:"2963875352"`
+	xr_result                                      gdunsafe.Method `hash:"3886436197"`
+	openxr_is_enabled                              gdunsafe.Method `hash:"2703660260"`
+	get_instance_proc_addr                         gdunsafe.Method `hash:"1597066294"`
+	get_error_string                               gdunsafe.Method `hash:"990163283"`
+	get_swapchain_format_name                      gdunsafe.Method `hash:"990163283"`
+	set_object_name                                gdunsafe.Method `hash:"2285447957"`
+	begin_debug_label_region                       gdunsafe.Method `hash:"83702148"`
+	end_debug_label_region                         gdunsafe.Method `hash:"3218959716"`
+	insert_debug_label                             gdunsafe.Method `hash:"83702148"`
+	get_view_count                                 gdunsafe.Method `hash:"3905245786"`
+	get_view_configuration                         gdunsafe.Method `hash:"3905245786"`
+	is_initialized                                 gdunsafe.Method `hash:"2240911060"`
+	is_running                                     gdunsafe.Method `hash:"2240911060"`
+	set_custom_play_space                          gdunsafe.Method `hash:"1286410249"`
+	get_play_space                                 gdunsafe.Method `hash:"2455072627"`
+	get_predicted_display_time                     gdunsafe.Method `hash:"2455072627"`
+	get_next_frame_time                            gdunsafe.Method `hash:"2455072627"`
+	can_render                                     gdunsafe.Method `hash:"2240911060"`
+	find_action                                    gdunsafe.Method `hash:"4106179378"`
+	action_get_handle                              gdunsafe.Method `hash:"3917799429"`
+	get_hand_tracker                               gdunsafe.Method `hash:"3744713108"`
+	register_composition_layer_provider            gdunsafe.Method `hash:"1477360496"`
+	unregister_composition_layer_provider          gdunsafe.Method `hash:"1477360496"`
+	register_projection_views_extension            gdunsafe.Method `hash:"1477360496"`
+	unregister_projection_views_extension          gdunsafe.Method `hash:"1477360496"`
+	register_frame_info_extension                  gdunsafe.Method `hash:"1477360496"`
+	unregister_frame_info_extension                gdunsafe.Method `hash:"1477360496"`
+	register_projection_layer_extension            gdunsafe.Method `hash:"1477360496"`
+	unregister_projection_layer_extension          gdunsafe.Method `hash:"1477360496"`
+	get_render_state_z_near                        gdunsafe.Method `hash:"191475506"`
+	get_render_state_z_far                         gdunsafe.Method `hash:"191475506"`
+	set_velocity_texture                           gdunsafe.Method `hash:"2722037293"`
+	set_velocity_depth_texture                     gdunsafe.Method `hash:"2722037293"`
+	set_velocity_target_size                       gdunsafe.Method `hash:"1130785943"`
+	get_supported_swapchain_formats                gdunsafe.Method `hash:"3851388692"`
+	openxr_swapchain_create                        gdunsafe.Method `hash:"2162228999"`
+	openxr_swapchain_free                          gdunsafe.Method `hash:"1286410249"`
+	openxr_swapchain_get_swapchain                 gdunsafe.Method `hash:"3744713108"`
+	openxr_swapchain_acquire                       gdunsafe.Method `hash:"1286410249"`
+	openxr_swapchain_get_image                     gdunsafe.Method `hash:"937000113"`
+	openxr_swapchain_release                       gdunsafe.Method `hash:"1286410249"`
+	get_projection_layer                           gdunsafe.Method `hash:"2455072627"`
+	set_render_region                              gdunsafe.Method `hash:"1763793166"`
+	set_emulate_environment_blend_mode_alpha_blend gdunsafe.Method `hash:"2586408642"`
+	is_environment_blend_mode_alpha_supported      gdunsafe.Method `hash:"1579290861"`
+	update_main_swapchain_size                     gdunsafe.Method `hash:"3218959716"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("OpenXRAPIExtension")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("OpenXRAPIExtension")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -641,14 +644,14 @@ type class [1]gdclass.OpenXRAPIExtension
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewOpenXRAPIExtension(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewOpenXRAPIExtension(obj[0])
 		return true
 	}
@@ -664,55 +667,61 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetOpenXRAPIExtension(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.OpenXRAPIExtension{gdclass.NewOpenXRAPIExtension(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.OpenXRAPIExtension{gdclass.NewOpenXRAPIExtension(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 
 func (self class) GetOpenxrVersion() int64 { //gd:OpenXRAPIExtension.get_openxr_version
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_openxr_version, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_openxr_version, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetInstance() int64 { //gd:OpenXRAPIExtension.get_instance
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_instance, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_instance, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSystemId() int64 { //gd:OpenXRAPIExtension.get_system_id
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_system_id, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_system_id, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSession() int64 { //gd:OpenXRAPIExtension.get_session
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_session, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_session, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) TransformFromPose(pose Engine.Pointer[OpenXR.Posef]) Transform3D.BasisOrigin { //gd:OpenXRAPIExtension.transform_from_pose
-	var r_ret = noescape.Call[Transform3D.BasisOrigin](gd.ObjectChecked(self.AsObject()), methods.transform_from_pose, gdextension.SizeTransform3D|(gdextension.SizePointer<<4), &struct{ pose gdextension.Pointer }{gdmemory.UnwrapPointer[OpenXR.Posef](pose)})
+	r_args := struct{ pose gdunsafe.Pointer }{gdmemory.UnwrapPointer[OpenXR.Posef](pose)}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Transform3D.BasisOrigin](methods.transform_from_pose, gdunsafe.Shape(gdunsafe.ShapeTransform3D|(gdunsafe.ShapePointer<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
 	return ret
 }
 func (self class) XrResult(result int64, format String.Readable, args Array.Any) bool { //gd:OpenXRAPIExtension.xr_result
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.xr_result, gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8)|(gdextension.SizeArray<<12), &struct {
+	r_args := struct {
 		result int64
-		format gdextension.String
-		args   gdextension.Array
-	}{result, pointers.Get(gd.InternalString(format)), pointers.Get(gd.InternalArray(args))})
+		format gdunsafe.String
+		args   gdunsafe.Array
+	}{result, pointers.Get(gd.InternalString(format)), pointers.Get(gd.InternalArray(args))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.xr_result, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(format)
 	runtime.KeepAlive(args)
@@ -720,198 +729,232 @@ func (self class) XrResult(result int64, format String.Readable, args Array.Any)
 	return ret
 }
 func (self class) OpenxrIsEnabled(check_run_in_editor bool) bool { //gd:OpenXRAPIExtension.openxr_is_enabled
-	var r_ret = noescape.CallStatic[bool](methods.openxr_is_enabled, gdextension.SizeBool|(gdextension.SizeBool<<4), &struct{ check_run_in_editor bool }{check_run_in_editor})
+	r_args := struct{ check_run_in_editor bool }{check_run_in_editor}
+	var r_ret = (gdunsafe.Object{}).CallShaped[bool](methods.openxr_is_enabled, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) GetInstanceProcAddr(name String.Readable) int64 { //gd:OpenXRAPIExtension.get_instance_proc_addr
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_instance_proc_addr, gdextension.SizeInt|(gdextension.SizeString<<4), &struct{ name gdextension.String }{pointers.Get(gd.InternalString(name))})
+	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_instance_proc_addr, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
 	return ret
 }
 func (self class) GetErrorString(result int64) String.Readable { //gd:OpenXRAPIExtension.get_error_string
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_error_string, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ result int64 }{result})
+	r_args := struct{ result int64 }{result}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_error_string, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetSwapchainFormatName(swapchain_format int64) String.Readable { //gd:OpenXRAPIExtension.get_swapchain_format_name
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_swapchain_format_name, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ swapchain_format int64 }{swapchain_format})
+	r_args := struct{ swapchain_format int64 }{swapchain_format}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_swapchain_format_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetObjectName(object_type int64, object_handle int64, object_name String.Readable) { //gd:OpenXRAPIExtension.set_object_name
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_object_name, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12), &struct {
+	r_args := struct {
 		object_type   int64
 		object_handle int64
-		object_name   gdextension.String
-	}{object_type, object_handle, pointers.Get(gd.InternalString(object_name))})
+		object_name   gdunsafe.String
+	}{object_type, object_handle, pointers.Get(gd.InternalString(object_name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_object_name, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(object_name)
 }
 func (self class) BeginDebugLabelRegion(label_name String.Readable) { //gd:OpenXRAPIExtension.begin_debug_label_region
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.begin_debug_label_region, 0|(gdextension.SizeString<<4), &struct{ label_name gdextension.String }{pointers.Get(gd.InternalString(label_name))})
+	r_args := struct{ label_name gdunsafe.String }{pointers.Get(gd.InternalString(label_name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.begin_debug_label_region, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(label_name)
 }
 func (self class) EndDebugLabelRegion() { //gd:OpenXRAPIExtension.end_debug_label_region
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.end_debug_label_region, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.end_debug_label_region, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) InsertDebugLabel(label_name String.Readable) { //gd:OpenXRAPIExtension.insert_debug_label
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.insert_debug_label, 0|(gdextension.SizeString<<4), &struct{ label_name gdextension.String }{pointers.Get(gd.InternalString(label_name))})
+	r_args := struct{ label_name gdunsafe.String }{pointers.Get(gd.InternalString(label_name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.insert_debug_label, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(label_name)
 }
 func (self class) GetViewCount() int64 { //gd:OpenXRAPIExtension.get_view_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_view_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_view_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetViewConfiguration() int64 { //gd:OpenXRAPIExtension.get_view_configuration
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_view_configuration, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_view_configuration, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsInitialized() bool { //gd:OpenXRAPIExtension.is_initialized
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_initialized, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_initialized, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsRunning() bool { //gd:OpenXRAPIExtension.is_running
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_running, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_running, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCustomPlaySpace(space uintptr) { //gd:OpenXRAPIExtension.set_custom_play_space
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_custom_play_space, 0|(gdextension.SizePointer<<4), &struct{ space gdextension.Pointer }{gdextension.Pointer(space)})
+	r_args := struct{ space gdunsafe.Pointer }{gdunsafe.Pointer(space)}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_custom_play_space, gdunsafe.Shape(0|(gdunsafe.ShapePointer<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPlaySpace() int64 { //gd:OpenXRAPIExtension.get_play_space
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_play_space, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_play_space, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPredictedDisplayTime() int64 { //gd:OpenXRAPIExtension.get_predicted_display_time
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_predicted_display_time, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_predicted_display_time, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetNextFrameTime() int64 { //gd:OpenXRAPIExtension.get_next_frame_time
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_next_frame_time, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_next_frame_time, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) CanRender() bool { //gd:OpenXRAPIExtension.can_render
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.can_render, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.can_render, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) FindAction(name String.Readable, action_set RID.Any) RID.Any { //gd:OpenXRAPIExtension.find_action
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.find_action, gdextension.SizeRID|(gdextension.SizeString<<4)|(gdextension.SizeRID<<8), &struct {
-		name       gdextension.String
+	r_args := struct {
+		name       gdunsafe.String
 		action_set RID.Any
-	}{pointers.Get(gd.InternalString(name)), action_set})
+	}{pointers.Get(gd.InternalString(name)), action_set}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.find_action, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
 	return ret
 }
 func (self class) ActionGetHandle(action RID.Any) int64 { //gd:OpenXRAPIExtension.action_get_handle
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.action_get_handle, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ action RID.Any }{action})
+	r_args := struct{ action RID.Any }{action}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.action_get_handle, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetHandTracker(hand_index int64) int64 { //gd:OpenXRAPIExtension.get_hand_tracker
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_hand_tracker, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ hand_index int64 }{hand_index})
+	r_args := struct{ hand_index int64 }{hand_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_hand_tracker, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) RegisterCompositionLayerProvider(extension [1]gdclass.OpenXRExtensionWrapper) { //gd:OpenXRAPIExtension.register_composition_layer_provider
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.register_composition_layer_provider, 0|(gdextension.SizeObject<<4), &struct{ extension gdextension.Object }{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetOpenXRExtensionWrapper(extension[0])[0]))})
+	r_args := struct{ extension gdunsafe.Object }{gd.PointerWithOwnershipTransferredToGodot(gdclass.GetOpenXRExtensionWrapper(extension[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.register_composition_layer_provider, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(extension[0].Anchor())
 }
 func (self class) UnregisterCompositionLayerProvider(extension [1]gdclass.OpenXRExtensionWrapper) { //gd:OpenXRAPIExtension.unregister_composition_layer_provider
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.unregister_composition_layer_provider, 0|(gdextension.SizeObject<<4), &struct{ extension gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRExtensionWrapper(extension[0])[0]))})
+	r_args := struct{ extension gdunsafe.Object }{gdreference.GetObject(gdclass.GetOpenXRExtensionWrapper(extension[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.unregister_composition_layer_provider, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(extension[0].Anchor())
 }
 func (self class) RegisterProjectionViewsExtension(extension [1]gdclass.OpenXRExtensionWrapper) { //gd:OpenXRAPIExtension.register_projection_views_extension
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.register_projection_views_extension, 0|(gdextension.SizeObject<<4), &struct{ extension gdextension.Object }{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetOpenXRExtensionWrapper(extension[0])[0]))})
+	r_args := struct{ extension gdunsafe.Object }{gd.PointerWithOwnershipTransferredToGodot(gdclass.GetOpenXRExtensionWrapper(extension[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.register_projection_views_extension, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(extension[0].Anchor())
 }
 func (self class) UnregisterProjectionViewsExtension(extension [1]gdclass.OpenXRExtensionWrapper) { //gd:OpenXRAPIExtension.unregister_projection_views_extension
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.unregister_projection_views_extension, 0|(gdextension.SizeObject<<4), &struct{ extension gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRExtensionWrapper(extension[0])[0]))})
+	r_args := struct{ extension gdunsafe.Object }{gdreference.GetObject(gdclass.GetOpenXRExtensionWrapper(extension[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.unregister_projection_views_extension, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(extension[0].Anchor())
 }
 func (self class) RegisterFrameInfoExtension(extension [1]gdclass.OpenXRExtensionWrapper) { //gd:OpenXRAPIExtension.register_frame_info_extension
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.register_frame_info_extension, 0|(gdextension.SizeObject<<4), &struct{ extension gdextension.Object }{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetOpenXRExtensionWrapper(extension[0])[0]))})
+	r_args := struct{ extension gdunsafe.Object }{gd.PointerWithOwnershipTransferredToGodot(gdclass.GetOpenXRExtensionWrapper(extension[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.register_frame_info_extension, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(extension[0].Anchor())
 }
 func (self class) UnregisterFrameInfoExtension(extension [1]gdclass.OpenXRExtensionWrapper) { //gd:OpenXRAPIExtension.unregister_frame_info_extension
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.unregister_frame_info_extension, 0|(gdextension.SizeObject<<4), &struct{ extension gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRExtensionWrapper(extension[0])[0]))})
+	r_args := struct{ extension gdunsafe.Object }{gdreference.GetObject(gdclass.GetOpenXRExtensionWrapper(extension[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.unregister_frame_info_extension, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(extension[0].Anchor())
 }
 func (self class) RegisterProjectionLayerExtension(extension [1]gdclass.OpenXRExtensionWrapper) { //gd:OpenXRAPIExtension.register_projection_layer_extension
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.register_projection_layer_extension, 0|(gdextension.SizeObject<<4), &struct{ extension gdextension.Object }{gdextension.Object(gd.PointerWithOwnershipTransferredToGodot(gdclass.GetOpenXRExtensionWrapper(extension[0])[0]))})
+	r_args := struct{ extension gdunsafe.Object }{gd.PointerWithOwnershipTransferredToGodot(gdclass.GetOpenXRExtensionWrapper(extension[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.register_projection_layer_extension, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(extension[0].Anchor())
 }
 func (self class) UnregisterProjectionLayerExtension(extension [1]gdclass.OpenXRExtensionWrapper) { //gd:OpenXRAPIExtension.unregister_projection_layer_extension
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.unregister_projection_layer_extension, 0|(gdextension.SizeObject<<4), &struct{ extension gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRExtensionWrapper(extension[0])[0]))})
+	r_args := struct{ extension gdunsafe.Object }{gdreference.GetObject(gdclass.GetOpenXRExtensionWrapper(extension[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.unregister_projection_layer_extension, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(extension[0].Anchor())
 }
 func (self class) GetRenderStateZNear() float64 { //gd:OpenXRAPIExtension.get_render_state_z_near
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_render_state_z_near, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_render_state_z_near, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetRenderStateZFar() float64 { //gd:OpenXRAPIExtension.get_render_state_z_far
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_render_state_z_far, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_render_state_z_far, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVelocityTexture(render_target RID.Any) { //gd:OpenXRAPIExtension.set_velocity_texture
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_velocity_texture, 0|(gdextension.SizeRID<<4), &struct{ render_target RID.Any }{render_target})
+	r_args := struct{ render_target RID.Any }{render_target}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_velocity_texture, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetVelocityDepthTexture(render_target RID.Any) { //gd:OpenXRAPIExtension.set_velocity_depth_texture
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_velocity_depth_texture, 0|(gdextension.SizeRID<<4), &struct{ render_target RID.Any }{render_target})
+	r_args := struct{ render_target RID.Any }{render_target}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_velocity_depth_texture, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetVelocityTargetSize(target_size Vector2i.XY) { //gd:OpenXRAPIExtension.set_velocity_target_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_velocity_target_size, 0|(gdextension.SizeVector2i<<4), &struct{ target_size Vector2i.XY }{target_size})
+	r_args := struct{ target_size Vector2i.XY }{target_size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_velocity_target_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSupportedSwapchainFormats() Packed.Array[int64] { //gd:OpenXRAPIExtension.get_supported_swapchain_formats
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_supported_swapchain_formats, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[int64]](methods.get_supported_swapchain_formats, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int64](Array.Through(gd.WrapPacked[gd.PackedInt64Array, int64](pointers.Let[gd.PackedInt64Array](r_ret))))
 	return ret
 }
 func (self class) OpenxrSwapchainCreate(create_flags int64, usage_flags int64, swapchain_format int64, width int64, height int64, sample_count int64, array_size int64) int64 { //gd:OpenXRAPIExtension.openxr_swapchain_create
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.openxr_swapchain_create, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20)|(gdextension.SizeInt<<24)|(gdextension.SizeInt<<28), &struct {
+	r_args := struct {
 		create_flags     int64
 		usage_flags      int64
 		swapchain_format int64
@@ -919,57 +962,68 @@ func (self class) OpenxrSwapchainCreate(create_flags int64, usage_flags int64, s
 		height           int64
 		sample_count     int64
 		array_size       int64
-	}{create_flags, usage_flags, swapchain_format, width, height, sample_count, array_size})
+	}{create_flags, usage_flags, swapchain_format, width, height, sample_count, array_size}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.openxr_swapchain_create, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeInt<<28)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) OpenxrSwapchainFree(swapchain int64) { //gd:OpenXRAPIExtension.openxr_swapchain_free
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.openxr_swapchain_free, 0|(gdextension.SizeInt<<4), &struct{ swapchain int64 }{swapchain})
+	r_args := struct{ swapchain int64 }{swapchain}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.openxr_swapchain_free, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) OpenxrSwapchainGetSwapchain(swapchain int64) int64 { //gd:OpenXRAPIExtension.openxr_swapchain_get_swapchain
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.openxr_swapchain_get_swapchain, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ swapchain int64 }{swapchain})
+	r_args := struct{ swapchain int64 }{swapchain}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.openxr_swapchain_get_swapchain, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) OpenxrSwapchainAcquire(swapchain int64) { //gd:OpenXRAPIExtension.openxr_swapchain_acquire
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.openxr_swapchain_acquire, 0|(gdextension.SizeInt<<4), &struct{ swapchain int64 }{swapchain})
+	r_args := struct{ swapchain int64 }{swapchain}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.openxr_swapchain_acquire, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) OpenxrSwapchainGetImage(swapchain int64) RID.Any { //gd:OpenXRAPIExtension.openxr_swapchain_get_image
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.openxr_swapchain_get_image, gdextension.SizeRID|(gdextension.SizeInt<<4), &struct{ swapchain int64 }{swapchain})
+	r_args := struct{ swapchain int64 }{swapchain}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.openxr_swapchain_get_image, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) OpenxrSwapchainRelease(swapchain int64) { //gd:OpenXRAPIExtension.openxr_swapchain_release
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.openxr_swapchain_release, 0|(gdextension.SizeInt<<4), &struct{ swapchain int64 }{swapchain})
+	r_args := struct{ swapchain int64 }{swapchain}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.openxr_swapchain_release, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetProjectionLayer() int64 { //gd:OpenXRAPIExtension.get_projection_layer
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_projection_layer, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_projection_layer, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRenderRegion(render_region Rect2i.PositionSize) { //gd:OpenXRAPIExtension.set_render_region
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_render_region, 0|(gdextension.SizeRect2i<<4), &struct{ render_region Rect2i.PositionSize }{render_region})
+	r_args := struct{ render_region Rect2i.PositionSize }{render_region}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_render_region, gdunsafe.Shape(0|(gdunsafe.ShapeRect2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetEmulateEnvironmentBlendModeAlphaBlend(enabled bool) { //gd:OpenXRAPIExtension.set_emulate_environment_blend_mode_alpha_blend
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_emulate_environment_blend_mode_alpha_blend, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emulate_environment_blend_mode_alpha_blend, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEnvironmentBlendModeAlphaSupported() OpenXRAlphaBlendModeSupport { //gd:OpenXRAPIExtension.is_environment_blend_mode_alpha_supported
-	var r_ret = noescape.Call[OpenXRAlphaBlendModeSupport](gd.ObjectChecked(self.AsObject()), methods.is_environment_blend_mode_alpha_supported, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[OpenXRAlphaBlendModeSupport](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.is_environment_blend_mode_alpha_supported, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) UpdateMainSwapchainSize() { //gd:OpenXRAPIExtension.update_main_swapchain_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.update_main_swapchain_size, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.update_main_swapchain_size, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsOpenXRAPIExtension() Advanced         { return Advanced(o) }

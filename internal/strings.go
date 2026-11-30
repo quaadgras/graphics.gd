@@ -5,8 +5,7 @@ package gd
 import (
 	"unsafe"
 
-	"graphics.gd/internal/gdextension"
-	"graphics.gd/internal/noescape"
+	gdunsafe "graphics.gd"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/internal/rodatacheck"
 	"graphics.gd/internal/threadcheck"
@@ -15,34 +14,34 @@ import (
 )
 
 var (
-	static_string_names = make(map[string]gdextension.StringName)
-	static_strings      = make(map[string]gdextension.String)
-	static_nodepaths    = make(map[string]gdextension.NodePath)
+	static_string_names = make(map[string]gdunsafe.StringName)
+	static_strings      = make(map[string]gdunsafe.String)
+	static_nodepaths    = make(map[string]gdunsafe.NodePath)
 )
 
 func init() {
 	RegisterCleanup(func() {
 		for _, name := range static_string_names {
-			noescape.Free(gdextension.TypeStringName, &name)
+			free(name)
 		}
 		for _, name := range static_strings {
-			noescape.Free(gdextension.TypeString, &name)
+			free(name)
 		}
 		for _, name := range static_nodepaths {
-			noescape.Free(gdextension.TypeNodePath, &name)
+			free(name)
 		}
 	})
 }
 
 func (s String) StringName() StringName {
 	var arg = pointers.Get(s)
-	return pointers.New[StringName](noescape.Make[gdextension.StringName](builtin.creation.StringName[2], gdextension.SizeString<<4, unsafe.Pointer(&arg)))
+	return pointers.New[StringName](makeValue[gdunsafe.StringName](builtin.creation.StringName[2], gdunsafe.ShapeStringName|gdunsafe.ShapeString<<4, unsafe.Pointer(&arg)))
 }
 
 // Copy returns a copy of the string that is owned by the provided context.
 func (s String) Copy() String {
 	var arg = pointers.Get(s)
-	return pointers.New[String](noescape.Make[gdextension.String](builtin.creation.String[1], gdextension.SizeString<<4, unsafe.Pointer(&arg)))
+	return pointers.New[String](makeValue[gdunsafe.String](builtin.creation.String[1], gdunsafe.ShapeString|gdunsafe.ShapeString<<4, unsafe.Pointer(&arg)))
 }
 
 func (s String) Free() {
@@ -50,14 +49,14 @@ func (s String) Free() {
 	if !ok {
 		return
 	}
-	noescape.Free(gdextension.TypeString, &ptr)
+	free(ptr)
 }
 
 func (s String) Len() int { return int(s.Length()) }
 func (s String) Cap() int { return int(s.Length()) }
 
 func (s String) String() string {
-	if pointers.Get(s) == (gdextension.String{}) {
+	if pointers.Get(s) == (gdunsafe.String{}) {
 		return ""
 	}
 	if s.Length() == 0 {
@@ -72,7 +71,7 @@ func (s String) String() string {
 	// and slice by the number of bytes actually written (which includes the
 	// NUL terminator when the string fits, so drop a trailing NUL).
 	var buf = make([]byte, s.Length()*4+1)
-	n := gdextension.Host.Strings.Encode.UTF8(pointers.Get(s), buf)
+	n := gdunsafe.UTF8.EncodeToBytes(pointers.Get(s), buf)
 	if n > 0 && buf[n-1] == 0 {
 		n--
 	}
@@ -83,17 +82,17 @@ func (s String) String() string {
 
 func StringFromStringName(s StringName) String {
 	var arg = pointers.Get(s)
-	return pointers.New[String](noescape.Make[gdextension.String](builtin.creation.String[2], gdextension.SizeStringName<<4, unsafe.Pointer(&arg)))
+	return pointers.New[String](makeValue[gdunsafe.String](builtin.creation.String[2], gdunsafe.ShapeString|gdunsafe.ShapeStringName<<4, unsafe.Pointer(&arg)))
 }
 
 func StringFromNodePath(s NodePath) String {
 	var arg = pointers.Get(s)
-	return pointers.New[String](noescape.Make[gdextension.String](builtin.creation.String[3], gdextension.SizeNodePath<<4, unsafe.Pointer(&arg)))
+	return pointers.New[String](makeValue[gdunsafe.String](builtin.creation.String[3], gdunsafe.ShapeString|gdunsafe.ShapeNodePath<<4, unsafe.Pointer(&arg)))
 }
 
 func NewStringNameFromString(s String) StringName {
 	var arg = pointers.Get(s)
-	return pointers.New[StringName](noescape.Make[gdextension.StringName](builtin.creation.StringName[2], gdextension.SizeString<<4, unsafe.Pointer(&arg)))
+	return pointers.New[StringName](makeValue[gdunsafe.StringName](builtin.creation.StringName[2], gdunsafe.ShapeStringName|gdunsafe.ShapeString<<4, unsafe.Pointer(&arg)))
 }
 
 func (s StringName) Free() {
@@ -101,14 +100,14 @@ func (s StringName) Free() {
 	if !ok {
 		return
 	}
-	if ptr == (gdextension.StringName{}) {
+	if ptr == (gdunsafe.StringName{}) {
 		return
 	}
-	noescape.Free(gdextension.TypeStringName, &ptr)
+	free(ptr)
 }
 
 func (s StringName) String() string {
-	if pointers.Get(s) == (gdextension.StringName{}) {
+	if pointers.Get(s) == (gdunsafe.StringName{}) {
 		return ""
 	}
 	// Build the temporary conversion String as an UNTRACKED (Raw) handle
@@ -119,21 +118,21 @@ func (s StringName) String() string {
 	// can't be freed out from under us; we own its lifetime and free it
 	// once we've copied the bytes out.
 	arg := pointers.Get(s)
-	tmp := pointers.Raw[String](noescape.Make[gdextension.String](builtin.creation.String[2], gdextension.SizeStringName<<4, unsafe.Pointer(&arg)))
+	tmp := pointers.Raw[String](makeValue[gdunsafe.String](builtin.creation.String[2], gdunsafe.ShapeString|gdunsafe.ShapeStringName<<4, unsafe.Pointer(&arg)))
 	out := tmp.String()
 	raw := pointers.Get(tmp)
-	noescape.Free(gdextension.TypeString, &raw)
+	free(raw)
 	return out
 }
 
 func (s String) NodePath() NodePath {
 	var arg = pointers.Get(s)
-	return pointers.New[NodePath](noescape.Make[gdextension.NodePath](builtin.creation.NodePath[2], gdextension.SizeString<<4, unsafe.Pointer(&arg)))
+	return pointers.New[NodePath](makeValue[gdunsafe.NodePath](builtin.creation.NodePath[2], gdunsafe.ShapeNodePath|gdunsafe.ShapeString<<4, unsafe.Pointer(&arg)))
 }
 
 func (n NodePath) InternalString() String {
 	var ptr = pointers.Get(n)
-	return pointers.New[String](noescape.Make[gdextension.String](builtin.creation.String[2], gdextension.SizeNodePath<<4, unsafe.Pointer(&ptr)))
+	return pointers.New[String](makeValue[gdunsafe.String](builtin.creation.String[2], gdunsafe.ShapeString|gdunsafe.ShapeNodePath<<4, unsafe.Pointer(&ptr)))
 }
 
 func (n NodePath) String() string {
@@ -141,10 +140,10 @@ func (n NodePath) String() string {
 	// rationale as StringName.String: a tracked temp here races the
 	// main-thread Cycle when called off-thread.
 	arg := pointers.Get(n)
-	tmp := pointers.Raw[String](noescape.Make[gdextension.String](builtin.creation.String[3], gdextension.SizeNodePath<<4, unsafe.Pointer(&arg)))
+	tmp := pointers.Raw[String](makeValue[gdunsafe.String](builtin.creation.String[3], gdunsafe.ShapeString|gdunsafe.ShapeNodePath<<4, unsafe.Pointer(&arg)))
 	out := tmp.String()
 	raw := pointers.Get(tmp)
-	noescape.Free(gdextension.TypeString, &raw)
+	free(raw)
 	return out
 }
 
@@ -153,7 +152,7 @@ func (n NodePath) Free() {
 	if !ok {
 		return
 	}
-	noescape.Free(gdextension.TypeNodePath, &ptr)
+	free(ptr)
 }
 
 func InternalString(s StringType.Unicode) String {
@@ -161,7 +160,7 @@ func InternalString(s StringType.Unicode) String {
 		if name, ok := static_strings[str]; ok {
 			return pointers.Raw[String](name)
 		}
-		name := gdextension.Host.Strings.Decode.UTF8(str)
+		name := gdunsafe.UTF8.Decode(str)
 		static_strings[str] = name
 		return pointers.Raw[String](name)
 	}
@@ -196,30 +195,30 @@ func (proxy StringProxy) String(raw complex128) string {
 	return pointers.Load[String](raw).String()
 }
 func (proxy StringProxy) Index(raw complex128, n int) byte {
-	return byte(gdextension.Host.Strings.Access(pointers.Get(pointers.Load[String](raw)), n))
+	return byte(pointers.Get(pointers.Load[String](raw)).Index(n))
 }
 func (proxy StringProxy) DecodeRune(raw complex128) (StringType.Rune, int, StringType.Unicode) {
 	s := pointers.Load[String](raw)
 	next := s.Substr(0, s.Length())
-	return StringType.Rune(gdextension.Host.Strings.Access(pointers.Get(pointers.Load[String](raw)), 0)), 0, StringType.Via(WrapString(next))
+	return StringType.Rune(pointers.Get(pointers.Load[String](raw)).Index(0)), 0, StringType.Via(WrapString(next))
 }
 func (proxy StringProxy) AppendRune(raw complex128, r StringType.Rune) StringType.Unicode {
 	s := pointers.Load[String](raw)
 	str := s.Substr(0, s.Length())
-	pointers.Set(str, gdextension.Host.Strings.Append.Rune(pointers.Get(str), rune(r)))
+	pointers.Set(str, stringAppendRune(pointers.Get(str), rune(r)))
 	return StringType.Via(WrapString(str))
 }
 func (proxy StringProxy) AppendOther(raw complex128, api StringType.API, raw2 complex128) StringType.Unicode {
 	s := pointers.Load[String](raw)
 	s2 := pointers.Load[String](raw2)
 	sub := s.Substr(0, s.Length())
-	pointers.Set(sub, gdextension.Host.Strings.Append.String(pointers.Get(sub), pointers.Get(s2)))
+	pointers.Set(sub, stringAppend(pointers.Get(sub), pointers.Get(s2)))
 	return StringType.Via(WrapString(sub))
 }
 func (proxy StringProxy) AppendString(raw complex128, str string) StringType.Unicode {
 	s := pointers.Load[String](raw)
 	sub := s.Substr(0, s.Length())
-	pointers.Set(sub, gdextension.Host.Strings.Append.String(pointers.Get(sub), pointers.Get(NewString(str))))
+	pointers.Set(sub, stringAppend(pointers.Get(sub), pointers.Get(NewString(str))))
 	return StringType.Via(WrapString(sub))
 }
 func (proxy StringProxy) CompareOther(raw complex128, other_api StringType.API, raw2 complex128) int {
@@ -231,10 +230,10 @@ func InternalNodePath(s Path.ToNode) NodePath {
 		if name, ok := static_nodepaths[str]; ok {
 			return pointers.Raw[NodePath](name)
 		}
-		name := gdextension.Host.Strings.Decode.UTF8(str)
-		path := noescape.Make[gdextension.NodePath](builtin.creation.NodePath[2], gdextension.SizeString<<4, unsafe.Pointer(&name))
+		name := gdunsafe.UTF8.Decode(str)
+		path := makeValue[gdunsafe.NodePath](builtin.creation.NodePath[2], gdunsafe.ShapeNodePath|gdunsafe.ShapeString<<4, unsafe.Pointer(&name))
 		static_nodepaths[str] = path
-		noescape.Free(gdextension.TypeString, &name)
+		free(name)
 		return pointers.Raw[NodePath](path)
 	}
 	_, ptr := StringType.Proxy(s, NodePathCheck, NewNodePathProxy)
@@ -269,31 +268,31 @@ func (NodePathProxy) String(raw complex128) string {
 	return pointers.Load[NodePath](raw).String()
 }
 func (NodePathProxy) Index(raw complex128, n int) byte {
-	return byte(gdextension.Host.Strings.Access(pointers.Get(pointers.Load[NodePath](raw).InternalString()), n))
+	return byte(pointers.Get(pointers.Load[NodePath](raw).InternalString()).Index(n))
 }
 func (NodePathProxy) DecodeRune(raw complex128) (StringType.Rune, int, StringType.Unicode) {
 	s := pointers.Load[NodePath](raw)
 	str := s.InternalString()
 	next := str.Substr(0, 1)
-	return StringType.Rune(gdextension.Host.Strings.Access(pointers.Get(str), 0)), 0, StringType.Via(WrapString(next))
+	return StringType.Rune(pointers.Get(str).Index(0)), 0, StringType.Via(WrapString(next))
 }
 func (NodePathProxy) AppendRune(raw complex128, r StringType.Rune) StringType.Unicode {
 	s := pointers.Load[NodePath](raw)
 	str := s.InternalString()
-	pointers.Set(str, gdextension.Host.Strings.Append.Rune(pointers.Get(str), rune(r)))
+	pointers.Set(str, stringAppendRune(pointers.Get(str), rune(r)))
 	return StringType.Via(WrapNodePath(str.NodePath()))
 }
 func (NodePathProxy) AppendOther(raw complex128, api StringType.API, raw2 complex128) StringType.Unicode {
 	s := pointers.Load[NodePath](raw)
 	s2 := pointers.Load[NodePath](raw2)
 	sub := s.InternalString()
-	pointers.Set(sub, gdextension.Host.Strings.Append.String(pointers.Get(sub), pointers.Get(s2.InternalString())))
+	pointers.Set(sub, stringAppend(pointers.Get(sub), pointers.Get(s2.InternalString())))
 	return StringType.Via(WrapNodePath(sub.NodePath()))
 }
 func (NodePathProxy) AppendString(raw complex128, str string) StringType.Unicode {
 	s := pointers.Load[NodePath](raw)
 	sub := s.InternalString()
-	pointers.Set(sub, gdextension.Host.Strings.Append.String(pointers.Get(sub), pointers.Get(NewString(str))))
+	pointers.Set(sub, stringAppend(pointers.Get(sub), pointers.Get(NewString(str))))
 	return StringType.Via(WrapNodePath(sub.NodePath()))
 }
 func (NodePathProxy) CompareOther(raw complex128, other_api StringType.API, raw2 complex128) int {
@@ -305,7 +304,7 @@ func InternalStringName(s StringType.Name) StringName {
 		if name, ok := static_string_names[str]; ok {
 			return pointers.Raw[StringName](name)
 		}
-		name := gdextension.Host.Strings.Intern.UTF8(str)
+		name := gdunsafe.UTF8.DecodeName(str)
 		static_string_names[str] = name
 		return pointers.Raw[StringName](name)
 	}
@@ -338,33 +337,45 @@ func (StringNameProxy) String(raw complex128) string {
 func (StringNameProxy) Index(raw complex128, n int) byte {
 	name := pointers.Load[StringName](raw)
 	s := name.Substr(0, name.Length())
-	return byte(gdextension.Host.Strings.Access(pointers.Get(s), n))
+	return byte(pointers.Get(s).Index(n))
 }
 func (StringNameProxy) DecodeRune(raw complex128) (StringType.Rune, int, StringType.Unicode) {
 	s := pointers.Load[StringName](raw)
 	next := s.Substr(0, 1).StringName()
-	return StringType.Rune(gdextension.Host.Strings.Access(pointers.Get(s.Substr(0, s.Length())), 0)), 0, StringType.Via(WrapStringName(next))
+	return StringType.Rune(pointers.Get(s.Substr(0, s.Length())).Index(0)), 0, StringType.Via(WrapStringName(next))
 }
 func (StringNameProxy) AppendRune(raw complex128, r StringType.Rune) StringType.Unicode {
 	s := pointers.Load[StringName](raw)
 	str := s.Substr(0, s.Length())
-	pointers.Set(str, gdextension.Host.Strings.Append.Rune(pointers.Get(str), rune(r)))
+	pointers.Set(str, stringAppendRune(pointers.Get(str), rune(r)))
 	return StringType.Via(WrapStringName(str.StringName()))
 }
 func (StringNameProxy) AppendOther(raw complex128, api StringType.API, raw2 complex128) StringType.Unicode {
 	s := pointers.Load[StringName](raw)
 	s2 := pointers.Load[StringName](raw2).String()
 	sub := s.Substr(0, s.Length())
-	pointers.Set(sub, gdextension.Host.Strings.Append.String(pointers.Get(sub), pointers.Get(NewString(s2))))
+	pointers.Set(sub, stringAppend(pointers.Get(sub), pointers.Get(NewString(s2))))
 	return StringType.Via(WrapStringName(sub.StringName()))
 }
 func (StringNameProxy) AppendString(raw complex128, str string) StringType.Unicode {
 	s := pointers.Load[StringName](raw)
 	sub := s.Substr(0, s.Length())
-	pointers.Set(sub, gdextension.Host.Strings.Append.String(pointers.Get(sub), pointers.Get(NewString(str))))
+	pointers.Set(sub, stringAppend(pointers.Get(sub), pointers.Get(NewString(str))))
 	return StringType.Via(WrapStringName(sub.StringName()))
 }
 func (StringNameProxy) CompareOther(raw complex128, other_api StringType.API, raw2 complex128) int {
 	other := pointers.Load[StringName](raw2)
 	return int(pointers.Load[StringName](raw).CasecmpTo(other.Substr(0, other.Length())))
+}
+
+// stringAppend returns s with other appended, which replaces s.
+func stringAppend(s, other gdunsafe.String) gdunsafe.String {
+	s.Append(other)
+	return s
+}
+
+// stringAppendRune returns s with r appended, which replaces s.
+func stringAppendRune(s gdunsafe.String, r rune) gdunsafe.String {
+	s.AppendRune(r)
+	return s
 }

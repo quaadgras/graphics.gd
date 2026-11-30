@@ -7,9 +7,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -50,7 +51,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -60,7 +63,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -93,39 +96,39 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.GLTFSkin
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	get_skin_root         gdextension.MethodForClass `hash:"2455072627"`
-	set_skin_root         gdextension.MethodForClass `hash:"1286410249"`
-	get_joints_original   gdextension.MethodForClass `hash:"969006518"`
-	set_joints_original   gdextension.MethodForClass `hash:"3614634198"`
-	get_inverse_binds     gdextension.MethodForClass `hash:"2915620761"`
-	set_inverse_binds     gdextension.MethodForClass `hash:"381264803"`
-	get_joints            gdextension.MethodForClass `hash:"969006518"`
-	set_joints            gdextension.MethodForClass `hash:"3614634198"`
-	get_non_joints        gdextension.MethodForClass `hash:"969006518"`
-	set_non_joints        gdextension.MethodForClass `hash:"3614634198"`
-	get_roots             gdextension.MethodForClass `hash:"969006518"`
-	set_roots             gdextension.MethodForClass `hash:"3614634198"`
-	get_skeleton          gdextension.MethodForClass `hash:"2455072627"`
-	set_skeleton          gdextension.MethodForClass `hash:"1286410249"`
-	get_joint_i_to_bone_i gdextension.MethodForClass `hash:"2382534195"`
-	set_joint_i_to_bone_i gdextension.MethodForClass `hash:"4155329257"`
-	get_joint_i_to_name   gdextension.MethodForClass `hash:"2382534195"`
-	set_joint_i_to_name   gdextension.MethodForClass `hash:"4155329257"`
-	get_godot_skin        gdextension.MethodForClass `hash:"1032037385"`
-	set_godot_skin        gdextension.MethodForClass `hash:"3971435618"`
+	get_skin_root         gdunsafe.Method `hash:"2455072627"`
+	set_skin_root         gdunsafe.Method `hash:"1286410249"`
+	get_joints_original   gdunsafe.Method `hash:"969006518"`
+	set_joints_original   gdunsafe.Method `hash:"3614634198"`
+	get_inverse_binds     gdunsafe.Method `hash:"2915620761"`
+	set_inverse_binds     gdunsafe.Method `hash:"381264803"`
+	get_joints            gdunsafe.Method `hash:"969006518"`
+	set_joints            gdunsafe.Method `hash:"3614634198"`
+	get_non_joints        gdunsafe.Method `hash:"969006518"`
+	set_non_joints        gdunsafe.Method `hash:"3614634198"`
+	get_roots             gdunsafe.Method `hash:"969006518"`
+	set_roots             gdunsafe.Method `hash:"3614634198"`
+	get_skeleton          gdunsafe.Method `hash:"2455072627"`
+	set_skeleton          gdunsafe.Method `hash:"1286410249"`
+	get_joint_i_to_bone_i gdunsafe.Method `hash:"2382534195"`
+	set_joint_i_to_bone_i gdunsafe.Method `hash:"4155329257"`
+	get_joint_i_to_name   gdunsafe.Method `hash:"2382534195"`
+	set_joint_i_to_name   gdunsafe.Method `hash:"4155329257"`
+	get_godot_skin        gdunsafe.Method `hash:"1032037385"`
+	set_godot_skin        gdunsafe.Method `hash:"3971435618"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("GLTFSkin")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("GLTFSkin")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -144,14 +147,14 @@ type class [1]gdclass.GLTFSkin
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewGLTFSkin(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewGLTFSkin(obj[0])
 		return true
 	}
@@ -167,15 +170,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetGLTFSkin(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.GLTFSkin{gdclass.NewGLTFSkin(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.GLTFSkin{gdclass.NewGLTFSkin(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -281,118 +284,130 @@ func (self Instance) SetGodotSkin(value Skin.Instance) Instance { //gd:GLTFSkin.
 }
 
 func (self class) GetSkinRoot() int64 { //gd:GLTFSkin.get_skin_root
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_skin_root, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_skin_root, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSkinRoot(skin_root int64) { //gd:GLTFSkin.set_skin_root
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_skin_root, 0|(gdextension.SizeInt<<4), &struct{ skin_root int64 }{skin_root})
+	r_args := struct{ skin_root int64 }{skin_root}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_skin_root, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJointsOriginal() Packed.Array[int32] { //gd:GLTFSkin.get_joints_original
-	var r_ret = jumponly.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_joints_original, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[int32]](methods.get_joints_original, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) SetJointsOriginal(joints_original Packed.Array[int32]) { //gd:GLTFSkin.set_joints_original
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_joints_original, 0|(gdextension.SizePackedArray<<4), &struct {
-		joints_original gdextension.PackedArray[int32]
-	}{pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](joints_original))})
+	r_args := struct{ joints_original gdunsafe.PackedArray[int32] }{pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](joints_original))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_joints_original, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(joints_original)
 }
 func (self class) GetInverseBinds() Array.Contains[Transform3D.BasisOrigin] { //gd:GLTFSkin.get_inverse_binds
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_inverse_binds, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_inverse_binds, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Transform3D.BasisOrigin](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetInverseBinds(inverse_binds Array.Contains[Transform3D.BasisOrigin]) { //gd:GLTFSkin.set_inverse_binds
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_inverse_binds, 0|(gdextension.SizeArray<<4), &struct{ inverse_binds gdextension.Array }{pointers.Get(gd.InternalArray(inverse_binds))})
+	r_args := struct{ inverse_binds gdunsafe.Array }{pointers.Get(gd.InternalArray(inverse_binds))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_inverse_binds, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(inverse_binds)
 }
 func (self class) GetJoints() Packed.Array[int32] { //gd:GLTFSkin.get_joints
-	var r_ret = jumponly.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_joints, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[int32]](methods.get_joints, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) SetJoints(joints Packed.Array[int32]) { //gd:GLTFSkin.set_joints
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_joints, 0|(gdextension.SizePackedArray<<4), &struct {
-		joints gdextension.PackedArray[int32]
-	}{pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](joints))})
+	r_args := struct{ joints gdunsafe.PackedArray[int32] }{pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](joints))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_joints, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(joints)
 }
 func (self class) GetNonJoints() Packed.Array[int32] { //gd:GLTFSkin.get_non_joints
-	var r_ret = jumponly.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_non_joints, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[int32]](methods.get_non_joints, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) SetNonJoints(non_joints Packed.Array[int32]) { //gd:GLTFSkin.set_non_joints
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_non_joints, 0|(gdextension.SizePackedArray<<4), &struct {
-		non_joints gdextension.PackedArray[int32]
-	}{pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](non_joints))})
+	r_args := struct{ non_joints gdunsafe.PackedArray[int32] }{pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](non_joints))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_non_joints, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(non_joints)
 }
 func (self class) GetRoots() Packed.Array[int32] { //gd:GLTFSkin.get_roots
-	var r_ret = jumponly.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_roots, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[int32]](methods.get_roots, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) SetRoots(roots Packed.Array[int32]) { //gd:GLTFSkin.set_roots
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_roots, 0|(gdextension.SizePackedArray<<4), &struct {
-		roots gdextension.PackedArray[int32]
-	}{pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](roots))})
+	r_args := struct{ roots gdunsafe.PackedArray[int32] }{pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](roots))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_roots, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(roots)
 }
 func (self class) GetSkeleton() int64 { //gd:GLTFSkin.get_skeleton
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_skeleton, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_skeleton, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSkeleton(skeleton int64) { //gd:GLTFSkin.set_skeleton
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_skeleton, 0|(gdextension.SizeInt<<4), &struct{ skeleton int64 }{skeleton})
+	r_args := struct{ skeleton int64 }{skeleton}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_skeleton, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJointIToBoneI() Dictionary.Any { //gd:GLTFSkin.get_joint_i_to_bone_i
-	var r_ret = noescape.Call[gdextension.Dictionary](gd.ObjectChecked(self.AsObject()), methods.get_joint_i_to_bone_i, gdextension.SizeDictionary, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Dictionary](methods.get_joint_i_to_bone_i, gdunsafe.Shape(gdunsafe.ShapeDictionary), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) SetJointIToBoneI(joint_i_to_bone_i Dictionary.Any) { //gd:GLTFSkin.set_joint_i_to_bone_i
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_joint_i_to_bone_i, 0|(gdextension.SizeDictionary<<4), &struct{ joint_i_to_bone_i gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(joint_i_to_bone_i))})
+	r_args := struct{ joint_i_to_bone_i gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(joint_i_to_bone_i))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_joint_i_to_bone_i, gdunsafe.Shape(0|(gdunsafe.ShapeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(joint_i_to_bone_i)
 }
 func (self class) GetJointIToName() Dictionary.Any { //gd:GLTFSkin.get_joint_i_to_name
-	var r_ret = noescape.Call[gdextension.Dictionary](gd.ObjectChecked(self.AsObject()), methods.get_joint_i_to_name, gdextension.SizeDictionary, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Dictionary](methods.get_joint_i_to_name, gdunsafe.Shape(gdunsafe.ShapeDictionary), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) SetJointIToName(joint_i_to_name Dictionary.Any) { //gd:GLTFSkin.set_joint_i_to_name
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_joint_i_to_name, 0|(gdextension.SizeDictionary<<4), &struct{ joint_i_to_name gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(joint_i_to_name))})
+	r_args := struct{ joint_i_to_name gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(joint_i_to_name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_joint_i_to_name, gdunsafe.Shape(0|(gdunsafe.ShapeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(joint_i_to_name)
 }
 func (self class) GetGodotSkin() [1]gdclass.Skin { //gd:GLTFSkin.get_godot_skin
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_godot_skin, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_godot_skin, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Skin{gdclass.NewSkin(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetGodotSkin(godot_skin [1]gdclass.Skin) { //gd:GLTFSkin.set_godot_skin
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_godot_skin, 0|(gdextension.SizeObject<<4), &struct{ godot_skin gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetSkin(godot_skin[0])[0]))})
+	r_args := struct{ godot_skin gdunsafe.Object }{gdreference.GetObject(gdclass.GetSkin(godot_skin[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_godot_skin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(godot_skin[0].Anchor())
 }

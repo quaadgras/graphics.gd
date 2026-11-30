@@ -22,9 +22,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -68,7 +69,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -78,7 +81,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -111,49 +114,49 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.MultiMesh
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_mesh                              gdextension.MethodForClass `hash:"194775623"`
-	get_mesh                              gdextension.MethodForClass `hash:"1808005922"`
-	set_use_colors                        gdextension.MethodForClass `hash:"2586408642"`
-	is_using_colors                       gdextension.MethodForClass `hash:"36873697"`
-	set_use_custom_data                   gdextension.MethodForClass `hash:"2586408642"`
-	is_using_custom_data                  gdextension.MethodForClass `hash:"36873697"`
-	set_transform_format                  gdextension.MethodForClass `hash:"2404750322"`
-	get_transform_format                  gdextension.MethodForClass `hash:"2444156481"`
-	set_instance_count                    gdextension.MethodForClass `hash:"1286410249"`
-	get_instance_count                    gdextension.MethodForClass `hash:"3905245786"`
-	set_visible_instance_count            gdextension.MethodForClass `hash:"1286410249"`
-	get_visible_instance_count            gdextension.MethodForClass `hash:"3905245786"`
-	set_physics_interpolation_quality     gdextension.MethodForClass `hash:"1819488408"`
-	get_physics_interpolation_quality     gdextension.MethodForClass `hash:"1465701882"`
-	set_instance_transform                gdextension.MethodForClass `hash:"3616898986"`
-	set_instance_transform_2d             gdextension.MethodForClass `hash:"30160968"`
-	get_instance_transform                gdextension.MethodForClass `hash:"1965739696"`
-	get_instance_transform_2d             gdextension.MethodForClass `hash:"3836996910"`
-	set_instance_color                    gdextension.MethodForClass `hash:"2878471219"`
-	get_instance_color                    gdextension.MethodForClass `hash:"3457211756"`
-	set_instance_custom_data              gdextension.MethodForClass `hash:"2878471219"`
-	get_instance_custom_data              gdextension.MethodForClass `hash:"3457211756"`
-	reset_instance_physics_interpolation  gdextension.MethodForClass `hash:"1286410249"`
-	reset_instances_physics_interpolation gdextension.MethodForClass `hash:"3218959716"`
-	set_custom_aabb                       gdextension.MethodForClass `hash:"259215842"`
-	get_custom_aabb                       gdextension.MethodForClass `hash:"1068685055"`
-	get_aabb                              gdextension.MethodForClass `hash:"1068685055"`
-	get_buffer                            gdextension.MethodForClass `hash:"675695659"`
-	set_buffer                            gdextension.MethodForClass `hash:"2899603908"`
-	set_buffer_interpolated               gdextension.MethodForClass `hash:"3514430332"`
+	set_mesh                              gdunsafe.Method `hash:"194775623"`
+	get_mesh                              gdunsafe.Method `hash:"1808005922"`
+	set_use_colors                        gdunsafe.Method `hash:"2586408642"`
+	is_using_colors                       gdunsafe.Method `hash:"36873697"`
+	set_use_custom_data                   gdunsafe.Method `hash:"2586408642"`
+	is_using_custom_data                  gdunsafe.Method `hash:"36873697"`
+	set_transform_format                  gdunsafe.Method `hash:"2404750322"`
+	get_transform_format                  gdunsafe.Method `hash:"2444156481"`
+	set_instance_count                    gdunsafe.Method `hash:"1286410249"`
+	get_instance_count                    gdunsafe.Method `hash:"3905245786"`
+	set_visible_instance_count            gdunsafe.Method `hash:"1286410249"`
+	get_visible_instance_count            gdunsafe.Method `hash:"3905245786"`
+	set_physics_interpolation_quality     gdunsafe.Method `hash:"1819488408"`
+	get_physics_interpolation_quality     gdunsafe.Method `hash:"1465701882"`
+	set_instance_transform                gdunsafe.Method `hash:"3616898986"`
+	set_instance_transform_2d             gdunsafe.Method `hash:"30160968"`
+	get_instance_transform                gdunsafe.Method `hash:"1965739696"`
+	get_instance_transform_2d             gdunsafe.Method `hash:"3836996910"`
+	set_instance_color                    gdunsafe.Method `hash:"2878471219"`
+	get_instance_color                    gdunsafe.Method `hash:"3457211756"`
+	set_instance_custom_data              gdunsafe.Method `hash:"2878471219"`
+	get_instance_custom_data              gdunsafe.Method `hash:"3457211756"`
+	reset_instance_physics_interpolation  gdunsafe.Method `hash:"1286410249"`
+	reset_instances_physics_interpolation gdunsafe.Method `hash:"3218959716"`
+	set_custom_aabb                       gdunsafe.Method `hash:"259215842"`
+	get_custom_aabb                       gdunsafe.Method `hash:"1068685055"`
+	get_aabb                              gdunsafe.Method `hash:"1068685055"`
+	get_buffer                            gdunsafe.Method `hash:"675695659"`
+	set_buffer                            gdunsafe.Method `hash:"2899603908"`
+	set_buffer_interpolated               gdunsafe.Method `hash:"3514430332"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("MultiMesh")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("MultiMesh")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -306,14 +309,14 @@ type class [1]gdclass.MultiMesh
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewMultiMesh(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewMultiMesh(obj[0])
 		return true
 	}
@@ -329,15 +332,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetMultiMesh(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.MultiMesh{gdclass.NewMultiMesh(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.MultiMesh{gdclass.NewMultiMesh(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -479,170 +482,198 @@ func (self Instance) SetPhysicsInterpolationQuality(value PhysicsInterpolationQu
 }
 
 func (self class) SetMesh(mesh [1]gdclass.Mesh) { //gd:MultiMesh.set_mesh
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_mesh, 0|(gdextension.SizeObject<<4), &struct{ mesh gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetMesh(mesh[0])[0]))})
+	r_args := struct{ mesh gdunsafe.Object }{gdreference.GetObject(gdclass.GetMesh(mesh[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mesh, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(mesh[0].Anchor())
 }
 func (self class) GetMesh() [1]gdclass.Mesh { //gd:MultiMesh.get_mesh
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_mesh, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_mesh, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Mesh{gdclass.NewMesh(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetUseColors(enable bool) { //gd:MultiMesh.set_use_colors
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_colors, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_colors, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingColors() bool { //gd:MultiMesh.is_using_colors
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_using_colors, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_using_colors, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUseCustomData(enable bool) { //gd:MultiMesh.set_use_custom_data
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_custom_data, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_custom_data, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingCustomData() bool { //gd:MultiMesh.is_using_custom_data
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_using_custom_data, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_using_custom_data, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTransformFormat(format TransformFormat) { //gd:MultiMesh.set_transform_format
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_transform_format, 0|(gdextension.SizeInt<<4), &struct{ format TransformFormat }{format})
+	r_args := struct{ format TransformFormat }{format}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_transform_format, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTransformFormat() TransformFormat { //gd:MultiMesh.get_transform_format
-	var r_ret = jumponly.Call[TransformFormat](gd.ObjectChecked(self.AsObject()), methods.get_transform_format, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[TransformFormat](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_transform_format, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetInstanceCount(count int64) { //gd:MultiMesh.set_instance_count
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_instance_count, 0|(gdextension.SizeInt<<4), &struct{ count int64 }{count})
+	r_args := struct{ count int64 }{count}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_instance_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInstanceCount() int64 { //gd:MultiMesh.get_instance_count
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_instance_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_instance_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVisibleInstanceCount(count int64) { //gd:MultiMesh.set_visible_instance_count
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_visible_instance_count, 0|(gdextension.SizeInt<<4), &struct{ count int64 }{count})
+	r_args := struct{ count int64 }{count}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visible_instance_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVisibleInstanceCount() int64 { //gd:MultiMesh.get_visible_instance_count
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_visible_instance_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_visible_instance_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPhysicsInterpolationQuality(quality PhysicsInterpolationQuality) { //gd:MultiMesh.set_physics_interpolation_quality
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_physics_interpolation_quality, 0|(gdextension.SizeInt<<4), &struct{ quality PhysicsInterpolationQuality }{quality})
+	r_args := struct{ quality PhysicsInterpolationQuality }{quality}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_physics_interpolation_quality, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPhysicsInterpolationQuality() PhysicsInterpolationQuality { //gd:MultiMesh.get_physics_interpolation_quality
-	var r_ret = jumponly.Call[PhysicsInterpolationQuality](gd.ObjectChecked(self.AsObject()), methods.get_physics_interpolation_quality, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[PhysicsInterpolationQuality](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_physics_interpolation_quality, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetInstanceTransform(instance int64, transform Transform3D.BasisOrigin) { //gd:MultiMesh.set_instance_transform
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_instance_transform, 0|(gdextension.SizeInt<<4)|(gdextension.SizeTransform3D<<8), &struct {
+	r_args := struct {
 		instance  int64
 		transform Transform3D.BasisOrigin
-	}{instance, gd.Transposed(transform)})
+	}{instance, gd.Transposed(transform)}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_instance_transform, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeTransform3D<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetInstanceTransform2d(instance int64, transform Transform2D.OriginXY) { //gd:MultiMesh.set_instance_transform_2d
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_instance_transform_2d, 0|(gdextension.SizeInt<<4)|(gdextension.SizeTransform2D<<8), &struct {
+	r_args := struct {
 		instance  int64
 		transform Transform2D.OriginXY
-	}{instance, transform})
+	}{instance, transform}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_instance_transform_2d, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeTransform2D<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInstanceTransform(instance int64) Transform3D.BasisOrigin { //gd:MultiMesh.get_instance_transform
-	var r_ret = noescape.Call[Transform3D.BasisOrigin](gd.ObjectChecked(self.AsObject()), methods.get_instance_transform, gdextension.SizeTransform3D|(gdextension.SizeInt<<4), &struct{ instance int64 }{instance})
+	r_args := struct{ instance int64 }{instance}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Transform3D.BasisOrigin](methods.get_instance_transform, gdunsafe.Shape(gdunsafe.ShapeTransform3D|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
 	return ret
 }
 func (self class) GetInstanceTransform2d(instance int64) Transform2D.OriginXY { //gd:MultiMesh.get_instance_transform_2d
-	var r_ret = noescape.Call[Transform2D.OriginXY](gd.ObjectChecked(self.AsObject()), methods.get_instance_transform_2d, gdextension.SizeTransform2D|(gdextension.SizeInt<<4), &struct{ instance int64 }{instance})
+	r_args := struct{ instance int64 }{instance}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Transform2D.OriginXY](methods.get_instance_transform_2d, gdunsafe.Shape(gdunsafe.ShapeTransform2D|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetInstanceColor(instance int64, color Color.RGBA) { //gd:MultiMesh.set_instance_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_instance_color, 0|(gdextension.SizeInt<<4)|(gdextension.SizeColor<<8), &struct {
+	r_args := struct {
 		instance int64
 		color    Color.RGBA
-	}{instance, color})
+	}{instance, color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_instance_color, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInstanceColor(instance int64) Color.RGBA { //gd:MultiMesh.get_instance_color
-	var r_ret = noescape.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_instance_color, gdextension.SizeColor|(gdextension.SizeInt<<4), &struct{ instance int64 }{instance})
+	r_args := struct{ instance int64 }{instance}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Color.RGBA](methods.get_instance_color, gdunsafe.Shape(gdunsafe.ShapeColor|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetInstanceCustomData(instance int64, custom_data Color.RGBA) { //gd:MultiMesh.set_instance_custom_data
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_instance_custom_data, 0|(gdextension.SizeInt<<4)|(gdextension.SizeColor<<8), &struct {
+	r_args := struct {
 		instance    int64
 		custom_data Color.RGBA
-	}{instance, custom_data})
+	}{instance, custom_data}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_instance_custom_data, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInstanceCustomData(instance int64) Color.RGBA { //gd:MultiMesh.get_instance_custom_data
-	var r_ret = noescape.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_instance_custom_data, gdextension.SizeColor|(gdextension.SizeInt<<4), &struct{ instance int64 }{instance})
+	r_args := struct{ instance int64 }{instance}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Color.RGBA](methods.get_instance_custom_data, gdunsafe.Shape(gdunsafe.ShapeColor|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ResetInstancePhysicsInterpolation(instance int64) { //gd:MultiMesh.reset_instance_physics_interpolation
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.reset_instance_physics_interpolation, 0|(gdextension.SizeInt<<4), &struct{ instance int64 }{instance})
+	r_args := struct{ instance int64 }{instance}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.reset_instance_physics_interpolation, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ResetInstancesPhysicsInterpolation() { //gd:MultiMesh.reset_instances_physics_interpolation
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.reset_instances_physics_interpolation, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.reset_instances_physics_interpolation, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetCustomAabb(aabb AABB.PositionSize) { //gd:MultiMesh.set_custom_aabb
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_custom_aabb, 0|(gdextension.SizeAABB<<4), &struct{ aabb AABB.PositionSize }{aabb})
+	r_args := struct{ aabb AABB.PositionSize }{aabb}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_custom_aabb, gdunsafe.Shape(0|(gdunsafe.ShapeAABB<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCustomAabb() AABB.PositionSize { //gd:MultiMesh.get_custom_aabb
-	var r_ret = jumponly.Call[AABB.PositionSize](gd.ObjectChecked(self.AsObject()), methods.get_custom_aabb, gdextension.SizeAABB, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[AABB.PositionSize](gd.ObjectChecked(self.AsObject()), methods.get_custom_aabb, gdunsafe.Shape(gdunsafe.ShapeAABB), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetAabb() AABB.PositionSize { //gd:MultiMesh.get_aabb
-	var r_ret = noescape.Call[AABB.PositionSize](gd.ObjectChecked(self.AsObject()), methods.get_aabb, gdextension.SizeAABB, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[AABB.PositionSize](methods.get_aabb, gdunsafe.Shape(gdunsafe.ShapeAABB), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetBuffer() Packed.Array[float32] { //gd:MultiMesh.get_buffer
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_buffer, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[float32]](methods.get_buffer, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[float32](Array.Through(gd.WrapPacked[gd.PackedFloat32Array, float32](pointers.Let[gd.PackedFloat32Array](r_ret))))
 	return ret
 }
 func (self class) SetBuffer(buffer Packed.Array[float32]) { //gd:MultiMesh.set_buffer
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_buffer, 0|(gdextension.SizePackedArray<<4), &struct {
-		buffer gdextension.PackedArray[float32]
-	}{pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](buffer))})
+	r_args := struct{ buffer gdunsafe.PackedArray[float32] }{pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](buffer))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_buffer, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(buffer)
 }
 func (self class) SetBufferInterpolated(buffer_curr Packed.Array[float32], buffer_prev Packed.Array[float32]) { //gd:MultiMesh.set_buffer_interpolated
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_buffer_interpolated, 0|(gdextension.SizePackedArray<<4)|(gdextension.SizePackedArray<<8), &struct {
-		buffer_curr gdextension.PackedArray[float32]
-		buffer_prev gdextension.PackedArray[float32]
-	}{pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](buffer_curr)), pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](buffer_prev))})
+	r_args := struct {
+		buffer_curr gdunsafe.PackedArray[float32]
+		buffer_prev gdunsafe.PackedArray[float32]
+	}{pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](buffer_curr)), pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](buffer_prev))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_buffer_interpolated, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(buffer_curr)
 	runtime.KeepAlive(buffer_prev)

@@ -15,9 +15,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -55,7 +56,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -64,7 +67,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -97,37 +100,37 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.RDAccelerationStructureGeometry
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_flags         gdextension.MethodForClass `hash:"1046628555"`
-	get_flags         gdextension.MethodForClass `hash:"1694887119"`
-	set_vertex_buffer gdextension.MethodForClass `hash:"2722037293"`
-	get_vertex_buffer gdextension.MethodForClass `hash:"2944877500"`
-	set_vertex_offset gdextension.MethodForClass `hash:"1286410249"`
-	get_vertex_offset gdextension.MethodForClass `hash:"3905245786"`
-	set_vertex_stride gdextension.MethodForClass `hash:"1286410249"`
-	get_vertex_stride gdextension.MethodForClass `hash:"3905245786"`
-	set_vertex_count  gdextension.MethodForClass `hash:"1286410249"`
-	get_vertex_count  gdextension.MethodForClass `hash:"3905245786"`
-	set_vertex_format gdextension.MethodForClass `hash:"565531219"`
-	get_vertex_format gdextension.MethodForClass `hash:"2235804183"`
-	set_index_buffer  gdextension.MethodForClass `hash:"2722037293"`
-	get_index_buffer  gdextension.MethodForClass `hash:"2944877500"`
-	set_index_offset  gdextension.MethodForClass `hash:"1286410249"`
-	get_index_offset  gdextension.MethodForClass `hash:"3905245786"`
-	set_index_count   gdextension.MethodForClass `hash:"1286410249"`
-	get_index_count   gdextension.MethodForClass `hash:"3905245786"`
+	set_flags         gdunsafe.Method `hash:"1046628555"`
+	get_flags         gdunsafe.Method `hash:"1694887119"`
+	set_vertex_buffer gdunsafe.Method `hash:"2722037293"`
+	get_vertex_buffer gdunsafe.Method `hash:"2944877500"`
+	set_vertex_offset gdunsafe.Method `hash:"1286410249"`
+	get_vertex_offset gdunsafe.Method `hash:"3905245786"`
+	set_vertex_stride gdunsafe.Method `hash:"1286410249"`
+	get_vertex_stride gdunsafe.Method `hash:"3905245786"`
+	set_vertex_count  gdunsafe.Method `hash:"1286410249"`
+	get_vertex_count  gdunsafe.Method `hash:"3905245786"`
+	set_vertex_format gdunsafe.Method `hash:"565531219"`
+	get_vertex_format gdunsafe.Method `hash:"2235804183"`
+	set_index_buffer  gdunsafe.Method `hash:"2722037293"`
+	get_index_buffer  gdunsafe.Method `hash:"2944877500"`
+	set_index_offset  gdunsafe.Method `hash:"1286410249"`
+	get_index_offset  gdunsafe.Method `hash:"3905245786"`
+	set_index_count   gdunsafe.Method `hash:"1286410249"`
+	get_index_count   gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("RDAccelerationStructureGeometry")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("RDAccelerationStructureGeometry")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -146,14 +149,14 @@ type class [1]gdclass.RDAccelerationStructureGeometry
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewRDAccelerationStructureGeometry(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewRDAccelerationStructureGeometry(obj[0])
 		return true
 	}
@@ -169,15 +172,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetRDAccelerationStructureGeometry(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.RDAccelerationStructureGeometry{gdclass.NewRDAccelerationStructureGeometry(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.RDAccelerationStructureGeometry{gdclass.NewRDAccelerationStructureGeometry(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -312,93 +315,111 @@ func (self Instance) SetIndexCount(value int) Instance { //gd:RDAccelerationStru
 }
 
 func (self class) SetFlags(p_member Rendering.AccelerationStructureGeometryFlagBits) { //gd:RDAccelerationStructureGeometry.set_flags
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_flags, 0|(gdextension.SizeInt<<4), &struct {
+	r_args := struct {
 		p_member Rendering.AccelerationStructureGeometryFlagBits
-	}{p_member})
+	}{p_member}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFlags() Rendering.AccelerationStructureGeometryFlagBits { //gd:RDAccelerationStructureGeometry.get_flags
-	var r_ret = noescape.Call[Rendering.AccelerationStructureGeometryFlagBits](gd.ObjectChecked(self.AsObject()), methods.get_flags, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.AccelerationStructureGeometryFlagBits](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_flags, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVertexBuffer(p_member RID.Any) { //gd:RDAccelerationStructureGeometry.set_vertex_buffer
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_vertex_buffer, 0|(gdextension.SizeRID<<4), &struct{ p_member RID.Any }{p_member})
+	r_args := struct{ p_member RID.Any }{p_member}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertex_buffer, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVertexBuffer() RID.Any { //gd:RDAccelerationStructureGeometry.get_vertex_buffer
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_vertex_buffer, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.get_vertex_buffer, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVertexOffset(p_member int64) { //gd:RDAccelerationStructureGeometry.set_vertex_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_vertex_offset, 0|(gdextension.SizeInt<<4), &struct{ p_member int64 }{p_member})
+	r_args := struct{ p_member int64 }{p_member}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertex_offset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVertexOffset() int64 { //gd:RDAccelerationStructureGeometry.get_vertex_offset
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_vertex_offset, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_vertex_offset, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVertexStride(p_member int64) { //gd:RDAccelerationStructureGeometry.set_vertex_stride
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_vertex_stride, 0|(gdextension.SizeInt<<4), &struct{ p_member int64 }{p_member})
+	r_args := struct{ p_member int64 }{p_member}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertex_stride, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVertexStride() int64 { //gd:RDAccelerationStructureGeometry.get_vertex_stride
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_vertex_stride, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_vertex_stride, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVertexCount(p_member int64) { //gd:RDAccelerationStructureGeometry.set_vertex_count
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_vertex_count, 0|(gdextension.SizeInt<<4), &struct{ p_member int64 }{p_member})
+	r_args := struct{ p_member int64 }{p_member}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertex_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVertexCount() int64 { //gd:RDAccelerationStructureGeometry.get_vertex_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_vertex_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_vertex_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVertexFormat(p_member Rendering.DataFormat) { //gd:RDAccelerationStructureGeometry.set_vertex_format
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_vertex_format, 0|(gdextension.SizeInt<<4), &struct{ p_member Rendering.DataFormat }{p_member})
+	r_args := struct{ p_member Rendering.DataFormat }{p_member}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertex_format, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVertexFormat() Rendering.DataFormat { //gd:RDAccelerationStructureGeometry.get_vertex_format
-	var r_ret = noescape.Call[Rendering.DataFormat](gd.ObjectChecked(self.AsObject()), methods.get_vertex_format, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.DataFormat](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_vertex_format, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetIndexBuffer(p_member RID.Any) { //gd:RDAccelerationStructureGeometry.set_index_buffer
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_index_buffer, 0|(gdextension.SizeRID<<4), &struct{ p_member RID.Any }{p_member})
+	r_args := struct{ p_member RID.Any }{p_member}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_index_buffer, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetIndexBuffer() RID.Any { //gd:RDAccelerationStructureGeometry.get_index_buffer
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_index_buffer, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.get_index_buffer, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetIndexOffset(p_member int64) { //gd:RDAccelerationStructureGeometry.set_index_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_index_offset, 0|(gdextension.SizeInt<<4), &struct{ p_member int64 }{p_member})
+	r_args := struct{ p_member int64 }{p_member}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_index_offset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetIndexOffset() int64 { //gd:RDAccelerationStructureGeometry.get_index_offset
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_index_offset, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_index_offset, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetIndexCount(p_member int64) { //gd:RDAccelerationStructureGeometry.set_index_count
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_index_count, 0|(gdextension.SizeInt<<4), &struct{ p_member int64 }{p_member})
+	r_args := struct{ p_member int64 }{p_member}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_index_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetIndexCount() int64 { //gd:RDAccelerationStructureGeometry.get_index_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_index_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_index_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

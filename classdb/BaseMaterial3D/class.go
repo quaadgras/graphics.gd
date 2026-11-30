@@ -10,9 +10,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -55,7 +56,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -65,7 +68,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -98,173 +101,173 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.BaseMaterial3D
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_albedo                                gdextension.MethodForClass `hash:"2920490490"`
-	get_albedo                                gdextension.MethodForClass `hash:"3444240500"`
-	set_transparency                          gdextension.MethodForClass `hash:"3435651667"`
-	get_transparency                          gdextension.MethodForClass `hash:"990903061"`
-	set_alpha_antialiasing                    gdextension.MethodForClass `hash:"3212649852"`
-	get_alpha_antialiasing                    gdextension.MethodForClass `hash:"2889939400"`
-	set_alpha_antialiasing_edge               gdextension.MethodForClass `hash:"373806689"`
-	get_alpha_antialiasing_edge               gdextension.MethodForClass `hash:"1740695150"`
-	set_shading_mode                          gdextension.MethodForClass `hash:"3368750322"`
-	get_shading_mode                          gdextension.MethodForClass `hash:"2132070559"`
-	set_specular                              gdextension.MethodForClass `hash:"373806689"`
-	get_specular                              gdextension.MethodForClass `hash:"1740695150"`
-	set_metallic                              gdextension.MethodForClass `hash:"373806689"`
-	get_metallic                              gdextension.MethodForClass `hash:"1740695150"`
-	set_roughness                             gdextension.MethodForClass `hash:"373806689"`
-	get_roughness                             gdextension.MethodForClass `hash:"1740695150"`
-	set_emission                              gdextension.MethodForClass `hash:"2920490490"`
-	get_emission                              gdextension.MethodForClass `hash:"3444240500"`
-	set_emission_energy_multiplier            gdextension.MethodForClass `hash:"373806689"`
-	get_emission_energy_multiplier            gdextension.MethodForClass `hash:"1740695150"`
-	set_emission_intensity                    gdextension.MethodForClass `hash:"373806689"`
-	get_emission_intensity                    gdextension.MethodForClass `hash:"1740695150"`
-	set_normal_scale                          gdextension.MethodForClass `hash:"373806689"`
-	get_normal_scale                          gdextension.MethodForClass `hash:"1740695150"`
-	set_rim                                   gdextension.MethodForClass `hash:"373806689"`
-	get_rim                                   gdextension.MethodForClass `hash:"1740695150"`
-	set_rim_tint                              gdextension.MethodForClass `hash:"373806689"`
-	get_rim_tint                              gdextension.MethodForClass `hash:"1740695150"`
-	set_clearcoat                             gdextension.MethodForClass `hash:"373806689"`
-	get_clearcoat                             gdextension.MethodForClass `hash:"1740695150"`
-	set_clearcoat_roughness                   gdextension.MethodForClass `hash:"373806689"`
-	get_clearcoat_roughness                   gdextension.MethodForClass `hash:"1740695150"`
-	set_anisotropy                            gdextension.MethodForClass `hash:"373806689"`
-	get_anisotropy                            gdextension.MethodForClass `hash:"1740695150"`
-	set_heightmap_scale                       gdextension.MethodForClass `hash:"373806689"`
-	get_heightmap_scale                       gdextension.MethodForClass `hash:"1740695150"`
-	set_subsurface_scattering_strength        gdextension.MethodForClass `hash:"373806689"`
-	get_subsurface_scattering_strength        gdextension.MethodForClass `hash:"1740695150"`
-	set_transmittance_color                   gdextension.MethodForClass `hash:"2920490490"`
-	get_transmittance_color                   gdextension.MethodForClass `hash:"3444240500"`
-	set_transmittance_depth                   gdextension.MethodForClass `hash:"373806689"`
-	get_transmittance_depth                   gdextension.MethodForClass `hash:"1740695150"`
-	set_transmittance_boost                   gdextension.MethodForClass `hash:"373806689"`
-	get_transmittance_boost                   gdextension.MethodForClass `hash:"1740695150"`
-	set_backlight                             gdextension.MethodForClass `hash:"2920490490"`
-	get_backlight                             gdextension.MethodForClass `hash:"3444240500"`
-	set_refraction                            gdextension.MethodForClass `hash:"373806689"`
-	get_refraction                            gdextension.MethodForClass `hash:"1740695150"`
-	set_point_size                            gdextension.MethodForClass `hash:"373806689"`
-	get_point_size                            gdextension.MethodForClass `hash:"1740695150"`
-	set_detail_uv                             gdextension.MethodForClass `hash:"456801921"`
-	get_detail_uv                             gdextension.MethodForClass `hash:"2306920512"`
-	set_blend_mode                            gdextension.MethodForClass `hash:"2830186259"`
-	get_blend_mode                            gdextension.MethodForClass `hash:"4022690962"`
-	set_depth_draw_mode                       gdextension.MethodForClass `hash:"1456584748"`
-	get_depth_draw_mode                       gdextension.MethodForClass `hash:"2578197639"`
-	set_depth_test                            gdextension.MethodForClass `hash:"3918692338"`
-	get_depth_test                            gdextension.MethodForClass `hash:"3434785811"`
-	set_cull_mode                             gdextension.MethodForClass `hash:"2338909218"`
-	get_cull_mode                             gdextension.MethodForClass `hash:"1941499586"`
-	set_diffuse_mode                          gdextension.MethodForClass `hash:"1045299638"`
-	get_diffuse_mode                          gdextension.MethodForClass `hash:"3973617136"`
-	set_specular_mode                         gdextension.MethodForClass `hash:"584737147"`
-	get_specular_mode                         gdextension.MethodForClass `hash:"2569953298"`
-	set_flag                                  gdextension.MethodForClass `hash:"3070159527"`
-	get_flag                                  gdextension.MethodForClass `hash:"1286410065"`
-	set_texture_filter                        gdextension.MethodForClass `hash:"22904437"`
-	get_texture_filter                        gdextension.MethodForClass `hash:"3289213076"`
-	set_feature                               gdextension.MethodForClass `hash:"2819288693"`
-	get_feature                               gdextension.MethodForClass `hash:"1965241794"`
-	set_texture                               gdextension.MethodForClass `hash:"464208135"`
-	get_texture                               gdextension.MethodForClass `hash:"329605813"`
-	set_detail_blend_mode                     gdextension.MethodForClass `hash:"2830186259"`
-	get_detail_blend_mode                     gdextension.MethodForClass `hash:"4022690962"`
-	set_uv1_scale                             gdextension.MethodForClass `hash:"3460891852"`
-	get_uv1_scale                             gdextension.MethodForClass `hash:"3360562783"`
-	set_uv1_offset                            gdextension.MethodForClass `hash:"3460891852"`
-	get_uv1_offset                            gdextension.MethodForClass `hash:"3360562783"`
-	set_uv1_triplanar_blend_sharpness         gdextension.MethodForClass `hash:"373806689"`
-	get_uv1_triplanar_blend_sharpness         gdextension.MethodForClass `hash:"1740695150"`
-	set_uv2_scale                             gdextension.MethodForClass `hash:"3460891852"`
-	get_uv2_scale                             gdextension.MethodForClass `hash:"3360562783"`
-	set_uv2_offset                            gdextension.MethodForClass `hash:"3460891852"`
-	get_uv2_offset                            gdextension.MethodForClass `hash:"3360562783"`
-	set_uv2_triplanar_blend_sharpness         gdextension.MethodForClass `hash:"373806689"`
-	get_uv2_triplanar_blend_sharpness         gdextension.MethodForClass `hash:"1740695150"`
-	set_billboard_mode                        gdextension.MethodForClass `hash:"4202036497"`
-	get_billboard_mode                        gdextension.MethodForClass `hash:"1283840139"`
-	set_particles_anim_h_frames               gdextension.MethodForClass `hash:"1286410249"`
-	get_particles_anim_h_frames               gdextension.MethodForClass `hash:"3905245786"`
-	set_particles_anim_v_frames               gdextension.MethodForClass `hash:"1286410249"`
-	get_particles_anim_v_frames               gdextension.MethodForClass `hash:"3905245786"`
-	set_particles_anim_loop                   gdextension.MethodForClass `hash:"2586408642"`
-	get_particles_anim_loop                   gdextension.MethodForClass `hash:"36873697"`
-	set_heightmap_deep_parallax               gdextension.MethodForClass `hash:"2586408642"`
-	is_heightmap_deep_parallax_enabled        gdextension.MethodForClass `hash:"36873697"`
-	set_heightmap_deep_parallax_min_layers    gdextension.MethodForClass `hash:"1286410249"`
-	get_heightmap_deep_parallax_min_layers    gdextension.MethodForClass `hash:"3905245786"`
-	set_heightmap_deep_parallax_max_layers    gdextension.MethodForClass `hash:"1286410249"`
-	get_heightmap_deep_parallax_max_layers    gdextension.MethodForClass `hash:"3905245786"`
-	set_heightmap_deep_parallax_flip_tangent  gdextension.MethodForClass `hash:"2586408642"`
-	get_heightmap_deep_parallax_flip_tangent  gdextension.MethodForClass `hash:"36873697"`
-	set_heightmap_deep_parallax_flip_binormal gdextension.MethodForClass `hash:"2586408642"`
-	get_heightmap_deep_parallax_flip_binormal gdextension.MethodForClass `hash:"36873697"`
-	set_grow                                  gdextension.MethodForClass `hash:"373806689"`
-	get_grow                                  gdextension.MethodForClass `hash:"1740695150"`
-	set_emission_operator                     gdextension.MethodForClass `hash:"3825128922"`
-	get_emission_operator                     gdextension.MethodForClass `hash:"974205018"`
-	set_ao_light_affect                       gdextension.MethodForClass `hash:"373806689"`
-	get_ao_light_affect                       gdextension.MethodForClass `hash:"1740695150"`
-	set_alpha_scissor_threshold               gdextension.MethodForClass `hash:"373806689"`
-	get_alpha_scissor_threshold               gdextension.MethodForClass `hash:"1740695150"`
-	set_alpha_hash_scale                      gdextension.MethodForClass `hash:"373806689"`
-	get_alpha_hash_scale                      gdextension.MethodForClass `hash:"1740695150"`
-	set_grow_enabled                          gdextension.MethodForClass `hash:"2586408642"`
-	is_grow_enabled                           gdextension.MethodForClass `hash:"36873697"`
-	set_metallic_texture_channel              gdextension.MethodForClass `hash:"744167988"`
-	get_metallic_texture_channel              gdextension.MethodForClass `hash:"568133867"`
-	set_roughness_texture_channel             gdextension.MethodForClass `hash:"744167988"`
-	get_roughness_texture_channel             gdextension.MethodForClass `hash:"568133867"`
-	set_ao_texture_channel                    gdextension.MethodForClass `hash:"744167988"`
-	get_ao_texture_channel                    gdextension.MethodForClass `hash:"568133867"`
-	set_refraction_texture_channel            gdextension.MethodForClass `hash:"744167988"`
-	get_refraction_texture_channel            gdextension.MethodForClass `hash:"568133867"`
-	set_proximity_fade_enabled                gdextension.MethodForClass `hash:"2586408642"`
-	is_proximity_fade_enabled                 gdextension.MethodForClass `hash:"36873697"`
-	set_proximity_fade_distance               gdextension.MethodForClass `hash:"373806689"`
-	get_proximity_fade_distance               gdextension.MethodForClass `hash:"1740695150"`
-	set_msdf_pixel_range                      gdextension.MethodForClass `hash:"373806689"`
-	get_msdf_pixel_range                      gdextension.MethodForClass `hash:"1740695150"`
-	set_msdf_outline_size                     gdextension.MethodForClass `hash:"373806689"`
-	get_msdf_outline_size                     gdextension.MethodForClass `hash:"1740695150"`
-	set_distance_fade                         gdextension.MethodForClass `hash:"1379478617"`
-	get_distance_fade                         gdextension.MethodForClass `hash:"2694575734"`
-	set_distance_fade_max_distance            gdextension.MethodForClass `hash:"373806689"`
-	get_distance_fade_max_distance            gdextension.MethodForClass `hash:"1740695150"`
-	set_distance_fade_min_distance            gdextension.MethodForClass `hash:"373806689"`
-	get_distance_fade_min_distance            gdextension.MethodForClass `hash:"1740695150"`
-	set_z_clip_scale                          gdextension.MethodForClass `hash:"373806689"`
-	get_z_clip_scale                          gdextension.MethodForClass `hash:"1740695150"`
-	set_fov_override                          gdextension.MethodForClass `hash:"373806689"`
-	get_fov_override                          gdextension.MethodForClass `hash:"1740695150"`
-	set_stencil_mode                          gdextension.MethodForClass `hash:"2272367200"`
-	get_stencil_mode                          gdextension.MethodForClass `hash:"2908443456"`
-	set_stencil_flags                         gdextension.MethodForClass `hash:"1286410249"`
-	get_stencil_flags                         gdextension.MethodForClass `hash:"3905245786"`
-	set_stencil_compare                       gdextension.MethodForClass `hash:"3741726481"`
-	get_stencil_compare                       gdextension.MethodForClass `hash:"2824600492"`
-	set_stencil_reference                     gdextension.MethodForClass `hash:"1286410249"`
-	get_stencil_reference                     gdextension.MethodForClass `hash:"3905245786"`
-	set_stencil_effect_color                  gdextension.MethodForClass `hash:"2920490490"`
-	get_stencil_effect_color                  gdextension.MethodForClass `hash:"3444240500"`
-	set_stencil_effect_outline_thickness      gdextension.MethodForClass `hash:"373806689"`
-	get_stencil_effect_outline_thickness      gdextension.MethodForClass `hash:"1740695150"`
+	set_albedo                                gdunsafe.Method `hash:"2920490490"`
+	get_albedo                                gdunsafe.Method `hash:"3444240500"`
+	set_transparency                          gdunsafe.Method `hash:"3435651667"`
+	get_transparency                          gdunsafe.Method `hash:"990903061"`
+	set_alpha_antialiasing                    gdunsafe.Method `hash:"3212649852"`
+	get_alpha_antialiasing                    gdunsafe.Method `hash:"2889939400"`
+	set_alpha_antialiasing_edge               gdunsafe.Method `hash:"373806689"`
+	get_alpha_antialiasing_edge               gdunsafe.Method `hash:"1740695150"`
+	set_shading_mode                          gdunsafe.Method `hash:"3368750322"`
+	get_shading_mode                          gdunsafe.Method `hash:"2132070559"`
+	set_specular                              gdunsafe.Method `hash:"373806689"`
+	get_specular                              gdunsafe.Method `hash:"1740695150"`
+	set_metallic                              gdunsafe.Method `hash:"373806689"`
+	get_metallic                              gdunsafe.Method `hash:"1740695150"`
+	set_roughness                             gdunsafe.Method `hash:"373806689"`
+	get_roughness                             gdunsafe.Method `hash:"1740695150"`
+	set_emission                              gdunsafe.Method `hash:"2920490490"`
+	get_emission                              gdunsafe.Method `hash:"3444240500"`
+	set_emission_energy_multiplier            gdunsafe.Method `hash:"373806689"`
+	get_emission_energy_multiplier            gdunsafe.Method `hash:"1740695150"`
+	set_emission_intensity                    gdunsafe.Method `hash:"373806689"`
+	get_emission_intensity                    gdunsafe.Method `hash:"1740695150"`
+	set_normal_scale                          gdunsafe.Method `hash:"373806689"`
+	get_normal_scale                          gdunsafe.Method `hash:"1740695150"`
+	set_rim                                   gdunsafe.Method `hash:"373806689"`
+	get_rim                                   gdunsafe.Method `hash:"1740695150"`
+	set_rim_tint                              gdunsafe.Method `hash:"373806689"`
+	get_rim_tint                              gdunsafe.Method `hash:"1740695150"`
+	set_clearcoat                             gdunsafe.Method `hash:"373806689"`
+	get_clearcoat                             gdunsafe.Method `hash:"1740695150"`
+	set_clearcoat_roughness                   gdunsafe.Method `hash:"373806689"`
+	get_clearcoat_roughness                   gdunsafe.Method `hash:"1740695150"`
+	set_anisotropy                            gdunsafe.Method `hash:"373806689"`
+	get_anisotropy                            gdunsafe.Method `hash:"1740695150"`
+	set_heightmap_scale                       gdunsafe.Method `hash:"373806689"`
+	get_heightmap_scale                       gdunsafe.Method `hash:"1740695150"`
+	set_subsurface_scattering_strength        gdunsafe.Method `hash:"373806689"`
+	get_subsurface_scattering_strength        gdunsafe.Method `hash:"1740695150"`
+	set_transmittance_color                   gdunsafe.Method `hash:"2920490490"`
+	get_transmittance_color                   gdunsafe.Method `hash:"3444240500"`
+	set_transmittance_depth                   gdunsafe.Method `hash:"373806689"`
+	get_transmittance_depth                   gdunsafe.Method `hash:"1740695150"`
+	set_transmittance_boost                   gdunsafe.Method `hash:"373806689"`
+	get_transmittance_boost                   gdunsafe.Method `hash:"1740695150"`
+	set_backlight                             gdunsafe.Method `hash:"2920490490"`
+	get_backlight                             gdunsafe.Method `hash:"3444240500"`
+	set_refraction                            gdunsafe.Method `hash:"373806689"`
+	get_refraction                            gdunsafe.Method `hash:"1740695150"`
+	set_point_size                            gdunsafe.Method `hash:"373806689"`
+	get_point_size                            gdunsafe.Method `hash:"1740695150"`
+	set_detail_uv                             gdunsafe.Method `hash:"456801921"`
+	get_detail_uv                             gdunsafe.Method `hash:"2306920512"`
+	set_blend_mode                            gdunsafe.Method `hash:"2830186259"`
+	get_blend_mode                            gdunsafe.Method `hash:"4022690962"`
+	set_depth_draw_mode                       gdunsafe.Method `hash:"1456584748"`
+	get_depth_draw_mode                       gdunsafe.Method `hash:"2578197639"`
+	set_depth_test                            gdunsafe.Method `hash:"3918692338"`
+	get_depth_test                            gdunsafe.Method `hash:"3434785811"`
+	set_cull_mode                             gdunsafe.Method `hash:"2338909218"`
+	get_cull_mode                             gdunsafe.Method `hash:"1941499586"`
+	set_diffuse_mode                          gdunsafe.Method `hash:"1045299638"`
+	get_diffuse_mode                          gdunsafe.Method `hash:"3973617136"`
+	set_specular_mode                         gdunsafe.Method `hash:"584737147"`
+	get_specular_mode                         gdunsafe.Method `hash:"2569953298"`
+	set_flag                                  gdunsafe.Method `hash:"3070159527"`
+	get_flag                                  gdunsafe.Method `hash:"1286410065"`
+	set_texture_filter                        gdunsafe.Method `hash:"22904437"`
+	get_texture_filter                        gdunsafe.Method `hash:"3289213076"`
+	set_feature                               gdunsafe.Method `hash:"2819288693"`
+	get_feature                               gdunsafe.Method `hash:"1965241794"`
+	set_texture                               gdunsafe.Method `hash:"464208135"`
+	get_texture                               gdunsafe.Method `hash:"329605813"`
+	set_detail_blend_mode                     gdunsafe.Method `hash:"2830186259"`
+	get_detail_blend_mode                     gdunsafe.Method `hash:"4022690962"`
+	set_uv1_scale                             gdunsafe.Method `hash:"3460891852"`
+	get_uv1_scale                             gdunsafe.Method `hash:"3360562783"`
+	set_uv1_offset                            gdunsafe.Method `hash:"3460891852"`
+	get_uv1_offset                            gdunsafe.Method `hash:"3360562783"`
+	set_uv1_triplanar_blend_sharpness         gdunsafe.Method `hash:"373806689"`
+	get_uv1_triplanar_blend_sharpness         gdunsafe.Method `hash:"1740695150"`
+	set_uv2_scale                             gdunsafe.Method `hash:"3460891852"`
+	get_uv2_scale                             gdunsafe.Method `hash:"3360562783"`
+	set_uv2_offset                            gdunsafe.Method `hash:"3460891852"`
+	get_uv2_offset                            gdunsafe.Method `hash:"3360562783"`
+	set_uv2_triplanar_blend_sharpness         gdunsafe.Method `hash:"373806689"`
+	get_uv2_triplanar_blend_sharpness         gdunsafe.Method `hash:"1740695150"`
+	set_billboard_mode                        gdunsafe.Method `hash:"4202036497"`
+	get_billboard_mode                        gdunsafe.Method `hash:"1283840139"`
+	set_particles_anim_h_frames               gdunsafe.Method `hash:"1286410249"`
+	get_particles_anim_h_frames               gdunsafe.Method `hash:"3905245786"`
+	set_particles_anim_v_frames               gdunsafe.Method `hash:"1286410249"`
+	get_particles_anim_v_frames               gdunsafe.Method `hash:"3905245786"`
+	set_particles_anim_loop                   gdunsafe.Method `hash:"2586408642"`
+	get_particles_anim_loop                   gdunsafe.Method `hash:"36873697"`
+	set_heightmap_deep_parallax               gdunsafe.Method `hash:"2586408642"`
+	is_heightmap_deep_parallax_enabled        gdunsafe.Method `hash:"36873697"`
+	set_heightmap_deep_parallax_min_layers    gdunsafe.Method `hash:"1286410249"`
+	get_heightmap_deep_parallax_min_layers    gdunsafe.Method `hash:"3905245786"`
+	set_heightmap_deep_parallax_max_layers    gdunsafe.Method `hash:"1286410249"`
+	get_heightmap_deep_parallax_max_layers    gdunsafe.Method `hash:"3905245786"`
+	set_heightmap_deep_parallax_flip_tangent  gdunsafe.Method `hash:"2586408642"`
+	get_heightmap_deep_parallax_flip_tangent  gdunsafe.Method `hash:"36873697"`
+	set_heightmap_deep_parallax_flip_binormal gdunsafe.Method `hash:"2586408642"`
+	get_heightmap_deep_parallax_flip_binormal gdunsafe.Method `hash:"36873697"`
+	set_grow                                  gdunsafe.Method `hash:"373806689"`
+	get_grow                                  gdunsafe.Method `hash:"1740695150"`
+	set_emission_operator                     gdunsafe.Method `hash:"3825128922"`
+	get_emission_operator                     gdunsafe.Method `hash:"974205018"`
+	set_ao_light_affect                       gdunsafe.Method `hash:"373806689"`
+	get_ao_light_affect                       gdunsafe.Method `hash:"1740695150"`
+	set_alpha_scissor_threshold               gdunsafe.Method `hash:"373806689"`
+	get_alpha_scissor_threshold               gdunsafe.Method `hash:"1740695150"`
+	set_alpha_hash_scale                      gdunsafe.Method `hash:"373806689"`
+	get_alpha_hash_scale                      gdunsafe.Method `hash:"1740695150"`
+	set_grow_enabled                          gdunsafe.Method `hash:"2586408642"`
+	is_grow_enabled                           gdunsafe.Method `hash:"36873697"`
+	set_metallic_texture_channel              gdunsafe.Method `hash:"744167988"`
+	get_metallic_texture_channel              gdunsafe.Method `hash:"568133867"`
+	set_roughness_texture_channel             gdunsafe.Method `hash:"744167988"`
+	get_roughness_texture_channel             gdunsafe.Method `hash:"568133867"`
+	set_ao_texture_channel                    gdunsafe.Method `hash:"744167988"`
+	get_ao_texture_channel                    gdunsafe.Method `hash:"568133867"`
+	set_refraction_texture_channel            gdunsafe.Method `hash:"744167988"`
+	get_refraction_texture_channel            gdunsafe.Method `hash:"568133867"`
+	set_proximity_fade_enabled                gdunsafe.Method `hash:"2586408642"`
+	is_proximity_fade_enabled                 gdunsafe.Method `hash:"36873697"`
+	set_proximity_fade_distance               gdunsafe.Method `hash:"373806689"`
+	get_proximity_fade_distance               gdunsafe.Method `hash:"1740695150"`
+	set_msdf_pixel_range                      gdunsafe.Method `hash:"373806689"`
+	get_msdf_pixel_range                      gdunsafe.Method `hash:"1740695150"`
+	set_msdf_outline_size                     gdunsafe.Method `hash:"373806689"`
+	get_msdf_outline_size                     gdunsafe.Method `hash:"1740695150"`
+	set_distance_fade                         gdunsafe.Method `hash:"1379478617"`
+	get_distance_fade                         gdunsafe.Method `hash:"2694575734"`
+	set_distance_fade_max_distance            gdunsafe.Method `hash:"373806689"`
+	get_distance_fade_max_distance            gdunsafe.Method `hash:"1740695150"`
+	set_distance_fade_min_distance            gdunsafe.Method `hash:"373806689"`
+	get_distance_fade_min_distance            gdunsafe.Method `hash:"1740695150"`
+	set_z_clip_scale                          gdunsafe.Method `hash:"373806689"`
+	get_z_clip_scale                          gdunsafe.Method `hash:"1740695150"`
+	set_fov_override                          gdunsafe.Method `hash:"373806689"`
+	get_fov_override                          gdunsafe.Method `hash:"1740695150"`
+	set_stencil_mode                          gdunsafe.Method `hash:"2272367200"`
+	get_stencil_mode                          gdunsafe.Method `hash:"2908443456"`
+	set_stencil_flags                         gdunsafe.Method `hash:"1286410249"`
+	get_stencil_flags                         gdunsafe.Method `hash:"3905245786"`
+	set_stencil_compare                       gdunsafe.Method `hash:"3741726481"`
+	get_stencil_compare                       gdunsafe.Method `hash:"2824600492"`
+	set_stencil_reference                     gdunsafe.Method `hash:"1286410249"`
+	get_stencil_reference                     gdunsafe.Method `hash:"3905245786"`
+	set_stencil_effect_color                  gdunsafe.Method `hash:"2920490490"`
+	get_stencil_effect_color                  gdunsafe.Method `hash:"3444240500"`
+	set_stencil_effect_outline_thickness      gdunsafe.Method `hash:"373806689"`
+	get_stencil_effect_outline_thickness      gdunsafe.Method `hash:"1740695150"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("BaseMaterial3D")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("BaseMaterial3D")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -283,14 +286,14 @@ type class [1]gdclass.BaseMaterial3D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewBaseMaterial3D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewBaseMaterial3D(obj[0])
 		return true
 	}
@@ -306,15 +309,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetBaseMaterial3D(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.BaseMaterial3D{gdclass.NewBaseMaterial3D(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.BaseMaterial3D{gdclass.NewBaseMaterial3D(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -2328,781 +2331,935 @@ func (self Instance) SetStencilOutlineThickness(value Float.X) Instance { //gd:B
 }
 
 func (self class) SetAlbedo(albedo Color.RGBA) { //gd:BaseMaterial3D.set_albedo
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_albedo, 0|(gdextension.SizeColor<<4), &struct{ albedo Color.RGBA }{albedo})
+	r_args := struct{ albedo Color.RGBA }{albedo}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_albedo, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAlbedo() Color.RGBA { //gd:BaseMaterial3D.get_albedo
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_albedo, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_albedo, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTransparency(transparency Transparency) { //gd:BaseMaterial3D.set_transparency
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_transparency, 0|(gdextension.SizeInt<<4), &struct{ transparency Transparency }{transparency})
+	r_args := struct{ transparency Transparency }{transparency}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_transparency, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTransparency() Transparency { //gd:BaseMaterial3D.get_transparency
-	var r_ret = jumponly.Call[Transparency](gd.ObjectChecked(self.AsObject()), methods.get_transparency, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Transparency](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_transparency, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAlphaAntialiasing(alpha_aa AlphaAntiAliasing) { //gd:BaseMaterial3D.set_alpha_antialiasing
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_alpha_antialiasing, 0|(gdextension.SizeInt<<4), &struct{ alpha_aa AlphaAntiAliasing }{alpha_aa})
+	r_args := struct{ alpha_aa AlphaAntiAliasing }{alpha_aa}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_alpha_antialiasing, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAlphaAntialiasing() AlphaAntiAliasing { //gd:BaseMaterial3D.get_alpha_antialiasing
-	var r_ret = jumponly.Call[AlphaAntiAliasing](gd.ObjectChecked(self.AsObject()), methods.get_alpha_antialiasing, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[AlphaAntiAliasing](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_alpha_antialiasing, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAlphaAntialiasingEdge(edge float64) { //gd:BaseMaterial3D.set_alpha_antialiasing_edge
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_alpha_antialiasing_edge, 0|(gdextension.SizeFloat<<4), &struct{ edge float64 }{edge})
+	r_args := struct{ edge float64 }{edge}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_alpha_antialiasing_edge, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAlphaAntialiasingEdge() float64 { //gd:BaseMaterial3D.get_alpha_antialiasing_edge
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_alpha_antialiasing_edge, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_alpha_antialiasing_edge, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetShadingMode(shading_mode ShadingMode) { //gd:BaseMaterial3D.set_shading_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_shading_mode, 0|(gdextension.SizeInt<<4), &struct{ shading_mode ShadingMode }{shading_mode})
+	r_args := struct{ shading_mode ShadingMode }{shading_mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shading_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetShadingMode() ShadingMode { //gd:BaseMaterial3D.get_shading_mode
-	var r_ret = jumponly.Call[ShadingMode](gd.ObjectChecked(self.AsObject()), methods.get_shading_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[ShadingMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_shading_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSpecular(specular float64) { //gd:BaseMaterial3D.set_specular
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_specular, 0|(gdextension.SizeFloat<<4), &struct{ specular float64 }{specular})
+	r_args := struct{ specular float64 }{specular}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_specular, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSpecular() float64 { //gd:BaseMaterial3D.get_specular
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_specular, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_specular, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMetallic(metallic float64) { //gd:BaseMaterial3D.set_metallic
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_metallic, 0|(gdextension.SizeFloat<<4), &struct{ metallic float64 }{metallic})
+	r_args := struct{ metallic float64 }{metallic}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_metallic, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMetallic() float64 { //gd:BaseMaterial3D.get_metallic
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_metallic, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_metallic, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRoughness(roughness float64) { //gd:BaseMaterial3D.set_roughness
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_roughness, 0|(gdextension.SizeFloat<<4), &struct{ roughness float64 }{roughness})
+	r_args := struct{ roughness float64 }{roughness}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_roughness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRoughness() float64 { //gd:BaseMaterial3D.get_roughness
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_roughness, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_roughness, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEmission(emission Color.RGBA) { //gd:BaseMaterial3D.set_emission
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_emission, 0|(gdextension.SizeColor<<4), &struct{ emission Color.RGBA }{emission})
+	r_args := struct{ emission Color.RGBA }{emission}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmission() Color.RGBA { //gd:BaseMaterial3D.get_emission
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_emission, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_emission, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEmissionEnergyMultiplier(emission_energy_multiplier float64) { //gd:BaseMaterial3D.set_emission_energy_multiplier
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_emission_energy_multiplier, 0|(gdextension.SizeFloat<<4), &struct{ emission_energy_multiplier float64 }{emission_energy_multiplier})
+	r_args := struct{ emission_energy_multiplier float64 }{emission_energy_multiplier}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_energy_multiplier, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmissionEnergyMultiplier() float64 { //gd:BaseMaterial3D.get_emission_energy_multiplier
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_emission_energy_multiplier, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_emission_energy_multiplier, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEmissionIntensity(emission_energy_multiplier float64) { //gd:BaseMaterial3D.set_emission_intensity
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_emission_intensity, 0|(gdextension.SizeFloat<<4), &struct{ emission_energy_multiplier float64 }{emission_energy_multiplier})
+	r_args := struct{ emission_energy_multiplier float64 }{emission_energy_multiplier}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_intensity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmissionIntensity() float64 { //gd:BaseMaterial3D.get_emission_intensity
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_emission_intensity, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_emission_intensity, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetNormalScale(normal_scale float64) { //gd:BaseMaterial3D.set_normal_scale
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_normal_scale, 0|(gdextension.SizeFloat<<4), &struct{ normal_scale float64 }{normal_scale})
+	r_args := struct{ normal_scale float64 }{normal_scale}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_normal_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNormalScale() float64 { //gd:BaseMaterial3D.get_normal_scale
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_normal_scale, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_normal_scale, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRim(rim float64) { //gd:BaseMaterial3D.set_rim
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_rim, 0|(gdextension.SizeFloat<<4), &struct{ rim float64 }{rim})
+	r_args := struct{ rim float64 }{rim}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_rim, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRim() float64 { //gd:BaseMaterial3D.get_rim
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_rim, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_rim, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRimTint(rim_tint float64) { //gd:BaseMaterial3D.set_rim_tint
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_rim_tint, 0|(gdextension.SizeFloat<<4), &struct{ rim_tint float64 }{rim_tint})
+	r_args := struct{ rim_tint float64 }{rim_tint}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_rim_tint, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRimTint() float64 { //gd:BaseMaterial3D.get_rim_tint
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_rim_tint, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_rim_tint, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetClearcoat(clearcoat float64) { //gd:BaseMaterial3D.set_clearcoat
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_clearcoat, 0|(gdextension.SizeFloat<<4), &struct{ clearcoat float64 }{clearcoat})
+	r_args := struct{ clearcoat float64 }{clearcoat}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_clearcoat, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetClearcoat() float64 { //gd:BaseMaterial3D.get_clearcoat
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_clearcoat, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_clearcoat, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetClearcoatRoughness(clearcoat_roughness float64) { //gd:BaseMaterial3D.set_clearcoat_roughness
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_clearcoat_roughness, 0|(gdextension.SizeFloat<<4), &struct{ clearcoat_roughness float64 }{clearcoat_roughness})
+	r_args := struct{ clearcoat_roughness float64 }{clearcoat_roughness}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_clearcoat_roughness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetClearcoatRoughness() float64 { //gd:BaseMaterial3D.get_clearcoat_roughness
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_clearcoat_roughness, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_clearcoat_roughness, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAnisotropy(anisotropy float64) { //gd:BaseMaterial3D.set_anisotropy
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_anisotropy, 0|(gdextension.SizeFloat<<4), &struct{ anisotropy float64 }{anisotropy})
+	r_args := struct{ anisotropy float64 }{anisotropy}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_anisotropy, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAnisotropy() float64 { //gd:BaseMaterial3D.get_anisotropy
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_anisotropy, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_anisotropy, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHeightmapScale(heightmap_scale float64) { //gd:BaseMaterial3D.set_heightmap_scale
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_heightmap_scale, 0|(gdextension.SizeFloat<<4), &struct{ heightmap_scale float64 }{heightmap_scale})
+	r_args := struct{ heightmap_scale float64 }{heightmap_scale}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_heightmap_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHeightmapScale() float64 { //gd:BaseMaterial3D.get_heightmap_scale
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_heightmap_scale, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_heightmap_scale, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSubsurfaceScatteringStrength(strength float64) { //gd:BaseMaterial3D.set_subsurface_scattering_strength
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_subsurface_scattering_strength, 0|(gdextension.SizeFloat<<4), &struct{ strength float64 }{strength})
+	r_args := struct{ strength float64 }{strength}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_subsurface_scattering_strength, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSubsurfaceScatteringStrength() float64 { //gd:BaseMaterial3D.get_subsurface_scattering_strength
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_subsurface_scattering_strength, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_subsurface_scattering_strength, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTransmittanceColor(color Color.RGBA) { //gd:BaseMaterial3D.set_transmittance_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_transmittance_color, 0|(gdextension.SizeColor<<4), &struct{ color Color.RGBA }{color})
+	r_args := struct{ color Color.RGBA }{color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_transmittance_color, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTransmittanceColor() Color.RGBA { //gd:BaseMaterial3D.get_transmittance_color
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_transmittance_color, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_transmittance_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTransmittanceDepth(depth float64) { //gd:BaseMaterial3D.set_transmittance_depth
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_transmittance_depth, 0|(gdextension.SizeFloat<<4), &struct{ depth float64 }{depth})
+	r_args := struct{ depth float64 }{depth}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_transmittance_depth, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTransmittanceDepth() float64 { //gd:BaseMaterial3D.get_transmittance_depth
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_transmittance_depth, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_transmittance_depth, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTransmittanceBoost(boost float64) { //gd:BaseMaterial3D.set_transmittance_boost
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_transmittance_boost, 0|(gdextension.SizeFloat<<4), &struct{ boost float64 }{boost})
+	r_args := struct{ boost float64 }{boost}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_transmittance_boost, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTransmittanceBoost() float64 { //gd:BaseMaterial3D.get_transmittance_boost
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_transmittance_boost, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_transmittance_boost, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBacklight(backlight Color.RGBA) { //gd:BaseMaterial3D.set_backlight
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_backlight, 0|(gdextension.SizeColor<<4), &struct{ backlight Color.RGBA }{backlight})
+	r_args := struct{ backlight Color.RGBA }{backlight}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_backlight, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBacklight() Color.RGBA { //gd:BaseMaterial3D.get_backlight
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_backlight, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_backlight, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRefraction(refraction float64) { //gd:BaseMaterial3D.set_refraction
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_refraction, 0|(gdextension.SizeFloat<<4), &struct{ refraction float64 }{refraction})
+	r_args := struct{ refraction float64 }{refraction}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_refraction, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRefraction() float64 { //gd:BaseMaterial3D.get_refraction
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_refraction, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_refraction, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPointSize(point_size float64) { //gd:BaseMaterial3D.set_point_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_point_size, 0|(gdextension.SizeFloat<<4), &struct{ point_size float64 }{point_size})
+	r_args := struct{ point_size float64 }{point_size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_point_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPointSize() float64 { //gd:BaseMaterial3D.get_point_size
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_point_size, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_point_size, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDetailUv(detail_uv DetailUV) { //gd:BaseMaterial3D.set_detail_uv
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_detail_uv, 0|(gdextension.SizeInt<<4), &struct{ detail_uv DetailUV }{detail_uv})
+	r_args := struct{ detail_uv DetailUV }{detail_uv}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_detail_uv, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDetailUv() DetailUV { //gd:BaseMaterial3D.get_detail_uv
-	var r_ret = jumponly.Call[DetailUV](gd.ObjectChecked(self.AsObject()), methods.get_detail_uv, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[DetailUV](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_detail_uv, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBlendMode(blend_mode BlendMode) { //gd:BaseMaterial3D.set_blend_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_blend_mode, 0|(gdextension.SizeInt<<4), &struct{ blend_mode BlendMode }{blend_mode})
+	r_args := struct{ blend_mode BlendMode }{blend_mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_blend_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBlendMode() BlendMode { //gd:BaseMaterial3D.get_blend_mode
-	var r_ret = jumponly.Call[BlendMode](gd.ObjectChecked(self.AsObject()), methods.get_blend_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[BlendMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_blend_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDepthDrawMode(depth_draw_mode DepthDrawMode) { //gd:BaseMaterial3D.set_depth_draw_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_depth_draw_mode, 0|(gdextension.SizeInt<<4), &struct{ depth_draw_mode DepthDrawMode }{depth_draw_mode})
+	r_args := struct{ depth_draw_mode DepthDrawMode }{depth_draw_mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_depth_draw_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDepthDrawMode() DepthDrawMode { //gd:BaseMaterial3D.get_depth_draw_mode
-	var r_ret = jumponly.Call[DepthDrawMode](gd.ObjectChecked(self.AsObject()), methods.get_depth_draw_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[DepthDrawMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_depth_draw_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDepthTest(depth_test DepthTest) { //gd:BaseMaterial3D.set_depth_test
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_depth_test, 0|(gdextension.SizeInt<<4), &struct{ depth_test DepthTest }{depth_test})
+	r_args := struct{ depth_test DepthTest }{depth_test}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_depth_test, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDepthTest() DepthTest { //gd:BaseMaterial3D.get_depth_test
-	var r_ret = jumponly.Call[DepthTest](gd.ObjectChecked(self.AsObject()), methods.get_depth_test, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[DepthTest](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_depth_test, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCullMode(cull_mode CullMode) { //gd:BaseMaterial3D.set_cull_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_cull_mode, 0|(gdextension.SizeInt<<4), &struct{ cull_mode CullMode }{cull_mode})
+	r_args := struct{ cull_mode CullMode }{cull_mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cull_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCullMode() CullMode { //gd:BaseMaterial3D.get_cull_mode
-	var r_ret = jumponly.Call[CullMode](gd.ObjectChecked(self.AsObject()), methods.get_cull_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[CullMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_cull_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDiffuseMode(diffuse_mode DiffuseMode) { //gd:BaseMaterial3D.set_diffuse_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_diffuse_mode, 0|(gdextension.SizeInt<<4), &struct{ diffuse_mode DiffuseMode }{diffuse_mode})
+	r_args := struct{ diffuse_mode DiffuseMode }{diffuse_mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_diffuse_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDiffuseMode() DiffuseMode { //gd:BaseMaterial3D.get_diffuse_mode
-	var r_ret = jumponly.Call[DiffuseMode](gd.ObjectChecked(self.AsObject()), methods.get_diffuse_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[DiffuseMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_diffuse_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSpecularMode(specular_mode SpecularMode) { //gd:BaseMaterial3D.set_specular_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_specular_mode, 0|(gdextension.SizeInt<<4), &struct{ specular_mode SpecularMode }{specular_mode})
+	r_args := struct{ specular_mode SpecularMode }{specular_mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_specular_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSpecularMode() SpecularMode { //gd:BaseMaterial3D.get_specular_mode
-	var r_ret = jumponly.Call[SpecularMode](gd.ObjectChecked(self.AsObject()), methods.get_specular_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[SpecularMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_specular_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFlag(flag Flags, enable bool) { //gd:BaseMaterial3D.set_flag
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_flag, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		flag   Flags
 		enable bool
-	}{flag, enable})
+	}{flag, enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flag, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFlag(flag Flags) bool { //gd:BaseMaterial3D.get_flag
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_flag, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ flag Flags }{flag})
+	r_args := struct{ flag Flags }{flag}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_flag, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTextureFilter(mode TextureFilter) { //gd:BaseMaterial3D.set_texture_filter
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_texture_filter, 0|(gdextension.SizeInt<<4), &struct{ mode TextureFilter }{mode})
+	r_args := struct{ mode TextureFilter }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureFilter() TextureFilter { //gd:BaseMaterial3D.get_texture_filter
-	var r_ret = jumponly.Call[TextureFilter](gd.ObjectChecked(self.AsObject()), methods.get_texture_filter, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[TextureFilter](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_texture_filter, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFeature(feature Feature, enable bool) { //gd:BaseMaterial3D.set_feature
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_feature, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		feature Feature
 		enable  bool
-	}{feature, enable})
+	}{feature, enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_feature, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFeature(feature Feature) bool { //gd:BaseMaterial3D.get_feature
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_feature, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ feature Feature }{feature})
+	r_args := struct{ feature Feature }{feature}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_feature, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTexture(param TextureParam, texture [1]gdclass.Texture2D) { //gd:BaseMaterial3D.set_texture
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_texture, 0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8), &struct {
+	r_args := struct {
 		param   TextureParam
-		texture gdextension.Object
-	}{param, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]))})
+		texture gdunsafe.Object
+	}{param, gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(texture[0].Anchor())
 }
 func (self class) GetTexture(param TextureParam) [1]gdclass.Texture2D { //gd:BaseMaterial3D.get_texture
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_texture, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ param TextureParam }{param})
+	r_args := struct{ param TextureParam }{param}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_texture, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Texture2D{gdclass.NewTexture2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetDetailBlendMode(detail_blend_mode BlendMode) { //gd:BaseMaterial3D.set_detail_blend_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_detail_blend_mode, 0|(gdextension.SizeInt<<4), &struct{ detail_blend_mode BlendMode }{detail_blend_mode})
+	r_args := struct{ detail_blend_mode BlendMode }{detail_blend_mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_detail_blend_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDetailBlendMode() BlendMode { //gd:BaseMaterial3D.get_detail_blend_mode
-	var r_ret = jumponly.Call[BlendMode](gd.ObjectChecked(self.AsObject()), methods.get_detail_blend_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[BlendMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_detail_blend_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUv1Scale(scale Vector3.XYZ) { //gd:BaseMaterial3D.set_uv1_scale
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_uv1_scale, 0|(gdextension.SizeVector3<<4), &struct{ scale Vector3.XYZ }{scale})
+	r_args := struct{ scale Vector3.XYZ }{scale}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_uv1_scale, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUv1Scale() Vector3.XYZ { //gd:BaseMaterial3D.get_uv1_scale
-	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_uv1_scale, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_uv1_scale, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUv1Offset(offset Vector3.XYZ) { //gd:BaseMaterial3D.set_uv1_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_uv1_offset, 0|(gdextension.SizeVector3<<4), &struct{ offset Vector3.XYZ }{offset})
+	r_args := struct{ offset Vector3.XYZ }{offset}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_uv1_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUv1Offset() Vector3.XYZ { //gd:BaseMaterial3D.get_uv1_offset
-	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_uv1_offset, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_uv1_offset, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUv1TriplanarBlendSharpness(sharpness float64) { //gd:BaseMaterial3D.set_uv1_triplanar_blend_sharpness
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_uv1_triplanar_blend_sharpness, 0|(gdextension.SizeFloat<<4), &struct{ sharpness float64 }{sharpness})
+	r_args := struct{ sharpness float64 }{sharpness}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_uv1_triplanar_blend_sharpness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUv1TriplanarBlendSharpness() float64 { //gd:BaseMaterial3D.get_uv1_triplanar_blend_sharpness
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_uv1_triplanar_blend_sharpness, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_uv1_triplanar_blend_sharpness, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUv2Scale(scale Vector3.XYZ) { //gd:BaseMaterial3D.set_uv2_scale
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_uv2_scale, 0|(gdextension.SizeVector3<<4), &struct{ scale Vector3.XYZ }{scale})
+	r_args := struct{ scale Vector3.XYZ }{scale}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_uv2_scale, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUv2Scale() Vector3.XYZ { //gd:BaseMaterial3D.get_uv2_scale
-	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_uv2_scale, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_uv2_scale, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUv2Offset(offset Vector3.XYZ) { //gd:BaseMaterial3D.set_uv2_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_uv2_offset, 0|(gdextension.SizeVector3<<4), &struct{ offset Vector3.XYZ }{offset})
+	r_args := struct{ offset Vector3.XYZ }{offset}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_uv2_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUv2Offset() Vector3.XYZ { //gd:BaseMaterial3D.get_uv2_offset
-	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_uv2_offset, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_uv2_offset, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUv2TriplanarBlendSharpness(sharpness float64) { //gd:BaseMaterial3D.set_uv2_triplanar_blend_sharpness
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_uv2_triplanar_blend_sharpness, 0|(gdextension.SizeFloat<<4), &struct{ sharpness float64 }{sharpness})
+	r_args := struct{ sharpness float64 }{sharpness}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_uv2_triplanar_blend_sharpness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUv2TriplanarBlendSharpness() float64 { //gd:BaseMaterial3D.get_uv2_triplanar_blend_sharpness
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_uv2_triplanar_blend_sharpness, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_uv2_triplanar_blend_sharpness, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBillboardMode(mode BillboardMode) { //gd:BaseMaterial3D.set_billboard_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_billboard_mode, 0|(gdextension.SizeInt<<4), &struct{ mode BillboardMode }{mode})
+	r_args := struct{ mode BillboardMode }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_billboard_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBillboardMode() BillboardMode { //gd:BaseMaterial3D.get_billboard_mode
-	var r_ret = jumponly.Call[BillboardMode](gd.ObjectChecked(self.AsObject()), methods.get_billboard_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[BillboardMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_billboard_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetParticlesAnimHFrames(frames int64) { //gd:BaseMaterial3D.set_particles_anim_h_frames
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_particles_anim_h_frames, 0|(gdextension.SizeInt<<4), &struct{ frames int64 }{frames})
+	r_args := struct{ frames int64 }{frames}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_particles_anim_h_frames, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetParticlesAnimHFrames() int64 { //gd:BaseMaterial3D.get_particles_anim_h_frames
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_particles_anim_h_frames, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_particles_anim_h_frames, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetParticlesAnimVFrames(frames int64) { //gd:BaseMaterial3D.set_particles_anim_v_frames
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_particles_anim_v_frames, 0|(gdextension.SizeInt<<4), &struct{ frames int64 }{frames})
+	r_args := struct{ frames int64 }{frames}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_particles_anim_v_frames, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetParticlesAnimVFrames() int64 { //gd:BaseMaterial3D.get_particles_anim_v_frames
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_particles_anim_v_frames, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_particles_anim_v_frames, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetParticlesAnimLoop(loop bool) { //gd:BaseMaterial3D.set_particles_anim_loop
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_particles_anim_loop, 0|(gdextension.SizeBool<<4), &struct{ loop bool }{loop})
+	r_args := struct{ loop bool }{loop}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_particles_anim_loop, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetParticlesAnimLoop() bool { //gd:BaseMaterial3D.get_particles_anim_loop
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_particles_anim_loop, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_particles_anim_loop, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHeightmapDeepParallax(enable bool) { //gd:BaseMaterial3D.set_heightmap_deep_parallax
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_heightmap_deep_parallax, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_heightmap_deep_parallax, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsHeightmapDeepParallaxEnabled() bool { //gd:BaseMaterial3D.is_heightmap_deep_parallax_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_heightmap_deep_parallax_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_heightmap_deep_parallax_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHeightmapDeepParallaxMinLayers(layer int64) { //gd:BaseMaterial3D.set_heightmap_deep_parallax_min_layers
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_heightmap_deep_parallax_min_layers, 0|(gdextension.SizeInt<<4), &struct{ layer int64 }{layer})
+	r_args := struct{ layer int64 }{layer}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_heightmap_deep_parallax_min_layers, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHeightmapDeepParallaxMinLayers() int64 { //gd:BaseMaterial3D.get_heightmap_deep_parallax_min_layers
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_heightmap_deep_parallax_min_layers, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_heightmap_deep_parallax_min_layers, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHeightmapDeepParallaxMaxLayers(layer int64) { //gd:BaseMaterial3D.set_heightmap_deep_parallax_max_layers
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_heightmap_deep_parallax_max_layers, 0|(gdextension.SizeInt<<4), &struct{ layer int64 }{layer})
+	r_args := struct{ layer int64 }{layer}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_heightmap_deep_parallax_max_layers, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHeightmapDeepParallaxMaxLayers() int64 { //gd:BaseMaterial3D.get_heightmap_deep_parallax_max_layers
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_heightmap_deep_parallax_max_layers, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_heightmap_deep_parallax_max_layers, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHeightmapDeepParallaxFlipTangent(flip bool) { //gd:BaseMaterial3D.set_heightmap_deep_parallax_flip_tangent
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_heightmap_deep_parallax_flip_tangent, 0|(gdextension.SizeBool<<4), &struct{ flip bool }{flip})
+	r_args := struct{ flip bool }{flip}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_heightmap_deep_parallax_flip_tangent, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHeightmapDeepParallaxFlipTangent() bool { //gd:BaseMaterial3D.get_heightmap_deep_parallax_flip_tangent
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_heightmap_deep_parallax_flip_tangent, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_heightmap_deep_parallax_flip_tangent, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHeightmapDeepParallaxFlipBinormal(flip bool) { //gd:BaseMaterial3D.set_heightmap_deep_parallax_flip_binormal
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_heightmap_deep_parallax_flip_binormal, 0|(gdextension.SizeBool<<4), &struct{ flip bool }{flip})
+	r_args := struct{ flip bool }{flip}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_heightmap_deep_parallax_flip_binormal, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHeightmapDeepParallaxFlipBinormal() bool { //gd:BaseMaterial3D.get_heightmap_deep_parallax_flip_binormal
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_heightmap_deep_parallax_flip_binormal, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_heightmap_deep_parallax_flip_binormal, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetGrow(amount float64) { //gd:BaseMaterial3D.set_grow
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_grow, 0|(gdextension.SizeFloat<<4), &struct{ amount float64 }{amount})
+	r_args := struct{ amount float64 }{amount}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_grow, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGrow() float64 { //gd:BaseMaterial3D.get_grow
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_grow, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_grow, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEmissionOperator(operator EmissionOperator) { //gd:BaseMaterial3D.set_emission_operator
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_emission_operator, 0|(gdextension.SizeInt<<4), &struct{ operator EmissionOperator }{operator})
+	r_args := struct{ operator EmissionOperator }{operator}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_operator, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmissionOperator() EmissionOperator { //gd:BaseMaterial3D.get_emission_operator
-	var r_ret = jumponly.Call[EmissionOperator](gd.ObjectChecked(self.AsObject()), methods.get_emission_operator, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[EmissionOperator](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_emission_operator, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAoLightAffect(amount float64) { //gd:BaseMaterial3D.set_ao_light_affect
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_ao_light_affect, 0|(gdextension.SizeFloat<<4), &struct{ amount float64 }{amount})
+	r_args := struct{ amount float64 }{amount}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ao_light_affect, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAoLightAffect() float64 { //gd:BaseMaterial3D.get_ao_light_affect
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_ao_light_affect, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_ao_light_affect, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAlphaScissorThreshold(threshold float64) { //gd:BaseMaterial3D.set_alpha_scissor_threshold
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_alpha_scissor_threshold, 0|(gdextension.SizeFloat<<4), &struct{ threshold float64 }{threshold})
+	r_args := struct{ threshold float64 }{threshold}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_alpha_scissor_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAlphaScissorThreshold() float64 { //gd:BaseMaterial3D.get_alpha_scissor_threshold
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_alpha_scissor_threshold, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_alpha_scissor_threshold, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAlphaHashScale(threshold float64) { //gd:BaseMaterial3D.set_alpha_hash_scale
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_alpha_hash_scale, 0|(gdextension.SizeFloat<<4), &struct{ threshold float64 }{threshold})
+	r_args := struct{ threshold float64 }{threshold}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_alpha_hash_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAlphaHashScale() float64 { //gd:BaseMaterial3D.get_alpha_hash_scale
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_alpha_hash_scale, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_alpha_hash_scale, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetGrowEnabled(enable bool) { //gd:BaseMaterial3D.set_grow_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_grow_enabled, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_grow_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsGrowEnabled() bool { //gd:BaseMaterial3D.is_grow_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_grow_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_grow_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMetallicTextureChannel(channel TextureChannel) { //gd:BaseMaterial3D.set_metallic_texture_channel
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_metallic_texture_channel, 0|(gdextension.SizeInt<<4), &struct{ channel TextureChannel }{channel})
+	r_args := struct{ channel TextureChannel }{channel}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_metallic_texture_channel, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMetallicTextureChannel() TextureChannel { //gd:BaseMaterial3D.get_metallic_texture_channel
-	var r_ret = jumponly.Call[TextureChannel](gd.ObjectChecked(self.AsObject()), methods.get_metallic_texture_channel, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[TextureChannel](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_metallic_texture_channel, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRoughnessTextureChannel(channel TextureChannel) { //gd:BaseMaterial3D.set_roughness_texture_channel
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_roughness_texture_channel, 0|(gdextension.SizeInt<<4), &struct{ channel TextureChannel }{channel})
+	r_args := struct{ channel TextureChannel }{channel}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_roughness_texture_channel, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRoughnessTextureChannel() TextureChannel { //gd:BaseMaterial3D.get_roughness_texture_channel
-	var r_ret = jumponly.Call[TextureChannel](gd.ObjectChecked(self.AsObject()), methods.get_roughness_texture_channel, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[TextureChannel](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_roughness_texture_channel, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAoTextureChannel(channel TextureChannel) { //gd:BaseMaterial3D.set_ao_texture_channel
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_ao_texture_channel, 0|(gdextension.SizeInt<<4), &struct{ channel TextureChannel }{channel})
+	r_args := struct{ channel TextureChannel }{channel}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ao_texture_channel, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAoTextureChannel() TextureChannel { //gd:BaseMaterial3D.get_ao_texture_channel
-	var r_ret = jumponly.Call[TextureChannel](gd.ObjectChecked(self.AsObject()), methods.get_ao_texture_channel, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[TextureChannel](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_ao_texture_channel, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRefractionTextureChannel(channel TextureChannel) { //gd:BaseMaterial3D.set_refraction_texture_channel
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_refraction_texture_channel, 0|(gdextension.SizeInt<<4), &struct{ channel TextureChannel }{channel})
+	r_args := struct{ channel TextureChannel }{channel}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_refraction_texture_channel, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRefractionTextureChannel() TextureChannel { //gd:BaseMaterial3D.get_refraction_texture_channel
-	var r_ret = jumponly.Call[TextureChannel](gd.ObjectChecked(self.AsObject()), methods.get_refraction_texture_channel, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[TextureChannel](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_refraction_texture_channel, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetProximityFadeEnabled(enabled bool) { //gd:BaseMaterial3D.set_proximity_fade_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_proximity_fade_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_proximity_fade_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsProximityFadeEnabled() bool { //gd:BaseMaterial3D.is_proximity_fade_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_proximity_fade_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_proximity_fade_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetProximityFadeDistance(distance float64) { //gd:BaseMaterial3D.set_proximity_fade_distance
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_proximity_fade_distance, 0|(gdextension.SizeFloat<<4), &struct{ distance float64 }{distance})
+	r_args := struct{ distance float64 }{distance}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_proximity_fade_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetProximityFadeDistance() float64 { //gd:BaseMaterial3D.get_proximity_fade_distance
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_proximity_fade_distance, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_proximity_fade_distance, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMsdfPixelRange(arange float64) { //gd:BaseMaterial3D.set_msdf_pixel_range
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_msdf_pixel_range, 0|(gdextension.SizeFloat<<4), &struct{ arange float64 }{arange})
+	r_args := struct{ arange float64 }{arange}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_msdf_pixel_range, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMsdfPixelRange() float64 { //gd:BaseMaterial3D.get_msdf_pixel_range
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_msdf_pixel_range, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_msdf_pixel_range, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMsdfOutlineSize(size float64) { //gd:BaseMaterial3D.set_msdf_outline_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_msdf_outline_size, 0|(gdextension.SizeFloat<<4), &struct{ size float64 }{size})
+	r_args := struct{ size float64 }{size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_msdf_outline_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMsdfOutlineSize() float64 { //gd:BaseMaterial3D.get_msdf_outline_size
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_msdf_outline_size, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_msdf_outline_size, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDistanceFade(mode DistanceFadeMode) { //gd:BaseMaterial3D.set_distance_fade
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_distance_fade, 0|(gdextension.SizeInt<<4), &struct{ mode DistanceFadeMode }{mode})
+	r_args := struct{ mode DistanceFadeMode }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_distance_fade, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDistanceFade() DistanceFadeMode { //gd:BaseMaterial3D.get_distance_fade
-	var r_ret = jumponly.Call[DistanceFadeMode](gd.ObjectChecked(self.AsObject()), methods.get_distance_fade, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[DistanceFadeMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_distance_fade, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDistanceFadeMaxDistance(distance float64) { //gd:BaseMaterial3D.set_distance_fade_max_distance
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_distance_fade_max_distance, 0|(gdextension.SizeFloat<<4), &struct{ distance float64 }{distance})
+	r_args := struct{ distance float64 }{distance}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_distance_fade_max_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDistanceFadeMaxDistance() float64 { //gd:BaseMaterial3D.get_distance_fade_max_distance
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_distance_fade_max_distance, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_distance_fade_max_distance, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDistanceFadeMinDistance(distance float64) { //gd:BaseMaterial3D.set_distance_fade_min_distance
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_distance_fade_min_distance, 0|(gdextension.SizeFloat<<4), &struct{ distance float64 }{distance})
+	r_args := struct{ distance float64 }{distance}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_distance_fade_min_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDistanceFadeMinDistance() float64 { //gd:BaseMaterial3D.get_distance_fade_min_distance
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_distance_fade_min_distance, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_distance_fade_min_distance, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetZClipScale(scale float64) { //gd:BaseMaterial3D.set_z_clip_scale
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_z_clip_scale, 0|(gdextension.SizeFloat<<4), &struct{ scale float64 }{scale})
+	r_args := struct{ scale float64 }{scale}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_z_clip_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetZClipScale() float64 { //gd:BaseMaterial3D.get_z_clip_scale
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_z_clip_scale, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_z_clip_scale, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFovOverride(scale float64) { //gd:BaseMaterial3D.set_fov_override
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_fov_override, 0|(gdextension.SizeFloat<<4), &struct{ scale float64 }{scale})
+	r_args := struct{ scale float64 }{scale}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fov_override, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFovOverride() float64 { //gd:BaseMaterial3D.get_fov_override
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_fov_override, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_fov_override, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetStencilMode(stencil_mode StencilMode) { //gd:BaseMaterial3D.set_stencil_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_stencil_mode, 0|(gdextension.SizeInt<<4), &struct{ stencil_mode StencilMode }{stencil_mode})
+	r_args := struct{ stencil_mode StencilMode }{stencil_mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stencil_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStencilMode() StencilMode { //gd:BaseMaterial3D.get_stencil_mode
-	var r_ret = jumponly.Call[StencilMode](gd.ObjectChecked(self.AsObject()), methods.get_stencil_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[StencilMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_stencil_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetStencilFlags(stencil_flags int64) { //gd:BaseMaterial3D.set_stencil_flags
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_stencil_flags, 0|(gdextension.SizeInt<<4), &struct{ stencil_flags int64 }{stencil_flags})
+	r_args := struct{ stencil_flags int64 }{stencil_flags}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stencil_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStencilFlags() int64 { //gd:BaseMaterial3D.get_stencil_flags
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_stencil_flags, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_stencil_flags, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetStencilCompare(stencil_compare StencilCompare) { //gd:BaseMaterial3D.set_stencil_compare
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_stencil_compare, 0|(gdextension.SizeInt<<4), &struct{ stencil_compare StencilCompare }{stencil_compare})
+	r_args := struct{ stencil_compare StencilCompare }{stencil_compare}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stencil_compare, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStencilCompare() StencilCompare { //gd:BaseMaterial3D.get_stencil_compare
-	var r_ret = jumponly.Call[StencilCompare](gd.ObjectChecked(self.AsObject()), methods.get_stencil_compare, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[StencilCompare](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_stencil_compare, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetStencilReference(stencil_reference int64) { //gd:BaseMaterial3D.set_stencil_reference
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_stencil_reference, 0|(gdextension.SizeInt<<4), &struct{ stencil_reference int64 }{stencil_reference})
+	r_args := struct{ stencil_reference int64 }{stencil_reference}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stencil_reference, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStencilReference() int64 { //gd:BaseMaterial3D.get_stencil_reference
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_stencil_reference, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_stencil_reference, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetStencilEffectColor(stencil_color Color.RGBA) { //gd:BaseMaterial3D.set_stencil_effect_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_stencil_effect_color, 0|(gdextension.SizeColor<<4), &struct{ stencil_color Color.RGBA }{stencil_color})
+	r_args := struct{ stencil_color Color.RGBA }{stencil_color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stencil_effect_color, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStencilEffectColor() Color.RGBA { //gd:BaseMaterial3D.get_stencil_effect_color
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_stencil_effect_color, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_stencil_effect_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetStencilEffectOutlineThickness(stencil_outline_thickness float64) { //gd:BaseMaterial3D.set_stencil_effect_outline_thickness
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_stencil_effect_outline_thickness, 0|(gdextension.SizeFloat<<4), &struct{ stencil_outline_thickness float64 }{stencil_outline_thickness})
+	r_args := struct{ stencil_outline_thickness float64 }{stencil_outline_thickness}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stencil_effect_outline_thickness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStencilEffectOutlineThickness() float64 { //gd:BaseMaterial3D.get_stencil_effect_outline_thickness
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_stencil_effect_outline_thickness, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_stencil_effect_outline_thickness, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

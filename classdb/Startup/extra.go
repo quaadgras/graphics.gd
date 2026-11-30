@@ -1,14 +1,14 @@
 package Startup
 
 import (
+	gdunsafe "graphics.gd"
 	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdextension"
 )
 
 func init() {
 	gd.LinkStartup = func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("GodotInstance")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("GodotInstance")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	}
 }

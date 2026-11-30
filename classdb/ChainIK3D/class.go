@@ -14,9 +14,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -57,7 +58,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -66,7 +69,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -99,36 +102,36 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.ChainIK3D
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_root_bone_name     gdextension.MethodForClass `hash:"501894301"`
-	get_root_bone_name     gdextension.MethodForClass `hash:"844755477"`
-	set_root_bone          gdextension.MethodForClass `hash:"3937882851"`
-	get_root_bone          gdextension.MethodForClass `hash:"923996154"`
-	set_end_bone_name      gdextension.MethodForClass `hash:"501894301"`
-	get_end_bone_name      gdextension.MethodForClass `hash:"844755477"`
-	set_end_bone           gdextension.MethodForClass `hash:"3937882851"`
-	get_end_bone           gdextension.MethodForClass `hash:"923996154"`
-	set_extend_end_bone    gdextension.MethodForClass `hash:"300928843"`
-	is_end_bone_extended   gdextension.MethodForClass `hash:"1116898809"`
-	set_end_bone_direction gdextension.MethodForClass `hash:"2838484201"`
-	get_end_bone_direction gdextension.MethodForClass `hash:"1843036459"`
-	set_end_bone_length    gdextension.MethodForClass `hash:"1602489585"`
-	get_end_bone_length    gdextension.MethodForClass `hash:"2339986948"`
-	get_joint_bone_name    gdextension.MethodForClass `hash:"1391810591"`
-	get_joint_bone         gdextension.MethodForClass `hash:"3175239445"`
-	get_joint_count        gdextension.MethodForClass `hash:"923996154"`
+	set_root_bone_name     gdunsafe.Method `hash:"501894301"`
+	get_root_bone_name     gdunsafe.Method `hash:"844755477"`
+	set_root_bone          gdunsafe.Method `hash:"3937882851"`
+	get_root_bone          gdunsafe.Method `hash:"923996154"`
+	set_end_bone_name      gdunsafe.Method `hash:"501894301"`
+	get_end_bone_name      gdunsafe.Method `hash:"844755477"`
+	set_end_bone           gdunsafe.Method `hash:"3937882851"`
+	get_end_bone           gdunsafe.Method `hash:"923996154"`
+	set_extend_end_bone    gdunsafe.Method `hash:"300928843"`
+	is_end_bone_extended   gdunsafe.Method `hash:"1116898809"`
+	set_end_bone_direction gdunsafe.Method `hash:"2838484201"`
+	get_end_bone_direction gdunsafe.Method `hash:"1843036459"`
+	set_end_bone_length    gdunsafe.Method `hash:"1602489585"`
+	get_end_bone_length    gdunsafe.Method `hash:"2339986948"`
+	get_joint_bone_name    gdunsafe.Method `hash:"1391810591"`
+	get_joint_bone         gdunsafe.Method `hash:"3175239445"`
+	get_joint_count        gdunsafe.Method `hash:"923996154"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("ChainIK3D")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("ChainIK3D")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -301,14 +304,14 @@ type class [1]gdclass.ChainIK3D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewChainIK3D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewChainIK3D(obj[0])
 		return true
 	}
@@ -324,132 +327,149 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetChainIK3D(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.ChainIK3D{gdclass.NewChainIK3D(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.ChainIK3D{gdclass.NewChainIK3D(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 
 func (self class) SetRootBoneName(index int64, bone_name String.Readable) { //gd:ChainIK3D.set_root_bone_name
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_root_bone_name, 0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		index     int64
-		bone_name gdextension.String
-	}{index, pointers.Get(gd.InternalString(bone_name))})
+		bone_name gdunsafe.String
+	}{index, pointers.Get(gd.InternalString(bone_name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_root_bone_name, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bone_name)
 }
 func (self class) GetRootBoneName(index int64) String.Readable { //gd:ChainIK3D.get_root_bone_name
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_root_bone_name, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_root_bone_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetRootBone(index int64, bone int64) { //gd:ChainIK3D.set_root_bone
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_root_bone, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		index int64
 		bone  int64
-	}{index, bone})
+	}{index, bone}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_root_bone, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRootBone(index int64) int64 { //gd:ChainIK3D.get_root_bone
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_root_bone, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_root_bone, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEndBoneName(index int64, bone_name String.Readable) { //gd:ChainIK3D.set_end_bone_name
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_end_bone_name, 0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		index     int64
-		bone_name gdextension.String
-	}{index, pointers.Get(gd.InternalString(bone_name))})
+		bone_name gdunsafe.String
+	}{index, pointers.Get(gd.InternalString(bone_name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_end_bone_name, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bone_name)
 }
 func (self class) GetEndBoneName(index int64) String.Readable { //gd:ChainIK3D.get_end_bone_name
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_end_bone_name, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_end_bone_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetEndBone(index int64, bone int64) { //gd:ChainIK3D.set_end_bone
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_end_bone, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		index int64
 		bone  int64
-	}{index, bone})
+	}{index, bone}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_end_bone, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEndBone(index int64) int64 { //gd:ChainIK3D.get_end_bone
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_end_bone, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_end_bone, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetExtendEndBone(index int64, enabled bool) { //gd:ChainIK3D.set_extend_end_bone
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_extend_end_bone, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		index   int64
 		enabled bool
-	}{index, enabled})
+	}{index, enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_extend_end_bone, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEndBoneExtended(index int64) bool { //gd:ChainIK3D.is_end_bone_extended
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_end_bone_extended, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_end_bone_extended, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEndBoneDirection(index int64, bone_direction SkeletonModifier3D.BoneDirection) { //gd:ChainIK3D.set_end_bone_direction
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_end_bone_direction, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		index          int64
 		bone_direction SkeletonModifier3D.BoneDirection
-	}{index, bone_direction})
+	}{index, bone_direction}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_end_bone_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEndBoneDirection(index int64) SkeletonModifier3D.BoneDirection { //gd:ChainIK3D.get_end_bone_direction
-	var r_ret = noescape.Call[SkeletonModifier3D.BoneDirection](gd.ObjectChecked(self.AsObject()), methods.get_end_bone_direction, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gdcast.To[SkeletonModifier3D.BoneDirection](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_end_bone_direction, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEndBoneLength(index int64, length float64) { //gd:ChainIK3D.set_end_bone_length
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_end_bone_length, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		index  int64
 		length float64
-	}{index, length})
+	}{index, length}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_end_bone_length, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEndBoneLength(index int64) float64 { //gd:ChainIK3D.get_end_bone_length
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_end_bone_length, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_end_bone_length, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetJointBoneName(index int64, joint int64) String.Readable { //gd:ChainIK3D.get_joint_bone_name
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_joint_bone_name, gdextension.SizeString|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		index int64
 		joint int64
-	}{index, joint})
+	}{index, joint}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_joint_bone_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetJointBone(index int64, joint int64) int64 { //gd:ChainIK3D.get_joint_bone
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_joint_bone, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		index int64
 		joint int64
-	}{index, joint})
+	}{index, joint}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_joint_bone, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetJointCount(index int64) int64 { //gd:ChainIK3D.get_joint_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_joint_count, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_joint_count, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

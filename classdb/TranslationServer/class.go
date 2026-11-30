@@ -15,9 +15,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -57,7 +58,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -67,7 +70,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -100,53 +103,53 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.TranslationServer
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_locale                     gdextension.MethodForClass `hash:"83702148"`
-	get_locale                     gdextension.MethodForClass `hash:"201670096"`
-	get_tool_locale                gdextension.MethodForClass `hash:"2841200299"`
-	compare_locales                gdextension.MethodForClass `hash:"2878152881"`
-	standardize_locale             gdextension.MethodForClass `hash:"4216441673"`
-	get_all_languages              gdextension.MethodForClass `hash:"1139954409"`
-	get_language_name              gdextension.MethodForClass `hash:"3135753539"`
-	get_all_scripts                gdextension.MethodForClass `hash:"1139954409"`
-	get_script_name                gdextension.MethodForClass `hash:"3135753539"`
-	get_all_countries              gdextension.MethodForClass `hash:"1139954409"`
-	get_country_name               gdextension.MethodForClass `hash:"3135753539"`
-	get_locale_name                gdextension.MethodForClass `hash:"3135753539"`
-	get_plural_rules               gdextension.MethodForClass `hash:"3135753539"`
-	translate                      gdextension.MethodForClass `hash:"1829228469"`
-	translate_plural               gdextension.MethodForClass `hash:"229954002"`
-	add_translation                gdextension.MethodForClass `hash:"1466479800"`
-	remove_translation             gdextension.MethodForClass `hash:"1466479800"`
-	get_translation_object         gdextension.MethodForClass `hash:"2065240175"`
-	get_translations               gdextension.MethodForClass `hash:"3995934104"`
-	find_translations              gdextension.MethodForClass `hash:"2109650934"`
-	has_translation_for_locale     gdextension.MethodForClass `hash:"2034713381"`
-	has_translation                gdextension.MethodForClass `hash:"2696976312"`
-	has_domain                     gdextension.MethodForClass `hash:"2619796661"`
-	get_or_add_domain              gdextension.MethodForClass `hash:"397200075"`
-	remove_domain                  gdextension.MethodForClass `hash:"3304788590"`
-	clear                          gdextension.MethodForClass `hash:"3218959716"`
-	get_loaded_locales             gdextension.MethodForClass `hash:"1139954409"`
-	format_number                  gdextension.MethodForClass `hash:"315676799"`
-	get_percent_sign               gdextension.MethodForClass `hash:"3135753539"`
-	parse_number                   gdextension.MethodForClass `hash:"315676799"`
-	is_pseudolocalization_enabled  gdextension.MethodForClass `hash:"36873697"`
-	set_pseudolocalization_enabled gdextension.MethodForClass `hash:"2586408642"`
-	reload_pseudolocalization      gdextension.MethodForClass `hash:"3218959716"`
-	pseudolocalize                 gdextension.MethodForClass `hash:"1965194235"`
+	set_locale                     gdunsafe.Method `hash:"83702148"`
+	get_locale                     gdunsafe.Method `hash:"201670096"`
+	get_tool_locale                gdunsafe.Method `hash:"2841200299"`
+	compare_locales                gdunsafe.Method `hash:"2878152881"`
+	standardize_locale             gdunsafe.Method `hash:"4216441673"`
+	get_all_languages              gdunsafe.Method `hash:"1139954409"`
+	get_language_name              gdunsafe.Method `hash:"3135753539"`
+	get_all_scripts                gdunsafe.Method `hash:"1139954409"`
+	get_script_name                gdunsafe.Method `hash:"3135753539"`
+	get_all_countries              gdunsafe.Method `hash:"1139954409"`
+	get_country_name               gdunsafe.Method `hash:"3135753539"`
+	get_locale_name                gdunsafe.Method `hash:"3135753539"`
+	get_plural_rules               gdunsafe.Method `hash:"3135753539"`
+	translate                      gdunsafe.Method `hash:"1829228469"`
+	translate_plural               gdunsafe.Method `hash:"229954002"`
+	add_translation                gdunsafe.Method `hash:"1466479800"`
+	remove_translation             gdunsafe.Method `hash:"1466479800"`
+	get_translation_object         gdunsafe.Method `hash:"2065240175"`
+	get_translations               gdunsafe.Method `hash:"3995934104"`
+	find_translations              gdunsafe.Method `hash:"2109650934"`
+	has_translation_for_locale     gdunsafe.Method `hash:"2034713381"`
+	has_translation                gdunsafe.Method `hash:"2696976312"`
+	has_domain                     gdunsafe.Method `hash:"2619796661"`
+	get_or_add_domain              gdunsafe.Method `hash:"397200075"`
+	remove_domain                  gdunsafe.Method `hash:"3304788590"`
+	clear                          gdunsafe.Method `hash:"3218959716"`
+	get_loaded_locales             gdunsafe.Method `hash:"1139954409"`
+	format_number                  gdunsafe.Method `hash:"315676799"`
+	get_percent_sign               gdunsafe.Method `hash:"3135753539"`
+	parse_number                   gdunsafe.Method `hash:"315676799"`
+	is_pseudolocalization_enabled  gdunsafe.Method `hash:"36873697"`
+	set_pseudolocalization_enabled gdunsafe.Method `hash:"2586408642"`
+	reload_pseudolocalization      gdunsafe.Method `hash:"3218959716"`
+	pseudolocalize                 gdunsafe.Method `hash:"1965194235"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("TranslationServer")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("TranslationServer")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -155,7 +158,7 @@ var self [1]gdclass.TranslationServer
 var once sync.Once
 
 func singleton() {
-	self[0] = gdclass.NewTranslationServer(gdreference.RawObject(gdextension.Host.Objects.Global(sname)))
+	self[0] = gdclass.NewTranslationServer(gdreference.RawObject(gdunsafe.Singleton(sname)))
 }
 
 /*
@@ -407,14 +410,14 @@ type class [1]gdclass.TranslationServer
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewTranslationServer(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewTranslationServer(obj[0])
 		return true
 	}
@@ -441,27 +444,31 @@ func SetPseudolocalizationEnabled(value bool) { //gd:TranslationServer.pseudoloc
 
 func (self class) SetLocale(locale String.Readable) { //gd:TranslationServer.set_locale
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_locale, 0|(gdextension.SizeString<<4), &struct{ locale gdextension.String }{pointers.Get(gd.InternalString(locale))})
+	r_args := struct{ locale gdunsafe.String }{pointers.Get(gd.InternalString(locale))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_locale, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(locale)
 }
 func (self class) GetLocale() String.Readable { //gd:TranslationServer.get_locale
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.get_locale, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.get_locale, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetToolLocale() String.Readable { //gd:TranslationServer.get_tool_locale
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.get_tool_locale, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.get_tool_locale, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) CompareLocales(locale_a String.Readable, locale_b String.Readable) int64 { //gd:TranslationServer.compare_locales
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.compare_locales, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeString<<8), &struct {
-		locale_a gdextension.String
-		locale_b gdextension.String
-	}{pointers.Get(gd.InternalString(locale_a)), pointers.Get(gd.InternalString(locale_b))})
+	r_args := struct {
+		locale_a gdunsafe.String
+		locale_b gdunsafe.String
+	}{pointers.Get(gd.InternalString(locale_a)), pointers.Get(gd.InternalString(locale_b))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.compare_locales, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(locale_a)
 	runtime.KeepAlive(locale_b)
 	var ret = r_ret
@@ -469,73 +476,83 @@ func (self class) CompareLocales(locale_a String.Readable, locale_b String.Reada
 }
 func (self class) StandardizeLocale(locale String.Readable, add_defaults bool) String.Readable { //gd:TranslationServer.standardize_locale
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.standardize_locale, gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8), &struct {
-		locale       gdextension.String
+	r_args := struct {
+		locale       gdunsafe.String
 		add_defaults bool
-	}{pointers.Get(gd.InternalString(locale)), add_defaults})
+	}{pointers.Get(gd.InternalString(locale)), add_defaults}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.standardize_locale, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(locale)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetAllLanguages() Packed.Strings { //gd:TranslationServer.get_all_languages
 	once.Do(singleton)
-	var r_ret = noescape.Call[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.get_all_languages, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_all_languages, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) GetLanguageName(language String.Readable) String.Readable { //gd:TranslationServer.get_language_name
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.get_language_name, gdextension.SizeString|(gdextension.SizeString<<4), &struct{ language gdextension.String }{pointers.Get(gd.InternalString(language))})
+	r_args := struct{ language gdunsafe.String }{pointers.Get(gd.InternalString(language))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.get_language_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(language)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetAllScripts() Packed.Strings { //gd:TranslationServer.get_all_scripts
 	once.Do(singleton)
-	var r_ret = noescape.Call[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.get_all_scripts, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_all_scripts, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) GetScriptName(script String.Readable) String.Readable { //gd:TranslationServer.get_script_name
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.get_script_name, gdextension.SizeString|(gdextension.SizeString<<4), &struct{ script gdextension.String }{pointers.Get(gd.InternalString(script))})
+	r_args := struct{ script gdunsafe.String }{pointers.Get(gd.InternalString(script))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.get_script_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(script)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetAllCountries() Packed.Strings { //gd:TranslationServer.get_all_countries
 	once.Do(singleton)
-	var r_ret = noescape.Call[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.get_all_countries, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_all_countries, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) GetCountryName(country String.Readable) String.Readable { //gd:TranslationServer.get_country_name
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.get_country_name, gdextension.SizeString|(gdextension.SizeString<<4), &struct{ country gdextension.String }{pointers.Get(gd.InternalString(country))})
+	r_args := struct{ country gdunsafe.String }{pointers.Get(gd.InternalString(country))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.get_country_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(country)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetLocaleName(locale String.Readable) String.Readable { //gd:TranslationServer.get_locale_name
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.get_locale_name, gdextension.SizeString|(gdextension.SizeString<<4), &struct{ locale gdextension.String }{pointers.Get(gd.InternalString(locale))})
+	r_args := struct{ locale gdunsafe.String }{pointers.Get(gd.InternalString(locale))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.get_locale_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(locale)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetPluralRules(locale String.Readable) String.Readable { //gd:TranslationServer.get_plural_rules
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.get_plural_rules, gdextension.SizeString|(gdextension.SizeString<<4), &struct{ locale gdextension.String }{pointers.Get(gd.InternalString(locale))})
+	r_args := struct{ locale gdunsafe.String }{pointers.Get(gd.InternalString(locale))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.get_plural_rules, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(locale)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) Translate(message String.Name, context String.Name) String.Name { //gd:TranslationServer.translate
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.StringName](gdreference.GetObject(self.AsObject()[0]), methods.translate, gdextension.SizeStringName|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8), &struct {
-		message gdextension.StringName
-		context gdextension.StringName
-	}{pointers.Get(gd.InternalStringName(message)), pointers.Get(gd.InternalStringName(context))})
+	r_args := struct {
+		message gdunsafe.StringName
+		context gdunsafe.StringName
+	}{pointers.Get(gd.InternalStringName(message)), pointers.Get(gd.InternalStringName(context))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.StringName](methods.translate, gdunsafe.Shape(gdunsafe.ShapeStringName|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(message)
 	runtime.KeepAlive(context)
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
@@ -543,12 +560,13 @@ func (self class) Translate(message String.Name, context String.Name) String.Nam
 }
 func (self class) TranslatePlural(message String.Name, plural_message String.Name, n int64, context String.Name) String.Name { //gd:TranslationServer.translate_plural
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.StringName](gdreference.GetObject(self.AsObject()[0]), methods.translate_plural, gdextension.SizeStringName|(gdextension.SizeStringName<<4)|(gdextension.SizeStringName<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeStringName<<16), &struct {
-		message        gdextension.StringName
-		plural_message gdextension.StringName
+	r_args := struct {
+		message        gdunsafe.StringName
+		plural_message gdunsafe.StringName
 		n              int64
-		context        gdextension.StringName
-	}{pointers.Get(gd.InternalStringName(message)), pointers.Get(gd.InternalStringName(plural_message)), n, pointers.Get(gd.InternalStringName(context))})
+		context        gdunsafe.StringName
+	}{pointers.Get(gd.InternalStringName(message)), pointers.Get(gd.InternalStringName(plural_message)), n, pointers.Get(gd.InternalStringName(context))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.StringName](methods.translate_plural, gdunsafe.Shape(gdunsafe.ShapeStringName|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeStringName<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(message)
 	runtime.KeepAlive(plural_message)
 	runtime.KeepAlive(context)
@@ -557,82 +575,94 @@ func (self class) TranslatePlural(message String.Name, plural_message String.Nam
 }
 func (self class) AddTranslation(translation [1]gdclass.Translation) { //gd:TranslationServer.add_translation
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.add_translation, 0|(gdextension.SizeObject<<4), &struct{ translation gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetTranslation(translation[0])[0]))})
+	r_args := struct{ translation gdunsafe.Object }{gdreference.GetObject(gdclass.GetTranslation(translation[0])[0])}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.add_translation, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(translation[0].Anchor())
 }
 func (self class) RemoveTranslation(translation [1]gdclass.Translation) { //gd:TranslationServer.remove_translation
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.remove_translation, 0|(gdextension.SizeObject<<4), &struct{ translation gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetTranslation(translation[0])[0]))})
+	r_args := struct{ translation gdunsafe.Object }{gdreference.GetObject(gdclass.GetTranslation(translation[0])[0])}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.remove_translation, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(translation[0].Anchor())
 }
 func (self class) GetTranslations() Array.Contains[[1]gdclass.Translation] { //gd:TranslationServer.get_translations
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Array](gdreference.GetObject(self.AsObject()[0]), methods.get_translations, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Array](methods.get_translations, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.Translation](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) FindTranslations(locale String.Readable, exact bool) Array.Contains[[1]gdclass.Translation] { //gd:TranslationServer.find_translations
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Array](gdreference.GetObject(self.AsObject()[0]), methods.find_translations, gdextension.SizeArray|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8), &struct {
-		locale gdextension.String
+	r_args := struct {
+		locale gdunsafe.String
 		exact  bool
-	}{pointers.Get(gd.InternalString(locale)), exact})
+	}{pointers.Get(gd.InternalString(locale)), exact}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Array](methods.find_translations, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(locale)
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.Translation](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) HasTranslationForLocale(locale String.Readable, exact bool) bool { //gd:TranslationServer.has_translation_for_locale
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.has_translation_for_locale, gdextension.SizeBool|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8), &struct {
-		locale gdextension.String
+	r_args := struct {
+		locale gdunsafe.String
 		exact  bool
-	}{pointers.Get(gd.InternalString(locale)), exact})
+	}{pointers.Get(gd.InternalString(locale)), exact}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.has_translation_for_locale, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(locale)
 	var ret = r_ret
 	return ret
 }
 func (self class) HasTranslation(translation [1]gdclass.Translation) bool { //gd:TranslationServer.has_translation
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.has_translation, gdextension.SizeBool|(gdextension.SizeObject<<4), &struct{ translation gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetTranslation(translation[0])[0]))})
+	r_args := struct{ translation gdunsafe.Object }{gdreference.GetObject(gdclass.GetTranslation(translation[0])[0])}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.has_translation, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(translation[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) HasDomain(domain String.Name) bool { //gd:TranslationServer.has_domain
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.has_domain, gdextension.SizeBool|(gdextension.SizeStringName<<4), &struct{ domain gdextension.StringName }{pointers.Get(gd.InternalStringName(domain))})
+	r_args := struct{ domain gdunsafe.StringName }{pointers.Get(gd.InternalStringName(domain))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.has_domain, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(domain)
 	var ret = r_ret
 	return ret
 }
 func (self class) GetOrAddDomain(domain String.Name) [1]gdclass.TranslationDomain { //gd:TranslationServer.get_or_add_domain
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.get_or_add_domain, gdextension.SizeObject|(gdextension.SizeStringName<<4), &struct{ domain gdextension.StringName }{pointers.Get(gd.InternalStringName(domain))})
+	r_args := struct{ domain gdunsafe.StringName }{pointers.Get(gd.InternalStringName(domain))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Object](methods.get_or_add_domain, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(domain)
 	var ret = [1]gdclass.TranslationDomain{gdclass.NewTranslationDomain(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) RemoveDomain(domain String.Name) { //gd:TranslationServer.remove_domain
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.remove_domain, 0|(gdextension.SizeStringName<<4), &struct{ domain gdextension.StringName }{pointers.Get(gd.InternalStringName(domain))})
+	r_args := struct{ domain gdunsafe.StringName }{pointers.Get(gd.InternalStringName(domain))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.remove_domain, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(domain)
 }
 func (self class) Clear() { //gd:TranslationServer.clear
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.clear, 0, &struct{}{})
+	r_args := struct{}{}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.clear, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) GetLoadedLocales() Packed.Strings { //gd:TranslationServer.get_loaded_locales
 	once.Do(singleton)
-	var r_ret = noescape.Call[gd.PackedPointers](gdreference.GetObject(self.AsObject()[0]), methods.get_loaded_locales, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_loaded_locales, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) FormatNumber(number String.Readable, locale String.Readable) String.Readable { //gd:TranslationServer.format_number
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.format_number, gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeString<<8), &struct {
-		number gdextension.String
-		locale gdextension.String
-	}{pointers.Get(gd.InternalString(number)), pointers.Get(gd.InternalString(locale))})
+	r_args := struct {
+		number gdunsafe.String
+		locale gdunsafe.String
+	}{pointers.Get(gd.InternalString(number)), pointers.Get(gd.InternalString(locale))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.format_number, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(number)
 	runtime.KeepAlive(locale)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
@@ -640,17 +670,19 @@ func (self class) FormatNumber(number String.Readable, locale String.Readable) S
 }
 func (self class) GetPercentSign(locale String.Readable) String.Readable { //gd:TranslationServer.get_percent_sign
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.get_percent_sign, gdextension.SizeString|(gdextension.SizeString<<4), &struct{ locale gdextension.String }{pointers.Get(gd.InternalString(locale))})
+	r_args := struct{ locale gdunsafe.String }{pointers.Get(gd.InternalString(locale))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.get_percent_sign, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(locale)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) ParseNumber(number String.Readable, locale String.Readable) String.Readable { //gd:TranslationServer.parse_number
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.String](gdreference.GetObject(self.AsObject()[0]), methods.parse_number, gdextension.SizeString|(gdextension.SizeString<<4)|(gdextension.SizeString<<8), &struct {
-		number gdextension.String
-		locale gdextension.String
-	}{pointers.Get(gd.InternalString(number)), pointers.Get(gd.InternalString(locale))})
+	r_args := struct {
+		number gdunsafe.String
+		locale gdunsafe.String
+	}{pointers.Get(gd.InternalString(number)), pointers.Get(gd.InternalString(locale))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.parse_number, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(number)
 	runtime.KeepAlive(locale)
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
@@ -658,21 +690,25 @@ func (self class) ParseNumber(number String.Readable, locale String.Readable) St
 }
 func (self class) IsPseudolocalizationEnabled() bool { //gd:TranslationServer.is_pseudolocalization_enabled
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_pseudolocalization_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_pseudolocalization_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPseudolocalizationEnabled(enabled bool) { //gd:TranslationServer.set_pseudolocalization_enabled
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_pseudolocalization_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_pseudolocalization_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) ReloadPseudolocalization() { //gd:TranslationServer.reload_pseudolocalization
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.reload_pseudolocalization, 0, &struct{}{})
+	r_args := struct{}{}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.reload_pseudolocalization, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) Pseudolocalize(message String.Name) String.Name { //gd:TranslationServer.pseudolocalize
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.StringName](gdreference.GetObject(self.AsObject()[0]), methods.pseudolocalize, gdextension.SizeStringName|(gdextension.SizeStringName<<4), &struct{ message gdextension.StringName }{pointers.Get(gd.InternalStringName(message))})
+	r_args := struct{ message gdunsafe.StringName }{pointers.Get(gd.InternalStringName(message))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.StringName](methods.pseudolocalize, gdunsafe.Shape(gdunsafe.ShapeStringName|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(message)
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret

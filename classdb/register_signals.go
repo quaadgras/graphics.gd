@@ -5,8 +5,11 @@ import (
 	"reflect"
 	"strings"
 
+	gdunsafe "graphics.gd"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/variant"
+
 	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/variant/Object"
@@ -30,20 +33,19 @@ func registerSignals(class gd.StringName, rtype reflect.Type) {
 		name, args, _ := strings.Cut(name, "(")
 		argNames := strings.Split(args, ",")
 		if reflect.PointerTo(field.Type).Implements(reflect.TypeFor[Signal.Pointer]()) {
-			var signalName = gd.NewStringName(name)
 			var emit, ok = field.Type.MethodByName("Emit")
 			if !ok {
-				panic("gdextension.RegisterClass: Signal[T] Emit method not found")
+				panic("classdb.Register: Signal[T] Emit method not found")
 			}
 			ftype := emit.Type
 			if ftype.Kind() != reflect.Func {
-				panic("gdextension.RegisterClass: Signal[T] Emit field must be a function")
+				panic("classdb.Register: Signal[T] Emit field must be a function")
 			}
 			if ftype.NumOut() != 0 {
-				panic(fmt.Sprintf("gdextension.RegisterClass: %v.%v must not return any values",
+				panic(fmt.Sprintf("classdb.Register: %v.%v must not return any values",
 					rtype.Name(), name))
 			}
-			var args = gdextension.Host.ClassDB.PropertyList.Make(ftype.NumIn() - 1)
+			var args = gdunsafe.NewPropertyList(ftype.NumIn() - 1)
 			for i := 1; i < ftype.NumIn(); i++ {
 				vtype, ok := gd.VariantTypeOf(ftype.In(i))
 				if ok {
@@ -51,25 +53,24 @@ func registerSignals(class gd.StringName, rtype reflect.Type) {
 					if i-1 < len(argNames) {
 						name = argNames[i-1]
 					}
-					gdextension.Host.ClassDB.PropertyList.Push(args,
-						vtype,
-						pointers.Get(gd.NewStringName(name)),
-						pointers.Get(gd.NewStringName(nameOf(ftype.In(i)))),
-						0,
-						pointers.Get(gd.NewString("")),
-						0,
-						0,
-					)
+					args.Push(gdunsafe.Property{
+						Type:       variant.Type(vtype),
+						Name:       pointers.Get(gd.NewStringName(name)),
+						ClassName:  pointers.Get(gd.NewStringName(nameOf(ftype.In(i)))),
+						Hint:       0,
+						HintString: pointers.Get(gd.NewString("")),
+						Usage:      0,
+						Meta:       0,
+					})
 				}
 			}
-			gdextension.Host.ClassDB.Register.Signal(pointers.Get(class), pointers.Get(signalName), args)
-			gdextension.Host.ClassDB.PropertyList.Free(args)
+			gdcast.Class(pointers.Get(class)).RegisterSignal(pointers.Get(gd.NewStringName(name)), args)
+			args.Free()
 		}
 		if field.Type.Kind() == reflect.Chan && field.Type.ChanDir() == reflect.SendDir {
-			var signalName = gd.NewStringName(name)
 			var etype = field.Type.Elem()
 			if etype.Kind() == reflect.Func {
-				var args = gdextension.Host.ClassDB.PropertyList.Make(etype.NumOut())
+				var args = gdunsafe.NewPropertyList(etype.NumOut())
 				for i := 0; i < etype.NumOut(); i++ {
 					arg := etype.Out(i)
 					vtype, ok := gd.VariantTypeOf(arg)
@@ -78,43 +79,43 @@ func registerSignals(class gd.StringName, rtype reflect.Type) {
 						if i < len(argNames) {
 							name = argNames[i]
 						}
-						gdextension.Host.ClassDB.PropertyList.Push(args,
-							vtype,
-							pointers.Get(gd.NewStringName(name)),
-							pointers.Get(gd.NewStringName(nameOf(arg))),
-							0,
-							pointers.Get(gd.NewString("")),
-							0,
-							0,
-						)
+						args.Push(gdunsafe.Property{
+							Type:       variant.Type(vtype),
+							Name:       pointers.Get(gd.NewStringName(name)),
+							ClassName:  pointers.Get(gd.NewStringName(nameOf(arg))),
+							Hint:       0,
+							HintString: pointers.Get(gd.NewString("")),
+							Usage:      0,
+							Meta:       0,
+						})
 					}
 				}
-				gdextension.Host.ClassDB.Register.Signal(pointers.Get(class), pointers.Get(signalName), args)
-				gdextension.Host.ClassDB.PropertyList.Free(args)
+				gdcast.Class(pointers.Get(class)).RegisterSignal(pointers.Get(gd.NewStringName(name)), args)
+				args.Free()
 			} else if !(etype.Kind() == reflect.Struct && etype.NumField() == 0) {
-				var args = gdextension.Host.ClassDB.PropertyList.Make(1)
+				var args = gdunsafe.NewPropertyList(1)
 				vtype, ok := gd.VariantTypeOf(etype)
 				if ok {
 					name := "event"
 					if len(argNames) > 0 {
 						name = argNames[0]
 					}
-					gdextension.Host.ClassDB.PropertyList.Push(args,
-						vtype,
-						pointers.Get(gd.NewStringName(name)),
-						pointers.Get(gd.NewStringName(nameOf(etype))),
-						0,
-						pointers.Get(gd.NewString("")),
-						0,
-						0,
-					)
+					args.Push(gdunsafe.Property{
+						Type:       variant.Type(vtype),
+						Name:       pointers.Get(gd.NewStringName(name)),
+						ClassName:  pointers.Get(gd.NewStringName(nameOf(etype))),
+						Hint:       0,
+						HintString: pointers.Get(gd.NewString("")),
+						Usage:      0,
+						Meta:       0,
+					})
 				}
-				gdextension.Host.ClassDB.Register.Signal(pointers.Get(class), pointers.Get(signalName), args)
-				gdextension.Host.ClassDB.PropertyList.Free(args)
+				gdcast.Class(pointers.Get(class)).RegisterSignal(pointers.Get(gd.NewStringName(name)), args)
+				args.Free()
 			} else {
-				var args = gdextension.Host.ClassDB.PropertyList.Make(0)
-				gdextension.Host.ClassDB.Register.Signal(pointers.Get(class), pointers.Get(signalName), args)
-				gdextension.Host.ClassDB.PropertyList.Free(args)
+				var args = gdunsafe.NewPropertyList(0)
+				gdcast.Class(pointers.Get(class)).RegisterSignal(pointers.Get(gd.NewStringName(name)), args)
+				args.Free()
 			}
 		}
 	}

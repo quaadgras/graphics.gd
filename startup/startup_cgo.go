@@ -1,7 +1,5 @@
 //go:build cgo
 
-//go:generate go run ./internal/cmd/generate
-//go:generate go fmt .
 package startup
 
 import "C"
@@ -16,13 +14,12 @@ import (
 	"testing"
 
 	_ "graphics.gd"
-	_ "graphics.gd/internal/cgoexports"
+	gdunsafe "graphics.gd"
 
 	"graphics.gd/classdb"
 	EngineClass "graphics.gd/classdb/Engine"
 	"graphics.gd/classdb/SceneTree"
 	internal "graphics.gd/internal"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/internal/ring"
@@ -43,8 +40,8 @@ var testMainStarted = false
 var importOnly = false
 
 func init() {
-	gdextension.On.Engine = gdextension.CallbacksForEngine{
-		Init: func(level gdextension.InitializationLevel) {
+	lifecycle.Engine = engineCallbacks{
+		Init: func(level gdunsafe.InitializationLevel) {
 			if startup == nil {
 				startup = engineLoadingSharedGo{}
 				// little hack to enable `gd test` to work, we strip away the headless flag
@@ -63,7 +60,7 @@ func init() {
 					}
 				}
 			}
-			internal.Init(level)
+			internal.Init(gdunsafe.InitializationLevel(level))
 			if level == 0 {
 				initJumponly()
 			}
@@ -95,7 +92,7 @@ func init() {
 				initDone = true
 			}
 		},
-		Exit: func(level gdextension.InitializationLevel) {
+		Exit: func(level gdunsafe.InitializationLevel) {
 			if !exitDone && level == 2 {
 				// Run any still-buffered cross-thread calls while the engine
 				// is alive, then poison the ring so goroutines parked on it
@@ -240,7 +237,7 @@ func (engineLoadingSharedGo) Rendering() iter.Seq[Float.X] {
 }
 
 func init() {
-	gdextension.On.MainLoop.FirstFrame = func() {
+	lifecycle.MainLoop.FirstFrame = func() {
 		internal.LinkPlatform() // the platform API classes exist now (see internal.PlatformLinks)
 		threadcheck.Init()
 		// FirstFrame can fire more than once (e.g. on android), so guard the

@@ -14,9 +14,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -56,7 +57,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -66,7 +69,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -99,45 +102,45 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.AudioEffectDelay
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_dry               gdextension.MethodForClass `hash:"373806689"`
-	get_dry               gdextension.MethodForClass `hash:"191475506"`
-	set_tap1_active       gdextension.MethodForClass `hash:"2586408642"`
-	is_tap1_active        gdextension.MethodForClass `hash:"36873697"`
-	set_tap1_delay_ms     gdextension.MethodForClass `hash:"373806689"`
-	get_tap1_delay_ms     gdextension.MethodForClass `hash:"1740695150"`
-	set_tap1_level_db     gdextension.MethodForClass `hash:"373806689"`
-	get_tap1_level_db     gdextension.MethodForClass `hash:"1740695150"`
-	set_tap1_pan          gdextension.MethodForClass `hash:"373806689"`
-	get_tap1_pan          gdextension.MethodForClass `hash:"1740695150"`
-	set_tap2_active       gdextension.MethodForClass `hash:"2586408642"`
-	is_tap2_active        gdextension.MethodForClass `hash:"36873697"`
-	set_tap2_delay_ms     gdextension.MethodForClass `hash:"373806689"`
-	get_tap2_delay_ms     gdextension.MethodForClass `hash:"1740695150"`
-	set_tap2_level_db     gdextension.MethodForClass `hash:"373806689"`
-	get_tap2_level_db     gdextension.MethodForClass `hash:"1740695150"`
-	set_tap2_pan          gdextension.MethodForClass `hash:"373806689"`
-	get_tap2_pan          gdextension.MethodForClass `hash:"1740695150"`
-	set_feedback_active   gdextension.MethodForClass `hash:"2586408642"`
-	is_feedback_active    gdextension.MethodForClass `hash:"36873697"`
-	set_feedback_delay_ms gdextension.MethodForClass `hash:"373806689"`
-	get_feedback_delay_ms gdextension.MethodForClass `hash:"1740695150"`
-	set_feedback_level_db gdextension.MethodForClass `hash:"373806689"`
-	get_feedback_level_db gdextension.MethodForClass `hash:"1740695150"`
-	set_feedback_lowpass  gdextension.MethodForClass `hash:"373806689"`
-	get_feedback_lowpass  gdextension.MethodForClass `hash:"1740695150"`
+	set_dry               gdunsafe.Method `hash:"373806689"`
+	get_dry               gdunsafe.Method `hash:"191475506"`
+	set_tap1_active       gdunsafe.Method `hash:"2586408642"`
+	is_tap1_active        gdunsafe.Method `hash:"36873697"`
+	set_tap1_delay_ms     gdunsafe.Method `hash:"373806689"`
+	get_tap1_delay_ms     gdunsafe.Method `hash:"1740695150"`
+	set_tap1_level_db     gdunsafe.Method `hash:"373806689"`
+	get_tap1_level_db     gdunsafe.Method `hash:"1740695150"`
+	set_tap1_pan          gdunsafe.Method `hash:"373806689"`
+	get_tap1_pan          gdunsafe.Method `hash:"1740695150"`
+	set_tap2_active       gdunsafe.Method `hash:"2586408642"`
+	is_tap2_active        gdunsafe.Method `hash:"36873697"`
+	set_tap2_delay_ms     gdunsafe.Method `hash:"373806689"`
+	get_tap2_delay_ms     gdunsafe.Method `hash:"1740695150"`
+	set_tap2_level_db     gdunsafe.Method `hash:"373806689"`
+	get_tap2_level_db     gdunsafe.Method `hash:"1740695150"`
+	set_tap2_pan          gdunsafe.Method `hash:"373806689"`
+	get_tap2_pan          gdunsafe.Method `hash:"1740695150"`
+	set_feedback_active   gdunsafe.Method `hash:"2586408642"`
+	is_feedback_active    gdunsafe.Method `hash:"36873697"`
+	set_feedback_delay_ms gdunsafe.Method `hash:"373806689"`
+	get_feedback_delay_ms gdunsafe.Method `hash:"1740695150"`
+	set_feedback_level_db gdunsafe.Method `hash:"373806689"`
+	get_feedback_level_db gdunsafe.Method `hash:"1740695150"`
+	set_feedback_lowpass  gdunsafe.Method `hash:"373806689"`
+	get_feedback_lowpass  gdunsafe.Method `hash:"1740695150"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("AudioEffectDelay")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("AudioEffectDelay")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -156,14 +159,14 @@ type class [1]gdclass.AudioEffectDelay
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewAudioEffectDelay(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewAudioEffectDelay(obj[0])
 		return true
 	}
@@ -179,15 +182,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetAudioEffectDelay(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.AudioEffectDelay{gdclass.NewAudioEffectDelay(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.AudioEffectDelay{gdclass.NewAudioEffectDelay(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -362,131 +365,157 @@ func (self Instance) SetFeedbackLowpass(value Float.X) Instance { //gd:AudioEffe
 }
 
 func (self class) SetDry(amount float64) { //gd:AudioEffectDelay.set_dry
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_dry, 0|(gdextension.SizeFloat<<4), &struct{ amount float64 }{amount})
+	r_args := struct{ amount float64 }{amount}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_dry, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDry() float64 { //gd:AudioEffectDelay.get_dry
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_dry, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_dry, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTap1Active(amount bool) { //gd:AudioEffectDelay.set_tap1_active
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tap1_active, 0|(gdextension.SizeBool<<4), &struct{ amount bool }{amount})
+	r_args := struct{ amount bool }{amount}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tap1_active, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsTap1Active() bool { //gd:AudioEffectDelay.is_tap1_active
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_tap1_active, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_tap1_active, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTap1DelayMs(amount float64) { //gd:AudioEffectDelay.set_tap1_delay_ms
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tap1_delay_ms, 0|(gdextension.SizeFloat<<4), &struct{ amount float64 }{amount})
+	r_args := struct{ amount float64 }{amount}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tap1_delay_ms, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTap1DelayMs() float64 { //gd:AudioEffectDelay.get_tap1_delay_ms
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_tap1_delay_ms, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_tap1_delay_ms, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTap1LevelDb(amount float64) { //gd:AudioEffectDelay.set_tap1_level_db
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tap1_level_db, 0|(gdextension.SizeFloat<<4), &struct{ amount float64 }{amount})
+	r_args := struct{ amount float64 }{amount}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tap1_level_db, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTap1LevelDb() float64 { //gd:AudioEffectDelay.get_tap1_level_db
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_tap1_level_db, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_tap1_level_db, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTap1Pan(amount float64) { //gd:AudioEffectDelay.set_tap1_pan
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tap1_pan, 0|(gdextension.SizeFloat<<4), &struct{ amount float64 }{amount})
+	r_args := struct{ amount float64 }{amount}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tap1_pan, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTap1Pan() float64 { //gd:AudioEffectDelay.get_tap1_pan
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_tap1_pan, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_tap1_pan, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTap2Active(amount bool) { //gd:AudioEffectDelay.set_tap2_active
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tap2_active, 0|(gdextension.SizeBool<<4), &struct{ amount bool }{amount})
+	r_args := struct{ amount bool }{amount}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tap2_active, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsTap2Active() bool { //gd:AudioEffectDelay.is_tap2_active
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_tap2_active, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_tap2_active, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTap2DelayMs(amount float64) { //gd:AudioEffectDelay.set_tap2_delay_ms
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tap2_delay_ms, 0|(gdextension.SizeFloat<<4), &struct{ amount float64 }{amount})
+	r_args := struct{ amount float64 }{amount}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tap2_delay_ms, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTap2DelayMs() float64 { //gd:AudioEffectDelay.get_tap2_delay_ms
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_tap2_delay_ms, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_tap2_delay_ms, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTap2LevelDb(amount float64) { //gd:AudioEffectDelay.set_tap2_level_db
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tap2_level_db, 0|(gdextension.SizeFloat<<4), &struct{ amount float64 }{amount})
+	r_args := struct{ amount float64 }{amount}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tap2_level_db, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTap2LevelDb() float64 { //gd:AudioEffectDelay.get_tap2_level_db
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_tap2_level_db, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_tap2_level_db, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTap2Pan(amount float64) { //gd:AudioEffectDelay.set_tap2_pan
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tap2_pan, 0|(gdextension.SizeFloat<<4), &struct{ amount float64 }{amount})
+	r_args := struct{ amount float64 }{amount}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tap2_pan, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTap2Pan() float64 { //gd:AudioEffectDelay.get_tap2_pan
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_tap2_pan, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_tap2_pan, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFeedbackActive(amount bool) { //gd:AudioEffectDelay.set_feedback_active
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_feedback_active, 0|(gdextension.SizeBool<<4), &struct{ amount bool }{amount})
+	r_args := struct{ amount bool }{amount}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_feedback_active, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFeedbackActive() bool { //gd:AudioEffectDelay.is_feedback_active
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_feedback_active, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_feedback_active, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFeedbackDelayMs(amount float64) { //gd:AudioEffectDelay.set_feedback_delay_ms
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_feedback_delay_ms, 0|(gdextension.SizeFloat<<4), &struct{ amount float64 }{amount})
+	r_args := struct{ amount float64 }{amount}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_feedback_delay_ms, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFeedbackDelayMs() float64 { //gd:AudioEffectDelay.get_feedback_delay_ms
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_feedback_delay_ms, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_feedback_delay_ms, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFeedbackLevelDb(amount float64) { //gd:AudioEffectDelay.set_feedback_level_db
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_feedback_level_db, 0|(gdextension.SizeFloat<<4), &struct{ amount float64 }{amount})
+	r_args := struct{ amount float64 }{amount}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_feedback_level_db, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFeedbackLevelDb() float64 { //gd:AudioEffectDelay.get_feedback_level_db
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_feedback_level_db, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_feedback_level_db, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFeedbackLowpass(amount float64) { //gd:AudioEffectDelay.set_feedback_lowpass
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_feedback_lowpass, 0|(gdextension.SizeFloat<<4), &struct{ amount float64 }{amount})
+	r_args := struct{ amount float64 }{amount}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_feedback_lowpass, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFeedbackLowpass() float64 { //gd:AudioEffectDelay.get_feedback_lowpass
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_feedback_lowpass, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_feedback_lowpass, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

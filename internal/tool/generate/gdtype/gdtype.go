@@ -360,13 +360,26 @@ func (name Name) EndPointer(val string) string {
 	}
 }
 
+// SetRefCountedResult returns the statement that writes val to a pointer
+// call's result p_back, for a result whose type is a RefCounted class: the
+// result is the engine's Ref<T>, which takes its own reference (see
+// gd.UnsafeSetRefCounted), as godot-cpp writes one. prefix is how the
+// generated file names graphics.gd/internal.
+func (name Name) SetRefCountedResult(prefix, val string) (string, bool) {
+	class, ok := ClassDB[strings.TrimPrefix(strings.TrimPrefix(string(name), "classdb."), "[1]gdclass.")]
+	if !ok || !class.IsRefcounted {
+		return "", false
+	}
+	return fmt.Sprintf("%sUnsafeSetRefCounted(p_back, gdreference.GetObject(gdclass.Get%v(%v[0])[0]))", prefix, class.Name, val), true
+}
+
 func (name Name) LoadOntoCallFrame(val string) string {
 	if strings.HasPrefix(string(name), "Engine.Pointer[") {
 		elem := enginePointerElem(name)
 		return fmt.Sprintf("\tcallframe.Arg(frame, gdmemory.UnwrapPointer[%s](%s))\n", elem, val)
 	}
 	if name == "uintptr" {
-		return fmt.Sprintf("\tcallframe.Arg(frame, gdextension.Pointer(%s))\n", val)
+		return fmt.Sprintf("\tcallframe.Arg(frame, gdunsafe.Pointer(%s))\n", val)
 	}
 	if strings.HasPrefix(string(name), "Array.Contains[") {
 		return fmt.Sprintf("\tcallframe.Arg(frame, pointers.Get(gd.InternalArray(%v)))\n", val)
@@ -418,53 +431,54 @@ func (name Name) IsPointer() (string, bool) {
 	t = strings.TrimPrefix(t, "gdclass.")
 	t = strings.TrimPrefix(t, "[1]gdclass.")
 	if strings.HasPrefix(t, "Engine.Pointer[") {
-		return "gdextension.Pointer", true
+		return "gdunsafe.Pointer", true
 	}
 	if t == "uintptr" {
-		return "gdextension.Pointer", true
+		return "gdunsafe.Pointer", true
 	}
 	if strings.HasPrefix(t, "Array.Contains[") {
-		return "gdextension.Array", true
+		return "gdunsafe.Array", true
 	}
 	switch t {
 	case "String":
-		return "gdextension.String", true
+		return "gdunsafe.String", true
 	case "StringName":
-		return "gdextension.StringName", true
+		return "gdunsafe.StringName", true
 	case "NodePath":
-		return "gdextension.NodePath", true
+		return "gdunsafe.NodePath", true
 	case "Array.Any":
-		return "gdextension.Array", true
+		return "gdunsafe.Array", true
 	case "String.Readable":
-		return "gdextension.String", true
+		return "gdunsafe.String", true
 	case "Path.ToNode":
-		return "gdextension.NodePath", true
+		return "gdunsafe.NodePath", true
 	case "String.Name":
-		return "gdextension.StringName", true
+		return "gdunsafe.StringName", true
 	case "Dictionary.Any":
-		return "gdextension.Dictionary", true
+		return "gdunsafe.Dictionary", true
 	case "Signal", "Signal.Any":
-		return "gdextension.Signal", true
+		return "gdunsafe.Signal", true
 	case "Callable":
-		return "gdextension.Callable", true
+		return "gdunsafe.Callable", true
 	case "Callable.Function":
-		return "gdextension.Callable", true
-	case "Packed.Bytes", "Packed.Array[int32]",
-		"Packed.Array[int64]", "Packed.Array[float32]",
-		"Packed.Array[float64]", "Packed.Strings",
-		"Packed.Array[Vector2.XY]", "Packed.Array[Vector3.XYZ]",
-		"Packed.Array[Vector4.XYZW]",
-		"Packed.Array[Color.RGBA]":
-		return "gd.PackedPointers", true
+		return "gdunsafe.Callable", true
+	case "Packed.Bytes":
+		return "gdunsafe.PackedArray[byte]", true
+	case "Packed.Strings":
+		return "gdunsafe.PackedArray[gdunsafe.String]", true
+	case "Packed.Array[int32]", "Packed.Array[int64]", "Packed.Array[float32]",
+		"Packed.Array[float64]", "Packed.Array[Vector2.XY]", "Packed.Array[Vector3.XYZ]",
+		"Packed.Array[Vector4.XYZW]", "Packed.Array[Color.RGBA]":
+		return "gdunsafe.Packed" + strings.TrimPrefix(t, "Packed."), true
 	case "Variant", "variant.Any":
-		return "gdextension.Variant", true
+		return "gdunsafe.Variant", true
 	case "gdreference.Object":
-		return "gdextension.Object", true
+		return "gdunsafe.Object", true
 	case "Error.Code":
 		return "int64", true
 	default:
 		if entry, ok := ClassDB[t]; ok && !entry.IsEnum {
-			return "gdextension.Object", true
+			return "gdunsafe.Object", true
 		}
 		return "", false
 	}
@@ -472,17 +486,17 @@ func (name Name) IsPointer() (string, bool) {
 
 func (name Name) CallframeType() string {
 	if strings.HasPrefix(string(name), "Engine.Pointer[") {
-		return "gdextension.Pointer"
+		return "gdunsafe.Pointer"
 	}
 	if name == "uintptr" {
-		return "gdextension.Pointer"
+		return "gdunsafe.Pointer"
 	}
 	if strings.HasPrefix(string(name), "Array.Contains[") {
-		return "gdextension.Array"
+		return "gdunsafe.Array"
 	}
 	switch name {
 	case "variant.Any":
-		return "gdextension.Variant"
+		return "gdunsafe.Variant"
 	case "Error.Code":
 		return "int64"
 	case "Basis.XYZ":
@@ -490,43 +504,43 @@ func (name Name) CallframeType() string {
 	case "Transform3D.BasisOrigin":
 		return "Transform3D.BasisOrigin"
 	case "Signal.Any":
-		return "[2]uint64"
+		return "gdunsafe.Signal"
 	case "Array.Any":
-		return "gdextension.Array"
+		return "gdunsafe.Array"
 	case "String.Readable":
-		return "gdextension.String"
+		return "gdunsafe.String"
 	case "Dictionary.Any":
-		return "gdextension.Dictionary"
+		return "gdunsafe.Dictionary"
 	case "Callable.Function":
-		return "gdextension.Callable"
+		return "gdunsafe.Callable"
 	case "Path.ToNode":
-		return "gdextension.NodePath"
+		return "gdunsafe.NodePath"
 	case "String.Name":
-		return "gdextension.StringName"
+		return "gdunsafe.StringName"
 	case "Packed.Bytes":
-		return "gdextension.PackedArray[byte]"
+		return "gdunsafe.PackedArray[byte]"
 	case "Packed.Strings":
-		return "gdextension.PackedArray[gdextension.String]"
+		return "gdunsafe.PackedArray[gdunsafe.String]"
 	case "Packed.Array[int32]":
-		return "gdextension.PackedArray[int32]"
+		return "gdunsafe.PackedArray[int32]"
 	case "Packed.Array[int64]":
-		return "gdextension.PackedArray[int64]"
+		return "gdunsafe.PackedArray[int64]"
 	case "Packed.Array[float32]":
-		return "gdextension.PackedArray[float32]"
+		return "gdunsafe.PackedArray[float32]"
 	case "Packed.Array[float64]":
-		return "gdextension.PackedArray[float64]"
+		return "gdunsafe.PackedArray[float64]"
 	case "Packed.Array[Vector2.XY]":
-		return "gdextension.PackedArray[Vector2.XY]"
+		return "gdunsafe.PackedArray[Vector2.XY]"
 	case "Packed.Array[Vector3.XYZ]":
-		return "gdextension.PackedArray[Vector3.XYZ]"
+		return "gdunsafe.PackedArray[Vector3.XYZ]"
 	case "Packed.Array[Vector4.XYZW]":
-		return "gdextension.PackedArray[Vector4.XYZW]"
+		return "gdunsafe.PackedArray[Vector4.XYZW]"
 	case "Packed.Array[Color.RGBA]":
-		return "gdextension.PackedArray[Color.RGBA]"
+		return "gdunsafe.PackedArray[Color.RGBA]"
 	}
 	_, argIsPtr := name.IsPointer()
 	if argIsPtr {
-		return "gdextension.Object"
+		return "gdunsafe.Object"
 	} else {
 		if entry, ok := ClassDB[string(name)]; ok && entry.IsEnum {
 			return "int64"
@@ -541,14 +555,14 @@ func (name Name) CallframeValue(val string) string {
 		return fmt.Sprintf("gdmemory.UnwrapPointer[%s](%s)", elem, val)
 	}
 	if name == "uintptr" {
-		return fmt.Sprintf("gdextension.Pointer(%s)", val)
+		return fmt.Sprintf("gdunsafe.Pointer(%s)", val)
 	}
 	if strings.HasPrefix(string(name), "Array.Contains[") {
 		return fmt.Sprintf("pointers.Get(gd.InternalArray(%v))", val)
 	}
 	switch name {
 	case "variant.Any":
-		return fmt.Sprintf("gdextension.Variant(pointers.Get(gd.InternalVariant(%v)))", val)
+		return fmt.Sprintf("pointers.Get(gd.InternalVariant(%v))", val)
 	case "Error.Code":
 		return fmt.Sprintf("int64(%v)", val)
 	case "Basis.XYZ":

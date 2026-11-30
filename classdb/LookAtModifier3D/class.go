@@ -15,9 +15,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -60,7 +61,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -70,7 +73,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -103,82 +106,82 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.LookAtModifier3D
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_target_node                       gdextension.MethodForClass `hash:"1348162250"`
-	get_target_node                       gdextension.MethodForClass `hash:"4075236667"`
-	set_bone_name                         gdextension.MethodForClass `hash:"83702148"`
-	get_bone_name                         gdextension.MethodForClass `hash:"201670096"`
-	set_bone                              gdextension.MethodForClass `hash:"1286410249"`
-	get_bone                              gdextension.MethodForClass `hash:"3905245786"`
-	set_forward_axis                      gdextension.MethodForClass `hash:"3199955933"`
-	get_forward_axis                      gdextension.MethodForClass `hash:"4076020284"`
-	set_primary_rotation_axis             gdextension.MethodForClass `hash:"1144690656"`
-	get_primary_rotation_axis             gdextension.MethodForClass `hash:"3050976882"`
-	set_use_secondary_rotation            gdextension.MethodForClass `hash:"2586408642"`
-	is_using_secondary_rotation           gdextension.MethodForClass `hash:"36873697"`
-	set_relative                          gdextension.MethodForClass `hash:"2586408642"`
-	is_relative                           gdextension.MethodForClass `hash:"36873697"`
-	set_origin_safe_margin                gdextension.MethodForClass `hash:"373806689"`
-	get_origin_safe_margin                gdextension.MethodForClass `hash:"1740695150"`
-	set_origin_from                       gdextension.MethodForClass `hash:"4254695669"`
-	get_origin_from                       gdextension.MethodForClass `hash:"4057166297"`
-	set_origin_bone_name                  gdextension.MethodForClass `hash:"83702148"`
-	get_origin_bone_name                  gdextension.MethodForClass `hash:"201670096"`
-	set_origin_bone                       gdextension.MethodForClass `hash:"1286410249"`
-	get_origin_bone                       gdextension.MethodForClass `hash:"3905245786"`
-	set_origin_external_node              gdextension.MethodForClass `hash:"1348162250"`
-	get_origin_external_node              gdextension.MethodForClass `hash:"4075236667"`
-	set_origin_offset                     gdextension.MethodForClass `hash:"3460891852"`
-	get_origin_offset                     gdextension.MethodForClass `hash:"3360562783"`
-	set_duration                          gdextension.MethodForClass `hash:"373806689"`
-	get_duration                          gdextension.MethodForClass `hash:"1740695150"`
-	set_transition_type                   gdextension.MethodForClass `hash:"1058637742"`
-	get_transition_type                   gdextension.MethodForClass `hash:"3842314528"`
-	set_ease_type                         gdextension.MethodForClass `hash:"1208105857"`
-	get_ease_type                         gdextension.MethodForClass `hash:"631880200"`
-	set_use_angle_limitation              gdextension.MethodForClass `hash:"2586408642"`
-	is_using_angle_limitation             gdextension.MethodForClass `hash:"36873697"`
-	set_symmetry_limitation               gdextension.MethodForClass `hash:"2586408642"`
-	is_limitation_symmetry                gdextension.MethodForClass `hash:"36873697"`
-	set_primary_limit_angle               gdextension.MethodForClass `hash:"373806689"`
-	get_primary_limit_angle               gdextension.MethodForClass `hash:"1740695150"`
-	set_primary_damp_threshold            gdextension.MethodForClass `hash:"373806689"`
-	get_primary_damp_threshold            gdextension.MethodForClass `hash:"1740695150"`
-	set_primary_positive_limit_angle      gdextension.MethodForClass `hash:"373806689"`
-	get_primary_positive_limit_angle      gdextension.MethodForClass `hash:"1740695150"`
-	set_primary_positive_damp_threshold   gdextension.MethodForClass `hash:"373806689"`
-	get_primary_positive_damp_threshold   gdextension.MethodForClass `hash:"1740695150"`
-	set_primary_negative_limit_angle      gdextension.MethodForClass `hash:"373806689"`
-	get_primary_negative_limit_angle      gdextension.MethodForClass `hash:"1740695150"`
-	set_primary_negative_damp_threshold   gdextension.MethodForClass `hash:"373806689"`
-	get_primary_negative_damp_threshold   gdextension.MethodForClass `hash:"1740695150"`
-	set_secondary_limit_angle             gdextension.MethodForClass `hash:"373806689"`
-	get_secondary_limit_angle             gdextension.MethodForClass `hash:"1740695150"`
-	set_secondary_damp_threshold          gdextension.MethodForClass `hash:"373806689"`
-	get_secondary_damp_threshold          gdextension.MethodForClass `hash:"1740695150"`
-	set_secondary_positive_limit_angle    gdextension.MethodForClass `hash:"373806689"`
-	get_secondary_positive_limit_angle    gdextension.MethodForClass `hash:"1740695150"`
-	set_secondary_positive_damp_threshold gdextension.MethodForClass `hash:"373806689"`
-	get_secondary_positive_damp_threshold gdextension.MethodForClass `hash:"1740695150"`
-	set_secondary_negative_limit_angle    gdextension.MethodForClass `hash:"373806689"`
-	get_secondary_negative_limit_angle    gdextension.MethodForClass `hash:"1740695150"`
-	set_secondary_negative_damp_threshold gdextension.MethodForClass `hash:"373806689"`
-	get_secondary_negative_damp_threshold gdextension.MethodForClass `hash:"1740695150"`
-	get_interpolation_remaining           gdextension.MethodForClass `hash:"1740695150"`
-	is_interpolating                      gdextension.MethodForClass `hash:"36873697"`
-	is_target_within_limitation           gdextension.MethodForClass `hash:"36873697"`
+	set_target_node                       gdunsafe.Method `hash:"1348162250"`
+	get_target_node                       gdunsafe.Method `hash:"4075236667"`
+	set_bone_name                         gdunsafe.Method `hash:"83702148"`
+	get_bone_name                         gdunsafe.Method `hash:"201670096"`
+	set_bone                              gdunsafe.Method `hash:"1286410249"`
+	get_bone                              gdunsafe.Method `hash:"3905245786"`
+	set_forward_axis                      gdunsafe.Method `hash:"3199955933"`
+	get_forward_axis                      gdunsafe.Method `hash:"4076020284"`
+	set_primary_rotation_axis             gdunsafe.Method `hash:"1144690656"`
+	get_primary_rotation_axis             gdunsafe.Method `hash:"3050976882"`
+	set_use_secondary_rotation            gdunsafe.Method `hash:"2586408642"`
+	is_using_secondary_rotation           gdunsafe.Method `hash:"36873697"`
+	set_relative                          gdunsafe.Method `hash:"2586408642"`
+	is_relative                           gdunsafe.Method `hash:"36873697"`
+	set_origin_safe_margin                gdunsafe.Method `hash:"373806689"`
+	get_origin_safe_margin                gdunsafe.Method `hash:"1740695150"`
+	set_origin_from                       gdunsafe.Method `hash:"4254695669"`
+	get_origin_from                       gdunsafe.Method `hash:"4057166297"`
+	set_origin_bone_name                  gdunsafe.Method `hash:"83702148"`
+	get_origin_bone_name                  gdunsafe.Method `hash:"201670096"`
+	set_origin_bone                       gdunsafe.Method `hash:"1286410249"`
+	get_origin_bone                       gdunsafe.Method `hash:"3905245786"`
+	set_origin_external_node              gdunsafe.Method `hash:"1348162250"`
+	get_origin_external_node              gdunsafe.Method `hash:"4075236667"`
+	set_origin_offset                     gdunsafe.Method `hash:"3460891852"`
+	get_origin_offset                     gdunsafe.Method `hash:"3360562783"`
+	set_duration                          gdunsafe.Method `hash:"373806689"`
+	get_duration                          gdunsafe.Method `hash:"1740695150"`
+	set_transition_type                   gdunsafe.Method `hash:"1058637742"`
+	get_transition_type                   gdunsafe.Method `hash:"3842314528"`
+	set_ease_type                         gdunsafe.Method `hash:"1208105857"`
+	get_ease_type                         gdunsafe.Method `hash:"631880200"`
+	set_use_angle_limitation              gdunsafe.Method `hash:"2586408642"`
+	is_using_angle_limitation             gdunsafe.Method `hash:"36873697"`
+	set_symmetry_limitation               gdunsafe.Method `hash:"2586408642"`
+	is_limitation_symmetry                gdunsafe.Method `hash:"36873697"`
+	set_primary_limit_angle               gdunsafe.Method `hash:"373806689"`
+	get_primary_limit_angle               gdunsafe.Method `hash:"1740695150"`
+	set_primary_damp_threshold            gdunsafe.Method `hash:"373806689"`
+	get_primary_damp_threshold            gdunsafe.Method `hash:"1740695150"`
+	set_primary_positive_limit_angle      gdunsafe.Method `hash:"373806689"`
+	get_primary_positive_limit_angle      gdunsafe.Method `hash:"1740695150"`
+	set_primary_positive_damp_threshold   gdunsafe.Method `hash:"373806689"`
+	get_primary_positive_damp_threshold   gdunsafe.Method `hash:"1740695150"`
+	set_primary_negative_limit_angle      gdunsafe.Method `hash:"373806689"`
+	get_primary_negative_limit_angle      gdunsafe.Method `hash:"1740695150"`
+	set_primary_negative_damp_threshold   gdunsafe.Method `hash:"373806689"`
+	get_primary_negative_damp_threshold   gdunsafe.Method `hash:"1740695150"`
+	set_secondary_limit_angle             gdunsafe.Method `hash:"373806689"`
+	get_secondary_limit_angle             gdunsafe.Method `hash:"1740695150"`
+	set_secondary_damp_threshold          gdunsafe.Method `hash:"373806689"`
+	get_secondary_damp_threshold          gdunsafe.Method `hash:"1740695150"`
+	set_secondary_positive_limit_angle    gdunsafe.Method `hash:"373806689"`
+	get_secondary_positive_limit_angle    gdunsafe.Method `hash:"1740695150"`
+	set_secondary_positive_damp_threshold gdunsafe.Method `hash:"373806689"`
+	get_secondary_positive_damp_threshold gdunsafe.Method `hash:"1740695150"`
+	set_secondary_negative_limit_angle    gdunsafe.Method `hash:"373806689"`
+	get_secondary_negative_limit_angle    gdunsafe.Method `hash:"1740695150"`
+	set_secondary_negative_damp_threshold gdunsafe.Method `hash:"373806689"`
+	get_secondary_negative_damp_threshold gdunsafe.Method `hash:"1740695150"`
+	get_interpolation_remaining           gdunsafe.Method `hash:"1740695150"`
+	is_interpolating                      gdunsafe.Method `hash:"36873697"`
+	is_target_within_limitation           gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("LookAtModifier3D")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("LookAtModifier3D")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -229,14 +232,14 @@ type class [1]gdclass.LookAtModifier3D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewLookAtModifier3D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewLookAtModifier3D(obj[0])
 		return true
 	}
@@ -252,15 +255,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetLookAtModifier3D(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.LookAtModifier3D{gdclass.NewLookAtModifier3D(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.LookAtModifier3D{gdclass.NewLookAtModifier3D(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -731,323 +734,386 @@ func (self Instance) SetSecondaryNegativeDampThreshold(value Float.X) Instance {
 }
 
 func (self class) SetTargetNode(target_node Path.ToNode) { //gd:LookAtModifier3D.set_target_node
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_target_node, 0|(gdextension.SizeNodePath<<4), &struct{ target_node gdextension.NodePath }{pointers.Get(gd.InternalNodePath(target_node))})
+	r_args := struct{ target_node gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(target_node))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_target_node, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(target_node)
 }
 func (self class) GetTargetNode() Path.ToNode { //gd:LookAtModifier3D.get_target_node
-	var r_ret = noescape.Call[gdextension.NodePath](gd.ObjectChecked(self.AsObject()), methods.get_target_node, gdextension.SizeNodePath, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.NodePath](methods.get_target_node, gdunsafe.Shape(gdunsafe.ShapeNodePath), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
 }
 func (self class) SetBoneName(bone_name String.Readable) { //gd:LookAtModifier3D.set_bone_name
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_bone_name, 0|(gdextension.SizeString<<4), &struct{ bone_name gdextension.String }{pointers.Get(gd.InternalString(bone_name))})
+	r_args := struct{ bone_name gdunsafe.String }{pointers.Get(gd.InternalString(bone_name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bone_name, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bone_name)
 }
 func (self class) GetBoneName() String.Readable { //gd:LookAtModifier3D.get_bone_name
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_bone_name, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_bone_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetBone(bone int64) { //gd:LookAtModifier3D.set_bone
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_bone, 0|(gdextension.SizeInt<<4), &struct{ bone int64 }{bone})
+	r_args := struct{ bone int64 }{bone}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bone, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBone() int64 { //gd:LookAtModifier3D.get_bone
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_bone, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_bone, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetForwardAxis(forward_axis SkeletonModifier3D.BoneAxis) { //gd:LookAtModifier3D.set_forward_axis
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_forward_axis, 0|(gdextension.SizeInt<<4), &struct{ forward_axis SkeletonModifier3D.BoneAxis }{forward_axis})
+	r_args := struct{ forward_axis SkeletonModifier3D.BoneAxis }{forward_axis}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_forward_axis, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetForwardAxis() SkeletonModifier3D.BoneAxis { //gd:LookAtModifier3D.get_forward_axis
-	var r_ret = jumponly.Call[SkeletonModifier3D.BoneAxis](gd.ObjectChecked(self.AsObject()), methods.get_forward_axis, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[SkeletonModifier3D.BoneAxis](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_forward_axis, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPrimaryRotationAxis(axis Vector3.Axis) { //gd:LookAtModifier3D.set_primary_rotation_axis
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_primary_rotation_axis, 0|(gdextension.SizeInt<<4), &struct{ axis Vector3.Axis }{axis})
+	r_args := struct{ axis Vector3.Axis }{axis}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_primary_rotation_axis, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPrimaryRotationAxis() Vector3.Axis { //gd:LookAtModifier3D.get_primary_rotation_axis
-	var r_ret = jumponly.Call[Vector3.Axis](gd.ObjectChecked(self.AsObject()), methods.get_primary_rotation_axis, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Vector3.Axis](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_primary_rotation_axis, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUseSecondaryRotation(enabled bool) { //gd:LookAtModifier3D.set_use_secondary_rotation
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_secondary_rotation, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_secondary_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingSecondaryRotation() bool { //gd:LookAtModifier3D.is_using_secondary_rotation
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_using_secondary_rotation, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_using_secondary_rotation, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRelative(enabled bool) { //gd:LookAtModifier3D.set_relative
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_relative, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_relative, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsRelative() bool { //gd:LookAtModifier3D.is_relative
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_relative, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_relative, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOriginSafeMargin(margin float64) { //gd:LookAtModifier3D.set_origin_safe_margin
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_origin_safe_margin, 0|(gdextension.SizeFloat<<4), &struct{ margin float64 }{margin})
+	r_args := struct{ margin float64 }{margin}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_origin_safe_margin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOriginSafeMargin() float64 { //gd:LookAtModifier3D.get_origin_safe_margin
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_origin_safe_margin, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_origin_safe_margin, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOriginFrom(origin_from OriginFrom) { //gd:LookAtModifier3D.set_origin_from
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_origin_from, 0|(gdextension.SizeInt<<4), &struct{ origin_from OriginFrom }{origin_from})
+	r_args := struct{ origin_from OriginFrom }{origin_from}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_origin_from, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOriginFrom() OriginFrom { //gd:LookAtModifier3D.get_origin_from
-	var r_ret = jumponly.Call[OriginFrom](gd.ObjectChecked(self.AsObject()), methods.get_origin_from, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[OriginFrom](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_origin_from, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOriginBoneName(bone_name String.Readable) { //gd:LookAtModifier3D.set_origin_bone_name
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_origin_bone_name, 0|(gdextension.SizeString<<4), &struct{ bone_name gdextension.String }{pointers.Get(gd.InternalString(bone_name))})
+	r_args := struct{ bone_name gdunsafe.String }{pointers.Get(gd.InternalString(bone_name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_origin_bone_name, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bone_name)
 }
 func (self class) GetOriginBoneName() String.Readable { //gd:LookAtModifier3D.get_origin_bone_name
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_origin_bone_name, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_origin_bone_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetOriginBone(bone int64) { //gd:LookAtModifier3D.set_origin_bone
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_origin_bone, 0|(gdextension.SizeInt<<4), &struct{ bone int64 }{bone})
+	r_args := struct{ bone int64 }{bone}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_origin_bone, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOriginBone() int64 { //gd:LookAtModifier3D.get_origin_bone
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_origin_bone, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_origin_bone, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOriginExternalNode(external_node Path.ToNode) { //gd:LookAtModifier3D.set_origin_external_node
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_origin_external_node, 0|(gdextension.SizeNodePath<<4), &struct{ external_node gdextension.NodePath }{pointers.Get(gd.InternalNodePath(external_node))})
+	r_args := struct{ external_node gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(external_node))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_origin_external_node, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(external_node)
 }
 func (self class) GetOriginExternalNode() Path.ToNode { //gd:LookAtModifier3D.get_origin_external_node
-	var r_ret = noescape.Call[gdextension.NodePath](gd.ObjectChecked(self.AsObject()), methods.get_origin_external_node, gdextension.SizeNodePath, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.NodePath](methods.get_origin_external_node, gdunsafe.Shape(gdunsafe.ShapeNodePath), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
 }
 func (self class) SetOriginOffset(offset Vector3.XYZ) { //gd:LookAtModifier3D.set_origin_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_origin_offset, 0|(gdextension.SizeVector3<<4), &struct{ offset Vector3.XYZ }{offset})
+	r_args := struct{ offset Vector3.XYZ }{offset}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_origin_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOriginOffset() Vector3.XYZ { //gd:LookAtModifier3D.get_origin_offset
-	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_origin_offset, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_origin_offset, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDuration(duration float64) { //gd:LookAtModifier3D.set_duration
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_duration, 0|(gdextension.SizeFloat<<4), &struct{ duration float64 }{duration})
+	r_args := struct{ duration float64 }{duration}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_duration, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDuration() float64 { //gd:LookAtModifier3D.get_duration
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_duration, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_duration, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTransitionType(transition_type Tween.TransitionType) { //gd:LookAtModifier3D.set_transition_type
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_transition_type, 0|(gdextension.SizeInt<<4), &struct{ transition_type Tween.TransitionType }{transition_type})
+	r_args := struct{ transition_type Tween.TransitionType }{transition_type}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_transition_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTransitionType() Tween.TransitionType { //gd:LookAtModifier3D.get_transition_type
-	var r_ret = jumponly.Call[Tween.TransitionType](gd.ObjectChecked(self.AsObject()), methods.get_transition_type, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Tween.TransitionType](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_transition_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEaseType(ease_type Tween.EaseType) { //gd:LookAtModifier3D.set_ease_type
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_ease_type, 0|(gdextension.SizeInt<<4), &struct{ ease_type Tween.EaseType }{ease_type})
+	r_args := struct{ ease_type Tween.EaseType }{ease_type}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_ease_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEaseType() Tween.EaseType { //gd:LookAtModifier3D.get_ease_type
-	var r_ret = jumponly.Call[Tween.EaseType](gd.ObjectChecked(self.AsObject()), methods.get_ease_type, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Tween.EaseType](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_ease_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUseAngleLimitation(enabled bool) { //gd:LookAtModifier3D.set_use_angle_limitation
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_angle_limitation, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_angle_limitation, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingAngleLimitation() bool { //gd:LookAtModifier3D.is_using_angle_limitation
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_using_angle_limitation, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_using_angle_limitation, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSymmetryLimitation(enabled bool) { //gd:LookAtModifier3D.set_symmetry_limitation
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_symmetry_limitation, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_symmetry_limitation, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsLimitationSymmetry() bool { //gd:LookAtModifier3D.is_limitation_symmetry
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_limitation_symmetry, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_limitation_symmetry, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPrimaryLimitAngle(angle float64) { //gd:LookAtModifier3D.set_primary_limit_angle
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_primary_limit_angle, 0|(gdextension.SizeFloat<<4), &struct{ angle float64 }{angle})
+	r_args := struct{ angle float64 }{angle}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_primary_limit_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPrimaryLimitAngle() float64 { //gd:LookAtModifier3D.get_primary_limit_angle
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_primary_limit_angle, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_primary_limit_angle, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPrimaryDampThreshold(power float64) { //gd:LookAtModifier3D.set_primary_damp_threshold
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_primary_damp_threshold, 0|(gdextension.SizeFloat<<4), &struct{ power float64 }{power})
+	r_args := struct{ power float64 }{power}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_primary_damp_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPrimaryDampThreshold() float64 { //gd:LookAtModifier3D.get_primary_damp_threshold
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_primary_damp_threshold, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_primary_damp_threshold, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPrimaryPositiveLimitAngle(angle float64) { //gd:LookAtModifier3D.set_primary_positive_limit_angle
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_primary_positive_limit_angle, 0|(gdextension.SizeFloat<<4), &struct{ angle float64 }{angle})
+	r_args := struct{ angle float64 }{angle}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_primary_positive_limit_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPrimaryPositiveLimitAngle() float64 { //gd:LookAtModifier3D.get_primary_positive_limit_angle
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_primary_positive_limit_angle, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_primary_positive_limit_angle, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPrimaryPositiveDampThreshold(power float64) { //gd:LookAtModifier3D.set_primary_positive_damp_threshold
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_primary_positive_damp_threshold, 0|(gdextension.SizeFloat<<4), &struct{ power float64 }{power})
+	r_args := struct{ power float64 }{power}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_primary_positive_damp_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPrimaryPositiveDampThreshold() float64 { //gd:LookAtModifier3D.get_primary_positive_damp_threshold
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_primary_positive_damp_threshold, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_primary_positive_damp_threshold, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPrimaryNegativeLimitAngle(angle float64) { //gd:LookAtModifier3D.set_primary_negative_limit_angle
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_primary_negative_limit_angle, 0|(gdextension.SizeFloat<<4), &struct{ angle float64 }{angle})
+	r_args := struct{ angle float64 }{angle}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_primary_negative_limit_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPrimaryNegativeLimitAngle() float64 { //gd:LookAtModifier3D.get_primary_negative_limit_angle
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_primary_negative_limit_angle, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_primary_negative_limit_angle, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPrimaryNegativeDampThreshold(power float64) { //gd:LookAtModifier3D.set_primary_negative_damp_threshold
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_primary_negative_damp_threshold, 0|(gdextension.SizeFloat<<4), &struct{ power float64 }{power})
+	r_args := struct{ power float64 }{power}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_primary_negative_damp_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPrimaryNegativeDampThreshold() float64 { //gd:LookAtModifier3D.get_primary_negative_damp_threshold
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_primary_negative_damp_threshold, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_primary_negative_damp_threshold, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSecondaryLimitAngle(angle float64) { //gd:LookAtModifier3D.set_secondary_limit_angle
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_secondary_limit_angle, 0|(gdextension.SizeFloat<<4), &struct{ angle float64 }{angle})
+	r_args := struct{ angle float64 }{angle}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_secondary_limit_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSecondaryLimitAngle() float64 { //gd:LookAtModifier3D.get_secondary_limit_angle
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_secondary_limit_angle, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_secondary_limit_angle, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSecondaryDampThreshold(power float64) { //gd:LookAtModifier3D.set_secondary_damp_threshold
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_secondary_damp_threshold, 0|(gdextension.SizeFloat<<4), &struct{ power float64 }{power})
+	r_args := struct{ power float64 }{power}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_secondary_damp_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSecondaryDampThreshold() float64 { //gd:LookAtModifier3D.get_secondary_damp_threshold
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_secondary_damp_threshold, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_secondary_damp_threshold, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSecondaryPositiveLimitAngle(angle float64) { //gd:LookAtModifier3D.set_secondary_positive_limit_angle
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_secondary_positive_limit_angle, 0|(gdextension.SizeFloat<<4), &struct{ angle float64 }{angle})
+	r_args := struct{ angle float64 }{angle}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_secondary_positive_limit_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSecondaryPositiveLimitAngle() float64 { //gd:LookAtModifier3D.get_secondary_positive_limit_angle
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_secondary_positive_limit_angle, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_secondary_positive_limit_angle, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSecondaryPositiveDampThreshold(power float64) { //gd:LookAtModifier3D.set_secondary_positive_damp_threshold
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_secondary_positive_damp_threshold, 0|(gdextension.SizeFloat<<4), &struct{ power float64 }{power})
+	r_args := struct{ power float64 }{power}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_secondary_positive_damp_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSecondaryPositiveDampThreshold() float64 { //gd:LookAtModifier3D.get_secondary_positive_damp_threshold
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_secondary_positive_damp_threshold, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_secondary_positive_damp_threshold, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSecondaryNegativeLimitAngle(angle float64) { //gd:LookAtModifier3D.set_secondary_negative_limit_angle
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_secondary_negative_limit_angle, 0|(gdextension.SizeFloat<<4), &struct{ angle float64 }{angle})
+	r_args := struct{ angle float64 }{angle}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_secondary_negative_limit_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSecondaryNegativeLimitAngle() float64 { //gd:LookAtModifier3D.get_secondary_negative_limit_angle
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_secondary_negative_limit_angle, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_secondary_negative_limit_angle, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSecondaryNegativeDampThreshold(power float64) { //gd:LookAtModifier3D.set_secondary_negative_damp_threshold
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_secondary_negative_damp_threshold, 0|(gdextension.SizeFloat<<4), &struct{ power float64 }{power})
+	r_args := struct{ power float64 }{power}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_secondary_negative_damp_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSecondaryNegativeDampThreshold() float64 { //gd:LookAtModifier3D.get_secondary_negative_damp_threshold
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_secondary_negative_damp_threshold, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_secondary_negative_damp_threshold, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetInterpolationRemaining() float64 { //gd:LookAtModifier3D.get_interpolation_remaining
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_interpolation_remaining, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_interpolation_remaining, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsInterpolating() bool { //gd:LookAtModifier3D.is_interpolating
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_interpolating, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_interpolating, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsTargetWithinLimitation() bool { //gd:LookAtModifier3D.is_target_within_limitation
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_target_within_limitation, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_target_within_limitation, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

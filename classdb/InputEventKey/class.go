@@ -20,9 +20,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -65,7 +66,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -75,7 +78,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -108,38 +111,38 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.InputEventKey
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_pressed                         gdextension.MethodForClass `hash:"2586408642"`
-	set_keycode                         gdextension.MethodForClass `hash:"888074362"`
-	get_keycode                         gdextension.MethodForClass `hash:"1585896689"`
-	set_physical_keycode                gdextension.MethodForClass `hash:"888074362"`
-	get_physical_keycode                gdextension.MethodForClass `hash:"1585896689"`
-	set_key_label                       gdextension.MethodForClass `hash:"888074362"`
-	get_key_label                       gdextension.MethodForClass `hash:"1585896689"`
-	set_unicode                         gdextension.MethodForClass `hash:"1286410249"`
-	get_unicode                         gdextension.MethodForClass `hash:"3905245786"`
-	set_location                        gdextension.MethodForClass `hash:"634453155"`
-	get_location                        gdextension.MethodForClass `hash:"211810873"`
-	set_echo                            gdextension.MethodForClass `hash:"2586408642"`
-	get_keycode_with_modifiers          gdextension.MethodForClass `hash:"1585896689"`
-	get_physical_keycode_with_modifiers gdextension.MethodForClass `hash:"1585896689"`
-	get_key_label_with_modifiers        gdextension.MethodForClass `hash:"1585896689"`
-	as_text_keycode                     gdextension.MethodForClass `hash:"201670096"`
-	as_text_physical_keycode            gdextension.MethodForClass `hash:"201670096"`
-	as_text_key_label                   gdextension.MethodForClass `hash:"201670096"`
-	as_text_location                    gdextension.MethodForClass `hash:"201670096"`
+	set_pressed                         gdunsafe.Method `hash:"2586408642"`
+	set_keycode                         gdunsafe.Method `hash:"888074362"`
+	get_keycode                         gdunsafe.Method `hash:"1585896689"`
+	set_physical_keycode                gdunsafe.Method `hash:"888074362"`
+	get_physical_keycode                gdunsafe.Method `hash:"1585896689"`
+	set_key_label                       gdunsafe.Method `hash:"888074362"`
+	get_key_label                       gdunsafe.Method `hash:"1585896689"`
+	set_unicode                         gdunsafe.Method `hash:"1286410249"`
+	get_unicode                         gdunsafe.Method `hash:"3905245786"`
+	set_location                        gdunsafe.Method `hash:"634453155"`
+	get_location                        gdunsafe.Method `hash:"211810873"`
+	set_echo                            gdunsafe.Method `hash:"2586408642"`
+	get_keycode_with_modifiers          gdunsafe.Method `hash:"1585896689"`
+	get_physical_keycode_with_modifiers gdunsafe.Method `hash:"1585896689"`
+	get_key_label_with_modifiers        gdunsafe.Method `hash:"1585896689"`
+	as_text_keycode                     gdunsafe.Method `hash:"201670096"`
+	as_text_physical_keycode            gdunsafe.Method `hash:"201670096"`
+	as_text_key_label                   gdunsafe.Method `hash:"201670096"`
+	as_text_location                    gdunsafe.Method `hash:"201670096"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("InputEventKey")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("InputEventKey")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -230,14 +233,14 @@ type class [1]gdclass.InputEventKey
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewInputEventKey(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewInputEventKey(obj[0])
 		return true
 	}
@@ -253,15 +256,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetInputEventKey(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.InputEventKey{gdclass.NewInputEventKey(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.InputEventKey{gdclass.NewInputEventKey(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -374,101 +377,120 @@ func (self Instance) SetEcho(value bool) Instance { //gd:InputEventKey.echo
 }
 
 func (self class) SetPressed(pressed bool) { //gd:InputEventKey.set_pressed
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_pressed, 0|(gdextension.SizeBool<<4), &struct{ pressed bool }{pressed})
+	r_args := struct{ pressed bool }{pressed}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_pressed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetKeycode(keycode Input.Key) { //gd:InputEventKey.set_keycode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_keycode, 0|(gdextension.SizeInt<<4), &struct{ keycode Input.Key }{keycode})
+	r_args := struct{ keycode Input.Key }{keycode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_keycode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetKeycode() Input.Key { //gd:InputEventKey.get_keycode
-	var r_ret = jumponly.Call[Input.Key](gd.ObjectChecked(self.AsObject()), methods.get_keycode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Input.Key](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_keycode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPhysicalKeycode(physical_keycode Input.Key) { //gd:InputEventKey.set_physical_keycode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_physical_keycode, 0|(gdextension.SizeInt<<4), &struct{ physical_keycode Input.Key }{physical_keycode})
+	r_args := struct{ physical_keycode Input.Key }{physical_keycode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_physical_keycode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPhysicalKeycode() Input.Key { //gd:InputEventKey.get_physical_keycode
-	var r_ret = jumponly.Call[Input.Key](gd.ObjectChecked(self.AsObject()), methods.get_physical_keycode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Input.Key](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_physical_keycode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetKeyLabel(key_label Input.Key) { //gd:InputEventKey.set_key_label
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_key_label, 0|(gdextension.SizeInt<<4), &struct{ key_label Input.Key }{key_label})
+	r_args := struct{ key_label Input.Key }{key_label}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_key_label, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetKeyLabel() Input.Key { //gd:InputEventKey.get_key_label
-	var r_ret = jumponly.Call[Input.Key](gd.ObjectChecked(self.AsObject()), methods.get_key_label, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Input.Key](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_key_label, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUnicode(unicode int64) { //gd:InputEventKey.set_unicode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_unicode, 0|(gdextension.SizeInt<<4), &struct{ unicode int64 }{unicode})
+	r_args := struct{ unicode int64 }{unicode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_unicode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUnicode() int64 { //gd:InputEventKey.get_unicode
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_unicode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_unicode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLocation(location Input.KeyLocation) { //gd:InputEventKey.set_location
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_location, 0|(gdextension.SizeInt<<4), &struct{ location Input.KeyLocation }{location})
+	r_args := struct{ location Input.KeyLocation }{location}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_location, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLocation() Input.KeyLocation { //gd:InputEventKey.get_location
-	var r_ret = jumponly.Call[Input.KeyLocation](gd.ObjectChecked(self.AsObject()), methods.get_location, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Input.KeyLocation](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_location, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEcho(echo bool) { //gd:InputEventKey.set_echo
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_echo, 0|(gdextension.SizeBool<<4), &struct{ echo bool }{echo})
+	r_args := struct{ echo bool }{echo}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_echo, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetKeycodeWithModifiers() Input.Key { //gd:InputEventKey.get_keycode_with_modifiers
-	var r_ret = noescape.Call[Input.Key](gd.ObjectChecked(self.AsObject()), methods.get_keycode_with_modifiers, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Input.Key](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_keycode_with_modifiers, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPhysicalKeycodeWithModifiers() Input.Key { //gd:InputEventKey.get_physical_keycode_with_modifiers
-	var r_ret = noescape.Call[Input.Key](gd.ObjectChecked(self.AsObject()), methods.get_physical_keycode_with_modifiers, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Input.Key](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_physical_keycode_with_modifiers, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetKeyLabelWithModifiers() Input.Key { //gd:InputEventKey.get_key_label_with_modifiers
-	var r_ret = noescape.Call[Input.Key](gd.ObjectChecked(self.AsObject()), methods.get_key_label_with_modifiers, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Input.Key](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_key_label_with_modifiers, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AsTextKeycode() String.Readable { //gd:InputEventKey.as_text_keycode
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.as_text_keycode, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.as_text_keycode, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) AsTextPhysicalKeycode() String.Readable { //gd:InputEventKey.as_text_physical_keycode
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.as_text_physical_keycode, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.as_text_physical_keycode, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) AsTextKeyLabel() String.Readable { //gd:InputEventKey.as_text_key_label
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.as_text_key_label, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.as_text_key_label, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) AsTextLocation() String.Readable { //gd:InputEventKey.as_text_location
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.as_text_location, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.as_text_location, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

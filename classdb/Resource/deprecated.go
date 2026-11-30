@@ -5,7 +5,8 @@
 package Resource
 
 import "runtime"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 
 /*
@@ -23,6 +24,7 @@ func (self Instance) SetupLocalToScene() { //gd:Resource.setup_local_to_scene
 
 // Deprecated: This method should only be called internally.
 func (self class) SetupLocalToScene() { //gd:Resource.setup_local_to_scene
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.setup_local_to_scene, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.setup_local_to_scene, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }

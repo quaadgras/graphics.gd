@@ -4,240 +4,297 @@ import (
 	"encoding/binary"
 	"fmt"
 	"math"
-	"reflect"
+	"strings"
 	"unsafe"
 
 	"graphics.gd/variant/AABB"
 	"graphics.gd/variant/Basis"
 	"graphics.gd/variant/Color"
+	"graphics.gd/variant/Float"
 	"graphics.gd/variant/Path"
 	"graphics.gd/variant/Plane"
+	"graphics.gd/variant/Projection"
 	"graphics.gd/variant/Quaternion"
+	"graphics.gd/variant/RID"
 	"graphics.gd/variant/Rect2"
+	"graphics.gd/variant/Rect2i"
 	"graphics.gd/variant/String"
 	"graphics.gd/variant/Transform2D"
 	"graphics.gd/variant/Transform3D"
 	"graphics.gd/variant/Vector2"
+	"graphics.gd/variant/Vector2i"
 	"graphics.gd/variant/Vector3"
+	"graphics.gd/variant/Vector3i"
+	"graphics.gd/variant/Vector4"
+	"graphics.gd/variant/Vector4i"
 )
 
-// Marshal a variant-encoded value.
+// The engine's binary serialization of a variant (its var_to_bytes) is a
+// 32-bit header, the type in its low byte and flags from bit 16, followed by
+// the value. Everything is little-endian and padded to four bytes.
+const (
+	// encodeFlag64 marks an integer or a float that takes eight bytes, and a
+	// value whose reals are 64-bit floats.
+	encodeFlag64 = 1 << 16
+	// encodeFlagObjectAsID marks an object that is encoded as its instance ID.
+	encodeFlagObjectAsID = 1 << 16
+
+	// A typed array says what its elements are in two bits from bit 16, and
+	// a typed dictionary what its keys and values are in two bits each, from
+	// bits 16 and 18.
+	containerKindMask      = 0b11
+	containerKindBuiltin   = 1 // followed by a variant type
+	containerKindClassName = 2 // followed by a class name
+	containerKindScript    = 3 // followed by the path of a script
+
+	// nodePathNames is set in the first word of a node path, with the number
+	// of names it has.
+	nodePathNames = 1 << 31
+	// sharedContainer is set in the length of an array or a dictionary that
+	// is shared (which no longer means anything).
+	sharedContainer = 1 << 31
+)
+
+// realFlag is the flag in the header of a value that is made of reals, which
+// are 64-bit floats with precision_double.
+const realFlag = uint32(unsafe.Sizeof(Float.X(0))/8) * encodeFlag64
+
+// Marshal encodes a value the way the engine serializes a variant, so that
+// its bytes_to_var decodes it. Integers and floats of any size are accepted,
+// as are strings, the vector and matrix types, colors, node paths, RIDs,
+// []any for an array, map[any]any for a dictionary, and slices of bytes,
+// int32, int64, float32, float64, strings, vectors and colors for the packed
+// arrays. Objects, callables and signals are not.
 func Marshal(value any) ([]byte, error) { //gd:var_to_bytes var_to_bytes_with_objects
-	var buf []byte
+	return appendVariant(nil, value)
+}
+
+func appendHeader(buf []byte, vtype Type, flags uint32) []byte {
+	return binary.LittleEndian.AppendUint32(buf, uint32(vtype)|flags)
+}
+
+// appendInt appends an integer, in four bytes if it fits.
+func appendInt(buf []byte, value int64) []byte {
+	if value < math.MinInt32 || value > math.MaxInt32 {
+		buf = appendHeader(buf, TypeInt, encodeFlag64)
+		return binary.LittleEndian.AppendUint64(buf, uint64(value))
+	}
+	buf = appendHeader(buf, TypeInt, 0)
+	return binary.LittleEndian.AppendUint32(buf, uint32(int32(value)))
+}
+
+// appendFloat appends a float, in four bytes if that loses nothing.
+func appendFloat(buf []byte, value float64) []byte {
+	if float64(float32(value)) != value {
+		buf = appendHeader(buf, TypeFloat, encodeFlag64)
+		return binary.LittleEndian.AppendUint64(buf, math.Float64bits(value))
+	}
+	buf = appendHeader(buf, TypeFloat, 0)
+	return binary.LittleEndian.AppendUint32(buf, math.Float32bits(float32(value)))
+}
+
+// appendPadding pads to a multiple of four bytes, after length of them.
+func appendPadding(buf []byte, length int) []byte {
+	for ; length%4 != 0; length++ {
+		buf = append(buf, 0)
+	}
+	return buf
+}
+
+// appendString appends a string: its length, its bytes and padding.
+func appendString(buf []byte, s string) []byte {
+	buf = binary.LittleEndian.AppendUint32(buf, uint32(len(s)))
+	buf = append(buf, s...)
+	return appendPadding(buf, len(s))
+}
+
+// appendMemory appends size bytes of a value that is laid out in memory as it
+// is encoded: reals, 32-bit floats or integers, one after another.
+func appendMemory(buf []byte, ptr unsafe.Pointer, size uintptr) []byte {
+	if size == 0 {
+		return buf
+	}
+	return append(buf, unsafe.Slice((*byte)(ptr), size)...)
+}
+
+// appendValue appends a header and a value that is laid out in memory as it
+// is encoded.
+func appendValue[T any](buf []byte, vtype Type, flags uint32, value T) []byte {
+	buf = appendHeader(buf, vtype, flags)
+	return appendMemory(buf, unsafe.Pointer(&value), unsafe.Sizeof(value))
+}
+
+// appendPacked appends a header, a length and elements that are laid out in
+// memory as they are encoded.
+func appendPacked[T any](buf []byte, vtype Type, flags uint32, values []T) []byte {
+	buf = appendHeader(buf, vtype, flags)
+	buf = binary.LittleEndian.AppendUint32(buf, uint32(len(values)))
+	return appendMemory(buf, unsafe.Pointer(unsafe.SliceData(values)), uintptr(len(values))*unsafe.Sizeof([1]T{}[0]))
+}
+
+// appendNodePath appends a node path: how many names and subnames it has,
+// whether it is absolute, and each name and subname as a string.
+func appendNodePath(buf []byte, path string) []byte {
+	var flags uint32
+	if strings.HasPrefix(path, "/") {
+		flags = 1 // absolute
+		path = path[1:]
+	}
+	path, properties, _ := strings.Cut(path, ":")
+	var names, subnames []string
+	if path != "" {
+		names = strings.Split(path, "/")
+	}
+	if properties != "" {
+		subnames = strings.Split(properties, ":")
+	}
+	buf = appendHeader(buf, TypeNodePath, 0)
+	buf = binary.LittleEndian.AppendUint32(buf, uint32(len(names))|nodePathNames)
+	buf = binary.LittleEndian.AppendUint32(buf, uint32(len(subnames)))
+	buf = binary.LittleEndian.AppendUint32(buf, flags)
+	for _, name := range names {
+		buf = appendString(buf, name)
+	}
+	for _, name := range subnames {
+		buf = appendString(buf, name)
+	}
+	return buf
+}
+
+func appendVariant(buf []byte, value any) ([]byte, error) {
 	switch value := value.(type) {
+	case nil:
+		return appendHeader(buf, TypeNil, 0), nil
+	case Any:
+		return appendVariant(buf, value.Interface())
 	case bool:
-		buf = binary.LittleEndian.AppendUint32(buf, typeBool)
+		buf = appendHeader(buf, TypeBool, 0)
 		if value {
-			buf = binary.LittleEndian.AppendUint32(buf, 1)
-		} else {
-			buf = binary.LittleEndian.AppendUint32(buf, 0)
+			return binary.LittleEndian.AppendUint32(buf, 1), nil
 		}
+		return binary.LittleEndian.AppendUint32(buf, 0), nil
 	case int8:
-		var i32 int32 = int32(value)
-		buf = binary.LittleEndian.AppendUint32(buf, typeInteger)
-		buf = binary.LittleEndian.AppendUint32(buf, *(*uint32)(unsafe.Pointer(&i32)))
+		return appendInt(buf, int64(value)), nil
 	case int16:
-		var i32 int32 = int32(value)
-		buf = binary.LittleEndian.AppendUint32(buf, typeInteger)
-		buf = binary.LittleEndian.AppendUint32(buf, *(*uint32)(unsafe.Pointer(&i32)))
+		return appendInt(buf, int64(value)), nil
 	case int32:
-		var i32 int32 = int32(value)
-		buf = binary.LittleEndian.AppendUint32(buf, typeInteger)
-		buf = binary.LittleEndian.AppendUint32(buf, *(*uint32)(unsafe.Pointer(&i32)))
+		return appendInt(buf, int64(value)), nil
 	case int64:
-		buf = binary.LittleEndian.AppendUint32(buf, typeInteger&encodeFlag64)
-		buf = binary.LittleEndian.AppendUint64(buf, *(*uint64)(unsafe.Pointer(&value)))
+		return appendInt(buf, value), nil
 	case int:
-		if reflect.TypeFor[int]().Size() == 4 {
-			var i32 int32 = int32(value)
-			buf = binary.LittleEndian.AppendUint32(buf, typeInteger)
-			buf = binary.LittleEndian.AppendUint32(buf, *(*uint32)(unsafe.Pointer(&i32)))
-		} else {
-			buf = binary.LittleEndian.AppendUint32(buf, typeInteger&encodeFlag64)
-			buf = binary.LittleEndian.AppendUint64(buf, *(*uint64)(unsafe.Pointer(&value)))
-		}
+		return appendInt(buf, int64(value)), nil
 	case uint8:
-		buf = binary.LittleEndian.AppendUint32(buf, typeInteger)
-		buf = binary.LittleEndian.AppendUint32(buf, uint32(value))
+		return appendInt(buf, int64(value)), nil
 	case uint16:
-		buf = binary.LittleEndian.AppendUint32(buf, typeInteger)
-		buf = binary.LittleEndian.AppendUint32(buf, uint32(value))
+		return appendInt(buf, int64(value)), nil
 	case uint32:
-		buf = binary.LittleEndian.AppendUint32(buf, typeInteger&encodeFlag64)
-		buf = binary.LittleEndian.AppendUint64(buf, uint64(value))
+		return appendInt(buf, int64(value)), nil
 	case uint64:
-		buf = binary.LittleEndian.AppendUint32(buf, typeRID)
-		buf = binary.LittleEndian.AppendUint64(buf, value)
+		return appendInt(buf, int64(value)), nil
 	case uint:
-		if reflect.TypeFor[uint]().Size() == 4 {
-			buf = binary.LittleEndian.AppendUint32(buf, typeInteger&encodeFlag64)
-			buf = binary.LittleEndian.AppendUint64(buf, uint64(value))
-		} else {
-			buf = binary.LittleEndian.AppendUint32(buf, typeRID)
-			buf = binary.LittleEndian.AppendUint64(buf, uint64(value))
-		}
+		return appendInt(buf, int64(value)), nil
 	case float32:
-		buf = binary.LittleEndian.AppendUint32(buf, typeFloat)
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value))
+		return appendFloat(buf, float64(value)), nil
 	case float64:
-		buf = binary.LittleEndian.AppendUint32(buf, typeFloat)
-		buf = binary.LittleEndian.AppendUint64(buf, math.Float64bits(value))
+		return appendFloat(buf, value), nil
 	case string:
-		buf = binary.LittleEndian.AppendUint32(buf, typeString)
-		buf = binary.LittleEndian.AppendUint32(buf, uint32(len(value)))
-		buf = append(buf, value...)
-		for i := len(value); i%4 != 0; i++ {
-			buf = append(buf, 0)
-		}
-	case []byte:
-		buf = binary.LittleEndian.AppendUint32(buf, typeRawArray)
-		buf = binary.LittleEndian.AppendUint32(buf, uint32(len(value)))
-		buf = append(buf, value...)
-		for i := len(value); i%4 != 0; i++ {
-			buf = append(buf, 0)
-		}
-	case Vector2.XY:
-		buf = binary.LittleEndian.AppendUint32(buf, typeVector2)
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.X))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Y))
-	case Rect2.PositionSize:
-		buf = binary.LittleEndian.AppendUint32(buf, typeRect2)
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Position.X))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Position.Y))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Size.X))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Size.Y))
-	case Vector3.XYZ:
-		buf = binary.LittleEndian.AppendUint32(buf, typeVector3)
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.X))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Y))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Z))
-	case Transform2D.OriginXY:
-		buf = binary.LittleEndian.AppendUint32(buf, typeTransform2D)
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.X.X))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.X.Y))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Y.X))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Y.Y))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Origin.X))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Origin.Y))
-	case Plane.NormalD:
-		buf = binary.LittleEndian.AppendUint32(buf, typePlane)
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Normal.X))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Normal.Y))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Normal.Z))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.D))
-	case Quaternion.IJKX:
-		buf = binary.LittleEndian.AppendUint32(buf, typeQuaternion)
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.I))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.J))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.K))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.X))
-	case AABB.PositionSize:
-		buf = binary.LittleEndian.AppendUint32(buf, typeAABB)
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Position.X))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Position.Y))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Position.Z))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Size.X))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Size.Y))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Size.Z))
-	case Basis.XYZ:
-		buf = binary.LittleEndian.AppendUint32(buf, typeBasis)
-		// Serialize in row-major order: X.X, Y.X, Z.X, X.Y, Y.Y, Z.Y, X.Z, Y.Z, Z.Z
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.X.X)) // m00
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Y.X)) // m01
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Z.X)) // m02
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.X.Y)) // m10
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Y.Y)) // m11
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Z.Y)) // m12
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.X.Z)) // m20
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Y.Z)) // m21
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Z.Z)) // m22
-	case Transform3D.BasisOrigin:
-		buf = binary.LittleEndian.AppendUint32(buf, typeTransform3D)
-		// Serialize Basis in row-major order: X.X, Y.X, Z.X, X.Y, Y.Y, Z.Y, X.Z, Y.Z, Z.Z
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Basis.X.X)) // m00
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Basis.Y.X)) // m01
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Basis.Z.X)) // m02
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Basis.X.Y)) // m10
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Basis.Y.Y)) // m11
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Basis.Z.Y)) // m12
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Basis.X.Z)) // m20
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Basis.Y.Z)) // m21
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Basis.Z.Z)) // m22
-		// Serialize Origin
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Origin.X))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Origin.Y))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.Origin.Z))
-	case Color.RGBA:
-		buf = binary.LittleEndian.AppendUint32(buf, typeColor)
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.R))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.G))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.B))
-		buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(value.A))
+		return appendString(appendHeader(buf, TypeString, 0), value), nil
+	case String.Readable:
+		return appendString(appendHeader(buf, TypeString, 0), value.String()), nil
+	case String.Name:
+		return appendString(appendHeader(buf, TypeStringName, 0), value.String()), nil
 	case Path.ToNode:
-		buf = binary.LittleEndian.AppendUint32(buf, typeNodePath)
-		buf = binary.LittleEndian.AppendUint32(buf, uint32(String.Length(value)))
-		buf = append(buf, value.String()...)
-	case []int32:
-		buf = binary.LittleEndian.AppendUint32(buf, typeInt32Array)
+		return appendNodePath(buf, value.String()), nil
+	case Vector2.XY:
+		return appendValue(buf, TypeVector2, realFlag, value), nil
+	case Vector2i.XY:
+		return appendValue(buf, TypeVector2i, 0, value), nil
+	case Rect2.PositionSize:
+		return appendValue(buf, TypeRect2, realFlag, value), nil
+	case Rect2i.PositionSize:
+		return appendValue(buf, TypeRect2i, 0, value), nil
+	case Vector3.XYZ:
+		return appendValue(buf, TypeVector3, realFlag, value), nil
+	case Vector3i.XYZ:
+		return appendValue(buf, TypeVector3i, 0, value), nil
+	case Transform2D.OriginXY:
+		return appendValue(buf, TypeTransform2D, realFlag, value), nil
+	case Vector4.XYZW:
+		return appendValue(buf, TypeVector4, realFlag, value), nil
+	case Vector4i.XYZW:
+		return appendValue(buf, TypeVector4i, 0, value), nil
+	case Plane.NormalD:
+		return appendValue(buf, TypePlane, realFlag, value), nil
+	case Quaternion.IJKX:
+		return appendValue(buf, TypeQuaternion, realFlag, value), nil
+	case AABB.PositionSize:
+		return appendValue(buf, TypeAABB, realFlag, value), nil
+	case Basis.XYZ:
+		// a basis is encoded by row, and held here by column.
+		return appendValue(buf, TypeBasis, realFlag, Basis.Transposed(value)), nil
+	case Transform3D.BasisOrigin:
+		value.Basis = Basis.Transposed(value.Basis)
+		return appendValue(buf, TypeTransform3D, realFlag, value), nil
+	case Projection.XYZW:
+		return appendValue(buf, TypeProjection, realFlag, value), nil
+	case Color.RGBA:
+		return appendValue(buf, TypeColor, 0, value), nil // 32-bit floats, whatever the precision
+	case RID.Any:
+		return binary.LittleEndian.AppendUint64(appendHeader(buf, TypeRID, 0), uint64(value)), nil
+	case map[any]any:
+		buf = appendHeader(buf, TypeDictionary, 0)
 		buf = binary.LittleEndian.AppendUint32(buf, uint32(len(value)))
-		for _, v := range value {
-			var i32 int32 = int32(v)
-			buf = binary.LittleEndian.AppendUint32(buf, *(*uint32)(unsafe.Pointer(&i32)))
-		}
-	case []int64:
-		buf = binary.LittleEndian.AppendUint32(buf, typeInt64Array)
-		buf = binary.LittleEndian.AppendUint32(buf, uint32(len(value)))
-		for _, v := range value {
-			buf = binary.LittleEndian.AppendUint64(buf, *(*uint64)(unsafe.Pointer(&v)))
-		}
-	case []float32:
-		buf = binary.LittleEndian.AppendUint32(buf, typeFloat32Array)
-		buf = binary.LittleEndian.AppendUint32(buf, uint32(len(value)))
-		for _, v := range value {
-			buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(v))
-		}
-	case []float64:
-		buf = binary.LittleEndian.AppendUint32(buf, typeFloat64Array)
-		buf = binary.LittleEndian.AppendUint32(buf, uint32(len(value)))
-		for _, v := range value {
-			buf = binary.LittleEndian.AppendUint64(buf, math.Float64bits(v))
-		}
-	case []string:
-		buf = binary.LittleEndian.AppendUint32(buf, typeStringArray)
-		buf = binary.LittleEndian.AppendUint32(buf, uint32(len(value)))
-		for _, v := range value {
-			buf = binary.LittleEndian.AppendUint32(buf, uint32(len(v)))
-			buf = append(buf, v...)
-			for i := len(v); i%4 != 0; i++ {
-				buf = append(buf, 0)
+		for key, val := range value {
+			var err error
+			if buf, err = appendVariant(buf, key); err != nil {
+				return nil, err
+			}
+			if buf, err = appendVariant(buf, val); err != nil {
+				return nil, err
 			}
 		}
+		return buf, nil
+	case []any:
+		buf = appendHeader(buf, TypeArray, 0)
+		buf = binary.LittleEndian.AppendUint32(buf, uint32(len(value)))
+		for _, val := range value {
+			var err error
+			if buf, err = appendVariant(buf, val); err != nil {
+				return nil, err
+			}
+		}
+		return buf, nil
+	case []byte:
+		buf = appendPacked(buf, TypePackedByteArray, 0, value)
+		return appendPadding(buf, len(value)), nil
+	case []int32:
+		return appendPacked(buf, TypePackedInt32Array, 0, value), nil
+	case []int64:
+		return appendPacked(buf, TypePackedInt64Array, 0, value), nil
+	case []float32:
+		return appendPacked(buf, TypePackedFloat32Array, 0, value), nil
+	case []float64:
+		return appendPacked(buf, TypePackedFloat64Array, 0, value), nil
+	case []string:
+		buf = appendHeader(buf, TypePackedStringArray, 0)
+		buf = binary.LittleEndian.AppendUint32(buf, uint32(len(value)))
+		for _, s := range value {
+			// each with its terminator, which its length counts.
+			buf = binary.LittleEndian.AppendUint32(buf, uint32(len(s)+1))
+			buf = append(buf, s...)
+			buf = append(buf, 0)
+			buf = appendPadding(buf, len(s)+1)
+		}
+		return buf, nil
 	case []Vector2.XY:
-		buf = binary.LittleEndian.AppendUint32(buf, typeVector2Array)
-		buf = binary.LittleEndian.AppendUint32(buf, uint32(len(value)))
-		for _, v := range value {
-			buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(v.X))
-			buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(v.Y))
-		}
+		return appendPacked(buf, TypePackedVector2Array, realFlag, value), nil
 	case []Vector3.XYZ:
-		buf = binary.LittleEndian.AppendUint32(buf, typeVector3Array)
-		buf = binary.LittleEndian.AppendUint32(buf, uint32(len(value)))
-		for _, v := range value {
-			buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(v.X))
-			buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(v.Y))
-			buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(v.Z))
-		}
+		return appendPacked(buf, TypePackedVector3Array, realFlag, value), nil
 	case []Color.RGBA:
-		buf = binary.LittleEndian.AppendUint32(buf, typeColorArray)
-		buf = binary.LittleEndian.AppendUint32(buf, uint32(len(value)))
-		for _, v := range value {
-			buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(v.R))
-			buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(v.G))
-			buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(v.B))
-			buf = binary.LittleEndian.AppendUint32(buf, math.Float32bits(v.A))
-		}
+		return appendPacked(buf, TypePackedColorArray, 0, value), nil
+	case []Vector4.XYZW:
+		return appendPacked(buf, TypePackedVector4Array, realFlag, value), nil
 	default:
-		return nil, fmt.Errorf("unsupported type %T", value)
+		return nil, fmt.Errorf("variant.Marshal: unsupported type %T", value)
 	}
-	return buf, nil
 }

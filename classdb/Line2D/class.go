@@ -16,9 +16,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -64,7 +65,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -74,7 +77,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -107,53 +110,53 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.Line2D
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_points          gdextension.MethodForClass `hash:"1509147220"`
-	get_points          gdextension.MethodForClass `hash:"2961356807"`
-	set_point_position  gdextension.MethodForClass `hash:"163021252"`
-	get_point_position  gdextension.MethodForClass `hash:"2299179447"`
-	get_point_count     gdextension.MethodForClass `hash:"3905245786"`
-	add_point           gdextension.MethodForClass `hash:"2654014372"`
-	remove_point        gdextension.MethodForClass `hash:"1286410249"`
-	clear_points        gdextension.MethodForClass `hash:"3218959716"`
-	set_closed          gdextension.MethodForClass `hash:"2586408642"`
-	is_closed           gdextension.MethodForClass `hash:"36873697"`
-	set_width           gdextension.MethodForClass `hash:"373806689"`
-	get_width           gdextension.MethodForClass `hash:"1740695150"`
-	set_curve           gdextension.MethodForClass `hash:"270443179"`
-	get_curve           gdextension.MethodForClass `hash:"2460114913"`
-	set_default_color   gdextension.MethodForClass `hash:"2920490490"`
-	get_default_color   gdextension.MethodForClass `hash:"3444240500"`
-	set_gradient        gdextension.MethodForClass `hash:"2756054477"`
-	get_gradient        gdextension.MethodForClass `hash:"132272999"`
-	set_texture         gdextension.MethodForClass `hash:"4051416890"`
-	get_texture         gdextension.MethodForClass `hash:"3635182373"`
-	set_texture_mode    gdextension.MethodForClass `hash:"1952559516"`
-	get_texture_mode    gdextension.MethodForClass `hash:"2341040722"`
-	set_joint_mode      gdextension.MethodForClass `hash:"604292979"`
-	get_joint_mode      gdextension.MethodForClass `hash:"2546544037"`
-	set_begin_cap_mode  gdextension.MethodForClass `hash:"1669024546"`
-	get_begin_cap_mode  gdextension.MethodForClass `hash:"1107511441"`
-	set_end_cap_mode    gdextension.MethodForClass `hash:"1669024546"`
-	get_end_cap_mode    gdextension.MethodForClass `hash:"1107511441"`
-	set_sharp_limit     gdextension.MethodForClass `hash:"373806689"`
-	get_sharp_limit     gdextension.MethodForClass `hash:"1740695150"`
-	set_round_precision gdextension.MethodForClass `hash:"1286410249"`
-	get_round_precision gdextension.MethodForClass `hash:"3905245786"`
-	set_antialiased     gdextension.MethodForClass `hash:"2586408642"`
-	get_antialiased     gdextension.MethodForClass `hash:"36873697"`
+	set_points          gdunsafe.Method `hash:"1509147220"`
+	get_points          gdunsafe.Method `hash:"2961356807"`
+	set_point_position  gdunsafe.Method `hash:"163021252"`
+	get_point_position  gdunsafe.Method `hash:"2299179447"`
+	get_point_count     gdunsafe.Method `hash:"3905245786"`
+	add_point           gdunsafe.Method `hash:"2654014372"`
+	remove_point        gdunsafe.Method `hash:"1286410249"`
+	clear_points        gdunsafe.Method `hash:"3218959716"`
+	set_closed          gdunsafe.Method `hash:"2586408642"`
+	is_closed           gdunsafe.Method `hash:"36873697"`
+	set_width           gdunsafe.Method `hash:"373806689"`
+	get_width           gdunsafe.Method `hash:"1740695150"`
+	set_curve           gdunsafe.Method `hash:"270443179"`
+	get_curve           gdunsafe.Method `hash:"2460114913"`
+	set_default_color   gdunsafe.Method `hash:"2920490490"`
+	get_default_color   gdunsafe.Method `hash:"3444240500"`
+	set_gradient        gdunsafe.Method `hash:"2756054477"`
+	get_gradient        gdunsafe.Method `hash:"132272999"`
+	set_texture         gdunsafe.Method `hash:"4051416890"`
+	get_texture         gdunsafe.Method `hash:"3635182373"`
+	set_texture_mode    gdunsafe.Method `hash:"1952559516"`
+	get_texture_mode    gdunsafe.Method `hash:"2341040722"`
+	set_joint_mode      gdunsafe.Method `hash:"604292979"`
+	get_joint_mode      gdunsafe.Method `hash:"2546544037"`
+	set_begin_cap_mode  gdunsafe.Method `hash:"1669024546"`
+	get_begin_cap_mode  gdunsafe.Method `hash:"1107511441"`
+	set_end_cap_mode    gdunsafe.Method `hash:"1669024546"`
+	get_end_cap_mode    gdunsafe.Method `hash:"1107511441"`
+	set_sharp_limit     gdunsafe.Method `hash:"373806689"`
+	get_sharp_limit     gdunsafe.Method `hash:"1740695150"`
+	set_round_precision gdunsafe.Method `hash:"1286410249"`
+	get_round_precision gdunsafe.Method `hash:"3905245786"`
+	set_antialiased     gdunsafe.Method `hash:"2586408642"`
+	get_antialiased     gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("Line2D")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("Line2D")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -239,14 +242,14 @@ type class [1]gdclass.Line2D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewLine2D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewLine2D(obj[0])
 		return true
 	}
@@ -262,15 +265,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetLine2D(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.Line2D{gdclass.NewLine2D(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.Line2D{gdclass.NewLine2D(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -483,181 +486,215 @@ func (self Instance) SetAntialiased(value bool) Instance { //gd:Line2D.antialias
 }
 
 func (self class) SetPoints(points Packed.Array[Vector2.XY]) { //gd:Line2D.set_points
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_points, 0|(gdextension.SizePackedArray<<4), &struct {
-		points gdextension.PackedArray[Vector2.XY]
-	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points))})
+	r_args := struct {
+		points gdunsafe.PackedArray[Vector2.XY]
+	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](points))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_points, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(points)
 }
 func (self class) GetPoints() Packed.Array[Vector2.XY] { //gd:Line2D.get_points
-	var r_ret = jumponly.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_points, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[Vector2.XY]](methods.get_points, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
 	return ret
 }
 func (self class) SetPointPosition(index int64, position Vector2.XY) { //gd:Line2D.set_point_position
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_point_position, 0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2<<8), &struct {
+	r_args := struct {
 		index    int64
 		position Vector2.XY
-	}{index, position})
+	}{index, position}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_point_position, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPointPosition(index int64) Vector2.XY { //gd:Line2D.get_point_position
-	var r_ret = noescape.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_point_position, gdextension.SizeVector2|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2.XY](methods.get_point_position, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPointCount() int64 { //gd:Line2D.get_point_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_point_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_point_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AddPoint(position Vector2.XY, index int64) { //gd:Line2D.add_point
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_point, 0|(gdextension.SizeVector2<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		position Vector2.XY
 		index    int64
-	}{position, index})
+	}{position, index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_point, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemovePoint(index int64) { //gd:Line2D.remove_point
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_point, 0|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_point, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ClearPoints() { //gd:Line2D.clear_points
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_points, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_points, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetClosed(closed bool) { //gd:Line2D.set_closed
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_closed, 0|(gdextension.SizeBool<<4), &struct{ closed bool }{closed})
+	r_args := struct{ closed bool }{closed}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_closed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsClosed() bool { //gd:Line2D.is_closed
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_closed, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_closed, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetWidth(width float64) { //gd:Line2D.set_width
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_width, 0|(gdextension.SizeFloat<<4), &struct{ width float64 }{width})
+	r_args := struct{ width float64 }{width}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_width, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetWidth() float64 { //gd:Line2D.get_width
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_width, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_width, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCurve(curve [1]gdclass.Curve) { //gd:Line2D.set_curve
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_curve, 0|(gdextension.SizeObject<<4), &struct{ curve gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetCurve(curve[0])[0]))})
+	r_args := struct{ curve gdunsafe.Object }{gdreference.GetObject(gdclass.GetCurve(curve[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_curve, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(curve[0].Anchor())
 }
 func (self class) GetCurve() [1]gdclass.Curve { //gd:Line2D.get_curve
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_curve, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_curve, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Curve{gdclass.NewCurve(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetDefaultColor(color Color.RGBA) { //gd:Line2D.set_default_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_default_color, 0|(gdextension.SizeColor<<4), &struct{ color Color.RGBA }{color})
+	r_args := struct{ color Color.RGBA }{color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_default_color, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDefaultColor() Color.RGBA { //gd:Line2D.get_default_color
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_default_color, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_default_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetGradient(color [1]gdclass.Gradient) { //gd:Line2D.set_gradient
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_gradient, 0|(gdextension.SizeObject<<4), &struct{ color gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetGradient(color[0])[0]))})
+	r_args := struct{ color gdunsafe.Object }{gdreference.GetObject(gdclass.GetGradient(color[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_gradient, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(color[0].Anchor())
 }
 func (self class) GetGradient() [1]gdclass.Gradient { //gd:Line2D.get_gradient
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_gradient, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_gradient, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Gradient{gdclass.NewGradient(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetTexture(texture [1]gdclass.Texture2D) { //gd:Line2D.set_texture
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_texture, 0|(gdextension.SizeObject<<4), &struct{ texture gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]))})
+	r_args := struct{ texture gdunsafe.Object }{gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(texture[0].Anchor())
 }
 func (self class) GetTexture() [1]gdclass.Texture2D { //gd:Line2D.get_texture
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_texture, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_texture, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Texture2D{gdclass.NewTexture2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetTextureMode(mode LineTextureMode) { //gd:Line2D.set_texture_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_texture_mode, 0|(gdextension.SizeInt<<4), &struct{ mode LineTextureMode }{mode})
+	r_args := struct{ mode LineTextureMode }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureMode() LineTextureMode { //gd:Line2D.get_texture_mode
-	var r_ret = jumponly.Call[LineTextureMode](gd.ObjectChecked(self.AsObject()), methods.get_texture_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[LineTextureMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_texture_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetJointMode(mode LineJointMode) { //gd:Line2D.set_joint_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_joint_mode, 0|(gdextension.SizeInt<<4), &struct{ mode LineJointMode }{mode})
+	r_args := struct{ mode LineJointMode }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_joint_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJointMode() LineJointMode { //gd:Line2D.get_joint_mode
-	var r_ret = jumponly.Call[LineJointMode](gd.ObjectChecked(self.AsObject()), methods.get_joint_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[LineJointMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_joint_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBeginCapMode(mode LineCapMode) { //gd:Line2D.set_begin_cap_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_begin_cap_mode, 0|(gdextension.SizeInt<<4), &struct{ mode LineCapMode }{mode})
+	r_args := struct{ mode LineCapMode }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_begin_cap_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBeginCapMode() LineCapMode { //gd:Line2D.get_begin_cap_mode
-	var r_ret = jumponly.Call[LineCapMode](gd.ObjectChecked(self.AsObject()), methods.get_begin_cap_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[LineCapMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_begin_cap_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEndCapMode(mode LineCapMode) { //gd:Line2D.set_end_cap_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_end_cap_mode, 0|(gdextension.SizeInt<<4), &struct{ mode LineCapMode }{mode})
+	r_args := struct{ mode LineCapMode }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_end_cap_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEndCapMode() LineCapMode { //gd:Line2D.get_end_cap_mode
-	var r_ret = jumponly.Call[LineCapMode](gd.ObjectChecked(self.AsObject()), methods.get_end_cap_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[LineCapMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_end_cap_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSharpLimit(limit float64) { //gd:Line2D.set_sharp_limit
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_sharp_limit, 0|(gdextension.SizeFloat<<4), &struct{ limit float64 }{limit})
+	r_args := struct{ limit float64 }{limit}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sharp_limit, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSharpLimit() float64 { //gd:Line2D.get_sharp_limit
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_sharp_limit, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_sharp_limit, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRoundPrecision(precision int64) { //gd:Line2D.set_round_precision
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_round_precision, 0|(gdextension.SizeInt<<4), &struct{ precision int64 }{precision})
+	r_args := struct{ precision int64 }{precision}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_round_precision, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRoundPrecision() int64 { //gd:Line2D.get_round_precision
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_round_precision, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_round_precision, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAntialiased(antialiased bool) { //gd:Line2D.set_antialiased
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_antialiased, 0|(gdextension.SizeBool<<4), &struct{ antialiased bool }{antialiased})
+	r_args := struct{ antialiased bool }{antialiased}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_antialiased, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAntialiased() bool { //gd:Line2D.get_antialiased
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_antialiased, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_antialiased, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

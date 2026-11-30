@@ -13,9 +13,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -54,7 +55,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -63,7 +66,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -96,28 +99,28 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.GDScriptLanguageProtocol
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	get_text_document        gdextension.MethodForClass `hash:"770545799"`
-	get_workspace            gdextension.MethodForClass `hash:"969295246"`
-	is_smart_resolve_enabled gdextension.MethodForClass `hash:"36873697"`
-	is_initialized           gdextension.MethodForClass `hash:"36873697"`
-	initialize               gdextension.MethodForClass `hash:"3762224011"`
-	initialized              gdextension.MethodForClass `hash:"1114965689"`
-	on_client_connected      gdextension.MethodForClass `hash:"166280745"`
-	on_client_disconnected   gdextension.MethodForClass `hash:"1286410249"`
-	notify_client            gdextension.MethodForClass `hash:"2511212011"`
+	get_text_document        gdunsafe.Method `hash:"770545799"`
+	get_workspace            gdunsafe.Method `hash:"969295246"`
+	is_smart_resolve_enabled gdunsafe.Method `hash:"36873697"`
+	is_initialized           gdunsafe.Method `hash:"36873697"`
+	initialize               gdunsafe.Method `hash:"3762224011"`
+	initialized              gdunsafe.Method `hash:"1114965689"`
+	on_client_connected      gdunsafe.Method `hash:"166280745"`
+	on_client_disconnected   gdunsafe.Method `hash:"1286410249"`
+	notify_client            gdunsafe.Method `hash:"2511212011"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("GDScriptLanguageProtocol")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("GDScriptLanguageProtocol")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, true)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -126,7 +129,7 @@ var self [1]gdclass.GDScriptLanguageProtocol
 var once sync.Once
 
 func singleton() {
-	self[0] = gdclass.NewGDScriptLanguageProtocol(gdreference.RawObject(gdextension.Host.Objects.Global(sname)))
+	self[0] = gdclass.NewGDScriptLanguageProtocol(gdreference.RawObject(gdunsafe.Singleton(sname)))
 }
 
 /*
@@ -159,14 +162,14 @@ type class [1]gdclass.GDScriptLanguageProtocol
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewGDScriptLanguageProtocol(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewGDScriptLanguageProtocol(obj[0])
 		return true
 	}
@@ -177,19 +180,22 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 
 func (self class) GetWorkspace() [1]gdclass.GDScriptWorkspace { //gd:GDScriptLanguageProtocol.get_workspace
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Object](gdreference.GetObject(self.AsObject()[0]), methods.get_workspace, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Object](methods.get_workspace, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	var ret = [1]gdclass.GDScriptWorkspace{gdclass.NewGDScriptWorkspace(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) IsSmartResolveEnabled() bool { //gd:GDScriptLanguageProtocol.is_smart_resolve_enabled
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_smart_resolve_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_smart_resolve_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsInitialized() bool { //gd:GDScriptLanguageProtocol.is_initialized
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_initialized, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_initialized, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }

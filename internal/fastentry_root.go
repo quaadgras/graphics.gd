@@ -2,11 +2,9 @@
 
 package gd
 
-// #include "../gd.h"
-import "C"
-
 import (
 	"os"
+
 	"unsafe"
 
 	"graphics.gd/internal/fastcb"
@@ -37,8 +35,8 @@ func init() {
 	if os.Getenv("GD_NO_FASTENTRY") != "" {
 		return
 	}
-	fastcb.ArmEntry(dispatchVirtual, unsafe.Pointer(C.gd_stock_virtual_entry()), func(pc uintptr) {
-		C.gd_sticky_call_virtual = unsafe.Pointer(pc)
+	fastcb.ArmEntry(dispatchVirtual, stockVirtualEntry(), func(pc uintptr) {
+		setVirtualEntry(unsafe.Pointer(pc))
 	})
 }
 
@@ -52,8 +50,8 @@ func RearmVirtualDispatch(dispatch func(instance, userdata, result, args uintptr
 	if os.Getenv("GD_NO_FASTENTRY") != "" {
 		return
 	}
-	fastcb.ArmEntry(dispatch, unsafe.Pointer(C.gd_stock_virtual_entry()), func(pc uintptr) {
-		C.gd_sticky_call_virtual = unsafe.Pointer(pc)
+	fastcb.ArmEntry(dispatch, stockVirtualEntry(), func(pc uintptr) {
+		setVirtualEntry(unsafe.Pointer(pc))
 	})
 }
 

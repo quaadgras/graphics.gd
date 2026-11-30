@@ -3,14 +3,18 @@
 package gd_test
 
 import (
+	"unsafe"
+
 	"fmt"
 	"structs"
 	"testing"
 
+	gdunsafe "graphics.gd"
+
+	"graphics.gd/internal/gdcast"
+
 	"graphics.gd/classdb/Node2D"
 	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdextension"
-	"graphics.gd/internal/noescape"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/variant/Angle"
 	"graphics.gd/variant/Float"
@@ -37,7 +41,7 @@ type setPositionArgs struct {
 }
 
 const (
-	shapeSetPosition = gdextension.Shape(0 | gdextension.SizeVector2<<4)
+	shapeSetPosition = gdunsafe.Shape(0 | gdunsafe.ShapeVector2<<4)
 	setPositionHash  = 743155724
 )
 
@@ -95,24 +99,22 @@ func BenchmarkSpriteSetPositionDirect(B *testing.B) {
 		B.Run(fmt.Sprintf("nodes=%d", nodes), func(B *testing.B) {
 			benchOnMain(B, func(B *channelB) {
 				held := newNode2Ds(B, nodes)
-				objects := make([]gdextension.Object, len(held))
+				objects := make([]gdunsafe.Object, len(held))
 				for i, node := range held {
 					objects[i] = gd.ObjectChecked(node.AsObject())
 				}
 				class, method := gd.NewStringName("Node2D"), gd.NewStringName("set_position")
 				defer class.Free()
 				defer method.Free()
-				bind := gdextension.Host.Objects.Method.Lookup(
-					pointers.Get(class), pointers.Get(method), setPositionHash,
-				)
-				if bind == 0 {
+				bind := gdcast.Class(pointers.Get(class)).MethodByName(pointers.Get(method), setPositionHash)
+				if bind == (gdunsafe.Method{}) {
 					B.Fatal("Node2D.set_position method bind not found: the hash has drifted from this engine build")
 				}
 				args := setPositionArgs{position: Vector2.New(1, 2)}
 				B.ReportAllocs()
 				B.ResetTimer()
 				for i := 0; B.Loop(); i++ {
-					noescape.Call[struct{}](objects[i%len(objects)], bind, shapeSetPosition, &args)
+					objects[i%len(objects)].CallShaped[struct{}](bind, gdunsafe.Shape(shapeSetPosition), unsafe.Pointer(&args))
 				}
 				B.StopTimer()
 				gd.Flush()

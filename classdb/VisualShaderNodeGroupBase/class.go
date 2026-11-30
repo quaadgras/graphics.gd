@@ -10,9 +10,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -53,7 +54,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -63,7 +66,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -96,40 +99,40 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.VisualShaderNodeGroupBase
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_inputs              gdextension.MethodForClass `hash:"83702148"`
-	get_inputs              gdextension.MethodForClass `hash:"201670096"`
-	set_outputs             gdextension.MethodForClass `hash:"83702148"`
-	get_outputs             gdextension.MethodForClass `hash:"201670096"`
-	is_valid_port_name      gdextension.MethodForClass `hash:"3927539163"`
-	add_input_port          gdextension.MethodForClass `hash:"2285447957"`
-	remove_input_port       gdextension.MethodForClass `hash:"1286410249"`
-	get_input_port_count    gdextension.MethodForClass `hash:"3905245786"`
-	has_input_port          gdextension.MethodForClass `hash:"1116898809"`
-	clear_input_ports       gdextension.MethodForClass `hash:"3218959716"`
-	add_output_port         gdextension.MethodForClass `hash:"2285447957"`
-	remove_output_port      gdextension.MethodForClass `hash:"1286410249"`
-	get_output_port_count   gdextension.MethodForClass `hash:"3905245786"`
-	has_output_port         gdextension.MethodForClass `hash:"1116898809"`
-	clear_output_ports      gdextension.MethodForClass `hash:"3218959716"`
-	set_input_port_name     gdextension.MethodForClass `hash:"501894301"`
-	set_input_port_type     gdextension.MethodForClass `hash:"3937882851"`
-	set_output_port_name    gdextension.MethodForClass `hash:"501894301"`
-	set_output_port_type    gdextension.MethodForClass `hash:"3937882851"`
-	get_free_input_port_id  gdextension.MethodForClass `hash:"3905245786"`
-	get_free_output_port_id gdextension.MethodForClass `hash:"3905245786"`
+	set_inputs              gdunsafe.Method `hash:"83702148"`
+	get_inputs              gdunsafe.Method `hash:"201670096"`
+	set_outputs             gdunsafe.Method `hash:"83702148"`
+	get_outputs             gdunsafe.Method `hash:"201670096"`
+	is_valid_port_name      gdunsafe.Method `hash:"3927539163"`
+	add_input_port          gdunsafe.Method `hash:"2285447957"`
+	remove_input_port       gdunsafe.Method `hash:"1286410249"`
+	get_input_port_count    gdunsafe.Method `hash:"3905245786"`
+	has_input_port          gdunsafe.Method `hash:"1116898809"`
+	clear_input_ports       gdunsafe.Method `hash:"3218959716"`
+	add_output_port         gdunsafe.Method `hash:"2285447957"`
+	remove_output_port      gdunsafe.Method `hash:"1286410249"`
+	get_output_port_count   gdunsafe.Method `hash:"3905245786"`
+	has_output_port         gdunsafe.Method `hash:"1116898809"`
+	clear_output_ports      gdunsafe.Method `hash:"3218959716"`
+	set_input_port_name     gdunsafe.Method `hash:"501894301"`
+	set_input_port_type     gdunsafe.Method `hash:"3937882851"`
+	set_output_port_name    gdunsafe.Method `hash:"501894301"`
+	set_output_port_type    gdunsafe.Method `hash:"3937882851"`
+	get_free_input_port_id  gdunsafe.Method `hash:"3905245786"`
+	get_free_output_port_id gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("VisualShaderNodeGroupBase")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("VisualShaderNodeGroupBase")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -329,14 +332,14 @@ type class [1]gdclass.VisualShaderNodeGroupBase
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewVisualShaderNodeGroupBase(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewVisualShaderNodeGroupBase(obj[0])
 		return true
 	}
@@ -352,144 +355,165 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetVisualShaderNodeGroupBase(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.VisualShaderNodeGroupBase{gdclass.NewVisualShaderNodeGroupBase(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.VisualShaderNodeGroupBase{gdclass.NewVisualShaderNodeGroupBase(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 
 func (self class) SetInputs(inputs String.Readable) { //gd:VisualShaderNodeGroupBase.set_inputs
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_inputs, 0|(gdextension.SizeString<<4), &struct{ inputs gdextension.String }{pointers.Get(gd.InternalString(inputs))})
+	r_args := struct{ inputs gdunsafe.String }{pointers.Get(gd.InternalString(inputs))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_inputs, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(inputs)
 }
 func (self class) GetInputs() String.Readable { //gd:VisualShaderNodeGroupBase.get_inputs
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_inputs, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_inputs, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetOutputs(outputs String.Readable) { //gd:VisualShaderNodeGroupBase.set_outputs
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_outputs, 0|(gdextension.SizeString<<4), &struct{ outputs gdextension.String }{pointers.Get(gd.InternalString(outputs))})
+	r_args := struct{ outputs gdunsafe.String }{pointers.Get(gd.InternalString(outputs))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_outputs, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(outputs)
 }
 func (self class) GetOutputs() String.Readable { //gd:VisualShaderNodeGroupBase.get_outputs
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_outputs, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_outputs, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) IsValidPortName(name String.Readable) bool { //gd:VisualShaderNodeGroupBase.is_valid_port_name
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_valid_port_name, gdextension.SizeBool|(gdextension.SizeString<<4), &struct{ name gdextension.String }{pointers.Get(gd.InternalString(name))})
+	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_valid_port_name, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
 	return ret
 }
 func (self class) AddInputPort(id int64, atype int64, name String.Readable) { //gd:VisualShaderNodeGroupBase.add_input_port
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_input_port, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12), &struct {
+	r_args := struct {
 		id    int64
 		atype int64
-		name  gdextension.String
-	}{id, atype, pointers.Get(gd.InternalString(name))})
+		name  gdunsafe.String
+	}{id, atype, pointers.Get(gd.InternalString(name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_input_port, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) RemoveInputPort(id int64) { //gd:VisualShaderNodeGroupBase.remove_input_port
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_input_port, 0|(gdextension.SizeInt<<4), &struct{ id int64 }{id})
+	r_args := struct{ id int64 }{id}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_input_port, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInputPortCount() int64 { //gd:VisualShaderNodeGroupBase.get_input_port_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_input_port_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_input_port_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) HasInputPort(id int64) bool { //gd:VisualShaderNodeGroupBase.has_input_port
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_input_port, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ id int64 }{id})
+	r_args := struct{ id int64 }{id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_input_port, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ClearInputPorts() { //gd:VisualShaderNodeGroupBase.clear_input_ports
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_input_ports, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_input_ports, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddOutputPort(id int64, atype int64, name String.Readable) { //gd:VisualShaderNodeGroupBase.add_output_port
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_output_port, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12), &struct {
+	r_args := struct {
 		id    int64
 		atype int64
-		name  gdextension.String
-	}{id, atype, pointers.Get(gd.InternalString(name))})
+		name  gdunsafe.String
+	}{id, atype, pointers.Get(gd.InternalString(name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_output_port, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) RemoveOutputPort(id int64) { //gd:VisualShaderNodeGroupBase.remove_output_port
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_output_port, 0|(gdextension.SizeInt<<4), &struct{ id int64 }{id})
+	r_args := struct{ id int64 }{id}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_output_port, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOutputPortCount() int64 { //gd:VisualShaderNodeGroupBase.get_output_port_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_output_port_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_output_port_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) HasOutputPort(id int64) bool { //gd:VisualShaderNodeGroupBase.has_output_port
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_output_port, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ id int64 }{id})
+	r_args := struct{ id int64 }{id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_output_port, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ClearOutputPorts() { //gd:VisualShaderNodeGroupBase.clear_output_ports
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_output_ports, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_output_ports, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetInputPortName(id int64, name String.Readable) { //gd:VisualShaderNodeGroupBase.set_input_port_name
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_input_port_name, 0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id   int64
-		name gdextension.String
-	}{id, pointers.Get(gd.InternalString(name))})
+		name gdunsafe.String
+	}{id, pointers.Get(gd.InternalString(name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_input_port_name, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) SetInputPortType(id int64, atype int64) { //gd:VisualShaderNodeGroupBase.set_input_port_type
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_input_port_type, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		id    int64
 		atype int64
-	}{id, atype})
+	}{id, atype}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_input_port_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetOutputPortName(id int64, name String.Readable) { //gd:VisualShaderNodeGroupBase.set_output_port_name
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_output_port_name, 0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id   int64
-		name gdextension.String
-	}{id, pointers.Get(gd.InternalString(name))})
+		name gdunsafe.String
+	}{id, pointers.Get(gd.InternalString(name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_output_port_name, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) SetOutputPortType(id int64, atype int64) { //gd:VisualShaderNodeGroupBase.set_output_port_type
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_output_port_type, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		id    int64
 		atype int64
-	}{id, atype})
+	}{id, atype}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_output_port_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFreeInputPortId() int64 { //gd:VisualShaderNodeGroupBase.get_free_input_port_id
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_free_input_port_id, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_free_input_port_id, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetFreeOutputPortId() int64 { //gd:VisualShaderNodeGroupBase.get_free_output_port_id
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_free_output_port_id, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_free_output_port_id, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

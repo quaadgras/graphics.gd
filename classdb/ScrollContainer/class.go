@@ -12,9 +12,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -58,7 +59,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -68,7 +71,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -101,46 +104,46 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.ScrollContainer
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_h_scroll                     gdextension.MethodForClass `hash:"1286410249"`
-	get_h_scroll                     gdextension.MethodForClass `hash:"3905245786"`
-	set_v_scroll                     gdextension.MethodForClass `hash:"1286410249"`
-	get_v_scroll                     gdextension.MethodForClass `hash:"3905245786"`
-	set_horizontal_custom_step       gdextension.MethodForClass `hash:"373806689"`
-	get_horizontal_custom_step       gdextension.MethodForClass `hash:"1740695150"`
-	set_vertical_custom_step         gdextension.MethodForClass `hash:"373806689"`
-	get_vertical_custom_step         gdextension.MethodForClass `hash:"1740695150"`
-	set_horizontal_scroll_mode       gdextension.MethodForClass `hash:"2750506364"`
-	get_horizontal_scroll_mode       gdextension.MethodForClass `hash:"3987985145"`
-	set_vertical_scroll_mode         gdextension.MethodForClass `hash:"2750506364"`
-	get_vertical_scroll_mode         gdextension.MethodForClass `hash:"3987985145"`
-	set_scroll_horizontal_by_default gdextension.MethodForClass `hash:"2586408642"`
-	is_scroll_horizontal_by_default  gdextension.MethodForClass `hash:"36873697"`
-	set_deadzone                     gdextension.MethodForClass `hash:"1286410249"`
-	get_deadzone                     gdextension.MethodForClass `hash:"3905245786"`
-	set_scroll_hint_mode             gdextension.MethodForClass `hash:"578158943"`
-	get_scroll_hint_mode             gdextension.MethodForClass `hash:"246835423"`
-	set_tile_scroll_hint             gdextension.MethodForClass `hash:"2586408642"`
-	is_scroll_hint_tiled             gdextension.MethodForClass `hash:"2240911060"`
-	set_follow_focus                 gdextension.MethodForClass `hash:"2586408642"`
-	is_following_focus               gdextension.MethodForClass `hash:"36873697"`
-	get_h_scroll_bar                 gdextension.MethodForClass `hash:"4004517983"`
-	get_v_scroll_bar                 gdextension.MethodForClass `hash:"2630340773"`
-	ensure_control_visible           gdextension.MethodForClass `hash:"1496901182"`
-	set_draw_focus_border            gdextension.MethodForClass `hash:"2586408642"`
-	get_draw_focus_border            gdextension.MethodForClass `hash:"2240911060"`
+	set_h_scroll                     gdunsafe.Method `hash:"1286410249"`
+	get_h_scroll                     gdunsafe.Method `hash:"3905245786"`
+	set_v_scroll                     gdunsafe.Method `hash:"1286410249"`
+	get_v_scroll                     gdunsafe.Method `hash:"3905245786"`
+	set_horizontal_custom_step       gdunsafe.Method `hash:"373806689"`
+	get_horizontal_custom_step       gdunsafe.Method `hash:"1740695150"`
+	set_vertical_custom_step         gdunsafe.Method `hash:"373806689"`
+	get_vertical_custom_step         gdunsafe.Method `hash:"1740695150"`
+	set_horizontal_scroll_mode       gdunsafe.Method `hash:"2750506364"`
+	get_horizontal_scroll_mode       gdunsafe.Method `hash:"3987985145"`
+	set_vertical_scroll_mode         gdunsafe.Method `hash:"2750506364"`
+	get_vertical_scroll_mode         gdunsafe.Method `hash:"3987985145"`
+	set_scroll_horizontal_by_default gdunsafe.Method `hash:"2586408642"`
+	is_scroll_horizontal_by_default  gdunsafe.Method `hash:"36873697"`
+	set_deadzone                     gdunsafe.Method `hash:"1286410249"`
+	get_deadzone                     gdunsafe.Method `hash:"3905245786"`
+	set_scroll_hint_mode             gdunsafe.Method `hash:"578158943"`
+	get_scroll_hint_mode             gdunsafe.Method `hash:"246835423"`
+	set_tile_scroll_hint             gdunsafe.Method `hash:"2586408642"`
+	is_scroll_hint_tiled             gdunsafe.Method `hash:"2240911060"`
+	set_follow_focus                 gdunsafe.Method `hash:"2586408642"`
+	is_following_focus               gdunsafe.Method `hash:"36873697"`
+	get_h_scroll_bar                 gdunsafe.Method `hash:"4004517983"`
+	get_v_scroll_bar                 gdunsafe.Method `hash:"2630340773"`
+	ensure_control_visible           gdunsafe.Method `hash:"1496901182"`
+	set_draw_focus_border            gdunsafe.Method `hash:"2586408642"`
+	get_draw_focus_border            gdunsafe.Method `hash:"2240911060"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("ScrollContainer")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("ScrollContainer")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -202,14 +205,14 @@ type class [1]gdclass.ScrollContainer
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewScrollContainer(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewScrollContainer(obj[0])
 		return true
 	}
@@ -225,15 +228,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetScrollContainer(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.ScrollContainer{gdclass.NewScrollContainer(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.ScrollContainer{gdclass.NewScrollContainer(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -417,138 +420,165 @@ func (self Instance) SetTileScrollHint(value bool) Instance { //gd:ScrollContain
 }
 
 func (self class) SetHScroll(value int64) { //gd:ScrollContainer.set_h_scroll
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_h_scroll, 0|(gdextension.SizeInt<<4), &struct{ value int64 }{value})
+	r_args := struct{ value int64 }{value}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_h_scroll, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHScroll() int64 { //gd:ScrollContainer.get_h_scroll
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_h_scroll, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_h_scroll, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVScroll(value int64) { //gd:ScrollContainer.set_v_scroll
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_v_scroll, 0|(gdextension.SizeInt<<4), &struct{ value int64 }{value})
+	r_args := struct{ value int64 }{value}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_v_scroll, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVScroll() int64 { //gd:ScrollContainer.get_v_scroll
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_v_scroll, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_v_scroll, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHorizontalCustomStep(value float64) { //gd:ScrollContainer.set_horizontal_custom_step
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_horizontal_custom_step, 0|(gdextension.SizeFloat<<4), &struct{ value float64 }{value})
+	r_args := struct{ value float64 }{value}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_horizontal_custom_step, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHorizontalCustomStep() float64 { //gd:ScrollContainer.get_horizontal_custom_step
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_horizontal_custom_step, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_horizontal_custom_step, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVerticalCustomStep(value float64) { //gd:ScrollContainer.set_vertical_custom_step
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_vertical_custom_step, 0|(gdextension.SizeFloat<<4), &struct{ value float64 }{value})
+	r_args := struct{ value float64 }{value}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertical_custom_step, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVerticalCustomStep() float64 { //gd:ScrollContainer.get_vertical_custom_step
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_vertical_custom_step, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_vertical_custom_step, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHorizontalScrollMode(enable ScrollMode) { //gd:ScrollContainer.set_horizontal_scroll_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_horizontal_scroll_mode, 0|(gdextension.SizeInt<<4), &struct{ enable ScrollMode }{enable})
+	r_args := struct{ enable ScrollMode }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_horizontal_scroll_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHorizontalScrollMode() ScrollMode { //gd:ScrollContainer.get_horizontal_scroll_mode
-	var r_ret = jumponly.Call[ScrollMode](gd.ObjectChecked(self.AsObject()), methods.get_horizontal_scroll_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[ScrollMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_horizontal_scroll_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVerticalScrollMode(enable ScrollMode) { //gd:ScrollContainer.set_vertical_scroll_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_vertical_scroll_mode, 0|(gdextension.SizeInt<<4), &struct{ enable ScrollMode }{enable})
+	r_args := struct{ enable ScrollMode }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertical_scroll_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVerticalScrollMode() ScrollMode { //gd:ScrollContainer.get_vertical_scroll_mode
-	var r_ret = jumponly.Call[ScrollMode](gd.ObjectChecked(self.AsObject()), methods.get_vertical_scroll_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[ScrollMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_vertical_scroll_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetScrollHorizontalByDefault(enable bool) { //gd:ScrollContainer.set_scroll_horizontal_by_default
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_scroll_horizontal_by_default, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scroll_horizontal_by_default, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsScrollHorizontalByDefault() bool { //gd:ScrollContainer.is_scroll_horizontal_by_default
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_scroll_horizontal_by_default, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_scroll_horizontal_by_default, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDeadzone(deadzone int64) { //gd:ScrollContainer.set_deadzone
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_deadzone, 0|(gdextension.SizeInt<<4), &struct{ deadzone int64 }{deadzone})
+	r_args := struct{ deadzone int64 }{deadzone}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_deadzone, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDeadzone() int64 { //gd:ScrollContainer.get_deadzone
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_deadzone, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_deadzone, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetScrollHintMode(scroll_hint_mode ScrollHintMode) { //gd:ScrollContainer.set_scroll_hint_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_scroll_hint_mode, 0|(gdextension.SizeInt<<4), &struct{ scroll_hint_mode ScrollHintMode }{scroll_hint_mode})
+	r_args := struct{ scroll_hint_mode ScrollHintMode }{scroll_hint_mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scroll_hint_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetScrollHintMode() ScrollHintMode { //gd:ScrollContainer.get_scroll_hint_mode
-	var r_ret = jumponly.Call[ScrollHintMode](gd.ObjectChecked(self.AsObject()), methods.get_scroll_hint_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[ScrollHintMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_scroll_hint_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTileScrollHint(tile_scroll_hint bool) { //gd:ScrollContainer.set_tile_scroll_hint
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tile_scroll_hint, 0|(gdextension.SizeBool<<4), &struct{ tile_scroll_hint bool }{tile_scroll_hint})
+	r_args := struct{ tile_scroll_hint bool }{tile_scroll_hint}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tile_scroll_hint, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsScrollHintTiled() bool { //gd:ScrollContainer.is_scroll_hint_tiled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_scroll_hint_tiled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_scroll_hint_tiled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFollowFocus(enabled bool) { //gd:ScrollContainer.set_follow_focus
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_follow_focus, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_follow_focus, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFollowingFocus() bool { //gd:ScrollContainer.is_following_focus
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_following_focus, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_following_focus, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetHScrollBar() [1]gdclass.HScrollBar { //gd:ScrollContainer.get_h_scroll_bar
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_h_scroll_bar, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_h_scroll_bar, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.HScrollBar{gdclass.NewHScrollBar(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
 	return ret
 }
 func (self class) GetVScrollBar() [1]gdclass.VScrollBar { //gd:ScrollContainer.get_v_scroll_bar
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_v_scroll_bar, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_v_scroll_bar, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.VScrollBar{gdclass.NewVScrollBar(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
 	return ret
 }
 func (self class) EnsureControlVisible(control [1]gdclass.Control) { //gd:ScrollContainer.ensure_control_visible
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.ensure_control_visible, 0|(gdextension.SizeObject<<4), &struct{ control gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetControl(control[0])[0]))})
+	r_args := struct{ control gdunsafe.Object }{gdreference.GetObject(gdclass.GetControl(control[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.ensure_control_visible, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(control[0].Anchor())
 }
 func (self class) SetDrawFocusBorder(draw bool) { //gd:ScrollContainer.set_draw_focus_border
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_draw_focus_border, 0|(gdextension.SizeBool<<4), &struct{ draw bool }{draw})
+	r_args := struct{ draw bool }{draw}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_draw_focus_border, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDrawFocusBorder() bool { //gd:ScrollContainer.get_draw_focus_border
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_draw_focus_border, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_draw_focus_border, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

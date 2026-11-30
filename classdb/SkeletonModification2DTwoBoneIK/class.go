@@ -15,9 +15,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -57,7 +58,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -67,7 +70,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -100,35 +103,35 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.SkeletonModification2DTwoBoneIK
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_target_node             gdextension.MethodForClass `hash:"1348162250"`
-	get_target_node             gdextension.MethodForClass `hash:"4075236667"`
-	set_target_minimum_distance gdextension.MethodForClass `hash:"373806689"`
-	get_target_minimum_distance gdextension.MethodForClass `hash:"1740695150"`
-	set_target_maximum_distance gdextension.MethodForClass `hash:"373806689"`
-	get_target_maximum_distance gdextension.MethodForClass `hash:"1740695150"`
-	set_flip_bend_direction     gdextension.MethodForClass `hash:"2586408642"`
-	get_flip_bend_direction     gdextension.MethodForClass `hash:"36873697"`
-	set_joint_one_bone2d_node   gdextension.MethodForClass `hash:"1348162250"`
-	get_joint_one_bone2d_node   gdextension.MethodForClass `hash:"4075236667"`
-	set_joint_one_bone_idx      gdextension.MethodForClass `hash:"1286410249"`
-	get_joint_one_bone_idx      gdextension.MethodForClass `hash:"3905245786"`
-	set_joint_two_bone2d_node   gdextension.MethodForClass `hash:"1348162250"`
-	get_joint_two_bone2d_node   gdextension.MethodForClass `hash:"4075236667"`
-	set_joint_two_bone_idx      gdextension.MethodForClass `hash:"1286410249"`
-	get_joint_two_bone_idx      gdextension.MethodForClass `hash:"3905245786"`
+	set_target_node             gdunsafe.Method `hash:"1348162250"`
+	get_target_node             gdunsafe.Method `hash:"4075236667"`
+	set_target_minimum_distance gdunsafe.Method `hash:"373806689"`
+	get_target_minimum_distance gdunsafe.Method `hash:"1740695150"`
+	set_target_maximum_distance gdunsafe.Method `hash:"373806689"`
+	get_target_maximum_distance gdunsafe.Method `hash:"1740695150"`
+	set_flip_bend_direction     gdunsafe.Method `hash:"2586408642"`
+	get_flip_bend_direction     gdunsafe.Method `hash:"36873697"`
+	set_joint_one_bone2d_node   gdunsafe.Method `hash:"1348162250"`
+	get_joint_one_bone2d_node   gdunsafe.Method `hash:"4075236667"`
+	set_joint_one_bone_idx      gdunsafe.Method `hash:"1286410249"`
+	get_joint_one_bone_idx      gdunsafe.Method `hash:"3905245786"`
+	set_joint_two_bone2d_node   gdunsafe.Method `hash:"1348162250"`
+	get_joint_two_bone2d_node   gdunsafe.Method `hash:"4075236667"`
+	set_joint_two_bone_idx      gdunsafe.Method `hash:"1286410249"`
+	get_joint_two_bone_idx      gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("SkeletonModification2DTwoBoneIK")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("SkeletonModification2DTwoBoneIK")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -231,14 +234,14 @@ type class [1]gdclass.SkeletonModification2DTwoBoneIK
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewSkeletonModification2DTwoBoneIK(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewSkeletonModification2DTwoBoneIK(obj[0])
 		return true
 	}
@@ -254,15 +257,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetSkeletonModification2DTwoBoneIK(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.SkeletonModification2DTwoBoneIK{gdclass.NewSkeletonModification2DTwoBoneIK(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.SkeletonModification2DTwoBoneIK{gdclass.NewSkeletonModification2DTwoBoneIK(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -322,84 +325,100 @@ func (self Instance) SetFlipBendDirection(value bool) Instance { //gd:SkeletonMo
 }
 
 func (self class) SetTargetNode(target_nodepath Path.ToNode) { //gd:SkeletonModification2DTwoBoneIK.set_target_node
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_target_node, 0|(gdextension.SizeNodePath<<4), &struct{ target_nodepath gdextension.NodePath }{pointers.Get(gd.InternalNodePath(target_nodepath))})
+	r_args := struct{ target_nodepath gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(target_nodepath))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_target_node, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(target_nodepath)
 }
 func (self class) GetTargetNode() Path.ToNode { //gd:SkeletonModification2DTwoBoneIK.get_target_node
-	var r_ret = noescape.Call[gdextension.NodePath](gd.ObjectChecked(self.AsObject()), methods.get_target_node, gdextension.SizeNodePath, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.NodePath](methods.get_target_node, gdunsafe.Shape(gdunsafe.ShapeNodePath), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
 }
 func (self class) SetTargetMinimumDistance(minimum_distance float64) { //gd:SkeletonModification2DTwoBoneIK.set_target_minimum_distance
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_target_minimum_distance, 0|(gdextension.SizeFloat<<4), &struct{ minimum_distance float64 }{minimum_distance})
+	r_args := struct{ minimum_distance float64 }{minimum_distance}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_target_minimum_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTargetMinimumDistance() float64 { //gd:SkeletonModification2DTwoBoneIK.get_target_minimum_distance
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_target_minimum_distance, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_target_minimum_distance, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTargetMaximumDistance(maximum_distance float64) { //gd:SkeletonModification2DTwoBoneIK.set_target_maximum_distance
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_target_maximum_distance, 0|(gdextension.SizeFloat<<4), &struct{ maximum_distance float64 }{maximum_distance})
+	r_args := struct{ maximum_distance float64 }{maximum_distance}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_target_maximum_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTargetMaximumDistance() float64 { //gd:SkeletonModification2DTwoBoneIK.get_target_maximum_distance
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_target_maximum_distance, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_target_maximum_distance, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFlipBendDirection(flip_direction bool) { //gd:SkeletonModification2DTwoBoneIK.set_flip_bend_direction
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_flip_bend_direction, 0|(gdextension.SizeBool<<4), &struct{ flip_direction bool }{flip_direction})
+	r_args := struct{ flip_direction bool }{flip_direction}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flip_bend_direction, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFlipBendDirection() bool { //gd:SkeletonModification2DTwoBoneIK.get_flip_bend_direction
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_flip_bend_direction, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_flip_bend_direction, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetJointOneBone2dNode(bone2d_node Path.ToNode) { //gd:SkeletonModification2DTwoBoneIK.set_joint_one_bone2d_node
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_joint_one_bone2d_node, 0|(gdextension.SizeNodePath<<4), &struct{ bone2d_node gdextension.NodePath }{pointers.Get(gd.InternalNodePath(bone2d_node))})
+	r_args := struct{ bone2d_node gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(bone2d_node))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_joint_one_bone2d_node, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bone2d_node)
 }
 func (self class) GetJointOneBone2dNode() Path.ToNode { //gd:SkeletonModification2DTwoBoneIK.get_joint_one_bone2d_node
-	var r_ret = noescape.Call[gdextension.NodePath](gd.ObjectChecked(self.AsObject()), methods.get_joint_one_bone2d_node, gdextension.SizeNodePath, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.NodePath](methods.get_joint_one_bone2d_node, gdunsafe.Shape(gdunsafe.ShapeNodePath), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
 }
 func (self class) SetJointOneBoneIdx(bone_idx int64) { //gd:SkeletonModification2DTwoBoneIK.set_joint_one_bone_idx
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_joint_one_bone_idx, 0|(gdextension.SizeInt<<4), &struct{ bone_idx int64 }{bone_idx})
+	r_args := struct{ bone_idx int64 }{bone_idx}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_joint_one_bone_idx, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJointOneBoneIdx() int64 { //gd:SkeletonModification2DTwoBoneIK.get_joint_one_bone_idx
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_joint_one_bone_idx, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_joint_one_bone_idx, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetJointTwoBone2dNode(bone2d_node Path.ToNode) { //gd:SkeletonModification2DTwoBoneIK.set_joint_two_bone2d_node
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_joint_two_bone2d_node, 0|(gdextension.SizeNodePath<<4), &struct{ bone2d_node gdextension.NodePath }{pointers.Get(gd.InternalNodePath(bone2d_node))})
+	r_args := struct{ bone2d_node gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(bone2d_node))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_joint_two_bone2d_node, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bone2d_node)
 }
 func (self class) GetJointTwoBone2dNode() Path.ToNode { //gd:SkeletonModification2DTwoBoneIK.get_joint_two_bone2d_node
-	var r_ret = noescape.Call[gdextension.NodePath](gd.ObjectChecked(self.AsObject()), methods.get_joint_two_bone2d_node, gdextension.SizeNodePath, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.NodePath](methods.get_joint_two_bone2d_node, gdunsafe.Shape(gdunsafe.ShapeNodePath), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
 }
 func (self class) SetJointTwoBoneIdx(bone_idx int64) { //gd:SkeletonModification2DTwoBoneIK.set_joint_two_bone_idx
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_joint_two_bone_idx, 0|(gdextension.SizeInt<<4), &struct{ bone_idx int64 }{bone_idx})
+	r_args := struct{ bone_idx int64 }{bone_idx}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_joint_two_bone_idx, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJointTwoBoneIdx() int64 { //gd:SkeletonModification2DTwoBoneIK.get_joint_two_bone_idx
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_joint_two_bone_idx, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_joint_two_bone_idx, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

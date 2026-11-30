@@ -5,11 +5,11 @@ import (
 	"sync"
 	"unsafe"
 
+	gdunsafe "graphics.gd"
 	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdclass"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
-	"graphics.gd/internal/noescape"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/variant/Callable"
 	"graphics.gd/variant/Object"
@@ -25,9 +25,11 @@ type ID = gd.RID
 type UID int
 
 var (
-	rid_allocate_id       gdextension.FunctionID
+	rid_allocate_id       gdunsafe.Utility
 	rid_allocate_id_setup = sync.OnceFunc(func() {
-		rid_allocate_id = gdextension.Host.Builtin.Functions.Name(pointers.Get(gd.NewStringName("rid_allocate_id")), 701202648)
+		name := gdunsafe.UTF8.DecodeName("rid_allocate_id")
+		rid_allocate_id = gdunsafe.UtilityByName(name, 701202648)
+		gdunsafe.Free(name)
 	})
 )
 
@@ -36,7 +38,7 @@ var (
 func AllocateID() ID { //gd:rid_allocate_id
 	rid_allocate_id_setup()
 	var id int64
-	gdextension.Host.Builtin.Functions.Call(rid_allocate_id, gdextension.CallReturns[any](&id), gdextension.SizeInt, nil)
+	rid_allocate_id.CallShaped(gdunsafe.Shape(gdunsafe.ShapeInt), nil, unsafe.Pointer(&id))
 	return Int64(id)
 }
 
@@ -57,7 +59,7 @@ func init() {
 		gd.RegisterCleanup(func() {
 			for _, resource := range preloaded_resources {
 				if resource.Unreference() {
-					gdextension.Host.Objects.Unsafe.Free(gdreference.GetObject(resource.AsObject()[0]))
+					gdreference.GetObject(resource.AsObject()[0]).Free()
 				}
 			}
 		})
@@ -100,18 +102,18 @@ func Load[T Any, P string | Path.ToResource](path_to_resource P) T {
 	return result
 }
 
-var loader_sname gdextension.StringName
+var loader_sname gdunsafe.StringName
 var loader_methods struct {
-	load gdextension.MethodForClass `hash:"3358495409"`
+	load gdunsafe.Method `hash:"3358495409"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		loader_sname = gdextension.Host.Strings.Intern.UTF8("ResourceLoader")
+		loader_sname = gdunsafe.UTF8.DecodeName("ResourceLoader")
 		gd.LinkMethods(loader_sname, &loader_methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &loader_sname)
+		gdunsafe.Free(loader_sname)
 	})
 }
 
@@ -119,16 +121,16 @@ var self [1]gdclass.ResourceLoader
 var once sync.Once
 
 func singleton() {
-	self[0] = gdclass.NewResourceLoader(gdreference.RawObject(gdextension.Host.Objects.Global(loader_sname)))
+	self[0] = gdclass.NewResourceLoader(gdreference.RawObject(gdunsafe.Singleton(loader_sname)))
 }
 
 func load(path String.Unicode, type_hint String.Unicode, cache_mode int) [1]gdclass.Resource { //gd:ResourceLoader.load
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Object](gdextension.Object(gd.ObjectChecked(gdclass.GetResourceLoader(self[0]))), loader_methods.load, gdextension.SizeObject|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeInt<<12), unsafe.Pointer(&struct {
-		path       gdextension.String
-		type_hint  gdextension.String
+	var r_ret = gdcast.To[gdunsafe.Object](gdunsafe.Object(gd.ObjectChecked(gdclass.GetResourceLoader(self[0]))).CallShaped[gdunsafe.Object](loader_methods.load, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&struct {
+		path       gdunsafe.String
+		type_hint  gdunsafe.String
 		cache_mode int64
-	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalString(type_hint)), int64(cache_mode)}))
+	}{pointers.Get(gd.InternalString(path)), pointers.Get(gd.InternalString(type_hint)), int64(cache_mode)})))
 	var ret = [1]gdclass.Resource{gdclass.NewResource(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }

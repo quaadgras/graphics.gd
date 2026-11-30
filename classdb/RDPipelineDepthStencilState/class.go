@@ -13,9 +13,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -54,7 +55,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -64,7 +67,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -97,61 +100,61 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.RDPipelineDepthStencilState
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_enable_depth_test      gdextension.MethodForClass `hash:"2586408642"`
-	get_enable_depth_test      gdextension.MethodForClass `hash:"36873697"`
-	set_enable_depth_write     gdextension.MethodForClass `hash:"2586408642"`
-	get_enable_depth_write     gdextension.MethodForClass `hash:"36873697"`
-	set_depth_compare_operator gdextension.MethodForClass `hash:"2573711505"`
-	get_depth_compare_operator gdextension.MethodForClass `hash:"269730778"`
-	set_enable_depth_range     gdextension.MethodForClass `hash:"2586408642"`
-	get_enable_depth_range     gdextension.MethodForClass `hash:"36873697"`
-	set_depth_range_min        gdextension.MethodForClass `hash:"373806689"`
-	get_depth_range_min        gdextension.MethodForClass `hash:"1740695150"`
-	set_depth_range_max        gdextension.MethodForClass `hash:"373806689"`
-	get_depth_range_max        gdextension.MethodForClass `hash:"1740695150"`
-	set_enable_stencil         gdextension.MethodForClass `hash:"2586408642"`
-	get_enable_stencil         gdextension.MethodForClass `hash:"36873697"`
-	set_front_op_fail          gdextension.MethodForClass `hash:"2092799566"`
-	get_front_op_fail          gdextension.MethodForClass `hash:"1714732389"`
-	set_front_op_pass          gdextension.MethodForClass `hash:"2092799566"`
-	get_front_op_pass          gdextension.MethodForClass `hash:"1714732389"`
-	set_front_op_depth_fail    gdextension.MethodForClass `hash:"2092799566"`
-	get_front_op_depth_fail    gdextension.MethodForClass `hash:"1714732389"`
-	set_front_op_compare       gdextension.MethodForClass `hash:"2573711505"`
-	get_front_op_compare       gdextension.MethodForClass `hash:"269730778"`
-	set_front_op_compare_mask  gdextension.MethodForClass `hash:"1286410249"`
-	get_front_op_compare_mask  gdextension.MethodForClass `hash:"3905245786"`
-	set_front_op_write_mask    gdextension.MethodForClass `hash:"1286410249"`
-	get_front_op_write_mask    gdextension.MethodForClass `hash:"3905245786"`
-	set_front_op_reference     gdextension.MethodForClass `hash:"1286410249"`
-	get_front_op_reference     gdextension.MethodForClass `hash:"3905245786"`
-	set_back_op_fail           gdextension.MethodForClass `hash:"2092799566"`
-	get_back_op_fail           gdextension.MethodForClass `hash:"1714732389"`
-	set_back_op_pass           gdextension.MethodForClass `hash:"2092799566"`
-	get_back_op_pass           gdextension.MethodForClass `hash:"1714732389"`
-	set_back_op_depth_fail     gdextension.MethodForClass `hash:"2092799566"`
-	get_back_op_depth_fail     gdextension.MethodForClass `hash:"1714732389"`
-	set_back_op_compare        gdextension.MethodForClass `hash:"2573711505"`
-	get_back_op_compare        gdextension.MethodForClass `hash:"269730778"`
-	set_back_op_compare_mask   gdextension.MethodForClass `hash:"1286410249"`
-	get_back_op_compare_mask   gdextension.MethodForClass `hash:"3905245786"`
-	set_back_op_write_mask     gdextension.MethodForClass `hash:"1286410249"`
-	get_back_op_write_mask     gdextension.MethodForClass `hash:"3905245786"`
-	set_back_op_reference      gdextension.MethodForClass `hash:"1286410249"`
-	get_back_op_reference      gdextension.MethodForClass `hash:"3905245786"`
+	set_enable_depth_test      gdunsafe.Method `hash:"2586408642"`
+	get_enable_depth_test      gdunsafe.Method `hash:"36873697"`
+	set_enable_depth_write     gdunsafe.Method `hash:"2586408642"`
+	get_enable_depth_write     gdunsafe.Method `hash:"36873697"`
+	set_depth_compare_operator gdunsafe.Method `hash:"2573711505"`
+	get_depth_compare_operator gdunsafe.Method `hash:"269730778"`
+	set_enable_depth_range     gdunsafe.Method `hash:"2586408642"`
+	get_enable_depth_range     gdunsafe.Method `hash:"36873697"`
+	set_depth_range_min        gdunsafe.Method `hash:"373806689"`
+	get_depth_range_min        gdunsafe.Method `hash:"1740695150"`
+	set_depth_range_max        gdunsafe.Method `hash:"373806689"`
+	get_depth_range_max        gdunsafe.Method `hash:"1740695150"`
+	set_enable_stencil         gdunsafe.Method `hash:"2586408642"`
+	get_enable_stencil         gdunsafe.Method `hash:"36873697"`
+	set_front_op_fail          gdunsafe.Method `hash:"2092799566"`
+	get_front_op_fail          gdunsafe.Method `hash:"1714732389"`
+	set_front_op_pass          gdunsafe.Method `hash:"2092799566"`
+	get_front_op_pass          gdunsafe.Method `hash:"1714732389"`
+	set_front_op_depth_fail    gdunsafe.Method `hash:"2092799566"`
+	get_front_op_depth_fail    gdunsafe.Method `hash:"1714732389"`
+	set_front_op_compare       gdunsafe.Method `hash:"2573711505"`
+	get_front_op_compare       gdunsafe.Method `hash:"269730778"`
+	set_front_op_compare_mask  gdunsafe.Method `hash:"1286410249"`
+	get_front_op_compare_mask  gdunsafe.Method `hash:"3905245786"`
+	set_front_op_write_mask    gdunsafe.Method `hash:"1286410249"`
+	get_front_op_write_mask    gdunsafe.Method `hash:"3905245786"`
+	set_front_op_reference     gdunsafe.Method `hash:"1286410249"`
+	get_front_op_reference     gdunsafe.Method `hash:"3905245786"`
+	set_back_op_fail           gdunsafe.Method `hash:"2092799566"`
+	get_back_op_fail           gdunsafe.Method `hash:"1714732389"`
+	set_back_op_pass           gdunsafe.Method `hash:"2092799566"`
+	get_back_op_pass           gdunsafe.Method `hash:"1714732389"`
+	set_back_op_depth_fail     gdunsafe.Method `hash:"2092799566"`
+	get_back_op_depth_fail     gdunsafe.Method `hash:"1714732389"`
+	set_back_op_compare        gdunsafe.Method `hash:"2573711505"`
+	get_back_op_compare        gdunsafe.Method `hash:"269730778"`
+	set_back_op_compare_mask   gdunsafe.Method `hash:"1286410249"`
+	get_back_op_compare_mask   gdunsafe.Method `hash:"3905245786"`
+	set_back_op_write_mask     gdunsafe.Method `hash:"1286410249"`
+	get_back_op_write_mask     gdunsafe.Method `hash:"3905245786"`
+	set_back_op_reference      gdunsafe.Method `hash:"1286410249"`
+	get_back_op_reference      gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("RDPipelineDepthStencilState")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("RDPipelineDepthStencilState")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -170,14 +173,14 @@ type class [1]gdclass.RDPipelineDepthStencilState
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewRDPipelineDepthStencilState(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewRDPipelineDepthStencilState(obj[0])
 		return true
 	}
@@ -193,15 +196,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetRDPipelineDepthStencilState(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.RDPipelineDepthStencilState{gdclass.NewRDPipelineDepthStencilState(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.RDPipelineDepthStencilState{gdclass.NewRDPipelineDepthStencilState(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -491,211 +494,253 @@ func (self Instance) SetBackOpReference(value int) Instance { //gd:RDPipelineDep
 }
 
 func (self class) SetEnableDepthTest(p_member bool) { //gd:RDPipelineDepthStencilState.set_enable_depth_test
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_enable_depth_test, 0|(gdextension.SizeBool<<4), &struct{ p_member bool }{p_member})
+	r_args := struct{ p_member bool }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_enable_depth_test, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEnableDepthTest() bool { //gd:RDPipelineDepthStencilState.get_enable_depth_test
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_enable_depth_test, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_enable_depth_test, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEnableDepthWrite(p_member bool) { //gd:RDPipelineDepthStencilState.set_enable_depth_write
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_enable_depth_write, 0|(gdextension.SizeBool<<4), &struct{ p_member bool }{p_member})
+	r_args := struct{ p_member bool }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_enable_depth_write, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEnableDepthWrite() bool { //gd:RDPipelineDepthStencilState.get_enable_depth_write
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_enable_depth_write, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_enable_depth_write, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDepthCompareOperator(p_member Rendering.CompareOperator) { //gd:RDPipelineDepthStencilState.set_depth_compare_operator
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_depth_compare_operator, 0|(gdextension.SizeInt<<4), &struct{ p_member Rendering.CompareOperator }{p_member})
+	r_args := struct{ p_member Rendering.CompareOperator }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_depth_compare_operator, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDepthCompareOperator() Rendering.CompareOperator { //gd:RDPipelineDepthStencilState.get_depth_compare_operator
-	var r_ret = jumponly.Call[Rendering.CompareOperator](gd.ObjectChecked(self.AsObject()), methods.get_depth_compare_operator, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.CompareOperator](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_depth_compare_operator, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEnableDepthRange(p_member bool) { //gd:RDPipelineDepthStencilState.set_enable_depth_range
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_enable_depth_range, 0|(gdextension.SizeBool<<4), &struct{ p_member bool }{p_member})
+	r_args := struct{ p_member bool }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_enable_depth_range, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEnableDepthRange() bool { //gd:RDPipelineDepthStencilState.get_enable_depth_range
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_enable_depth_range, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_enable_depth_range, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDepthRangeMin(p_member float64) { //gd:RDPipelineDepthStencilState.set_depth_range_min
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_depth_range_min, 0|(gdextension.SizeFloat<<4), &struct{ p_member float64 }{p_member})
+	r_args := struct{ p_member float64 }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_depth_range_min, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDepthRangeMin() float64 { //gd:RDPipelineDepthStencilState.get_depth_range_min
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_depth_range_min, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_depth_range_min, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDepthRangeMax(p_member float64) { //gd:RDPipelineDepthStencilState.set_depth_range_max
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_depth_range_max, 0|(gdextension.SizeFloat<<4), &struct{ p_member float64 }{p_member})
+	r_args := struct{ p_member float64 }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_depth_range_max, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDepthRangeMax() float64 { //gd:RDPipelineDepthStencilState.get_depth_range_max
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_depth_range_max, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_depth_range_max, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEnableStencil(p_member bool) { //gd:RDPipelineDepthStencilState.set_enable_stencil
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_enable_stencil, 0|(gdextension.SizeBool<<4), &struct{ p_member bool }{p_member})
+	r_args := struct{ p_member bool }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_enable_stencil, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEnableStencil() bool { //gd:RDPipelineDepthStencilState.get_enable_stencil
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_enable_stencil, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_enable_stencil, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFrontOpFail(p_member Rendering.StencilOperation) { //gd:RDPipelineDepthStencilState.set_front_op_fail
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_front_op_fail, 0|(gdextension.SizeInt<<4), &struct{ p_member Rendering.StencilOperation }{p_member})
+	r_args := struct{ p_member Rendering.StencilOperation }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_front_op_fail, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFrontOpFail() Rendering.StencilOperation { //gd:RDPipelineDepthStencilState.get_front_op_fail
-	var r_ret = jumponly.Call[Rendering.StencilOperation](gd.ObjectChecked(self.AsObject()), methods.get_front_op_fail, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.StencilOperation](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_front_op_fail, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFrontOpPass(p_member Rendering.StencilOperation) { //gd:RDPipelineDepthStencilState.set_front_op_pass
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_front_op_pass, 0|(gdextension.SizeInt<<4), &struct{ p_member Rendering.StencilOperation }{p_member})
+	r_args := struct{ p_member Rendering.StencilOperation }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_front_op_pass, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFrontOpPass() Rendering.StencilOperation { //gd:RDPipelineDepthStencilState.get_front_op_pass
-	var r_ret = jumponly.Call[Rendering.StencilOperation](gd.ObjectChecked(self.AsObject()), methods.get_front_op_pass, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.StencilOperation](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_front_op_pass, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFrontOpDepthFail(p_member Rendering.StencilOperation) { //gd:RDPipelineDepthStencilState.set_front_op_depth_fail
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_front_op_depth_fail, 0|(gdextension.SizeInt<<4), &struct{ p_member Rendering.StencilOperation }{p_member})
+	r_args := struct{ p_member Rendering.StencilOperation }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_front_op_depth_fail, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFrontOpDepthFail() Rendering.StencilOperation { //gd:RDPipelineDepthStencilState.get_front_op_depth_fail
-	var r_ret = jumponly.Call[Rendering.StencilOperation](gd.ObjectChecked(self.AsObject()), methods.get_front_op_depth_fail, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.StencilOperation](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_front_op_depth_fail, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFrontOpCompare(p_member Rendering.CompareOperator) { //gd:RDPipelineDepthStencilState.set_front_op_compare
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_front_op_compare, 0|(gdextension.SizeInt<<4), &struct{ p_member Rendering.CompareOperator }{p_member})
+	r_args := struct{ p_member Rendering.CompareOperator }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_front_op_compare, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFrontOpCompare() Rendering.CompareOperator { //gd:RDPipelineDepthStencilState.get_front_op_compare
-	var r_ret = jumponly.Call[Rendering.CompareOperator](gd.ObjectChecked(self.AsObject()), methods.get_front_op_compare, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.CompareOperator](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_front_op_compare, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFrontOpCompareMask(p_member int64) { //gd:RDPipelineDepthStencilState.set_front_op_compare_mask
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_front_op_compare_mask, 0|(gdextension.SizeInt<<4), &struct{ p_member int64 }{p_member})
+	r_args := struct{ p_member int64 }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_front_op_compare_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFrontOpCompareMask() int64 { //gd:RDPipelineDepthStencilState.get_front_op_compare_mask
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_front_op_compare_mask, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_front_op_compare_mask, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFrontOpWriteMask(p_member int64) { //gd:RDPipelineDepthStencilState.set_front_op_write_mask
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_front_op_write_mask, 0|(gdextension.SizeInt<<4), &struct{ p_member int64 }{p_member})
+	r_args := struct{ p_member int64 }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_front_op_write_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFrontOpWriteMask() int64 { //gd:RDPipelineDepthStencilState.get_front_op_write_mask
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_front_op_write_mask, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_front_op_write_mask, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFrontOpReference(p_member int64) { //gd:RDPipelineDepthStencilState.set_front_op_reference
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_front_op_reference, 0|(gdextension.SizeInt<<4), &struct{ p_member int64 }{p_member})
+	r_args := struct{ p_member int64 }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_front_op_reference, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFrontOpReference() int64 { //gd:RDPipelineDepthStencilState.get_front_op_reference
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_front_op_reference, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_front_op_reference, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBackOpFail(p_member Rendering.StencilOperation) { //gd:RDPipelineDepthStencilState.set_back_op_fail
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_back_op_fail, 0|(gdextension.SizeInt<<4), &struct{ p_member Rendering.StencilOperation }{p_member})
+	r_args := struct{ p_member Rendering.StencilOperation }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_back_op_fail, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBackOpFail() Rendering.StencilOperation { //gd:RDPipelineDepthStencilState.get_back_op_fail
-	var r_ret = jumponly.Call[Rendering.StencilOperation](gd.ObjectChecked(self.AsObject()), methods.get_back_op_fail, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.StencilOperation](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_back_op_fail, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBackOpPass(p_member Rendering.StencilOperation) { //gd:RDPipelineDepthStencilState.set_back_op_pass
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_back_op_pass, 0|(gdextension.SizeInt<<4), &struct{ p_member Rendering.StencilOperation }{p_member})
+	r_args := struct{ p_member Rendering.StencilOperation }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_back_op_pass, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBackOpPass() Rendering.StencilOperation { //gd:RDPipelineDepthStencilState.get_back_op_pass
-	var r_ret = jumponly.Call[Rendering.StencilOperation](gd.ObjectChecked(self.AsObject()), methods.get_back_op_pass, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.StencilOperation](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_back_op_pass, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBackOpDepthFail(p_member Rendering.StencilOperation) { //gd:RDPipelineDepthStencilState.set_back_op_depth_fail
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_back_op_depth_fail, 0|(gdextension.SizeInt<<4), &struct{ p_member Rendering.StencilOperation }{p_member})
+	r_args := struct{ p_member Rendering.StencilOperation }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_back_op_depth_fail, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBackOpDepthFail() Rendering.StencilOperation { //gd:RDPipelineDepthStencilState.get_back_op_depth_fail
-	var r_ret = jumponly.Call[Rendering.StencilOperation](gd.ObjectChecked(self.AsObject()), methods.get_back_op_depth_fail, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.StencilOperation](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_back_op_depth_fail, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBackOpCompare(p_member Rendering.CompareOperator) { //gd:RDPipelineDepthStencilState.set_back_op_compare
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_back_op_compare, 0|(gdextension.SizeInt<<4), &struct{ p_member Rendering.CompareOperator }{p_member})
+	r_args := struct{ p_member Rendering.CompareOperator }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_back_op_compare, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBackOpCompare() Rendering.CompareOperator { //gd:RDPipelineDepthStencilState.get_back_op_compare
-	var r_ret = jumponly.Call[Rendering.CompareOperator](gd.ObjectChecked(self.AsObject()), methods.get_back_op_compare, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.CompareOperator](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_back_op_compare, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBackOpCompareMask(p_member int64) { //gd:RDPipelineDepthStencilState.set_back_op_compare_mask
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_back_op_compare_mask, 0|(gdextension.SizeInt<<4), &struct{ p_member int64 }{p_member})
+	r_args := struct{ p_member int64 }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_back_op_compare_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBackOpCompareMask() int64 { //gd:RDPipelineDepthStencilState.get_back_op_compare_mask
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_back_op_compare_mask, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_back_op_compare_mask, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBackOpWriteMask(p_member int64) { //gd:RDPipelineDepthStencilState.set_back_op_write_mask
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_back_op_write_mask, 0|(gdextension.SizeInt<<4), &struct{ p_member int64 }{p_member})
+	r_args := struct{ p_member int64 }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_back_op_write_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBackOpWriteMask() int64 { //gd:RDPipelineDepthStencilState.get_back_op_write_mask
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_back_op_write_mask, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_back_op_write_mask, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBackOpReference(p_member int64) { //gd:RDPipelineDepthStencilState.set_back_op_reference
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_back_op_reference, 0|(gdextension.SizeInt<<4), &struct{ p_member int64 }{p_member})
+	r_args := struct{ p_member int64 }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_back_op_reference, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBackOpReference() int64 { //gd:RDPipelineDepthStencilState.get_back_op_reference
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_back_op_reference, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_back_op_reference, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -1,11 +1,15 @@
 package FileAccess
 
 import (
+	_ "unsafe"
+
 	"io"
 	"io/fs"
 	"runtime"
 	"time"
 
+	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/variant/Error"
 )
 
@@ -74,9 +78,10 @@ func (self Instance) Stat() (fs.FileInfo, error) {
 	return info, nil
 }
 
+// Read reads up to len(dst) bytes from the file into dst, without a copy
+// of them being made on the way.
 func (self Instance) Read(dst []byte) (int, error) {
-	src := self.GetBuffer(len(dst))
-	n := copy(dst, src)
+	n := fileAccessRead(gdcast.To[uintptr](gd.ObjectChecked(self.AsObject())), dst)
 	if err := self.GetError(); err != nil {
 		return n, tryConvertToFS(err)
 	}
@@ -95,9 +100,11 @@ func (self Instance) Seek(offset int64, whence int) (int64, error) {
 	return int64(self.GetPosition()), tryConvertToFS(self.GetError())
 }
 
+// Write writes src to the file, without a copy of it being made on the way.
 func (self Instance) Write(src []byte) (int, error) {
-	if ok := self.StoreBuffer(src); !ok {
-		return 0, tryConvertToFS(self.GetError())
+	fileAccessWrite(gdcast.To[uintptr](gd.ObjectChecked(self.AsObject())), src)
+	if err := self.GetError(); err != nil {
+		return 0, tryConvertToFS(err)
 	}
 	return len(src), nil
 }
@@ -106,3 +113,12 @@ func (self Instance) Close() error {
 	Advanced(self).Close()
 	return tryConvertToFS(self.GetError())
 }
+
+// These are the engine's, by way of graphics.gd, which has no reason to
+// export what is about this class alone.
+
+//go:linkname fileAccessWrite graphics%2egd.fileAccessWrite
+func fileAccessWrite(file uintptr, buf []byte)
+
+//go:linkname fileAccessRead graphics%2egd.fileAccessRead
+func fileAccessRead(file uintptr, buf []byte) int

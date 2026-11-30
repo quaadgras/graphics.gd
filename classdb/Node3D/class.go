@@ -21,9 +21,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -68,7 +69,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -78,7 +81,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -111,90 +114,90 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.Node3D
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_transform                           gdextension.MethodForClass `hash:"2952846383"`
-	get_transform                           gdextension.MethodForClass `hash:"3229777777"`
-	set_position                            gdextension.MethodForClass `hash:"3460891852"`
-	get_position                            gdextension.MethodForClass `hash:"3360562783"`
-	set_rotation                            gdextension.MethodForClass `hash:"3460891852"`
-	get_rotation                            gdextension.MethodForClass `hash:"3360562783"`
-	set_rotation_degrees                    gdextension.MethodForClass `hash:"3460891852"`
-	get_rotation_degrees                    gdextension.MethodForClass `hash:"3360562783"`
-	set_rotation_order                      gdextension.MethodForClass `hash:"1820889989"`
-	get_rotation_order                      gdextension.MethodForClass `hash:"916939469"`
-	set_rotation_edit_mode                  gdextension.MethodForClass `hash:"141483330"`
-	get_rotation_edit_mode                  gdextension.MethodForClass `hash:"1572188370"`
-	set_scale                               gdextension.MethodForClass `hash:"3460891852"`
-	get_scale                               gdextension.MethodForClass `hash:"3360562783"`
-	set_quaternion                          gdextension.MethodForClass `hash:"1727505552"`
-	get_quaternion                          gdextension.MethodForClass `hash:"1222331677"`
-	set_basis                               gdextension.MethodForClass `hash:"1055510324"`
-	get_basis                               gdextension.MethodForClass `hash:"2716978435"`
-	set_global_transform                    gdextension.MethodForClass `hash:"2952846383"`
-	get_global_transform                    gdextension.MethodForClass `hash:"3229777777"`
-	get_global_transform_interpolated       gdextension.MethodForClass `hash:"4183770049"`
-	set_global_position                     gdextension.MethodForClass `hash:"3460891852"`
-	get_global_position                     gdextension.MethodForClass `hash:"3360562783"`
-	set_global_basis                        gdextension.MethodForClass `hash:"1055510324"`
-	get_global_basis                        gdextension.MethodForClass `hash:"2716978435"`
-	set_global_rotation                     gdextension.MethodForClass `hash:"3460891852"`
-	get_global_rotation                     gdextension.MethodForClass `hash:"3360562783"`
-	set_global_rotation_degrees             gdextension.MethodForClass `hash:"3460891852"`
-	get_global_rotation_degrees             gdextension.MethodForClass `hash:"3360562783"`
-	get_parent_node_3d                      gdextension.MethodForClass `hash:"151077316"`
-	set_ignore_transform_notification       gdextension.MethodForClass `hash:"2586408642"`
-	set_as_top_level                        gdextension.MethodForClass `hash:"2586408642"`
-	is_set_as_top_level                     gdextension.MethodForClass `hash:"36873697"`
-	set_disable_scale                       gdextension.MethodForClass `hash:"2586408642"`
-	is_scale_disabled                       gdextension.MethodForClass `hash:"36873697"`
-	get_world_3d                            gdextension.MethodForClass `hash:"317588385"`
-	force_update_transform                  gdextension.MethodForClass `hash:"3218959716"`
-	set_visibility_parent                   gdextension.MethodForClass `hash:"1348162250"`
-	get_visibility_parent                   gdextension.MethodForClass `hash:"4075236667"`
-	update_gizmos                           gdextension.MethodForClass `hash:"3218959716"`
-	add_gizmo                               gdextension.MethodForClass `hash:"1544533845"`
-	get_gizmos                              gdextension.MethodForClass `hash:"3995934104"`
-	clear_gizmos                            gdextension.MethodForClass `hash:"3218959716"`
-	set_subgizmo_selection                  gdextension.MethodForClass `hash:"3317607635"`
-	clear_subgizmo_selection                gdextension.MethodForClass `hash:"3218959716"`
-	set_visible                             gdextension.MethodForClass `hash:"2586408642"`
-	is_visible                              gdextension.MethodForClass `hash:"36873697"`
-	is_visible_in_tree                      gdextension.MethodForClass `hash:"36873697"`
-	show                                    gdextension.MethodForClass `hash:"3218959716"`
-	hide                                    gdextension.MethodForClass `hash:"3218959716"`
-	set_notify_local_transform              gdextension.MethodForClass `hash:"2586408642"`
-	is_local_transform_notification_enabled gdextension.MethodForClass `hash:"36873697"`
-	set_notify_transform                    gdextension.MethodForClass `hash:"2586408642"`
-	is_transform_notification_enabled       gdextension.MethodForClass `hash:"36873697"`
-	rotate                                  gdextension.MethodForClass `hash:"3436291937"`
-	global_rotate                           gdextension.MethodForClass `hash:"3436291937"`
-	global_scale                            gdextension.MethodForClass `hash:"3460891852"`
-	global_translate                        gdextension.MethodForClass `hash:"3460891852"`
-	rotate_object_local                     gdextension.MethodForClass `hash:"3436291937"`
-	scale_object_local                      gdextension.MethodForClass `hash:"3460891852"`
-	translate_object_local                  gdextension.MethodForClass `hash:"3460891852"`
-	rotate_x                                gdextension.MethodForClass `hash:"373806689"`
-	rotate_y                                gdextension.MethodForClass `hash:"373806689"`
-	rotate_z                                gdextension.MethodForClass `hash:"373806689"`
-	translate                               gdextension.MethodForClass `hash:"3460891852"`
-	orthonormalize                          gdextension.MethodForClass `hash:"3218959716"`
-	set_identity                            gdextension.MethodForClass `hash:"3218959716"`
-	look_at                                 gdextension.MethodForClass `hash:"2882425029"`
-	look_at_from_position                   gdextension.MethodForClass `hash:"2086826090"`
-	to_local                                gdextension.MethodForClass `hash:"192990374"`
-	to_global                               gdextension.MethodForClass `hash:"192990374"`
+	set_transform                           gdunsafe.Method `hash:"2952846383"`
+	get_transform                           gdunsafe.Method `hash:"3229777777"`
+	set_position                            gdunsafe.Method `hash:"3460891852"`
+	get_position                            gdunsafe.Method `hash:"3360562783"`
+	set_rotation                            gdunsafe.Method `hash:"3460891852"`
+	get_rotation                            gdunsafe.Method `hash:"3360562783"`
+	set_rotation_degrees                    gdunsafe.Method `hash:"3460891852"`
+	get_rotation_degrees                    gdunsafe.Method `hash:"3360562783"`
+	set_rotation_order                      gdunsafe.Method `hash:"1820889989"`
+	get_rotation_order                      gdunsafe.Method `hash:"916939469"`
+	set_rotation_edit_mode                  gdunsafe.Method `hash:"141483330"`
+	get_rotation_edit_mode                  gdunsafe.Method `hash:"1572188370"`
+	set_scale                               gdunsafe.Method `hash:"3460891852"`
+	get_scale                               gdunsafe.Method `hash:"3360562783"`
+	set_quaternion                          gdunsafe.Method `hash:"1727505552"`
+	get_quaternion                          gdunsafe.Method `hash:"1222331677"`
+	set_basis                               gdunsafe.Method `hash:"1055510324"`
+	get_basis                               gdunsafe.Method `hash:"2716978435"`
+	set_global_transform                    gdunsafe.Method `hash:"2952846383"`
+	get_global_transform                    gdunsafe.Method `hash:"3229777777"`
+	get_global_transform_interpolated       gdunsafe.Method `hash:"4183770049"`
+	set_global_position                     gdunsafe.Method `hash:"3460891852"`
+	get_global_position                     gdunsafe.Method `hash:"3360562783"`
+	set_global_basis                        gdunsafe.Method `hash:"1055510324"`
+	get_global_basis                        gdunsafe.Method `hash:"2716978435"`
+	set_global_rotation                     gdunsafe.Method `hash:"3460891852"`
+	get_global_rotation                     gdunsafe.Method `hash:"3360562783"`
+	set_global_rotation_degrees             gdunsafe.Method `hash:"3460891852"`
+	get_global_rotation_degrees             gdunsafe.Method `hash:"3360562783"`
+	get_parent_node_3d                      gdunsafe.Method `hash:"151077316"`
+	set_ignore_transform_notification       gdunsafe.Method `hash:"2586408642"`
+	set_as_top_level                        gdunsafe.Method `hash:"2586408642"`
+	is_set_as_top_level                     gdunsafe.Method `hash:"36873697"`
+	set_disable_scale                       gdunsafe.Method `hash:"2586408642"`
+	is_scale_disabled                       gdunsafe.Method `hash:"36873697"`
+	get_world_3d                            gdunsafe.Method `hash:"317588385"`
+	force_update_transform                  gdunsafe.Method `hash:"3218959716"`
+	set_visibility_parent                   gdunsafe.Method `hash:"1348162250"`
+	get_visibility_parent                   gdunsafe.Method `hash:"4075236667"`
+	update_gizmos                           gdunsafe.Method `hash:"3218959716"`
+	add_gizmo                               gdunsafe.Method `hash:"1544533845"`
+	get_gizmos                              gdunsafe.Method `hash:"3995934104"`
+	clear_gizmos                            gdunsafe.Method `hash:"3218959716"`
+	set_subgizmo_selection                  gdunsafe.Method `hash:"3317607635"`
+	clear_subgizmo_selection                gdunsafe.Method `hash:"3218959716"`
+	set_visible                             gdunsafe.Method `hash:"2586408642"`
+	is_visible                              gdunsafe.Method `hash:"36873697"`
+	is_visible_in_tree                      gdunsafe.Method `hash:"36873697"`
+	show                                    gdunsafe.Method `hash:"3218959716"`
+	hide                                    gdunsafe.Method `hash:"3218959716"`
+	set_notify_local_transform              gdunsafe.Method `hash:"2586408642"`
+	is_local_transform_notification_enabled gdunsafe.Method `hash:"36873697"`
+	set_notify_transform                    gdunsafe.Method `hash:"2586408642"`
+	is_transform_notification_enabled       gdunsafe.Method `hash:"36873697"`
+	rotate                                  gdunsafe.Method `hash:"3436291937"`
+	global_rotate                           gdunsafe.Method `hash:"3436291937"`
+	global_scale                            gdunsafe.Method `hash:"3460891852"`
+	global_translate                        gdunsafe.Method `hash:"3460891852"`
+	rotate_object_local                     gdunsafe.Method `hash:"3436291937"`
+	scale_object_local                      gdunsafe.Method `hash:"3460891852"`
+	translate_object_local                  gdunsafe.Method `hash:"3460891852"`
+	rotate_x                                gdunsafe.Method `hash:"373806689"`
+	rotate_y                                gdunsafe.Method `hash:"373806689"`
+	rotate_z                                gdunsafe.Method `hash:"373806689"`
+	translate                               gdunsafe.Method `hash:"3460891852"`
+	orthonormalize                          gdunsafe.Method `hash:"3218959716"`
+	set_identity                            gdunsafe.Method `hash:"3218959716"`
+	look_at                                 gdunsafe.Method `hash:"2882425029"`
+	look_at_from_position                   gdunsafe.Method `hash:"2086826090"`
+	to_local                                gdunsafe.Method `hash:"192990374"`
+	to_global                               gdunsafe.Method `hash:"192990374"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("Node3D")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("Node3D")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -683,14 +686,14 @@ type class [1]gdclass.Node3D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewNode3D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewNode3D(obj[0])
 		return true
 	}
@@ -706,15 +709,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetNode3D(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.Node3D{gdclass.NewNode3D(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.Node3D{gdclass.NewNode3D(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -1035,364 +1038,435 @@ func (self Instance) SetVisibilityParent(value string) Instance { //gd:Node3D.vi
 }
 
 func (self class) SetTransform(local Transform3D.BasisOrigin) { //gd:Node3D.set_transform
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_transform, 0|(gdextension.SizeTransform3D<<4), &struct{ local Transform3D.BasisOrigin }{gd.Transposed(local)})
+	r_args := struct{ local Transform3D.BasisOrigin }{gd.Transposed(local)}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_transform, gdunsafe.Shape(0|(gdunsafe.ShapeTransform3D<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTransform() Transform3D.BasisOrigin { //gd:Node3D.get_transform
-	var r_ret = noescape.Call[Transform3D.BasisOrigin](gd.ObjectChecked(self.AsObject()), methods.get_transform, gdextension.SizeTransform3D, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Transform3D.BasisOrigin](methods.get_transform, gdunsafe.Shape(gdunsafe.ShapeTransform3D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
 	return ret
 }
 func (self class) SetPosition(position Vector3.XYZ) { //gd:Node3D.set_position
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_position, 0|(gdextension.SizeVector3<<4), &struct{ position Vector3.XYZ }{position})
+	r_args := struct{ position Vector3.XYZ }{position}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPosition() Vector3.XYZ { //gd:Node3D.get_position
-	var r_ret = noescape.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_position, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3.XYZ](methods.get_position, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRotation(euler_radians Vector3.XYZ) { //gd:Node3D.set_rotation
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_rotation, 0|(gdextension.SizeVector3<<4), &struct{ euler_radians Vector3.XYZ }{euler_radians})
+	r_args := struct{ euler_radians Vector3.XYZ }{euler_radians}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRotation() Vector3.XYZ { //gd:Node3D.get_rotation
-	var r_ret = noescape.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_rotation, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3.XYZ](methods.get_rotation, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRotationDegrees(euler_degrees Vector3.XYZ) { //gd:Node3D.set_rotation_degrees
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_rotation_degrees, 0|(gdextension.SizeVector3<<4), &struct{ euler_degrees Vector3.XYZ }{euler_degrees})
+	r_args := struct{ euler_degrees Vector3.XYZ }{euler_degrees}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_rotation_degrees, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRotationDegrees() Vector3.XYZ { //gd:Node3D.get_rotation_degrees
-	var r_ret = noescape.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_rotation_degrees, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3.XYZ](methods.get_rotation_degrees, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRotationOrder(order Angle.Order) { //gd:Node3D.set_rotation_order
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_rotation_order, 0|(gdextension.SizeInt<<4), &struct{ order Angle.Order }{order})
+	r_args := struct{ order Angle.Order }{order}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_rotation_order, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRotationOrder() Angle.Order { //gd:Node3D.get_rotation_order
-	var r_ret = noescape.Call[Angle.Order](gd.ObjectChecked(self.AsObject()), methods.get_rotation_order, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Angle.Order](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_rotation_order, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRotationEditMode(edit_mode RotationEditMode) { //gd:Node3D.set_rotation_edit_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_rotation_edit_mode, 0|(gdextension.SizeInt<<4), &struct{ edit_mode RotationEditMode }{edit_mode})
+	r_args := struct{ edit_mode RotationEditMode }{edit_mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_rotation_edit_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRotationEditMode() RotationEditMode { //gd:Node3D.get_rotation_edit_mode
-	var r_ret = noescape.Call[RotationEditMode](gd.ObjectChecked(self.AsObject()), methods.get_rotation_edit_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[RotationEditMode](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_rotation_edit_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetScale(scale Vector3.XYZ) { //gd:Node3D.set_scale
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_scale, 0|(gdextension.SizeVector3<<4), &struct{ scale Vector3.XYZ }{scale})
+	r_args := struct{ scale Vector3.XYZ }{scale}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scale, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetScale() Vector3.XYZ { //gd:Node3D.get_scale
-	var r_ret = noescape.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_scale, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3.XYZ](methods.get_scale, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetQuaternion(quaternion Quaternion.IJKX) { //gd:Node3D.set_quaternion
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_quaternion, 0|(gdextension.SizeQuaternion<<4), &struct{ quaternion Quaternion.IJKX }{quaternion})
+	r_args := struct{ quaternion Quaternion.IJKX }{quaternion}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_quaternion, gdunsafe.Shape(0|(gdunsafe.ShapeQuaternion<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetQuaternion() Quaternion.IJKX { //gd:Node3D.get_quaternion
-	var r_ret = noescape.Call[Quaternion.IJKX](gd.ObjectChecked(self.AsObject()), methods.get_quaternion, gdextension.SizeQuaternion, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Quaternion.IJKX](methods.get_quaternion, gdunsafe.Shape(gdunsafe.ShapeQuaternion), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBasis(basis Basis.XYZ) { //gd:Node3D.set_basis
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_basis, 0|(gdextension.SizeBasis<<4), &struct{ basis Basis.XYZ }{Basis.Transposed(basis)})
+	r_args := struct{ basis Basis.XYZ }{Basis.Transposed(basis)}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_basis, gdunsafe.Shape(0|(gdunsafe.ShapeBasis<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBasis() Basis.XYZ { //gd:Node3D.get_basis
-	var r_ret = noescape.Call[Basis.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_basis, gdextension.SizeBasis, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Basis.XYZ](methods.get_basis, gdunsafe.Shape(gdunsafe.ShapeBasis), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Basis.Transposed(r_ret)
 	return ret
 }
 func (self class) SetGlobalTransform(global Transform3D.BasisOrigin) { //gd:Node3D.set_global_transform
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_global_transform, 0|(gdextension.SizeTransform3D<<4), &struct{ global Transform3D.BasisOrigin }{gd.Transposed(global)})
+	r_args := struct{ global Transform3D.BasisOrigin }{gd.Transposed(global)}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_global_transform, gdunsafe.Shape(0|(gdunsafe.ShapeTransform3D<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlobalTransform() Transform3D.BasisOrigin { //gd:Node3D.get_global_transform
-	var r_ret = noescape.Call[Transform3D.BasisOrigin](gd.ObjectChecked(self.AsObject()), methods.get_global_transform, gdextension.SizeTransform3D, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Transform3D.BasisOrigin](methods.get_global_transform, gdunsafe.Shape(gdunsafe.ShapeTransform3D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
 	return ret
 }
 func (self class) GetGlobalTransformInterpolated() Transform3D.BasisOrigin { //gd:Node3D.get_global_transform_interpolated
-	var r_ret = noescape.Call[Transform3D.BasisOrigin](gd.ObjectChecked(self.AsObject()), methods.get_global_transform_interpolated, gdextension.SizeTransform3D, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Transform3D.BasisOrigin](methods.get_global_transform_interpolated, gdunsafe.Shape(gdunsafe.ShapeTransform3D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
 	return ret
 }
 func (self class) SetGlobalPosition(position Vector3.XYZ) { //gd:Node3D.set_global_position
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_global_position, 0|(gdextension.SizeVector3<<4), &struct{ position Vector3.XYZ }{position})
+	r_args := struct{ position Vector3.XYZ }{position}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_global_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlobalPosition() Vector3.XYZ { //gd:Node3D.get_global_position
-	var r_ret = noescape.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_global_position, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3.XYZ](methods.get_global_position, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetGlobalBasis(basis Basis.XYZ) { //gd:Node3D.set_global_basis
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_global_basis, 0|(gdextension.SizeBasis<<4), &struct{ basis Basis.XYZ }{Basis.Transposed(basis)})
+	r_args := struct{ basis Basis.XYZ }{Basis.Transposed(basis)}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_global_basis, gdunsafe.Shape(0|(gdunsafe.ShapeBasis<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlobalBasis() Basis.XYZ { //gd:Node3D.get_global_basis
-	var r_ret = noescape.Call[Basis.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_global_basis, gdextension.SizeBasis, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Basis.XYZ](methods.get_global_basis, gdunsafe.Shape(gdunsafe.ShapeBasis), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Basis.Transposed(r_ret)
 	return ret
 }
 func (self class) SetGlobalRotation(euler_radians Vector3.XYZ) { //gd:Node3D.set_global_rotation
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_global_rotation, 0|(gdextension.SizeVector3<<4), &struct{ euler_radians Vector3.XYZ }{euler_radians})
+	r_args := struct{ euler_radians Vector3.XYZ }{euler_radians}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_global_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlobalRotation() Vector3.XYZ { //gd:Node3D.get_global_rotation
-	var r_ret = noescape.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_global_rotation, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3.XYZ](methods.get_global_rotation, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetGlobalRotationDegrees(euler_degrees Vector3.XYZ) { //gd:Node3D.set_global_rotation_degrees
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_global_rotation_degrees, 0|(gdextension.SizeVector3<<4), &struct{ euler_degrees Vector3.XYZ }{euler_degrees})
+	r_args := struct{ euler_degrees Vector3.XYZ }{euler_degrees}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_global_rotation_degrees, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlobalRotationDegrees() Vector3.XYZ { //gd:Node3D.get_global_rotation_degrees
-	var r_ret = noescape.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_global_rotation_degrees, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3.XYZ](methods.get_global_rotation_degrees, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetParentNode3d() [1]gdclass.Node3D { //gd:Node3D.get_parent_node_3d
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_parent_node_3d, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_parent_node_3d, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Node3D{gdclass.NewNode3D(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) SetIgnoreTransformNotification(enabled bool) { //gd:Node3D.set_ignore_transform_notification
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_ignore_transform_notification, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_ignore_transform_notification, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetAsTopLevel(enable bool) { //gd:Node3D.set_as_top_level
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_as_top_level, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_as_top_level, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSetAsTopLevel() bool { //gd:Node3D.is_set_as_top_level
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_set_as_top_level, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_set_as_top_level, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDisableScale(disable bool) { //gd:Node3D.set_disable_scale
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_disable_scale, 0|(gdextension.SizeBool<<4), &struct{ disable bool }{disable})
+	r_args := struct{ disable bool }{disable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_disable_scale, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsScaleDisabled() bool { //gd:Node3D.is_scale_disabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_scale_disabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_scale_disabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetWorld3d() [1]gdclass.World3D { //gd:Node3D.get_world_3d
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_world_3d, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_world_3d, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.World3D{gdclass.NewWorld3D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) ForceUpdateTransform() { //gd:Node3D.force_update_transform
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.force_update_transform, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.force_update_transform, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetVisibilityParent(path Path.ToNode) { //gd:Node3D.set_visibility_parent
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_visibility_parent, 0|(gdextension.SizeNodePath<<4), &struct{ path gdextension.NodePath }{pointers.Get(gd.InternalNodePath(path))})
+	r_args := struct{ path gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(path))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visibility_parent, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
 func (self class) GetVisibilityParent() Path.ToNode { //gd:Node3D.get_visibility_parent
-	var r_ret = noescape.Call[gdextension.NodePath](gd.ObjectChecked(self.AsObject()), methods.get_visibility_parent, gdextension.SizeNodePath, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.NodePath](methods.get_visibility_parent, gdunsafe.Shape(gdunsafe.ShapeNodePath), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
 }
 func (self class) UpdateGizmos() { //gd:Node3D.update_gizmos
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.update_gizmos, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.update_gizmos, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddGizmo(gizmo [1]gdclass.Node3DGizmo) { //gd:Node3D.add_gizmo
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_gizmo, 0|(gdextension.SizeObject<<4), &struct{ gizmo gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetNode3DGizmo(gizmo[0])[0]))})
+	r_args := struct{ gizmo gdunsafe.Object }{gdreference.GetObject(gdclass.GetNode3DGizmo(gizmo[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_gizmo, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(gizmo[0].Anchor())
 }
 func (self class) GetGizmos() Array.Contains[[1]gdclass.Node3DGizmo] { //gd:Node3D.get_gizmos
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_gizmos, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_gizmos, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.Node3DGizmo](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) ClearGizmos() { //gd:Node3D.clear_gizmos
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_gizmos, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_gizmos, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetSubgizmoSelection(gizmo [1]gdclass.Node3DGizmo, id int64, transform Transform3D.BasisOrigin) { //gd:Node3D.set_subgizmo_selection
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_subgizmo_selection, 0|(gdextension.SizeObject<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeTransform3D<<12), &struct {
-		gizmo     gdextension.Object
+	r_args := struct {
+		gizmo     gdunsafe.Object
 		id        int64
 		transform Transform3D.BasisOrigin
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetNode3DGizmo(gizmo[0])[0])), id, gd.Transposed(transform)})
+	}{gdreference.GetObject(gdclass.GetNode3DGizmo(gizmo[0])[0]), id, gd.Transposed(transform)}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_subgizmo_selection, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeTransform3D<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(gizmo[0].Anchor())
 }
 func (self class) ClearSubgizmoSelection() { //gd:Node3D.clear_subgizmo_selection
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_subgizmo_selection, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_subgizmo_selection, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetVisible(visible bool) { //gd:Node3D.set_visible
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_visible, 0|(gdextension.SizeBool<<4), &struct{ visible bool }{visible})
+	r_args := struct{ visible bool }{visible}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsVisible() bool { //gd:Node3D.is_visible
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_visible, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_visible, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsVisibleInTree() bool { //gd:Node3D.is_visible_in_tree
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_visible_in_tree, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_visible_in_tree, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Show() { //gd:Node3D.show
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.show, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.show, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Hide() { //gd:Node3D.hide
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.hide, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.hide, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetNotifyLocalTransform(enable bool) { //gd:Node3D.set_notify_local_transform
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_notify_local_transform, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_notify_local_transform, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsLocalTransformNotificationEnabled() bool { //gd:Node3D.is_local_transform_notification_enabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_local_transform_notification_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_local_transform_notification_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetNotifyTransform(enable bool) { //gd:Node3D.set_notify_transform
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_notify_transform, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_notify_transform, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsTransformNotificationEnabled() bool { //gd:Node3D.is_transform_notification_enabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_transform_notification_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_transform_notification_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Rotate(axis Vector3.XYZ, angle float64) { //gd:Node3D.rotate
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.rotate, 0|(gdextension.SizeVector3<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		axis  Vector3.XYZ
 		angle float64
-	}{axis, angle})
+	}{axis, angle}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.rotate, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GlobalRotate(axis Vector3.XYZ, angle float64) { //gd:Node3D.global_rotate
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.global_rotate, 0|(gdextension.SizeVector3<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		axis  Vector3.XYZ
 		angle float64
-	}{axis, angle})
+	}{axis, angle}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.global_rotate, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GlobalScale(scale Vector3.XYZ) { //gd:Node3D.global_scale
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.global_scale, 0|(gdextension.SizeVector3<<4), &struct{ scale Vector3.XYZ }{scale})
+	r_args := struct{ scale Vector3.XYZ }{scale}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.global_scale, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GlobalTranslate(offset Vector3.XYZ) { //gd:Node3D.global_translate
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.global_translate, 0|(gdextension.SizeVector3<<4), &struct{ offset Vector3.XYZ }{offset})
+	r_args := struct{ offset Vector3.XYZ }{offset}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.global_translate, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RotateObjectLocal(axis Vector3.XYZ, angle float64) { //gd:Node3D.rotate_object_local
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.rotate_object_local, 0|(gdextension.SizeVector3<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		axis  Vector3.XYZ
 		angle float64
-	}{axis, angle})
+	}{axis, angle}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.rotate_object_local, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ScaleObjectLocal(scale Vector3.XYZ) { //gd:Node3D.scale_object_local
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.scale_object_local, 0|(gdextension.SizeVector3<<4), &struct{ scale Vector3.XYZ }{scale})
+	r_args := struct{ scale Vector3.XYZ }{scale}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.scale_object_local, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) TranslateObjectLocal(offset Vector3.XYZ) { //gd:Node3D.translate_object_local
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.translate_object_local, 0|(gdextension.SizeVector3<<4), &struct{ offset Vector3.XYZ }{offset})
+	r_args := struct{ offset Vector3.XYZ }{offset}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.translate_object_local, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RotateX(angle float64) { //gd:Node3D.rotate_x
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.rotate_x, 0|(gdextension.SizeFloat<<4), &struct{ angle float64 }{angle})
+	r_args := struct{ angle float64 }{angle}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.rotate_x, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RotateY(angle float64) { //gd:Node3D.rotate_y
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.rotate_y, 0|(gdextension.SizeFloat<<4), &struct{ angle float64 }{angle})
+	r_args := struct{ angle float64 }{angle}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.rotate_y, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RotateZ(angle float64) { //gd:Node3D.rotate_z
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.rotate_z, 0|(gdextension.SizeFloat<<4), &struct{ angle float64 }{angle})
+	r_args := struct{ angle float64 }{angle}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.rotate_z, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Translate(offset Vector3.XYZ) { //gd:Node3D.translate
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.translate, 0|(gdextension.SizeVector3<<4), &struct{ offset Vector3.XYZ }{offset})
+	r_args := struct{ offset Vector3.XYZ }{offset}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.translate, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Orthonormalize() { //gd:Node3D.orthonormalize
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.orthonormalize, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.orthonormalize, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetIdentity() { //gd:Node3D.set_identity
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_identity, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_identity, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) LookAt(target Vector3.XYZ, up Vector3.XYZ, use_model_front bool) { //gd:Node3D.look_at
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.look_at, 0|(gdextension.SizeVector3<<4)|(gdextension.SizeVector3<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		target          Vector3.XYZ
 		up              Vector3.XYZ
 		use_model_front bool
-	}{target, up, use_model_front})
+	}{target, up, use_model_front}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.look_at, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeVector3<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) LookAtFromPosition(position Vector3.XYZ, target Vector3.XYZ, up Vector3.XYZ, use_model_front bool) { //gd:Node3D.look_at_from_position
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.look_at_from_position, 0|(gdextension.SizeVector3<<4)|(gdextension.SizeVector3<<8)|(gdextension.SizeVector3<<12)|(gdextension.SizeBool<<16), &struct {
+	r_args := struct {
 		position        Vector3.XYZ
 		target          Vector3.XYZ
 		up              Vector3.XYZ
 		use_model_front bool
-	}{position, target, up, use_model_front})
+	}{position, target, up, use_model_front}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.look_at_from_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)|(gdunsafe.ShapeVector3<<8)|(gdunsafe.ShapeVector3<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ToLocal(global_point Vector3.XYZ) Vector3.XYZ { //gd:Node3D.to_local
-	var r_ret = noescape.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.to_local, gdextension.SizeVector3|(gdextension.SizeVector3<<4), &struct{ global_point Vector3.XYZ }{global_point})
+	r_args := struct{ global_point Vector3.XYZ }{global_point}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3.XYZ](methods.to_local, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ToGlobal(local_point Vector3.XYZ) Vector3.XYZ { //gd:Node3D.to_global
-	var r_ret = noescape.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.to_global, gdextension.SizeVector3|(gdextension.SizeVector3<<4), &struct{ local_point Vector3.XYZ }{local_point})
+	r_args := struct{ local_point Vector3.XYZ }{local_point}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3.XYZ](methods.to_global, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

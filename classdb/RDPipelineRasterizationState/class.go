@@ -12,9 +12,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -53,7 +54,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -63,7 +66,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -96,41 +99,41 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.RDPipelineRasterizationState
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_enable_depth_clamp         gdextension.MethodForClass `hash:"2586408642"`
-	get_enable_depth_clamp         gdextension.MethodForClass `hash:"36873697"`
-	set_discard_primitives         gdextension.MethodForClass `hash:"2586408642"`
-	get_discard_primitives         gdextension.MethodForClass `hash:"36873697"`
-	set_wireframe                  gdextension.MethodForClass `hash:"2586408642"`
-	get_wireframe                  gdextension.MethodForClass `hash:"36873697"`
-	set_cull_mode                  gdextension.MethodForClass `hash:"2662586502"`
-	get_cull_mode                  gdextension.MethodForClass `hash:"2192484313"`
-	set_front_face                 gdextension.MethodForClass `hash:"2637251213"`
-	get_front_face                 gdextension.MethodForClass `hash:"708793786"`
-	set_depth_bias_enabled         gdextension.MethodForClass `hash:"2586408642"`
-	get_depth_bias_enabled         gdextension.MethodForClass `hash:"36873697"`
-	set_depth_bias_constant_factor gdextension.MethodForClass `hash:"373806689"`
-	get_depth_bias_constant_factor gdextension.MethodForClass `hash:"1740695150"`
-	set_depth_bias_clamp           gdextension.MethodForClass `hash:"373806689"`
-	get_depth_bias_clamp           gdextension.MethodForClass `hash:"1740695150"`
-	set_depth_bias_slope_factor    gdextension.MethodForClass `hash:"373806689"`
-	get_depth_bias_slope_factor    gdextension.MethodForClass `hash:"1740695150"`
-	set_line_width                 gdextension.MethodForClass `hash:"373806689"`
-	get_line_width                 gdextension.MethodForClass `hash:"1740695150"`
-	set_patch_control_points       gdextension.MethodForClass `hash:"1286410249"`
-	get_patch_control_points       gdextension.MethodForClass `hash:"3905245786"`
+	set_enable_depth_clamp         gdunsafe.Method `hash:"2586408642"`
+	get_enable_depth_clamp         gdunsafe.Method `hash:"36873697"`
+	set_discard_primitives         gdunsafe.Method `hash:"2586408642"`
+	get_discard_primitives         gdunsafe.Method `hash:"36873697"`
+	set_wireframe                  gdunsafe.Method `hash:"2586408642"`
+	get_wireframe                  gdunsafe.Method `hash:"36873697"`
+	set_cull_mode                  gdunsafe.Method `hash:"2662586502"`
+	get_cull_mode                  gdunsafe.Method `hash:"2192484313"`
+	set_front_face                 gdunsafe.Method `hash:"2637251213"`
+	get_front_face                 gdunsafe.Method `hash:"708793786"`
+	set_depth_bias_enabled         gdunsafe.Method `hash:"2586408642"`
+	get_depth_bias_enabled         gdunsafe.Method `hash:"36873697"`
+	set_depth_bias_constant_factor gdunsafe.Method `hash:"373806689"`
+	get_depth_bias_constant_factor gdunsafe.Method `hash:"1740695150"`
+	set_depth_bias_clamp           gdunsafe.Method `hash:"373806689"`
+	get_depth_bias_clamp           gdunsafe.Method `hash:"1740695150"`
+	set_depth_bias_slope_factor    gdunsafe.Method `hash:"373806689"`
+	get_depth_bias_slope_factor    gdunsafe.Method `hash:"1740695150"`
+	set_line_width                 gdunsafe.Method `hash:"373806689"`
+	get_line_width                 gdunsafe.Method `hash:"1740695150"`
+	set_patch_control_points       gdunsafe.Method `hash:"1286410249"`
+	get_patch_control_points       gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("RDPipelineRasterizationState")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("RDPipelineRasterizationState")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -149,14 +152,14 @@ type class [1]gdclass.RDPipelineRasterizationState
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewRDPipelineRasterizationState(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewRDPipelineRasterizationState(obj[0])
 		return true
 	}
@@ -172,15 +175,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetRDPipelineRasterizationState(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.RDPipelineRasterizationState{gdclass.NewRDPipelineRasterizationState(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.RDPipelineRasterizationState{gdclass.NewRDPipelineRasterizationState(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -336,111 +339,133 @@ func (self Instance) SetPatchControlPoints(value int) Instance { //gd:RDPipeline
 }
 
 func (self class) SetEnableDepthClamp(p_member bool) { //gd:RDPipelineRasterizationState.set_enable_depth_clamp
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_enable_depth_clamp, 0|(gdextension.SizeBool<<4), &struct{ p_member bool }{p_member})
+	r_args := struct{ p_member bool }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_enable_depth_clamp, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEnableDepthClamp() bool { //gd:RDPipelineRasterizationState.get_enable_depth_clamp
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_enable_depth_clamp, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_enable_depth_clamp, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDiscardPrimitives(p_member bool) { //gd:RDPipelineRasterizationState.set_discard_primitives
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_discard_primitives, 0|(gdextension.SizeBool<<4), &struct{ p_member bool }{p_member})
+	r_args := struct{ p_member bool }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_discard_primitives, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDiscardPrimitives() bool { //gd:RDPipelineRasterizationState.get_discard_primitives
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_discard_primitives, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_discard_primitives, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetWireframe(p_member bool) { //gd:RDPipelineRasterizationState.set_wireframe
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_wireframe, 0|(gdextension.SizeBool<<4), &struct{ p_member bool }{p_member})
+	r_args := struct{ p_member bool }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_wireframe, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetWireframe() bool { //gd:RDPipelineRasterizationState.get_wireframe
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_wireframe, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_wireframe, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCullMode(p_member Rendering.PolygonCullMode) { //gd:RDPipelineRasterizationState.set_cull_mode
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_cull_mode, 0|(gdextension.SizeInt<<4), &struct{ p_member Rendering.PolygonCullMode }{p_member})
+	r_args := struct{ p_member Rendering.PolygonCullMode }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_cull_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCullMode() Rendering.PolygonCullMode { //gd:RDPipelineRasterizationState.get_cull_mode
-	var r_ret = jumponly.Call[Rendering.PolygonCullMode](gd.ObjectChecked(self.AsObject()), methods.get_cull_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.PolygonCullMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_cull_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFrontFace(p_member Rendering.PolygonFrontFace) { //gd:RDPipelineRasterizationState.set_front_face
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_front_face, 0|(gdextension.SizeInt<<4), &struct{ p_member Rendering.PolygonFrontFace }{p_member})
+	r_args := struct{ p_member Rendering.PolygonFrontFace }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_front_face, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFrontFace() Rendering.PolygonFrontFace { //gd:RDPipelineRasterizationState.get_front_face
-	var r_ret = jumponly.Call[Rendering.PolygonFrontFace](gd.ObjectChecked(self.AsObject()), methods.get_front_face, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.PolygonFrontFace](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_front_face, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDepthBiasEnabled(p_member bool) { //gd:RDPipelineRasterizationState.set_depth_bias_enabled
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_depth_bias_enabled, 0|(gdextension.SizeBool<<4), &struct{ p_member bool }{p_member})
+	r_args := struct{ p_member bool }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_depth_bias_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDepthBiasEnabled() bool { //gd:RDPipelineRasterizationState.get_depth_bias_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_depth_bias_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_depth_bias_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDepthBiasConstantFactor(p_member float64) { //gd:RDPipelineRasterizationState.set_depth_bias_constant_factor
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_depth_bias_constant_factor, 0|(gdextension.SizeFloat<<4), &struct{ p_member float64 }{p_member})
+	r_args := struct{ p_member float64 }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_depth_bias_constant_factor, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDepthBiasConstantFactor() float64 { //gd:RDPipelineRasterizationState.get_depth_bias_constant_factor
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_depth_bias_constant_factor, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_depth_bias_constant_factor, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDepthBiasClamp(p_member float64) { //gd:RDPipelineRasterizationState.set_depth_bias_clamp
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_depth_bias_clamp, 0|(gdextension.SizeFloat<<4), &struct{ p_member float64 }{p_member})
+	r_args := struct{ p_member float64 }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_depth_bias_clamp, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDepthBiasClamp() float64 { //gd:RDPipelineRasterizationState.get_depth_bias_clamp
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_depth_bias_clamp, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_depth_bias_clamp, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDepthBiasSlopeFactor(p_member float64) { //gd:RDPipelineRasterizationState.set_depth_bias_slope_factor
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_depth_bias_slope_factor, 0|(gdextension.SizeFloat<<4), &struct{ p_member float64 }{p_member})
+	r_args := struct{ p_member float64 }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_depth_bias_slope_factor, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDepthBiasSlopeFactor() float64 { //gd:RDPipelineRasterizationState.get_depth_bias_slope_factor
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_depth_bias_slope_factor, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_depth_bias_slope_factor, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLineWidth(p_member float64) { //gd:RDPipelineRasterizationState.set_line_width
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_line_width, 0|(gdextension.SizeFloat<<4), &struct{ p_member float64 }{p_member})
+	r_args := struct{ p_member float64 }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_line_width, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLineWidth() float64 { //gd:RDPipelineRasterizationState.get_line_width
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_line_width, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_line_width, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPatchControlPoints(p_member int64) { //gd:RDPipelineRasterizationState.set_patch_control_points
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_patch_control_points, 0|(gdextension.SizeInt<<4), &struct{ p_member int64 }{p_member})
+	r_args := struct{ p_member int64 }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_patch_control_points, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPatchControlPoints() int64 { //gd:RDPipelineRasterizationState.get_patch_control_points
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_patch_control_points, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_patch_control_points, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

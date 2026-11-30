@@ -25,9 +25,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -78,7 +79,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -88,7 +91,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -123,268 +126,268 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.TextEdit
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	has_ime_text                                      gdextension.MethodForClass `hash:"36873697"`
-	cancel_ime                                        gdextension.MethodForClass `hash:"3218959716"`
-	apply_ime                                         gdextension.MethodForClass `hash:"3218959716"`
-	set_editable                                      gdextension.MethodForClass `hash:"2586408642"`
-	is_editable                                       gdextension.MethodForClass `hash:"36873697"`
-	set_text_direction                                gdextension.MethodForClass `hash:"119160795"`
-	get_text_direction                                gdextension.MethodForClass `hash:"797257663"`
-	set_language                                      gdextension.MethodForClass `hash:"83702148"`
-	get_language                                      gdextension.MethodForClass `hash:"201670096"`
-	set_structured_text_bidi_override                 gdextension.MethodForClass `hash:"55961453"`
-	get_structured_text_bidi_override                 gdextension.MethodForClass `hash:"3385126229"`
-	set_structured_text_bidi_override_options         gdextension.MethodForClass `hash:"381264803"`
-	get_structured_text_bidi_override_options         gdextension.MethodForClass `hash:"3995934104"`
-	set_tab_size                                      gdextension.MethodForClass `hash:"1286410249"`
-	get_tab_size                                      gdextension.MethodForClass `hash:"3905245786"`
-	set_indent_wrapped_lines                          gdextension.MethodForClass `hash:"2586408642"`
-	is_indent_wrapped_lines                           gdextension.MethodForClass `hash:"36873697"`
-	set_tab_input_mode                                gdextension.MethodForClass `hash:"2586408642"`
-	get_tab_input_mode                                gdextension.MethodForClass `hash:"36873697"`
-	set_overtype_mode_enabled                         gdextension.MethodForClass `hash:"2586408642"`
-	is_overtype_mode_enabled                          gdextension.MethodForClass `hash:"36873697"`
-	set_context_menu_enabled                          gdextension.MethodForClass `hash:"2586408642"`
-	is_context_menu_enabled                           gdextension.MethodForClass `hash:"36873697"`
-	set_emoji_menu_enabled                            gdextension.MethodForClass `hash:"2586408642"`
-	is_emoji_menu_enabled                             gdextension.MethodForClass `hash:"36873697"`
-	set_backspace_deletes_composite_character_enabled gdextension.MethodForClass `hash:"2586408642"`
-	is_backspace_deletes_composite_character_enabled  gdextension.MethodForClass `hash:"36873697"`
-	set_shortcut_keys_enabled                         gdextension.MethodForClass `hash:"2586408642"`
-	is_shortcut_keys_enabled                          gdextension.MethodForClass `hash:"36873697"`
-	set_virtual_keyboard_enabled                      gdextension.MethodForClass `hash:"2586408642"`
-	is_virtual_keyboard_enabled                       gdextension.MethodForClass `hash:"36873697"`
-	set_virtual_keyboard_show_on_focus                gdextension.MethodForClass `hash:"2586408642"`
-	get_virtual_keyboard_show_on_focus                gdextension.MethodForClass `hash:"36873697"`
-	set_middle_mouse_paste_enabled                    gdextension.MethodForClass `hash:"2586408642"`
-	is_middle_mouse_paste_enabled                     gdextension.MethodForClass `hash:"36873697"`
-	set_empty_selection_clipboard_enabled             gdextension.MethodForClass `hash:"2586408642"`
-	is_empty_selection_clipboard_enabled              gdextension.MethodForClass `hash:"36873697"`
-	clear                                             gdextension.MethodForClass `hash:"3218959716"`
-	set_text                                          gdextension.MethodForClass `hash:"83702148"`
-	get_text                                          gdextension.MethodForClass `hash:"201670096"`
-	get_line_count                                    gdextension.MethodForClass `hash:"3905245786"`
-	set_placeholder                                   gdextension.MethodForClass `hash:"83702148"`
-	get_placeholder                                   gdextension.MethodForClass `hash:"201670096"`
-	set_line                                          gdextension.MethodForClass `hash:"501894301"`
-	get_line                                          gdextension.MethodForClass `hash:"844755477"`
-	get_line_with_ime                                 gdextension.MethodForClass `hash:"844755477"`
-	get_line_width                                    gdextension.MethodForClass `hash:"688195400"`
-	get_line_height                                   gdextension.MethodForClass `hash:"3905245786"`
-	get_indent_level                                  gdextension.MethodForClass `hash:"923996154"`
-	get_first_non_whitespace_column                   gdextension.MethodForClass `hash:"923996154"`
-	swap_lines                                        gdextension.MethodForClass `hash:"3937882851"`
-	insert_line_at                                    gdextension.MethodForClass `hash:"501894301"`
-	remove_line_at                                    gdextension.MethodForClass `hash:"972357352"`
-	insert_text_at_caret                              gdextension.MethodForClass `hash:"2697778442"`
-	insert_text                                       gdextension.MethodForClass `hash:"1881564334"`
-	remove_text                                       gdextension.MethodForClass `hash:"4275841770"`
-	get_last_unhidden_line                            gdextension.MethodForClass `hash:"3905245786"`
-	get_next_visible_line_offset_from                 gdextension.MethodForClass `hash:"3175239445"`
-	get_next_visible_line_index_offset_from           gdextension.MethodForClass `hash:"3386475622"`
-	backspace                                         gdextension.MethodForClass `hash:"1025054187"`
-	cut                                               gdextension.MethodForClass `hash:"1025054187"`
-	copy                                              gdextension.MethodForClass `hash:"1025054187"`
-	paste                                             gdextension.MethodForClass `hash:"1025054187"`
-	paste_primary_clipboard                           gdextension.MethodForClass `hash:"1025054187"`
-	start_action                                      gdextension.MethodForClass `hash:"2834827583"`
-	end_action                                        gdextension.MethodForClass `hash:"3218959716"`
-	begin_complex_operation                           gdextension.MethodForClass `hash:"3218959716"`
-	end_complex_operation                             gdextension.MethodForClass `hash:"3218959716"`
-	has_undo                                          gdextension.MethodForClass `hash:"36873697"`
-	has_redo                                          gdextension.MethodForClass `hash:"36873697"`
-	undo                                              gdextension.MethodForClass `hash:"3218959716"`
-	redo                                              gdextension.MethodForClass `hash:"3218959716"`
-	clear_undo_history                                gdextension.MethodForClass `hash:"3218959716"`
-	tag_saved_version                                 gdextension.MethodForClass `hash:"3218959716"`
-	get_version                                       gdextension.MethodForClass `hash:"3905245786"`
-	get_saved_version                                 gdextension.MethodForClass `hash:"3905245786"`
-	set_search_text                                   gdextension.MethodForClass `hash:"83702148"`
-	set_search_flags                                  gdextension.MethodForClass `hash:"1286410249"`
-	search                                            gdextension.MethodForClass `hash:"1203739136"`
-	set_tooltip_request_func                          gdextension.MethodForClass `hash:"1611583062"`
-	get_local_mouse_pos                               gdextension.MethodForClass `hash:"3341600327"`
-	get_word_at_pos                                   gdextension.MethodForClass `hash:"3674420000"`
-	get_line_column_at_pos                            gdextension.MethodForClass `hash:"3472935744"`
-	get_pos_at_line_column                            gdextension.MethodForClass `hash:"410388347"`
-	get_rect_at_line_column                           gdextension.MethodForClass `hash:"3256618057"`
-	get_minimap_line_at_pos                           gdextension.MethodForClass `hash:"2485466453"`
-	is_dragging_cursor                                gdextension.MethodForClass `hash:"36873697"`
-	is_mouse_over_selection                           gdextension.MethodForClass `hash:"1840282309"`
-	set_caret_type                                    gdextension.MethodForClass `hash:"1211596914"`
-	get_caret_type                                    gdextension.MethodForClass `hash:"2830252959"`
-	set_caret_blink_enabled                           gdextension.MethodForClass `hash:"2586408642"`
-	is_caret_blink_enabled                            gdextension.MethodForClass `hash:"36873697"`
-	set_caret_blink_interval                          gdextension.MethodForClass `hash:"373806689"`
-	get_caret_blink_interval                          gdextension.MethodForClass `hash:"1740695150"`
-	set_draw_caret_when_editable_disabled             gdextension.MethodForClass `hash:"2586408642"`
-	is_drawing_caret_when_editable_disabled           gdextension.MethodForClass `hash:"36873697"`
-	set_move_caret_on_right_click_enabled             gdextension.MethodForClass `hash:"2586408642"`
-	is_move_caret_on_right_click_enabled              gdextension.MethodForClass `hash:"36873697"`
-	set_caret_mid_grapheme_enabled                    gdextension.MethodForClass `hash:"2586408642"`
-	is_caret_mid_grapheme_enabled                     gdextension.MethodForClass `hash:"36873697"`
-	set_multiple_carets_enabled                       gdextension.MethodForClass `hash:"2586408642"`
-	is_multiple_carets_enabled                        gdextension.MethodForClass `hash:"36873697"`
-	add_caret                                         gdextension.MethodForClass `hash:"50157827"`
-	remove_caret                                      gdextension.MethodForClass `hash:"1286410249"`
-	remove_secondary_carets                           gdextension.MethodForClass `hash:"3218959716"`
-	get_caret_count                                   gdextension.MethodForClass `hash:"3905245786"`
-	add_caret_at_carets                               gdextension.MethodForClass `hash:"2586408642"`
-	get_sorted_carets                                 gdextension.MethodForClass `hash:"2131714034"`
-	collapse_carets                                   gdextension.MethodForClass `hash:"228654177"`
-	merge_overlapping_carets                          gdextension.MethodForClass `hash:"3218959716"`
-	begin_multicaret_edit                             gdextension.MethodForClass `hash:"3218959716"`
-	end_multicaret_edit                               gdextension.MethodForClass `hash:"3218959716"`
-	is_in_mulitcaret_edit                             gdextension.MethodForClass `hash:"36873697"`
-	multicaret_edit_ignore_caret                      gdextension.MethodForClass `hash:"1116898809"`
-	is_caret_visible                                  gdextension.MethodForClass `hash:"1051549951"`
-	get_caret_draw_pos                                gdextension.MethodForClass `hash:"478253731"`
-	set_caret_line                                    gdextension.MethodForClass `hash:"1302582944"`
-	get_caret_line                                    gdextension.MethodForClass `hash:"1591665591"`
-	set_caret_column                                  gdextension.MethodForClass `hash:"3796796178"`
-	get_caret_column                                  gdextension.MethodForClass `hash:"1591665591"`
-	get_next_composite_character_column               gdextension.MethodForClass `hash:"3175239445"`
-	get_previous_composite_character_column           gdextension.MethodForClass `hash:"3175239445"`
-	get_caret_wrap_index                              gdextension.MethodForClass `hash:"1591665591"`
-	get_word_under_caret                              gdextension.MethodForClass `hash:"3929349208"`
-	set_use_default_word_separators                   gdextension.MethodForClass `hash:"2586408642"`
-	is_default_word_separators_enabled                gdextension.MethodForClass `hash:"36873697"`
-	set_use_custom_word_separators                    gdextension.MethodForClass `hash:"2586408642"`
-	is_custom_word_separators_enabled                 gdextension.MethodForClass `hash:"36873697"`
-	set_custom_word_separators                        gdextension.MethodForClass `hash:"83702148"`
-	get_custom_word_separators                        gdextension.MethodForClass `hash:"201670096"`
-	set_selecting_enabled                             gdextension.MethodForClass `hash:"2586408642"`
-	is_selecting_enabled                              gdextension.MethodForClass `hash:"36873697"`
-	set_deselect_on_focus_loss_enabled                gdextension.MethodForClass `hash:"2586408642"`
-	is_deselect_on_focus_loss_enabled                 gdextension.MethodForClass `hash:"36873697"`
-	set_drag_and_drop_selection_enabled               gdextension.MethodForClass `hash:"2586408642"`
-	is_drag_and_drop_selection_enabled                gdextension.MethodForClass `hash:"36873697"`
-	set_selection_mode                                gdextension.MethodForClass `hash:"1658801786"`
-	get_selection_mode                                gdextension.MethodForClass `hash:"3750106938"`
-	select_all                                        gdextension.MethodForClass `hash:"3218959716"`
-	select_word_under_caret                           gdextension.MethodForClass `hash:"1025054187"`
-	add_selection_for_next_occurrence                 gdextension.MethodForClass `hash:"3218959716"`
-	skip_selection_for_next_occurrence                gdextension.MethodForClass `hash:"3218959716"`
-	select_                                           gdextension.MethodForClass `hash:"2560984452"`
-	has_selection                                     gdextension.MethodForClass `hash:"2824505868"`
-	get_selected_text                                 gdextension.MethodForClass `hash:"2309358862"`
-	get_selection_at_line_column                      gdextension.MethodForClass `hash:"1810224333"`
-	get_line_ranges_from_carets                       gdextension.MethodForClass `hash:"2393089247"`
-	get_selection_origin_line                         gdextension.MethodForClass `hash:"1591665591"`
-	get_selection_origin_column                       gdextension.MethodForClass `hash:"1591665591"`
-	set_selection_origin_line                         gdextension.MethodForClass `hash:"195434140"`
-	set_selection_origin_column                       gdextension.MethodForClass `hash:"2230941749"`
-	get_selection_from_line                           gdextension.MethodForClass `hash:"1591665591"`
-	get_selection_from_column                         gdextension.MethodForClass `hash:"1591665591"`
-	get_selection_to_line                             gdextension.MethodForClass `hash:"1591665591"`
-	get_selection_to_column                           gdextension.MethodForClass `hash:"1591665591"`
-	is_caret_after_selection_origin                   gdextension.MethodForClass `hash:"1051549951"`
-	deselect                                          gdextension.MethodForClass `hash:"1025054187"`
-	delete_selection                                  gdextension.MethodForClass `hash:"1025054187"`
-	set_line_wrapping_mode                            gdextension.MethodForClass `hash:"2525115309"`
-	get_line_wrapping_mode                            gdextension.MethodForClass `hash:"3562716114"`
-	set_autowrap_mode                                 gdextension.MethodForClass `hash:"3289138044"`
-	get_autowrap_mode                                 gdextension.MethodForClass `hash:"1549071663"`
-	is_line_wrapped                                   gdextension.MethodForClass `hash:"1116898809"`
-	get_line_wrap_count                               gdextension.MethodForClass `hash:"923996154"`
-	get_line_wrap_index_at_column                     gdextension.MethodForClass `hash:"3175239445"`
-	get_line_wrapped_text                             gdextension.MethodForClass `hash:"647634434"`
-	set_smooth_scroll_enabled                         gdextension.MethodForClass `hash:"2586408642"`
-	is_smooth_scroll_enabled                          gdextension.MethodForClass `hash:"36873697"`
-	get_v_scroll_bar                                  gdextension.MethodForClass `hash:"3226026593"`
-	get_h_scroll_bar                                  gdextension.MethodForClass `hash:"3774687988"`
-	set_v_scroll                                      gdextension.MethodForClass `hash:"373806689"`
-	get_v_scroll                                      gdextension.MethodForClass `hash:"1740695150"`
-	set_h_scroll                                      gdextension.MethodForClass `hash:"1286410249"`
-	get_h_scroll                                      gdextension.MethodForClass `hash:"3905245786"`
-	set_scroll_past_end_of_file_enabled               gdextension.MethodForClass `hash:"2586408642"`
-	is_scroll_past_end_of_file_enabled                gdextension.MethodForClass `hash:"36873697"`
-	set_v_scroll_speed                                gdextension.MethodForClass `hash:"373806689"`
-	get_v_scroll_speed                                gdextension.MethodForClass `hash:"1740695150"`
-	set_fit_content_height_enabled                    gdextension.MethodForClass `hash:"2586408642"`
-	is_fit_content_height_enabled                     gdextension.MethodForClass `hash:"36873697"`
-	set_fit_content_width_enabled                     gdextension.MethodForClass `hash:"2586408642"`
-	is_fit_content_width_enabled                      gdextension.MethodForClass `hash:"36873697"`
-	get_scroll_pos_for_line                           gdextension.MethodForClass `hash:"3929084198"`
-	set_line_as_first_visible                         gdextension.MethodForClass `hash:"2230941749"`
-	get_first_visible_line                            gdextension.MethodForClass `hash:"3905245786"`
-	is_line_in_viewport                               gdextension.MethodForClass `hash:"1116898809"`
-	set_line_as_center_visible                        gdextension.MethodForClass `hash:"2230941749"`
-	set_line_as_last_visible                          gdextension.MethodForClass `hash:"2230941749"`
-	get_last_full_visible_line                        gdextension.MethodForClass `hash:"3905245786"`
-	get_last_full_visible_line_wrap_index             gdextension.MethodForClass `hash:"3905245786"`
-	get_visible_line_count                            gdextension.MethodForClass `hash:"3905245786"`
-	get_visible_line_count_in_range                   gdextension.MethodForClass `hash:"3175239445"`
-	get_total_visible_line_count                      gdextension.MethodForClass `hash:"3905245786"`
-	adjust_viewport_to_caret                          gdextension.MethodForClass `hash:"1995695955"`
-	center_viewport_to_caret                          gdextension.MethodForClass `hash:"1995695955"`
-	set_draw_minimap                                  gdextension.MethodForClass `hash:"2586408642"`
-	is_drawing_minimap                                gdextension.MethodForClass `hash:"36873697"`
-	set_minimap_width                                 gdextension.MethodForClass `hash:"1286410249"`
-	get_minimap_width                                 gdextension.MethodForClass `hash:"3905245786"`
-	get_minimap_visible_lines                         gdextension.MethodForClass `hash:"3905245786"`
-	add_gutter                                        gdextension.MethodForClass `hash:"1025054187"`
-	remove_gutter                                     gdextension.MethodForClass `hash:"1286410249"`
-	get_gutter_count                                  gdextension.MethodForClass `hash:"3905245786"`
-	set_gutter_name                                   gdextension.MethodForClass `hash:"501894301"`
-	get_gutter_name                                   gdextension.MethodForClass `hash:"844755477"`
-	set_gutter_type                                   gdextension.MethodForClass `hash:"1088959071"`
-	get_gutter_type                                   gdextension.MethodForClass `hash:"1159699127"`
-	set_gutter_width                                  gdextension.MethodForClass `hash:"3937882851"`
-	get_gutter_width                                  gdextension.MethodForClass `hash:"923996154"`
-	set_gutter_draw                                   gdextension.MethodForClass `hash:"300928843"`
-	is_gutter_drawn                                   gdextension.MethodForClass `hash:"1116898809"`
-	set_gutter_clickable                              gdextension.MethodForClass `hash:"300928843"`
-	is_gutter_clickable                               gdextension.MethodForClass `hash:"1116898809"`
-	set_gutter_overwritable                           gdextension.MethodForClass `hash:"300928843"`
-	is_gutter_overwritable                            gdextension.MethodForClass `hash:"1116898809"`
-	merge_gutters                                     gdextension.MethodForClass `hash:"3937882851"`
-	set_gutter_custom_draw                            gdextension.MethodForClass `hash:"957362965"`
-	get_total_gutter_width                            gdextension.MethodForClass `hash:"3905245786"`
-	set_line_gutter_metadata                          gdextension.MethodForClass `hash:"2060538656"`
-	get_line_gutter_metadata                          gdextension.MethodForClass `hash:"678354945"`
-	set_line_gutter_text                              gdextension.MethodForClass `hash:"2285447957"`
-	get_line_gutter_text                              gdextension.MethodForClass `hash:"1391810591"`
-	set_line_gutter_icon                              gdextension.MethodForClass `hash:"176101966"`
-	get_line_gutter_icon                              gdextension.MethodForClass `hash:"2584904275"`
-	set_line_gutter_item_color                        gdextension.MethodForClass `hash:"3733378741"`
-	get_line_gutter_item_color                        gdextension.MethodForClass `hash:"2165839948"`
-	set_line_gutter_clickable                         gdextension.MethodForClass `hash:"1383440665"`
-	is_line_gutter_clickable                          gdextension.MethodForClass `hash:"2522259332"`
-	set_line_background_color                         gdextension.MethodForClass `hash:"2878471219"`
-	get_line_background_color                         gdextension.MethodForClass `hash:"3457211756"`
-	set_syntax_highlighter                            gdextension.MethodForClass `hash:"2765644541"`
-	get_syntax_highlighter                            gdextension.MethodForClass `hash:"2721131626"`
-	set_highlight_current_line                        gdextension.MethodForClass `hash:"2586408642"`
-	is_highlight_current_line_enabled                 gdextension.MethodForClass `hash:"36873697"`
-	set_highlight_all_occurrences                     gdextension.MethodForClass `hash:"2586408642"`
-	is_highlight_all_occurrences_enabled              gdextension.MethodForClass `hash:"36873697"`
-	get_draw_control_chars                            gdextension.MethodForClass `hash:"36873697"`
-	set_draw_control_chars                            gdextension.MethodForClass `hash:"2586408642"`
-	set_draw_tabs                                     gdextension.MethodForClass `hash:"2586408642"`
-	is_drawing_tabs                                   gdextension.MethodForClass `hash:"36873697"`
-	set_draw_spaces                                   gdextension.MethodForClass `hash:"2586408642"`
-	is_drawing_spaces                                 gdextension.MethodForClass `hash:"36873697"`
-	get_menu                                          gdextension.MethodForClass `hash:"229722558"`
-	is_menu_visible                                   gdextension.MethodForClass `hash:"36873697"`
-	menu_option                                       gdextension.MethodForClass `hash:"1286410249"`
-	adjust_carets_after_edit                          gdextension.MethodForClass `hash:"1770277138"`
-	get_caret_index_edit_order                        gdextension.MethodForClass `hash:"969006518"`
-	get_selection_line                                gdextension.MethodForClass `hash:"1591665591"`
-	get_selection_column                              gdextension.MethodForClass `hash:"1591665591"`
+	has_ime_text                                      gdunsafe.Method `hash:"36873697"`
+	cancel_ime                                        gdunsafe.Method `hash:"3218959716"`
+	apply_ime                                         gdunsafe.Method `hash:"3218959716"`
+	set_editable                                      gdunsafe.Method `hash:"2586408642"`
+	is_editable                                       gdunsafe.Method `hash:"36873697"`
+	set_text_direction                                gdunsafe.Method `hash:"119160795"`
+	get_text_direction                                gdunsafe.Method `hash:"797257663"`
+	set_language                                      gdunsafe.Method `hash:"83702148"`
+	get_language                                      gdunsafe.Method `hash:"201670096"`
+	set_structured_text_bidi_override                 gdunsafe.Method `hash:"55961453"`
+	get_structured_text_bidi_override                 gdunsafe.Method `hash:"3385126229"`
+	set_structured_text_bidi_override_options         gdunsafe.Method `hash:"381264803"`
+	get_structured_text_bidi_override_options         gdunsafe.Method `hash:"3995934104"`
+	set_tab_size                                      gdunsafe.Method `hash:"1286410249"`
+	get_tab_size                                      gdunsafe.Method `hash:"3905245786"`
+	set_indent_wrapped_lines                          gdunsafe.Method `hash:"2586408642"`
+	is_indent_wrapped_lines                           gdunsafe.Method `hash:"36873697"`
+	set_tab_input_mode                                gdunsafe.Method `hash:"2586408642"`
+	get_tab_input_mode                                gdunsafe.Method `hash:"36873697"`
+	set_overtype_mode_enabled                         gdunsafe.Method `hash:"2586408642"`
+	is_overtype_mode_enabled                          gdunsafe.Method `hash:"36873697"`
+	set_context_menu_enabled                          gdunsafe.Method `hash:"2586408642"`
+	is_context_menu_enabled                           gdunsafe.Method `hash:"36873697"`
+	set_emoji_menu_enabled                            gdunsafe.Method `hash:"2586408642"`
+	is_emoji_menu_enabled                             gdunsafe.Method `hash:"36873697"`
+	set_backspace_deletes_composite_character_enabled gdunsafe.Method `hash:"2586408642"`
+	is_backspace_deletes_composite_character_enabled  gdunsafe.Method `hash:"36873697"`
+	set_shortcut_keys_enabled                         gdunsafe.Method `hash:"2586408642"`
+	is_shortcut_keys_enabled                          gdunsafe.Method `hash:"36873697"`
+	set_virtual_keyboard_enabled                      gdunsafe.Method `hash:"2586408642"`
+	is_virtual_keyboard_enabled                       gdunsafe.Method `hash:"36873697"`
+	set_virtual_keyboard_show_on_focus                gdunsafe.Method `hash:"2586408642"`
+	get_virtual_keyboard_show_on_focus                gdunsafe.Method `hash:"36873697"`
+	set_middle_mouse_paste_enabled                    gdunsafe.Method `hash:"2586408642"`
+	is_middle_mouse_paste_enabled                     gdunsafe.Method `hash:"36873697"`
+	set_empty_selection_clipboard_enabled             gdunsafe.Method `hash:"2586408642"`
+	is_empty_selection_clipboard_enabled              gdunsafe.Method `hash:"36873697"`
+	clear                                             gdunsafe.Method `hash:"3218959716"`
+	set_text                                          gdunsafe.Method `hash:"83702148"`
+	get_text                                          gdunsafe.Method `hash:"201670096"`
+	get_line_count                                    gdunsafe.Method `hash:"3905245786"`
+	set_placeholder                                   gdunsafe.Method `hash:"83702148"`
+	get_placeholder                                   gdunsafe.Method `hash:"201670096"`
+	set_line                                          gdunsafe.Method `hash:"501894301"`
+	get_line                                          gdunsafe.Method `hash:"844755477"`
+	get_line_with_ime                                 gdunsafe.Method `hash:"844755477"`
+	get_line_width                                    gdunsafe.Method `hash:"688195400"`
+	get_line_height                                   gdunsafe.Method `hash:"3905245786"`
+	get_indent_level                                  gdunsafe.Method `hash:"923996154"`
+	get_first_non_whitespace_column                   gdunsafe.Method `hash:"923996154"`
+	swap_lines                                        gdunsafe.Method `hash:"3937882851"`
+	insert_line_at                                    gdunsafe.Method `hash:"501894301"`
+	remove_line_at                                    gdunsafe.Method `hash:"972357352"`
+	insert_text_at_caret                              gdunsafe.Method `hash:"2697778442"`
+	insert_text                                       gdunsafe.Method `hash:"1881564334"`
+	remove_text                                       gdunsafe.Method `hash:"4275841770"`
+	get_last_unhidden_line                            gdunsafe.Method `hash:"3905245786"`
+	get_next_visible_line_offset_from                 gdunsafe.Method `hash:"3175239445"`
+	get_next_visible_line_index_offset_from           gdunsafe.Method `hash:"3386475622"`
+	backspace                                         gdunsafe.Method `hash:"1025054187"`
+	cut                                               gdunsafe.Method `hash:"1025054187"`
+	copy                                              gdunsafe.Method `hash:"1025054187"`
+	paste                                             gdunsafe.Method `hash:"1025054187"`
+	paste_primary_clipboard                           gdunsafe.Method `hash:"1025054187"`
+	start_action                                      gdunsafe.Method `hash:"2834827583"`
+	end_action                                        gdunsafe.Method `hash:"3218959716"`
+	begin_complex_operation                           gdunsafe.Method `hash:"3218959716"`
+	end_complex_operation                             gdunsafe.Method `hash:"3218959716"`
+	has_undo                                          gdunsafe.Method `hash:"36873697"`
+	has_redo                                          gdunsafe.Method `hash:"36873697"`
+	undo                                              gdunsafe.Method `hash:"3218959716"`
+	redo                                              gdunsafe.Method `hash:"3218959716"`
+	clear_undo_history                                gdunsafe.Method `hash:"3218959716"`
+	tag_saved_version                                 gdunsafe.Method `hash:"3218959716"`
+	get_version                                       gdunsafe.Method `hash:"3905245786"`
+	get_saved_version                                 gdunsafe.Method `hash:"3905245786"`
+	set_search_text                                   gdunsafe.Method `hash:"83702148"`
+	set_search_flags                                  gdunsafe.Method `hash:"1286410249"`
+	search                                            gdunsafe.Method `hash:"1203739136"`
+	set_tooltip_request_func                          gdunsafe.Method `hash:"1611583062"`
+	get_local_mouse_pos                               gdunsafe.Method `hash:"3341600327"`
+	get_word_at_pos                                   gdunsafe.Method `hash:"3674420000"`
+	get_line_column_at_pos                            gdunsafe.Method `hash:"3472935744"`
+	get_pos_at_line_column                            gdunsafe.Method `hash:"410388347"`
+	get_rect_at_line_column                           gdunsafe.Method `hash:"3256618057"`
+	get_minimap_line_at_pos                           gdunsafe.Method `hash:"2485466453"`
+	is_dragging_cursor                                gdunsafe.Method `hash:"36873697"`
+	is_mouse_over_selection                           gdunsafe.Method `hash:"1840282309"`
+	set_caret_type                                    gdunsafe.Method `hash:"1211596914"`
+	get_caret_type                                    gdunsafe.Method `hash:"2830252959"`
+	set_caret_blink_enabled                           gdunsafe.Method `hash:"2586408642"`
+	is_caret_blink_enabled                            gdunsafe.Method `hash:"36873697"`
+	set_caret_blink_interval                          gdunsafe.Method `hash:"373806689"`
+	get_caret_blink_interval                          gdunsafe.Method `hash:"1740695150"`
+	set_draw_caret_when_editable_disabled             gdunsafe.Method `hash:"2586408642"`
+	is_drawing_caret_when_editable_disabled           gdunsafe.Method `hash:"36873697"`
+	set_move_caret_on_right_click_enabled             gdunsafe.Method `hash:"2586408642"`
+	is_move_caret_on_right_click_enabled              gdunsafe.Method `hash:"36873697"`
+	set_caret_mid_grapheme_enabled                    gdunsafe.Method `hash:"2586408642"`
+	is_caret_mid_grapheme_enabled                     gdunsafe.Method `hash:"36873697"`
+	set_multiple_carets_enabled                       gdunsafe.Method `hash:"2586408642"`
+	is_multiple_carets_enabled                        gdunsafe.Method `hash:"36873697"`
+	add_caret                                         gdunsafe.Method `hash:"50157827"`
+	remove_caret                                      gdunsafe.Method `hash:"1286410249"`
+	remove_secondary_carets                           gdunsafe.Method `hash:"3218959716"`
+	get_caret_count                                   gdunsafe.Method `hash:"3905245786"`
+	add_caret_at_carets                               gdunsafe.Method `hash:"2586408642"`
+	get_sorted_carets                                 gdunsafe.Method `hash:"2131714034"`
+	collapse_carets                                   gdunsafe.Method `hash:"228654177"`
+	merge_overlapping_carets                          gdunsafe.Method `hash:"3218959716"`
+	begin_multicaret_edit                             gdunsafe.Method `hash:"3218959716"`
+	end_multicaret_edit                               gdunsafe.Method `hash:"3218959716"`
+	is_in_mulitcaret_edit                             gdunsafe.Method `hash:"36873697"`
+	multicaret_edit_ignore_caret                      gdunsafe.Method `hash:"1116898809"`
+	is_caret_visible                                  gdunsafe.Method `hash:"1051549951"`
+	get_caret_draw_pos                                gdunsafe.Method `hash:"478253731"`
+	set_caret_line                                    gdunsafe.Method `hash:"1302582944"`
+	get_caret_line                                    gdunsafe.Method `hash:"1591665591"`
+	set_caret_column                                  gdunsafe.Method `hash:"3796796178"`
+	get_caret_column                                  gdunsafe.Method `hash:"1591665591"`
+	get_next_composite_character_column               gdunsafe.Method `hash:"3175239445"`
+	get_previous_composite_character_column           gdunsafe.Method `hash:"3175239445"`
+	get_caret_wrap_index                              gdunsafe.Method `hash:"1591665591"`
+	get_word_under_caret                              gdunsafe.Method `hash:"3929349208"`
+	set_use_default_word_separators                   gdunsafe.Method `hash:"2586408642"`
+	is_default_word_separators_enabled                gdunsafe.Method `hash:"36873697"`
+	set_use_custom_word_separators                    gdunsafe.Method `hash:"2586408642"`
+	is_custom_word_separators_enabled                 gdunsafe.Method `hash:"36873697"`
+	set_custom_word_separators                        gdunsafe.Method `hash:"83702148"`
+	get_custom_word_separators                        gdunsafe.Method `hash:"201670096"`
+	set_selecting_enabled                             gdunsafe.Method `hash:"2586408642"`
+	is_selecting_enabled                              gdunsafe.Method `hash:"36873697"`
+	set_deselect_on_focus_loss_enabled                gdunsafe.Method `hash:"2586408642"`
+	is_deselect_on_focus_loss_enabled                 gdunsafe.Method `hash:"36873697"`
+	set_drag_and_drop_selection_enabled               gdunsafe.Method `hash:"2586408642"`
+	is_drag_and_drop_selection_enabled                gdunsafe.Method `hash:"36873697"`
+	set_selection_mode                                gdunsafe.Method `hash:"1658801786"`
+	get_selection_mode                                gdunsafe.Method `hash:"3750106938"`
+	select_all                                        gdunsafe.Method `hash:"3218959716"`
+	select_word_under_caret                           gdunsafe.Method `hash:"1025054187"`
+	add_selection_for_next_occurrence                 gdunsafe.Method `hash:"3218959716"`
+	skip_selection_for_next_occurrence                gdunsafe.Method `hash:"3218959716"`
+	select_                                           gdunsafe.Method `hash:"2560984452"`
+	has_selection                                     gdunsafe.Method `hash:"2824505868"`
+	get_selected_text                                 gdunsafe.Method `hash:"2309358862"`
+	get_selection_at_line_column                      gdunsafe.Method `hash:"1810224333"`
+	get_line_ranges_from_carets                       gdunsafe.Method `hash:"2393089247"`
+	get_selection_origin_line                         gdunsafe.Method `hash:"1591665591"`
+	get_selection_origin_column                       gdunsafe.Method `hash:"1591665591"`
+	set_selection_origin_line                         gdunsafe.Method `hash:"195434140"`
+	set_selection_origin_column                       gdunsafe.Method `hash:"2230941749"`
+	get_selection_from_line                           gdunsafe.Method `hash:"1591665591"`
+	get_selection_from_column                         gdunsafe.Method `hash:"1591665591"`
+	get_selection_to_line                             gdunsafe.Method `hash:"1591665591"`
+	get_selection_to_column                           gdunsafe.Method `hash:"1591665591"`
+	is_caret_after_selection_origin                   gdunsafe.Method `hash:"1051549951"`
+	deselect                                          gdunsafe.Method `hash:"1025054187"`
+	delete_selection                                  gdunsafe.Method `hash:"1025054187"`
+	set_line_wrapping_mode                            gdunsafe.Method `hash:"2525115309"`
+	get_line_wrapping_mode                            gdunsafe.Method `hash:"3562716114"`
+	set_autowrap_mode                                 gdunsafe.Method `hash:"3289138044"`
+	get_autowrap_mode                                 gdunsafe.Method `hash:"1549071663"`
+	is_line_wrapped                                   gdunsafe.Method `hash:"1116898809"`
+	get_line_wrap_count                               gdunsafe.Method `hash:"923996154"`
+	get_line_wrap_index_at_column                     gdunsafe.Method `hash:"3175239445"`
+	get_line_wrapped_text                             gdunsafe.Method `hash:"647634434"`
+	set_smooth_scroll_enabled                         gdunsafe.Method `hash:"2586408642"`
+	is_smooth_scroll_enabled                          gdunsafe.Method `hash:"36873697"`
+	get_v_scroll_bar                                  gdunsafe.Method `hash:"3226026593"`
+	get_h_scroll_bar                                  gdunsafe.Method `hash:"3774687988"`
+	set_v_scroll                                      gdunsafe.Method `hash:"373806689"`
+	get_v_scroll                                      gdunsafe.Method `hash:"1740695150"`
+	set_h_scroll                                      gdunsafe.Method `hash:"1286410249"`
+	get_h_scroll                                      gdunsafe.Method `hash:"3905245786"`
+	set_scroll_past_end_of_file_enabled               gdunsafe.Method `hash:"2586408642"`
+	is_scroll_past_end_of_file_enabled                gdunsafe.Method `hash:"36873697"`
+	set_v_scroll_speed                                gdunsafe.Method `hash:"373806689"`
+	get_v_scroll_speed                                gdunsafe.Method `hash:"1740695150"`
+	set_fit_content_height_enabled                    gdunsafe.Method `hash:"2586408642"`
+	is_fit_content_height_enabled                     gdunsafe.Method `hash:"36873697"`
+	set_fit_content_width_enabled                     gdunsafe.Method `hash:"2586408642"`
+	is_fit_content_width_enabled                      gdunsafe.Method `hash:"36873697"`
+	get_scroll_pos_for_line                           gdunsafe.Method `hash:"3929084198"`
+	set_line_as_first_visible                         gdunsafe.Method `hash:"2230941749"`
+	get_first_visible_line                            gdunsafe.Method `hash:"3905245786"`
+	is_line_in_viewport                               gdunsafe.Method `hash:"1116898809"`
+	set_line_as_center_visible                        gdunsafe.Method `hash:"2230941749"`
+	set_line_as_last_visible                          gdunsafe.Method `hash:"2230941749"`
+	get_last_full_visible_line                        gdunsafe.Method `hash:"3905245786"`
+	get_last_full_visible_line_wrap_index             gdunsafe.Method `hash:"3905245786"`
+	get_visible_line_count                            gdunsafe.Method `hash:"3905245786"`
+	get_visible_line_count_in_range                   gdunsafe.Method `hash:"3175239445"`
+	get_total_visible_line_count                      gdunsafe.Method `hash:"3905245786"`
+	adjust_viewport_to_caret                          gdunsafe.Method `hash:"1995695955"`
+	center_viewport_to_caret                          gdunsafe.Method `hash:"1995695955"`
+	set_draw_minimap                                  gdunsafe.Method `hash:"2586408642"`
+	is_drawing_minimap                                gdunsafe.Method `hash:"36873697"`
+	set_minimap_width                                 gdunsafe.Method `hash:"1286410249"`
+	get_minimap_width                                 gdunsafe.Method `hash:"3905245786"`
+	get_minimap_visible_lines                         gdunsafe.Method `hash:"3905245786"`
+	add_gutter                                        gdunsafe.Method `hash:"1025054187"`
+	remove_gutter                                     gdunsafe.Method `hash:"1286410249"`
+	get_gutter_count                                  gdunsafe.Method `hash:"3905245786"`
+	set_gutter_name                                   gdunsafe.Method `hash:"501894301"`
+	get_gutter_name                                   gdunsafe.Method `hash:"844755477"`
+	set_gutter_type                                   gdunsafe.Method `hash:"1088959071"`
+	get_gutter_type                                   gdunsafe.Method `hash:"1159699127"`
+	set_gutter_width                                  gdunsafe.Method `hash:"3937882851"`
+	get_gutter_width                                  gdunsafe.Method `hash:"923996154"`
+	set_gutter_draw                                   gdunsafe.Method `hash:"300928843"`
+	is_gutter_drawn                                   gdunsafe.Method `hash:"1116898809"`
+	set_gutter_clickable                              gdunsafe.Method `hash:"300928843"`
+	is_gutter_clickable                               gdunsafe.Method `hash:"1116898809"`
+	set_gutter_overwritable                           gdunsafe.Method `hash:"300928843"`
+	is_gutter_overwritable                            gdunsafe.Method `hash:"1116898809"`
+	merge_gutters                                     gdunsafe.Method `hash:"3937882851"`
+	set_gutter_custom_draw                            gdunsafe.Method `hash:"957362965"`
+	get_total_gutter_width                            gdunsafe.Method `hash:"3905245786"`
+	set_line_gutter_metadata                          gdunsafe.Method `hash:"2060538656"`
+	get_line_gutter_metadata                          gdunsafe.Method `hash:"678354945"`
+	set_line_gutter_text                              gdunsafe.Method `hash:"2285447957"`
+	get_line_gutter_text                              gdunsafe.Method `hash:"1391810591"`
+	set_line_gutter_icon                              gdunsafe.Method `hash:"176101966"`
+	get_line_gutter_icon                              gdunsafe.Method `hash:"2584904275"`
+	set_line_gutter_item_color                        gdunsafe.Method `hash:"3733378741"`
+	get_line_gutter_item_color                        gdunsafe.Method `hash:"2165839948"`
+	set_line_gutter_clickable                         gdunsafe.Method `hash:"1383440665"`
+	is_line_gutter_clickable                          gdunsafe.Method `hash:"2522259332"`
+	set_line_background_color                         gdunsafe.Method `hash:"2878471219"`
+	get_line_background_color                         gdunsafe.Method `hash:"3457211756"`
+	set_syntax_highlighter                            gdunsafe.Method `hash:"2765644541"`
+	get_syntax_highlighter                            gdunsafe.Method `hash:"2721131626"`
+	set_highlight_current_line                        gdunsafe.Method `hash:"2586408642"`
+	is_highlight_current_line_enabled                 gdunsafe.Method `hash:"36873697"`
+	set_highlight_all_occurrences                     gdunsafe.Method `hash:"2586408642"`
+	is_highlight_all_occurrences_enabled              gdunsafe.Method `hash:"36873697"`
+	get_draw_control_chars                            gdunsafe.Method `hash:"36873697"`
+	set_draw_control_chars                            gdunsafe.Method `hash:"2586408642"`
+	set_draw_tabs                                     gdunsafe.Method `hash:"2586408642"`
+	is_drawing_tabs                                   gdunsafe.Method `hash:"36873697"`
+	set_draw_spaces                                   gdunsafe.Method `hash:"2586408642"`
+	is_drawing_spaces                                 gdunsafe.Method `hash:"36873697"`
+	get_menu                                          gdunsafe.Method `hash:"229722558"`
+	is_menu_visible                                   gdunsafe.Method `hash:"36873697"`
+	menu_option                                       gdunsafe.Method `hash:"1286410249"`
+	adjust_carets_after_edit                          gdunsafe.Method `hash:"1770277138"`
+	get_caret_index_edit_order                        gdunsafe.Method `hash:"969006518"`
+	get_selection_line                                gdunsafe.Method `hash:"1591665591"`
+	get_selection_column                              gdunsafe.Method `hash:"1591665591"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("TextEdit")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("TextEdit")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -443,7 +446,7 @@ func (self implementation) PastePrimaryClipboard(caret_index int) {
 Override this method to define what happens when the user types in the provided key 'unicode_char'.
 */
 func (Instance) _handle_unicode_input(impl func(ptr gdclass.Receiver, unicode_char int, caret_index int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var unicode_char = gd.UnsafeGet[int64](p_args, 0)
 		var caret_index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -455,7 +458,7 @@ func (Instance) _handle_unicode_input(impl func(ptr gdclass.Receiver, unicode_ch
 Override this method to define what happens when the user presses the backspace key.
 */
 func (Instance) _backspace(impl func(ptr gdclass.Receiver, caret_index int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var caret_index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, int(caret_index))
@@ -466,7 +469,7 @@ func (Instance) _backspace(impl func(ptr gdclass.Receiver, caret_index int)) (cb
 Override this method to define what happens when the user performs a cut operation.
 */
 func (Instance) _cut(impl func(ptr gdclass.Receiver, caret_index int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var caret_index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, int(caret_index))
@@ -477,7 +480,7 @@ func (Instance) _cut(impl func(ptr gdclass.Receiver, caret_index int)) (cb gd.Ex
 Override this method to define what happens when the user performs a copy operation.
 */
 func (Instance) _copy(impl func(ptr gdclass.Receiver, caret_index int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var caret_index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, int(caret_index))
@@ -488,7 +491,7 @@ func (Instance) _copy(impl func(ptr gdclass.Receiver, caret_index int)) (cb gd.E
 Override this method to define what happens when the user performs a paste operation.
 */
 func (Instance) _paste(impl func(ptr gdclass.Receiver, caret_index int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var caret_index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, int(caret_index))
@@ -501,7 +504,7 @@ Override this method to define what happens when the user performs a paste opera
 Note: This method is only implemented on Linux.
 */
 func (Instance) _paste_primary_clipboard(impl func(ptr gdclass.Receiver, caret_index int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var caret_index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, int(caret_index))
@@ -2335,14 +2338,14 @@ type class [1]gdclass.TextEdit
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewTextEdit(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewTextEdit(obj[0])
 		return true
 	}
@@ -2358,15 +2361,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetTextEdit(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.TextEdit{gdclass.NewTextEdit(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.TextEdit{gdclass.NewTextEdit(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -3010,7 +3013,7 @@ func (self Instance) SetStructuredTextBidiOverrideOptions(value []any) Instance 
 	return self
 }
 func (class) _handle_unicode_input(impl func(ptr gdclass.Receiver, unicode_char int64, caret_index int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var unicode_char = gd.UnsafeGet[int64](p_args, 0)
 		var caret_index = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -3018,35 +3021,35 @@ func (class) _handle_unicode_input(impl func(ptr gdclass.Receiver, unicode_char 
 	}
 }
 func (class) _backspace(impl func(ptr gdclass.Receiver, caret_index int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var caret_index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, caret_index)
 	}
 }
 func (class) _cut(impl func(ptr gdclass.Receiver, caret_index int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var caret_index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, caret_index)
 	}
 }
 func (class) _copy(impl func(ptr gdclass.Receiver, caret_index int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var caret_index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, caret_index)
 	}
 }
 func (class) _paste(impl func(ptr gdclass.Receiver, caret_index int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var caret_index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, caret_index)
 	}
 }
 func (class) _paste_primary_clipboard(impl func(ptr gdclass.Receiver, caret_index int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var caret_index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, caret_index)
@@ -3054,1442 +3057,1687 @@ func (class) _paste_primary_clipboard(impl func(ptr gdclass.Receiver, caret_inde
 }
 
 func (self class) HasImeText() bool { //gd:TextEdit.has_ime_text
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_ime_text, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_ime_text, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) CancelIme() { //gd:TextEdit.cancel_ime
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.cancel_ime, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.cancel_ime, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ApplyIme() { //gd:TextEdit.apply_ime
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.apply_ime, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.apply_ime, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetEditable(enabled bool) { //gd:TextEdit.set_editable
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_editable, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_editable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEditable() bool { //gd:TextEdit.is_editable
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_editable, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_editable, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTextDirection(direction Control.TextDirection) { //gd:TextEdit.set_text_direction
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_text_direction, 0|(gdextension.SizeInt<<4), &struct{ direction Control.TextDirection }{direction})
+	r_args := struct{ direction Control.TextDirection }{direction}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_text_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextDirection() Control.TextDirection { //gd:TextEdit.get_text_direction
-	var r_ret = jumponly.Call[Control.TextDirection](gd.ObjectChecked(self.AsObject()), methods.get_text_direction, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Control.TextDirection](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_text_direction, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLanguage(language String.Readable) { //gd:TextEdit.set_language
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_language, 0|(gdextension.SizeString<<4), &struct{ language gdextension.String }{pointers.Get(gd.InternalString(language))})
+	r_args := struct{ language gdunsafe.String }{pointers.Get(gd.InternalString(language))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_language, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(language)
 }
 func (self class) GetLanguage() String.Readable { //gd:TextEdit.get_language
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_language, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_language, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetStructuredTextBidiOverride(parser TextServer.StructuredTextParser) { //gd:TextEdit.set_structured_text_bidi_override
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_structured_text_bidi_override, 0|(gdextension.SizeInt<<4), &struct {
+	r_args := struct {
 		parser TextServer.StructuredTextParser
-	}{parser})
+	}{parser}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_structured_text_bidi_override, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStructuredTextBidiOverride() TextServer.StructuredTextParser { //gd:TextEdit.get_structured_text_bidi_override
-	var r_ret = jumponly.Call[TextServer.StructuredTextParser](gd.ObjectChecked(self.AsObject()), methods.get_structured_text_bidi_override, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[TextServer.StructuredTextParser](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_structured_text_bidi_override, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetStructuredTextBidiOverrideOptions(args Array.Any) { //gd:TextEdit.set_structured_text_bidi_override_options
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_structured_text_bidi_override_options, 0|(gdextension.SizeArray<<4), &struct{ args gdextension.Array }{pointers.Get(gd.InternalArray(args))})
+	r_args := struct{ args gdunsafe.Array }{pointers.Get(gd.InternalArray(args))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_structured_text_bidi_override_options, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(args)
 }
 func (self class) GetStructuredTextBidiOverrideOptions() Array.Any { //gd:TextEdit.get_structured_text_bidi_override_options
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_structured_text_bidi_override_options, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_structured_text_bidi_override_options, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetTabSize(size int64) { //gd:TextEdit.set_tab_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tab_size, 0|(gdextension.SizeInt<<4), &struct{ size int64 }{size})
+	r_args := struct{ size int64 }{size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tab_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTabSize() int64 { //gd:TextEdit.get_tab_size
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_tab_size, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_tab_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetIndentWrappedLines(enabled bool) { //gd:TextEdit.set_indent_wrapped_lines
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_indent_wrapped_lines, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_indent_wrapped_lines, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsIndentWrappedLines() bool { //gd:TextEdit.is_indent_wrapped_lines
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_indent_wrapped_lines, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_indent_wrapped_lines, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTabInputMode(enabled bool) { //gd:TextEdit.set_tab_input_mode
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tab_input_mode, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tab_input_mode, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTabInputMode() bool { //gd:TextEdit.get_tab_input_mode
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_tab_input_mode, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_tab_input_mode, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOvertypeModeEnabled(enabled bool) { //gd:TextEdit.set_overtype_mode_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_overtype_mode_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_overtype_mode_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsOvertypeModeEnabled() bool { //gd:TextEdit.is_overtype_mode_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_overtype_mode_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_overtype_mode_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetContextMenuEnabled(enabled bool) { //gd:TextEdit.set_context_menu_enabled
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_context_menu_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_context_menu_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsContextMenuEnabled() bool { //gd:TextEdit.is_context_menu_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_context_menu_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_context_menu_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEmojiMenuEnabled(enable bool) { //gd:TextEdit.set_emoji_menu_enabled
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_emoji_menu_enabled, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_emoji_menu_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEmojiMenuEnabled() bool { //gd:TextEdit.is_emoji_menu_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_emoji_menu_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_emoji_menu_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBackspaceDeletesCompositeCharacterEnabled(enable bool) { //gd:TextEdit.set_backspace_deletes_composite_character_enabled
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_backspace_deletes_composite_character_enabled, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_backspace_deletes_composite_character_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsBackspaceDeletesCompositeCharacterEnabled() bool { //gd:TextEdit.is_backspace_deletes_composite_character_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_backspace_deletes_composite_character_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_backspace_deletes_composite_character_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetShortcutKeysEnabled(enabled bool) { //gd:TextEdit.set_shortcut_keys_enabled
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_shortcut_keys_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_shortcut_keys_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsShortcutKeysEnabled() bool { //gd:TextEdit.is_shortcut_keys_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_shortcut_keys_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_shortcut_keys_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVirtualKeyboardEnabled(enabled bool) { //gd:TextEdit.set_virtual_keyboard_enabled
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_virtual_keyboard_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_virtual_keyboard_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsVirtualKeyboardEnabled() bool { //gd:TextEdit.is_virtual_keyboard_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_virtual_keyboard_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_virtual_keyboard_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVirtualKeyboardShowOnFocus(show_on_focus bool) { //gd:TextEdit.set_virtual_keyboard_show_on_focus
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_virtual_keyboard_show_on_focus, 0|(gdextension.SizeBool<<4), &struct{ show_on_focus bool }{show_on_focus})
+	r_args := struct{ show_on_focus bool }{show_on_focus}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_virtual_keyboard_show_on_focus, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVirtualKeyboardShowOnFocus() bool { //gd:TextEdit.get_virtual_keyboard_show_on_focus
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_virtual_keyboard_show_on_focus, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_virtual_keyboard_show_on_focus, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMiddleMousePasteEnabled(enabled bool) { //gd:TextEdit.set_middle_mouse_paste_enabled
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_middle_mouse_paste_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_middle_mouse_paste_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsMiddleMousePasteEnabled() bool { //gd:TextEdit.is_middle_mouse_paste_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_middle_mouse_paste_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_middle_mouse_paste_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEmptySelectionClipboardEnabled(enabled bool) { //gd:TextEdit.set_empty_selection_clipboard_enabled
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_empty_selection_clipboard_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_empty_selection_clipboard_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEmptySelectionClipboardEnabled() bool { //gd:TextEdit.is_empty_selection_clipboard_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_empty_selection_clipboard_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_empty_selection_clipboard_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Clear() { //gd:TextEdit.clear
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetText(text String.Readable) { //gd:TextEdit.set_text
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_text, 0|(gdextension.SizeString<<4), &struct{ text gdextension.String }{pointers.Get(gd.InternalString(text))})
+	r_args := struct{ text gdunsafe.String }{pointers.Get(gd.InternalString(text))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_text, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(text)
 }
 func (self class) GetText() String.Readable { //gd:TextEdit.get_text
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_text, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_text, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetLineCount() int64 { //gd:TextEdit.get_line_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_line_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_line_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPlaceholder(text String.Readable) { //gd:TextEdit.set_placeholder
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_placeholder, 0|(gdextension.SizeString<<4), &struct{ text gdextension.String }{pointers.Get(gd.InternalString(text))})
+	r_args := struct{ text gdunsafe.String }{pointers.Get(gd.InternalString(text))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_placeholder, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(text)
 }
 func (self class) GetPlaceholder() String.Readable { //gd:TextEdit.get_placeholder
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_placeholder, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_placeholder, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetLine(line int64, new_text String.Readable) { //gd:TextEdit.set_line
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_line, 0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		line     int64
-		new_text gdextension.String
-	}{line, pointers.Get(gd.InternalString(new_text))})
+		new_text gdunsafe.String
+	}{line, pointers.Get(gd.InternalString(new_text))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_line, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(new_text)
 }
 func (self class) GetLine(line int64) String.Readable { //gd:TextEdit.get_line
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_line, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ line int64 }{line})
+	r_args := struct{ line int64 }{line}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_line, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetLineWithIme(line int64) String.Readable { //gd:TextEdit.get_line_with_ime
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_line_with_ime, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ line int64 }{line})
+	r_args := struct{ line int64 }{line}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_line_with_ime, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetLineWidth(line int64, wrap_index int64) int64 { //gd:TextEdit.get_line_width
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_line_width, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		line       int64
 		wrap_index int64
-	}{line, wrap_index})
+	}{line, wrap_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_line_width, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLineHeight() int64 { //gd:TextEdit.get_line_height
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_line_height, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_line_height, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetIndentLevel(line int64) int64 { //gd:TextEdit.get_indent_level
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_indent_level, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ line int64 }{line})
+	r_args := struct{ line int64 }{line}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_indent_level, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetFirstNonWhitespaceColumn(line int64) int64 { //gd:TextEdit.get_first_non_whitespace_column
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_first_non_whitespace_column, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ line int64 }{line})
+	r_args := struct{ line int64 }{line}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_first_non_whitespace_column, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SwapLines(from_line int64, to_line int64) { //gd:TextEdit.swap_lines
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.swap_lines, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		from_line int64
 		to_line   int64
-	}{from_line, to_line})
+	}{from_line, to_line}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.swap_lines, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) InsertLineAt(line int64, text String.Readable) { //gd:TextEdit.insert_line_at
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.insert_line_at, 0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		line int64
-		text gdextension.String
-	}{line, pointers.Get(gd.InternalString(text))})
+		text gdunsafe.String
+	}{line, pointers.Get(gd.InternalString(text))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.insert_line_at, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(text)
 }
 func (self class) RemoveLineAt(line int64, move_carets_down bool) { //gd:TextEdit.remove_line_at
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_line_at, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		line             int64
 		move_carets_down bool
-	}{line, move_carets_down})
+	}{line, move_carets_down}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_line_at, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) InsertTextAtCaret(text String.Readable, caret_index int64) { //gd:TextEdit.insert_text_at_caret
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.insert_text_at_caret, 0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8), &struct {
-		text        gdextension.String
+	r_args := struct {
+		text        gdunsafe.String
 		caret_index int64
-	}{pointers.Get(gd.InternalString(text)), caret_index})
+	}{pointers.Get(gd.InternalString(text)), caret_index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.insert_text_at_caret, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(text)
 }
 func (self class) InsertText(text String.Readable, line int64, column int64, before_selection_begin bool, before_selection_end bool) { //gd:TextEdit.insert_text
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.insert_text, 0|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeBool<<20), &struct {
-		text                   gdextension.String
+	r_args := struct {
+		text                   gdunsafe.String
 		line                   int64
 		column                 int64
 		before_selection_begin bool
 		before_selection_end   bool
-	}{pointers.Get(gd.InternalString(text)), line, column, before_selection_begin, before_selection_end})
+	}{pointers.Get(gd.InternalString(text)), line, column, before_selection_begin, before_selection_end}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.insert_text, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeBool<<16)|(gdunsafe.ShapeBool<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(text)
 }
 func (self class) RemoveText(from_line int64, from_column int64, to_line int64, to_column int64) { //gd:TextEdit.remove_text
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_text, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16), &struct {
+	r_args := struct {
 		from_line   int64
 		from_column int64
 		to_line     int64
 		to_column   int64
-	}{from_line, from_column, to_line, to_column})
+	}{from_line, from_column, to_line, to_column}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_text, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLastUnhiddenLine() int64 { //gd:TextEdit.get_last_unhidden_line
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_last_unhidden_line, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_last_unhidden_line, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetNextVisibleLineOffsetFrom(line int64, visible_amount int64) int64 { //gd:TextEdit.get_next_visible_line_offset_from
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_next_visible_line_offset_from, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		line           int64
 		visible_amount int64
-	}{line, visible_amount})
+	}{line, visible_amount}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_next_visible_line_offset_from, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetNextVisibleLineIndexOffsetFrom(line int64, wrap_index int64, visible_amount int64) Vector2i.XY { //gd:TextEdit.get_next_visible_line_index_offset_from
-	var r_ret = noescape.Call[Vector2i.XY](gd.ObjectChecked(self.AsObject()), methods.get_next_visible_line_index_offset_from, gdextension.SizeVector2i|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		line           int64
 		wrap_index     int64
 		visible_amount int64
-	}{line, wrap_index, visible_amount})
+	}{line, wrap_index, visible_amount}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2i.XY](methods.get_next_visible_line_index_offset_from, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Backspace(caret_index int64) { //gd:TextEdit.backspace
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.backspace, 0|(gdextension.SizeInt<<4), &struct{ caret_index int64 }{caret_index})
+	r_args := struct{ caret_index int64 }{caret_index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.backspace, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Cut(caret_index int64) { //gd:TextEdit.cut
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.cut, 0|(gdextension.SizeInt<<4), &struct{ caret_index int64 }{caret_index})
+	r_args := struct{ caret_index int64 }{caret_index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.cut, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Copy(caret_index int64) { //gd:TextEdit.copy
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.copy, 0|(gdextension.SizeInt<<4), &struct{ caret_index int64 }{caret_index})
+	r_args := struct{ caret_index int64 }{caret_index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.copy, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Paste(caret_index int64) { //gd:TextEdit.paste
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.paste, 0|(gdextension.SizeInt<<4), &struct{ caret_index int64 }{caret_index})
+	r_args := struct{ caret_index int64 }{caret_index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.paste, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) PastePrimaryClipboard(caret_index int64) { //gd:TextEdit.paste_primary_clipboard
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.paste_primary_clipboard, 0|(gdextension.SizeInt<<4), &struct{ caret_index int64 }{caret_index})
+	r_args := struct{ caret_index int64 }{caret_index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.paste_primary_clipboard, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) StartAction(action EditAction) { //gd:TextEdit.start_action
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.start_action, 0|(gdextension.SizeInt<<4), &struct{ action EditAction }{action})
+	r_args := struct{ action EditAction }{action}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.start_action, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) EndAction() { //gd:TextEdit.end_action
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.end_action, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.end_action, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) BeginComplexOperation() { //gd:TextEdit.begin_complex_operation
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.begin_complex_operation, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.begin_complex_operation, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) EndComplexOperation() { //gd:TextEdit.end_complex_operation
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.end_complex_operation, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.end_complex_operation, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HasUndo() bool { //gd:TextEdit.has_undo
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_undo, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_undo, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) HasRedo() bool { //gd:TextEdit.has_redo
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_redo, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_redo, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Undo() { //gd:TextEdit.undo
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.undo, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.undo, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Redo() { //gd:TextEdit.redo
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.redo, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.redo, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ClearUndoHistory() { //gd:TextEdit.clear_undo_history
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_undo_history, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_undo_history, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) TagSavedVersion() { //gd:TextEdit.tag_saved_version
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.tag_saved_version, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.tag_saved_version, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVersion() int64 { //gd:TextEdit.get_version
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_version, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_version, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSavedVersion() int64 { //gd:TextEdit.get_saved_version
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_saved_version, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_saved_version, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSearchText(search_text String.Readable) { //gd:TextEdit.set_search_text
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_search_text, 0|(gdextension.SizeString<<4), &struct{ search_text gdextension.String }{pointers.Get(gd.InternalString(search_text))})
+	r_args := struct{ search_text gdunsafe.String }{pointers.Get(gd.InternalString(search_text))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_search_text, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(search_text)
 }
 func (self class) SetSearchFlags(flags int64) { //gd:TextEdit.set_search_flags
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_search_flags, 0|(gdextension.SizeInt<<4), &struct{ flags int64 }{flags})
+	r_args := struct{ flags int64 }{flags}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_search_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Search(text String.Readable, flags int64, from_line int64, from_column int64) Vector2i.XY { //gd:TextEdit.search
-	var r_ret = noescape.Call[Vector2i.XY](gd.ObjectChecked(self.AsObject()), methods.search, gdextension.SizeVector2i|(gdextension.SizeString<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16), &struct {
-		text        gdextension.String
+	r_args := struct {
+		text        gdunsafe.String
 		flags       int64
 		from_line   int64
 		from_column int64
-	}{pointers.Get(gd.InternalString(text)), flags, from_line, from_column})
+	}{pointers.Get(gd.InternalString(text)), flags, from_line, from_column}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2i.XY](methods.search, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(text)
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTooltipRequestFunc(callback Callable.Function) { //gd:TextEdit.set_tooltip_request_func
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tooltip_request_func, 0|(gdextension.SizeCallable<<4), &struct{ callback gdextension.Callable }{pointers.Get(gd.InternalCallable(callback))})
+	r_args := struct{ callback gdunsafe.Callable }{pointers.Get(gd.InternalCallable(callback))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tooltip_request_func, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(callback)
 }
 func (self class) GetLocalMousePos() Vector2.XY { //gd:TextEdit.get_local_mouse_pos
-	var r_ret = noescape.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_local_mouse_pos, gdextension.SizeVector2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2.XY](methods.get_local_mouse_pos, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetWordAtPos(position Vector2.XY) String.Readable { //gd:TextEdit.get_word_at_pos
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_word_at_pos, gdextension.SizeString|(gdextension.SizeVector2<<4), &struct{ position Vector2.XY }{position})
+	r_args := struct{ position Vector2.XY }{position}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_word_at_pos, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetLineColumnAtPos(position Vector2i.XY, clamp_line bool, clamp_column bool) Vector2i.XY { //gd:TextEdit.get_line_column_at_pos
-	var r_ret = noescape.Call[Vector2i.XY](gd.ObjectChecked(self.AsObject()), methods.get_line_column_at_pos, gdextension.SizeVector2i|(gdextension.SizeVector2i<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		position     Vector2i.XY
 		clamp_line   bool
 		clamp_column bool
-	}{position, clamp_line, clamp_column})
+	}{position, clamp_line, clamp_column}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2i.XY](methods.get_line_column_at_pos, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPosAtLineColumn(line int64, column int64) Vector2i.XY { //gd:TextEdit.get_pos_at_line_column
-	var r_ret = noescape.Call[Vector2i.XY](gd.ObjectChecked(self.AsObject()), methods.get_pos_at_line_column, gdextension.SizeVector2i|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		line   int64
 		column int64
-	}{line, column})
+	}{line, column}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2i.XY](methods.get_pos_at_line_column, gdunsafe.Shape(gdunsafe.ShapeVector2i|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetRectAtLineColumn(line int64, column int64) Rect2i.PositionSize { //gd:TextEdit.get_rect_at_line_column
-	var r_ret = noescape.Call[Rect2i.PositionSize](gd.ObjectChecked(self.AsObject()), methods.get_rect_at_line_column, gdextension.SizeRect2i|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		line   int64
 		column int64
-	}{line, column})
+	}{line, column}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Rect2i.PositionSize](methods.get_rect_at_line_column, gdunsafe.Shape(gdunsafe.ShapeRect2i|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetMinimapLineAtPos(position Vector2i.XY) int64 { //gd:TextEdit.get_minimap_line_at_pos
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_minimap_line_at_pos, gdextension.SizeInt|(gdextension.SizeVector2i<<4), &struct{ position Vector2i.XY }{position})
+	r_args := struct{ position Vector2i.XY }{position}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_minimap_line_at_pos, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsDraggingCursor() bool { //gd:TextEdit.is_dragging_cursor
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_dragging_cursor, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_dragging_cursor, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsMouseOverSelection(edges bool, caret_index int64) bool { //gd:TextEdit.is_mouse_over_selection
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_mouse_over_selection, gdextension.SizeBool|(gdextension.SizeBool<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		edges       bool
 		caret_index int64
-	}{edges, caret_index})
+	}{edges, caret_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_mouse_over_selection, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeBool<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCaretType(atype CaretType) { //gd:TextEdit.set_caret_type
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_caret_type, 0|(gdextension.SizeInt<<4), &struct{ atype CaretType }{atype})
+	r_args := struct{ atype CaretType }{atype}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_caret_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCaretType() CaretType { //gd:TextEdit.get_caret_type
-	var r_ret = jumponly.Call[CaretType](gd.ObjectChecked(self.AsObject()), methods.get_caret_type, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[CaretType](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_caret_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCaretBlinkEnabled(enable bool) { //gd:TextEdit.set_caret_blink_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_caret_blink_enabled, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_caret_blink_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCaretBlinkEnabled() bool { //gd:TextEdit.is_caret_blink_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_caret_blink_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_caret_blink_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCaretBlinkInterval(interval float64) { //gd:TextEdit.set_caret_blink_interval
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_caret_blink_interval, 0|(gdextension.SizeFloat<<4), &struct{ interval float64 }{interval})
+	r_args := struct{ interval float64 }{interval}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_caret_blink_interval, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCaretBlinkInterval() float64 { //gd:TextEdit.get_caret_blink_interval
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_caret_blink_interval, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_caret_blink_interval, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDrawCaretWhenEditableDisabled(enable bool) { //gd:TextEdit.set_draw_caret_when_editable_disabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_draw_caret_when_editable_disabled, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_draw_caret_when_editable_disabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDrawingCaretWhenEditableDisabled() bool { //gd:TextEdit.is_drawing_caret_when_editable_disabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_drawing_caret_when_editable_disabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_drawing_caret_when_editable_disabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMoveCaretOnRightClickEnabled(enable bool) { //gd:TextEdit.set_move_caret_on_right_click_enabled
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_move_caret_on_right_click_enabled, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_move_caret_on_right_click_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsMoveCaretOnRightClickEnabled() bool { //gd:TextEdit.is_move_caret_on_right_click_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_move_caret_on_right_click_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_move_caret_on_right_click_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCaretMidGraphemeEnabled(enabled bool) { //gd:TextEdit.set_caret_mid_grapheme_enabled
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_caret_mid_grapheme_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_caret_mid_grapheme_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCaretMidGraphemeEnabled() bool { //gd:TextEdit.is_caret_mid_grapheme_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_caret_mid_grapheme_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_caret_mid_grapheme_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMultipleCaretsEnabled(enabled bool) { //gd:TextEdit.set_multiple_carets_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_multiple_carets_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_multiple_carets_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsMultipleCaretsEnabled() bool { //gd:TextEdit.is_multiple_carets_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_multiple_carets_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_multiple_carets_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AddCaret(line int64, column int64) int64 { //gd:TextEdit.add_caret
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.add_caret, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		line   int64
 		column int64
-	}{line, column})
+	}{line, column}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.add_caret, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) RemoveCaret(caret int64) { //gd:TextEdit.remove_caret
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_caret, 0|(gdextension.SizeInt<<4), &struct{ caret int64 }{caret})
+	r_args := struct{ caret int64 }{caret}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_caret, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveSecondaryCarets() { //gd:TextEdit.remove_secondary_carets
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_secondary_carets, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_secondary_carets, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCaretCount() int64 { //gd:TextEdit.get_caret_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_caret_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_caret_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AddCaretAtCarets(below bool) { //gd:TextEdit.add_caret_at_carets
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_caret_at_carets, 0|(gdextension.SizeBool<<4), &struct{ below bool }{below})
+	r_args := struct{ below bool }{below}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_caret_at_carets, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSortedCarets(include_ignored_carets bool) Packed.Array[int32] { //gd:TextEdit.get_sorted_carets
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_sorted_carets, gdextension.SizePackedArray|(gdextension.SizeBool<<4), &struct{ include_ignored_carets bool }{include_ignored_carets})
+	r_args := struct{ include_ignored_carets bool }{include_ignored_carets}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[int32]](methods.get_sorted_carets, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) CollapseCarets(from_line int64, from_column int64, to_line int64, to_column int64, inclusive bool) { //gd:TextEdit.collapse_carets
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.collapse_carets, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeBool<<20), &struct {
+	r_args := struct {
 		from_line   int64
 		from_column int64
 		to_line     int64
 		to_column   int64
 		inclusive   bool
-	}{from_line, from_column, to_line, to_column, inclusive})
+	}{from_line, from_column, to_line, to_column, inclusive}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.collapse_carets, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeBool<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MergeOverlappingCarets() { //gd:TextEdit.merge_overlapping_carets
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.merge_overlapping_carets, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.merge_overlapping_carets, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) BeginMulticaretEdit() { //gd:TextEdit.begin_multicaret_edit
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.begin_multicaret_edit, 0, &struct{}{})
+	r_args := struct{}{}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.begin_multicaret_edit, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) EndMulticaretEdit() { //gd:TextEdit.end_multicaret_edit
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.end_multicaret_edit, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.end_multicaret_edit, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsInMulitcaretEdit() bool { //gd:TextEdit.is_in_mulitcaret_edit
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_in_mulitcaret_edit, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_in_mulitcaret_edit, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) MulticaretEditIgnoreCaret(caret_index int64) bool { //gd:TextEdit.multicaret_edit_ignore_caret
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.multicaret_edit_ignore_caret, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ caret_index int64 }{caret_index})
+	r_args := struct{ caret_index int64 }{caret_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.multicaret_edit_ignore_caret, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsCaretVisible(caret_index int64) bool { //gd:TextEdit.is_caret_visible
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_caret_visible, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ caret_index int64 }{caret_index})
+	r_args := struct{ caret_index int64 }{caret_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_caret_visible, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCaretDrawPos(caret_index int64) Vector2.XY { //gd:TextEdit.get_caret_draw_pos
-	var r_ret = noescape.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_caret_draw_pos, gdextension.SizeVector2|(gdextension.SizeInt<<4), &struct{ caret_index int64 }{caret_index})
+	r_args := struct{ caret_index int64 }{caret_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2.XY](methods.get_caret_draw_pos, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCaretLine(line int64, adjust_viewport bool, can_be_hidden bool, wrap_index int64, caret_index int64) { //gd:TextEdit.set_caret_line
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_caret_line, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20), &struct {
+	r_args := struct {
 		line            int64
 		adjust_viewport bool
 		can_be_hidden   bool
 		wrap_index      int64
 		caret_index     int64
-	}{line, adjust_viewport, can_be_hidden, wrap_index, caret_index})
+	}{line, adjust_viewport, can_be_hidden, wrap_index, caret_index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_caret_line, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCaretLine(caret_index int64) int64 { //gd:TextEdit.get_caret_line
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_caret_line, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ caret_index int64 }{caret_index})
+	r_args := struct{ caret_index int64 }{caret_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_caret_line, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCaretColumn(column int64, adjust_viewport bool, caret_index int64) { //gd:TextEdit.set_caret_column
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_caret_column, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		column          int64
 		adjust_viewport bool
 		caret_index     int64
-	}{column, adjust_viewport, caret_index})
+	}{column, adjust_viewport, caret_index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_caret_column, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCaretColumn(caret_index int64) int64 { //gd:TextEdit.get_caret_column
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_caret_column, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ caret_index int64 }{caret_index})
+	r_args := struct{ caret_index int64 }{caret_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_caret_column, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetNextCompositeCharacterColumn(line int64, column int64) int64 { //gd:TextEdit.get_next_composite_character_column
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_next_composite_character_column, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		line   int64
 		column int64
-	}{line, column})
+	}{line, column}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_next_composite_character_column, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPreviousCompositeCharacterColumn(line int64, column int64) int64 { //gd:TextEdit.get_previous_composite_character_column
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_previous_composite_character_column, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		line   int64
 		column int64
-	}{line, column})
+	}{line, column}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_previous_composite_character_column, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCaretWrapIndex(caret_index int64) int64 { //gd:TextEdit.get_caret_wrap_index
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_caret_wrap_index, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ caret_index int64 }{caret_index})
+	r_args := struct{ caret_index int64 }{caret_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_caret_wrap_index, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetWordUnderCaret(caret_index int64) String.Readable { //gd:TextEdit.get_word_under_caret
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_word_under_caret, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ caret_index int64 }{caret_index})
+	r_args := struct{ caret_index int64 }{caret_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_word_under_caret, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetUseDefaultWordSeparators(enabled bool) { //gd:TextEdit.set_use_default_word_separators
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_default_word_separators, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_default_word_separators, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDefaultWordSeparatorsEnabled() bool { //gd:TextEdit.is_default_word_separators_enabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_default_word_separators_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_default_word_separators_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUseCustomWordSeparators(enabled bool) { //gd:TextEdit.set_use_custom_word_separators
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_custom_word_separators, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_custom_word_separators, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCustomWordSeparatorsEnabled() bool { //gd:TextEdit.is_custom_word_separators_enabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_custom_word_separators_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_custom_word_separators_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCustomWordSeparators(custom_word_separators String.Readable) { //gd:TextEdit.set_custom_word_separators
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_custom_word_separators, 0|(gdextension.SizeString<<4), &struct{ custom_word_separators gdextension.String }{pointers.Get(gd.InternalString(custom_word_separators))})
+	r_args := struct{ custom_word_separators gdunsafe.String }{pointers.Get(gd.InternalString(custom_word_separators))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_custom_word_separators, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(custom_word_separators)
 }
 func (self class) GetCustomWordSeparators() String.Readable { //gd:TextEdit.get_custom_word_separators
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_custom_word_separators, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_custom_word_separators, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetSelectingEnabled(enable bool) { //gd:TextEdit.set_selecting_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_selecting_enabled, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_selecting_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSelectingEnabled() bool { //gd:TextEdit.is_selecting_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_selecting_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_selecting_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDeselectOnFocusLossEnabled(enable bool) { //gd:TextEdit.set_deselect_on_focus_loss_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_deselect_on_focus_loss_enabled, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_deselect_on_focus_loss_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDeselectOnFocusLossEnabled() bool { //gd:TextEdit.is_deselect_on_focus_loss_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_deselect_on_focus_loss_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_deselect_on_focus_loss_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDragAndDropSelectionEnabled(enable bool) { //gd:TextEdit.set_drag_and_drop_selection_enabled
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_drag_and_drop_selection_enabled, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_drag_and_drop_selection_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDragAndDropSelectionEnabled() bool { //gd:TextEdit.is_drag_and_drop_selection_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_drag_and_drop_selection_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_drag_and_drop_selection_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSelectionMode(mode SelectionMode) { //gd:TextEdit.set_selection_mode
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_selection_mode, 0|(gdextension.SizeInt<<4), &struct{ mode SelectionMode }{mode})
+	r_args := struct{ mode SelectionMode }{mode}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_selection_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSelectionMode() SelectionMode { //gd:TextEdit.get_selection_mode
-	var r_ret = jumponly.Call[SelectionMode](gd.ObjectChecked(self.AsObject()), methods.get_selection_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[SelectionMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_selection_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SelectAll() { //gd:TextEdit.select_all
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.select_all, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.select_all, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SelectWordUnderCaret(caret_index int64) { //gd:TextEdit.select_word_under_caret
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.select_word_under_caret, 0|(gdextension.SizeInt<<4), &struct{ caret_index int64 }{caret_index})
+	r_args := struct{ caret_index int64 }{caret_index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.select_word_under_caret, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddSelectionForNextOccurrence() { //gd:TextEdit.add_selection_for_next_occurrence
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_selection_for_next_occurrence, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_selection_for_next_occurrence, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SkipSelectionForNextOccurrence() { //gd:TextEdit.skip_selection_for_next_occurrence
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.skip_selection_for_next_occurrence, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.skip_selection_for_next_occurrence, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Select(origin_line int64, origin_column int64, caret_line int64, caret_column int64, caret_index int64) { //gd:TextEdit.select_
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.select_, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeInt<<20), &struct {
+	r_args := struct {
 		origin_line   int64
 		origin_column int64
 		caret_line    int64
 		caret_column  int64
 		caret_index   int64
-	}{origin_line, origin_column, caret_line, caret_column, caret_index})
+	}{origin_line, origin_column, caret_line, caret_column, caret_index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.select_, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HasSelection(caret_index int64) bool { //gd:TextEdit.has_selection
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_selection, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ caret_index int64 }{caret_index})
+	r_args := struct{ caret_index int64 }{caret_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_selection, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSelectedText(caret_index int64) String.Readable { //gd:TextEdit.get_selected_text
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_selected_text, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ caret_index int64 }{caret_index})
+	r_args := struct{ caret_index int64 }{caret_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_selected_text, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetSelectionAtLineColumn(line int64, column int64, include_edges bool, only_selections bool) int64 { //gd:TextEdit.get_selection_at_line_column
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_selection_at_line_column, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeBool<<16), &struct {
+	r_args := struct {
 		line            int64
 		column          int64
 		include_edges   bool
 		only_selections bool
-	}{line, column, include_edges, only_selections})
+	}{line, column, include_edges, only_selections}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_selection_at_line_column, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLineRangesFromCarets(only_selections bool, merge_adjacent bool) Array.Contains[Vector2i.XY] { //gd:TextEdit.get_line_ranges_from_carets
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_line_ranges_from_carets, gdextension.SizeArray|(gdextension.SizeBool<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		only_selections bool
 		merge_adjacent  bool
-	}{only_selections, merge_adjacent})
+	}{only_selections, merge_adjacent}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_line_ranges_from_carets, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeBool<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Vector2i.XY](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetSelectionOriginLine(caret_index int64) int64 { //gd:TextEdit.get_selection_origin_line
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_selection_origin_line, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ caret_index int64 }{caret_index})
+	r_args := struct{ caret_index int64 }{caret_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_selection_origin_line, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSelectionOriginColumn(caret_index int64) int64 { //gd:TextEdit.get_selection_origin_column
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_selection_origin_column, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ caret_index int64 }{caret_index})
+	r_args := struct{ caret_index int64 }{caret_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_selection_origin_column, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSelectionOriginLine(line int64, can_be_hidden bool, wrap_index int64, caret_index int64) { //gd:TextEdit.set_selection_origin_line
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_selection_origin_line, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeInt<<16), &struct {
+	r_args := struct {
 		line          int64
 		can_be_hidden bool
 		wrap_index    int64
 		caret_index   int64
-	}{line, can_be_hidden, wrap_index, caret_index})
+	}{line, can_be_hidden, wrap_index, caret_index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_selection_origin_line, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetSelectionOriginColumn(column int64, caret_index int64) { //gd:TextEdit.set_selection_origin_column
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_selection_origin_column, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		column      int64
 		caret_index int64
-	}{column, caret_index})
+	}{column, caret_index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_selection_origin_column, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSelectionFromLine(caret_index int64) int64 { //gd:TextEdit.get_selection_from_line
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_selection_from_line, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ caret_index int64 }{caret_index})
+	r_args := struct{ caret_index int64 }{caret_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_selection_from_line, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSelectionFromColumn(caret_index int64) int64 { //gd:TextEdit.get_selection_from_column
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_selection_from_column, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ caret_index int64 }{caret_index})
+	r_args := struct{ caret_index int64 }{caret_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_selection_from_column, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSelectionToLine(caret_index int64) int64 { //gd:TextEdit.get_selection_to_line
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_selection_to_line, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ caret_index int64 }{caret_index})
+	r_args := struct{ caret_index int64 }{caret_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_selection_to_line, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSelectionToColumn(caret_index int64) int64 { //gd:TextEdit.get_selection_to_column
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_selection_to_column, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ caret_index int64 }{caret_index})
+	r_args := struct{ caret_index int64 }{caret_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_selection_to_column, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsCaretAfterSelectionOrigin(caret_index int64) bool { //gd:TextEdit.is_caret_after_selection_origin
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_caret_after_selection_origin, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ caret_index int64 }{caret_index})
+	r_args := struct{ caret_index int64 }{caret_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_caret_after_selection_origin, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Deselect(caret_index int64) { //gd:TextEdit.deselect
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.deselect, 0|(gdextension.SizeInt<<4), &struct{ caret_index int64 }{caret_index})
+	r_args := struct{ caret_index int64 }{caret_index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.deselect, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DeleteSelection(caret_index int64) { //gd:TextEdit.delete_selection
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.delete_selection, 0|(gdextension.SizeInt<<4), &struct{ caret_index int64 }{caret_index})
+	r_args := struct{ caret_index int64 }{caret_index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.delete_selection, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetLineWrappingMode(mode LineWrappingMode) { //gd:TextEdit.set_line_wrapping_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_line_wrapping_mode, 0|(gdextension.SizeInt<<4), &struct{ mode LineWrappingMode }{mode})
+	r_args := struct{ mode LineWrappingMode }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_line_wrapping_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLineWrappingMode() LineWrappingMode { //gd:TextEdit.get_line_wrapping_mode
-	var r_ret = jumponly.Call[LineWrappingMode](gd.ObjectChecked(self.AsObject()), methods.get_line_wrapping_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[LineWrappingMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_line_wrapping_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAutowrapMode(autowrap_mode TextServer.AutowrapMode) { //gd:TextEdit.set_autowrap_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_autowrap_mode, 0|(gdextension.SizeInt<<4), &struct{ autowrap_mode TextServer.AutowrapMode }{autowrap_mode})
+	r_args := struct{ autowrap_mode TextServer.AutowrapMode }{autowrap_mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_autowrap_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAutowrapMode() TextServer.AutowrapMode { //gd:TextEdit.get_autowrap_mode
-	var r_ret = jumponly.Call[TextServer.AutowrapMode](gd.ObjectChecked(self.AsObject()), methods.get_autowrap_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[TextServer.AutowrapMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_autowrap_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsLineWrapped(line int64) bool { //gd:TextEdit.is_line_wrapped
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_line_wrapped, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ line int64 }{line})
+	r_args := struct{ line int64 }{line}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_line_wrapped, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLineWrapCount(line int64) int64 { //gd:TextEdit.get_line_wrap_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_line_wrap_count, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ line int64 }{line})
+	r_args := struct{ line int64 }{line}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_line_wrap_count, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLineWrapIndexAtColumn(line int64, column int64) int64 { //gd:TextEdit.get_line_wrap_index_at_column
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_line_wrap_index_at_column, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		line   int64
 		column int64
-	}{line, column})
+	}{line, column}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_line_wrap_index_at_column, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLineWrappedText(line int64) Packed.Strings { //gd:TextEdit.get_line_wrapped_text
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_line_wrapped_text, gdextension.SizePackedArray|(gdextension.SizeInt<<4), &struct{ line int64 }{line})
+	r_args := struct{ line int64 }{line}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_line_wrapped_text, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) SetSmoothScrollEnabled(enable bool) { //gd:TextEdit.set_smooth_scroll_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_smooth_scroll_enabled, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_smooth_scroll_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSmoothScrollEnabled() bool { //gd:TextEdit.is_smooth_scroll_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_smooth_scroll_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_smooth_scroll_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetVScrollBar() [1]gdclass.VScrollBar { //gd:TextEdit.get_v_scroll_bar
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_v_scroll_bar, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_v_scroll_bar, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.VScrollBar{gdclass.NewVScrollBar(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
 	return ret
 }
 func (self class) GetHScrollBar() [1]gdclass.HScrollBar { //gd:TextEdit.get_h_scroll_bar
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_h_scroll_bar, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_h_scroll_bar, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.HScrollBar{gdclass.NewHScrollBar(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
 	return ret
 }
 func (self class) SetVScroll(value float64) { //gd:TextEdit.set_v_scroll
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_v_scroll, 0|(gdextension.SizeFloat<<4), &struct{ value float64 }{value})
+	r_args := struct{ value float64 }{value}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_v_scroll, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVScroll() float64 { //gd:TextEdit.get_v_scroll
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_v_scroll, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_v_scroll, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHScroll(value int64) { //gd:TextEdit.set_h_scroll
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_h_scroll, 0|(gdextension.SizeInt<<4), &struct{ value int64 }{value})
+	r_args := struct{ value int64 }{value}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_h_scroll, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHScroll() int64 { //gd:TextEdit.get_h_scroll
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_h_scroll, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_h_scroll, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetScrollPastEndOfFileEnabled(enable bool) { //gd:TextEdit.set_scroll_past_end_of_file_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_scroll_past_end_of_file_enabled, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scroll_past_end_of_file_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsScrollPastEndOfFileEnabled() bool { //gd:TextEdit.is_scroll_past_end_of_file_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_scroll_past_end_of_file_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_scroll_past_end_of_file_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVScrollSpeed(speed float64) { //gd:TextEdit.set_v_scroll_speed
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_v_scroll_speed, 0|(gdextension.SizeFloat<<4), &struct{ speed float64 }{speed})
+	r_args := struct{ speed float64 }{speed}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_v_scroll_speed, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVScrollSpeed() float64 { //gd:TextEdit.get_v_scroll_speed
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_v_scroll_speed, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_v_scroll_speed, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFitContentHeightEnabled(enabled bool) { //gd:TextEdit.set_fit_content_height_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_fit_content_height_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fit_content_height_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFitContentHeightEnabled() bool { //gd:TextEdit.is_fit_content_height_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_fit_content_height_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_fit_content_height_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFitContentWidthEnabled(enabled bool) { //gd:TextEdit.set_fit_content_width_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_fit_content_width_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fit_content_width_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFitContentWidthEnabled() bool { //gd:TextEdit.is_fit_content_width_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_fit_content_width_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_fit_content_width_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetScrollPosForLine(line int64, wrap_index int64) float64 { //gd:TextEdit.get_scroll_pos_for_line
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_scroll_pos_for_line, gdextension.SizeFloat|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		line       int64
 		wrap_index int64
-	}{line, wrap_index})
+	}{line, wrap_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_scroll_pos_for_line, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLineAsFirstVisible(line int64, wrap_index int64) { //gd:TextEdit.set_line_as_first_visible
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_line_as_first_visible, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		line       int64
 		wrap_index int64
-	}{line, wrap_index})
+	}{line, wrap_index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_line_as_first_visible, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFirstVisibleLine() int64 { //gd:TextEdit.get_first_visible_line
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_first_visible_line, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_first_visible_line, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsLineInViewport(line int64) bool { //gd:TextEdit.is_line_in_viewport
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_line_in_viewport, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ line int64 }{line})
+	r_args := struct{ line int64 }{line}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_line_in_viewport, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLineAsCenterVisible(line int64, wrap_index int64) { //gd:TextEdit.set_line_as_center_visible
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_line_as_center_visible, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		line       int64
 		wrap_index int64
-	}{line, wrap_index})
+	}{line, wrap_index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_line_as_center_visible, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetLineAsLastVisible(line int64, wrap_index int64) { //gd:TextEdit.set_line_as_last_visible
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_line_as_last_visible, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		line       int64
 		wrap_index int64
-	}{line, wrap_index})
+	}{line, wrap_index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_line_as_last_visible, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLastFullVisibleLine() int64 { //gd:TextEdit.get_last_full_visible_line
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_last_full_visible_line, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_last_full_visible_line, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLastFullVisibleLineWrapIndex() int64 { //gd:TextEdit.get_last_full_visible_line_wrap_index
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_last_full_visible_line_wrap_index, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_last_full_visible_line_wrap_index, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetVisibleLineCount() int64 { //gd:TextEdit.get_visible_line_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_visible_line_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_visible_line_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetVisibleLineCountInRange(from_line int64, to_line int64) int64 { //gd:TextEdit.get_visible_line_count_in_range
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_visible_line_count_in_range, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		from_line int64
 		to_line   int64
-	}{from_line, to_line})
+	}{from_line, to_line}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_visible_line_count_in_range, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetTotalVisibleLineCount() int64 { //gd:TextEdit.get_total_visible_line_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_total_visible_line_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_total_visible_line_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AdjustViewportToCaret(caret_index int64) { //gd:TextEdit.adjust_viewport_to_caret
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.adjust_viewport_to_caret, 0|(gdextension.SizeInt<<4), &struct{ caret_index int64 }{caret_index})
+	r_args := struct{ caret_index int64 }{caret_index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.adjust_viewport_to_caret, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) CenterViewportToCaret(caret_index int64) { //gd:TextEdit.center_viewport_to_caret
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.center_viewport_to_caret, 0|(gdextension.SizeInt<<4), &struct{ caret_index int64 }{caret_index})
+	r_args := struct{ caret_index int64 }{caret_index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.center_viewport_to_caret, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetDrawMinimap(enabled bool) { //gd:TextEdit.set_draw_minimap
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_draw_minimap, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_draw_minimap, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDrawingMinimap() bool { //gd:TextEdit.is_drawing_minimap
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_drawing_minimap, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_drawing_minimap, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMinimapWidth(width int64) { //gd:TextEdit.set_minimap_width
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_minimap_width, 0|(gdextension.SizeInt<<4), &struct{ width int64 }{width})
+	r_args := struct{ width int64 }{width}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_minimap_width, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMinimapWidth() int64 { //gd:TextEdit.get_minimap_width
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_minimap_width, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_minimap_width, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetMinimapVisibleLines() int64 { //gd:TextEdit.get_minimap_visible_lines
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_minimap_visible_lines, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_minimap_visible_lines, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AddGutter(at int64) { //gd:TextEdit.add_gutter
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_gutter, 0|(gdextension.SizeInt<<4), &struct{ at int64 }{at})
+	r_args := struct{ at int64 }{at}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_gutter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveGutter(gutter int64) { //gd:TextEdit.remove_gutter
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_gutter, 0|(gdextension.SizeInt<<4), &struct{ gutter int64 }{gutter})
+	r_args := struct{ gutter int64 }{gutter}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_gutter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGutterCount() int64 { //gd:TextEdit.get_gutter_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_gutter_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_gutter_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetGutterName(gutter int64, name String.Readable) { //gd:TextEdit.set_gutter_name
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_gutter_name, 0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		gutter int64
-		name   gdextension.String
-	}{gutter, pointers.Get(gd.InternalString(name))})
+		name   gdunsafe.String
+	}{gutter, pointers.Get(gd.InternalString(name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_gutter_name, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) GetGutterName(gutter int64) String.Readable { //gd:TextEdit.get_gutter_name
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_gutter_name, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ gutter int64 }{gutter})
+	r_args := struct{ gutter int64 }{gutter}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_gutter_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetGutterType(gutter int64, atype GutterType) { //gd:TextEdit.set_gutter_type
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_gutter_type, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		gutter int64
 		atype  GutterType
-	}{gutter, atype})
+	}{gutter, atype}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_gutter_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGutterType(gutter int64) GutterType { //gd:TextEdit.get_gutter_type
-	var r_ret = noescape.Call[GutterType](gd.ObjectChecked(self.AsObject()), methods.get_gutter_type, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ gutter int64 }{gutter})
+	r_args := struct{ gutter int64 }{gutter}
+	var r_ret = gdcast.To[GutterType](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_gutter_type, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetGutterWidth(gutter int64, width int64) { //gd:TextEdit.set_gutter_width
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_gutter_width, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		gutter int64
 		width  int64
-	}{gutter, width})
+	}{gutter, width}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_gutter_width, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGutterWidth(gutter int64) int64 { //gd:TextEdit.get_gutter_width
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_gutter_width, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ gutter int64 }{gutter})
+	r_args := struct{ gutter int64 }{gutter}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_gutter_width, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetGutterDraw(gutter int64, draw bool) { //gd:TextEdit.set_gutter_draw
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_gutter_draw, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		gutter int64
 		draw   bool
-	}{gutter, draw})
+	}{gutter, draw}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_gutter_draw, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsGutterDrawn(gutter int64) bool { //gd:TextEdit.is_gutter_drawn
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_gutter_drawn, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ gutter int64 }{gutter})
+	r_args := struct{ gutter int64 }{gutter}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_gutter_drawn, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetGutterClickable(gutter int64, clickable bool) { //gd:TextEdit.set_gutter_clickable
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_gutter_clickable, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		gutter    int64
 		clickable bool
-	}{gutter, clickable})
+	}{gutter, clickable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_gutter_clickable, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsGutterClickable(gutter int64) bool { //gd:TextEdit.is_gutter_clickable
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_gutter_clickable, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ gutter int64 }{gutter})
+	r_args := struct{ gutter int64 }{gutter}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_gutter_clickable, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetGutterOverwritable(gutter int64, overwritable bool) { //gd:TextEdit.set_gutter_overwritable
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_gutter_overwritable, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		gutter       int64
 		overwritable bool
-	}{gutter, overwritable})
+	}{gutter, overwritable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_gutter_overwritable, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsGutterOverwritable(gutter int64) bool { //gd:TextEdit.is_gutter_overwritable
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_gutter_overwritable, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ gutter int64 }{gutter})
+	r_args := struct{ gutter int64 }{gutter}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_gutter_overwritable, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) MergeGutters(from_line int64, to_line int64) { //gd:TextEdit.merge_gutters
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.merge_gutters, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		from_line int64
 		to_line   int64
-	}{from_line, to_line})
+	}{from_line, to_line}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.merge_gutters, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetGutterCustomDraw(column int64, draw_callback Callable.Function) { //gd:TextEdit.set_gutter_custom_draw
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_gutter_custom_draw, 0|(gdextension.SizeInt<<4)|(gdextension.SizeCallable<<8), &struct {
+	r_args := struct {
 		column        int64
-		draw_callback gdextension.Callable
-	}{column, pointers.Get(gd.InternalCallable(draw_callback))})
+		draw_callback gdunsafe.Callable
+	}{column, pointers.Get(gd.InternalCallable(draw_callback))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_gutter_custom_draw, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(draw_callback)
 }
 func (self class) GetTotalGutterWidth() int64 { //gd:TextEdit.get_total_gutter_width
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_total_gutter_width, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_total_gutter_width, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLineGutterMetadata(line int64, gutter int64, metadata variant.Any) { //gd:TextEdit.set_line_gutter_metadata
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_line_gutter_metadata, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVariant<<12), &struct {
+	r_args := struct {
 		line     int64
 		gutter   int64
-		metadata gdextension.Variant
-	}{line, gutter, gdextension.Variant(pointers.Get(gd.InternalVariant(metadata)))})
+		metadata gdunsafe.Variant
+	}{line, gutter, pointers.Get(gd.InternalVariant(metadata))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_line_gutter_metadata, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeVariant<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(metadata)
 }
 func (self class) GetLineGutterMetadata(line int64, gutter int64) variant.Any { //gd:TextEdit.get_line_gutter_metadata
-	var r_ret = noescape.Call[gdextension.Variant](gd.ObjectChecked(self.AsObject()), methods.get_line_gutter_metadata, gdextension.SizeVariant|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		line   int64
 		gutter int64
-	}{line, gutter})
+	}{line, gutter}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Variant](methods.get_line_gutter_metadata, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) SetLineGutterText(line int64, gutter int64, text String.Readable) { //gd:TextEdit.set_line_gutter_text
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_line_gutter_text, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12), &struct {
+	r_args := struct {
 		line   int64
 		gutter int64
-		text   gdextension.String
-	}{line, gutter, pointers.Get(gd.InternalString(text))})
+		text   gdunsafe.String
+	}{line, gutter, pointers.Get(gd.InternalString(text))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_line_gutter_text, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(text)
 }
 func (self class) GetLineGutterText(line int64, gutter int64) String.Readable { //gd:TextEdit.get_line_gutter_text
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_line_gutter_text, gdextension.SizeString|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		line   int64
 		gutter int64
-	}{line, gutter})
+	}{line, gutter}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_line_gutter_text, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetLineGutterIcon(line int64, gutter int64, icon [1]gdclass.Texture2D) { //gd:TextEdit.set_line_gutter_icon
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_line_gutter_icon, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeObject<<12), &struct {
+	r_args := struct {
 		line   int64
 		gutter int64
-		icon   gdextension.Object
-	}{line, gutter, gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]))})
+		icon   gdunsafe.Object
+	}{line, gutter, gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_line_gutter_icon, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeObject<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(icon[0].Anchor())
 }
 func (self class) GetLineGutterIcon(line int64, gutter int64) [1]gdclass.Texture2D { //gd:TextEdit.get_line_gutter_icon
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_line_gutter_icon, gdextension.SizeObject|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		line   int64
 		gutter int64
-	}{line, gutter})
+	}{line, gutter}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_line_gutter_icon, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Texture2D{gdclass.NewTexture2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetLineGutterItemColor(line int64, gutter int64, color Color.RGBA) { //gd:TextEdit.set_line_gutter_item_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_line_gutter_item_color, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeColor<<12), &struct {
+	r_args := struct {
 		line   int64
 		gutter int64
 		color  Color.RGBA
-	}{line, gutter, color})
+	}{line, gutter, color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_line_gutter_item_color, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeColor<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLineGutterItemColor(line int64, gutter int64) Color.RGBA { //gd:TextEdit.get_line_gutter_item_color
-	var r_ret = noescape.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_line_gutter_item_color, gdextension.SizeColor|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		line   int64
 		gutter int64
-	}{line, gutter})
+	}{line, gutter}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Color.RGBA](methods.get_line_gutter_item_color, gdunsafe.Shape(gdunsafe.ShapeColor|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLineGutterClickable(line int64, gutter int64, clickable bool) { //gd:TextEdit.set_line_gutter_clickable
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_line_gutter_clickable, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		line      int64
 		gutter    int64
 		clickable bool
-	}{line, gutter, clickable})
+	}{line, gutter, clickable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_line_gutter_clickable, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsLineGutterClickable(line int64, gutter int64) bool { //gd:TextEdit.is_line_gutter_clickable
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_line_gutter_clickable, gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		line   int64
 		gutter int64
-	}{line, gutter})
+	}{line, gutter}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_line_gutter_clickable, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLineBackgroundColor(line int64, color Color.RGBA) { //gd:TextEdit.set_line_background_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_line_background_color, 0|(gdextension.SizeInt<<4)|(gdextension.SizeColor<<8), &struct {
+	r_args := struct {
 		line  int64
 		color Color.RGBA
-	}{line, color})
+	}{line, color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_line_background_color, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLineBackgroundColor(line int64) Color.RGBA { //gd:TextEdit.get_line_background_color
-	var r_ret = noescape.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_line_background_color, gdextension.SizeColor|(gdextension.SizeInt<<4), &struct{ line int64 }{line})
+	r_args := struct{ line int64 }{line}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Color.RGBA](methods.get_line_background_color, gdunsafe.Shape(gdunsafe.ShapeColor|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSyntaxHighlighter(syntax_highlighter [1]gdclass.SyntaxHighlighter) { //gd:TextEdit.set_syntax_highlighter
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_syntax_highlighter, 0|(gdextension.SizeObject<<4), &struct{ syntax_highlighter gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetSyntaxHighlighter(syntax_highlighter[0])[0]))})
+	r_args := struct{ syntax_highlighter gdunsafe.Object }{gdreference.GetObject(gdclass.GetSyntaxHighlighter(syntax_highlighter[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_syntax_highlighter, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(syntax_highlighter[0].Anchor())
 }
 func (self class) GetSyntaxHighlighter() [1]gdclass.SyntaxHighlighter { //gd:TextEdit.get_syntax_highlighter
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_syntax_highlighter, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_syntax_highlighter, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.SyntaxHighlighter{gdclass.NewSyntaxHighlighter(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetHighlightCurrentLine(enabled bool) { //gd:TextEdit.set_highlight_current_line
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_highlight_current_line, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_highlight_current_line, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsHighlightCurrentLineEnabled() bool { //gd:TextEdit.is_highlight_current_line_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_highlight_current_line_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_highlight_current_line_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHighlightAllOccurrences(enabled bool) { //gd:TextEdit.set_highlight_all_occurrences
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_highlight_all_occurrences, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_highlight_all_occurrences, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsHighlightAllOccurrencesEnabled() bool { //gd:TextEdit.is_highlight_all_occurrences_enabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_highlight_all_occurrences_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_highlight_all_occurrences_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetDrawControlChars() bool { //gd:TextEdit.get_draw_control_chars
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_draw_control_chars, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_draw_control_chars, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDrawControlChars(enabled bool) { //gd:TextEdit.set_draw_control_chars
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_draw_control_chars, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_draw_control_chars, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetDrawTabs(enabled bool) { //gd:TextEdit.set_draw_tabs
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_draw_tabs, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_draw_tabs, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDrawingTabs() bool { //gd:TextEdit.is_drawing_tabs
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_drawing_tabs, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_drawing_tabs, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDrawSpaces(enabled bool) { //gd:TextEdit.set_draw_spaces
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_draw_spaces, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_draw_spaces, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDrawingSpaces() bool { //gd:TextEdit.is_drawing_spaces
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_drawing_spaces, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_drawing_spaces, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetMenu() [1]gdclass.PopupMenu { //gd:TextEdit.get_menu
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_menu, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_menu, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.PopupMenu{gdclass.NewPopupMenu(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
 	return ret
 }
 func (self class) IsMenuVisible() bool { //gd:TextEdit.is_menu_visible
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_menu_visible, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_menu_visible, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) MenuOption(option int64) { //gd:TextEdit.menu_option
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.menu_option, 0|(gdextension.SizeInt<<4), &struct{ option int64 }{option})
+	r_args := struct{ option int64 }{option}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.menu_option, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 

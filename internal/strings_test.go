@@ -5,8 +5,9 @@ package gd_test
 import (
 	"testing"
 
+	gdunsafe "graphics.gd"
+
 	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/variant/String"
 )
@@ -16,7 +17,11 @@ func TestStrings(t *testing.T) {
 	if str.String() != "Hello, World!" {
 		t.Fail()
 	}
-	pointers.Set(str, gdextension.Host.Strings.Append.String(pointers.Get(str), pointers.Get(gd.NewString(" from Go!"))))
+	pointers.Set(str, func() gdunsafe.String {
+		s := pointers.Get(str)
+		s.Append(pointers.Get(gd.NewString(" from Go!")))
+		return s
+	}())
 	if str.String() != "Hello, World! from Go!" {
 		t.Fail()
 	}

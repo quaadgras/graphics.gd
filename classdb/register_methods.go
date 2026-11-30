@@ -5,8 +5,11 @@ import (
 	"reflect"
 	"strings"
 
+	gdunsafe "graphics.gd"
+	"graphics.gd/internal/gdcast"
+	"graphics.gd/variant"
+
 	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/internal/threadsafe"
@@ -21,7 +24,7 @@ import (
 	"graphics.gd/classdb/Engine"
 )
 
-var methods threadsafe.Handles[*methodImplementation, gdextension.FunctionID]
+var methods threadsafe.Handles[*methodImplementation, uintptr]
 
 func registerMethods(class gd.StringName, rtype reflect.Type, renames map[uintptr]string) {
 	classTypePtr := reflect.PointerTo(rtype)
@@ -47,7 +50,7 @@ func registerMethods(class gd.StringName, rtype reflect.Type, renames map[uintpt
 		}
 		elligible = append(elligible, method)
 	}
-	var minfo = gdextension.Host.ClassDB.MethodList.Make(len(elligible))
+	var minfo = gdunsafe.NewMethodList(len(elligible))
 	for _, method := range elligible {
 		if name, ok := renames[method.Func.Pointer()]; ok {
 			method.Name = name
@@ -55,25 +58,24 @@ func registerMethods(class gd.StringName, rtype reflect.Type, renames map[uintpt
 			method.Name = String.ToSnakeCase(method.Name)
 		}
 		var offset = 0
-		var arguments = gdextension.Host.ClassDB.PropertyList.Make(method.Type.NumIn() - 1 - offset)
+		var arguments = gdunsafe.NewPropertyList(method.Type.NumIn() - 1 - offset)
 		for i := 1 + offset; i < method.Type.NumIn(); i++ {
 			if !propertyOf(class, reflect.StructField{Name: "arg" + fmt.Sprint(i), Type: method.Type.In(i)}, arguments) {
 				panic(fmt.Sprintf("gdextension: method %s has an argument of unsupported type %v", method.Name, method.Type.In(i)))
 			}
 		}
-		var returns = gdextension.Host.ClassDB.PropertyList.Make(method.Type.NumOut())
+		var returns = gdunsafe.NewPropertyList(method.Type.NumOut())
 		if method.Type.NumOut() > 0 {
 			if !propertyOf(class, reflect.StructField{Name: "result", Type: method.Type.Out(0)}, returns) {
 				panic(fmt.Sprintf("gdextension: method %s has a return value of unsupported type %v", method.Name, method.Type.Out(0)))
 			}
 		}
 		call := variantCall(method)
-		gdextension.Host.ClassDB.MethodList.Push(minfo,
-			pointers.Get(gd.NewStringName(method.Name)),
-			methods.New(&methodImplementation{
+		minfo.Push(pointers.Get(gd.NewStringName(method.Name)),
+			methodByID(methods.New(&methodImplementation{
 				arg_count: method.Type.NumIn(),
 				dynamic:   call,
-				checked: func(instance *instanceImplementation, args, ret gdextension.Pointer) {
+				checked: func(instance *instanceImplementation, args, ret gdunsafe.Pointer) {
 					extensionInstance, ok := instance.Interface()
 					if !ok {
 						return
@@ -84,66 +86,55 @@ func registerMethods(class gd.StringName, rtype reflect.Type, renames map[uintpt
 					result, _ := call(instance, v...)
 					return result
 				},
-			}),
-			0,
-			returns,
-			arguments,
-			0,
-			nil,
-		)
-		defer gdextension.Host.ClassDB.PropertyList.Free(arguments)
-		defer gdextension.Host.ClassDB.PropertyList.Free(returns)
+			}))<<1,
+			gdunsafe.MethodFlags(0), returns, arguments)
+		defer arguments.Free()
+		defer returns.Free()
 	}
-	gdextension.Host.ClassDB.Register.Methods(pointers.Get(class), minfo)
-	gdextension.Host.ClassDB.MethodList.Free(minfo)
+	gdcast.Class(pointers.Get(class)).RegisterMethods(minfo)
+	minfo.Free()
 }
 
 func registerStaticMethod(class gd.StringName, name string, fn reflect.Value) {
 	ftype := fn.Type()
-	var arguments = gdextension.Host.ClassDB.PropertyList.Make(ftype.NumIn())
+	var arguments = gdunsafe.NewPropertyList(ftype.NumIn())
 	for i := 0; i < ftype.NumIn(); i++ {
 		if !propertyOf(class, reflect.StructField{Name: "arg" + fmt.Sprint(i), Type: ftype.In(i)}, arguments) {
 			panic(fmt.Sprintf("gdextension: method %s has an argument of unsupported type %v", name, ftype.In(i)))
 		}
 	}
-	var returns = gdextension.Host.ClassDB.PropertyList.Make(ftype.NumOut())
+	var returns = gdunsafe.NewPropertyList(ftype.NumOut())
 	if ftype.NumOut() > 0 {
 		if !propertyOf(class, reflect.StructField{Name: "result", Type: ftype.Out(0)}, returns) {
 			panic(fmt.Sprintf("gdextension: method %s has a return value of unsupported type %v", name, ftype.Out(0)))
 		}
 	}
-	var method = gdextension.Host.ClassDB.MethodList.Make(1)
+	var method = gdunsafe.NewMethodList(1)
 	var call = variantCallStatic(fn)
-	gdextension.Host.ClassDB.MethodList.Push(method,
-		pointers.Get(gd.NewStringName(name)),
-		methods.New(&methodImplementation{
+	method.Push(pointers.Get(gd.NewStringName(name)),
+		methodByID(methods.New(&methodImplementation{
 			arg_count: ftype.NumIn(),
 			dynamic:   call,
-			checked: func(instance *instanceImplementation, args, ret gdextension.Pointer) {
+			checked: func(instance *instanceImplementation, args, ret gdunsafe.Pointer) {
 				slowCall(false, fn, args, ret)
 			},
 			variant: func(instance any, v ...gd.Variant) gd.Variant {
 				result, _ := call(instance, v...)
 				return result
 			},
-		}),
-		gdextension.MethodFlagStatic,
-		returns,
-		arguments,
-		0,
-		nil,
-	)
-	gdextension.Host.ClassDB.Register.Methods(pointers.Get(class), method)
-	gdextension.Host.ClassDB.MethodList.Free(method)
-	gdextension.Host.ClassDB.PropertyList.Free(arguments)
-	gdextension.Host.ClassDB.PropertyList.Free(returns)
+		}))<<1,
+		gdunsafe.MethodStatic, returns, arguments)
+	gdcast.Class(pointers.Get(class)).RegisterMethods(method)
+	method.Free()
+	arguments.Free()
+	returns.Free()
 }
 
 type methodImplementation struct {
 	arg_count int
 
 	dynamic func(instance any, v ...gd.Variant) (gd.Variant, error)
-	checked func(instance *instanceImplementation, args, ret gdextension.Pointer)
+	checked func(instance *instanceImplementation, args, ret gdunsafe.Pointer)
 	variant func(instance any, v ...gd.Variant) gd.Variant
 }
 
@@ -187,7 +178,7 @@ func variantCall(method reflect.Method) func(instance any, v ...gd.Variant) (gd.
 	}
 }
 
-func slowCall(hasContext bool, method reflect.Value, p_args, p_ret gdextension.Pointer) {
+func slowCall(hasContext bool, method reflect.Value, p_args, p_ret gdunsafe.Pointer) {
 	var (
 		args = make([]reflect.Value, method.Type().NumIn())
 	)
@@ -199,120 +190,120 @@ func slowCall(hasContext bool, method reflect.Value, p_args, p_ret gdextension.P
 		if ok {
 			var value any
 			switch vtype {
-			case gdextension.TypeBool:
+			case variant.TypeBool:
 				value = gd.UnsafeGet[bool](p_args, i-offset)
-			case gdextension.TypeInt:
+			case variant.TypeInt:
 				value = gd.UnsafeGet[int64](p_args, i-offset)
-			case gdextension.TypeFloat:
+			case variant.TypeFloat:
 				value = gd.UnsafeGet[float64](p_args, i-offset)
-			case gdextension.TypeString:
-				ptr := gd.UnsafeGet[gdextension.String](p_args, i-offset)
+			case variant.TypeString:
+				ptr := gd.UnsafeGet[gdunsafe.String](p_args, i-offset)
 				val := pointers.Let[gd.String](ptr)
 				value = val
-			case gdextension.TypeVector2:
+			case variant.TypeVector2:
 				value = gd.UnsafeGet[gd.Vector2](p_args, i-offset)
-			case gdextension.TypeVector2i:
+			case variant.TypeVector2i:
 				value = gd.UnsafeGet[gd.Vector2i](p_args, i-offset)
-			case gdextension.TypeRect2:
+			case variant.TypeRect2:
 				value = gd.UnsafeGet[gd.Rect2](p_args, i-offset)
-			case gdextension.TypeRect2i:
+			case variant.TypeRect2i:
 				value = gd.UnsafeGet[gd.Rect2i](p_args, i-offset)
-			case gdextension.TypeVector3:
+			case variant.TypeVector3:
 				value = gd.UnsafeGet[gd.Vector3](p_args, i-offset)
-			case gdextension.TypeVector3i:
+			case variant.TypeVector3i:
 				value = gd.UnsafeGet[gd.Vector3i](p_args, i-offset)
-			case gdextension.TypeTransform2D:
+			case variant.TypeTransform2D:
 				value = gd.UnsafeGet[gd.Transform2D](p_args, i-offset)
-			case gdextension.TypeVector4:
+			case variant.TypeVector4:
 				value = gd.UnsafeGet[gd.Vector4](p_args, i-offset)
-			case gdextension.TypeVector4i:
+			case variant.TypeVector4i:
 				value = gd.UnsafeGet[gd.Vector4i](p_args, i-offset)
-			case gdextension.TypePlane:
+			case variant.TypePlane:
 				value = gd.UnsafeGet[gd.Plane](p_args, i-offset)
-			case gdextension.TypeQuaternion:
+			case variant.TypeQuaternion:
 				value = gd.UnsafeGet[gd.Quaternion](p_args, i-offset)
-			case gdextension.TypeAABB:
+			case variant.TypeAABB:
 				value = gd.UnsafeGet[gd.AABB](p_args, i-offset)
-			case gdextension.TypeBasis:
+			case variant.TypeBasis:
 				value = gd.UnsafeGet[gd.Basis](p_args, i-offset)
-			case gdextension.TypeTransform3D:
+			case variant.TypeTransform3D:
 				value = gd.UnsafeGet[gd.Transform3D](p_args, i-offset)
-			case gdextension.TypeProjection:
+			case variant.TypeProjection:
 				value = gd.UnsafeGet[gd.Projection](p_args, i-offset)
-			case gdextension.TypeColor:
+			case variant.TypeColor:
 				value = gd.UnsafeGet[gd.Color](p_args, i-offset)
-			case gdextension.TypeStringName:
-				ptr := gd.UnsafeGet[gdextension.StringName](p_args, i-offset)
+			case variant.TypeStringName:
+				ptr := gd.UnsafeGet[gdunsafe.StringName](p_args, i-offset)
 				val := pointers.Let[gd.StringName](ptr)
 				value = val
-			case gdextension.TypeNodePath:
-				ptr := gd.UnsafeGet[gdextension.NodePath](p_args, i-offset)
+			case variant.TypeNodePath:
+				ptr := gd.UnsafeGet[gdunsafe.NodePath](p_args, i-offset)
 				val := pointers.Let[gd.NodePath](ptr)
 				value = val
-			case gdextension.TypeRID:
+			case variant.TypeRID:
 				value = gd.UnsafeGet[gd.RID](p_args, i-offset)
-			case gdextension.TypeObject:
+			case variant.TypeObject:
 				ptr := gd.UnsafeGet[gd.EnginePointer](p_args, i-offset)
-				val := [1]gdreference.Object{gdreference.LetObject(gdextension.Object(ptr))}
+				val := [1]gdreference.Object{gdreference.LetObject(gdcast.To[gdunsafe.Object](ptr))}
 				value = val
-			case gdextension.TypeCallable:
-				ptr := gd.UnsafeGet[[2]uint64](p_args, i-offset)
+			case variant.TypeCallable:
+				ptr := gd.UnsafeGet[gdunsafe.Callable](p_args, i-offset)
 				val := pointers.Let[gd.Callable](ptr)
 				defer val.Free()
 				value = val
-			case gdextension.TypeSignal:
-				ptr := gd.UnsafeGet[[2]uint64](p_args, i-offset)
+			case variant.TypeSignal:
+				ptr := gd.UnsafeGet[gdunsafe.Signal](p_args, i-offset)
 				val := pointers.Let[gd.Signal](ptr)
 				value = val
-			case gdextension.TypeDictionary:
-				ptr := gd.UnsafeGet[gdextension.Dictionary](p_args, i-offset)
+			case variant.TypeDictionary:
+				ptr := gd.UnsafeGet[gdunsafe.Dictionary](p_args, i-offset)
 				val := pointers.Let[gd.Dictionary](ptr)
 				value = val
-			case gdextension.TypeArray:
-				ptr := gd.UnsafeGet[gdextension.Array](p_args, i-offset)
+			case variant.TypeArray:
+				ptr := gd.UnsafeGet[gdunsafe.Array](p_args, i-offset)
 				val := pointers.Let[gd.Array](ptr)
 				value = val
-			case gdextension.TypePackedByteArray:
-				ptr := gd.UnsafeGet[gd.PackedPointers](p_args, i-offset)
+			case variant.TypePackedByteArray:
+				ptr := gd.UnsafeGet[gdunsafe.PackedArray[byte]](p_args, i-offset)
 				val := pointers.Let[gd.PackedByteArray](ptr)
 				value = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](val)))}
-			case gdextension.TypePackedInt32Array:
-				ptr := gd.UnsafeGet[gd.PackedPointers](p_args, i-offset)
+			case variant.TypePackedInt32Array:
+				ptr := gd.UnsafeGet[gdunsafe.PackedArray[int32]](p_args, i-offset)
 				val := pointers.Let[gd.PackedInt32Array](ptr)
 				value = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](val)))
-			case gdextension.TypePackedInt64Array:
-				ptr := gd.UnsafeGet[gd.PackedPointers](p_args, i-offset)
+			case variant.TypePackedInt64Array:
+				ptr := gd.UnsafeGet[gdunsafe.PackedArray[int64]](p_args, i-offset)
 				val := pointers.Let[gd.PackedInt64Array](ptr)
 				value = Packed.Array[int64](Array.Through(gd.WrapPacked[gd.PackedInt64Array, int64](val)))
-			case gdextension.TypePackedFloat32Array:
-				ptr := gd.UnsafeGet[gd.PackedPointers](p_args, i-offset)
+			case variant.TypePackedFloat32Array:
+				ptr := gd.UnsafeGet[gdunsafe.PackedArray[float32]](p_args, i-offset)
 				val := pointers.Let[gd.PackedFloat32Array](ptr)
 				value = Packed.Array[float32](Array.Through(gd.WrapPacked[gd.PackedFloat32Array, float32](val)))
-			case gdextension.TypePackedFloat64Array:
-				ptr := gd.UnsafeGet[gd.PackedPointers](p_args, i-offset)
+			case variant.TypePackedFloat64Array:
+				ptr := gd.UnsafeGet[gdunsafe.PackedArray[float64]](p_args, i-offset)
 				val := pointers.Let[gd.PackedFloat64Array](ptr)
 				value = Packed.Array[float64](Array.Through(gd.WrapPacked[gd.PackedFloat64Array, float64](val)))
-			case gdextension.TypePackedStringArray:
-				ptr := gd.UnsafeGet[gd.PackedPointers](p_args, i-offset)
+			case variant.TypePackedStringArray:
+				ptr := gd.UnsafeGet[gdunsafe.PackedArray[gdunsafe.String]](p_args, i-offset)
 				val := pointers.Let[gd.PackedStringArray](ptr)
 				value = Packed.Strings(Array.Through(gd.WrapPackedStrings(val)))
-			case gdextension.TypePackedVector2Array:
-				ptr := gd.UnsafeGet[gd.PackedPointers](p_args, i-offset)
+			case variant.TypePackedVector2Array:
+				ptr := gd.UnsafeGet[gdunsafe.PackedArray[gd.Vector2]](p_args, i-offset)
 				val := pointers.Let[gd.PackedVector2Array](ptr)
 				value = Packed.Array[gd.Vector2](Array.Through(gd.WrapPacked[gd.PackedVector2Array, gd.Vector2](val)))
-			case gdextension.TypePackedVector3Array:
-				ptr := gd.UnsafeGet[gd.PackedPointers](p_args, i-offset)
+			case variant.TypePackedVector3Array:
+				ptr := gd.UnsafeGet[gdunsafe.PackedArray[gd.Vector3]](p_args, i-offset)
 				val := pointers.Let[gd.PackedVector3Array](ptr)
 				value = Packed.Array[gd.Vector3](Array.Through(gd.WrapPacked[gd.PackedVector3Array, gd.Vector3](val)))
-			case gdextension.TypePackedColorArray:
-				ptr := gd.UnsafeGet[gd.PackedPointers](p_args, i-offset)
+			case variant.TypePackedColorArray:
+				ptr := gd.UnsafeGet[gdunsafe.PackedArray[gd.Color]](p_args, i-offset)
 				val := pointers.Let[gd.PackedColorArray](ptr)
 				value = Packed.Array[gd.Color](Array.Through(gd.WrapPacked[gd.PackedColorArray, gd.Color](val)))
-			case gdextension.TypePackedVector4Array:
-				ptr := gd.UnsafeGet[gd.PackedPointers](p_args, i-offset)
+			case variant.TypePackedVector4Array:
+				ptr := gd.UnsafeGet[gdunsafe.PackedArray[gd.Vector4]](p_args, i-offset)
 				val := pointers.Let[gd.PackedVector4Array](ptr)
 				value = Packed.Array[gd.Vector4](Array.Through(gd.WrapPacked[gd.PackedVector4Array, gd.Vector4](val)))
-			case gdextension.TypeNil:
+			case variant.TypeNil:
 				value = nil
 			default:
 				panic(fmt.Sprintf("gdextension: unsupported Godot -> Go variant type %v", vtype))
@@ -342,7 +333,7 @@ func slowCall(hasContext bool, method reflect.Value, p_args, p_ret gdextension.P
 		case gd.Float:
 			gd.UnsafeSet[gd.Float](p_ret, val)
 		case gd.String:
-			gd.UnsafeSet[gdextension.String](p_ret, pointers.Get(val))
+			gd.UnsafeSet[gdunsafe.String](p_ret, pointers.Get(val))
 			pointers.End(val)
 		case gd.Vector2:
 			gd.UnsafeSet[gd.Vector2](p_ret, val)
@@ -377,20 +368,20 @@ func slowCall(hasContext bool, method reflect.Value, p_args, p_ret gdextension.P
 		case gd.Color:
 			gd.UnsafeSet[gd.Color](p_ret, val)
 		case gd.StringName:
-			gd.UnsafeSet[gdextension.StringName](p_ret, pointers.Get(val))
+			gd.UnsafeSet[gdunsafe.StringName](p_ret, pointers.Get(val))
 			pointers.End(val)
 		case gd.NodePath:
-			gd.UnsafeSet[gdextension.NodePath](p_ret, pointers.Get(val))
+			gd.UnsafeSet[gdunsafe.NodePath](p_ret, pointers.Get(val))
 			pointers.End(val)
 		case gdreference.Object:
-			gd.UnsafeSet[gd.EnginePointer](p_ret, gd.PointerWithOwnershipTransferredToGodot(val))
+			gd.UnsafeSet(p_ret, gd.PointerWithOwnershipTransferredToGodot(val))
 		case [1]gdreference.Object:
-			gd.UnsafeSet[gd.EnginePointer](p_ret, gd.PointerWithOwnershipTransferredToGodot(val[0]))
+			gd.UnsafeSet(p_ret, gd.PointerWithOwnershipTransferredToGodot(val[0]))
 		case gd.Callable:
-			gd.UnsafeSet[[2]uint64](p_ret, pointers.Get(val))
+			gd.UnsafeSet(p_ret, pointers.Get(val))
 			pointers.End(val)
 		case gd.Signal:
-			gd.UnsafeSet[[2]uint64](p_ret, pointers.Get(val))
+			gd.UnsafeSet(p_ret, pointers.Get(val))
 			pointers.End(val)
 		case gd.Dictionary:
 			gd.UnsafeReplaceDictionary(p_ret, pointers.Get(val))
@@ -399,54 +390,54 @@ func slowCall(hasContext bool, method reflect.Value, p_args, p_ret gdextension.P
 			gd.UnsafeReplaceArray(p_ret, pointers.Get(val))
 			pointers.End(val)
 		case gd.PackedByteArray:
-			gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(val))
+			gd.UnsafeSet(p_ret, pointers.Get(val))
 		case gd.PackedInt32Array:
-			gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(val))
+			gd.UnsafeSet(p_ret, pointers.Get(val))
 		case gd.PackedInt64Array:
-			gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(val))
+			gd.UnsafeSet(p_ret, pointers.Get(val))
 		case gd.PackedFloat32Array:
-			gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(val))
+			gd.UnsafeSet(p_ret, pointers.Get(val))
 		case gd.PackedFloat64Array:
-			gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(val))
+			gd.UnsafeSet(p_ret, pointers.Get(val))
 		case gd.PackedStringArray:
-			gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(val))
+			gd.UnsafeSet(p_ret, pointers.Get(val))
 		case gd.PackedVector2Array:
-			gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(val))
+			gd.UnsafeSet(p_ret, pointers.Get(val))
 		case gd.PackedVector3Array:
-			gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(val))
+			gd.UnsafeSet(p_ret, pointers.Get(val))
 		case gd.PackedColorArray:
-			gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(val))
+			gd.UnsafeSet(p_ret, pointers.Get(val))
 		case String.Unicode:
 			in := gd.InternalString(val)
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[gdextension.String](p_ret, raw)
+				gd.UnsafeSet[gdunsafe.String](p_ret, raw)
 			} else {
-				gd.UnsafeSet[gdextension.String](p_ret, pointers.Get(in))
+				gd.UnsafeSet[gdunsafe.String](p_ret, pointers.Get(in))
 			}
 		case String.Name:
 			in := gd.InternalStringName(val)
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[gdextension.StringName](p_ret, raw)
+				gd.UnsafeSet[gdunsafe.StringName](p_ret, raw)
 			} else {
-				gd.UnsafeSet[gdextension.StringName](p_ret, pointers.Get(in))
+				gd.UnsafeSet[gdunsafe.StringName](p_ret, pointers.Get(in))
 			}
 		case Path.ToNode:
 			in := gd.InternalNodePath(val)
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[gdextension.NodePath](p_ret, raw)
+				gd.UnsafeSet[gdunsafe.NodePath](p_ret, raw)
 			} else {
-				gd.UnsafeSet[gdextension.NodePath](p_ret, pointers.Get(in))
+				gd.UnsafeSet[gdunsafe.NodePath](p_ret, pointers.Get(in))
 			}
 		case Callable.Function:
 			in := gd.InternalCallable(val)
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[[2]uint64](p_ret, raw)
+				gd.UnsafeSet(p_ret, raw)
 			} else {
-				gd.UnsafeSet[[2]uint64](p_ret, pointers.Get(in))
+				gd.UnsafeSet(p_ret, pointers.Get(in))
 			}
 		case Dictionary.Any:
 			in := gd.InternalDictionary(val)
@@ -468,9 +459,9 @@ func slowCall(hasContext bool, method reflect.Value, p_args, p_ret gdextension.P
 			in := gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](val.Array))
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, raw)
+				gd.UnsafeSet(p_ret, raw)
 			} else {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(in))
+				gd.UnsafeSet(p_ret, pointers.Get(in))
 			}
 		case RID.Any:
 			gd.UnsafeSet[RID.Any](p_ret, val)
@@ -478,73 +469,73 @@ func slowCall(hasContext bool, method reflect.Value, p_args, p_ret gdextension.P
 			in := gd.InternalPacked[gd.PackedInt32Array, int32](Packed.Array[int32](val))
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, raw)
+				gd.UnsafeSet(p_ret, raw)
 			} else {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(in))
+				gd.UnsafeSet(p_ret, pointers.Get(in))
 			}
 		case Packed.Array[int64]:
 			in := gd.InternalPacked[gd.PackedInt64Array, int64](Packed.Array[int64](val))
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, raw)
+				gd.UnsafeSet(p_ret, raw)
 			} else {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(in))
+				gd.UnsafeSet(p_ret, pointers.Get(in))
 			}
 		case Packed.Array[float32]:
 			in := gd.InternalPacked[gd.PackedFloat32Array, float32](Packed.Array[float32](val))
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, raw)
+				gd.UnsafeSet(p_ret, raw)
 			} else {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(in))
+				gd.UnsafeSet(p_ret, pointers.Get(in))
 			}
 		case Packed.Array[float64]:
 			in := gd.InternalPacked[gd.PackedFloat64Array, float64](Packed.Array[float64](val))
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, raw)
+				gd.UnsafeSet(p_ret, raw)
 			} else {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(in))
+				gd.UnsafeSet(p_ret, pointers.Get(in))
 			}
 		case Packed.Strings:
 			in := gd.InternalPackedStrings(val)
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, raw)
+				gd.UnsafeSet(p_ret, raw)
 			} else {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(in))
+				gd.UnsafeSet(p_ret, pointers.Get(in))
 			}
 		case Packed.Array[gd.Vector2]:
 			in := gd.InternalPacked[gd.PackedVector2Array, gd.Vector2](Packed.Array[gd.Vector2](val))
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, raw)
+				gd.UnsafeSet(p_ret, raw)
 			} else {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(in))
+				gd.UnsafeSet(p_ret, pointers.Get(in))
 			}
 		case Packed.Array[gd.Vector3]:
 			in := gd.InternalPacked[gd.PackedVector3Array, gd.Vector3](Packed.Array[gd.Vector3](val))
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, raw)
+				gd.UnsafeSet(p_ret, raw)
 			} else {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(in))
+				gd.UnsafeSet(p_ret, pointers.Get(in))
 			}
 		case Packed.Array[gd.Color]:
 			in := gd.InternalPacked[gd.PackedColorArray, gd.Color](Packed.Array[gd.Color](val))
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, raw)
+				gd.UnsafeSet(p_ret, raw)
 			} else {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(in))
+				gd.UnsafeSet(p_ret, pointers.Get(in))
 			}
 		case Packed.Array[gd.Vector4]:
 			in := gd.InternalPacked[gd.PackedVector4Array, gd.Vector4](Packed.Array[gd.Vector4](val))
 			raw, ok := pointers.End(in)
 			if ok {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, raw)
+				gd.UnsafeSet(p_ret, raw)
 			} else {
-				gd.UnsafeSet[gd.PackedPointers](p_ret, pointers.Get(in))
+				gd.UnsafeSet(p_ret, pointers.Get(in))
 			}
 		default:
 			if !converted {

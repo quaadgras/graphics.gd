@@ -12,9 +12,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -55,7 +56,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -65,7 +68,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -98,47 +101,47 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.CodeHighlighter
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	add_keyword_color           gdextension.MethodForClass `hash:"1636512886"`
-	remove_keyword_color        gdextension.MethodForClass `hash:"83702148"`
-	has_keyword_color           gdextension.MethodForClass `hash:"3927539163"`
-	get_keyword_color           gdextension.MethodForClass `hash:"3855908743"`
-	set_keyword_colors          gdextension.MethodForClass `hash:"4155329257"`
-	clear_keyword_colors        gdextension.MethodForClass `hash:"3218959716"`
-	get_keyword_colors          gdextension.MethodForClass `hash:"3102165223"`
-	add_member_keyword_color    gdextension.MethodForClass `hash:"1636512886"`
-	remove_member_keyword_color gdextension.MethodForClass `hash:"83702148"`
-	has_member_keyword_color    gdextension.MethodForClass `hash:"3927539163"`
-	get_member_keyword_color    gdextension.MethodForClass `hash:"3855908743"`
-	set_member_keyword_colors   gdextension.MethodForClass `hash:"4155329257"`
-	clear_member_keyword_colors gdextension.MethodForClass `hash:"3218959716"`
-	get_member_keyword_colors   gdextension.MethodForClass `hash:"3102165223"`
-	add_color_region            gdextension.MethodForClass `hash:"2924977451"`
-	remove_color_region         gdextension.MethodForClass `hash:"83702148"`
-	has_color_region            gdextension.MethodForClass `hash:"3927539163"`
-	set_color_regions           gdextension.MethodForClass `hash:"4155329257"`
-	clear_color_regions         gdextension.MethodForClass `hash:"3218959716"`
-	get_color_regions           gdextension.MethodForClass `hash:"3102165223"`
-	set_function_color          gdextension.MethodForClass `hash:"2920490490"`
-	get_function_color          gdextension.MethodForClass `hash:"3444240500"`
-	set_number_color            gdextension.MethodForClass `hash:"2920490490"`
-	get_number_color            gdextension.MethodForClass `hash:"3444240500"`
-	set_symbol_color            gdextension.MethodForClass `hash:"2920490490"`
-	get_symbol_color            gdextension.MethodForClass `hash:"3444240500"`
-	set_member_variable_color   gdextension.MethodForClass `hash:"2920490490"`
-	get_member_variable_color   gdextension.MethodForClass `hash:"3444240500"`
+	add_keyword_color           gdunsafe.Method `hash:"1636512886"`
+	remove_keyword_color        gdunsafe.Method `hash:"83702148"`
+	has_keyword_color           gdunsafe.Method `hash:"3927539163"`
+	get_keyword_color           gdunsafe.Method `hash:"3855908743"`
+	set_keyword_colors          gdunsafe.Method `hash:"4155329257"`
+	clear_keyword_colors        gdunsafe.Method `hash:"3218959716"`
+	get_keyword_colors          gdunsafe.Method `hash:"3102165223"`
+	add_member_keyword_color    gdunsafe.Method `hash:"1636512886"`
+	remove_member_keyword_color gdunsafe.Method `hash:"83702148"`
+	has_member_keyword_color    gdunsafe.Method `hash:"3927539163"`
+	get_member_keyword_color    gdunsafe.Method `hash:"3855908743"`
+	set_member_keyword_colors   gdunsafe.Method `hash:"4155329257"`
+	clear_member_keyword_colors gdunsafe.Method `hash:"3218959716"`
+	get_member_keyword_colors   gdunsafe.Method `hash:"3102165223"`
+	add_color_region            gdunsafe.Method `hash:"2924977451"`
+	remove_color_region         gdunsafe.Method `hash:"83702148"`
+	has_color_region            gdunsafe.Method `hash:"3927539163"`
+	set_color_regions           gdunsafe.Method `hash:"4155329257"`
+	clear_color_regions         gdunsafe.Method `hash:"3218959716"`
+	get_color_regions           gdunsafe.Method `hash:"3102165223"`
+	set_function_color          gdunsafe.Method `hash:"2920490490"`
+	get_function_color          gdunsafe.Method `hash:"3444240500"`
+	set_number_color            gdunsafe.Method `hash:"2920490490"`
+	get_number_color            gdunsafe.Method `hash:"3444240500"`
+	set_symbol_color            gdunsafe.Method `hash:"2920490490"`
+	get_symbol_color            gdunsafe.Method `hash:"3444240500"`
+	set_member_variable_color   gdunsafe.Method `hash:"2920490490"`
+	get_member_variable_color   gdunsafe.Method `hash:"3444240500"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("CodeHighlighter")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("CodeHighlighter")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -279,14 +282,14 @@ type class [1]gdclass.CodeHighlighter
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewCodeHighlighter(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewCodeHighlighter(obj[0])
 		return true
 	}
@@ -302,15 +305,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetCodeHighlighter(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.CodeHighlighter{gdclass.NewCodeHighlighter(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.CodeHighlighter{gdclass.NewCodeHighlighter(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -427,163 +430,191 @@ func (self Instance) SetColorRegions(value map[string]struct {
 }
 
 func (self class) AddKeywordColor(keyword String.Readable, color Color.RGBA) { //gd:CodeHighlighter.add_keyword_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_keyword_color, 0|(gdextension.SizeString<<4)|(gdextension.SizeColor<<8), &struct {
-		keyword gdextension.String
+	r_args := struct {
+		keyword gdunsafe.String
 		color   Color.RGBA
-	}{pointers.Get(gd.InternalString(keyword)), color})
+	}{pointers.Get(gd.InternalString(keyword)), color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_keyword_color, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(keyword)
 }
 func (self class) RemoveKeywordColor(keyword String.Readable) { //gd:CodeHighlighter.remove_keyword_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_keyword_color, 0|(gdextension.SizeString<<4), &struct{ keyword gdextension.String }{pointers.Get(gd.InternalString(keyword))})
+	r_args := struct{ keyword gdunsafe.String }{pointers.Get(gd.InternalString(keyword))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_keyword_color, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(keyword)
 }
 func (self class) HasKeywordColor(keyword String.Readable) bool { //gd:CodeHighlighter.has_keyword_color
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_keyword_color, gdextension.SizeBool|(gdextension.SizeString<<4), &struct{ keyword gdextension.String }{pointers.Get(gd.InternalString(keyword))})
+	r_args := struct{ keyword gdunsafe.String }{pointers.Get(gd.InternalString(keyword))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_keyword_color, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(keyword)
 	var ret = r_ret
 	return ret
 }
 func (self class) GetKeywordColor(keyword String.Readable) Color.RGBA { //gd:CodeHighlighter.get_keyword_color
-	var r_ret = noescape.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_keyword_color, gdextension.SizeColor|(gdextension.SizeString<<4), &struct{ keyword gdextension.String }{pointers.Get(gd.InternalString(keyword))})
+	r_args := struct{ keyword gdunsafe.String }{pointers.Get(gd.InternalString(keyword))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Color.RGBA](methods.get_keyword_color, gdunsafe.Shape(gdunsafe.ShapeColor|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(keyword)
 	var ret = r_ret
 	return ret
 }
 func (self class) SetKeywordColors(keywords Dictionary.Any) { //gd:CodeHighlighter.set_keyword_colors
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_keyword_colors, 0|(gdextension.SizeDictionary<<4), &struct{ keywords gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(keywords))})
+	r_args := struct{ keywords gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(keywords))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_keyword_colors, gdunsafe.Shape(0|(gdunsafe.ShapeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(keywords)
 }
 func (self class) ClearKeywordColors() { //gd:CodeHighlighter.clear_keyword_colors
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_keyword_colors, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_keyword_colors, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetKeywordColors() Dictionary.Any { //gd:CodeHighlighter.get_keyword_colors
-	var r_ret = noescape.Call[gdextension.Dictionary](gd.ObjectChecked(self.AsObject()), methods.get_keyword_colors, gdextension.SizeDictionary, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Dictionary](methods.get_keyword_colors, gdunsafe.Shape(gdunsafe.ShapeDictionary), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) AddMemberKeywordColor(member_keyword String.Readable, color Color.RGBA) { //gd:CodeHighlighter.add_member_keyword_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_member_keyword_color, 0|(gdextension.SizeString<<4)|(gdextension.SizeColor<<8), &struct {
-		member_keyword gdextension.String
+	r_args := struct {
+		member_keyword gdunsafe.String
 		color          Color.RGBA
-	}{pointers.Get(gd.InternalString(member_keyword)), color})
+	}{pointers.Get(gd.InternalString(member_keyword)), color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_member_keyword_color, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(member_keyword)
 }
 func (self class) RemoveMemberKeywordColor(member_keyword String.Readable) { //gd:CodeHighlighter.remove_member_keyword_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_member_keyword_color, 0|(gdextension.SizeString<<4), &struct{ member_keyword gdextension.String }{pointers.Get(gd.InternalString(member_keyword))})
+	r_args := struct{ member_keyword gdunsafe.String }{pointers.Get(gd.InternalString(member_keyword))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_member_keyword_color, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(member_keyword)
 }
 func (self class) HasMemberKeywordColor(member_keyword String.Readable) bool { //gd:CodeHighlighter.has_member_keyword_color
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_member_keyword_color, gdextension.SizeBool|(gdextension.SizeString<<4), &struct{ member_keyword gdextension.String }{pointers.Get(gd.InternalString(member_keyword))})
+	r_args := struct{ member_keyword gdunsafe.String }{pointers.Get(gd.InternalString(member_keyword))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_member_keyword_color, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(member_keyword)
 	var ret = r_ret
 	return ret
 }
 func (self class) GetMemberKeywordColor(member_keyword String.Readable) Color.RGBA { //gd:CodeHighlighter.get_member_keyword_color
-	var r_ret = noescape.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_member_keyword_color, gdextension.SizeColor|(gdextension.SizeString<<4), &struct{ member_keyword gdextension.String }{pointers.Get(gd.InternalString(member_keyword))})
+	r_args := struct{ member_keyword gdunsafe.String }{pointers.Get(gd.InternalString(member_keyword))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Color.RGBA](methods.get_member_keyword_color, gdunsafe.Shape(gdunsafe.ShapeColor|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(member_keyword)
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMemberKeywordColors(member_keyword Dictionary.Any) { //gd:CodeHighlighter.set_member_keyword_colors
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_member_keyword_colors, 0|(gdextension.SizeDictionary<<4), &struct{ member_keyword gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(member_keyword))})
+	r_args := struct{ member_keyword gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(member_keyword))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_member_keyword_colors, gdunsafe.Shape(0|(gdunsafe.ShapeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(member_keyword)
 }
 func (self class) ClearMemberKeywordColors() { //gd:CodeHighlighter.clear_member_keyword_colors
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_member_keyword_colors, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_member_keyword_colors, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMemberKeywordColors() Dictionary.Any { //gd:CodeHighlighter.get_member_keyword_colors
-	var r_ret = noescape.Call[gdextension.Dictionary](gd.ObjectChecked(self.AsObject()), methods.get_member_keyword_colors, gdextension.SizeDictionary, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Dictionary](methods.get_member_keyword_colors, gdunsafe.Shape(gdunsafe.ShapeDictionary), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) AddColorRegion(start_key String.Readable, end_key String.Readable, color Color.RGBA, line_only bool) { //gd:CodeHighlighter.add_color_region
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_color_region, 0|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeColor<<12)|(gdextension.SizeBool<<16), &struct {
-		start_key gdextension.String
-		end_key   gdextension.String
+	r_args := struct {
+		start_key gdunsafe.String
+		end_key   gdunsafe.String
 		color     Color.RGBA
 		line_only bool
-	}{pointers.Get(gd.InternalString(start_key)), pointers.Get(gd.InternalString(end_key)), color, line_only})
+	}{pointers.Get(gd.InternalString(start_key)), pointers.Get(gd.InternalString(end_key)), color, line_only}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_color_region, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeColor<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(start_key)
 	runtime.KeepAlive(end_key)
 }
 func (self class) RemoveColorRegion(start_key String.Readable) { //gd:CodeHighlighter.remove_color_region
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_color_region, 0|(gdextension.SizeString<<4), &struct{ start_key gdextension.String }{pointers.Get(gd.InternalString(start_key))})
+	r_args := struct{ start_key gdunsafe.String }{pointers.Get(gd.InternalString(start_key))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_color_region, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(start_key)
 }
 func (self class) HasColorRegion(start_key String.Readable) bool { //gd:CodeHighlighter.has_color_region
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_color_region, gdextension.SizeBool|(gdextension.SizeString<<4), &struct{ start_key gdextension.String }{pointers.Get(gd.InternalString(start_key))})
+	r_args := struct{ start_key gdunsafe.String }{pointers.Get(gd.InternalString(start_key))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_color_region, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(start_key)
 	var ret = r_ret
 	return ret
 }
 func (self class) SetColorRegions(color_regions Dictionary.Any) { //gd:CodeHighlighter.set_color_regions
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_color_regions, 0|(gdextension.SizeDictionary<<4), &struct{ color_regions gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(color_regions))})
+	r_args := struct{ color_regions gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(color_regions))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_color_regions, gdunsafe.Shape(0|(gdunsafe.ShapeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(color_regions)
 }
 func (self class) ClearColorRegions() { //gd:CodeHighlighter.clear_color_regions
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_color_regions, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_color_regions, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetColorRegions() Dictionary.Any { //gd:CodeHighlighter.get_color_regions
-	var r_ret = noescape.Call[gdextension.Dictionary](gd.ObjectChecked(self.AsObject()), methods.get_color_regions, gdextension.SizeDictionary, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Dictionary](methods.get_color_regions, gdunsafe.Shape(gdunsafe.ShapeDictionary), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) SetFunctionColor(color Color.RGBA) { //gd:CodeHighlighter.set_function_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_function_color, 0|(gdextension.SizeColor<<4), &struct{ color Color.RGBA }{color})
+	r_args := struct{ color Color.RGBA }{color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_function_color, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFunctionColor() Color.RGBA { //gd:CodeHighlighter.get_function_color
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_function_color, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_function_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetNumberColor(color Color.RGBA) { //gd:CodeHighlighter.set_number_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_number_color, 0|(gdextension.SizeColor<<4), &struct{ color Color.RGBA }{color})
+	r_args := struct{ color Color.RGBA }{color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_number_color, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNumberColor() Color.RGBA { //gd:CodeHighlighter.get_number_color
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_number_color, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_number_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSymbolColor(color Color.RGBA) { //gd:CodeHighlighter.set_symbol_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_symbol_color, 0|(gdextension.SizeColor<<4), &struct{ color Color.RGBA }{color})
+	r_args := struct{ color Color.RGBA }{color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_symbol_color, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSymbolColor() Color.RGBA { //gd:CodeHighlighter.get_symbol_color
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_symbol_color, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_symbol_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMemberVariableColor(color Color.RGBA) { //gd:CodeHighlighter.set_member_variable_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_member_variable_color, 0|(gdextension.SizeColor<<4), &struct{ color Color.RGBA }{color})
+	r_args := struct{ color Color.RGBA }{color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_member_variable_color, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMemberVariableColor() Color.RGBA { //gd:CodeHighlighter.get_member_variable_color
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_member_variable_color, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_member_variable_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

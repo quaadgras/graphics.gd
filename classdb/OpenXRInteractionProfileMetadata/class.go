@@ -10,9 +10,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -50,7 +51,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -59,7 +62,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -92,24 +95,24 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.OpenXRInteractionProfileMetadata
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	register_profile_rename      gdextension.MethodForClass `hash:"3186203200"`
-	register_path_rename         gdextension.MethodForClass `hash:"3186203200"`
-	register_top_level_path      gdextension.MethodForClass `hash:"254767734"`
-	register_interaction_profile gdextension.MethodForClass `hash:"254767734"`
-	register_io_path             gdextension.MethodForClass `hash:"3443511926"`
+	register_profile_rename      gdunsafe.Method `hash:"3186203200"`
+	register_path_rename         gdunsafe.Method `hash:"3186203200"`
+	register_top_level_path      gdunsafe.Method `hash:"254767734"`
+	register_interaction_profile gdunsafe.Method `hash:"254767734"`
+	register_io_path             gdunsafe.Method `hash:"3443511926"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("OpenXRInteractionProfileMetadata")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("OpenXRInteractionProfileMetadata")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -173,14 +176,14 @@ type class [1]gdclass.OpenXRInteractionProfileMetadata
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewOpenXRInteractionProfileMetadata(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewOpenXRInteractionProfileMetadata(obj[0])
 		return true
 	}
@@ -196,68 +199,73 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetOpenXRInteractionProfileMetadata(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.OpenXRInteractionProfileMetadata{gdclass.NewOpenXRInteractionProfileMetadata(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.OpenXRInteractionProfileMetadata{gdclass.NewOpenXRInteractionProfileMetadata(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 
 func (self class) RegisterProfileRename(old_name String.Readable, new_name String.Readable) { //gd:OpenXRInteractionProfileMetadata.register_profile_rename
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.register_profile_rename, 0|(gdextension.SizeString<<4)|(gdextension.SizeString<<8), &struct {
-		old_name gdextension.String
-		new_name gdextension.String
-	}{pointers.Get(gd.InternalString(old_name)), pointers.Get(gd.InternalString(new_name))})
+	r_args := struct {
+		old_name gdunsafe.String
+		new_name gdunsafe.String
+	}{pointers.Get(gd.InternalString(old_name)), pointers.Get(gd.InternalString(new_name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.register_profile_rename, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(old_name)
 	runtime.KeepAlive(new_name)
 }
 func (self class) RegisterPathRename(old_name String.Readable, new_name String.Readable) { //gd:OpenXRInteractionProfileMetadata.register_path_rename
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.register_path_rename, 0|(gdextension.SizeString<<4)|(gdextension.SizeString<<8), &struct {
-		old_name gdextension.String
-		new_name gdextension.String
-	}{pointers.Get(gd.InternalString(old_name)), pointers.Get(gd.InternalString(new_name))})
+	r_args := struct {
+		old_name gdunsafe.String
+		new_name gdunsafe.String
+	}{pointers.Get(gd.InternalString(old_name)), pointers.Get(gd.InternalString(new_name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.register_path_rename, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(old_name)
 	runtime.KeepAlive(new_name)
 }
 func (self class) RegisterTopLevelPath(display_name String.Readable, openxr_path String.Readable, openxr_extension_names String.Readable) { //gd:OpenXRInteractionProfileMetadata.register_top_level_path
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.register_top_level_path, 0|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeString<<12), &struct {
-		display_name           gdextension.String
-		openxr_path            gdextension.String
-		openxr_extension_names gdextension.String
-	}{pointers.Get(gd.InternalString(display_name)), pointers.Get(gd.InternalString(openxr_path)), pointers.Get(gd.InternalString(openxr_extension_names))})
+	r_args := struct {
+		display_name           gdunsafe.String
+		openxr_path            gdunsafe.String
+		openxr_extension_names gdunsafe.String
+	}{pointers.Get(gd.InternalString(display_name)), pointers.Get(gd.InternalString(openxr_path)), pointers.Get(gd.InternalString(openxr_extension_names))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.register_top_level_path, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(display_name)
 	runtime.KeepAlive(openxr_path)
 	runtime.KeepAlive(openxr_extension_names)
 }
 func (self class) RegisterInteractionProfile(display_name String.Readable, openxr_path String.Readable, openxr_extension_names String.Readable) { //gd:OpenXRInteractionProfileMetadata.register_interaction_profile
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.register_interaction_profile, 0|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeString<<12), &struct {
-		display_name           gdextension.String
-		openxr_path            gdextension.String
-		openxr_extension_names gdextension.String
-	}{pointers.Get(gd.InternalString(display_name)), pointers.Get(gd.InternalString(openxr_path)), pointers.Get(gd.InternalString(openxr_extension_names))})
+	r_args := struct {
+		display_name           gdunsafe.String
+		openxr_path            gdunsafe.String
+		openxr_extension_names gdunsafe.String
+	}{pointers.Get(gd.InternalString(display_name)), pointers.Get(gd.InternalString(openxr_path)), pointers.Get(gd.InternalString(openxr_extension_names))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.register_interaction_profile, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(display_name)
 	runtime.KeepAlive(openxr_path)
 	runtime.KeepAlive(openxr_extension_names)
 }
 func (self class) RegisterIoPath(interaction_profile String.Readable, display_name String.Readable, toplevel_path String.Readable, openxr_path String.Readable, openxr_extension_names String.Readable, action_type OpenXRAction.ActionType) { //gd:OpenXRInteractionProfileMetadata.register_io_path
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.register_io_path, 0|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeString<<12)|(gdextension.SizeString<<16)|(gdextension.SizeString<<20)|(gdextension.SizeInt<<24), &struct {
-		interaction_profile    gdextension.String
-		display_name           gdextension.String
-		toplevel_path          gdextension.String
-		openxr_path            gdextension.String
-		openxr_extension_names gdextension.String
+	r_args := struct {
+		interaction_profile    gdunsafe.String
+		display_name           gdunsafe.String
+		toplevel_path          gdunsafe.String
+		openxr_path            gdunsafe.String
+		openxr_extension_names gdunsafe.String
 		action_type            OpenXRAction.ActionType
-	}{pointers.Get(gd.InternalString(interaction_profile)), pointers.Get(gd.InternalString(display_name)), pointers.Get(gd.InternalString(toplevel_path)), pointers.Get(gd.InternalString(openxr_path)), pointers.Get(gd.InternalString(openxr_extension_names)), action_type})
+	}{pointers.Get(gd.InternalString(interaction_profile)), pointers.Get(gd.InternalString(display_name)), pointers.Get(gd.InternalString(toplevel_path)), pointers.Get(gd.InternalString(openxr_path)), pointers.Get(gd.InternalString(openxr_extension_names)), action_type}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.register_io_path, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeString<<12)|(gdunsafe.ShapeString<<16)|(gdunsafe.ShapeString<<20)|(gdunsafe.ShapeInt<<24)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(interaction_profile)
 	runtime.KeepAlive(display_name)

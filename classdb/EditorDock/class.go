@@ -48,9 +48,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -97,7 +98,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -107,7 +110,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -142,46 +145,46 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.EditorDock
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	open                  gdextension.MethodForClass `hash:"3218959716"`
-	make_visible          gdextension.MethodForClass `hash:"3218959716"`
-	close                 gdextension.MethodForClass `hash:"3218959716"`
-	set_title             gdextension.MethodForClass `hash:"83702148"`
-	get_title             gdextension.MethodForClass `hash:"201670096"`
-	set_layout_key        gdextension.MethodForClass `hash:"83702148"`
-	get_layout_key        gdextension.MethodForClass `hash:"201670096"`
-	set_global            gdextension.MethodForClass `hash:"2586408642"`
-	is_global             gdextension.MethodForClass `hash:"36873697"`
-	set_transient         gdextension.MethodForClass `hash:"2586408642"`
-	is_transient          gdextension.MethodForClass `hash:"36873697"`
-	set_closable          gdextension.MethodForClass `hash:"2586408642"`
-	is_closable           gdextension.MethodForClass `hash:"36873697"`
-	set_icon_name         gdextension.MethodForClass `hash:"3304788590"`
-	get_icon_name         gdextension.MethodForClass `hash:"2002593661"`
-	set_dock_icon         gdextension.MethodForClass `hash:"4051416890"`
-	get_dock_icon         gdextension.MethodForClass `hash:"3635182373"`
-	set_force_show_icon   gdextension.MethodForClass `hash:"2586408642"`
-	get_force_show_icon   gdextension.MethodForClass `hash:"36873697"`
-	set_title_color       gdextension.MethodForClass `hash:"2920490490"`
-	get_title_color       gdextension.MethodForClass `hash:"3444240500"`
-	set_dock_shortcut     gdextension.MethodForClass `hash:"857163497"`
-	get_dock_shortcut     gdextension.MethodForClass `hash:"3415666916"`
-	set_default_slot      gdextension.MethodForClass `hash:"4142995464"`
-	get_default_slot      gdextension.MethodForClass `hash:"3298961740"`
-	set_available_layouts gdextension.MethodForClass `hash:"3440531249"`
-	get_available_layouts gdextension.MethodForClass `hash:"495015512"`
+	open                  gdunsafe.Method `hash:"3218959716"`
+	make_visible          gdunsafe.Method `hash:"3218959716"`
+	close                 gdunsafe.Method `hash:"3218959716"`
+	set_title             gdunsafe.Method `hash:"83702148"`
+	get_title             gdunsafe.Method `hash:"201670096"`
+	set_layout_key        gdunsafe.Method `hash:"83702148"`
+	get_layout_key        gdunsafe.Method `hash:"201670096"`
+	set_global            gdunsafe.Method `hash:"2586408642"`
+	is_global             gdunsafe.Method `hash:"36873697"`
+	set_transient         gdunsafe.Method `hash:"2586408642"`
+	is_transient          gdunsafe.Method `hash:"36873697"`
+	set_closable          gdunsafe.Method `hash:"2586408642"`
+	is_closable           gdunsafe.Method `hash:"36873697"`
+	set_icon_name         gdunsafe.Method `hash:"3304788590"`
+	get_icon_name         gdunsafe.Method `hash:"2002593661"`
+	set_dock_icon         gdunsafe.Method `hash:"4051416890"`
+	get_dock_icon         gdunsafe.Method `hash:"3635182373"`
+	set_force_show_icon   gdunsafe.Method `hash:"2586408642"`
+	get_force_show_icon   gdunsafe.Method `hash:"36873697"`
+	set_title_color       gdunsafe.Method `hash:"2920490490"`
+	get_title_color       gdunsafe.Method `hash:"3444240500"`
+	set_dock_shortcut     gdunsafe.Method `hash:"857163497"`
+	get_dock_shortcut     gdunsafe.Method `hash:"3415666916"`
+	set_default_slot      gdunsafe.Method `hash:"4142995464"`
+	get_default_slot      gdunsafe.Method `hash:"3298961740"`
+	set_available_layouts gdunsafe.Method `hash:"3440531249"`
+	get_available_layouts gdunsafe.Method `hash:"495015512"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("EditorDock")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("EditorDock")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, true)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -250,7 +253,7 @@ Implement this method to handle the layout switching for this dock. 'layout' is 
 	}
 */
 func (Instance) _update_layout(impl func(ptr gdclass.Receiver, layout int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var layout = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, int(layout))
@@ -264,11 +267,11 @@ Implement this method to handle saving this dock's layout. It's equivalent to [E
 [LayoutKey]: https://pkg.go.dev/graphics.gd/classdb/EditorDock#Instance.LayoutKey
 */
 func (Instance) _save_layout_to_config(impl func(ptr gdclass.Receiver, config ConfigFile.Instance, section string)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var config = [1]gdclass.ConfigFile{gdclass.NewConfigFile(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var config = [1]gdclass.ConfigFile{gdclass.NewConfigFile(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetConfigFile(config[0])[0])
-		var section = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 1)))))
+		var section = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(section))
 		self := gdclass.ReceiverOf(class)
 		impl(self, config, section.String())
@@ -282,11 +285,11 @@ Implement this method to handle loading this dock's layout. It's equivalent to [
 [LayoutKey]: https://pkg.go.dev/graphics.gd/classdb/EditorDock#Instance.LayoutKey
 */
 func (Instance) _load_layout_from_config(impl func(ptr gdclass.Receiver, config ConfigFile.Instance, section string)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var config = [1]gdclass.ConfigFile{gdclass.NewConfigFile(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var config = [1]gdclass.ConfigFile{gdclass.NewConfigFile(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetConfigFile(config[0])[0])
-		var section = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 1)))))
+		var section = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(section))
 		self := gdclass.ReceiverOf(class)
 		impl(self, config, section.String())
@@ -324,14 +327,14 @@ type class [1]gdclass.EditorDock
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewEditorDock(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewEditorDock(obj[0])
 		return true
 	}
@@ -347,15 +350,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetEditorDock(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.EditorDock{gdclass.NewEditorDock(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.EditorDock{gdclass.NewEditorDock(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -536,29 +539,29 @@ func (self Instance) SetAvailableLayouts(value DockLayout) Instance { //gd:Edito
 	return self
 }
 func (class) _update_layout(impl func(ptr gdclass.Receiver, layout int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var layout = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, layout)
 	}
 }
 func (class) _save_layout_to_config(impl func(ptr gdclass.Receiver, config [1]gdclass.ConfigFile, section String.Readable)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var config = [1]gdclass.ConfigFile{gdclass.NewConfigFile(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var config = [1]gdclass.ConfigFile{gdclass.NewConfigFile(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetConfigFile(config[0])[0])
-		var section = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 1)))))
+		var section = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(section))
 		self := gdclass.ReceiverOf(class)
 		impl(self, config, section)
 	}
 }
 func (class) _load_layout_from_config(impl func(ptr gdclass.Receiver, config [1]gdclass.ConfigFile, section String.Readable)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var config = [1]gdclass.ConfigFile{gdclass.NewConfigFile(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var config = [1]gdclass.ConfigFile{gdclass.NewConfigFile(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetConfigFile(config[0])[0])
-		var section = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdextension.String](p_args, 1)))))
+		var section = String.Via(gd.WrapString(pointers.Pin(pointers.New[gd.String](gd.UnsafeGet[gdunsafe.String](p_args, 1)))))
 		defer pointers.End(gd.InternalString(section))
 		self := gdclass.ReceiverOf(class)
 		impl(self, config, section)
@@ -566,138 +569,165 @@ func (class) _load_layout_from_config(impl func(ptr gdclass.Receiver, config [1]
 }
 
 func (self class) Open() { //gd:EditorDock.open
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.open, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.open, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MakeVisible() { //gd:EditorDock.make_visible
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.make_visible, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.make_visible, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Close() { //gd:EditorDock.close
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.close, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.close, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetTitle(title String.Readable) { //gd:EditorDock.set_title
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_title, 0|(gdextension.SizeString<<4), &struct{ title gdextension.String }{pointers.Get(gd.InternalString(title))})
+	r_args := struct{ title gdunsafe.String }{pointers.Get(gd.InternalString(title))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_title, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(title)
 }
 func (self class) GetTitle() String.Readable { //gd:EditorDock.get_title
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_title, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_title, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetLayoutKey(layout_key String.Readable) { //gd:EditorDock.set_layout_key
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_layout_key, 0|(gdextension.SizeString<<4), &struct{ layout_key gdextension.String }{pointers.Get(gd.InternalString(layout_key))})
+	r_args := struct{ layout_key gdunsafe.String }{pointers.Get(gd.InternalString(layout_key))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_layout_key, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(layout_key)
 }
 func (self class) GetLayoutKey() String.Readable { //gd:EditorDock.get_layout_key
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_layout_key, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_layout_key, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetGlobal(global bool) { //gd:EditorDock.set_global
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_global, 0|(gdextension.SizeBool<<4), &struct{ global bool }{global})
+	r_args := struct{ global bool }{global}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_global, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsGlobal() bool { //gd:EditorDock.is_global
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_global, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_global, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTransient(transient bool) { //gd:EditorDock.set_transient
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_transient, 0|(gdextension.SizeBool<<4), &struct{ transient bool }{transient})
+	r_args := struct{ transient bool }{transient}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_transient, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsTransient() bool { //gd:EditorDock.is_transient
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_transient, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_transient, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetClosable(closable bool) { //gd:EditorDock.set_closable
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_closable, 0|(gdextension.SizeBool<<4), &struct{ closable bool }{closable})
+	r_args := struct{ closable bool }{closable}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_closable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsClosable() bool { //gd:EditorDock.is_closable
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_closable, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_closable, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetIconName(icon_name String.Name) { //gd:EditorDock.set_icon_name
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_icon_name, 0|(gdextension.SizeStringName<<4), &struct{ icon_name gdextension.StringName }{pointers.Get(gd.InternalStringName(icon_name))})
+	r_args := struct{ icon_name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(icon_name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_icon_name, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(icon_name)
 }
 func (self class) GetIconName() String.Name { //gd:EditorDock.get_icon_name
-	var r_ret = noescape.Call[gdextension.StringName](gd.ObjectChecked(self.AsObject()), methods.get_icon_name, gdextension.SizeStringName, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.StringName](methods.get_icon_name, gdunsafe.Shape(gdunsafe.ShapeStringName), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) SetDockIcon(icon [1]gdclass.Texture2D) { //gd:EditorDock.set_dock_icon
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_dock_icon, 0|(gdextension.SizeObject<<4), &struct{ icon gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0]))})
+	r_args := struct{ icon gdunsafe.Object }{gdreference.GetObject(gdclass.GetTexture2D(icon[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_dock_icon, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(icon[0].Anchor())
 }
 func (self class) GetDockIcon() [1]gdclass.Texture2D { //gd:EditorDock.get_dock_icon
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_dock_icon, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_dock_icon, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Texture2D{gdclass.NewTexture2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetForceShowIcon(force bool) { //gd:EditorDock.set_force_show_icon
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_force_show_icon, 0|(gdextension.SizeBool<<4), &struct{ force bool }{force})
+	r_args := struct{ force bool }{force}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_force_show_icon, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetForceShowIcon() bool { //gd:EditorDock.get_force_show_icon
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_force_show_icon, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_force_show_icon, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTitleColor(color Color.RGBA) { //gd:EditorDock.set_title_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_title_color, 0|(gdextension.SizeColor<<4), &struct{ color Color.RGBA }{color})
+	r_args := struct{ color Color.RGBA }{color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_title_color, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTitleColor() Color.RGBA { //gd:EditorDock.get_title_color
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_title_color, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_title_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDockShortcut(shortcut [1]gdclass.Shortcut) { //gd:EditorDock.set_dock_shortcut
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_dock_shortcut, 0|(gdextension.SizeObject<<4), &struct{ shortcut gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetShortcut(shortcut[0])[0]))})
+	r_args := struct{ shortcut gdunsafe.Object }{gdreference.GetObject(gdclass.GetShortcut(shortcut[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_dock_shortcut, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(shortcut[0].Anchor())
 }
 func (self class) GetDockShortcut() [1]gdclass.Shortcut { //gd:EditorDock.get_dock_shortcut
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_dock_shortcut, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_dock_shortcut, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Shortcut{gdclass.NewShortcut(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetDefaultSlot(slot DockSlot) { //gd:EditorDock.set_default_slot
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_default_slot, 0|(gdextension.SizeInt<<4), &struct{ slot DockSlot }{slot})
+	r_args := struct{ slot DockSlot }{slot}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_default_slot, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDefaultSlot() DockSlot { //gd:EditorDock.get_default_slot
-	var r_ret = jumponly.Call[DockSlot](gd.ObjectChecked(self.AsObject()), methods.get_default_slot, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[DockSlot](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_default_slot, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAvailableLayouts(layouts DockLayout) { //gd:EditorDock.set_available_layouts
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_available_layouts, 0|(gdextension.SizeInt<<4), &struct{ layouts DockLayout }{layouts})
+	r_args := struct{ layouts DockLayout }{layouts}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_available_layouts, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAvailableLayouts() DockLayout { //gd:EditorDock.get_available_layouts
-	var r_ret = jumponly.Call[DockLayout](gd.ObjectChecked(self.AsObject()), methods.get_available_layouts, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[DockLayout](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_available_layouts, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -23,9 +23,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -66,7 +67,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -75,7 +78,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -110,20 +113,20 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.VisualShaderNodeCustom
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	get_option_index gdextension.MethodForClass `hash:"923996154"`
+	get_option_index gdunsafe.Method `hash:"923996154"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("VisualShaderNodeCustom")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("VisualShaderNodeCustom")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -318,7 +321,7 @@ Override this method to define the name of the associated custom node in the Vis
 Defining this method is optional, but recommended. If not overridden, the node will be named as "Unnamed".
 */
 func (Instance) _get_name(impl func(ptr gdclass.Receiver) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
@@ -336,7 +339,7 @@ Override this method to define the description of the associated custom node in 
 Defining this method is optional.
 */
 func (Instance) _get_description(impl func(ptr gdclass.Receiver) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
@@ -354,7 +357,7 @@ Override this method to define the path to the associated custom node in the Vis
 Defining this method is optional. If not overridden, the node will be filed under the "Addons" category.
 */
 func (Instance) _get_category(impl func(ptr gdclass.Receiver) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
@@ -372,7 +375,7 @@ Override this method to define the return icon of the associated custom node in 
 Defining this method is optional. If not overridden, no return icon is shown.
 */
 func (Instance) _get_return_icon_type(impl func(ptr gdclass.Receiver) VisualShaderNode.PortType) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
@@ -385,7 +388,7 @@ Override this method to define the number of input ports of the associated custo
 Defining this method is required. If not overridden, the node has no input ports.
 */
 func (Instance) _get_input_port_count(impl func(ptr gdclass.Receiver) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, int64(ret))
@@ -398,7 +401,7 @@ Override this method to define the returned type of each input port of the assoc
 Defining this method is optional, but recommended. If not overridden, input ports will return the [Visualshadernode.PortTypeScalar] type.
 */
 func (Instance) _get_input_port_type(impl func(ptr gdclass.Receiver, port int) VisualShaderNode.PortType) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var port = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(port))
@@ -414,7 +417,7 @@ Defining this method is optional, but recommended. If not overridden, input port
 [GetCode]: https://pkg.go.dev/graphics.gd/classdb/VisualShaderNodeCustom#Interface
 */
 func (Instance) _get_input_port_name(impl func(ptr gdclass.Receiver, port int) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var port = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(port))
@@ -435,7 +438,7 @@ Defining this method is required. If not overridden, the node has no default val
 [VisualShaderNode.SetInputPortDefaultValue]: https://pkg.go.dev/graphics.gd/classdb/VisualShaderNode#Instance.SetInputPortDefaultValue
 */
 func (Instance) _get_input_port_default_value(impl func(ptr gdclass.Receiver, port int) any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var port = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(port))
@@ -454,7 +457,7 @@ Override this method to define the input port which should be connected by defau
 Defining this method is optional. If not overridden, the connection will be created to the first valid port.
 */
 func (Instance) _get_default_input_port(impl func(ptr gdclass.Receiver, atype VisualShaderNode.PortType) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var atype = gd.UnsafeGet[VisualShaderNode.PortType](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, atype)
@@ -468,7 +471,7 @@ Override this method to define the number of output ports of the associated cust
 Defining this method is required. If not overridden, the node has no output ports.
 */
 func (Instance) _get_output_port_count(impl func(ptr gdclass.Receiver) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, int64(ret))
@@ -481,7 +484,7 @@ Override this method to define the returned type of each output port of the asso
 Defining this method is optional, but recommended. If not overridden, output ports will return the [Visualshadernode.PortTypeScalar] type.
 */
 func (Instance) _get_output_port_type(impl func(ptr gdclass.Receiver, port int) VisualShaderNode.PortType) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var port = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(port))
@@ -497,7 +500,7 @@ Defining this method is optional, but recommended. If not overridden, output por
 [GetCode]: https://pkg.go.dev/graphics.gd/classdb/VisualShaderNodeCustom#Interface
 */
 func (Instance) _get_output_port_name(impl func(ptr gdclass.Receiver, port int) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var port = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(port))
@@ -516,7 +519,7 @@ Override this method to define the number of the properties.
 Defining this method is optional.
 */
 func (Instance) _get_property_count(impl func(ptr gdclass.Receiver) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, int64(ret))
@@ -529,7 +532,7 @@ Override this method to define the names of the property of the associated custo
 Defining this method is optional.
 */
 func (Instance) _get_property_name(impl func(ptr gdclass.Receiver, index int) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(index))
@@ -548,7 +551,7 @@ Override this method to define the default index of the property of the associat
 Defining this method is optional.
 */
 func (Instance) _get_property_default_index(impl func(ptr gdclass.Receiver, index int) int) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(index))
@@ -562,7 +565,7 @@ Override this method to define the options inside the drop-down list property of
 Defining this method is optional.
 */
 func (Instance) _get_property_options(impl func(ptr gdclass.Receiver, index int) []string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(index))
@@ -587,10 +590,10 @@ You can customize the generated code based on the shader 'mode' and/or 'type'.
 Defining this method is required.
 */
 func (Instance) _get_code(impl func(ptr gdclass.Receiver, input_vars []string, output_vars []string, mode Shader.Mode, atype VisualShader.Type) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var input_vars = Array.Through(gd.WrapArray[String.Readable](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdextension.Array](p_args, 0)))))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var input_vars = Array.Through(gd.WrapArray[String.Readable](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 0)))))
 		defer pointers.End(gd.InternalArray(input_vars))
-		var output_vars = Array.Through(gd.WrapArray[String.Readable](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdextension.Array](p_args, 1)))))
+		var output_vars = Array.Through(gd.WrapArray[String.Readable](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 1)))))
 		defer pointers.End(gd.InternalArray(output_vars))
 		var mode = gd.UnsafeGet[Shader.Mode](p_args, 2)
 		var atype = gd.UnsafeGet[VisualShader.Type](p_args, 3)
@@ -615,7 +618,7 @@ You can customize the generated code based on the shader 'mode' and/or 'type'.
 Defining this method is optional.
 */
 func (Instance) _get_func_code(impl func(ptr gdclass.Receiver, mode Shader.Mode, atype VisualShader.Type) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var mode = gd.UnsafeGet[Shader.Mode](p_args, 0)
 		var atype = gd.UnsafeGet[VisualShader.Type](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -639,7 +642,7 @@ You can customize the generated code based on the shader 'mode'.
 Defining this method is optional.
 */
 func (Instance) _get_global_code(impl func(ptr gdclass.Receiver, mode Shader.Mode) string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var mode = gd.UnsafeGet[Shader.Mode](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, mode)
@@ -658,7 +661,7 @@ Override this method to enable the high-end mark in the Visual Shader Editor's m
 Defining this method is optional. If not overridden, it's false, which indicates this node works with all renderers (including Compatibility).
 */
 func (Instance) _is_highend(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
@@ -671,7 +674,7 @@ Override this method to prevent the node to be visible in the member dialog for 
 Defining this method is optional. If not overridden, it's true.
 */
 func (Instance) _is_available(impl func(ptr gdclass.Receiver, mode Shader.Mode, atype VisualShader.Type) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var mode = gd.UnsafeGet[Shader.Mode](p_args, 0)
 		var atype = gd.UnsafeGet[VisualShader.Type](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -696,14 +699,14 @@ type class [1]gdclass.VisualShaderNodeCustom
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewVisualShaderNodeCustom(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewVisualShaderNodeCustom(obj[0])
 		return true
 	}
@@ -719,20 +722,20 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetVisualShaderNodeCustom(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.VisualShaderNodeCustom{gdclass.NewVisualShaderNodeCustom(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.VisualShaderNodeCustom{gdclass.NewVisualShaderNodeCustom(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 func (class) _get_name(impl func(ptr gdclass.Receiver) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(ret))
@@ -744,7 +747,7 @@ func (class) _get_name(impl func(ptr gdclass.Receiver) String.Readable) (cb gd.E
 	}
 }
 func (class) _get_description(impl func(ptr gdclass.Receiver) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(ret))
@@ -756,7 +759,7 @@ func (class) _get_description(impl func(ptr gdclass.Receiver) String.Readable) (
 	}
 }
 func (class) _get_category(impl func(ptr gdclass.Receiver) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		ptr, ok := pointers.End(gd.InternalString(ret))
@@ -768,21 +771,21 @@ func (class) _get_category(impl func(ptr gdclass.Receiver) String.Readable) (cb 
 	}
 }
 func (class) _get_return_icon_type(impl func(ptr gdclass.Receiver) VisualShaderNode.PortType) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_input_port_count(impl func(ptr gdclass.Receiver) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_input_port_type(impl func(ptr gdclass.Receiver, port int64) VisualShaderNode.PortType) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var port = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, port)
@@ -790,7 +793,7 @@ func (class) _get_input_port_type(impl func(ptr gdclass.Receiver, port int64) Vi
 	}
 }
 func (class) _get_input_port_name(impl func(ptr gdclass.Receiver, port int64) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var port = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, port)
@@ -803,7 +806,7 @@ func (class) _get_input_port_name(impl func(ptr gdclass.Receiver, port int64) St
 	}
 }
 func (class) _get_input_port_default_value(impl func(ptr gdclass.Receiver, port int64) variant.Any) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var port = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, port)
@@ -816,7 +819,7 @@ func (class) _get_input_port_default_value(impl func(ptr gdclass.Receiver, port 
 	}
 }
 func (class) _get_default_input_port(impl func(ptr gdclass.Receiver, atype VisualShaderNode.PortType) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var atype = gd.UnsafeGet[VisualShaderNode.PortType](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, atype)
@@ -824,14 +827,14 @@ func (class) _get_default_input_port(impl func(ptr gdclass.Receiver, atype Visua
 	}
 }
 func (class) _get_output_port_count(impl func(ptr gdclass.Receiver) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_output_port_type(impl func(ptr gdclass.Receiver, port int64) VisualShaderNode.PortType) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var port = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, port)
@@ -839,7 +842,7 @@ func (class) _get_output_port_type(impl func(ptr gdclass.Receiver, port int64) V
 	}
 }
 func (class) _get_output_port_name(impl func(ptr gdclass.Receiver, port int64) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var port = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, port)
@@ -852,14 +855,14 @@ func (class) _get_output_port_name(impl func(ptr gdclass.Receiver, port int64) S
 	}
 }
 func (class) _get_property_count(impl func(ptr gdclass.Receiver) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _get_property_name(impl func(ptr gdclass.Receiver, index int64) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, index)
@@ -872,7 +875,7 @@ func (class) _get_property_name(impl func(ptr gdclass.Receiver, index int64) Str
 	}
 }
 func (class) _get_property_default_index(impl func(ptr gdclass.Receiver, index int64) int64) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, index)
@@ -880,7 +883,7 @@ func (class) _get_property_default_index(impl func(ptr gdclass.Receiver, index i
 	}
 }
 func (class) _get_property_options(impl func(ptr gdclass.Receiver, index int64) Packed.Strings) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, index)
@@ -893,10 +896,10 @@ func (class) _get_property_options(impl func(ptr gdclass.Receiver, index int64) 
 	}
 }
 func (class) _get_code(impl func(ptr gdclass.Receiver, input_vars Array.Contains[String.Readable], output_vars Array.Contains[String.Readable], mode Shader.Mode, atype VisualShader.Type) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var input_vars = Array.Through(gd.WrapArray[String.Readable](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdextension.Array](p_args, 0)))))
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var input_vars = Array.Through(gd.WrapArray[String.Readable](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 0)))))
 		defer pointers.End(gd.InternalArray(input_vars))
-		var output_vars = Array.Through(gd.WrapArray[String.Readable](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdextension.Array](p_args, 1)))))
+		var output_vars = Array.Through(gd.WrapArray[String.Readable](pointers.Pin(pointers.New[gd.Array](gd.UnsafeGet[gdunsafe.Array](p_args, 1)))))
 		defer pointers.End(gd.InternalArray(output_vars))
 		var mode = gd.UnsafeGet[Shader.Mode](p_args, 2)
 		var atype = gd.UnsafeGet[VisualShader.Type](p_args, 3)
@@ -911,7 +914,7 @@ func (class) _get_code(impl func(ptr gdclass.Receiver, input_vars Array.Contains
 	}
 }
 func (class) _get_func_code(impl func(ptr gdclass.Receiver, mode Shader.Mode, atype VisualShader.Type) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var mode = gd.UnsafeGet[Shader.Mode](p_args, 0)
 		var atype = gd.UnsafeGet[VisualShader.Type](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -925,7 +928,7 @@ func (class) _get_func_code(impl func(ptr gdclass.Receiver, mode Shader.Mode, at
 	}
 }
 func (class) _get_global_code(impl func(ptr gdclass.Receiver, mode Shader.Mode) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var mode = gd.UnsafeGet[Shader.Mode](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, mode)
@@ -938,14 +941,14 @@ func (class) _get_global_code(impl func(ptr gdclass.Receiver, mode Shader.Mode) 
 	}
 }
 func (class) _is_highend(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _is_available(impl func(ptr gdclass.Receiver, mode Shader.Mode, atype VisualShader.Type) bool) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var mode = gd.UnsafeGet[Shader.Mode](p_args, 0)
 		var atype = gd.UnsafeGet[VisualShader.Type](p_args, 1)
 		self := gdclass.ReceiverOf(class)
@@ -955,7 +958,8 @@ func (class) _is_available(impl func(ptr gdclass.Receiver, mode Shader.Mode, aty
 }
 
 func (self class) GetOptionIndex(option int64) int64 { //gd:VisualShaderNodeCustom.get_option_index
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_option_index, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ option int64 }{option})
+	r_args := struct{ option int64 }{option}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_option_index, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

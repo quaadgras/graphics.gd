@@ -10,9 +10,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -54,7 +55,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -64,7 +67,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -97,46 +100,46 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.SplitContainer
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_split_offsets                        gdextension.MethodForClass `hash:"3614634198"`
-	get_split_offsets                        gdextension.MethodForClass `hash:"1930428628"`
-	clamp_split_offset                       gdextension.MethodForClass `hash:"1995695955"`
-	set_collapsed                            gdextension.MethodForClass `hash:"2586408642"`
-	is_collapsed                             gdextension.MethodForClass `hash:"36873697"`
-	set_dragger_visibility                   gdextension.MethodForClass `hash:"1168273952"`
-	get_dragger_visibility                   gdextension.MethodForClass `hash:"967297479"`
-	set_vertical                             gdextension.MethodForClass `hash:"2586408642"`
-	is_vertical                              gdextension.MethodForClass `hash:"36873697"`
-	set_dragging_enabled                     gdextension.MethodForClass `hash:"2586408642"`
-	is_dragging_enabled                      gdextension.MethodForClass `hash:"36873697"`
-	set_drag_area_margin_begin               gdextension.MethodForClass `hash:"1286410249"`
-	get_drag_area_margin_begin               gdextension.MethodForClass `hash:"3905245786"`
-	set_drag_area_margin_end                 gdextension.MethodForClass `hash:"1286410249"`
-	get_drag_area_margin_end                 gdextension.MethodForClass `hash:"3905245786"`
-	set_drag_area_offset                     gdextension.MethodForClass `hash:"1286410249"`
-	get_drag_area_offset                     gdextension.MethodForClass `hash:"3905245786"`
-	set_drag_area_highlight_in_editor        gdextension.MethodForClass `hash:"2586408642"`
-	is_drag_area_highlight_in_editor_enabled gdextension.MethodForClass `hash:"36873697"`
-	get_drag_area_controls                   gdextension.MethodForClass `hash:"2915620761"`
-	set_touch_dragger_enabled                gdextension.MethodForClass `hash:"2586408642"`
-	is_touch_dragger_enabled                 gdextension.MethodForClass `hash:"36873697"`
-	set_drag_nested_intersections            gdextension.MethodForClass `hash:"2586408642"`
-	is_dragging_nested_intersections         gdextension.MethodForClass `hash:"36873697"`
-	get_drag_area_control                    gdextension.MethodForClass `hash:"829782337"`
-	set_split_offset                         gdextension.MethodForClass `hash:"1286410249"`
-	get_split_offset                         gdextension.MethodForClass `hash:"3905245786"`
+	set_split_offsets                        gdunsafe.Method `hash:"3614634198"`
+	get_split_offsets                        gdunsafe.Method `hash:"1930428628"`
+	clamp_split_offset                       gdunsafe.Method `hash:"1995695955"`
+	set_collapsed                            gdunsafe.Method `hash:"2586408642"`
+	is_collapsed                             gdunsafe.Method `hash:"36873697"`
+	set_dragger_visibility                   gdunsafe.Method `hash:"1168273952"`
+	get_dragger_visibility                   gdunsafe.Method `hash:"967297479"`
+	set_vertical                             gdunsafe.Method `hash:"2586408642"`
+	is_vertical                              gdunsafe.Method `hash:"36873697"`
+	set_dragging_enabled                     gdunsafe.Method `hash:"2586408642"`
+	is_dragging_enabled                      gdunsafe.Method `hash:"36873697"`
+	set_drag_area_margin_begin               gdunsafe.Method `hash:"1286410249"`
+	get_drag_area_margin_begin               gdunsafe.Method `hash:"3905245786"`
+	set_drag_area_margin_end                 gdunsafe.Method `hash:"1286410249"`
+	get_drag_area_margin_end                 gdunsafe.Method `hash:"3905245786"`
+	set_drag_area_offset                     gdunsafe.Method `hash:"1286410249"`
+	get_drag_area_offset                     gdunsafe.Method `hash:"3905245786"`
+	set_drag_area_highlight_in_editor        gdunsafe.Method `hash:"2586408642"`
+	is_drag_area_highlight_in_editor_enabled gdunsafe.Method `hash:"36873697"`
+	get_drag_area_controls                   gdunsafe.Method `hash:"2915620761"`
+	set_touch_dragger_enabled                gdunsafe.Method `hash:"2586408642"`
+	is_touch_dragger_enabled                 gdunsafe.Method `hash:"36873697"`
+	set_drag_nested_intersections            gdunsafe.Method `hash:"2586408642"`
+	is_dragging_nested_intersections         gdunsafe.Method `hash:"36873697"`
+	get_drag_area_control                    gdunsafe.Method `hash:"829782337"`
+	set_split_offset                         gdunsafe.Method `hash:"1286410249"`
+	get_split_offset                         gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("SplitContainer")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("SplitContainer")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -200,14 +203,14 @@ type class [1]gdclass.SplitContainer
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewSplitContainer(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewSplitContainer(obj[0])
 		return true
 	}
@@ -223,15 +226,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetSplitContainer(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.SplitContainer{gdclass.NewSplitContainer(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.SplitContainer{gdclass.NewSplitContainer(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -410,134 +413,158 @@ func (self Instance) SetDragAreaHighlightInEditor(value bool) Instance { //gd:Sp
 }
 
 func (self class) SetSplitOffsets(offsets Packed.Array[int32]) { //gd:SplitContainer.set_split_offsets
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_split_offsets, 0|(gdextension.SizePackedArray<<4), &struct {
-		offsets gdextension.PackedArray[int32]
-	}{pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](offsets))})
+	r_args := struct{ offsets gdunsafe.PackedArray[int32] }{pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](offsets))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_split_offsets, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(offsets)
 }
 func (self class) GetSplitOffsets() Packed.Array[int32] { //gd:SplitContainer.get_split_offsets
-	var r_ret = jumponly.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_split_offsets, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[int32]](methods.get_split_offsets, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) ClampSplitOffset(priority_index int64) { //gd:SplitContainer.clamp_split_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clamp_split_offset, 0|(gdextension.SizeInt<<4), &struct{ priority_index int64 }{priority_index})
+	r_args := struct{ priority_index int64 }{priority_index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clamp_split_offset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetCollapsed(collapsed bool) { //gd:SplitContainer.set_collapsed
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_collapsed, 0|(gdextension.SizeBool<<4), &struct{ collapsed bool }{collapsed})
+	r_args := struct{ collapsed bool }{collapsed}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collapsed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCollapsed() bool { //gd:SplitContainer.is_collapsed
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_collapsed, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_collapsed, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDraggerVisibility(mode DraggerVisibility) { //gd:SplitContainer.set_dragger_visibility
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_dragger_visibility, 0|(gdextension.SizeInt<<4), &struct{ mode DraggerVisibility }{mode})
+	r_args := struct{ mode DraggerVisibility }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_dragger_visibility, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDraggerVisibility() DraggerVisibility { //gd:SplitContainer.get_dragger_visibility
-	var r_ret = jumponly.Call[DraggerVisibility](gd.ObjectChecked(self.AsObject()), methods.get_dragger_visibility, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[DraggerVisibility](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_dragger_visibility, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVertical(vertical bool) { //gd:SplitContainer.set_vertical
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_vertical, 0|(gdextension.SizeBool<<4), &struct{ vertical bool }{vertical})
+	r_args := struct{ vertical bool }{vertical}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertical, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsVertical() bool { //gd:SplitContainer.is_vertical
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_vertical, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_vertical, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDraggingEnabled(dragging_enabled bool) { //gd:SplitContainer.set_dragging_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_dragging_enabled, 0|(gdextension.SizeBool<<4), &struct{ dragging_enabled bool }{dragging_enabled})
+	r_args := struct{ dragging_enabled bool }{dragging_enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_dragging_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDraggingEnabled() bool { //gd:SplitContainer.is_dragging_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_dragging_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_dragging_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDragAreaMarginBegin(margin int64) { //gd:SplitContainer.set_drag_area_margin_begin
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_drag_area_margin_begin, 0|(gdextension.SizeInt<<4), &struct{ margin int64 }{margin})
+	r_args := struct{ margin int64 }{margin}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_drag_area_margin_begin, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDragAreaMarginBegin() int64 { //gd:SplitContainer.get_drag_area_margin_begin
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_drag_area_margin_begin, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_drag_area_margin_begin, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDragAreaMarginEnd(margin int64) { //gd:SplitContainer.set_drag_area_margin_end
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_drag_area_margin_end, 0|(gdextension.SizeInt<<4), &struct{ margin int64 }{margin})
+	r_args := struct{ margin int64 }{margin}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_drag_area_margin_end, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDragAreaMarginEnd() int64 { //gd:SplitContainer.get_drag_area_margin_end
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_drag_area_margin_end, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_drag_area_margin_end, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDragAreaOffset(offset int64) { //gd:SplitContainer.set_drag_area_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_drag_area_offset, 0|(gdextension.SizeInt<<4), &struct{ offset int64 }{offset})
+	r_args := struct{ offset int64 }{offset}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_drag_area_offset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDragAreaOffset() int64 { //gd:SplitContainer.get_drag_area_offset
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_drag_area_offset, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_drag_area_offset, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDragAreaHighlightInEditor(drag_area_highlight_in_editor bool) { //gd:SplitContainer.set_drag_area_highlight_in_editor
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_drag_area_highlight_in_editor, 0|(gdextension.SizeBool<<4), &struct{ drag_area_highlight_in_editor bool }{drag_area_highlight_in_editor})
+	r_args := struct{ drag_area_highlight_in_editor bool }{drag_area_highlight_in_editor}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_drag_area_highlight_in_editor, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDragAreaHighlightInEditorEnabled() bool { //gd:SplitContainer.is_drag_area_highlight_in_editor_enabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_drag_area_highlight_in_editor_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_drag_area_highlight_in_editor_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetDragAreaControls() Array.Contains[[1]gdclass.Control] { //gd:SplitContainer.get_drag_area_controls
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_drag_area_controls, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_drag_area_controls, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.Control](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetTouchDraggerEnabled(enabled bool) { //gd:SplitContainer.set_touch_dragger_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_touch_dragger_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_touch_dragger_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsTouchDraggerEnabled() bool { //gd:SplitContainer.is_touch_dragger_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_touch_dragger_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_touch_dragger_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDragNestedIntersections(enabled bool) { //gd:SplitContainer.set_drag_nested_intersections
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_drag_nested_intersections, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_drag_nested_intersections, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDraggingNestedIntersections() bool { //gd:SplitContainer.is_dragging_nested_intersections
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_dragging_nested_intersections, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_dragging_nested_intersections, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSplitOffset(offset int64) { //gd:SplitContainer.set_split_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_split_offset, 0|(gdextension.SizeInt<<4), &struct{ offset int64 }{offset})
+	r_args := struct{ offset int64 }{offset}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_split_offset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSplitOffset() int64 { //gd:SplitContainer.get_split_offset
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_split_offset, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_split_offset, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -58,9 +58,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -100,7 +101,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -110,7 +113,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -143,35 +146,35 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.InputEventMIDI
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_channel           gdextension.MethodForClass `hash:"1286410249"`
-	get_channel           gdextension.MethodForClass `hash:"3905245786"`
-	set_message           gdextension.MethodForClass `hash:"1064271510"`
-	get_message           gdextension.MethodForClass `hash:"1936512097"`
-	set_pitch             gdextension.MethodForClass `hash:"1286410249"`
-	get_pitch             gdextension.MethodForClass `hash:"3905245786"`
-	set_velocity          gdextension.MethodForClass `hash:"1286410249"`
-	get_velocity          gdextension.MethodForClass `hash:"3905245786"`
-	set_instrument        gdextension.MethodForClass `hash:"1286410249"`
-	get_instrument        gdextension.MethodForClass `hash:"3905245786"`
-	set_pressure          gdextension.MethodForClass `hash:"1286410249"`
-	get_pressure          gdextension.MethodForClass `hash:"3905245786"`
-	set_controller_number gdextension.MethodForClass `hash:"1286410249"`
-	get_controller_number gdextension.MethodForClass `hash:"3905245786"`
-	set_controller_value  gdextension.MethodForClass `hash:"1286410249"`
-	get_controller_value  gdextension.MethodForClass `hash:"3905245786"`
+	set_channel           gdunsafe.Method `hash:"1286410249"`
+	get_channel           gdunsafe.Method `hash:"3905245786"`
+	set_message           gdunsafe.Method `hash:"1064271510"`
+	get_message           gdunsafe.Method `hash:"1936512097"`
+	set_pitch             gdunsafe.Method `hash:"1286410249"`
+	get_pitch             gdunsafe.Method `hash:"3905245786"`
+	set_velocity          gdunsafe.Method `hash:"1286410249"`
+	get_velocity          gdunsafe.Method `hash:"3905245786"`
+	set_instrument        gdunsafe.Method `hash:"1286410249"`
+	get_instrument        gdunsafe.Method `hash:"3905245786"`
+	set_pressure          gdunsafe.Method `hash:"1286410249"`
+	get_pressure          gdunsafe.Method `hash:"3905245786"`
+	set_controller_number gdunsafe.Method `hash:"1286410249"`
+	get_controller_number gdunsafe.Method `hash:"3905245786"`
+	set_controller_value  gdunsafe.Method `hash:"1286410249"`
+	get_controller_value  gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("InputEventMIDI")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("InputEventMIDI")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -190,14 +193,14 @@ type class [1]gdclass.InputEventMIDI
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewInputEventMIDI(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewInputEventMIDI(obj[0])
 		return true
 	}
@@ -213,15 +216,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetInputEventMIDI(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.InputEventMIDI{gdclass.NewInputEventMIDI(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.InputEventMIDI{gdclass.NewInputEventMIDI(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -355,81 +358,97 @@ func (self Instance) SetControllerValue(value int) Instance { //gd:InputEventMID
 }
 
 func (self class) SetChannel(channel int64) { //gd:InputEventMIDI.set_channel
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_channel, 0|(gdextension.SizeInt<<4), &struct{ channel int64 }{channel})
+	r_args := struct{ channel int64 }{channel}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_channel, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetChannel() int64 { //gd:InputEventMIDI.get_channel
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_channel, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_channel, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMessage(message Message) { //gd:InputEventMIDI.set_message
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_message, 0|(gdextension.SizeInt<<4), &struct{ message Message }{message})
+	r_args := struct{ message Message }{message}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_message, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMessage() Message { //gd:InputEventMIDI.get_message
-	var r_ret = jumponly.Call[Message](gd.ObjectChecked(self.AsObject()), methods.get_message, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Message](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_message, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPitch(pitch int64) { //gd:InputEventMIDI.set_pitch
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_pitch, 0|(gdextension.SizeInt<<4), &struct{ pitch int64 }{pitch})
+	r_args := struct{ pitch int64 }{pitch}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_pitch, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPitch() int64 { //gd:InputEventMIDI.get_pitch
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_pitch, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_pitch, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVelocity(velocity int64) { //gd:InputEventMIDI.set_velocity
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_velocity, 0|(gdextension.SizeInt<<4), &struct{ velocity int64 }{velocity})
+	r_args := struct{ velocity int64 }{velocity}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVelocity() int64 { //gd:InputEventMIDI.get_velocity
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_velocity, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_velocity, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetInstrument(instrument int64) { //gd:InputEventMIDI.set_instrument
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_instrument, 0|(gdextension.SizeInt<<4), &struct{ instrument int64 }{instrument})
+	r_args := struct{ instrument int64 }{instrument}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_instrument, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInstrument() int64 { //gd:InputEventMIDI.get_instrument
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_instrument, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_instrument, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPressure(pressure int64) { //gd:InputEventMIDI.set_pressure
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_pressure, 0|(gdextension.SizeInt<<4), &struct{ pressure int64 }{pressure})
+	r_args := struct{ pressure int64 }{pressure}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_pressure, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPressure() int64 { //gd:InputEventMIDI.get_pressure
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_pressure, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_pressure, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetControllerNumber(controller_number int64) { //gd:InputEventMIDI.set_controller_number
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_controller_number, 0|(gdextension.SizeInt<<4), &struct{ controller_number int64 }{controller_number})
+	r_args := struct{ controller_number int64 }{controller_number}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_controller_number, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetControllerNumber() int64 { //gd:InputEventMIDI.get_controller_number
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_controller_number, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_controller_number, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetControllerValue(controller_value int64) { //gd:InputEventMIDI.set_controller_value
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_controller_value, 0|(gdextension.SizeInt<<4), &struct{ controller_value int64 }{controller_value})
+	r_args := struct{ controller_value int64 }{controller_value}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_controller_value, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetControllerValue() int64 { //gd:InputEventMIDI.get_controller_value
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_controller_value, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_controller_value, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -8,9 +8,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -51,7 +52,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -60,7 +63,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -93,94 +96,94 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.AccessibilityServer
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	is_supported                        gdextension.MethodForClass `hash:"36873697"`
-	create_element                      gdextension.MethodForClass `hash:"3846965249"`
-	create_sub_element                  gdextension.MethodForClass `hash:"1151690429"`
-	create_sub_text_edit_elements       gdextension.MethodForClass `hash:"2702009895"`
-	has_element                         gdextension.MethodForClass `hash:"4155700596"`
-	free_element                        gdextension.MethodForClass `hash:"2722037293"`
-	element_set_meta                    gdextension.MethodForClass `hash:"3175752987"`
-	element_get_meta                    gdextension.MethodForClass `hash:"4171304767"`
-	set_window_rect                     gdextension.MethodForClass `hash:"2386961724"`
-	set_window_focused                  gdextension.MethodForClass `hash:"300928843"`
-	update_set_focus                    gdextension.MethodForClass `hash:"2722037293"`
-	get_window_root                     gdextension.MethodForClass `hash:"495598643"`
-	update_set_role                     gdextension.MethodForClass `hash:"3747886520"`
-	update_set_name                     gdextension.MethodForClass `hash:"2726140452"`
-	update_set_braille_label            gdextension.MethodForClass `hash:"2726140452"`
-	update_set_braille_role_description gdextension.MethodForClass `hash:"2726140452"`
-	update_set_extra_info               gdextension.MethodForClass `hash:"2726140452"`
-	update_set_description              gdextension.MethodForClass `hash:"2726140452"`
-	update_set_value                    gdextension.MethodForClass `hash:"2726140452"`
-	update_set_tooltip                  gdextension.MethodForClass `hash:"2726140452"`
-	update_set_bounds                   gdextension.MethodForClass `hash:"1378122625"`
-	update_set_transform                gdextension.MethodForClass `hash:"1246044741"`
-	update_add_child                    gdextension.MethodForClass `hash:"395945892"`
-	update_add_related_controls         gdextension.MethodForClass `hash:"395945892"`
-	update_add_related_details          gdextension.MethodForClass `hash:"395945892"`
-	update_add_related_described_by     gdextension.MethodForClass `hash:"395945892"`
-	update_add_related_flow_to          gdextension.MethodForClass `hash:"395945892"`
-	update_add_related_labeled_by       gdextension.MethodForClass `hash:"395945892"`
-	update_add_related_radio_group      gdextension.MethodForClass `hash:"395945892"`
-	update_set_active_descendant        gdextension.MethodForClass `hash:"395945892"`
-	update_set_next_on_line             gdextension.MethodForClass `hash:"395945892"`
-	update_set_previous_on_line         gdextension.MethodForClass `hash:"395945892"`
-	update_set_member_of                gdextension.MethodForClass `hash:"395945892"`
-	update_set_in_page_link_target      gdextension.MethodForClass `hash:"395945892"`
-	update_set_error_message            gdextension.MethodForClass `hash:"395945892"`
-	update_set_live                     gdextension.MethodForClass `hash:"2993365237"`
-	update_add_action                   gdextension.MethodForClass `hash:"3960092835"`
-	update_add_custom_action            gdextension.MethodForClass `hash:"4153150897"`
-	update_set_table_row_count          gdextension.MethodForClass `hash:"3411492887"`
-	update_set_table_column_count       gdextension.MethodForClass `hash:"3411492887"`
-	update_set_table_row_index          gdextension.MethodForClass `hash:"3411492887"`
-	update_set_table_column_index       gdextension.MethodForClass `hash:"3411492887"`
-	update_set_table_cell_position      gdextension.MethodForClass `hash:"4288446313"`
-	update_set_table_cell_span          gdextension.MethodForClass `hash:"4288446313"`
-	update_set_list_item_count          gdextension.MethodForClass `hash:"3411492887"`
-	update_set_list_item_index          gdextension.MethodForClass `hash:"3411492887"`
-	update_set_list_item_level          gdextension.MethodForClass `hash:"3411492887"`
-	update_set_list_item_selected       gdextension.MethodForClass `hash:"1265174801"`
-	update_set_list_item_expanded       gdextension.MethodForClass `hash:"1265174801"`
-	update_set_popup_type               gdextension.MethodForClass `hash:"690307634"`
-	update_set_checked                  gdextension.MethodForClass `hash:"1265174801"`
-	update_set_num_value                gdextension.MethodForClass `hash:"1794382983"`
-	update_set_num_range                gdextension.MethodForClass `hash:"2513314492"`
-	update_set_num_step                 gdextension.MethodForClass `hash:"1794382983"`
-	update_set_num_jump                 gdextension.MethodForClass `hash:"1794382983"`
-	update_set_scroll_x                 gdextension.MethodForClass `hash:"1794382983"`
-	update_set_scroll_x_range           gdextension.MethodForClass `hash:"2513314492"`
-	update_set_scroll_y                 gdextension.MethodForClass `hash:"1794382983"`
-	update_set_scroll_y_range           gdextension.MethodForClass `hash:"2513314492"`
-	update_set_text_decorations         gdextension.MethodForClass `hash:"457503484"`
-	update_set_text_align               gdextension.MethodForClass `hash:"3725995085"`
-	update_set_text_selection           gdextension.MethodForClass `hash:"3119144029"`
-	update_set_flag                     gdextension.MethodForClass `hash:"1473043386"`
-	update_set_classname                gdextension.MethodForClass `hash:"2726140452"`
-	update_set_placeholder              gdextension.MethodForClass `hash:"2726140452"`
-	update_set_language                 gdextension.MethodForClass `hash:"2726140452"`
-	update_set_text_orientation         gdextension.MethodForClass `hash:"1265174801"`
-	update_set_list_orientation         gdextension.MethodForClass `hash:"1265174801"`
-	update_set_shortcut                 gdextension.MethodForClass `hash:"2726140452"`
-	update_set_url                      gdextension.MethodForClass `hash:"2726140452"`
-	update_set_role_description         gdextension.MethodForClass `hash:"2726140452"`
-	update_set_state_description        gdextension.MethodForClass `hash:"2726140452"`
-	update_set_color_value              gdextension.MethodForClass `hash:"2948539648"`
-	update_set_background_color         gdextension.MethodForClass `hash:"2948539648"`
-	update_set_foreground_color         gdextension.MethodForClass `hash:"2948539648"`
+	is_supported                        gdunsafe.Method `hash:"36873697"`
+	create_element                      gdunsafe.Method `hash:"3846965249"`
+	create_sub_element                  gdunsafe.Method `hash:"1151690429"`
+	create_sub_text_edit_elements       gdunsafe.Method `hash:"2702009895"`
+	has_element                         gdunsafe.Method `hash:"4155700596"`
+	free_element                        gdunsafe.Method `hash:"2722037293"`
+	element_set_meta                    gdunsafe.Method `hash:"3175752987"`
+	element_get_meta                    gdunsafe.Method `hash:"4171304767"`
+	set_window_rect                     gdunsafe.Method `hash:"2386961724"`
+	set_window_focused                  gdunsafe.Method `hash:"300928843"`
+	update_set_focus                    gdunsafe.Method `hash:"2722037293"`
+	get_window_root                     gdunsafe.Method `hash:"495598643"`
+	update_set_role                     gdunsafe.Method `hash:"3747886520"`
+	update_set_name                     gdunsafe.Method `hash:"2726140452"`
+	update_set_braille_label            gdunsafe.Method `hash:"2726140452"`
+	update_set_braille_role_description gdunsafe.Method `hash:"2726140452"`
+	update_set_extra_info               gdunsafe.Method `hash:"2726140452"`
+	update_set_description              gdunsafe.Method `hash:"2726140452"`
+	update_set_value                    gdunsafe.Method `hash:"2726140452"`
+	update_set_tooltip                  gdunsafe.Method `hash:"2726140452"`
+	update_set_bounds                   gdunsafe.Method `hash:"1378122625"`
+	update_set_transform                gdunsafe.Method `hash:"1246044741"`
+	update_add_child                    gdunsafe.Method `hash:"395945892"`
+	update_add_related_controls         gdunsafe.Method `hash:"395945892"`
+	update_add_related_details          gdunsafe.Method `hash:"395945892"`
+	update_add_related_described_by     gdunsafe.Method `hash:"395945892"`
+	update_add_related_flow_to          gdunsafe.Method `hash:"395945892"`
+	update_add_related_labeled_by       gdunsafe.Method `hash:"395945892"`
+	update_add_related_radio_group      gdunsafe.Method `hash:"395945892"`
+	update_set_active_descendant        gdunsafe.Method `hash:"395945892"`
+	update_set_next_on_line             gdunsafe.Method `hash:"395945892"`
+	update_set_previous_on_line         gdunsafe.Method `hash:"395945892"`
+	update_set_member_of                gdunsafe.Method `hash:"395945892"`
+	update_set_in_page_link_target      gdunsafe.Method `hash:"395945892"`
+	update_set_error_message            gdunsafe.Method `hash:"395945892"`
+	update_set_live                     gdunsafe.Method `hash:"2993365237"`
+	update_add_action                   gdunsafe.Method `hash:"3960092835"`
+	update_add_custom_action            gdunsafe.Method `hash:"4153150897"`
+	update_set_table_row_count          gdunsafe.Method `hash:"3411492887"`
+	update_set_table_column_count       gdunsafe.Method `hash:"3411492887"`
+	update_set_table_row_index          gdunsafe.Method `hash:"3411492887"`
+	update_set_table_column_index       gdunsafe.Method `hash:"3411492887"`
+	update_set_table_cell_position      gdunsafe.Method `hash:"4288446313"`
+	update_set_table_cell_span          gdunsafe.Method `hash:"4288446313"`
+	update_set_list_item_count          gdunsafe.Method `hash:"3411492887"`
+	update_set_list_item_index          gdunsafe.Method `hash:"3411492887"`
+	update_set_list_item_level          gdunsafe.Method `hash:"3411492887"`
+	update_set_list_item_selected       gdunsafe.Method `hash:"1265174801"`
+	update_set_list_item_expanded       gdunsafe.Method `hash:"1265174801"`
+	update_set_popup_type               gdunsafe.Method `hash:"690307634"`
+	update_set_checked                  gdunsafe.Method `hash:"1265174801"`
+	update_set_num_value                gdunsafe.Method `hash:"1794382983"`
+	update_set_num_range                gdunsafe.Method `hash:"2513314492"`
+	update_set_num_step                 gdunsafe.Method `hash:"1794382983"`
+	update_set_num_jump                 gdunsafe.Method `hash:"1794382983"`
+	update_set_scroll_x                 gdunsafe.Method `hash:"1794382983"`
+	update_set_scroll_x_range           gdunsafe.Method `hash:"2513314492"`
+	update_set_scroll_y                 gdunsafe.Method `hash:"1794382983"`
+	update_set_scroll_y_range           gdunsafe.Method `hash:"2513314492"`
+	update_set_text_decorations         gdunsafe.Method `hash:"457503484"`
+	update_set_text_align               gdunsafe.Method `hash:"3725995085"`
+	update_set_text_selection           gdunsafe.Method `hash:"3119144029"`
+	update_set_flag                     gdunsafe.Method `hash:"1473043386"`
+	update_set_classname                gdunsafe.Method `hash:"2726140452"`
+	update_set_placeholder              gdunsafe.Method `hash:"2726140452"`
+	update_set_language                 gdunsafe.Method `hash:"2726140452"`
+	update_set_text_orientation         gdunsafe.Method `hash:"1265174801"`
+	update_set_list_orientation         gdunsafe.Method `hash:"1265174801"`
+	update_set_shortcut                 gdunsafe.Method `hash:"2726140452"`
+	update_set_url                      gdunsafe.Method `hash:"2726140452"`
+	update_set_role_description         gdunsafe.Method `hash:"2726140452"`
+	update_set_state_description        gdunsafe.Method `hash:"2726140452"`
+	update_set_color_value              gdunsafe.Method `hash:"2948539648"`
+	update_set_background_color         gdunsafe.Method `hash:"2948539648"`
+	update_set_foreground_color         gdunsafe.Method `hash:"2948539648"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("AccessibilityServer")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("AccessibilityServer")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -189,7 +192,7 @@ var self [1]gdclass.AccessibilityServer
 var once sync.Once
 
 func singleton() {
-	self[0] = gdclass.NewAccessibilityServer(gdreference.RawObject(gdextension.Host.Objects.Global(sname)))
+	self[0] = gdclass.NewAccessibilityServer(gdreference.RawObject(gdunsafe.Singleton(sname)))
 }
 
 /*
@@ -775,14 +778,14 @@ type class [1]gdclass.AccessibilityServer
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewAccessibilityServer(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewAccessibilityServer(obj[0])
 		return true
 	}
@@ -793,560 +796,635 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 
 func (self class) IsSupported() bool { //gd:AccessibilityServer.is_supported
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_supported, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_supported, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) CreateElement(window_id int64, role AccessibilityRole) RID.Any { //gd:AccessibilityServer.create_element
 	once.Do(singleton)
-	var r_ret = noescape.Call[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.create_element, gdextension.SizeRID|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		window_id int64
 		role      AccessibilityRole
-	}{window_id, role})
+	}{window_id, role}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[RID.Any](methods.create_element, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) CreateSubElement(parent_rid RID.Any, role AccessibilityRole, insert_pos int64) RID.Any { //gd:AccessibilityServer.create_sub_element
 	once.Do(singleton)
-	var r_ret = noescape.Call[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.create_sub_element, gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		parent_rid RID.Any
 		role       AccessibilityRole
 		insert_pos int64
-	}{parent_rid, role, insert_pos})
+	}{parent_rid, role, insert_pos}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[RID.Any](methods.create_sub_element, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) CreateSubTextEditElements(parent_rid RID.Any, shaped_text RID.Any, min_height float64, insert_pos int64, is_last_line bool) RID.Any { //gd:AccessibilityServer.create_sub_text_edit_elements
 	once.Do(singleton)
-	var r_ret = noescape.Call[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.create_sub_text_edit_elements, gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeInt<<16)|(gdextension.SizeBool<<20), &struct {
+	r_args := struct {
 		parent_rid   RID.Any
 		shaped_text  RID.Any
 		min_height   float64
 		insert_pos   int64
 		is_last_line bool
-	}{parent_rid, shaped_text, min_height, insert_pos, is_last_line})
+	}{parent_rid, shaped_text, min_height, insert_pos, is_last_line}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[RID.Any](methods.create_sub_text_edit_elements, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeBool<<20)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) HasElement(id RID.Any) bool { //gd:AccessibilityServer.has_element
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.has_element, gdextension.SizeBool|(gdextension.SizeRID<<4), &struct{ id RID.Any }{id})
+	r_args := struct{ id RID.Any }{id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.has_element, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) FreeElement(id RID.Any) { //gd:AccessibilityServer.free_element
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.free_element, 0|(gdextension.SizeRID<<4), &struct{ id RID.Any }{id})
+	r_args := struct{ id RID.Any }{id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.free_element, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) ElementSetMeta(id RID.Any, meta variant.Any) { //gd:AccessibilityServer.element_set_meta
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.element_set_meta, 0|(gdextension.SizeRID<<4)|(gdextension.SizeVariant<<8), &struct {
+	r_args := struct {
 		id   RID.Any
-		meta gdextension.Variant
-	}{id, gdextension.Variant(pointers.Get(gd.InternalVariant(meta)))})
+		meta gdunsafe.Variant
+	}{id, pointers.Get(gd.InternalVariant(meta))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.element_set_meta, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(meta)
 }
 func (self class) ElementGetMeta(id RID.Any) variant.Any { //gd:AccessibilityServer.element_get_meta
 	once.Do(singleton)
-	var r_ret = noescape.Call[gdextension.Variant](gdreference.GetObject(self.AsObject()[0]), methods.element_get_meta, gdextension.SizeVariant|(gdextension.SizeRID<<4), &struct{ id RID.Any }{id})
+	r_args := struct{ id RID.Any }{id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Variant](methods.element_get_meta, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) SetWindowRect(window_id int64, rect_out Rect2.PositionSize, rect_in Rect2.PositionSize) { //gd:AccessibilityServer.set_window_rect
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_window_rect, 0|(gdextension.SizeInt<<4)|(gdextension.SizeRect2<<8)|(gdextension.SizeRect2<<12), &struct {
+	r_args := struct {
 		window_id int64
 		rect_out  Rect2.PositionSize
 		rect_in   Rect2.PositionSize
-	}{window_id, rect_out, rect_in})
+	}{window_id, rect_out, rect_in}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_window_rect, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeRect2<<8)|(gdunsafe.ShapeRect2<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SetWindowFocused(window_id int64, focused bool) { //gd:AccessibilityServer.set_window_focused
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_window_focused, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		window_id int64
 		focused   bool
-	}{window_id, focused})
+	}{window_id, focused}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_window_focused, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetFocus(id RID.Any) { //gd:AccessibilityServer.update_set_focus
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_focus, 0|(gdextension.SizeRID<<4), &struct{ id RID.Any }{id})
+	r_args := struct{ id RID.Any }{id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_focus, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) GetWindowRoot(window_id int64) RID.Any { //gd:AccessibilityServer.get_window_root
 	once.Do(singleton)
-	var r_ret = noescape.Call[RID.Any](gdreference.GetObject(self.AsObject()[0]), methods.get_window_root, gdextension.SizeRID|(gdextension.SizeInt<<4), &struct{ window_id int64 }{window_id})
+	r_args := struct{ window_id int64 }{window_id}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[RID.Any](methods.get_window_root, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) UpdateSetRole(id RID.Any, role AccessibilityRole) { //gd:AccessibilityServer.update_set_role
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_role, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		id   RID.Any
 		role AccessibilityRole
-	}{id, role})
+	}{id, role}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_role, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetName(id RID.Any, name String.Readable) { //gd:AccessibilityServer.update_set_name
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_name, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id   RID.Any
-		name gdextension.String
-	}{id, pointers.Get(gd.InternalString(name))})
+		name gdunsafe.String
+	}{id, pointers.Get(gd.InternalString(name))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_name, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 func (self class) UpdateSetBrailleLabel(id RID.Any, name String.Readable) { //gd:AccessibilityServer.update_set_braille_label
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_braille_label, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id   RID.Any
-		name gdextension.String
-	}{id, pointers.Get(gd.InternalString(name))})
+		name gdunsafe.String
+	}{id, pointers.Get(gd.InternalString(name))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_braille_label, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 func (self class) UpdateSetBrailleRoleDescription(id RID.Any, description String.Readable) { //gd:AccessibilityServer.update_set_braille_role_description
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_braille_role_description, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id          RID.Any
-		description gdextension.String
-	}{id, pointers.Get(gd.InternalString(description))})
+		description gdunsafe.String
+	}{id, pointers.Get(gd.InternalString(description))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_braille_role_description, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(description)
 }
 func (self class) UpdateSetExtraInfo(id RID.Any, name String.Readable) { //gd:AccessibilityServer.update_set_extra_info
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_extra_info, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id   RID.Any
-		name gdextension.String
-	}{id, pointers.Get(gd.InternalString(name))})
+		name gdunsafe.String
+	}{id, pointers.Get(gd.InternalString(name))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_extra_info, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 func (self class) UpdateSetDescription(id RID.Any, description String.Readable) { //gd:AccessibilityServer.update_set_description
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_description, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id          RID.Any
-		description gdextension.String
-	}{id, pointers.Get(gd.InternalString(description))})
+		description gdunsafe.String
+	}{id, pointers.Get(gd.InternalString(description))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_description, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(description)
 }
 func (self class) UpdateSetValue(id RID.Any, value String.Readable) { //gd:AccessibilityServer.update_set_value
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_value, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id    RID.Any
-		value gdextension.String
-	}{id, pointers.Get(gd.InternalString(value))})
+		value gdunsafe.String
+	}{id, pointers.Get(gd.InternalString(value))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_value, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(value)
 }
 func (self class) UpdateSetTooltip(id RID.Any, tooltip String.Readable) { //gd:AccessibilityServer.update_set_tooltip
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_tooltip, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id      RID.Any
-		tooltip gdextension.String
-	}{id, pointers.Get(gd.InternalString(tooltip))})
+		tooltip gdunsafe.String
+	}{id, pointers.Get(gd.InternalString(tooltip))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_tooltip, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(tooltip)
 }
 func (self class) UpdateSetBounds(id RID.Any, rect Rect2.PositionSize) { //gd:AccessibilityServer.update_set_bounds
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_bounds, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRect2<<8), &struct {
+	r_args := struct {
 		id   RID.Any
 		rect Rect2.PositionSize
-	}{id, rect})
+	}{id, rect}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_bounds, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRect2<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetTransform(id RID.Any, transform Transform2D.OriginXY) { //gd:AccessibilityServer.update_set_transform
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_transform, 0|(gdextension.SizeRID<<4)|(gdextension.SizeTransform2D<<8), &struct {
+	r_args := struct {
 		id        RID.Any
 		transform Transform2D.OriginXY
-	}{id, transform})
+	}{id, transform}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_transform, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeTransform2D<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateAddChild(id RID.Any, child_id RID.Any) { //gd:AccessibilityServer.update_add_child
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_add_child, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		child_id RID.Any
-	}{id, child_id})
+	}{id, child_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_add_child, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateAddRelatedControls(id RID.Any, related_id RID.Any) { //gd:AccessibilityServer.update_add_related_controls
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_add_related_controls, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		id         RID.Any
 		related_id RID.Any
-	}{id, related_id})
+	}{id, related_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_add_related_controls, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateAddRelatedDetails(id RID.Any, related_id RID.Any) { //gd:AccessibilityServer.update_add_related_details
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_add_related_details, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		id         RID.Any
 		related_id RID.Any
-	}{id, related_id})
+	}{id, related_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_add_related_details, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateAddRelatedDescribedBy(id RID.Any, related_id RID.Any) { //gd:AccessibilityServer.update_add_related_described_by
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_add_related_described_by, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		id         RID.Any
 		related_id RID.Any
-	}{id, related_id})
+	}{id, related_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_add_related_described_by, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateAddRelatedFlowTo(id RID.Any, related_id RID.Any) { //gd:AccessibilityServer.update_add_related_flow_to
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_add_related_flow_to, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		id         RID.Any
 		related_id RID.Any
-	}{id, related_id})
+	}{id, related_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_add_related_flow_to, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateAddRelatedLabeledBy(id RID.Any, related_id RID.Any) { //gd:AccessibilityServer.update_add_related_labeled_by
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_add_related_labeled_by, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		id         RID.Any
 		related_id RID.Any
-	}{id, related_id})
+	}{id, related_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_add_related_labeled_by, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateAddRelatedRadioGroup(id RID.Any, related_id RID.Any) { //gd:AccessibilityServer.update_add_related_radio_group
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_add_related_radio_group, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		id         RID.Any
 		related_id RID.Any
-	}{id, related_id})
+	}{id, related_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_add_related_radio_group, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetActiveDescendant(id RID.Any, other_id RID.Any) { //gd:AccessibilityServer.update_set_active_descendant
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_active_descendant, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		other_id RID.Any
-	}{id, other_id})
+	}{id, other_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_active_descendant, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetNextOnLine(id RID.Any, other_id RID.Any) { //gd:AccessibilityServer.update_set_next_on_line
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_next_on_line, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		other_id RID.Any
-	}{id, other_id})
+	}{id, other_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_next_on_line, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetPreviousOnLine(id RID.Any, other_id RID.Any) { //gd:AccessibilityServer.update_set_previous_on_line
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_previous_on_line, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		other_id RID.Any
-	}{id, other_id})
+	}{id, other_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_previous_on_line, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetMemberOf(id RID.Any, group_id RID.Any) { //gd:AccessibilityServer.update_set_member_of
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_member_of, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		group_id RID.Any
-	}{id, group_id})
+	}{id, group_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_member_of, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetInPageLinkTarget(id RID.Any, other_id RID.Any) { //gd:AccessibilityServer.update_set_in_page_link_target
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_in_page_link_target, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		other_id RID.Any
-	}{id, other_id})
+	}{id, other_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_in_page_link_target, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetErrorMessage(id RID.Any, other_id RID.Any) { //gd:AccessibilityServer.update_set_error_message
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_error_message, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		other_id RID.Any
-	}{id, other_id})
+	}{id, other_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_error_message, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetLive(id RID.Any, live AccessibilityLiveMode) { //gd:AccessibilityServer.update_set_live
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_live, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		id   RID.Any
 		live AccessibilityLiveMode
-	}{id, live})
+	}{id, live}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_live, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateAddAction(id RID.Any, action AccessibilityAction, callable Callable.Function) { //gd:AccessibilityServer.update_add_action
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_add_action, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeCallable<<12), &struct {
+	r_args := struct {
 		id       RID.Any
 		action   AccessibilityAction
-		callable gdextension.Callable
-	}{id, action, pointers.Get(gd.InternalCallable(callable))})
+		callable gdunsafe.Callable
+	}{id, action, pointers.Get(gd.InternalCallable(callable))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_add_action, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callable)
 }
 func (self class) UpdateAddCustomAction(id RID.Any, action_id int64, action_description String.Readable) { //gd:AccessibilityServer.update_add_custom_action
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_add_custom_action, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeString<<12), &struct {
+	r_args := struct {
 		id                 RID.Any
 		action_id          int64
-		action_description gdextension.String
-	}{id, action_id, pointers.Get(gd.InternalString(action_description))})
+		action_description gdunsafe.String
+	}{id, action_id, pointers.Get(gd.InternalString(action_description))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_add_custom_action, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(action_description)
 }
 func (self class) UpdateSetTableRowCount(id RID.Any, count int64) { //gd:AccessibilityServer.update_set_table_row_count
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_table_row_count, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		id    RID.Any
 		count int64
-	}{id, count})
+	}{id, count}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_table_row_count, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetTableColumnCount(id RID.Any, count int64) { //gd:AccessibilityServer.update_set_table_column_count
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_table_column_count, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		id    RID.Any
 		count int64
-	}{id, count})
+	}{id, count}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_table_column_count, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetTableRowIndex(id RID.Any, index int64) { //gd:AccessibilityServer.update_set_table_row_index
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_table_row_index, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		id    RID.Any
 		index int64
-	}{id, index})
+	}{id, index}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_table_row_index, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetTableColumnIndex(id RID.Any, index int64) { //gd:AccessibilityServer.update_set_table_column_index
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_table_column_index, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		id    RID.Any
 		index int64
-	}{id, index})
+	}{id, index}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_table_column_index, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetTableCellPosition(id RID.Any, row_index int64, column_index int64) { //gd:AccessibilityServer.update_set_table_cell_position
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_table_cell_position, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		id           RID.Any
 		row_index    int64
 		column_index int64
-	}{id, row_index, column_index})
+	}{id, row_index, column_index}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_table_cell_position, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetTableCellSpan(id RID.Any, row_span int64, column_span int64) { //gd:AccessibilityServer.update_set_table_cell_span
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_table_cell_span, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		id          RID.Any
 		row_span    int64
 		column_span int64
-	}{id, row_span, column_span})
+	}{id, row_span, column_span}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_table_cell_span, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetListItemCount(id RID.Any, size int64) { //gd:AccessibilityServer.update_set_list_item_count
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_list_item_count, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		id   RID.Any
 		size int64
-	}{id, size})
+	}{id, size}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_list_item_count, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetListItemIndex(id RID.Any, index int64) { //gd:AccessibilityServer.update_set_list_item_index
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_list_item_index, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		id    RID.Any
 		index int64
-	}{id, index})
+	}{id, index}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_list_item_index, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetListItemLevel(id RID.Any, level int64) { //gd:AccessibilityServer.update_set_list_item_level
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_list_item_level, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		id    RID.Any
 		level int64
-	}{id, level})
+	}{id, level}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_list_item_level, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetListItemSelected(id RID.Any, selected bool) { //gd:AccessibilityServer.update_set_list_item_selected
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_list_item_selected, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		selected bool
-	}{id, selected})
+	}{id, selected}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_list_item_selected, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetListItemExpanded(id RID.Any, expanded bool) { //gd:AccessibilityServer.update_set_list_item_expanded
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_list_item_expanded, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		expanded bool
-	}{id, expanded})
+	}{id, expanded}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_list_item_expanded, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetPopupType(id RID.Any, popup AccessibilityPopupType) { //gd:AccessibilityServer.update_set_popup_type
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_popup_type, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		id    RID.Any
 		popup AccessibilityPopupType
-	}{id, popup})
+	}{id, popup}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_popup_type, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetChecked(id RID.Any, checekd bool) { //gd:AccessibilityServer.update_set_checked
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_checked, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		id      RID.Any
 		checekd bool
-	}{id, checekd})
+	}{id, checekd}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_checked, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetNumValue(id RID.Any, position float64) { //gd:AccessibilityServer.update_set_num_value
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_num_value, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		position float64
-	}{id, position})
+	}{id, position}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_num_value, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetNumRange(id RID.Any, min float64, max float64) { //gd:AccessibilityServer.update_set_num_range
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_num_range, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12), &struct {
+	r_args := struct {
 		id  RID.Any
 		min float64
 		max float64
-	}{id, min, max})
+	}{id, min, max}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_num_range, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetNumStep(id RID.Any, step float64) { //gd:AccessibilityServer.update_set_num_step
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_num_step, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		id   RID.Any
 		step float64
-	}{id, step})
+	}{id, step}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_num_step, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetNumJump(id RID.Any, jump float64) { //gd:AccessibilityServer.update_set_num_jump
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_num_jump, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		id   RID.Any
 		jump float64
-	}{id, jump})
+	}{id, jump}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_num_jump, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetScrollX(id RID.Any, position float64) { //gd:AccessibilityServer.update_set_scroll_x
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_scroll_x, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		position float64
-	}{id, position})
+	}{id, position}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_scroll_x, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetScrollXRange(id RID.Any, min float64, max float64) { //gd:AccessibilityServer.update_set_scroll_x_range
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_scroll_x_range, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12), &struct {
+	r_args := struct {
 		id  RID.Any
 		min float64
 		max float64
-	}{id, min, max})
+	}{id, min, max}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_scroll_x_range, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetScrollY(id RID.Any, position float64) { //gd:AccessibilityServer.update_set_scroll_y
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_scroll_y, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		position float64
-	}{id, position})
+	}{id, position}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_scroll_y, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetScrollYRange(id RID.Any, min float64, max float64) { //gd:AccessibilityServer.update_set_scroll_y_range
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_scroll_y_range, 0|(gdextension.SizeRID<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12), &struct {
+	r_args := struct {
 		id  RID.Any
 		min float64
 		max float64
-	}{id, min, max})
+	}{id, min, max}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_scroll_y_range, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetTextDecorations(id RID.Any, underline bool, strikethrough bool, overline bool, color Color.RGBA) { //gd:AccessibilityServer.update_set_text_decorations
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_text_decorations, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeColor<<20), &struct {
+	r_args := struct {
 		id            RID.Any
 		underline     bool
 		strikethrough bool
 		overline      bool
 		color         Color.RGBA
-	}{id, underline, strikethrough, overline, color})
+	}{id, underline, strikethrough, overline, color}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_text_decorations, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeBool<<16)|(gdunsafe.ShapeColor<<20)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetTextAlign(id RID.Any, align GUI.HorizontalAlignment) { //gd:AccessibilityServer.update_set_text_align
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_text_align, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		id    RID.Any
 		align GUI.HorizontalAlignment
-	}{id, align})
+	}{id, align}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_text_align, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetTextSelection(id RID.Any, text_start_id RID.Any, start_char int64, text_end_id RID.Any, end_char int64) { //gd:AccessibilityServer.update_set_text_selection
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_text_selection, 0|(gdextension.SizeRID<<4)|(gdextension.SizeRID<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeRID<<16)|(gdextension.SizeInt<<20), &struct {
+	r_args := struct {
 		id            RID.Any
 		text_start_id RID.Any
 		start_char    int64
 		text_end_id   RID.Any
 		end_char      int64
-	}{id, text_start_id, start_char, text_end_id, end_char})
+	}{id, text_start_id, start_char, text_end_id, end_char}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_text_selection, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeRID<<16)|(gdunsafe.ShapeInt<<20)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetFlag(id RID.Any, flag AccessibilityFlags, value bool) { //gd:AccessibilityServer.update_set_flag
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_flag, 0|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		id    RID.Any
 		flag  AccessibilityFlags
 		value bool
-	}{id, flag, value})
+	}{id, flag, value}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_flag, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetClassname(id RID.Any, classname String.Readable) { //gd:AccessibilityServer.update_set_classname
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_classname, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id        RID.Any
-		classname gdextension.String
-	}{id, pointers.Get(gd.InternalString(classname))})
+		classname gdunsafe.String
+	}{id, pointers.Get(gd.InternalString(classname))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_classname, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(classname)
 }
 func (self class) UpdateSetPlaceholder(id RID.Any, placeholder String.Readable) { //gd:AccessibilityServer.update_set_placeholder
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_placeholder, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id          RID.Any
-		placeholder gdextension.String
-	}{id, pointers.Get(gd.InternalString(placeholder))})
+		placeholder gdunsafe.String
+	}{id, pointers.Get(gd.InternalString(placeholder))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_placeholder, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(placeholder)
 }
 func (self class) UpdateSetLanguage(id RID.Any, language String.Readable) { //gd:AccessibilityServer.update_set_language
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_language, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id       RID.Any
-		language gdextension.String
-	}{id, pointers.Get(gd.InternalString(language))})
+		language gdunsafe.String
+	}{id, pointers.Get(gd.InternalString(language))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_language, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(language)
 }
 func (self class) UpdateSetTextOrientation(id RID.Any, vertical bool) { //gd:AccessibilityServer.update_set_text_orientation
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_text_orientation, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		vertical bool
-	}{id, vertical})
+	}{id, vertical}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_text_orientation, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetListOrientation(id RID.Any, vertical bool) { //gd:AccessibilityServer.update_set_list_orientation
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_list_orientation, 0|(gdextension.SizeRID<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		id       RID.Any
 		vertical bool
-	}{id, vertical})
+	}{id, vertical}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_list_orientation, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetShortcut(id RID.Any, shortcut String.Readable) { //gd:AccessibilityServer.update_set_shortcut
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_shortcut, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id       RID.Any
-		shortcut gdextension.String
-	}{id, pointers.Get(gd.InternalString(shortcut))})
+		shortcut gdunsafe.String
+	}{id, pointers.Get(gd.InternalString(shortcut))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_shortcut, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(shortcut)
 }
 func (self class) UpdateSetUrl(id RID.Any, url String.Readable) { //gd:AccessibilityServer.update_set_url
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_url, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id  RID.Any
-		url gdextension.String
-	}{id, pointers.Get(gd.InternalString(url))})
+		url gdunsafe.String
+	}{id, pointers.Get(gd.InternalString(url))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_url, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(url)
 }
 func (self class) UpdateSetRoleDescription(id RID.Any, description String.Readable) { //gd:AccessibilityServer.update_set_role_description
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_role_description, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id          RID.Any
-		description gdextension.String
-	}{id, pointers.Get(gd.InternalString(description))})
+		description gdunsafe.String
+	}{id, pointers.Get(gd.InternalString(description))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_role_description, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(description)
 }
 func (self class) UpdateSetStateDescription(id RID.Any, description String.Readable) { //gd:AccessibilityServer.update_set_state_description
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_state_description, 0|(gdextension.SizeRID<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		id          RID.Any
-		description gdextension.String
-	}{id, pointers.Get(gd.InternalString(description))})
+		description gdunsafe.String
+	}{id, pointers.Get(gd.InternalString(description))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_state_description, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(description)
 }
 func (self class) UpdateSetColorValue(id RID.Any, color Color.RGBA) { //gd:AccessibilityServer.update_set_color_value
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_color_value, 0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8), &struct {
+	r_args := struct {
 		id    RID.Any
 		color Color.RGBA
-	}{id, color})
+	}{id, color}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_color_value, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetBackgroundColor(id RID.Any, color Color.RGBA) { //gd:AccessibilityServer.update_set_background_color
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_background_color, 0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8), &struct {
+	r_args := struct {
 		id    RID.Any
 		color Color.RGBA
-	}{id, color})
+	}{id, color}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_background_color, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) UpdateSetForegroundColor(id RID.Any, color Color.RGBA) { //gd:AccessibilityServer.update_set_foreground_color
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.update_set_foreground_color, 0|(gdextension.SizeRID<<4)|(gdextension.SizeColor<<8), &struct {
+	r_args := struct {
 		id    RID.Any
 		color Color.RGBA
-	}{id, color})
+	}{id, color}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.update_set_foreground_color, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
 }
 
 func (self class) Virtual(name string) reflect.Value {

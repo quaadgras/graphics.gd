@@ -15,9 +15,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -71,7 +72,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -81,7 +84,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -114,90 +117,90 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.GLTFState
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	add_used_extension           gdextension.MethodForClass `hash:"2678287736"`
-	append_data_to_buffers       gdextension.MethodForClass `hash:"1460416665"`
-	append_gltf_node             gdextension.MethodForClass `hash:"3562288551"`
-	get_json                     gdextension.MethodForClass `hash:"3102165223"`
-	set_json                     gdextension.MethodForClass `hash:"4155329257"`
-	get_major_version            gdextension.MethodForClass `hash:"3905245786"`
-	set_major_version            gdextension.MethodForClass `hash:"1286410249"`
-	get_minor_version            gdextension.MethodForClass `hash:"3905245786"`
-	set_minor_version            gdextension.MethodForClass `hash:"1286410249"`
-	get_copyright                gdextension.MethodForClass `hash:"201670096"`
-	set_copyright                gdextension.MethodForClass `hash:"83702148"`
-	get_glb_data                 gdextension.MethodForClass `hash:"2362200018"`
-	set_glb_data                 gdextension.MethodForClass `hash:"2971499966"`
-	get_use_named_skin_binds     gdextension.MethodForClass `hash:"36873697"`
-	set_use_named_skin_binds     gdextension.MethodForClass `hash:"2586408642"`
-	get_nodes                    gdextension.MethodForClass `hash:"3995934104"`
-	set_nodes                    gdextension.MethodForClass `hash:"381264803"`
-	get_buffers                  gdextension.MethodForClass `hash:"3995934104"`
-	set_buffers                  gdextension.MethodForClass `hash:"381264803"`
-	get_buffer_views             gdextension.MethodForClass `hash:"3995934104"`
-	set_buffer_views             gdextension.MethodForClass `hash:"381264803"`
-	get_accessors                gdextension.MethodForClass `hash:"3995934104"`
-	set_accessors                gdextension.MethodForClass `hash:"381264803"`
-	get_meshes                   gdextension.MethodForClass `hash:"3995934104"`
-	set_meshes                   gdextension.MethodForClass `hash:"381264803"`
-	get_animation_players_count  gdextension.MethodForClass `hash:"923996154"`
-	get_animation_player         gdextension.MethodForClass `hash:"1550200483"`
-	get_materials                gdextension.MethodForClass `hash:"3995934104"`
-	set_materials                gdextension.MethodForClass `hash:"381264803"`
-	get_scene_name               gdextension.MethodForClass `hash:"201670096"`
-	set_scene_name               gdextension.MethodForClass `hash:"83702148"`
-	get_base_path                gdextension.MethodForClass `hash:"201670096"`
-	set_base_path                gdextension.MethodForClass `hash:"83702148"`
-	get_filename                 gdextension.MethodForClass `hash:"201670096"`
-	set_filename                 gdextension.MethodForClass `hash:"83702148"`
-	get_root_nodes               gdextension.MethodForClass `hash:"1930428628"`
-	set_root_nodes               gdextension.MethodForClass `hash:"3614634198"`
-	get_textures                 gdextension.MethodForClass `hash:"3995934104"`
-	set_textures                 gdextension.MethodForClass `hash:"381264803"`
-	get_texture_samplers         gdextension.MethodForClass `hash:"3995934104"`
-	set_texture_samplers         gdextension.MethodForClass `hash:"381264803"`
-	get_images                   gdextension.MethodForClass `hash:"3995934104"`
-	set_images                   gdextension.MethodForClass `hash:"381264803"`
-	get_skins                    gdextension.MethodForClass `hash:"3995934104"`
-	set_skins                    gdextension.MethodForClass `hash:"381264803"`
-	get_cameras                  gdextension.MethodForClass `hash:"3995934104"`
-	set_cameras                  gdextension.MethodForClass `hash:"381264803"`
-	get_lights                   gdextension.MethodForClass `hash:"3995934104"`
-	set_lights                   gdextension.MethodForClass `hash:"381264803"`
-	get_unique_names             gdextension.MethodForClass `hash:"3995934104"`
-	set_unique_names             gdextension.MethodForClass `hash:"381264803"`
-	get_unique_animation_names   gdextension.MethodForClass `hash:"3995934104"`
-	set_unique_animation_names   gdextension.MethodForClass `hash:"381264803"`
-	get_skeletons                gdextension.MethodForClass `hash:"3995934104"`
-	set_skeletons                gdextension.MethodForClass `hash:"381264803"`
-	get_create_animations        gdextension.MethodForClass `hash:"36873697"`
-	set_create_animations        gdextension.MethodForClass `hash:"2586408642"`
-	get_import_as_skeleton_bones gdextension.MethodForClass `hash:"36873697"`
-	set_import_as_skeleton_bones gdextension.MethodForClass `hash:"2586408642"`
-	get_animations               gdextension.MethodForClass `hash:"3995934104"`
-	set_animations               gdextension.MethodForClass `hash:"381264803"`
-	get_scene_node               gdextension.MethodForClass `hash:"539202265"`
-	get_node_index               gdextension.MethodForClass `hash:"3810805390"`
-	get_additional_data          gdextension.MethodForClass `hash:"2760726917"`
-	set_additional_data          gdextension.MethodForClass `hash:"3776071444"`
-	get_handle_binary_image_mode gdextension.MethodForClass `hash:"1363384196"`
-	set_handle_binary_image_mode gdextension.MethodForClass `hash:"854676334"`
-	set_bake_fps                 gdextension.MethodForClass `hash:"373806689"`
-	get_bake_fps                 gdextension.MethodForClass `hash:"1740695150"`
-	get_handle_binary_image      gdextension.MethodForClass `hash:"3905245786"`
-	set_handle_binary_image      gdextension.MethodForClass `hash:"1286410249"`
+	add_used_extension           gdunsafe.Method `hash:"2678287736"`
+	append_data_to_buffers       gdunsafe.Method `hash:"1460416665"`
+	append_gltf_node             gdunsafe.Method `hash:"3562288551"`
+	get_json                     gdunsafe.Method `hash:"3102165223"`
+	set_json                     gdunsafe.Method `hash:"4155329257"`
+	get_major_version            gdunsafe.Method `hash:"3905245786"`
+	set_major_version            gdunsafe.Method `hash:"1286410249"`
+	get_minor_version            gdunsafe.Method `hash:"3905245786"`
+	set_minor_version            gdunsafe.Method `hash:"1286410249"`
+	get_copyright                gdunsafe.Method `hash:"201670096"`
+	set_copyright                gdunsafe.Method `hash:"83702148"`
+	get_glb_data                 gdunsafe.Method `hash:"2362200018"`
+	set_glb_data                 gdunsafe.Method `hash:"2971499966"`
+	get_use_named_skin_binds     gdunsafe.Method `hash:"36873697"`
+	set_use_named_skin_binds     gdunsafe.Method `hash:"2586408642"`
+	get_nodes                    gdunsafe.Method `hash:"3995934104"`
+	set_nodes                    gdunsafe.Method `hash:"381264803"`
+	get_buffers                  gdunsafe.Method `hash:"3995934104"`
+	set_buffers                  gdunsafe.Method `hash:"381264803"`
+	get_buffer_views             gdunsafe.Method `hash:"3995934104"`
+	set_buffer_views             gdunsafe.Method `hash:"381264803"`
+	get_accessors                gdunsafe.Method `hash:"3995934104"`
+	set_accessors                gdunsafe.Method `hash:"381264803"`
+	get_meshes                   gdunsafe.Method `hash:"3995934104"`
+	set_meshes                   gdunsafe.Method `hash:"381264803"`
+	get_animation_players_count  gdunsafe.Method `hash:"923996154"`
+	get_animation_player         gdunsafe.Method `hash:"1550200483"`
+	get_materials                gdunsafe.Method `hash:"3995934104"`
+	set_materials                gdunsafe.Method `hash:"381264803"`
+	get_scene_name               gdunsafe.Method `hash:"201670096"`
+	set_scene_name               gdunsafe.Method `hash:"83702148"`
+	get_base_path                gdunsafe.Method `hash:"201670096"`
+	set_base_path                gdunsafe.Method `hash:"83702148"`
+	get_filename                 gdunsafe.Method `hash:"201670096"`
+	set_filename                 gdunsafe.Method `hash:"83702148"`
+	get_root_nodes               gdunsafe.Method `hash:"1930428628"`
+	set_root_nodes               gdunsafe.Method `hash:"3614634198"`
+	get_textures                 gdunsafe.Method `hash:"3995934104"`
+	set_textures                 gdunsafe.Method `hash:"381264803"`
+	get_texture_samplers         gdunsafe.Method `hash:"3995934104"`
+	set_texture_samplers         gdunsafe.Method `hash:"381264803"`
+	get_images                   gdunsafe.Method `hash:"3995934104"`
+	set_images                   gdunsafe.Method `hash:"381264803"`
+	get_skins                    gdunsafe.Method `hash:"3995934104"`
+	set_skins                    gdunsafe.Method `hash:"381264803"`
+	get_cameras                  gdunsafe.Method `hash:"3995934104"`
+	set_cameras                  gdunsafe.Method `hash:"381264803"`
+	get_lights                   gdunsafe.Method `hash:"3995934104"`
+	set_lights                   gdunsafe.Method `hash:"381264803"`
+	get_unique_names             gdunsafe.Method `hash:"3995934104"`
+	set_unique_names             gdunsafe.Method `hash:"381264803"`
+	get_unique_animation_names   gdunsafe.Method `hash:"3995934104"`
+	set_unique_animation_names   gdunsafe.Method `hash:"381264803"`
+	get_skeletons                gdunsafe.Method `hash:"3995934104"`
+	set_skeletons                gdunsafe.Method `hash:"381264803"`
+	get_create_animations        gdunsafe.Method `hash:"36873697"`
+	set_create_animations        gdunsafe.Method `hash:"2586408642"`
+	get_import_as_skeleton_bones gdunsafe.Method `hash:"36873697"`
+	set_import_as_skeleton_bones gdunsafe.Method `hash:"2586408642"`
+	get_animations               gdunsafe.Method `hash:"3995934104"`
+	set_animations               gdunsafe.Method `hash:"381264803"`
+	get_scene_node               gdunsafe.Method `hash:"539202265"`
+	get_node_index               gdunsafe.Method `hash:"3810805390"`
+	get_additional_data          gdunsafe.Method `hash:"2760726917"`
+	set_additional_data          gdunsafe.Method `hash:"3776071444"`
+	get_handle_binary_image_mode gdunsafe.Method `hash:"1363384196"`
+	set_handle_binary_image_mode gdunsafe.Method `hash:"854676334"`
+	set_bake_fps                 gdunsafe.Method `hash:"373806689"`
+	get_bake_fps                 gdunsafe.Method `hash:"1740695150"`
+	get_handle_binary_image      gdunsafe.Method `hash:"3905245786"`
+	set_handle_binary_image      gdunsafe.Method `hash:"1286410249"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("GLTFState")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("GLTFState")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -350,14 +353,14 @@ type class [1]gdclass.GLTFState
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewGLTFState(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewGLTFState(obj[0])
 		return true
 	}
@@ -373,15 +376,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetGLTFState(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.GLTFState{gdclass.NewGLTFState(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -721,29 +724,32 @@ func (self Instance) SetBakeFps(value Float.X) Instance { //gd:GLTFState.bake_fp
 }
 
 func (self class) AddUsedExtension(extension_name String.Readable, required bool) { //gd:GLTFState.add_used_extension
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_used_extension, 0|(gdextension.SizeString<<4)|(gdextension.SizeBool<<8), &struct {
-		extension_name gdextension.String
+	r_args := struct {
+		extension_name gdunsafe.String
 		required       bool
-	}{pointers.Get(gd.InternalString(extension_name)), required})
+	}{pointers.Get(gd.InternalString(extension_name)), required}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_used_extension, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(extension_name)
 }
 func (self class) AppendDataToBuffers(data Packed.Bytes, deduplication bool) int64 { //gd:GLTFState.append_data_to_buffers
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.append_data_to_buffers, gdextension.SizeInt|(gdextension.SizePackedArray<<4)|(gdextension.SizeBool<<8), &struct {
-		data          gdextension.PackedArray[byte]
+	r_args := struct {
+		data          gdunsafe.PackedArray[byte]
 		deduplication bool
-	}{pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array))), deduplication})
+	}{pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array))), deduplication}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.append_data_to_buffers, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(data)
 	var ret = r_ret
 	return ret
 }
 func (self class) AppendGltfNode(gltf_node [1]gdclass.GLTFNode, godot_scene_node [1]gdclass.Node, parent_node_index int64) int64 { //gd:GLTFState.append_gltf_node
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.append_gltf_node, gdextension.SizeInt|(gdextension.SizeObject<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeInt<<12), &struct {
-		gltf_node         gdextension.Object
-		godot_scene_node  gdextension.Object
+	r_args := struct {
+		gltf_node         gdunsafe.Object
+		godot_scene_node  gdunsafe.Object
 		parent_node_index int64
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetGLTFNode(gltf_node[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetNode(godot_scene_node[0])[0])), parent_node_index})
+	}{gdreference.GetObject(gdclass.GetGLTFNode(gltf_node[0])[0]), gdreference.GetObject(gdclass.GetNode(godot_scene_node[0])[0]), parent_node_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.append_gltf_node, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(gltf_node[0].Anchor())
 	runtime.KeepAlive(godot_scene_node[0].Anchor())
@@ -751,367 +757,431 @@ func (self class) AppendGltfNode(gltf_node [1]gdclass.GLTFNode, godot_scene_node
 	return ret
 }
 func (self class) GetJson() Dictionary.Any { //gd:GLTFState.get_json
-	var r_ret = noescape.Call[gdextension.Dictionary](gd.ObjectChecked(self.AsObject()), methods.get_json, gdextension.SizeDictionary, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Dictionary](methods.get_json, gdunsafe.Shape(gdunsafe.ShapeDictionary), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) SetJson(json Dictionary.Any) { //gd:GLTFState.set_json
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_json, 0|(gdextension.SizeDictionary<<4), &struct{ json gdextension.Dictionary }{pointers.Get(gd.InternalDictionary(json))})
+	r_args := struct{ json gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(json))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_json, gdunsafe.Shape(0|(gdunsafe.ShapeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(json)
 }
 func (self class) GetMajorVersion() int64 { //gd:GLTFState.get_major_version
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_major_version, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_major_version, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMajorVersion(major_version int64) { //gd:GLTFState.set_major_version
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_major_version, 0|(gdextension.SizeInt<<4), &struct{ major_version int64 }{major_version})
+	r_args := struct{ major_version int64 }{major_version}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_major_version, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMinorVersion() int64 { //gd:GLTFState.get_minor_version
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_minor_version, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_minor_version, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMinorVersion(minor_version int64) { //gd:GLTFState.set_minor_version
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_minor_version, 0|(gdextension.SizeInt<<4), &struct{ minor_version int64 }{minor_version})
+	r_args := struct{ minor_version int64 }{minor_version}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_minor_version, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCopyright() String.Readable { //gd:GLTFState.get_copyright
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_copyright, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_copyright, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetCopyright(copyright String.Readable) { //gd:GLTFState.set_copyright
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_copyright, 0|(gdextension.SizeString<<4), &struct{ copyright gdextension.String }{pointers.Get(gd.InternalString(copyright))})
+	r_args := struct{ copyright gdunsafe.String }{pointers.Get(gd.InternalString(copyright))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_copyright, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(copyright)
 }
 func (self class) GetGlbData() Packed.Bytes { //gd:GLTFState.get_glb_data
-	var r_ret = jumponly.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_glb_data, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[byte]](methods.get_glb_data, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
 }
 func (self class) SetGlbData(glb_data Packed.Bytes) { //gd:GLTFState.set_glb_data
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_glb_data, 0|(gdextension.SizePackedArray<<4), &struct{ glb_data gdextension.PackedArray[byte] }{pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](glb_data.Array)))})
+	r_args := struct{ glb_data gdunsafe.PackedArray[byte] }{pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](glb_data.Array)))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_glb_data, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(glb_data)
 }
 func (self class) GetUseNamedSkinBinds() bool { //gd:GLTFState.get_use_named_skin_binds
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_use_named_skin_binds, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_use_named_skin_binds, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUseNamedSkinBinds(use_named_skin_binds bool) { //gd:GLTFState.set_use_named_skin_binds
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_named_skin_binds, 0|(gdextension.SizeBool<<4), &struct{ use_named_skin_binds bool }{use_named_skin_binds})
+	r_args := struct{ use_named_skin_binds bool }{use_named_skin_binds}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_named_skin_binds, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNodes() Array.Contains[[1]gdclass.GLTFNode] { //gd:GLTFState.get_nodes
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_nodes, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_nodes, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.GLTFNode](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetNodes(nodes Array.Contains[[1]gdclass.GLTFNode]) { //gd:GLTFState.set_nodes
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_nodes, 0|(gdextension.SizeArray<<4), &struct{ nodes gdextension.Array }{pointers.Get(gd.InternalArray(nodes))})
+	r_args := struct{ nodes gdunsafe.Array }{pointers.Get(gd.InternalArray(nodes))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_nodes, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(nodes)
 }
 func (self class) GetBuffers() Array.Contains[Packed.Bytes] { //gd:GLTFState.get_buffers
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_buffers, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_buffers, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Packed.Bytes](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetBuffers(buffers Array.Contains[Packed.Bytes]) { //gd:GLTFState.set_buffers
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_buffers, 0|(gdextension.SizeArray<<4), &struct{ buffers gdextension.Array }{pointers.Get(gd.InternalArray(buffers))})
+	r_args := struct{ buffers gdunsafe.Array }{pointers.Get(gd.InternalArray(buffers))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_buffers, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(buffers)
 }
 func (self class) GetBufferViews() Array.Contains[[1]gdclass.GLTFBufferView] { //gd:GLTFState.get_buffer_views
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_buffer_views, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_buffer_views, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.GLTFBufferView](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetBufferViews(buffer_views Array.Contains[[1]gdclass.GLTFBufferView]) { //gd:GLTFState.set_buffer_views
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_buffer_views, 0|(gdextension.SizeArray<<4), &struct{ buffer_views gdextension.Array }{pointers.Get(gd.InternalArray(buffer_views))})
+	r_args := struct{ buffer_views gdunsafe.Array }{pointers.Get(gd.InternalArray(buffer_views))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_buffer_views, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(buffer_views)
 }
 func (self class) GetAccessors() Array.Contains[[1]gdclass.GLTFAccessor] { //gd:GLTFState.get_accessors
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_accessors, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_accessors, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.GLTFAccessor](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetAccessors(accessors Array.Contains[[1]gdclass.GLTFAccessor]) { //gd:GLTFState.set_accessors
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_accessors, 0|(gdextension.SizeArray<<4), &struct{ accessors gdextension.Array }{pointers.Get(gd.InternalArray(accessors))})
+	r_args := struct{ accessors gdunsafe.Array }{pointers.Get(gd.InternalArray(accessors))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_accessors, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(accessors)
 }
 func (self class) GetMeshes() Array.Contains[[1]gdclass.GLTFMesh] { //gd:GLTFState.get_meshes
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_meshes, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_meshes, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.GLTFMesh](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetMeshes(meshes Array.Contains[[1]gdclass.GLTFMesh]) { //gd:GLTFState.set_meshes
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_meshes, 0|(gdextension.SizeArray<<4), &struct{ meshes gdextension.Array }{pointers.Get(gd.InternalArray(meshes))})
+	r_args := struct{ meshes gdunsafe.Array }{pointers.Get(gd.InternalArray(meshes))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_meshes, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(meshes)
 }
 func (self class) GetAnimationPlayersCount(anim_player_index int64) int64 { //gd:GLTFState.get_animation_players_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_animation_players_count, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ anim_player_index int64 }{anim_player_index})
+	r_args := struct{ anim_player_index int64 }{anim_player_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_animation_players_count, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetAnimationPlayer(anim_player_index int64) [1]gdclass.AnimationPlayer { //gd:GLTFState.get_animation_player
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_animation_player, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ anim_player_index int64 }{anim_player_index})
+	r_args := struct{ anim_player_index int64 }{anim_player_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_animation_player, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.AnimationPlayer{gdclass.NewAnimationPlayer(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) GetMaterials() Array.Contains[[1]gdclass.Material] { //gd:GLTFState.get_materials
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_materials, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_materials, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.Material](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetMaterials(materials Array.Contains[[1]gdclass.Material]) { //gd:GLTFState.set_materials
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_materials, 0|(gdextension.SizeArray<<4), &struct{ materials gdextension.Array }{pointers.Get(gd.InternalArray(materials))})
+	r_args := struct{ materials gdunsafe.Array }{pointers.Get(gd.InternalArray(materials))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_materials, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(materials)
 }
 func (self class) GetSceneName() String.Readable { //gd:GLTFState.get_scene_name
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_scene_name, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_scene_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetSceneName(scene_name String.Readable) { //gd:GLTFState.set_scene_name
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_scene_name, 0|(gdextension.SizeString<<4), &struct{ scene_name gdextension.String }{pointers.Get(gd.InternalString(scene_name))})
+	r_args := struct{ scene_name gdunsafe.String }{pointers.Get(gd.InternalString(scene_name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scene_name, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(scene_name)
 }
 func (self class) GetBasePath() String.Readable { //gd:GLTFState.get_base_path
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_base_path, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_base_path, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetBasePath(base_path String.Readable) { //gd:GLTFState.set_base_path
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_base_path, 0|(gdextension.SizeString<<4), &struct{ base_path gdextension.String }{pointers.Get(gd.InternalString(base_path))})
+	r_args := struct{ base_path gdunsafe.String }{pointers.Get(gd.InternalString(base_path))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_base_path, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(base_path)
 }
 func (self class) GetFilename() String.Readable { //gd:GLTFState.get_filename
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_filename, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_filename, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetFilename(filename String.Readable) { //gd:GLTFState.set_filename
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_filename, 0|(gdextension.SizeString<<4), &struct{ filename gdextension.String }{pointers.Get(gd.InternalString(filename))})
+	r_args := struct{ filename gdunsafe.String }{pointers.Get(gd.InternalString(filename))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_filename, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(filename)
 }
 func (self class) GetRootNodes() Packed.Array[int32] { //gd:GLTFState.get_root_nodes
-	var r_ret = jumponly.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_root_nodes, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[int32]](methods.get_root_nodes, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) SetRootNodes(root_nodes Packed.Array[int32]) { //gd:GLTFState.set_root_nodes
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_root_nodes, 0|(gdextension.SizePackedArray<<4), &struct {
-		root_nodes gdextension.PackedArray[int32]
-	}{pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](root_nodes))})
+	r_args := struct{ root_nodes gdunsafe.PackedArray[int32] }{pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](root_nodes))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_root_nodes, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(root_nodes)
 }
 func (self class) GetTextures() Array.Contains[[1]gdclass.GLTFTexture] { //gd:GLTFState.get_textures
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_textures, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_textures, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.GLTFTexture](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetTextures(textures Array.Contains[[1]gdclass.GLTFTexture]) { //gd:GLTFState.set_textures
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_textures, 0|(gdextension.SizeArray<<4), &struct{ textures gdextension.Array }{pointers.Get(gd.InternalArray(textures))})
+	r_args := struct{ textures gdunsafe.Array }{pointers.Get(gd.InternalArray(textures))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_textures, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(textures)
 }
 func (self class) GetTextureSamplers() Array.Contains[[1]gdclass.GLTFTextureSampler] { //gd:GLTFState.get_texture_samplers
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_texture_samplers, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_texture_samplers, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.GLTFTextureSampler](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetTextureSamplers(texture_samplers Array.Contains[[1]gdclass.GLTFTextureSampler]) { //gd:GLTFState.set_texture_samplers
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_texture_samplers, 0|(gdextension.SizeArray<<4), &struct{ texture_samplers gdextension.Array }{pointers.Get(gd.InternalArray(texture_samplers))})
+	r_args := struct{ texture_samplers gdunsafe.Array }{pointers.Get(gd.InternalArray(texture_samplers))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_samplers, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(texture_samplers)
 }
 func (self class) GetImages() Array.Contains[[1]gdclass.Texture2D] { //gd:GLTFState.get_images
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_images, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_images, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.Texture2D](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetImages(images Array.Contains[[1]gdclass.Texture2D]) { //gd:GLTFState.set_images
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_images, 0|(gdextension.SizeArray<<4), &struct{ images gdextension.Array }{pointers.Get(gd.InternalArray(images))})
+	r_args := struct{ images gdunsafe.Array }{pointers.Get(gd.InternalArray(images))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_images, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(images)
 }
 func (self class) GetSkins() Array.Contains[[1]gdclass.GLTFSkin] { //gd:GLTFState.get_skins
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_skins, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_skins, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.GLTFSkin](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetSkins(skins Array.Contains[[1]gdclass.GLTFSkin]) { //gd:GLTFState.set_skins
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_skins, 0|(gdextension.SizeArray<<4), &struct{ skins gdextension.Array }{pointers.Get(gd.InternalArray(skins))})
+	r_args := struct{ skins gdunsafe.Array }{pointers.Get(gd.InternalArray(skins))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_skins, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(skins)
 }
 func (self class) GetCameras() Array.Contains[[1]gdclass.GLTFCamera] { //gd:GLTFState.get_cameras
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_cameras, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_cameras, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.GLTFCamera](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetCameras(cameras Array.Contains[[1]gdclass.GLTFCamera]) { //gd:GLTFState.set_cameras
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_cameras, 0|(gdextension.SizeArray<<4), &struct{ cameras gdextension.Array }{pointers.Get(gd.InternalArray(cameras))})
+	r_args := struct{ cameras gdunsafe.Array }{pointers.Get(gd.InternalArray(cameras))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cameras, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(cameras)
 }
 func (self class) GetLights() Array.Contains[[1]gdclass.GLTFLight] { //gd:GLTFState.get_lights
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_lights, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_lights, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.GLTFLight](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetLights(lights Array.Contains[[1]gdclass.GLTFLight]) { //gd:GLTFState.set_lights
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_lights, 0|(gdextension.SizeArray<<4), &struct{ lights gdextension.Array }{pointers.Get(gd.InternalArray(lights))})
+	r_args := struct{ lights gdunsafe.Array }{pointers.Get(gd.InternalArray(lights))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_lights, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(lights)
 }
 func (self class) GetUniqueNames() Array.Contains[String.Readable] { //gd:GLTFState.get_unique_names
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_unique_names, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_unique_names, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[String.Readable](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetUniqueNames(unique_names Array.Contains[String.Readable]) { //gd:GLTFState.set_unique_names
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_unique_names, 0|(gdextension.SizeArray<<4), &struct{ unique_names gdextension.Array }{pointers.Get(gd.InternalArray(unique_names))})
+	r_args := struct{ unique_names gdunsafe.Array }{pointers.Get(gd.InternalArray(unique_names))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_unique_names, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(unique_names)
 }
 func (self class) GetUniqueAnimationNames() Array.Contains[String.Readable] { //gd:GLTFState.get_unique_animation_names
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_unique_animation_names, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_unique_animation_names, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[String.Readable](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetUniqueAnimationNames(unique_animation_names Array.Contains[String.Readable]) { //gd:GLTFState.set_unique_animation_names
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_unique_animation_names, 0|(gdextension.SizeArray<<4), &struct{ unique_animation_names gdextension.Array }{pointers.Get(gd.InternalArray(unique_animation_names))})
+	r_args := struct{ unique_animation_names gdunsafe.Array }{pointers.Get(gd.InternalArray(unique_animation_names))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_unique_animation_names, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(unique_animation_names)
 }
 func (self class) GetSkeletons() Array.Contains[[1]gdclass.GLTFSkeleton] { //gd:GLTFState.get_skeletons
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_skeletons, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_skeletons, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.GLTFSkeleton](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetSkeletons(skeletons Array.Contains[[1]gdclass.GLTFSkeleton]) { //gd:GLTFState.set_skeletons
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_skeletons, 0|(gdextension.SizeArray<<4), &struct{ skeletons gdextension.Array }{pointers.Get(gd.InternalArray(skeletons))})
+	r_args := struct{ skeletons gdunsafe.Array }{pointers.Get(gd.InternalArray(skeletons))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_skeletons, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(skeletons)
 }
 func (self class) GetCreateAnimations() bool { //gd:GLTFState.get_create_animations
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_create_animations, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_create_animations, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCreateAnimations(create_animations bool) { //gd:GLTFState.set_create_animations
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_create_animations, 0|(gdextension.SizeBool<<4), &struct{ create_animations bool }{create_animations})
+	r_args := struct{ create_animations bool }{create_animations}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_create_animations, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetImportAsSkeletonBones() bool { //gd:GLTFState.get_import_as_skeleton_bones
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_import_as_skeleton_bones, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_import_as_skeleton_bones, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetImportAsSkeletonBones(import_as_skeleton_bones bool) { //gd:GLTFState.set_import_as_skeleton_bones
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_import_as_skeleton_bones, 0|(gdextension.SizeBool<<4), &struct{ import_as_skeleton_bones bool }{import_as_skeleton_bones})
+	r_args := struct{ import_as_skeleton_bones bool }{import_as_skeleton_bones}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_import_as_skeleton_bones, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAnimations() Array.Contains[[1]gdclass.GLTFAnimation] { //gd:GLTFState.get_animations
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_animations, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_animations, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.GLTFAnimation](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetAnimations(animations Array.Contains[[1]gdclass.GLTFAnimation]) { //gd:GLTFState.set_animations
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_animations, 0|(gdextension.SizeArray<<4), &struct{ animations gdextension.Array }{pointers.Get(gd.InternalArray(animations))})
+	r_args := struct{ animations gdunsafe.Array }{pointers.Get(gd.InternalArray(animations))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_animations, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(animations)
 }
 func (self class) GetSceneNode(gltf_node_index int64) [1]gdclass.Node { //gd:GLTFState.get_scene_node
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_scene_node, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ gltf_node_index int64 }{gltf_node_index})
+	r_args := struct{ gltf_node_index int64 }{gltf_node_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_scene_node, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Node{gdclass.NewNode(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) GetNodeIndex(scene_node [1]gdclass.Node) int64 { //gd:GLTFState.get_node_index
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_node_index, gdextension.SizeInt|(gdextension.SizeObject<<4), &struct{ scene_node gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetNode(scene_node[0])[0]))})
+	r_args := struct{ scene_node gdunsafe.Object }{gdreference.GetObject(gdclass.GetNode(scene_node[0])[0])}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_node_index, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(scene_node[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetAdditionalData(extension_name String.Name) variant.Any { //gd:GLTFState.get_additional_data
-	var r_ret = noescape.Call[gdextension.Variant](gd.ObjectChecked(self.AsObject()), methods.get_additional_data, gdextension.SizeVariant|(gdextension.SizeStringName<<4), &struct{ extension_name gdextension.StringName }{pointers.Get(gd.InternalStringName(extension_name))})
+	r_args := struct{ extension_name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(extension_name))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Variant](methods.get_additional_data, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(extension_name)
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) SetAdditionalData(extension_name String.Name, additional_data variant.Any) { //gd:GLTFState.set_additional_data
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_additional_data, 0|(gdextension.SizeStringName<<4)|(gdextension.SizeVariant<<8), &struct {
-		extension_name  gdextension.StringName
-		additional_data gdextension.Variant
-	}{pointers.Get(gd.InternalStringName(extension_name)), gdextension.Variant(pointers.Get(gd.InternalVariant(additional_data)))})
+	r_args := struct {
+		extension_name  gdunsafe.StringName
+		additional_data gdunsafe.Variant
+	}{pointers.Get(gd.InternalStringName(extension_name)), pointers.Get(gd.InternalVariant(additional_data))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_additional_data, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeVariant<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(extension_name)
 	runtime.KeepAlive(additional_data)
 }
 func (self class) GetHandleBinaryImageMode() HandleBinaryImageMode { //gd:GLTFState.get_handle_binary_image_mode
-	var r_ret = jumponly.Call[HandleBinaryImageMode](gd.ObjectChecked(self.AsObject()), methods.get_handle_binary_image_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[HandleBinaryImageMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_handle_binary_image_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHandleBinaryImageMode(method HandleBinaryImageMode) { //gd:GLTFState.set_handle_binary_image_mode
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_handle_binary_image_mode, 0|(gdextension.SizeInt<<4), &struct{ method HandleBinaryImageMode }{method})
+	r_args := struct{ method HandleBinaryImageMode }{method}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_handle_binary_image_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetBakeFps(value float64) { //gd:GLTFState.set_bake_fps
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_bake_fps, 0|(gdextension.SizeFloat<<4), &struct{ value float64 }{value})
+	r_args := struct{ value float64 }{value}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_bake_fps, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBakeFps() float64 { //gd:GLTFState.get_bake_fps
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_bake_fps, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_bake_fps, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

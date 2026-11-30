@@ -12,9 +12,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -58,7 +59,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -67,7 +70,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -100,45 +103,45 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.OpenXRSpatialEntityExtension
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	supports_capability                           gdextension.MethodForClass `hash:"1940837202"`
-	supports_component_type                       gdextension.MethodForClass `hash:"26842779"`
-	create_spatial_context                        gdextension.MethodForClass `hash:"1874506473"`
-	get_spatial_context_ready                     gdextension.MethodForClass `hash:"4155700596"`
-	free_spatial_context                          gdextension.MethodForClass `hash:"2722037293"`
-	get_spatial_context_handle                    gdextension.MethodForClass `hash:"2198884583"`
-	discover_spatial_entities_with_component_data gdextension.MethodForClass `hash:"1830928590"`
-	discover_spatial_entities                     gdextension.MethodForClass `hash:"2252833536"`
-	update_spatial_entities                       gdextension.MethodForClass `hash:"3446086438"`
-	free_spatial_snapshot                         gdextension.MethodForClass `hash:"2722037293"`
-	get_spatial_snapshot_handle                   gdextension.MethodForClass `hash:"2198884583"`
-	get_spatial_snapshot_context                  gdextension.MethodForClass `hash:"3814569979"`
-	query_snapshot                                gdextension.MethodForClass `hash:"641015484"`
-	get_string                                    gdextension.MethodForClass `hash:"1464764419"`
-	get_uint8_buffer                              gdextension.MethodForClass `hash:"3570600051"`
-	get_uint16_buffer                             gdextension.MethodForClass `hash:"3393655756"`
-	get_uint32_buffer                             gdextension.MethodForClass `hash:"3393655756"`
-	get_float_buffer                              gdextension.MethodForClass `hash:"2313216651"`
-	get_vector2_buffer                            gdextension.MethodForClass `hash:"110850971"`
-	get_vector3_buffer                            gdextension.MethodForClass `hash:"1166453791"`
-	find_spatial_entity                           gdextension.MethodForClass `hash:"937000113"`
-	add_spatial_entity                            gdextension.MethodForClass `hash:"2256026069"`
-	make_spatial_entity                           gdextension.MethodForClass `hash:"2233757277"`
-	get_spatial_entity_id                         gdextension.MethodForClass `hash:"2198884583"`
-	get_spatial_entity_context                    gdextension.MethodForClass `hash:"3814569979"`
-	free_spatial_entity                           gdextension.MethodForClass `hash:"2722037293"`
+	supports_capability                           gdunsafe.Method `hash:"1940837202"`
+	supports_component_type                       gdunsafe.Method `hash:"26842779"`
+	create_spatial_context                        gdunsafe.Method `hash:"1874506473"`
+	get_spatial_context_ready                     gdunsafe.Method `hash:"4155700596"`
+	free_spatial_context                          gdunsafe.Method `hash:"2722037293"`
+	get_spatial_context_handle                    gdunsafe.Method `hash:"2198884583"`
+	discover_spatial_entities_with_component_data gdunsafe.Method `hash:"1830928590"`
+	discover_spatial_entities                     gdunsafe.Method `hash:"2252833536"`
+	update_spatial_entities                       gdunsafe.Method `hash:"3446086438"`
+	free_spatial_snapshot                         gdunsafe.Method `hash:"2722037293"`
+	get_spatial_snapshot_handle                   gdunsafe.Method `hash:"2198884583"`
+	get_spatial_snapshot_context                  gdunsafe.Method `hash:"3814569979"`
+	query_snapshot                                gdunsafe.Method `hash:"641015484"`
+	get_string                                    gdunsafe.Method `hash:"1464764419"`
+	get_uint8_buffer                              gdunsafe.Method `hash:"3570600051"`
+	get_uint16_buffer                             gdunsafe.Method `hash:"3393655756"`
+	get_uint32_buffer                             gdunsafe.Method `hash:"3393655756"`
+	get_float_buffer                              gdunsafe.Method `hash:"2313216651"`
+	get_vector2_buffer                            gdunsafe.Method `hash:"110850971"`
+	get_vector3_buffer                            gdunsafe.Method `hash:"1166453791"`
+	find_spatial_entity                           gdunsafe.Method `hash:"937000113"`
+	add_spatial_entity                            gdunsafe.Method `hash:"2256026069"`
+	make_spatial_entity                           gdunsafe.Method `hash:"2233757277"`
+	get_spatial_entity_id                         gdunsafe.Method `hash:"2198884583"`
+	get_spatial_entity_context                    gdunsafe.Method `hash:"3814569979"`
+	free_spatial_entity                           gdunsafe.Method `hash:"2722037293"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("OpenXRSpatialEntityExtension")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("OpenXRSpatialEntityExtension")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -440,14 +443,14 @@ type class [1]gdclass.OpenXRSpatialEntityExtension
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewOpenXRSpatialEntityExtension(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewOpenXRSpatialEntityExtension(obj[0])
 		return true
 	}
@@ -463,40 +466,43 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetOpenXRSpatialEntityExtension(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.OpenXRSpatialEntityExtension{gdclass.NewOpenXRSpatialEntityExtension(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.OpenXRSpatialEntityExtension{gdclass.NewOpenXRSpatialEntityExtension(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 
 func (self class) SupportsCapability(capability Capability) bool { //gd:OpenXRSpatialEntityExtension.supports_capability
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.supports_capability, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ capability Capability }{capability})
+	r_args := struct{ capability Capability }{capability}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.supports_capability, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SupportsComponentType(capability Capability, component_type ComponentType) bool { //gd:OpenXRSpatialEntityExtension.supports_component_type
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.supports_component_type, gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		capability     Capability
 		component_type ComponentType
-	}{capability, component_type})
+	}{capability, component_type}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.supports_component_type, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) CreateSpatialContext(capability_configurations Array.Contains[[1]gdclass.OpenXRSpatialCapabilityConfigurationBaseHeader], next [1]gdclass.OpenXRStructureBase, user_callback Callable.Function) [1]gdclass.OpenXRFutureResult { //gd:OpenXRSpatialEntityExtension.create_spatial_context
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.create_spatial_context, gdextension.SizeObject|(gdextension.SizeArray<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeCallable<<12), &struct {
-		capability_configurations gdextension.Array
-		next                      gdextension.Object
-		user_callback             gdextension.Callable
-	}{pointers.Get(gd.InternalArray(capability_configurations)), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next[0])[0])), pointers.Get(gd.InternalCallable(user_callback))})
+	r_args := struct {
+		capability_configurations gdunsafe.Array
+		next                      gdunsafe.Object
+		user_callback             gdunsafe.Callable
+	}{pointers.Get(gd.InternalArray(capability_configurations)), gdreference.GetObject(gdclass.GetOpenXRStructureBase(next[0])[0]), pointers.Get(gd.InternalCallable(user_callback))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.create_spatial_context, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeArray<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(capability_configurations)
 	runtime.KeepAlive(next[0].Anchor())
@@ -505,28 +511,32 @@ func (self class) CreateSpatialContext(capability_configurations Array.Contains[
 	return ret
 }
 func (self class) GetSpatialContextReady(spatial_context RID.Any) bool { //gd:OpenXRSpatialEntityExtension.get_spatial_context_ready
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_spatial_context_ready, gdextension.SizeBool|(gdextension.SizeRID<<4), &struct{ spatial_context RID.Any }{spatial_context})
+	r_args := struct{ spatial_context RID.Any }{spatial_context}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_spatial_context_ready, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) FreeSpatialContext(spatial_context RID.Any) { //gd:OpenXRSpatialEntityExtension.free_spatial_context
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.free_spatial_context, 0|(gdextension.SizeRID<<4), &struct{ spatial_context RID.Any }{spatial_context})
+	r_args := struct{ spatial_context RID.Any }{spatial_context}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.free_spatial_context, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSpatialContextHandle(spatial_context RID.Any) int64 { //gd:OpenXRSpatialEntityExtension.get_spatial_context_handle
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_spatial_context_handle, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ spatial_context RID.Any }{spatial_context})
+	r_args := struct{ spatial_context RID.Any }{spatial_context}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_spatial_context_handle, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) DiscoverSpatialEntitiesWithComponentData(spatial_context RID.Any, component_data Array.Contains[[1]gdclass.OpenXRSpatialComponentData], next [1]gdclass.OpenXRStructureBase, user_callback Callable.Function) [1]gdclass.OpenXRFutureResult { //gd:OpenXRSpatialEntityExtension.discover_spatial_entities_with_component_data
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.discover_spatial_entities_with_component_data, gdextension.SizeObject|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeObject<<12)|(gdextension.SizeCallable<<16), &struct {
+	r_args := struct {
 		spatial_context RID.Any
-		component_data  gdextension.Array
-		next            gdextension.Object
-		user_callback   gdextension.Callable
-	}{spatial_context, pointers.Get(gd.InternalArray(component_data)), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next[0])[0])), pointers.Get(gd.InternalCallable(user_callback))})
+		component_data  gdunsafe.Array
+		next            gdunsafe.Object
+		user_callback   gdunsafe.Callable
+	}{spatial_context, pointers.Get(gd.InternalArray(component_data)), gdreference.GetObject(gdclass.GetOpenXRStructureBase(next[0])[0]), pointers.Get(gd.InternalCallable(user_callback))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.discover_spatial_entities_with_component_data, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeArray<<8)|(gdunsafe.ShapeObject<<12)|(gdunsafe.ShapeCallable<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(component_data)
 	runtime.KeepAlive(next[0].Anchor())
@@ -535,12 +545,13 @@ func (self class) DiscoverSpatialEntitiesWithComponentData(spatial_context RID.A
 	return ret
 }
 func (self class) DiscoverSpatialEntities(spatial_context RID.Any, component_types Packed.Array[int64], next [1]gdclass.OpenXRStructureBase, user_callback Callable.Function) [1]gdclass.OpenXRFutureResult { //gd:OpenXRSpatialEntityExtension.discover_spatial_entities
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.discover_spatial_entities, gdextension.SizeObject|(gdextension.SizeRID<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeObject<<12)|(gdextension.SizeCallable<<16), &struct {
+	r_args := struct {
 		spatial_context RID.Any
-		component_types gdextension.PackedArray[int64]
-		next            gdextension.Object
-		user_callback   gdextension.Callable
-	}{spatial_context, pointers.Get(gd.InternalPacked[gd.PackedInt64Array, int64](component_types)), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next[0])[0])), pointers.Get(gd.InternalCallable(user_callback))})
+		component_types gdunsafe.PackedArray[int64]
+		next            gdunsafe.Object
+		user_callback   gdunsafe.Callable
+	}{spatial_context, pointers.Get(gd.InternalPacked[gd.PackedInt64Array, int64](component_types)), gdreference.GetObject(gdclass.GetOpenXRStructureBase(next[0])[0]), pointers.Get(gd.InternalCallable(user_callback))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.discover_spatial_entities, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeObject<<12)|(gdunsafe.ShapeCallable<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(component_types)
 	runtime.KeepAlive(next[0].Anchor())
@@ -549,12 +560,13 @@ func (self class) DiscoverSpatialEntities(spatial_context RID.Any, component_typ
 	return ret
 }
 func (self class) UpdateSpatialEntities(spatial_context RID.Any, entities Array.Contains[RID.Any], component_types Packed.Array[int64], next [1]gdclass.OpenXRStructureBase) RID.Any { //gd:OpenXRSpatialEntityExtension.update_spatial_entities
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.update_spatial_entities, gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8)|(gdextension.SizePackedArray<<12)|(gdextension.SizeObject<<16), &struct {
+	r_args := struct {
 		spatial_context RID.Any
-		entities        gdextension.Array
-		component_types gdextension.PackedArray[int64]
-		next            gdextension.Object
-	}{spatial_context, pointers.Get(gd.InternalArray(entities)), pointers.Get(gd.InternalPacked[gd.PackedInt64Array, int64](component_types)), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next[0])[0]))})
+		entities        gdunsafe.Array
+		component_types gdunsafe.PackedArray[int64]
+		next            gdunsafe.Object
+	}{spatial_context, pointers.Get(gd.InternalArray(entities)), pointers.Get(gd.InternalPacked[gd.PackedInt64Array, int64](component_types)), gdreference.GetObject(gdclass.GetOpenXRStructureBase(next[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.update_spatial_entities, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeArray<<8)|(gdunsafe.ShapePackedArray<<12)|(gdunsafe.ShapeObject<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(entities)
 	runtime.KeepAlive(component_types)
@@ -563,27 +575,31 @@ func (self class) UpdateSpatialEntities(spatial_context RID.Any, entities Array.
 	return ret
 }
 func (self class) FreeSpatialSnapshot(spatial_snapshot RID.Any) { //gd:OpenXRSpatialEntityExtension.free_spatial_snapshot
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.free_spatial_snapshot, 0|(gdextension.SizeRID<<4), &struct{ spatial_snapshot RID.Any }{spatial_snapshot})
+	r_args := struct{ spatial_snapshot RID.Any }{spatial_snapshot}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.free_spatial_snapshot, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSpatialSnapshotHandle(spatial_snapshot RID.Any) int64 { //gd:OpenXRSpatialEntityExtension.get_spatial_snapshot_handle
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_spatial_snapshot_handle, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ spatial_snapshot RID.Any }{spatial_snapshot})
+	r_args := struct{ spatial_snapshot RID.Any }{spatial_snapshot}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_spatial_snapshot_handle, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSpatialSnapshotContext(spatial_snapshot RID.Any) RID.Any { //gd:OpenXRSpatialEntityExtension.get_spatial_snapshot_context
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_spatial_snapshot_context, gdextension.SizeRID|(gdextension.SizeRID<<4), &struct{ spatial_snapshot RID.Any }{spatial_snapshot})
+	r_args := struct{ spatial_snapshot RID.Any }{spatial_snapshot}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.get_spatial_snapshot_context, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) QuerySnapshot(spatial_snapshot RID.Any, component_data Array.Contains[[1]gdclass.OpenXRSpatialComponentData], next [1]gdclass.OpenXRStructureBase) bool { //gd:OpenXRSpatialEntityExtension.query_snapshot
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.query_snapshot, gdextension.SizeBool|(gdextension.SizeRID<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeObject<<12), &struct {
+	r_args := struct {
 		spatial_snapshot RID.Any
-		component_data   gdextension.Array
-		next             gdextension.Object
-	}{spatial_snapshot, pointers.Get(gd.InternalArray(component_data)), gdextension.Object(gdreference.GetObject(gdclass.GetOpenXRStructureBase(next[0])[0]))})
+		component_data   gdunsafe.Array
+		next             gdunsafe.Object
+	}{spatial_snapshot, pointers.Get(gd.InternalArray(component_data)), gdreference.GetObject(gdclass.GetOpenXRStructureBase(next[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.query_snapshot, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeArray<<8)|(gdunsafe.ShapeObject<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(component_data)
 	runtime.KeepAlive(next[0].Anchor())
@@ -591,107 +607,120 @@ func (self class) QuerySnapshot(spatial_snapshot RID.Any, component_data Array.C
 	return ret
 }
 func (self class) GetString(spatial_snapshot RID.Any, buffer_id int64) String.Readable { //gd:OpenXRSpatialEntityExtension.get_string
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_string, gdextension.SizeString|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		spatial_snapshot RID.Any
 		buffer_id        int64
-	}{spatial_snapshot, buffer_id})
+	}{spatial_snapshot, buffer_id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_string, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetUint8Buffer(spatial_snapshot RID.Any, buffer_id int64) Packed.Bytes { //gd:OpenXRSpatialEntityExtension.get_uint8_buffer
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_uint8_buffer, gdextension.SizePackedArray|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		spatial_snapshot RID.Any
 		buffer_id        int64
-	}{spatial_snapshot, buffer_id})
+	}{spatial_snapshot, buffer_id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[byte]](methods.get_uint8_buffer, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
 }
 func (self class) GetUint16Buffer(spatial_snapshot RID.Any, buffer_id int64) Packed.Array[int32] { //gd:OpenXRSpatialEntityExtension.get_uint16_buffer
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_uint16_buffer, gdextension.SizePackedArray|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		spatial_snapshot RID.Any
 		buffer_id        int64
-	}{spatial_snapshot, buffer_id})
+	}{spatial_snapshot, buffer_id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[int32]](methods.get_uint16_buffer, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) GetUint32Buffer(spatial_snapshot RID.Any, buffer_id int64) Packed.Array[int32] { //gd:OpenXRSpatialEntityExtension.get_uint32_buffer
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_uint32_buffer, gdextension.SizePackedArray|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		spatial_snapshot RID.Any
 		buffer_id        int64
-	}{spatial_snapshot, buffer_id})
+	}{spatial_snapshot, buffer_id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[int32]](methods.get_uint32_buffer, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) GetFloatBuffer(spatial_snapshot RID.Any, buffer_id int64) Packed.Array[float32] { //gd:OpenXRSpatialEntityExtension.get_float_buffer
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_float_buffer, gdextension.SizePackedArray|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		spatial_snapshot RID.Any
 		buffer_id        int64
-	}{spatial_snapshot, buffer_id})
+	}{spatial_snapshot, buffer_id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[float32]](methods.get_float_buffer, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[float32](Array.Through(gd.WrapPacked[gd.PackedFloat32Array, float32](pointers.Let[gd.PackedFloat32Array](r_ret))))
 	return ret
 }
 func (self class) GetVector2Buffer(spatial_snapshot RID.Any, buffer_id int64) Packed.Array[Vector2.XY] { //gd:OpenXRSpatialEntityExtension.get_vector2_buffer
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_vector2_buffer, gdextension.SizePackedArray|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		spatial_snapshot RID.Any
 		buffer_id        int64
-	}{spatial_snapshot, buffer_id})
+	}{spatial_snapshot, buffer_id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[Vector2.XY]](methods.get_vector2_buffer, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
 	return ret
 }
 func (self class) GetVector3Buffer(spatial_snapshot RID.Any, buffer_id int64) Packed.Array[Vector3.XYZ] { //gd:OpenXRSpatialEntityExtension.get_vector3_buffer
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_vector3_buffer, gdextension.SizePackedArray|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		spatial_snapshot RID.Any
 		buffer_id        int64
-	}{spatial_snapshot, buffer_id})
+	}{spatial_snapshot, buffer_id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](methods.get_vector3_buffer, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector3.XYZ](Array.Through(gd.WrapPacked[gd.PackedVector3Array, Vector3.XYZ](pointers.Let[gd.PackedVector3Array](r_ret))))
 	return ret
 }
 func (self class) FindSpatialEntity(entity_id int64) RID.Any { //gd:OpenXRSpatialEntityExtension.find_spatial_entity
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.find_spatial_entity, gdextension.SizeRID|(gdextension.SizeInt<<4), &struct{ entity_id int64 }{entity_id})
+	r_args := struct{ entity_id int64 }{entity_id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.find_spatial_entity, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AddSpatialEntity(spatial_context RID.Any, entity_id int64, entity int64) RID.Any { //gd:OpenXRSpatialEntityExtension.add_spatial_entity
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.add_spatial_entity, gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		spatial_context RID.Any
 		entity_id       int64
 		entity          int64
-	}{spatial_context, entity_id, entity})
+	}{spatial_context, entity_id, entity}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.add_spatial_entity, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) MakeSpatialEntity(spatial_context RID.Any, entity_id int64) RID.Any { //gd:OpenXRSpatialEntityExtension.make_spatial_entity
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.make_spatial_entity, gdextension.SizeRID|(gdextension.SizeRID<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		spatial_context RID.Any
 		entity_id       int64
-	}{spatial_context, entity_id})
+	}{spatial_context, entity_id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.make_spatial_entity, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSpatialEntityId(entity RID.Any) int64 { //gd:OpenXRSpatialEntityExtension.get_spatial_entity_id
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_spatial_entity_id, gdextension.SizeInt|(gdextension.SizeRID<<4), &struct{ entity RID.Any }{entity})
+	r_args := struct{ entity RID.Any }{entity}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_spatial_entity_id, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSpatialEntityContext(entity RID.Any) RID.Any { //gd:OpenXRSpatialEntityExtension.get_spatial_entity_context
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_spatial_entity_context, gdextension.SizeRID|(gdextension.SizeRID<<4), &struct{ entity RID.Any }{entity})
+	r_args := struct{ entity RID.Any }{entity}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.get_spatial_entity_context, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) FreeSpatialEntity(entity RID.Any) { //gd:OpenXRSpatialEntityExtension.free_spatial_entity
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.free_spatial_entity, 0|(gdextension.SizeRID<<4), &struct{ entity RID.Any }{entity})
+	r_args := struct{ entity RID.Any }{entity}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.free_spatial_entity, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 

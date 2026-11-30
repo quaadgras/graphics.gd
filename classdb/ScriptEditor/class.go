@@ -14,9 +14,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -61,7 +62,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -70,7 +73,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -103,35 +106,35 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.ScriptEditor
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	get_current_editor            gdextension.MethodForClass `hash:"1906266726"`
-	get_open_script_editors       gdextension.MethodForClass `hash:"3995934104"`
-	get_breakpoints               gdextension.MethodForClass `hash:"2981934095"`
-	register_syntax_highlighter   gdextension.MethodForClass `hash:"1092774468"`
-	unregister_syntax_highlighter gdextension.MethodForClass `hash:"1092774468"`
-	goto_line                     gdextension.MethodForClass `hash:"1286410249"`
-	get_current_script            gdextension.MethodForClass `hash:"2146468882"`
-	get_open_scripts              gdextension.MethodForClass `hash:"3995934104"`
-	open_script_create_dialog     gdextension.MethodForClass `hash:"3186203200"`
-	reload_open_files             gdextension.MethodForClass `hash:"3218959716"`
-	goto_help                     gdextension.MethodForClass `hash:"83702148"`
-	update_docs_from_script       gdextension.MethodForClass `hash:"3657522847"`
-	clear_docs_from_script        gdextension.MethodForClass `hash:"3657522847"`
-	get_unsaved_files             gdextension.MethodForClass `hash:"1139954409"`
-	save_all_scripts              gdextension.MethodForClass `hash:"3218959716"`
-	close_file                    gdextension.MethodForClass `hash:"166001499"`
+	get_current_editor            gdunsafe.Method `hash:"1906266726"`
+	get_open_script_editors       gdunsafe.Method `hash:"3995934104"`
+	get_breakpoints               gdunsafe.Method `hash:"2981934095"`
+	register_syntax_highlighter   gdunsafe.Method `hash:"1092774468"`
+	unregister_syntax_highlighter gdunsafe.Method `hash:"1092774468"`
+	goto_line                     gdunsafe.Method `hash:"1286410249"`
+	get_current_script            gdunsafe.Method `hash:"2146468882"`
+	get_open_scripts              gdunsafe.Method `hash:"3995934104"`
+	open_script_create_dialog     gdunsafe.Method `hash:"3186203200"`
+	reload_open_files             gdunsafe.Method `hash:"3218959716"`
+	goto_help                     gdunsafe.Method `hash:"83702148"`
+	update_docs_from_script       gdunsafe.Method `hash:"3657522847"`
+	clear_docs_from_script        gdunsafe.Method `hash:"3657522847"`
+	get_unsaved_files             gdunsafe.Method `hash:"1139954409"`
+	save_all_scripts              gdunsafe.Method `hash:"3218959716"`
+	close_file                    gdunsafe.Method `hash:"166001499"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("ScriptEditor")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("ScriptEditor")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, true)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -312,14 +315,14 @@ type class [1]gdclass.ScriptEditor
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewScriptEditor(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewScriptEditor(obj[0])
 		return true
 	}
@@ -335,103 +338,119 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetScriptEditor(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.ScriptEditor{gdclass.NewScriptEditor(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.ScriptEditor{gdclass.NewScriptEditor(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
 
 func (self class) GetCurrentEditor() [1]gdclass.ScriptEditorBase { //gd:ScriptEditor.get_current_editor
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_current_editor, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_current_editor, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.ScriptEditorBase{gdclass.NewScriptEditorBase(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) GetOpenScriptEditors() Array.Contains[[1]gdclass.ScriptEditorBase] { //gd:ScriptEditor.get_open_script_editors
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_open_script_editors, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_open_script_editors, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.ScriptEditorBase](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetBreakpoints() Packed.Strings { //gd:ScriptEditor.get_breakpoints
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_breakpoints, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_breakpoints, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) RegisterSyntaxHighlighter(syntax_highlighter [1]gdclass.EditorSyntaxHighlighter) { //gd:ScriptEditor.register_syntax_highlighter
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.register_syntax_highlighter, 0|(gdextension.SizeObject<<4), &struct{ syntax_highlighter gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetEditorSyntaxHighlighter(syntax_highlighter[0])[0]))})
+	r_args := struct{ syntax_highlighter gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorSyntaxHighlighter(syntax_highlighter[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.register_syntax_highlighter, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(syntax_highlighter[0].Anchor())
 }
 func (self class) UnregisterSyntaxHighlighter(syntax_highlighter [1]gdclass.EditorSyntaxHighlighter) { //gd:ScriptEditor.unregister_syntax_highlighter
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.unregister_syntax_highlighter, 0|(gdextension.SizeObject<<4), &struct{ syntax_highlighter gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetEditorSyntaxHighlighter(syntax_highlighter[0])[0]))})
+	r_args := struct{ syntax_highlighter gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorSyntaxHighlighter(syntax_highlighter[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.unregister_syntax_highlighter, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(syntax_highlighter[0].Anchor())
 }
 func (self class) GotoLine(line_number int64) { //gd:ScriptEditor.goto_line
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.goto_line, 0|(gdextension.SizeInt<<4), &struct{ line_number int64 }{line_number})
+	r_args := struct{ line_number int64 }{line_number}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.goto_line, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCurrentScript() [1]gdclass.Script { //gd:ScriptEditor.get_current_script
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_current_script, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_current_script, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Script{gdclass.NewScript(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetOpenScripts() Array.Contains[[1]gdclass.Script] { //gd:ScriptEditor.get_open_scripts
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_open_scripts, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_open_scripts, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.Script](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) OpenScriptCreateDialog(base_name String.Readable, base_path String.Readable) { //gd:ScriptEditor.open_script_create_dialog
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.open_script_create_dialog, 0|(gdextension.SizeString<<4)|(gdextension.SizeString<<8), &struct {
-		base_name gdextension.String
-		base_path gdextension.String
-	}{pointers.Get(gd.InternalString(base_name)), pointers.Get(gd.InternalString(base_path))})
+	r_args := struct {
+		base_name gdunsafe.String
+		base_path gdunsafe.String
+	}{pointers.Get(gd.InternalString(base_name)), pointers.Get(gd.InternalString(base_path))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.open_script_create_dialog, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(base_name)
 	runtime.KeepAlive(base_path)
 }
 func (self class) ReloadOpenFiles() { //gd:ScriptEditor.reload_open_files
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.reload_open_files, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.reload_open_files, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GotoHelp(topic String.Readable) { //gd:ScriptEditor.goto_help
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.goto_help, 0|(gdextension.SizeString<<4), &struct{ topic gdextension.String }{pointers.Get(gd.InternalString(topic))})
+	r_args := struct{ topic gdunsafe.String }{pointers.Get(gd.InternalString(topic))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.goto_help, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(topic)
 }
 func (self class) UpdateDocsFromScript(script [1]gdclass.Script) { //gd:ScriptEditor.update_docs_from_script
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.update_docs_from_script, 0|(gdextension.SizeObject<<4), &struct{ script gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetScript(script[0])[0]))})
+	r_args := struct{ script gdunsafe.Object }{gdreference.GetObject(gdclass.GetScript(script[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.update_docs_from_script, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(script[0].Anchor())
 }
 func (self class) ClearDocsFromScript(script [1]gdclass.Script) { //gd:ScriptEditor.clear_docs_from_script
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_docs_from_script, 0|(gdextension.SizeObject<<4), &struct{ script gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetScript(script[0])[0]))})
+	r_args := struct{ script gdunsafe.Object }{gdreference.GetObject(gdclass.GetScript(script[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_docs_from_script, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(script[0].Anchor())
 }
 func (self class) GetUnsavedFiles() Packed.Strings { //gd:ScriptEditor.get_unsaved_files
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_unsaved_files, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_unsaved_files, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) SaveAllScripts() { //gd:ScriptEditor.save_all_scripts
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.save_all_scripts, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.save_all_scripts, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) CloseFile(path String.Readable) Error.Code { //gd:ScriptEditor.close_file
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.close_file, gdextension.SizeInt|(gdextension.SizeString<<4), &struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))})
+	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.close_file, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = Error.Code(r_ret)

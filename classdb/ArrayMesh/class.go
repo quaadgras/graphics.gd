@@ -53,9 +53,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -98,7 +99,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -108,7 +111,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -141,45 +144,45 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.ArrayMesh
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	add_blend_shape                 gdextension.MethodForClass `hash:"3304788590"`
-	get_blend_shape_count           gdextension.MethodForClass `hash:"3905245786"`
-	get_blend_shape_name            gdextension.MethodForClass `hash:"659327637"`
-	set_blend_shape_name            gdextension.MethodForClass `hash:"3780747571"`
-	clear_blend_shapes              gdextension.MethodForClass `hash:"3218959716"`
-	set_blend_shape_mode            gdextension.MethodForClass `hash:"227983991"`
-	get_blend_shape_mode            gdextension.MethodForClass `hash:"836485024"`
-	add_surface_from_arrays         gdextension.MethodForClass `hash:"1796411378"`
-	clear_surfaces                  gdextension.MethodForClass `hash:"3218959716"`
-	surface_remove                  gdextension.MethodForClass `hash:"1286410249"`
-	surface_update_vertex_region    gdextension.MethodForClass `hash:"3837166854"`
-	surface_update_attribute_region gdextension.MethodForClass `hash:"3837166854"`
-	surface_update_skin_region      gdextension.MethodForClass `hash:"3837166854"`
-	surface_get_array_len           gdextension.MethodForClass `hash:"923996154"`
-	surface_get_array_index_len     gdextension.MethodForClass `hash:"923996154"`
-	surface_get_format              gdextension.MethodForClass `hash:"3718287884"`
-	surface_get_primitive_type      gdextension.MethodForClass `hash:"4141943888"`
-	surface_find_by_name            gdextension.MethodForClass `hash:"1321353865"`
-	surface_set_name                gdextension.MethodForClass `hash:"501894301"`
-	surface_get_name                gdextension.MethodForClass `hash:"844755477"`
-	regen_normal_maps               gdextension.MethodForClass `hash:"3218959716"`
-	lightmap_unwrap                 gdextension.MethodForClass `hash:"1476641071"`
-	set_custom_aabb                 gdextension.MethodForClass `hash:"259215842"`
-	get_custom_aabb                 gdextension.MethodForClass `hash:"1068685055"`
-	set_shadow_mesh                 gdextension.MethodForClass `hash:"3377897901"`
-	get_shadow_mesh                 gdextension.MethodForClass `hash:"3206942465"`
+	add_blend_shape                 gdunsafe.Method `hash:"3304788590"`
+	get_blend_shape_count           gdunsafe.Method `hash:"3905245786"`
+	get_blend_shape_name            gdunsafe.Method `hash:"659327637"`
+	set_blend_shape_name            gdunsafe.Method `hash:"3780747571"`
+	clear_blend_shapes              gdunsafe.Method `hash:"3218959716"`
+	set_blend_shape_mode            gdunsafe.Method `hash:"227983991"`
+	get_blend_shape_mode            gdunsafe.Method `hash:"836485024"`
+	add_surface_from_arrays         gdunsafe.Method `hash:"1796411378"`
+	clear_surfaces                  gdunsafe.Method `hash:"3218959716"`
+	surface_remove                  gdunsafe.Method `hash:"1286410249"`
+	surface_update_vertex_region    gdunsafe.Method `hash:"3837166854"`
+	surface_update_attribute_region gdunsafe.Method `hash:"3837166854"`
+	surface_update_skin_region      gdunsafe.Method `hash:"3837166854"`
+	surface_get_array_len           gdunsafe.Method `hash:"923996154"`
+	surface_get_array_index_len     gdunsafe.Method `hash:"923996154"`
+	surface_get_format              gdunsafe.Method `hash:"3718287884"`
+	surface_get_primitive_type      gdunsafe.Method `hash:"4141943888"`
+	surface_find_by_name            gdunsafe.Method `hash:"1321353865"`
+	surface_set_name                gdunsafe.Method `hash:"501894301"`
+	surface_get_name                gdunsafe.Method `hash:"844755477"`
+	regen_normal_maps               gdunsafe.Method `hash:"3218959716"`
+	lightmap_unwrap                 gdunsafe.Method `hash:"1476641071"`
+	set_custom_aabb                 gdunsafe.Method `hash:"259215842"`
+	get_custom_aabb                 gdunsafe.Method `hash:"1068685055"`
+	set_shadow_mesh                 gdunsafe.Method `hash:"3377897901"`
+	get_shadow_mesh                 gdunsafe.Method `hash:"3206942465"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("ArrayMesh")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("ArrayMesh")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -441,14 +444,14 @@ type class [1]gdclass.ArrayMesh
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewArrayMesh(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewArrayMesh(obj[0])
 		return true
 	}
@@ -464,15 +467,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetArrayMesh(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.ArrayMesh{gdclass.NewArrayMesh(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.ArrayMesh{gdclass.NewArrayMesh(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -521,167 +524,193 @@ func (self Instance) SetShadowMesh(value Instance) Instance { //gd:ArrayMesh.sha
 }
 
 func (self class) AddBlendShape(name String.Name) { //gd:ArrayMesh.add_blend_shape
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_blend_shape, 0|(gdextension.SizeStringName<<4), &struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))})
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_blend_shape, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) GetBlendShapeCount() int64 { //gd:ArrayMesh.get_blend_shape_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_blend_shape_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_blend_shape_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetBlendShapeName(index int64) String.Name { //gd:ArrayMesh.get_blend_shape_name
-	var r_ret = noescape.Call[gdextension.StringName](gd.ObjectChecked(self.AsObject()), methods.get_blend_shape_name, gdextension.SizeStringName|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.StringName](methods.get_blend_shape_name, gdunsafe.Shape(gdunsafe.ShapeStringName|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) SetBlendShapeName(index int64, name String.Name) { //gd:ArrayMesh.set_blend_shape_name
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_blend_shape_name, 0|(gdextension.SizeInt<<4)|(gdextension.SizeStringName<<8), &struct {
+	r_args := struct {
 		index int64
-		name  gdextension.StringName
-	}{index, pointers.Get(gd.InternalStringName(name))})
+		name  gdunsafe.StringName
+	}{index, pointers.Get(gd.InternalStringName(name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_blend_shape_name, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) ClearBlendShapes() { //gd:ArrayMesh.clear_blend_shapes
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_blend_shapes, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_blend_shapes, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetBlendShapeMode(mode Mesh.BlendShapeMode) { //gd:ArrayMesh.set_blend_shape_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_blend_shape_mode, 0|(gdextension.SizeInt<<4), &struct{ mode Mesh.BlendShapeMode }{mode})
+	r_args := struct{ mode Mesh.BlendShapeMode }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_blend_shape_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBlendShapeMode() Mesh.BlendShapeMode { //gd:ArrayMesh.get_blend_shape_mode
-	var r_ret = jumponly.Call[Mesh.BlendShapeMode](gd.ObjectChecked(self.AsObject()), methods.get_blend_shape_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Mesh.BlendShapeMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_blend_shape_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AddSurfaceFromArrays(primitive Mesh.PrimitiveType, arrays Array.Any, blend_shapes Array.Contains[Array.Any], lods Dictionary.Any, flags Mesh.ArrayFormat) { //gd:ArrayMesh.add_surface_from_arrays
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_surface_from_arrays, 0|(gdextension.SizeInt<<4)|(gdextension.SizeArray<<8)|(gdextension.SizeArray<<12)|(gdextension.SizeDictionary<<16)|(gdextension.SizeInt<<20), &struct {
+	r_args := struct {
 		primitive    Mesh.PrimitiveType
-		arrays       gdextension.Array
-		blend_shapes gdextension.Array
-		lods         gdextension.Dictionary
+		arrays       gdunsafe.Array
+		blend_shapes gdunsafe.Array
+		lods         gdunsafe.Dictionary
 		flags        Mesh.ArrayFormat
-	}{primitive, pointers.Get(gd.InternalArray(arrays)), pointers.Get(gd.InternalArray(blend_shapes)), pointers.Get(gd.InternalDictionary(lods)), flags})
+	}{primitive, pointers.Get(gd.InternalArray(arrays)), pointers.Get(gd.InternalArray(blend_shapes)), pointers.Get(gd.InternalDictionary(lods)), flags}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_surface_from_arrays, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeArray<<8)|(gdunsafe.ShapeArray<<12)|(gdunsafe.ShapeDictionary<<16)|(gdunsafe.ShapeInt<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(arrays)
 	runtime.KeepAlive(blend_shapes)
 	runtime.KeepAlive(lods)
 }
 func (self class) ClearSurfaces() { //gd:ArrayMesh.clear_surfaces
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_surfaces, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_surfaces, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SurfaceRemove(surf_idx int64) { //gd:ArrayMesh.surface_remove
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.surface_remove, 0|(gdextension.SizeInt<<4), &struct{ surf_idx int64 }{surf_idx})
+	r_args := struct{ surf_idx int64 }{surf_idx}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.surface_remove, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SurfaceUpdateVertexRegion(surf_idx int64, offset int64, data Packed.Bytes) { //gd:ArrayMesh.surface_update_vertex_region
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.surface_update_vertex_region, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizePackedArray<<12), &struct {
+	r_args := struct {
 		surf_idx int64
 		offset   int64
-		data     gdextension.PackedArray[byte]
-	}{surf_idx, offset, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))})
+		data     gdunsafe.PackedArray[byte]
+	}{surf_idx, offset, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.surface_update_vertex_region, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapePackedArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(data)
 }
 func (self class) SurfaceUpdateAttributeRegion(surf_idx int64, offset int64, data Packed.Bytes) { //gd:ArrayMesh.surface_update_attribute_region
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.surface_update_attribute_region, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizePackedArray<<12), &struct {
+	r_args := struct {
 		surf_idx int64
 		offset   int64
-		data     gdextension.PackedArray[byte]
-	}{surf_idx, offset, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))})
+		data     gdunsafe.PackedArray[byte]
+	}{surf_idx, offset, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.surface_update_attribute_region, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapePackedArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(data)
 }
 func (self class) SurfaceUpdateSkinRegion(surf_idx int64, offset int64, data Packed.Bytes) { //gd:ArrayMesh.surface_update_skin_region
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.surface_update_skin_region, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizePackedArray<<12), &struct {
+	r_args := struct {
 		surf_idx int64
 		offset   int64
-		data     gdextension.PackedArray[byte]
-	}{surf_idx, offset, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))})
+		data     gdunsafe.PackedArray[byte]
+	}{surf_idx, offset, pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](data.Array)))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.surface_update_skin_region, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapePackedArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(data)
 }
 func (self class) SurfaceGetArrayLen(surf_idx int64) int64 { //gd:ArrayMesh.surface_get_array_len
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.surface_get_array_len, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ surf_idx int64 }{surf_idx})
+	r_args := struct{ surf_idx int64 }{surf_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.surface_get_array_len, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SurfaceGetArrayIndexLen(surf_idx int64) int64 { //gd:ArrayMesh.surface_get_array_index_len
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.surface_get_array_index_len, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ surf_idx int64 }{surf_idx})
+	r_args := struct{ surf_idx int64 }{surf_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.surface_get_array_index_len, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SurfaceGetFormat(surf_idx int64) Mesh.ArrayFormat { //gd:ArrayMesh.surface_get_format
-	var r_ret = noescape.Call[Mesh.ArrayFormat](gd.ObjectChecked(self.AsObject()), methods.surface_get_format, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ surf_idx int64 }{surf_idx})
+	r_args := struct{ surf_idx int64 }{surf_idx}
+	var r_ret = gdcast.To[Mesh.ArrayFormat](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.surface_get_format, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SurfaceGetPrimitiveType(surf_idx int64) Mesh.PrimitiveType { //gd:ArrayMesh.surface_get_primitive_type
-	var r_ret = noescape.Call[Mesh.PrimitiveType](gd.ObjectChecked(self.AsObject()), methods.surface_get_primitive_type, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ surf_idx int64 }{surf_idx})
+	r_args := struct{ surf_idx int64 }{surf_idx}
+	var r_ret = gdcast.To[Mesh.PrimitiveType](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.surface_get_primitive_type, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SurfaceFindByName(name String.Readable) int64 { //gd:ArrayMesh.surface_find_by_name
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.surface_find_by_name, gdextension.SizeInt|(gdextension.SizeString<<4), &struct{ name gdextension.String }{pointers.Get(gd.InternalString(name))})
+	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.surface_find_by_name, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
 	return ret
 }
 func (self class) SurfaceSetName(surf_idx int64, name String.Readable) { //gd:ArrayMesh.surface_set_name
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.surface_set_name, 0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		surf_idx int64
-		name     gdextension.String
-	}{surf_idx, pointers.Get(gd.InternalString(name))})
+		name     gdunsafe.String
+	}{surf_idx, pointers.Get(gd.InternalString(name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.surface_set_name, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) SurfaceGetName(surf_idx int64) String.Readable { //gd:ArrayMesh.surface_get_name
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.surface_get_name, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ surf_idx int64 }{surf_idx})
+	r_args := struct{ surf_idx int64 }{surf_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.surface_get_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) RegenNormalMaps() { //gd:ArrayMesh.regen_normal_maps
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.regen_normal_maps, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.regen_normal_maps, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) LightmapUnwrap(transform Transform3D.BasisOrigin, texel_size float64) Error.Code { //gd:ArrayMesh.lightmap_unwrap
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.lightmap_unwrap, gdextension.SizeInt|(gdextension.SizeTransform3D<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		transform  Transform3D.BasisOrigin
 		texel_size float64
-	}{gd.Transposed(transform), texel_size})
+	}{gd.Transposed(transform), texel_size}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.lightmap_unwrap, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeTransform3D<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
 }
 func (self class) SetCustomAabb(aabb AABB.PositionSize) { //gd:ArrayMesh.set_custom_aabb
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_custom_aabb, 0|(gdextension.SizeAABB<<4), &struct{ aabb AABB.PositionSize }{aabb})
+	r_args := struct{ aabb AABB.PositionSize }{aabb}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_custom_aabb, gdunsafe.Shape(0|(gdunsafe.ShapeAABB<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCustomAabb() AABB.PositionSize { //gd:ArrayMesh.get_custom_aabb
-	var r_ret = jumponly.Call[AABB.PositionSize](gd.ObjectChecked(self.AsObject()), methods.get_custom_aabb, gdextension.SizeAABB, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[AABB.PositionSize](gd.ObjectChecked(self.AsObject()), methods.get_custom_aabb, gdunsafe.Shape(gdunsafe.ShapeAABB), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetShadowMesh(mesh [1]gdclass.ArrayMesh) { //gd:ArrayMesh.set_shadow_mesh
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_shadow_mesh, 0|(gdextension.SizeObject<<4), &struct{ mesh gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetArrayMesh(mesh[0])[0]))})
+	r_args := struct{ mesh gdunsafe.Object }{gdreference.GetObject(gdclass.GetArrayMesh(mesh[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shadow_mesh, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(mesh[0].Anchor())
 }
 func (self class) GetShadowMesh() [1]gdclass.ArrayMesh { //gd:ArrayMesh.get_shadow_mesh
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_shadow_mesh, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_shadow_mesh, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.ArrayMesh{gdclass.NewArrayMesh(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

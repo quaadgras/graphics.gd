@@ -26,9 +26,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -65,7 +66,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -74,7 +77,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -107,30 +110,30 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.RandomNumberGenerator
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_seed      gdextension.MethodForClass `hash:"1286410249"`
-	get_seed      gdextension.MethodForClass `hash:"2455072627"`
-	set_state     gdextension.MethodForClass `hash:"1286410249"`
-	get_state     gdextension.MethodForClass `hash:"3905245786"`
-	randi         gdextension.MethodForClass `hash:"2455072627"`
-	randf         gdextension.MethodForClass `hash:"191475506"`
-	randfn        gdextension.MethodForClass `hash:"837325100"`
-	randf_range   gdextension.MethodForClass `hash:"4269894367"`
-	randi_range   gdextension.MethodForClass `hash:"50157827"`
-	rand_weighted gdextension.MethodForClass `hash:"4189642986"`
-	randomize     gdextension.MethodForClass `hash:"3218959716"`
+	set_seed      gdunsafe.Method `hash:"1286410249"`
+	get_seed      gdunsafe.Method `hash:"2455072627"`
+	set_state     gdunsafe.Method `hash:"1286410249"`
+	get_state     gdunsafe.Method `hash:"3905245786"`
+	randi         gdunsafe.Method `hash:"2455072627"`
+	randf         gdunsafe.Method `hash:"191475506"`
+	randfn        gdunsafe.Method `hash:"837325100"`
+	randf_range   gdunsafe.Method `hash:"4269894367"`
+	randi_range   gdunsafe.Method `hash:"50157827"`
+	rand_weighted gdunsafe.Method `hash:"4189642986"`
+	randomize     gdunsafe.Method `hash:"3218959716"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("RandomNumberGenerator")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("RandomNumberGenerator")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -245,14 +248,14 @@ type class [1]gdclass.RandomNumberGenerator
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewRandomNumberGenerator(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewRandomNumberGenerator(obj[0])
 		return true
 	}
@@ -268,15 +271,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetRandomNumberGenerator(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.RandomNumberGenerator{gdclass.NewRandomNumberGenerator(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.RandomNumberGenerator{gdclass.NewRandomNumberGenerator(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -324,75 +327,84 @@ func (self Instance) SetState(value int) Instance { //gd:RandomNumberGenerator.s
 }
 
 func (self class) SetSeed(seed int64) { //gd:RandomNumberGenerator.set_seed
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_seed, 0|(gdextension.SizeInt<<4), &struct{ seed int64 }{seed})
+	r_args := struct{ seed int64 }{seed}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_seed, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSeed() int64 { //gd:RandomNumberGenerator.get_seed
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_seed, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_seed, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetState(state int64) { //gd:RandomNumberGenerator.set_state
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_state, 0|(gdextension.SizeInt<<4), &struct{ state int64 }{state})
+	r_args := struct{ state int64 }{state}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_state, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetState() int64 { //gd:RandomNumberGenerator.get_state
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_state, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_state, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Randi() int64 { //gd:RandomNumberGenerator.randi
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.randi, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.randi, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Randf() float64 { //gd:RandomNumberGenerator.randf
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.randf, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.randf, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Randfn(mean float64, deviation float64) float64 { //gd:RandomNumberGenerator.randfn
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.randfn, gdextension.SizeFloat|(gdextension.SizeFloat<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		mean      float64
 		deviation float64
-	}{mean, deviation})
+	}{mean, deviation}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.randfn, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) RandfRange(from float64, to float64) float64 { //gd:RandomNumberGenerator.randf_range
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.randf_range, gdextension.SizeFloat|(gdextension.SizeFloat<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		from float64
 		to   float64
-	}{from, to})
+	}{from, to}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.randf_range, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) RandiRange(from int64, to int64) int64 { //gd:RandomNumberGenerator.randi_range
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.randi_range, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		from int64
 		to   int64
-	}{from, to})
+	}{from, to}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.randi_range, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) RandWeighted(weights Packed.Array[float32]) int64 { //gd:RandomNumberGenerator.rand_weighted
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.rand_weighted, gdextension.SizeInt|(gdextension.SizePackedArray<<4), &struct {
-		weights gdextension.PackedArray[float32]
-	}{pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](weights))})
+	r_args := struct{ weights gdunsafe.PackedArray[float32] }{pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](weights))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.rand_weighted, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(weights)
 	var ret = r_ret
 	return ret
 }
 func (self class) Randomize() { //gd:RandomNumberGenerator.randomize
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.randomize, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.randomize, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsRandomNumberGenerator() Advanced         { return Advanced(o) }

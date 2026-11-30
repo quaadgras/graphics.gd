@@ -20,9 +20,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -74,7 +75,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -84,7 +87,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -117,149 +120,149 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.Viewport
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_world_2d                                gdextension.MethodForClass `hash:"2736080068"`
-	get_world_2d                                gdextension.MethodForClass `hash:"2339128592"`
-	find_world_2d                               gdextension.MethodForClass `hash:"2339128592"`
-	set_canvas_transform                        gdextension.MethodForClass `hash:"2761652528"`
-	get_canvas_transform                        gdextension.MethodForClass `hash:"3814499831"`
-	set_global_canvas_transform                 gdextension.MethodForClass `hash:"2761652528"`
-	get_global_canvas_transform                 gdextension.MethodForClass `hash:"3814499831"`
-	get_stretch_transform                       gdextension.MethodForClass `hash:"3814499831"`
-	get_final_transform                         gdextension.MethodForClass `hash:"3814499831"`
-	get_screen_transform                        gdextension.MethodForClass `hash:"3814499831"`
-	get_visible_rect                            gdextension.MethodForClass `hash:"1639390495"`
-	set_transparent_background                  gdextension.MethodForClass `hash:"2586408642"`
-	has_transparent_background                  gdextension.MethodForClass `hash:"36873697"`
-	set_use_hdr_2d                              gdextension.MethodForClass `hash:"2586408642"`
-	is_using_hdr_2d                             gdextension.MethodForClass `hash:"36873697"`
-	set_msaa_2d                                 gdextension.MethodForClass `hash:"3330258708"`
-	get_msaa_2d                                 gdextension.MethodForClass `hash:"2542055527"`
-	set_msaa_3d                                 gdextension.MethodForClass `hash:"3330258708"`
-	get_msaa_3d                                 gdextension.MethodForClass `hash:"2542055527"`
-	set_screen_space_aa                         gdextension.MethodForClass `hash:"3544169389"`
-	get_screen_space_aa                         gdextension.MethodForClass `hash:"1390814124"`
-	set_use_taa                                 gdextension.MethodForClass `hash:"2586408642"`
-	is_using_taa                                gdextension.MethodForClass `hash:"36873697"`
-	set_use_debanding                           gdextension.MethodForClass `hash:"2586408642"`
-	is_using_debanding                          gdextension.MethodForClass `hash:"36873697"`
-	set_use_occlusion_culling                   gdextension.MethodForClass `hash:"2586408642"`
-	is_using_occlusion_culling                  gdextension.MethodForClass `hash:"36873697"`
-	set_debug_draw                              gdextension.MethodForClass `hash:"1970246205"`
-	get_debug_draw                              gdextension.MethodForClass `hash:"579191299"`
-	set_use_oversampling                        gdextension.MethodForClass `hash:"2586408642"`
-	is_using_oversampling                       gdextension.MethodForClass `hash:"36873697"`
-	set_oversampling_override                   gdextension.MethodForClass `hash:"373806689"`
-	get_oversampling_override                   gdextension.MethodForClass `hash:"1740695150"`
-	get_oversampling                            gdextension.MethodForClass `hash:"1740695150"`
-	get_render_info                             gdextension.MethodForClass `hash:"481977019"`
-	get_texture                                 gdextension.MethodForClass `hash:"1746695840"`
-	set_physics_object_picking                  gdextension.MethodForClass `hash:"2586408642"`
-	get_physics_object_picking                  gdextension.MethodForClass `hash:"2240911060"`
-	set_physics_object_picking_sort             gdextension.MethodForClass `hash:"2586408642"`
-	get_physics_object_picking_sort             gdextension.MethodForClass `hash:"2240911060"`
-	set_physics_object_picking_first_only       gdextension.MethodForClass `hash:"2586408642"`
-	get_physics_object_picking_first_only       gdextension.MethodForClass `hash:"2240911060"`
-	get_viewport_rid                            gdextension.MethodForClass `hash:"2944877500"`
-	push_text_input                             gdextension.MethodForClass `hash:"83702148"`
-	push_input                                  gdextension.MethodForClass `hash:"3644664830"`
-	push_unhandled_input                        gdextension.MethodForClass `hash:"3644664830"`
-	notify_mouse_entered                        gdextension.MethodForClass `hash:"3218959716"`
-	notify_mouse_exited                         gdextension.MethodForClass `hash:"3218959716"`
-	get_mouse_position                          gdextension.MethodForClass `hash:"3341600327"`
-	warp_mouse                                  gdextension.MethodForClass `hash:"743155724"`
-	update_mouse_cursor_state                   gdextension.MethodForClass `hash:"3218959716"`
-	gui_cancel_drag                             gdextension.MethodForClass `hash:"3218959716"`
-	gui_get_drag_data                           gdextension.MethodForClass `hash:"1214101251"`
-	gui_get_drag_description                    gdextension.MethodForClass `hash:"201670096"`
-	gui_set_drag_description                    gdextension.MethodForClass `hash:"83702148"`
-	gui_is_dragging                             gdextension.MethodForClass `hash:"36873697"`
-	gui_is_drag_successful                      gdextension.MethodForClass `hash:"36873697"`
-	gui_release_focus                           gdextension.MethodForClass `hash:"3218959716"`
-	gui_get_focus_owner                         gdextension.MethodForClass `hash:"2783021301"`
-	gui_get_hovered_control                     gdextension.MethodForClass `hash:"2783021301"`
-	set_disable_input                           gdextension.MethodForClass `hash:"2586408642"`
-	is_input_disabled                           gdextension.MethodForClass `hash:"36873697"`
-	set_positional_shadow_atlas_size            gdextension.MethodForClass `hash:"1286410249"`
-	get_positional_shadow_atlas_size            gdextension.MethodForClass `hash:"3905245786"`
-	set_positional_shadow_atlas_16_bits         gdextension.MethodForClass `hash:"2586408642"`
-	get_positional_shadow_atlas_16_bits         gdextension.MethodForClass `hash:"36873697"`
-	set_snap_controls_to_pixels                 gdextension.MethodForClass `hash:"2586408642"`
-	is_snap_controls_to_pixels_enabled          gdextension.MethodForClass `hash:"36873697"`
-	set_snap_2d_transforms_to_pixel             gdextension.MethodForClass `hash:"2586408642"`
-	is_snap_2d_transforms_to_pixel_enabled      gdextension.MethodForClass `hash:"36873697"`
-	set_snap_2d_vertices_to_pixel               gdextension.MethodForClass `hash:"2586408642"`
-	is_snap_2d_vertices_to_pixel_enabled        gdextension.MethodForClass `hash:"36873697"`
-	set_positional_shadow_atlas_quadrant_subdiv gdextension.MethodForClass `hash:"2596956071"`
-	get_positional_shadow_atlas_quadrant_subdiv gdextension.MethodForClass `hash:"2676778355"`
-	set_input_as_handled                        gdextension.MethodForClass `hash:"3218959716"`
-	is_input_handled                            gdextension.MethodForClass `hash:"36873697"`
-	set_handle_input_locally                    gdextension.MethodForClass `hash:"2586408642"`
-	is_handling_input_locally                   gdextension.MethodForClass `hash:"36873697"`
-	set_default_canvas_item_texture_filter      gdextension.MethodForClass `hash:"2815160100"`
-	get_default_canvas_item_texture_filter      gdextension.MethodForClass `hash:"896601198"`
-	set_embedding_subwindows                    gdextension.MethodForClass `hash:"2586408642"`
-	is_embedding_subwindows                     gdextension.MethodForClass `hash:"36873697"`
-	get_embedded_subwindows                     gdextension.MethodForClass `hash:"3995934104"`
-	set_drag_threshold                          gdextension.MethodForClass `hash:"1286410249"`
-	get_drag_threshold                          gdextension.MethodForClass `hash:"3905245786"`
-	set_canvas_cull_mask                        gdextension.MethodForClass `hash:"1286410249"`
-	get_canvas_cull_mask                        gdextension.MethodForClass `hash:"3905245786"`
-	set_canvas_cull_mask_bit                    gdextension.MethodForClass `hash:"300928843"`
-	get_canvas_cull_mask_bit                    gdextension.MethodForClass `hash:"1116898809"`
-	set_default_canvas_item_texture_repeat      gdextension.MethodForClass `hash:"1658513413"`
-	get_default_canvas_item_texture_repeat      gdextension.MethodForClass `hash:"4049774160"`
-	set_sdf_oversize                            gdextension.MethodForClass `hash:"2574159017"`
-	get_sdf_oversize                            gdextension.MethodForClass `hash:"2631427510"`
-	set_sdf_scale                               gdextension.MethodForClass `hash:"1402773951"`
-	get_sdf_scale                               gdextension.MethodForClass `hash:"3162688184"`
-	set_mesh_lod_threshold                      gdextension.MethodForClass `hash:"373806689"`
-	get_mesh_lod_threshold                      gdextension.MethodForClass `hash:"1740695150"`
-	set_as_audio_listener_2d                    gdextension.MethodForClass `hash:"2586408642"`
-	is_audio_listener_2d                        gdextension.MethodForClass `hash:"36873697"`
-	get_audio_listener_2d                       gdextension.MethodForClass `hash:"1840977180"`
-	get_camera_2d                               gdextension.MethodForClass `hash:"3551466917"`
-	set_world_3d                                gdextension.MethodForClass `hash:"1400875337"`
-	get_world_3d                                gdextension.MethodForClass `hash:"317588385"`
-	find_world_3d                               gdextension.MethodForClass `hash:"317588385"`
-	set_use_own_world_3d                        gdextension.MethodForClass `hash:"2586408642"`
-	is_using_own_world_3d                       gdextension.MethodForClass `hash:"36873697"`
-	get_audio_listener_3d                       gdextension.MethodForClass `hash:"3472246991"`
-	get_camera_3d                               gdextension.MethodForClass `hash:"2285090890"`
-	set_as_audio_listener_3d                    gdextension.MethodForClass `hash:"2586408642"`
-	is_audio_listener_3d                        gdextension.MethodForClass `hash:"36873697"`
-	set_disable_3d                              gdextension.MethodForClass `hash:"2586408642"`
-	is_3d_disabled                              gdextension.MethodForClass `hash:"36873697"`
-	set_use_xr                                  gdextension.MethodForClass `hash:"2586408642"`
-	is_using_xr                                 gdextension.MethodForClass `hash:"36873697"`
-	set_scaling_3d_mode                         gdextension.MethodForClass `hash:"1531597597"`
-	get_scaling_3d_mode                         gdextension.MethodForClass `hash:"2597660574"`
-	set_scaling_3d_scale                        gdextension.MethodForClass `hash:"373806689"`
-	get_scaling_3d_scale                        gdextension.MethodForClass `hash:"1740695150"`
-	set_fsr_sharpness                           gdextension.MethodForClass `hash:"373806689"`
-	get_fsr_sharpness                           gdextension.MethodForClass `hash:"1740695150"`
-	set_texture_mipmap_bias                     gdextension.MethodForClass `hash:"373806689"`
-	get_texture_mipmap_bias                     gdextension.MethodForClass `hash:"1740695150"`
-	set_anisotropic_filtering_level             gdextension.MethodForClass `hash:"3445583046"`
-	get_anisotropic_filtering_level             gdextension.MethodForClass `hash:"3991528932"`
-	set_vrs_mode                                gdextension.MethodForClass `hash:"2749867817"`
-	get_vrs_mode                                gdextension.MethodForClass `hash:"349660525"`
-	set_vrs_update_mode                         gdextension.MethodForClass `hash:"3182412319"`
-	get_vrs_update_mode                         gdextension.MethodForClass `hash:"2255951583"`
-	set_vrs_texture                             gdextension.MethodForClass `hash:"4051416890"`
-	get_vrs_texture                             gdextension.MethodForClass `hash:"3635182373"`
+	set_world_2d                                gdunsafe.Method `hash:"2736080068"`
+	get_world_2d                                gdunsafe.Method `hash:"2339128592"`
+	find_world_2d                               gdunsafe.Method `hash:"2339128592"`
+	set_canvas_transform                        gdunsafe.Method `hash:"2761652528"`
+	get_canvas_transform                        gdunsafe.Method `hash:"3814499831"`
+	set_global_canvas_transform                 gdunsafe.Method `hash:"2761652528"`
+	get_global_canvas_transform                 gdunsafe.Method `hash:"3814499831"`
+	get_stretch_transform                       gdunsafe.Method `hash:"3814499831"`
+	get_final_transform                         gdunsafe.Method `hash:"3814499831"`
+	get_screen_transform                        gdunsafe.Method `hash:"3814499831"`
+	get_visible_rect                            gdunsafe.Method `hash:"1639390495"`
+	set_transparent_background                  gdunsafe.Method `hash:"2586408642"`
+	has_transparent_background                  gdunsafe.Method `hash:"36873697"`
+	set_use_hdr_2d                              gdunsafe.Method `hash:"2586408642"`
+	is_using_hdr_2d                             gdunsafe.Method `hash:"36873697"`
+	set_msaa_2d                                 gdunsafe.Method `hash:"3330258708"`
+	get_msaa_2d                                 gdunsafe.Method `hash:"2542055527"`
+	set_msaa_3d                                 gdunsafe.Method `hash:"3330258708"`
+	get_msaa_3d                                 gdunsafe.Method `hash:"2542055527"`
+	set_screen_space_aa                         gdunsafe.Method `hash:"3544169389"`
+	get_screen_space_aa                         gdunsafe.Method `hash:"1390814124"`
+	set_use_taa                                 gdunsafe.Method `hash:"2586408642"`
+	is_using_taa                                gdunsafe.Method `hash:"36873697"`
+	set_use_debanding                           gdunsafe.Method `hash:"2586408642"`
+	is_using_debanding                          gdunsafe.Method `hash:"36873697"`
+	set_use_occlusion_culling                   gdunsafe.Method `hash:"2586408642"`
+	is_using_occlusion_culling                  gdunsafe.Method `hash:"36873697"`
+	set_debug_draw                              gdunsafe.Method `hash:"1970246205"`
+	get_debug_draw                              gdunsafe.Method `hash:"579191299"`
+	set_use_oversampling                        gdunsafe.Method `hash:"2586408642"`
+	is_using_oversampling                       gdunsafe.Method `hash:"36873697"`
+	set_oversampling_override                   gdunsafe.Method `hash:"373806689"`
+	get_oversampling_override                   gdunsafe.Method `hash:"1740695150"`
+	get_oversampling                            gdunsafe.Method `hash:"1740695150"`
+	get_render_info                             gdunsafe.Method `hash:"481977019"`
+	get_texture                                 gdunsafe.Method `hash:"1746695840"`
+	set_physics_object_picking                  gdunsafe.Method `hash:"2586408642"`
+	get_physics_object_picking                  gdunsafe.Method `hash:"2240911060"`
+	set_physics_object_picking_sort             gdunsafe.Method `hash:"2586408642"`
+	get_physics_object_picking_sort             gdunsafe.Method `hash:"2240911060"`
+	set_physics_object_picking_first_only       gdunsafe.Method `hash:"2586408642"`
+	get_physics_object_picking_first_only       gdunsafe.Method `hash:"2240911060"`
+	get_viewport_rid                            gdunsafe.Method `hash:"2944877500"`
+	push_text_input                             gdunsafe.Method `hash:"83702148"`
+	push_input                                  gdunsafe.Method `hash:"3644664830"`
+	push_unhandled_input                        gdunsafe.Method `hash:"3644664830"`
+	notify_mouse_entered                        gdunsafe.Method `hash:"3218959716"`
+	notify_mouse_exited                         gdunsafe.Method `hash:"3218959716"`
+	get_mouse_position                          gdunsafe.Method `hash:"3341600327"`
+	warp_mouse                                  gdunsafe.Method `hash:"743155724"`
+	update_mouse_cursor_state                   gdunsafe.Method `hash:"3218959716"`
+	gui_cancel_drag                             gdunsafe.Method `hash:"3218959716"`
+	gui_get_drag_data                           gdunsafe.Method `hash:"1214101251"`
+	gui_get_drag_description                    gdunsafe.Method `hash:"201670096"`
+	gui_set_drag_description                    gdunsafe.Method `hash:"83702148"`
+	gui_is_dragging                             gdunsafe.Method `hash:"36873697"`
+	gui_is_drag_successful                      gdunsafe.Method `hash:"36873697"`
+	gui_release_focus                           gdunsafe.Method `hash:"3218959716"`
+	gui_get_focus_owner                         gdunsafe.Method `hash:"2783021301"`
+	gui_get_hovered_control                     gdunsafe.Method `hash:"2783021301"`
+	set_disable_input                           gdunsafe.Method `hash:"2586408642"`
+	is_input_disabled                           gdunsafe.Method `hash:"36873697"`
+	set_positional_shadow_atlas_size            gdunsafe.Method `hash:"1286410249"`
+	get_positional_shadow_atlas_size            gdunsafe.Method `hash:"3905245786"`
+	set_positional_shadow_atlas_16_bits         gdunsafe.Method `hash:"2586408642"`
+	get_positional_shadow_atlas_16_bits         gdunsafe.Method `hash:"36873697"`
+	set_snap_controls_to_pixels                 gdunsafe.Method `hash:"2586408642"`
+	is_snap_controls_to_pixels_enabled          gdunsafe.Method `hash:"36873697"`
+	set_snap_2d_transforms_to_pixel             gdunsafe.Method `hash:"2586408642"`
+	is_snap_2d_transforms_to_pixel_enabled      gdunsafe.Method `hash:"36873697"`
+	set_snap_2d_vertices_to_pixel               gdunsafe.Method `hash:"2586408642"`
+	is_snap_2d_vertices_to_pixel_enabled        gdunsafe.Method `hash:"36873697"`
+	set_positional_shadow_atlas_quadrant_subdiv gdunsafe.Method `hash:"2596956071"`
+	get_positional_shadow_atlas_quadrant_subdiv gdunsafe.Method `hash:"2676778355"`
+	set_input_as_handled                        gdunsafe.Method `hash:"3218959716"`
+	is_input_handled                            gdunsafe.Method `hash:"36873697"`
+	set_handle_input_locally                    gdunsafe.Method `hash:"2586408642"`
+	is_handling_input_locally                   gdunsafe.Method `hash:"36873697"`
+	set_default_canvas_item_texture_filter      gdunsafe.Method `hash:"2815160100"`
+	get_default_canvas_item_texture_filter      gdunsafe.Method `hash:"896601198"`
+	set_embedding_subwindows                    gdunsafe.Method `hash:"2586408642"`
+	is_embedding_subwindows                     gdunsafe.Method `hash:"36873697"`
+	get_embedded_subwindows                     gdunsafe.Method `hash:"3995934104"`
+	set_drag_threshold                          gdunsafe.Method `hash:"1286410249"`
+	get_drag_threshold                          gdunsafe.Method `hash:"3905245786"`
+	set_canvas_cull_mask                        gdunsafe.Method `hash:"1286410249"`
+	get_canvas_cull_mask                        gdunsafe.Method `hash:"3905245786"`
+	set_canvas_cull_mask_bit                    gdunsafe.Method `hash:"300928843"`
+	get_canvas_cull_mask_bit                    gdunsafe.Method `hash:"1116898809"`
+	set_default_canvas_item_texture_repeat      gdunsafe.Method `hash:"1658513413"`
+	get_default_canvas_item_texture_repeat      gdunsafe.Method `hash:"4049774160"`
+	set_sdf_oversize                            gdunsafe.Method `hash:"2574159017"`
+	get_sdf_oversize                            gdunsafe.Method `hash:"2631427510"`
+	set_sdf_scale                               gdunsafe.Method `hash:"1402773951"`
+	get_sdf_scale                               gdunsafe.Method `hash:"3162688184"`
+	set_mesh_lod_threshold                      gdunsafe.Method `hash:"373806689"`
+	get_mesh_lod_threshold                      gdunsafe.Method `hash:"1740695150"`
+	set_as_audio_listener_2d                    gdunsafe.Method `hash:"2586408642"`
+	is_audio_listener_2d                        gdunsafe.Method `hash:"36873697"`
+	get_audio_listener_2d                       gdunsafe.Method `hash:"1840977180"`
+	get_camera_2d                               gdunsafe.Method `hash:"3551466917"`
+	set_world_3d                                gdunsafe.Method `hash:"1400875337"`
+	get_world_3d                                gdunsafe.Method `hash:"317588385"`
+	find_world_3d                               gdunsafe.Method `hash:"317588385"`
+	set_use_own_world_3d                        gdunsafe.Method `hash:"2586408642"`
+	is_using_own_world_3d                       gdunsafe.Method `hash:"36873697"`
+	get_audio_listener_3d                       gdunsafe.Method `hash:"3472246991"`
+	get_camera_3d                               gdunsafe.Method `hash:"2285090890"`
+	set_as_audio_listener_3d                    gdunsafe.Method `hash:"2586408642"`
+	is_audio_listener_3d                        gdunsafe.Method `hash:"36873697"`
+	set_disable_3d                              gdunsafe.Method `hash:"2586408642"`
+	is_3d_disabled                              gdunsafe.Method `hash:"36873697"`
+	set_use_xr                                  gdunsafe.Method `hash:"2586408642"`
+	is_using_xr                                 gdunsafe.Method `hash:"36873697"`
+	set_scaling_3d_mode                         gdunsafe.Method `hash:"1531597597"`
+	get_scaling_3d_mode                         gdunsafe.Method `hash:"2597660574"`
+	set_scaling_3d_scale                        gdunsafe.Method `hash:"373806689"`
+	get_scaling_3d_scale                        gdunsafe.Method `hash:"1740695150"`
+	set_fsr_sharpness                           gdunsafe.Method `hash:"373806689"`
+	get_fsr_sharpness                           gdunsafe.Method `hash:"1740695150"`
+	set_texture_mipmap_bias                     gdunsafe.Method `hash:"373806689"`
+	get_texture_mipmap_bias                     gdunsafe.Method `hash:"1740695150"`
+	set_anisotropic_filtering_level             gdunsafe.Method `hash:"3445583046"`
+	get_anisotropic_filtering_level             gdunsafe.Method `hash:"3991528932"`
+	set_vrs_mode                                gdunsafe.Method `hash:"2749867817"`
+	get_vrs_mode                                gdunsafe.Method `hash:"349660525"`
+	set_vrs_update_mode                         gdunsafe.Method `hash:"3182412319"`
+	get_vrs_update_mode                         gdunsafe.Method `hash:"2255951583"`
+	set_vrs_texture                             gdunsafe.Method `hash:"4051416890"`
+	get_vrs_texture                             gdunsafe.Method `hash:"3635182373"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("Viewport")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("Viewport")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -720,14 +723,14 @@ type class [1]gdclass.Viewport
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewViewport(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewViewport(obj[0])
 		return true
 	}
@@ -743,15 +746,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetViewport(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.Viewport{gdclass.NewViewport(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.Viewport{gdclass.NewViewport(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -1573,681 +1576,810 @@ func (self Instance) SetOversamplingOverride(value Float.X) Instance { //gd:View
 }
 
 func (self class) SetWorld2d(world_2d [1]gdclass.World2D) { //gd:Viewport.set_world_2d
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_world_2d, 0|(gdextension.SizeObject<<4), &struct{ world_2d gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetWorld2D(world_2d[0])[0]))})
+	r_args := struct{ world_2d gdunsafe.Object }{gdreference.GetObject(gdclass.GetWorld2D(world_2d[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_world_2d, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(world_2d[0].Anchor())
 }
 func (self class) GetWorld2d() [1]gdclass.World2D { //gd:Viewport.get_world_2d
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_world_2d, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_world_2d, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.World2D{gdclass.NewWorld2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) FindWorld2d() [1]gdclass.World2D { //gd:Viewport.find_world_2d
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.find_world_2d, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.find_world_2d, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.World2D{gdclass.NewWorld2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetCanvasTransform(xform Transform2D.OriginXY) { //gd:Viewport.set_canvas_transform
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_canvas_transform, 0|(gdextension.SizeTransform2D<<4), &struct{ xform Transform2D.OriginXY }{xform})
+	r_args := struct{ xform Transform2D.OriginXY }{xform}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_canvas_transform, gdunsafe.Shape(0|(gdunsafe.ShapeTransform2D<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCanvasTransform() Transform2D.OriginXY { //gd:Viewport.get_canvas_transform
-	var r_ret = noescape.Call[Transform2D.OriginXY](gd.ObjectChecked(self.AsObject()), methods.get_canvas_transform, gdextension.SizeTransform2D, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Transform2D.OriginXY](methods.get_canvas_transform, gdunsafe.Shape(gdunsafe.ShapeTransform2D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetGlobalCanvasTransform(xform Transform2D.OriginXY) { //gd:Viewport.set_global_canvas_transform
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_global_canvas_transform, 0|(gdextension.SizeTransform2D<<4), &struct{ xform Transform2D.OriginXY }{xform})
+	r_args := struct{ xform Transform2D.OriginXY }{xform}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_global_canvas_transform, gdunsafe.Shape(0|(gdunsafe.ShapeTransform2D<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlobalCanvasTransform() Transform2D.OriginXY { //gd:Viewport.get_global_canvas_transform
-	var r_ret = noescape.Call[Transform2D.OriginXY](gd.ObjectChecked(self.AsObject()), methods.get_global_canvas_transform, gdextension.SizeTransform2D, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Transform2D.OriginXY](methods.get_global_canvas_transform, gdunsafe.Shape(gdunsafe.ShapeTransform2D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetStretchTransform() Transform2D.OriginXY { //gd:Viewport.get_stretch_transform
-	var r_ret = jumponly.Call[Transform2D.OriginXY](gd.ObjectChecked(self.AsObject()), methods.get_stretch_transform, gdextension.SizeTransform2D, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Transform2D.OriginXY](gd.ObjectChecked(self.AsObject()), methods.get_stretch_transform, gdunsafe.Shape(gdunsafe.ShapeTransform2D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetFinalTransform() Transform2D.OriginXY { //gd:Viewport.get_final_transform
-	var r_ret = noescape.Call[Transform2D.OriginXY](gd.ObjectChecked(self.AsObject()), methods.get_final_transform, gdextension.SizeTransform2D, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Transform2D.OriginXY](methods.get_final_transform, gdunsafe.Shape(gdunsafe.ShapeTransform2D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetScreenTransform() Transform2D.OriginXY { //gd:Viewport.get_screen_transform
-	var r_ret = noescape.Call[Transform2D.OriginXY](gd.ObjectChecked(self.AsObject()), methods.get_screen_transform, gdextension.SizeTransform2D, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Transform2D.OriginXY](methods.get_screen_transform, gdunsafe.Shape(gdunsafe.ShapeTransform2D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetVisibleRect() Rect2.PositionSize { //gd:Viewport.get_visible_rect
-	var r_ret = noescape.Call[Rect2.PositionSize](gd.ObjectChecked(self.AsObject()), methods.get_visible_rect, gdextension.SizeRect2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Rect2.PositionSize](methods.get_visible_rect, gdunsafe.Shape(gdunsafe.ShapeRect2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTransparentBackground(enable bool) { //gd:Viewport.set_transparent_background
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_transparent_background, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_transparent_background, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HasTransparentBackground() bool { //gd:Viewport.has_transparent_background
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_transparent_background, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_transparent_background, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUseHdr2d(enable bool) { //gd:Viewport.set_use_hdr_2d
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_hdr_2d, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_hdr_2d, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingHdr2d() bool { //gd:Viewport.is_using_hdr_2d
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_using_hdr_2d, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_using_hdr_2d, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMsaa2d(msaa MSAA) { //gd:Viewport.set_msaa_2d
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_msaa_2d, 0|(gdextension.SizeInt<<4), &struct{ msaa MSAA }{msaa})
+	r_args := struct{ msaa MSAA }{msaa}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_msaa_2d, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMsaa2d() MSAA { //gd:Viewport.get_msaa_2d
-	var r_ret = noescape.Call[MSAA](gd.ObjectChecked(self.AsObject()), methods.get_msaa_2d, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[MSAA](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_msaa_2d, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMsaa3d(msaa MSAA) { //gd:Viewport.set_msaa_3d
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_msaa_3d, 0|(gdextension.SizeInt<<4), &struct{ msaa MSAA }{msaa})
+	r_args := struct{ msaa MSAA }{msaa}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_msaa_3d, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMsaa3d() MSAA { //gd:Viewport.get_msaa_3d
-	var r_ret = noescape.Call[MSAA](gd.ObjectChecked(self.AsObject()), methods.get_msaa_3d, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[MSAA](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_msaa_3d, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetScreenSpaceAa(screen_space_aa ScreenSpaceAA) { //gd:Viewport.set_screen_space_aa
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_screen_space_aa, 0|(gdextension.SizeInt<<4), &struct{ screen_space_aa ScreenSpaceAA }{screen_space_aa})
+	r_args := struct{ screen_space_aa ScreenSpaceAA }{screen_space_aa}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_screen_space_aa, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetScreenSpaceAa() ScreenSpaceAA { //gd:Viewport.get_screen_space_aa
-	var r_ret = noescape.Call[ScreenSpaceAA](gd.ObjectChecked(self.AsObject()), methods.get_screen_space_aa, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[ScreenSpaceAA](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_screen_space_aa, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUseTaa(enable bool) { //gd:Viewport.set_use_taa
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_taa, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_taa, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingTaa() bool { //gd:Viewport.is_using_taa
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_using_taa, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_using_taa, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUseDebanding(enable bool) { //gd:Viewport.set_use_debanding
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_debanding, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_debanding, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingDebanding() bool { //gd:Viewport.is_using_debanding
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_using_debanding, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_using_debanding, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUseOcclusionCulling(enable bool) { //gd:Viewport.set_use_occlusion_culling
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_occlusion_culling, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_occlusion_culling, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingOcclusionCulling() bool { //gd:Viewport.is_using_occlusion_culling
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_using_occlusion_culling, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_using_occlusion_culling, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDebugDraw(debug_draw DebugDraw) { //gd:Viewport.set_debug_draw
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_debug_draw, 0|(gdextension.SizeInt<<4), &struct{ debug_draw DebugDraw }{debug_draw})
+	r_args := struct{ debug_draw DebugDraw }{debug_draw}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_debug_draw, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDebugDraw() DebugDraw { //gd:Viewport.get_debug_draw
-	var r_ret = noescape.Call[DebugDraw](gd.ObjectChecked(self.AsObject()), methods.get_debug_draw, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[DebugDraw](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_debug_draw, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUseOversampling(enable bool) { //gd:Viewport.set_use_oversampling
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_oversampling, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_oversampling, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingOversampling() bool { //gd:Viewport.is_using_oversampling
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_using_oversampling, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_using_oversampling, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOversamplingOverride(oversampling float64) { //gd:Viewport.set_oversampling_override
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_oversampling_override, 0|(gdextension.SizeFloat<<4), &struct{ oversampling float64 }{oversampling})
+	r_args := struct{ oversampling float64 }{oversampling}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_oversampling_override, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOversamplingOverride() float64 { //gd:Viewport.get_oversampling_override
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_oversampling_override, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_oversampling_override, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetOversampling() float64 { //gd:Viewport.get_oversampling
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_oversampling, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_oversampling, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetRenderInfo(atype RenderInfoType, info RenderInfo) int64 { //gd:Viewport.get_render_info
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_render_info, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		atype RenderInfoType
 		info  RenderInfo
-	}{atype, info})
+	}{atype, info}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_render_info, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetTexture() [1]gdclass.ViewportTexture { //gd:Viewport.get_texture
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_texture, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_texture, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.ViewportTexture{gdclass.NewViewportTexture(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetPhysicsObjectPicking(enable bool) { //gd:Viewport.set_physics_object_picking
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_physics_object_picking, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_physics_object_picking, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPhysicsObjectPicking() bool { //gd:Viewport.get_physics_object_picking
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_physics_object_picking, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_physics_object_picking, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPhysicsObjectPickingSort(enable bool) { //gd:Viewport.set_physics_object_picking_sort
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_physics_object_picking_sort, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_physics_object_picking_sort, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPhysicsObjectPickingSort() bool { //gd:Viewport.get_physics_object_picking_sort
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_physics_object_picking_sort, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_physics_object_picking_sort, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPhysicsObjectPickingFirstOnly(enable bool) { //gd:Viewport.set_physics_object_picking_first_only
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_physics_object_picking_first_only, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_physics_object_picking_first_only, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPhysicsObjectPickingFirstOnly() bool { //gd:Viewport.get_physics_object_picking_first_only
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_physics_object_picking_first_only, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_physics_object_picking_first_only, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetViewportRid() RID.Any { //gd:Viewport.get_viewport_rid
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_viewport_rid, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.get_viewport_rid, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) PushTextInput(text String.Readable) { //gd:Viewport.push_text_input
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.push_text_input, 0|(gdextension.SizeString<<4), &struct{ text gdextension.String }{pointers.Get(gd.InternalString(text))})
+	r_args := struct{ text gdunsafe.String }{pointers.Get(gd.InternalString(text))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.push_text_input, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(text)
 }
 func (self class) PushInput(event [1]gdclass.InputEvent, in_local_coords bool) { //gd:Viewport.push_input
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.push_input, 0|(gdextension.SizeObject<<4)|(gdextension.SizeBool<<8), &struct {
-		event           gdextension.Object
+	r_args := struct {
+		event           gdunsafe.Object
 		in_local_coords bool
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetInputEvent(event[0])[0])), in_local_coords})
+	}{gdreference.GetObject(gdclass.GetInputEvent(event[0])[0]), in_local_coords}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.push_input, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(event[0].Anchor())
 }
 func (self class) NotifyMouseEntered() { //gd:Viewport.notify_mouse_entered
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.notify_mouse_entered, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.notify_mouse_entered, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) NotifyMouseExited() { //gd:Viewport.notify_mouse_exited
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.notify_mouse_exited, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.notify_mouse_exited, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMousePosition() Vector2.XY { //gd:Viewport.get_mouse_position
-	var r_ret = noescape.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_mouse_position, gdextension.SizeVector2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2.XY](methods.get_mouse_position, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) WarpMouse(position Vector2.XY) { //gd:Viewport.warp_mouse
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.warp_mouse, 0|(gdextension.SizeVector2<<4), &struct{ position Vector2.XY }{position})
+	r_args := struct{ position Vector2.XY }{position}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.warp_mouse, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) UpdateMouseCursorState() { //gd:Viewport.update_mouse_cursor_state
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.update_mouse_cursor_state, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.update_mouse_cursor_state, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GuiCancelDrag() { //gd:Viewport.gui_cancel_drag
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.gui_cancel_drag, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.gui_cancel_drag, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GuiGetDragData() variant.Any { //gd:Viewport.gui_get_drag_data
-	var r_ret = noescape.Call[gdextension.Variant](gd.ObjectChecked(self.AsObject()), methods.gui_get_drag_data, gdextension.SizeVariant, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Variant](methods.gui_get_drag_data, gdunsafe.Shape(gdunsafe.ShapeVariant), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) GuiGetDragDescription() String.Readable { //gd:Viewport.gui_get_drag_description
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.gui_get_drag_description, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.gui_get_drag_description, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GuiSetDragDescription(description String.Readable) { //gd:Viewport.gui_set_drag_description
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.gui_set_drag_description, 0|(gdextension.SizeString<<4), &struct{ description gdextension.String }{pointers.Get(gd.InternalString(description))})
+	r_args := struct{ description gdunsafe.String }{pointers.Get(gd.InternalString(description))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.gui_set_drag_description, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(description)
 }
 func (self class) GuiIsDragging() bool { //gd:Viewport.gui_is_dragging
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.gui_is_dragging, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.gui_is_dragging, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GuiIsDragSuccessful() bool { //gd:Viewport.gui_is_drag_successful
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.gui_is_drag_successful, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.gui_is_drag_successful, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GuiReleaseFocus() { //gd:Viewport.gui_release_focus
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.gui_release_focus, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.gui_release_focus, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GuiGetFocusOwner() [1]gdclass.Control { //gd:Viewport.gui_get_focus_owner
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.gui_get_focus_owner, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.gui_get_focus_owner, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Control{gdclass.NewControl(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) GuiGetHoveredControl() [1]gdclass.Control { //gd:Viewport.gui_get_hovered_control
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.gui_get_hovered_control, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.gui_get_hovered_control, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Control{gdclass.NewControl(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) SetDisableInput(disable bool) { //gd:Viewport.set_disable_input
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_disable_input, 0|(gdextension.SizeBool<<4), &struct{ disable bool }{disable})
+	r_args := struct{ disable bool }{disable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_disable_input, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsInputDisabled() bool { //gd:Viewport.is_input_disabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_input_disabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_input_disabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPositionalShadowAtlasSize(size int64) { //gd:Viewport.set_positional_shadow_atlas_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_positional_shadow_atlas_size, 0|(gdextension.SizeInt<<4), &struct{ size int64 }{size})
+	r_args := struct{ size int64 }{size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_positional_shadow_atlas_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPositionalShadowAtlasSize() int64 { //gd:Viewport.get_positional_shadow_atlas_size
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_positional_shadow_atlas_size, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_positional_shadow_atlas_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPositionalShadowAtlas16Bits(enable bool) { //gd:Viewport.set_positional_shadow_atlas_16_bits
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_positional_shadow_atlas_16_bits, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_positional_shadow_atlas_16_bits, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPositionalShadowAtlas16Bits() bool { //gd:Viewport.get_positional_shadow_atlas_16_bits
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_positional_shadow_atlas_16_bits, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_positional_shadow_atlas_16_bits, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSnapControlsToPixels(enabled bool) { //gd:Viewport.set_snap_controls_to_pixels
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_snap_controls_to_pixels, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_snap_controls_to_pixels, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSnapControlsToPixelsEnabled() bool { //gd:Viewport.is_snap_controls_to_pixels_enabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_snap_controls_to_pixels_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_snap_controls_to_pixels_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSnap2dTransformsToPixel(enabled bool) { //gd:Viewport.set_snap_2d_transforms_to_pixel
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_snap_2d_transforms_to_pixel, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_snap_2d_transforms_to_pixel, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSnap2dTransformsToPixelEnabled() bool { //gd:Viewport.is_snap_2d_transforms_to_pixel_enabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_snap_2d_transforms_to_pixel_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_snap_2d_transforms_to_pixel_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSnap2dVerticesToPixel(enabled bool) { //gd:Viewport.set_snap_2d_vertices_to_pixel
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_snap_2d_vertices_to_pixel, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_snap_2d_vertices_to_pixel, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSnap2dVerticesToPixelEnabled() bool { //gd:Viewport.is_snap_2d_vertices_to_pixel_enabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_snap_2d_vertices_to_pixel_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_snap_2d_vertices_to_pixel_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPositionalShadowAtlasQuadrantSubdiv(quadrant int64, subdiv PositionalShadowAtlasQuadrantSubdiv) { //gd:Viewport.set_positional_shadow_atlas_quadrant_subdiv
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_positional_shadow_atlas_quadrant_subdiv, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		quadrant int64
 		subdiv   PositionalShadowAtlasQuadrantSubdiv
-	}{quadrant, subdiv})
+	}{quadrant, subdiv}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_positional_shadow_atlas_quadrant_subdiv, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPositionalShadowAtlasQuadrantSubdiv(quadrant int64) PositionalShadowAtlasQuadrantSubdiv { //gd:Viewport.get_positional_shadow_atlas_quadrant_subdiv
-	var r_ret = noescape.Call[PositionalShadowAtlasQuadrantSubdiv](gd.ObjectChecked(self.AsObject()), methods.get_positional_shadow_atlas_quadrant_subdiv, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ quadrant int64 }{quadrant})
+	r_args := struct{ quadrant int64 }{quadrant}
+	var r_ret = gdcast.To[PositionalShadowAtlasQuadrantSubdiv](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_positional_shadow_atlas_quadrant_subdiv, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetInputAsHandled() { //gd:Viewport.set_input_as_handled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_input_as_handled, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_input_as_handled, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsInputHandled() bool { //gd:Viewport.is_input_handled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_input_handled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_input_handled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHandleInputLocally(enable bool) { //gd:Viewport.set_handle_input_locally
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_handle_input_locally, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_handle_input_locally, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsHandlingInputLocally() bool { //gd:Viewport.is_handling_input_locally
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_handling_input_locally, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_handling_input_locally, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDefaultCanvasItemTextureFilter(mode DefaultCanvasItemTextureFilter) { //gd:Viewport.set_default_canvas_item_texture_filter
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_default_canvas_item_texture_filter, 0|(gdextension.SizeInt<<4), &struct {
+	r_args := struct {
 		mode DefaultCanvasItemTextureFilter
-	}{mode})
+	}{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_default_canvas_item_texture_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDefaultCanvasItemTextureFilter() DefaultCanvasItemTextureFilter { //gd:Viewport.get_default_canvas_item_texture_filter
-	var r_ret = noescape.Call[DefaultCanvasItemTextureFilter](gd.ObjectChecked(self.AsObject()), methods.get_default_canvas_item_texture_filter, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[DefaultCanvasItemTextureFilter](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_default_canvas_item_texture_filter, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEmbeddingSubwindows(enable bool) { //gd:Viewport.set_embedding_subwindows
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_embedding_subwindows, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_embedding_subwindows, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEmbeddingSubwindows() bool { //gd:Viewport.is_embedding_subwindows
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_embedding_subwindows, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_embedding_subwindows, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetEmbeddedSubwindows() Array.Contains[[1]gdclass.Window] { //gd:Viewport.get_embedded_subwindows
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_embedded_subwindows, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_embedded_subwindows, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[[1]gdclass.Window](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetDragThreshold(threshold int64) { //gd:Viewport.set_drag_threshold
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_drag_threshold, 0|(gdextension.SizeInt<<4), &struct{ threshold int64 }{threshold})
+	r_args := struct{ threshold int64 }{threshold}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_drag_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDragThreshold() int64 { //gd:Viewport.get_drag_threshold
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_drag_threshold, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_drag_threshold, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCanvasCullMask(mask int64) { //gd:Viewport.set_canvas_cull_mask
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_canvas_cull_mask, 0|(gdextension.SizeInt<<4), &struct{ mask int64 }{mask})
+	r_args := struct{ mask int64 }{mask}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_canvas_cull_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCanvasCullMask() int64 { //gd:Viewport.get_canvas_cull_mask
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_canvas_cull_mask, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_canvas_cull_mask, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCanvasCullMaskBit(layer int64, enable bool) { //gd:Viewport.set_canvas_cull_mask_bit
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_canvas_cull_mask_bit, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		layer  int64
 		enable bool
-	}{layer, enable})
+	}{layer, enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_canvas_cull_mask_bit, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCanvasCullMaskBit(layer int64) bool { //gd:Viewport.get_canvas_cull_mask_bit
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_canvas_cull_mask_bit, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ layer int64 }{layer})
+	r_args := struct{ layer int64 }{layer}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_canvas_cull_mask_bit, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDefaultCanvasItemTextureRepeat(mode DefaultCanvasItemTextureRepeat) { //gd:Viewport.set_default_canvas_item_texture_repeat
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_default_canvas_item_texture_repeat, 0|(gdextension.SizeInt<<4), &struct {
+	r_args := struct {
 		mode DefaultCanvasItemTextureRepeat
-	}{mode})
+	}{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_default_canvas_item_texture_repeat, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDefaultCanvasItemTextureRepeat() DefaultCanvasItemTextureRepeat { //gd:Viewport.get_default_canvas_item_texture_repeat
-	var r_ret = noescape.Call[DefaultCanvasItemTextureRepeat](gd.ObjectChecked(self.AsObject()), methods.get_default_canvas_item_texture_repeat, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[DefaultCanvasItemTextureRepeat](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_default_canvas_item_texture_repeat, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSdfOversize(oversize SDFOversize) { //gd:Viewport.set_sdf_oversize
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_sdf_oversize, 0|(gdextension.SizeInt<<4), &struct{ oversize SDFOversize }{oversize})
+	r_args := struct{ oversize SDFOversize }{oversize}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sdf_oversize, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSdfOversize() SDFOversize { //gd:Viewport.get_sdf_oversize
-	var r_ret = noescape.Call[SDFOversize](gd.ObjectChecked(self.AsObject()), methods.get_sdf_oversize, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[SDFOversize](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_sdf_oversize, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSdfScale(scale SDFScale) { //gd:Viewport.set_sdf_scale
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_sdf_scale, 0|(gdextension.SizeInt<<4), &struct{ scale SDFScale }{scale})
+	r_args := struct{ scale SDFScale }{scale}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sdf_scale, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSdfScale() SDFScale { //gd:Viewport.get_sdf_scale
-	var r_ret = noescape.Call[SDFScale](gd.ObjectChecked(self.AsObject()), methods.get_sdf_scale, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[SDFScale](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_sdf_scale, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMeshLodThreshold(pixels float64) { //gd:Viewport.set_mesh_lod_threshold
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_mesh_lod_threshold, 0|(gdextension.SizeFloat<<4), &struct{ pixels float64 }{pixels})
+	r_args := struct{ pixels float64 }{pixels}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mesh_lod_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMeshLodThreshold() float64 { //gd:Viewport.get_mesh_lod_threshold
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_mesh_lod_threshold, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_mesh_lod_threshold, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAsAudioListener2d(enable bool) { //gd:Viewport.set_as_audio_listener_2d
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_as_audio_listener_2d, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_as_audio_listener_2d, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAudioListener2d() bool { //gd:Viewport.is_audio_listener_2d
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_audio_listener_2d, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_audio_listener_2d, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetAudioListener2d() [1]gdclass.AudioListener2D { //gd:Viewport.get_audio_listener_2d
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_audio_listener_2d, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_audio_listener_2d, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.AudioListener2D{gdclass.NewAudioListener2D(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
 	return ret
 }
 func (self class) GetCamera2d() [1]gdclass.Camera2D { //gd:Viewport.get_camera_2d
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_camera_2d, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_camera_2d, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Camera2D{gdclass.NewCamera2D(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) SetWorld3d(world_3d [1]gdclass.World3D) { //gd:Viewport.set_world_3d
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_world_3d, 0|(gdextension.SizeObject<<4), &struct{ world_3d gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetWorld3D(world_3d[0])[0]))})
+	r_args := struct{ world_3d gdunsafe.Object }{gdreference.GetObject(gdclass.GetWorld3D(world_3d[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_world_3d, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(world_3d[0].Anchor())
 }
 func (self class) GetWorld3d() [1]gdclass.World3D { //gd:Viewport.get_world_3d
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_world_3d, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_world_3d, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.World3D{gdclass.NewWorld3D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) FindWorld3d() [1]gdclass.World3D { //gd:Viewport.find_world_3d
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.find_world_3d, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.find_world_3d, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.World3D{gdclass.NewWorld3D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetUseOwnWorld3d(enable bool) { //gd:Viewport.set_use_own_world_3d
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_own_world_3d, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_own_world_3d, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingOwnWorld3d() bool { //gd:Viewport.is_using_own_world_3d
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_using_own_world_3d, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_using_own_world_3d, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetAudioListener3d() [1]gdclass.AudioListener3D { //gd:Viewport.get_audio_listener_3d
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_audio_listener_3d, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_audio_listener_3d, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.AudioListener3D{gdclass.NewAudioListener3D(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
 	return ret
 }
 func (self class) GetCamera3d() [1]gdclass.Camera3D { //gd:Viewport.get_camera_3d
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_camera_3d, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_camera_3d, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Camera3D{gdclass.NewCamera3D(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) SetAsAudioListener3d(enable bool) { //gd:Viewport.set_as_audio_listener_3d
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_as_audio_listener_3d, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_as_audio_listener_3d, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAudioListener3d() bool { //gd:Viewport.is_audio_listener_3d
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_audio_listener_3d, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_audio_listener_3d, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDisable3d(disable bool) { //gd:Viewport.set_disable_3d
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_disable_3d, 0|(gdextension.SizeBool<<4), &struct{ disable bool }{disable})
+	r_args := struct{ disable bool }{disable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_disable_3d, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Is3dDisabled() bool { //gd:Viewport.is_3d_disabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_3d_disabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_3d_disabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUseXr(use bool) { //gd:Viewport.set_use_xr
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_xr, 0|(gdextension.SizeBool<<4), &struct{ use bool }{use})
+	r_args := struct{ use bool }{use}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_xr, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingXr() bool { //gd:Viewport.is_using_xr
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_using_xr, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_using_xr, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetScaling3dMode(scaling_3d_mode Scaling3DMode) { //gd:Viewport.set_scaling_3d_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_scaling_3d_mode, 0|(gdextension.SizeInt<<4), &struct{ scaling_3d_mode Scaling3DMode }{scaling_3d_mode})
+	r_args := struct{ scaling_3d_mode Scaling3DMode }{scaling_3d_mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scaling_3d_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetScaling3dMode() Scaling3DMode { //gd:Viewport.get_scaling_3d_mode
-	var r_ret = noescape.Call[Scaling3DMode](gd.ObjectChecked(self.AsObject()), methods.get_scaling_3d_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Scaling3DMode](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_scaling_3d_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetScaling3dScale(scale float64) { //gd:Viewport.set_scaling_3d_scale
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_scaling_3d_scale, 0|(gdextension.SizeFloat<<4), &struct{ scale float64 }{scale})
+	r_args := struct{ scale float64 }{scale}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scaling_3d_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetScaling3dScale() float64 { //gd:Viewport.get_scaling_3d_scale
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_scaling_3d_scale, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_scaling_3d_scale, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFsrSharpness(fsr_sharpness float64) { //gd:Viewport.set_fsr_sharpness
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_fsr_sharpness, 0|(gdextension.SizeFloat<<4), &struct{ fsr_sharpness float64 }{fsr_sharpness})
+	r_args := struct{ fsr_sharpness float64 }{fsr_sharpness}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fsr_sharpness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFsrSharpness() float64 { //gd:Viewport.get_fsr_sharpness
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_fsr_sharpness, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_fsr_sharpness, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTextureMipmapBias(texture_mipmap_bias float64) { //gd:Viewport.set_texture_mipmap_bias
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_texture_mipmap_bias, 0|(gdextension.SizeFloat<<4), &struct{ texture_mipmap_bias float64 }{texture_mipmap_bias})
+	r_args := struct{ texture_mipmap_bias float64 }{texture_mipmap_bias}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_mipmap_bias, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureMipmapBias() float64 { //gd:Viewport.get_texture_mipmap_bias
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_texture_mipmap_bias, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_texture_mipmap_bias, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAnisotropicFilteringLevel(anisotropic_filtering_level AnisotropicFiltering) { //gd:Viewport.set_anisotropic_filtering_level
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_anisotropic_filtering_level, 0|(gdextension.SizeInt<<4), &struct{ anisotropic_filtering_level AnisotropicFiltering }{anisotropic_filtering_level})
+	r_args := struct{ anisotropic_filtering_level AnisotropicFiltering }{anisotropic_filtering_level}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_anisotropic_filtering_level, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAnisotropicFilteringLevel() AnisotropicFiltering { //gd:Viewport.get_anisotropic_filtering_level
-	var r_ret = noescape.Call[AnisotropicFiltering](gd.ObjectChecked(self.AsObject()), methods.get_anisotropic_filtering_level, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[AnisotropicFiltering](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_anisotropic_filtering_level, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVrsMode(mode VRSMode) { //gd:Viewport.set_vrs_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_vrs_mode, 0|(gdextension.SizeInt<<4), &struct{ mode VRSMode }{mode})
+	r_args := struct{ mode VRSMode }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vrs_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVrsMode() VRSMode { //gd:Viewport.get_vrs_mode
-	var r_ret = noescape.Call[VRSMode](gd.ObjectChecked(self.AsObject()), methods.get_vrs_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[VRSMode](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_vrs_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVrsUpdateMode(mode VRSUpdateMode) { //gd:Viewport.set_vrs_update_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_vrs_update_mode, 0|(gdextension.SizeInt<<4), &struct{ mode VRSUpdateMode }{mode})
+	r_args := struct{ mode VRSUpdateMode }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vrs_update_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVrsUpdateMode() VRSUpdateMode { //gd:Viewport.get_vrs_update_mode
-	var r_ret = noescape.Call[VRSUpdateMode](gd.ObjectChecked(self.AsObject()), methods.get_vrs_update_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[VRSUpdateMode](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_vrs_update_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVrsTexture(texture [1]gdclass.Texture2D) { //gd:Viewport.set_vrs_texture
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_vrs_texture, 0|(gdextension.SizeObject<<4), &struct{ texture gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]))})
+	r_args := struct{ texture gdunsafe.Object }{gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vrs_texture, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(texture[0].Anchor())
 }
 func (self class) GetVrsTexture() [1]gdclass.Texture2D { //gd:Viewport.get_vrs_texture
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_vrs_texture, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_vrs_texture, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Texture2D{gdclass.NewTexture2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

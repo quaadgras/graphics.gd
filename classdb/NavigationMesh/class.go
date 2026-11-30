@@ -10,9 +10,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -54,7 +55,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -64,7 +67,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -97,77 +100,77 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.NavigationMesh
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_sample_partition_type            gdextension.MethodForClass `hash:"2472437533"`
-	get_sample_partition_type            gdextension.MethodForClass `hash:"833513918"`
-	set_parsed_geometry_type             gdextension.MethodForClass `hash:"3064713163"`
-	get_parsed_geometry_type             gdextension.MethodForClass `hash:"3928011953"`
-	set_collision_mask                   gdextension.MethodForClass `hash:"1286410249"`
-	get_collision_mask                   gdextension.MethodForClass `hash:"3905245786"`
-	set_collision_mask_value             gdextension.MethodForClass `hash:"300928843"`
-	get_collision_mask_value             gdextension.MethodForClass `hash:"1116898809"`
-	set_source_geometry_mode             gdextension.MethodForClass `hash:"2700825194"`
-	get_source_geometry_mode             gdextension.MethodForClass `hash:"2770484141"`
-	set_source_group_name                gdextension.MethodForClass `hash:"3304788590"`
-	get_source_group_name                gdextension.MethodForClass `hash:"2002593661"`
-	set_cell_size                        gdextension.MethodForClass `hash:"373806689"`
-	get_cell_size                        gdextension.MethodForClass `hash:"1740695150"`
-	set_cell_height                      gdextension.MethodForClass `hash:"373806689"`
-	get_cell_height                      gdextension.MethodForClass `hash:"1740695150"`
-	set_border_size                      gdextension.MethodForClass `hash:"373806689"`
-	get_border_size                      gdextension.MethodForClass `hash:"1740695150"`
-	set_agent_height                     gdextension.MethodForClass `hash:"373806689"`
-	get_agent_height                     gdextension.MethodForClass `hash:"1740695150"`
-	set_agent_radius                     gdextension.MethodForClass `hash:"373806689"`
-	get_agent_radius                     gdextension.MethodForClass `hash:"191475506"`
-	set_agent_max_climb                  gdextension.MethodForClass `hash:"373806689"`
-	get_agent_max_climb                  gdextension.MethodForClass `hash:"1740695150"`
-	set_agent_max_slope                  gdextension.MethodForClass `hash:"373806689"`
-	get_agent_max_slope                  gdextension.MethodForClass `hash:"1740695150"`
-	set_region_min_size                  gdextension.MethodForClass `hash:"373806689"`
-	get_region_min_size                  gdextension.MethodForClass `hash:"1740695150"`
-	set_region_merge_size                gdextension.MethodForClass `hash:"373806689"`
-	get_region_merge_size                gdextension.MethodForClass `hash:"1740695150"`
-	set_edge_max_length                  gdextension.MethodForClass `hash:"373806689"`
-	get_edge_max_length                  gdextension.MethodForClass `hash:"1740695150"`
-	set_edge_max_error                   gdextension.MethodForClass `hash:"373806689"`
-	get_edge_max_error                   gdextension.MethodForClass `hash:"1740695150"`
-	set_vertices_per_polygon             gdextension.MethodForClass `hash:"373806689"`
-	get_vertices_per_polygon             gdextension.MethodForClass `hash:"1740695150"`
-	set_detail_sample_distance           gdextension.MethodForClass `hash:"373806689"`
-	get_detail_sample_distance           gdextension.MethodForClass `hash:"1740695150"`
-	set_detail_sample_max_error          gdextension.MethodForClass `hash:"373806689"`
-	get_detail_sample_max_error          gdextension.MethodForClass `hash:"1740695150"`
-	set_filter_low_hanging_obstacles     gdextension.MethodForClass `hash:"2586408642"`
-	get_filter_low_hanging_obstacles     gdextension.MethodForClass `hash:"36873697"`
-	set_filter_ledge_spans               gdextension.MethodForClass `hash:"2586408642"`
-	get_filter_ledge_spans               gdextension.MethodForClass `hash:"36873697"`
-	set_filter_walkable_low_height_spans gdextension.MethodForClass `hash:"2586408642"`
-	get_filter_walkable_low_height_spans gdextension.MethodForClass `hash:"36873697"`
-	set_filter_baking_aabb               gdextension.MethodForClass `hash:"259215842"`
-	get_filter_baking_aabb               gdextension.MethodForClass `hash:"1068685055"`
-	set_filter_baking_aabb_offset        gdextension.MethodForClass `hash:"3460891852"`
-	get_filter_baking_aabb_offset        gdextension.MethodForClass `hash:"3360562783"`
-	set_vertices                         gdextension.MethodForClass `hash:"334873810"`
-	get_vertices                         gdextension.MethodForClass `hash:"497664490"`
-	add_polygon                          gdextension.MethodForClass `hash:"3614634198"`
-	get_polygon_count                    gdextension.MethodForClass `hash:"3905245786"`
-	get_polygon                          gdextension.MethodForClass `hash:"3668444399"`
-	clear_polygons                       gdextension.MethodForClass `hash:"3218959716"`
-	create_from_mesh                     gdextension.MethodForClass `hash:"194775623"`
-	clear                                gdextension.MethodForClass `hash:"3218959716"`
+	set_sample_partition_type            gdunsafe.Method `hash:"2472437533"`
+	get_sample_partition_type            gdunsafe.Method `hash:"833513918"`
+	set_parsed_geometry_type             gdunsafe.Method `hash:"3064713163"`
+	get_parsed_geometry_type             gdunsafe.Method `hash:"3928011953"`
+	set_collision_mask                   gdunsafe.Method `hash:"1286410249"`
+	get_collision_mask                   gdunsafe.Method `hash:"3905245786"`
+	set_collision_mask_value             gdunsafe.Method `hash:"300928843"`
+	get_collision_mask_value             gdunsafe.Method `hash:"1116898809"`
+	set_source_geometry_mode             gdunsafe.Method `hash:"2700825194"`
+	get_source_geometry_mode             gdunsafe.Method `hash:"2770484141"`
+	set_source_group_name                gdunsafe.Method `hash:"3304788590"`
+	get_source_group_name                gdunsafe.Method `hash:"2002593661"`
+	set_cell_size                        gdunsafe.Method `hash:"373806689"`
+	get_cell_size                        gdunsafe.Method `hash:"1740695150"`
+	set_cell_height                      gdunsafe.Method `hash:"373806689"`
+	get_cell_height                      gdunsafe.Method `hash:"1740695150"`
+	set_border_size                      gdunsafe.Method `hash:"373806689"`
+	get_border_size                      gdunsafe.Method `hash:"1740695150"`
+	set_agent_height                     gdunsafe.Method `hash:"373806689"`
+	get_agent_height                     gdunsafe.Method `hash:"1740695150"`
+	set_agent_radius                     gdunsafe.Method `hash:"373806689"`
+	get_agent_radius                     gdunsafe.Method `hash:"191475506"`
+	set_agent_max_climb                  gdunsafe.Method `hash:"373806689"`
+	get_agent_max_climb                  gdunsafe.Method `hash:"1740695150"`
+	set_agent_max_slope                  gdunsafe.Method `hash:"373806689"`
+	get_agent_max_slope                  gdunsafe.Method `hash:"1740695150"`
+	set_region_min_size                  gdunsafe.Method `hash:"373806689"`
+	get_region_min_size                  gdunsafe.Method `hash:"1740695150"`
+	set_region_merge_size                gdunsafe.Method `hash:"373806689"`
+	get_region_merge_size                gdunsafe.Method `hash:"1740695150"`
+	set_edge_max_length                  gdunsafe.Method `hash:"373806689"`
+	get_edge_max_length                  gdunsafe.Method `hash:"1740695150"`
+	set_edge_max_error                   gdunsafe.Method `hash:"373806689"`
+	get_edge_max_error                   gdunsafe.Method `hash:"1740695150"`
+	set_vertices_per_polygon             gdunsafe.Method `hash:"373806689"`
+	get_vertices_per_polygon             gdunsafe.Method `hash:"1740695150"`
+	set_detail_sample_distance           gdunsafe.Method `hash:"373806689"`
+	get_detail_sample_distance           gdunsafe.Method `hash:"1740695150"`
+	set_detail_sample_max_error          gdunsafe.Method `hash:"373806689"`
+	get_detail_sample_max_error          gdunsafe.Method `hash:"1740695150"`
+	set_filter_low_hanging_obstacles     gdunsafe.Method `hash:"2586408642"`
+	get_filter_low_hanging_obstacles     gdunsafe.Method `hash:"36873697"`
+	set_filter_ledge_spans               gdunsafe.Method `hash:"2586408642"`
+	get_filter_ledge_spans               gdunsafe.Method `hash:"36873697"`
+	set_filter_walkable_low_height_spans gdunsafe.Method `hash:"2586408642"`
+	get_filter_walkable_low_height_spans gdunsafe.Method `hash:"36873697"`
+	set_filter_baking_aabb               gdunsafe.Method `hash:"259215842"`
+	get_filter_baking_aabb               gdunsafe.Method `hash:"1068685055"`
+	set_filter_baking_aabb_offset        gdunsafe.Method `hash:"3460891852"`
+	get_filter_baking_aabb_offset        gdunsafe.Method `hash:"3360562783"`
+	set_vertices                         gdunsafe.Method `hash:"334873810"`
+	get_vertices                         gdunsafe.Method `hash:"497664490"`
+	add_polygon                          gdunsafe.Method `hash:"3614634198"`
+	get_polygon_count                    gdunsafe.Method `hash:"3905245786"`
+	get_polygon                          gdunsafe.Method `hash:"3668444399"`
+	clear_polygons                       gdunsafe.Method `hash:"3218959716"`
+	create_from_mesh                     gdunsafe.Method `hash:"194775623"`
+	clear                                gdunsafe.Method `hash:"3218959716"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("NavigationMesh")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("NavigationMesh")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -255,14 +258,14 @@ type class [1]gdclass.NavigationMesh
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewNavigationMesh(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewNavigationMesh(obj[0])
 		return true
 	}
@@ -278,15 +281,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetNavigationMesh(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.NavigationMesh{gdclass.NewNavigationMesh(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.NavigationMesh{gdclass.NewNavigationMesh(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -662,302 +665,358 @@ func (self Instance) SetFilterBakingAabbOffset(value Vector3.XYZ) Instance { //g
 }
 
 func (self class) SetSamplePartitionType(sample_partition_type SamplePartitionType) { //gd:NavigationMesh.set_sample_partition_type
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_sample_partition_type, 0|(gdextension.SizeInt<<4), &struct{ sample_partition_type SamplePartitionType }{sample_partition_type})
+	r_args := struct{ sample_partition_type SamplePartitionType }{sample_partition_type}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sample_partition_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSamplePartitionType() SamplePartitionType { //gd:NavigationMesh.get_sample_partition_type
-	var r_ret = jumponly.Call[SamplePartitionType](gd.ObjectChecked(self.AsObject()), methods.get_sample_partition_type, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[SamplePartitionType](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_sample_partition_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetParsedGeometryType(geometry_type ParsedGeometryType) { //gd:NavigationMesh.set_parsed_geometry_type
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_parsed_geometry_type, 0|(gdextension.SizeInt<<4), &struct{ geometry_type ParsedGeometryType }{geometry_type})
+	r_args := struct{ geometry_type ParsedGeometryType }{geometry_type}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_parsed_geometry_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetParsedGeometryType() ParsedGeometryType { //gd:NavigationMesh.get_parsed_geometry_type
-	var r_ret = jumponly.Call[ParsedGeometryType](gd.ObjectChecked(self.AsObject()), methods.get_parsed_geometry_type, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[ParsedGeometryType](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_parsed_geometry_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCollisionMask(mask int64) { //gd:NavigationMesh.set_collision_mask
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_collision_mask, 0|(gdextension.SizeInt<<4), &struct{ mask int64 }{mask})
+	r_args := struct{ mask int64 }{mask}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_collision_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionMask() int64 { //gd:NavigationMesh.get_collision_mask
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_collision_mask, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_collision_mask, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCollisionMaskValue(layer_number int64, value bool) { //gd:NavigationMesh.set_collision_mask_value
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_collision_mask_value, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		layer_number int64
 		value        bool
-	}{layer_number, value})
+	}{layer_number, value}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_mask_value, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionMaskValue(layer_number int64) bool { //gd:NavigationMesh.get_collision_mask_value
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_collision_mask_value, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ layer_number int64 }{layer_number})
+	r_args := struct{ layer_number int64 }{layer_number}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_collision_mask_value, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSourceGeometryMode(mask SourceGeometryMode) { //gd:NavigationMesh.set_source_geometry_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_source_geometry_mode, 0|(gdextension.SizeInt<<4), &struct{ mask SourceGeometryMode }{mask})
+	r_args := struct{ mask SourceGeometryMode }{mask}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_source_geometry_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSourceGeometryMode() SourceGeometryMode { //gd:NavigationMesh.get_source_geometry_mode
-	var r_ret = jumponly.Call[SourceGeometryMode](gd.ObjectChecked(self.AsObject()), methods.get_source_geometry_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[SourceGeometryMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_source_geometry_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSourceGroupName(mask String.Name) { //gd:NavigationMesh.set_source_group_name
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_source_group_name, 0|(gdextension.SizeStringName<<4), &struct{ mask gdextension.StringName }{pointers.Get(gd.InternalStringName(mask))})
+	r_args := struct{ mask gdunsafe.StringName }{pointers.Get(gd.InternalStringName(mask))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_source_group_name, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(mask)
 }
 func (self class) GetSourceGroupName() String.Name { //gd:NavigationMesh.get_source_group_name
-	var r_ret = noescape.Call[gdextension.StringName](gd.ObjectChecked(self.AsObject()), methods.get_source_group_name, gdextension.SizeStringName, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.StringName](methods.get_source_group_name, gdunsafe.Shape(gdunsafe.ShapeStringName), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) SetCellSize(cell_size float64) { //gd:NavigationMesh.set_cell_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_cell_size, 0|(gdextension.SizeFloat<<4), &struct{ cell_size float64 }{cell_size})
+	r_args := struct{ cell_size float64 }{cell_size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cell_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCellSize() float64 { //gd:NavigationMesh.get_cell_size
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_cell_size, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_cell_size, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCellHeight(cell_height float64) { //gd:NavigationMesh.set_cell_height
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_cell_height, 0|(gdextension.SizeFloat<<4), &struct{ cell_height float64 }{cell_height})
+	r_args := struct{ cell_height float64 }{cell_height}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cell_height, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCellHeight() float64 { //gd:NavigationMesh.get_cell_height
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_cell_height, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_cell_height, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBorderSize(border_size float64) { //gd:NavigationMesh.set_border_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_border_size, 0|(gdextension.SizeFloat<<4), &struct{ border_size float64 }{border_size})
+	r_args := struct{ border_size float64 }{border_size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_border_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBorderSize() float64 { //gd:NavigationMesh.get_border_size
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_border_size, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_border_size, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAgentHeight(agent_height float64) { //gd:NavigationMesh.set_agent_height
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_agent_height, 0|(gdextension.SizeFloat<<4), &struct{ agent_height float64 }{agent_height})
+	r_args := struct{ agent_height float64 }{agent_height}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_agent_height, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAgentHeight() float64 { //gd:NavigationMesh.get_agent_height
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_agent_height, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_agent_height, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAgentRadius(agent_radius float64) { //gd:NavigationMesh.set_agent_radius
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_agent_radius, 0|(gdextension.SizeFloat<<4), &struct{ agent_radius float64 }{agent_radius})
+	r_args := struct{ agent_radius float64 }{agent_radius}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_agent_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAgentRadius() float64 { //gd:NavigationMesh.get_agent_radius
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_agent_radius, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_agent_radius, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAgentMaxClimb(agent_max_climb float64) { //gd:NavigationMesh.set_agent_max_climb
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_agent_max_climb, 0|(gdextension.SizeFloat<<4), &struct{ agent_max_climb float64 }{agent_max_climb})
+	r_args := struct{ agent_max_climb float64 }{agent_max_climb}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_agent_max_climb, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAgentMaxClimb() float64 { //gd:NavigationMesh.get_agent_max_climb
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_agent_max_climb, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_agent_max_climb, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAgentMaxSlope(agent_max_slope float64) { //gd:NavigationMesh.set_agent_max_slope
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_agent_max_slope, 0|(gdextension.SizeFloat<<4), &struct{ agent_max_slope float64 }{agent_max_slope})
+	r_args := struct{ agent_max_slope float64 }{agent_max_slope}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_agent_max_slope, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAgentMaxSlope() float64 { //gd:NavigationMesh.get_agent_max_slope
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_agent_max_slope, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_agent_max_slope, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRegionMinSize(region_min_size float64) { //gd:NavigationMesh.set_region_min_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_region_min_size, 0|(gdextension.SizeFloat<<4), &struct{ region_min_size float64 }{region_min_size})
+	r_args := struct{ region_min_size float64 }{region_min_size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_region_min_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRegionMinSize() float64 { //gd:NavigationMesh.get_region_min_size
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_region_min_size, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_region_min_size, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRegionMergeSize(region_merge_size float64) { //gd:NavigationMesh.set_region_merge_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_region_merge_size, 0|(gdextension.SizeFloat<<4), &struct{ region_merge_size float64 }{region_merge_size})
+	r_args := struct{ region_merge_size float64 }{region_merge_size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_region_merge_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRegionMergeSize() float64 { //gd:NavigationMesh.get_region_merge_size
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_region_merge_size, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_region_merge_size, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEdgeMaxLength(edge_max_length float64) { //gd:NavigationMesh.set_edge_max_length
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_edge_max_length, 0|(gdextension.SizeFloat<<4), &struct{ edge_max_length float64 }{edge_max_length})
+	r_args := struct{ edge_max_length float64 }{edge_max_length}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_edge_max_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEdgeMaxLength() float64 { //gd:NavigationMesh.get_edge_max_length
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_edge_max_length, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_edge_max_length, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEdgeMaxError(edge_max_error float64) { //gd:NavigationMesh.set_edge_max_error
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_edge_max_error, 0|(gdextension.SizeFloat<<4), &struct{ edge_max_error float64 }{edge_max_error})
+	r_args := struct{ edge_max_error float64 }{edge_max_error}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_edge_max_error, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEdgeMaxError() float64 { //gd:NavigationMesh.get_edge_max_error
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_edge_max_error, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_edge_max_error, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVerticesPerPolygon(vertices_per_polygon float64) { //gd:NavigationMesh.set_vertices_per_polygon
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_vertices_per_polygon, 0|(gdextension.SizeFloat<<4), &struct{ vertices_per_polygon float64 }{vertices_per_polygon})
+	r_args := struct{ vertices_per_polygon float64 }{vertices_per_polygon}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertices_per_polygon, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVerticesPerPolygon() float64 { //gd:NavigationMesh.get_vertices_per_polygon
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_vertices_per_polygon, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_vertices_per_polygon, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDetailSampleDistance(detail_sample_dist float64) { //gd:NavigationMesh.set_detail_sample_distance
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_detail_sample_distance, 0|(gdextension.SizeFloat<<4), &struct{ detail_sample_dist float64 }{detail_sample_dist})
+	r_args := struct{ detail_sample_dist float64 }{detail_sample_dist}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_detail_sample_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDetailSampleDistance() float64 { //gd:NavigationMesh.get_detail_sample_distance
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_detail_sample_distance, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_detail_sample_distance, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDetailSampleMaxError(detail_sample_max_error float64) { //gd:NavigationMesh.set_detail_sample_max_error
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_detail_sample_max_error, 0|(gdextension.SizeFloat<<4), &struct{ detail_sample_max_error float64 }{detail_sample_max_error})
+	r_args := struct{ detail_sample_max_error float64 }{detail_sample_max_error}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_detail_sample_max_error, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDetailSampleMaxError() float64 { //gd:NavigationMesh.get_detail_sample_max_error
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_detail_sample_max_error, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_detail_sample_max_error, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFilterLowHangingObstacles(filter_low_hanging_obstacles bool) { //gd:NavigationMesh.set_filter_low_hanging_obstacles
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_filter_low_hanging_obstacles, 0|(gdextension.SizeBool<<4), &struct{ filter_low_hanging_obstacles bool }{filter_low_hanging_obstacles})
+	r_args := struct{ filter_low_hanging_obstacles bool }{filter_low_hanging_obstacles}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_filter_low_hanging_obstacles, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFilterLowHangingObstacles() bool { //gd:NavigationMesh.get_filter_low_hanging_obstacles
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_filter_low_hanging_obstacles, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_filter_low_hanging_obstacles, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFilterLedgeSpans(filter_ledge_spans bool) { //gd:NavigationMesh.set_filter_ledge_spans
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_filter_ledge_spans, 0|(gdextension.SizeBool<<4), &struct{ filter_ledge_spans bool }{filter_ledge_spans})
+	r_args := struct{ filter_ledge_spans bool }{filter_ledge_spans}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_filter_ledge_spans, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFilterLedgeSpans() bool { //gd:NavigationMesh.get_filter_ledge_spans
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_filter_ledge_spans, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_filter_ledge_spans, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFilterWalkableLowHeightSpans(filter_walkable_low_height_spans bool) { //gd:NavigationMesh.set_filter_walkable_low_height_spans
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_filter_walkable_low_height_spans, 0|(gdextension.SizeBool<<4), &struct{ filter_walkable_low_height_spans bool }{filter_walkable_low_height_spans})
+	r_args := struct{ filter_walkable_low_height_spans bool }{filter_walkable_low_height_spans}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_filter_walkable_low_height_spans, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFilterWalkableLowHeightSpans() bool { //gd:NavigationMesh.get_filter_walkable_low_height_spans
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_filter_walkable_low_height_spans, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_filter_walkable_low_height_spans, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFilterBakingAabb(baking_aabb AABB.PositionSize) { //gd:NavigationMesh.set_filter_baking_aabb
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_filter_baking_aabb, 0|(gdextension.SizeAABB<<4), &struct{ baking_aabb AABB.PositionSize }{baking_aabb})
+	r_args := struct{ baking_aabb AABB.PositionSize }{baking_aabb}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_filter_baking_aabb, gdunsafe.Shape(0|(gdunsafe.ShapeAABB<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFilterBakingAabb() AABB.PositionSize { //gd:NavigationMesh.get_filter_baking_aabb
-	var r_ret = jumponly.Call[AABB.PositionSize](gd.ObjectChecked(self.AsObject()), methods.get_filter_baking_aabb, gdextension.SizeAABB, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[AABB.PositionSize](gd.ObjectChecked(self.AsObject()), methods.get_filter_baking_aabb, gdunsafe.Shape(gdunsafe.ShapeAABB), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFilterBakingAabbOffset(baking_aabb_offset Vector3.XYZ) { //gd:NavigationMesh.set_filter_baking_aabb_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_filter_baking_aabb_offset, 0|(gdextension.SizeVector3<<4), &struct{ baking_aabb_offset Vector3.XYZ }{baking_aabb_offset})
+	r_args := struct{ baking_aabb_offset Vector3.XYZ }{baking_aabb_offset}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_filter_baking_aabb_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFilterBakingAabbOffset() Vector3.XYZ { //gd:NavigationMesh.get_filter_baking_aabb_offset
-	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_filter_baking_aabb_offset, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_filter_baking_aabb_offset, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVertices(vertices Packed.Array[Vector3.XYZ]) { //gd:NavigationMesh.set_vertices
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_vertices, 0|(gdextension.SizePackedArray<<4), &struct {
-		vertices gdextension.PackedArray[Vector3.XYZ]
-	}{pointers.Get(gd.InternalPacked[gd.PackedVector3Array, Vector3.XYZ](vertices))})
+	r_args := struct {
+		vertices gdunsafe.PackedArray[Vector3.XYZ]
+	}{pointers.Get(gd.InternalPacked[gd.PackedVector3Array, Vector3.XYZ](vertices))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertices, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(vertices)
 }
 func (self class) GetVertices() Packed.Array[Vector3.XYZ] { //gd:NavigationMesh.get_vertices
-	var r_ret = jumponly.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_vertices, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[Vector3.XYZ]](methods.get_vertices, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector3.XYZ](Array.Through(gd.WrapPacked[gd.PackedVector3Array, Vector3.XYZ](pointers.Let[gd.PackedVector3Array](r_ret))))
 	return ret
 }
 func (self class) AddPolygon(polygon Packed.Array[int32]) { //gd:NavigationMesh.add_polygon
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_polygon, 0|(gdextension.SizePackedArray<<4), &struct {
-		polygon gdextension.PackedArray[int32]
-	}{pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](polygon))})
+	r_args := struct{ polygon gdunsafe.PackedArray[int32] }{pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](polygon))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_polygon, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(polygon)
 }
 func (self class) GetPolygonCount() int64 { //gd:NavigationMesh.get_polygon_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_polygon_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_polygon_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPolygon(idx int64) Packed.Array[int32] { //gd:NavigationMesh.get_polygon
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_polygon, gdextension.SizePackedArray|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[int32]](methods.get_polygon, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) ClearPolygons() { //gd:NavigationMesh.clear_polygons
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_polygons, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_polygons, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) CreateFromMesh(mesh [1]gdclass.Mesh) { //gd:NavigationMesh.create_from_mesh
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.create_from_mesh, 0|(gdextension.SizeObject<<4), &struct{ mesh gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetMesh(mesh[0])[0]))})
+	r_args := struct{ mesh gdunsafe.Object }{gdreference.GetObject(gdclass.GetMesh(mesh[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.create_from_mesh, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(mesh[0].Anchor())
 }
 func (self class) Clear() { //gd:NavigationMesh.clear
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsNavigationMesh() Advanced            { return Advanced(o) }

@@ -4,7 +4,6 @@ import (
 	"reflect"
 	"unsafe"
 
-	"graphics.gd/internal/pointers"
 	"graphics.gd/variant/AABB"
 	"graphics.gd/variant/Basis"
 	"graphics.gd/variant/Color"
@@ -494,11 +493,3 @@ const (
 	OpNot          Operator = 23 // !
 	OpIn           Operator = 24 // []
 )
-
-func Use[T pointers.Generic[T, S], S pointers.Size](ptr T) {
-	pointers.Get(ptr)
-}
-
-func Debug[T pointers.Generic[T, S], S pointers.Size](ptr T) {
-	pointers.Debug(ptr)
-}

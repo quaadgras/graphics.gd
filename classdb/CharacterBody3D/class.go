@@ -17,9 +17,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -63,7 +64,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -73,7 +76,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -106,68 +109,68 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.CharacterBody3D
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	move_and_slide                   gdextension.MethodForClass `hash:"2240911060"`
-	apply_floor_snap                 gdextension.MethodForClass `hash:"3218959716"`
-	set_velocity                     gdextension.MethodForClass `hash:"3460891852"`
-	get_velocity                     gdextension.MethodForClass `hash:"3360562783"`
-	set_safe_margin                  gdextension.MethodForClass `hash:"373806689"`
-	get_safe_margin                  gdextension.MethodForClass `hash:"1740695150"`
-	is_floor_stop_on_slope_enabled   gdextension.MethodForClass `hash:"36873697"`
-	set_floor_stop_on_slope_enabled  gdextension.MethodForClass `hash:"2586408642"`
-	set_floor_constant_speed_enabled gdextension.MethodForClass `hash:"2586408642"`
-	is_floor_constant_speed_enabled  gdextension.MethodForClass `hash:"36873697"`
-	set_floor_block_on_wall_enabled  gdextension.MethodForClass `hash:"2586408642"`
-	is_floor_block_on_wall_enabled   gdextension.MethodForClass `hash:"36873697"`
-	set_slide_on_ceiling_enabled     gdextension.MethodForClass `hash:"2586408642"`
-	is_slide_on_ceiling_enabled      gdextension.MethodForClass `hash:"36873697"`
-	set_platform_floor_layers        gdextension.MethodForClass `hash:"1286410249"`
-	get_platform_floor_layers        gdextension.MethodForClass `hash:"3905245786"`
-	set_platform_wall_layers         gdextension.MethodForClass `hash:"1286410249"`
-	get_platform_wall_layers         gdextension.MethodForClass `hash:"3905245786"`
-	get_max_slides                   gdextension.MethodForClass `hash:"3905245786"`
-	set_max_slides                   gdextension.MethodForClass `hash:"1286410249"`
-	get_floor_max_angle              gdextension.MethodForClass `hash:"1740695150"`
-	set_floor_max_angle              gdextension.MethodForClass `hash:"373806689"`
-	get_floor_snap_length            gdextension.MethodForClass `hash:"191475506"`
-	set_floor_snap_length            gdextension.MethodForClass `hash:"373806689"`
-	get_wall_min_slide_angle         gdextension.MethodForClass `hash:"1740695150"`
-	set_wall_min_slide_angle         gdextension.MethodForClass `hash:"373806689"`
-	get_up_direction                 gdextension.MethodForClass `hash:"3360562783"`
-	set_up_direction                 gdextension.MethodForClass `hash:"3460891852"`
-	set_motion_mode                  gdextension.MethodForClass `hash:"2690739026"`
-	get_motion_mode                  gdextension.MethodForClass `hash:"3529553604"`
-	set_platform_on_leave            gdextension.MethodForClass `hash:"1459986142"`
-	get_platform_on_leave            gdextension.MethodForClass `hash:"996491171"`
-	is_on_floor                      gdextension.MethodForClass `hash:"36873697"`
-	is_on_floor_only                 gdextension.MethodForClass `hash:"36873697"`
-	is_on_ceiling                    gdextension.MethodForClass `hash:"36873697"`
-	is_on_ceiling_only               gdextension.MethodForClass `hash:"36873697"`
-	is_on_wall                       gdextension.MethodForClass `hash:"36873697"`
-	is_on_wall_only                  gdextension.MethodForClass `hash:"36873697"`
-	get_floor_normal                 gdextension.MethodForClass `hash:"3360562783"`
-	get_wall_normal                  gdextension.MethodForClass `hash:"3360562783"`
-	get_last_motion                  gdextension.MethodForClass `hash:"3360562783"`
-	get_position_delta               gdextension.MethodForClass `hash:"3360562783"`
-	get_real_velocity                gdextension.MethodForClass `hash:"3360562783"`
-	get_floor_angle                  gdextension.MethodForClass `hash:"2906300789"`
-	get_platform_velocity            gdextension.MethodForClass `hash:"3360562783"`
-	get_platform_angular_velocity    gdextension.MethodForClass `hash:"3360562783"`
-	get_slide_collision_count        gdextension.MethodForClass `hash:"3905245786"`
-	get_slide_collision              gdextension.MethodForClass `hash:"107003663"`
-	get_last_slide_collision         gdextension.MethodForClass `hash:"186875014"`
+	move_and_slide                   gdunsafe.Method `hash:"2240911060"`
+	apply_floor_snap                 gdunsafe.Method `hash:"3218959716"`
+	set_velocity                     gdunsafe.Method `hash:"3460891852"`
+	get_velocity                     gdunsafe.Method `hash:"3360562783"`
+	set_safe_margin                  gdunsafe.Method `hash:"373806689"`
+	get_safe_margin                  gdunsafe.Method `hash:"1740695150"`
+	is_floor_stop_on_slope_enabled   gdunsafe.Method `hash:"36873697"`
+	set_floor_stop_on_slope_enabled  gdunsafe.Method `hash:"2586408642"`
+	set_floor_constant_speed_enabled gdunsafe.Method `hash:"2586408642"`
+	is_floor_constant_speed_enabled  gdunsafe.Method `hash:"36873697"`
+	set_floor_block_on_wall_enabled  gdunsafe.Method `hash:"2586408642"`
+	is_floor_block_on_wall_enabled   gdunsafe.Method `hash:"36873697"`
+	set_slide_on_ceiling_enabled     gdunsafe.Method `hash:"2586408642"`
+	is_slide_on_ceiling_enabled      gdunsafe.Method `hash:"36873697"`
+	set_platform_floor_layers        gdunsafe.Method `hash:"1286410249"`
+	get_platform_floor_layers        gdunsafe.Method `hash:"3905245786"`
+	set_platform_wall_layers         gdunsafe.Method `hash:"1286410249"`
+	get_platform_wall_layers         gdunsafe.Method `hash:"3905245786"`
+	get_max_slides                   gdunsafe.Method `hash:"3905245786"`
+	set_max_slides                   gdunsafe.Method `hash:"1286410249"`
+	get_floor_max_angle              gdunsafe.Method `hash:"1740695150"`
+	set_floor_max_angle              gdunsafe.Method `hash:"373806689"`
+	get_floor_snap_length            gdunsafe.Method `hash:"191475506"`
+	set_floor_snap_length            gdunsafe.Method `hash:"373806689"`
+	get_wall_min_slide_angle         gdunsafe.Method `hash:"1740695150"`
+	set_wall_min_slide_angle         gdunsafe.Method `hash:"373806689"`
+	get_up_direction                 gdunsafe.Method `hash:"3360562783"`
+	set_up_direction                 gdunsafe.Method `hash:"3460891852"`
+	set_motion_mode                  gdunsafe.Method `hash:"2690739026"`
+	get_motion_mode                  gdunsafe.Method `hash:"3529553604"`
+	set_platform_on_leave            gdunsafe.Method `hash:"1459986142"`
+	get_platform_on_leave            gdunsafe.Method `hash:"996491171"`
+	is_on_floor                      gdunsafe.Method `hash:"36873697"`
+	is_on_floor_only                 gdunsafe.Method `hash:"36873697"`
+	is_on_ceiling                    gdunsafe.Method `hash:"36873697"`
+	is_on_ceiling_only               gdunsafe.Method `hash:"36873697"`
+	is_on_wall                       gdunsafe.Method `hash:"36873697"`
+	is_on_wall_only                  gdunsafe.Method `hash:"36873697"`
+	get_floor_normal                 gdunsafe.Method `hash:"3360562783"`
+	get_wall_normal                  gdunsafe.Method `hash:"3360562783"`
+	get_last_motion                  gdunsafe.Method `hash:"3360562783"`
+	get_position_delta               gdunsafe.Method `hash:"3360562783"`
+	get_real_velocity                gdunsafe.Method `hash:"3360562783"`
+	get_floor_angle                  gdunsafe.Method `hash:"2906300789"`
+	get_platform_velocity            gdunsafe.Method `hash:"3360562783"`
+	get_platform_angular_velocity    gdunsafe.Method `hash:"3360562783"`
+	get_slide_collision_count        gdunsafe.Method `hash:"3905245786"`
+	get_slide_collision              gdunsafe.Method `hash:"107003663"`
+	get_last_slide_collision         gdunsafe.Method `hash:"186875014"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("CharacterBody3D")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("CharacterBody3D")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -413,14 +416,14 @@ type class [1]gdclass.CharacterBody3D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewCharacterBody3D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewCharacterBody3D(obj[0])
 		return true
 	}
@@ -436,15 +439,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetCharacterBody3D(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.CharacterBody3D{gdclass.NewCharacterBody3D(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.CharacterBody3D{gdclass.NewCharacterBody3D(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -688,263 +691,312 @@ func (self Instance) SetSafeMargin(value Float.X) Instance { //gd:CharacterBody3
 }
 
 func (self class) MoveAndSlide() bool { //gd:CharacterBody3D.move_and_slide
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.move_and_slide, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.move_and_slide, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ApplyFloorSnap() { //gd:CharacterBody3D.apply_floor_snap
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.apply_floor_snap, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.apply_floor_snap, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetVelocity(velocity Vector3.XYZ) { //gd:CharacterBody3D.set_velocity
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_velocity, 0|(gdextension.SizeVector3<<4), &struct{ velocity Vector3.XYZ }{velocity})
+	r_args := struct{ velocity Vector3.XYZ }{velocity}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVelocity() Vector3.XYZ { //gd:CharacterBody3D.get_velocity
-	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_velocity, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_velocity, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSafeMargin(margin float64) { //gd:CharacterBody3D.set_safe_margin
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_safe_margin, 0|(gdextension.SizeFloat<<4), &struct{ margin float64 }{margin})
+	r_args := struct{ margin float64 }{margin}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_safe_margin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSafeMargin() float64 { //gd:CharacterBody3D.get_safe_margin
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_safe_margin, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_safe_margin, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsFloorStopOnSlopeEnabled() bool { //gd:CharacterBody3D.is_floor_stop_on_slope_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_floor_stop_on_slope_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_floor_stop_on_slope_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFloorStopOnSlopeEnabled(enabled bool) { //gd:CharacterBody3D.set_floor_stop_on_slope_enabled
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_floor_stop_on_slope_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_floor_stop_on_slope_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetFloorConstantSpeedEnabled(enabled bool) { //gd:CharacterBody3D.set_floor_constant_speed_enabled
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_floor_constant_speed_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_floor_constant_speed_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFloorConstantSpeedEnabled() bool { //gd:CharacterBody3D.is_floor_constant_speed_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_floor_constant_speed_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_floor_constant_speed_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFloorBlockOnWallEnabled(enabled bool) { //gd:CharacterBody3D.set_floor_block_on_wall_enabled
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_floor_block_on_wall_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_floor_block_on_wall_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFloorBlockOnWallEnabled() bool { //gd:CharacterBody3D.is_floor_block_on_wall_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_floor_block_on_wall_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_floor_block_on_wall_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSlideOnCeilingEnabled(enabled bool) { //gd:CharacterBody3D.set_slide_on_ceiling_enabled
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_slide_on_ceiling_enabled, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_slide_on_ceiling_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSlideOnCeilingEnabled() bool { //gd:CharacterBody3D.is_slide_on_ceiling_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_slide_on_ceiling_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_slide_on_ceiling_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPlatformFloorLayers(exclude_layer int64) { //gd:CharacterBody3D.set_platform_floor_layers
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_platform_floor_layers, 0|(gdextension.SizeInt<<4), &struct{ exclude_layer int64 }{exclude_layer})
+	r_args := struct{ exclude_layer int64 }{exclude_layer}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_platform_floor_layers, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPlatformFloorLayers() int64 { //gd:CharacterBody3D.get_platform_floor_layers
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_platform_floor_layers, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_platform_floor_layers, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPlatformWallLayers(exclude_layer int64) { //gd:CharacterBody3D.set_platform_wall_layers
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_platform_wall_layers, 0|(gdextension.SizeInt<<4), &struct{ exclude_layer int64 }{exclude_layer})
+	r_args := struct{ exclude_layer int64 }{exclude_layer}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_platform_wall_layers, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPlatformWallLayers() int64 { //gd:CharacterBody3D.get_platform_wall_layers
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_platform_wall_layers, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_platform_wall_layers, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetMaxSlides() int64 { //gd:CharacterBody3D.get_max_slides
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_max_slides, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_max_slides, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMaxSlides(max_slides int64) { //gd:CharacterBody3D.set_max_slides
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_max_slides, 0|(gdextension.SizeInt<<4), &struct{ max_slides int64 }{max_slides})
+	r_args := struct{ max_slides int64 }{max_slides}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_slides, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFloorMaxAngle() float64 { //gd:CharacterBody3D.get_floor_max_angle
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_floor_max_angle, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_floor_max_angle, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFloorMaxAngle(radians float64) { //gd:CharacterBody3D.set_floor_max_angle
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_floor_max_angle, 0|(gdextension.SizeFloat<<4), &struct{ radians float64 }{radians})
+	r_args := struct{ radians float64 }{radians}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_floor_max_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFloorSnapLength() float64 { //gd:CharacterBody3D.get_floor_snap_length
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_floor_snap_length, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_floor_snap_length, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFloorSnapLength(floor_snap_length float64) { //gd:CharacterBody3D.set_floor_snap_length
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_floor_snap_length, 0|(gdextension.SizeFloat<<4), &struct{ floor_snap_length float64 }{floor_snap_length})
+	r_args := struct{ floor_snap_length float64 }{floor_snap_length}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_floor_snap_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetWallMinSlideAngle() float64 { //gd:CharacterBody3D.get_wall_min_slide_angle
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_wall_min_slide_angle, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_wall_min_slide_angle, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetWallMinSlideAngle(radians float64) { //gd:CharacterBody3D.set_wall_min_slide_angle
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_wall_min_slide_angle, 0|(gdextension.SizeFloat<<4), &struct{ radians float64 }{radians})
+	r_args := struct{ radians float64 }{radians}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_wall_min_slide_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUpDirection() Vector3.XYZ { //gd:CharacterBody3D.get_up_direction
-	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_up_direction, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_up_direction, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUpDirection(up_direction Vector3.XYZ) { //gd:CharacterBody3D.set_up_direction
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_up_direction, 0|(gdextension.SizeVector3<<4), &struct{ up_direction Vector3.XYZ }{up_direction})
+	r_args := struct{ up_direction Vector3.XYZ }{up_direction}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_up_direction, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetMotionMode(mode MotionMode) { //gd:CharacterBody3D.set_motion_mode
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_motion_mode, 0|(gdextension.SizeInt<<4), &struct{ mode MotionMode }{mode})
+	r_args := struct{ mode MotionMode }{mode}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_motion_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMotionMode() MotionMode { //gd:CharacterBody3D.get_motion_mode
-	var r_ret = jumponly.Call[MotionMode](gd.ObjectChecked(self.AsObject()), methods.get_motion_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[MotionMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_motion_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPlatformOnLeave(on_leave_apply_velocity PlatformOnLeave) { //gd:CharacterBody3D.set_platform_on_leave
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_platform_on_leave, 0|(gdextension.SizeInt<<4), &struct{ on_leave_apply_velocity PlatformOnLeave }{on_leave_apply_velocity})
+	r_args := struct{ on_leave_apply_velocity PlatformOnLeave }{on_leave_apply_velocity}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_platform_on_leave, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPlatformOnLeave() PlatformOnLeave { //gd:CharacterBody3D.get_platform_on_leave
-	var r_ret = jumponly.Call[PlatformOnLeave](gd.ObjectChecked(self.AsObject()), methods.get_platform_on_leave, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[PlatformOnLeave](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_platform_on_leave, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsOnFloor() bool { //gd:CharacterBody3D.is_on_floor
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_on_floor, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_on_floor, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsOnFloorOnly() bool { //gd:CharacterBody3D.is_on_floor_only
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_on_floor_only, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_on_floor_only, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsOnCeiling() bool { //gd:CharacterBody3D.is_on_ceiling
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_on_ceiling, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_on_ceiling, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsOnCeilingOnly() bool { //gd:CharacterBody3D.is_on_ceiling_only
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_on_ceiling_only, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_on_ceiling_only, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsOnWall() bool { //gd:CharacterBody3D.is_on_wall
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_on_wall, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_on_wall, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsOnWallOnly() bool { //gd:CharacterBody3D.is_on_wall_only
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_on_wall_only, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_on_wall_only, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetFloorNormal() Vector3.XYZ { //gd:CharacterBody3D.get_floor_normal
-	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_floor_normal, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_floor_normal, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetWallNormal() Vector3.XYZ { //gd:CharacterBody3D.get_wall_normal
-	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_wall_normal, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_wall_normal, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetLastMotion() Vector3.XYZ { //gd:CharacterBody3D.get_last_motion
-	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_last_motion, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_last_motion, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPositionDelta() Vector3.XYZ { //gd:CharacterBody3D.get_position_delta
-	var r_ret = noescape.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_position_delta, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3.XYZ](methods.get_position_delta, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetRealVelocity() Vector3.XYZ { //gd:CharacterBody3D.get_real_velocity
-	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_real_velocity, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_real_velocity, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetFloorAngle(up_direction Vector3.XYZ) float64 { //gd:CharacterBody3D.get_floor_angle
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_floor_angle, gdextension.SizeFloat|(gdextension.SizeVector3<<4), &struct{ up_direction Vector3.XYZ }{up_direction})
+	r_args := struct{ up_direction Vector3.XYZ }{up_direction}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_floor_angle, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPlatformVelocity() Vector3.XYZ { //gd:CharacterBody3D.get_platform_velocity
-	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_platform_velocity, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_platform_velocity, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPlatformAngularVelocity() Vector3.XYZ { //gd:CharacterBody3D.get_platform_angular_velocity
-	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_platform_angular_velocity, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_platform_angular_velocity, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSlideCollisionCount() int64 { //gd:CharacterBody3D.get_slide_collision_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_slide_collision_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_slide_collision_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetSlideCollision(slide_idx int64) [1]gdclass.KinematicCollision3D { //gd:CharacterBody3D.get_slide_collision
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_slide_collision, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ slide_idx int64 }{slide_idx})
+	r_args := struct{ slide_idx int64 }{slide_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_slide_collision, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.KinematicCollision3D{gdclass.NewKinematicCollision3D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GetLastSlideCollision() [1]gdclass.KinematicCollision3D { //gd:CharacterBody3D.get_last_slide_collision
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_last_slide_collision, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_last_slide_collision, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.KinematicCollision3D{gdclass.NewKinematicCollision3D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

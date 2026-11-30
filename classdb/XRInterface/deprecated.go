@@ -5,8 +5,8 @@
 package XRInterface
 
 import "runtime"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 
 /*
@@ -59,7 +59,8 @@ func (self Instance) StopPassthrough() { //gd:XRInterface.stop_passthrough
 //
 // [GetSupportedEnvironmentBlendModes]: https://pkg.go.dev/graphics.gd/classdb/XRInterface#Instance.GetSupportedEnvironmentBlendModes
 func (self class) IsPassthroughSupported() bool { //gd:XRInterface.is_passthrough_supported
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_passthrough_supported, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_passthrough_supported, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -69,7 +70,8 @@ func (self class) IsPassthroughSupported() bool { //gd:XRInterface.is_passthroug
 //
 // [EnvironmentBlendMode]: https://pkg.go.dev/graphics.gd/classdb/XRInterface#Instance.EnvironmentBlendMode
 func (self class) IsPassthroughEnabled() bool { //gd:XRInterface.is_passthrough_enabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_passthrough_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_passthrough_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -79,7 +81,8 @@ func (self class) IsPassthroughEnabled() bool { //gd:XRInterface.is_passthrough_
 //
 // [EnvironmentBlendMode]: https://pkg.go.dev/graphics.gd/classdb/XRInterface#Instance.EnvironmentBlendMode
 func (self class) StartPassthrough() bool { //gd:XRInterface.start_passthrough
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.start_passthrough, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.start_passthrough, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -89,6 +92,7 @@ func (self class) StartPassthrough() bool { //gd:XRInterface.start_passthrough
 //
 // [EnvironmentBlendMode]: https://pkg.go.dev/graphics.gd/classdb/XRInterface#Instance.EnvironmentBlendMode
 func (self class) StopPassthrough() { //gd:XRInterface.stop_passthrough
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.stop_passthrough, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.stop_passthrough, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }

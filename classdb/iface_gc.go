@@ -8,7 +8,6 @@ import (
 	"unsafe"
 
 	"graphics.gd/internal/gdclass"
-	"graphics.gd/internal/gdextension"
 )
 
 // ifaceWords mirrors the gc compiler's layout of a non-empty interface value:
@@ -48,10 +47,10 @@ func (instance *instanceImplementation) cacheInterface(iface gdclass.Pointer) {
 // lookup. The pin is released when the engine frees the instance
 // (instanceTable.Del) or when Go takes sole ownership of the object
 // (ExtensionInstanceGoOnly), whichever comes first.
-func instanceID(instance *instanceImplementation, data reflect.Value) gdextension.ExtensionInstanceID {
+func instanceID(instance *instanceImplementation, data reflect.Value) uintptr {
 	ptr := data.UnsafePointer()
 	instance.pinner.Pin(ptr)
-	return gdextension.ExtensionInstanceID(uintptr(ptr))
+	return uintptr(uintptr(ptr))
 }
 
 // repinInstance re-establishes the dispatch-word pin when ownership of an
@@ -79,7 +78,7 @@ func classTab(classType reflect.Type) unsafe.Pointer {
 // from the class's static itab and the instance word (the address of the
 // user's struct — see instanceID). This is the hot path: no handle table,
 // no weak-pointer resolution, no reflection — two register-sourced words.
-func fastInterface(tab unsafe.Pointer, id gdextension.ExtensionInstanceID) (gdclass.Pointer, bool) {
+func fastInterface(tab unsafe.Pointer, id uintptr) (gdclass.Pointer, bool) {
 	if tab == nil || id == 0 {
 		return nil, false
 	}

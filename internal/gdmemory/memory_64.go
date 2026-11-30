@@ -5,34 +5,30 @@ package gdmemory
 import (
 	"unsafe"
 
-	"graphics.gd/internal/gdextension"
+	gdunsafe "graphics.gd"
 )
 
-func Get[T gdextension.AnyVariant](frame gdextension.Pointer) T {
+func Get[T gdunsafe.Addressable](frame gdunsafe.Pointer) T {
 	ptr := *(*unsafe.Pointer)(unsafe.Pointer(&frame))
 	return *(*T)(ptr)
 }
 
-func Set[T gdextension.AnyVariant](frame gdextension.Pointer, value T) {
+func Set[T gdunsafe.Addressable](frame gdunsafe.Pointer, value T) {
 	ptr := *(*unsafe.Pointer)(unsafe.Pointer(&frame))
 	*(*T)(ptr) = value
 }
 
-func IntoSlice[T gdextension.Packable](ptr gdextension.Pointer, len int) []T {
+func IntoSlice[T gdunsafe.Packable](ptr gdunsafe.Pointer, len int) []T {
 	var slice = make([]T, len)
 	copy(slice, unsafe.Slice(*(**T)(unsafe.Pointer(&ptr)), len))
 	return slice
 }
 
-func LoadSlice[T gdextension.Packable](ptr gdextension.Pointer, slice []T) {
+func LoadSlice[T gdunsafe.Packable](ptr gdunsafe.Pointer, slice []T) {
 	if len(slice) == 0 {
 		return
 	}
 	copy(unsafe.Slice(*(**T)(unsafe.Pointer(&ptr)), len(slice)), slice)
-}
-
-func IndexVariants(ptr gdextension.Accepts[gdextension.Variant], len, idx int) gdextension.Variant {
-	return *(unsafe.Slice((**gdextension.Variant)(ptr), len)[idx])
 }
 
 // UnsafePointer returns the underlying [unsafe.Pointer] for
@@ -42,6 +38,6 @@ func (ptr *Pointer[T]) UnsafePointer() (unsafe.Pointer, bool) {
 }
 
 //go:nosplit
-func ptrconv(ptr gdextension.Pointer) unsafe.Pointer {
+func ptrconv(ptr gdunsafe.Pointer) unsafe.Pointer {
 	return *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 }

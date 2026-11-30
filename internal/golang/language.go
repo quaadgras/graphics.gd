@@ -1,11 +1,11 @@
 package golang
 
 import (
+	gdunsafe "graphics.gd"
 	"graphics.gd/classdb"
 	"graphics.gd/classdb/Script"
 	"graphics.gd/classdb/ScriptLanguage"
 	"graphics.gd/classdb/ScriptLanguageExtension"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/variant/Object"
 )
 
@@ -144,7 +144,7 @@ func (lang *Language) DebugGetStackLevelMembers(level, max_subitems, max_depth i
 	return ScriptLanguageExtension.StackLevelMembers{}
 }
 
-func (lang *Language) DebugGetStackLevelInstance(level int) gdextension.Pointer {
+func (lang *Language) DebugGetStackLevelInstance(level int) gdunsafe.Pointer {
 	return 0
 }
 

@@ -51,9 +51,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -95,7 +96,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -105,7 +108,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -138,57 +141,57 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.NavigationPolygon
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_vertices                    gdextension.MethodForClass `hash:"1509147220"`
-	get_vertices                    gdextension.MethodForClass `hash:"2961356807"`
-	add_polygon                     gdextension.MethodForClass `hash:"3614634198"`
-	get_polygon_count               gdextension.MethodForClass `hash:"3905245786"`
-	get_polygon                     gdextension.MethodForClass `hash:"3668444399"`
-	clear_polygons                  gdextension.MethodForClass `hash:"3218959716"`
-	get_navigation_mesh             gdextension.MethodForClass `hash:"330232164"`
-	add_outline                     gdextension.MethodForClass `hash:"1509147220"`
-	add_outline_at_index            gdextension.MethodForClass `hash:"1569738947"`
-	get_outline_count               gdextension.MethodForClass `hash:"3905245786"`
-	set_outline                     gdextension.MethodForClass `hash:"1201971903"`
-	get_outline                     gdextension.MethodForClass `hash:"3946907486"`
-	remove_outline                  gdextension.MethodForClass `hash:"1286410249"`
-	clear_outlines                  gdextension.MethodForClass `hash:"3218959716"`
-	make_polygons_from_outlines     gdextension.MethodForClass `hash:"3218959716"`
-	set_cell_size                   gdextension.MethodForClass `hash:"373806689"`
-	get_cell_size                   gdextension.MethodForClass `hash:"1740695150"`
-	set_border_size                 gdextension.MethodForClass `hash:"373806689"`
-	get_border_size                 gdextension.MethodForClass `hash:"1740695150"`
-	set_sample_partition_type       gdextension.MethodForClass `hash:"2441478482"`
-	get_sample_partition_type       gdextension.MethodForClass `hash:"3887422851"`
-	set_parsed_geometry_type        gdextension.MethodForClass `hash:"2507971764"`
-	get_parsed_geometry_type        gdextension.MethodForClass `hash:"1073219508"`
-	set_parsed_collision_mask       gdextension.MethodForClass `hash:"1286410249"`
-	get_parsed_collision_mask       gdextension.MethodForClass `hash:"3905245786"`
-	set_parsed_collision_mask_value gdextension.MethodForClass `hash:"300928843"`
-	get_parsed_collision_mask_value gdextension.MethodForClass `hash:"1116898809"`
-	set_source_geometry_mode        gdextension.MethodForClass `hash:"4002316705"`
-	get_source_geometry_mode        gdextension.MethodForClass `hash:"459686762"`
-	set_source_geometry_group_name  gdextension.MethodForClass `hash:"3304788590"`
-	get_source_geometry_group_name  gdextension.MethodForClass `hash:"2002593661"`
-	set_agent_radius                gdextension.MethodForClass `hash:"373806689"`
-	get_agent_radius                gdextension.MethodForClass `hash:"1740695150"`
-	set_baking_rect                 gdextension.MethodForClass `hash:"2046264180"`
-	get_baking_rect                 gdextension.MethodForClass `hash:"1639390495"`
-	set_baking_rect_offset          gdextension.MethodForClass `hash:"743155724"`
-	get_baking_rect_offset          gdextension.MethodForClass `hash:"3341600327"`
-	clear                           gdextension.MethodForClass `hash:"3218959716"`
+	set_vertices                    gdunsafe.Method `hash:"1509147220"`
+	get_vertices                    gdunsafe.Method `hash:"2961356807"`
+	add_polygon                     gdunsafe.Method `hash:"3614634198"`
+	get_polygon_count               gdunsafe.Method `hash:"3905245786"`
+	get_polygon                     gdunsafe.Method `hash:"3668444399"`
+	clear_polygons                  gdunsafe.Method `hash:"3218959716"`
+	get_navigation_mesh             gdunsafe.Method `hash:"330232164"`
+	add_outline                     gdunsafe.Method `hash:"1509147220"`
+	add_outline_at_index            gdunsafe.Method `hash:"1569738947"`
+	get_outline_count               gdunsafe.Method `hash:"3905245786"`
+	set_outline                     gdunsafe.Method `hash:"1201971903"`
+	get_outline                     gdunsafe.Method `hash:"3946907486"`
+	remove_outline                  gdunsafe.Method `hash:"1286410249"`
+	clear_outlines                  gdunsafe.Method `hash:"3218959716"`
+	make_polygons_from_outlines     gdunsafe.Method `hash:"3218959716"`
+	set_cell_size                   gdunsafe.Method `hash:"373806689"`
+	get_cell_size                   gdunsafe.Method `hash:"1740695150"`
+	set_border_size                 gdunsafe.Method `hash:"373806689"`
+	get_border_size                 gdunsafe.Method `hash:"1740695150"`
+	set_sample_partition_type       gdunsafe.Method `hash:"2441478482"`
+	get_sample_partition_type       gdunsafe.Method `hash:"3887422851"`
+	set_parsed_geometry_type        gdunsafe.Method `hash:"2507971764"`
+	get_parsed_geometry_type        gdunsafe.Method `hash:"1073219508"`
+	set_parsed_collision_mask       gdunsafe.Method `hash:"1286410249"`
+	get_parsed_collision_mask       gdunsafe.Method `hash:"3905245786"`
+	set_parsed_collision_mask_value gdunsafe.Method `hash:"300928843"`
+	get_parsed_collision_mask_value gdunsafe.Method `hash:"1116898809"`
+	set_source_geometry_mode        gdunsafe.Method `hash:"4002316705"`
+	get_source_geometry_mode        gdunsafe.Method `hash:"459686762"`
+	set_source_geometry_group_name  gdunsafe.Method `hash:"3304788590"`
+	get_source_geometry_group_name  gdunsafe.Method `hash:"2002593661"`
+	set_agent_radius                gdunsafe.Method `hash:"373806689"`
+	get_agent_radius                gdunsafe.Method `hash:"1740695150"`
+	set_baking_rect                 gdunsafe.Method `hash:"2046264180"`
+	get_baking_rect                 gdunsafe.Method `hash:"1639390495"`
+	set_baking_rect_offset          gdunsafe.Method `hash:"743155724"`
+	get_baking_rect_offset          gdunsafe.Method `hash:"3341600327"`
+	clear                           gdunsafe.Method `hash:"3218959716"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("NavigationPolygon")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("NavigationPolygon")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -337,14 +340,14 @@ type class [1]gdclass.NavigationPolygon
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewNavigationPolygon(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewNavigationPolygon(obj[0])
 		return true
 	}
@@ -360,15 +363,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetNavigationPolygon(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.NavigationPolygon{gdclass.NewNavigationPolygon(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.NavigationPolygon{gdclass.NewNavigationPolygon(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -535,206 +538,241 @@ func (self Instance) SetBakingRectOffset(value Vector2.XY) Instance { //gd:Navig
 }
 
 func (self class) SetVertices(vertices Packed.Array[Vector2.XY]) { //gd:NavigationPolygon.set_vertices
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_vertices, 0|(gdextension.SizePackedArray<<4), &struct {
-		vertices gdextension.PackedArray[Vector2.XY]
-	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](vertices))})
+	r_args := struct {
+		vertices gdunsafe.PackedArray[Vector2.XY]
+	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](vertices))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertices, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(vertices)
 }
 func (self class) GetVertices() Packed.Array[Vector2.XY] { //gd:NavigationPolygon.get_vertices
-	var r_ret = jumponly.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_vertices, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[Vector2.XY]](methods.get_vertices, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
 	return ret
 }
 func (self class) AddPolygon(polygon Packed.Array[int32]) { //gd:NavigationPolygon.add_polygon
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_polygon, 0|(gdextension.SizePackedArray<<4), &struct {
-		polygon gdextension.PackedArray[int32]
-	}{pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](polygon))})
+	r_args := struct{ polygon gdunsafe.PackedArray[int32] }{pointers.Get(gd.InternalPacked[gd.PackedInt32Array, int32](polygon))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_polygon, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(polygon)
 }
 func (self class) GetPolygonCount() int64 { //gd:NavigationPolygon.get_polygon_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_polygon_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_polygon_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPolygon(idx int64) Packed.Array[int32] { //gd:NavigationPolygon.get_polygon
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_polygon, gdextension.SizePackedArray|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[int32]](methods.get_polygon, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) ClearPolygons() { //gd:NavigationPolygon.clear_polygons
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_polygons, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_polygons, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNavigationMesh() [1]gdclass.NavigationMesh { //gd:NavigationPolygon.get_navigation_mesh
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_navigation_mesh, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_navigation_mesh, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.NavigationMesh{gdclass.NewNavigationMesh(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) AddOutline(outline Packed.Array[Vector2.XY]) { //gd:NavigationPolygon.add_outline
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_outline, 0|(gdextension.SizePackedArray<<4), &struct {
-		outline gdextension.PackedArray[Vector2.XY]
-	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](outline))})
+	r_args := struct {
+		outline gdunsafe.PackedArray[Vector2.XY]
+	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](outline))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_outline, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(outline)
 }
 func (self class) AddOutlineAtIndex(outline Packed.Array[Vector2.XY], index int64) { //gd:NavigationPolygon.add_outline_at_index
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_outline_at_index, 0|(gdextension.SizePackedArray<<4)|(gdextension.SizeInt<<8), &struct {
-		outline gdextension.PackedArray[Vector2.XY]
+	r_args := struct {
+		outline gdunsafe.PackedArray[Vector2.XY]
 		index   int64
-	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](outline)), index})
+	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](outline)), index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_outline_at_index, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(outline)
 }
 func (self class) GetOutlineCount() int64 { //gd:NavigationPolygon.get_outline_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_outline_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_outline_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOutline(idx int64, outline Packed.Array[Vector2.XY]) { //gd:NavigationPolygon.set_outline
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_outline, 0|(gdextension.SizeInt<<4)|(gdextension.SizePackedArray<<8), &struct {
+	r_args := struct {
 		idx     int64
-		outline gdextension.PackedArray[Vector2.XY]
-	}{idx, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](outline))})
+		outline gdunsafe.PackedArray[Vector2.XY]
+	}{idx, pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](outline))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_outline, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(outline)
 }
 func (self class) GetOutline(idx int64) Packed.Array[Vector2.XY] { //gd:NavigationPolygon.get_outline
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_outline, gdextension.SizePackedArray|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[Vector2.XY]](methods.get_outline, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
 	return ret
 }
 func (self class) RemoveOutline(idx int64) { //gd:NavigationPolygon.remove_outline
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_outline, 0|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_outline, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ClearOutlines() { //gd:NavigationPolygon.clear_outlines
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_outlines, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_outlines, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetCellSize(cell_size float64) { //gd:NavigationPolygon.set_cell_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_cell_size, 0|(gdextension.SizeFloat<<4), &struct{ cell_size float64 }{cell_size})
+	r_args := struct{ cell_size float64 }{cell_size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cell_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCellSize() float64 { //gd:NavigationPolygon.get_cell_size
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_cell_size, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_cell_size, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBorderSize(border_size float64) { //gd:NavigationPolygon.set_border_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_border_size, 0|(gdextension.SizeFloat<<4), &struct{ border_size float64 }{border_size})
+	r_args := struct{ border_size float64 }{border_size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_border_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBorderSize() float64 { //gd:NavigationPolygon.get_border_size
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_border_size, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_border_size, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSamplePartitionType(sample_partition_type SamplePartitionType) { //gd:NavigationPolygon.set_sample_partition_type
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_sample_partition_type, 0|(gdextension.SizeInt<<4), &struct{ sample_partition_type SamplePartitionType }{sample_partition_type})
+	r_args := struct{ sample_partition_type SamplePartitionType }{sample_partition_type}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sample_partition_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSamplePartitionType() SamplePartitionType { //gd:NavigationPolygon.get_sample_partition_type
-	var r_ret = jumponly.Call[SamplePartitionType](gd.ObjectChecked(self.AsObject()), methods.get_sample_partition_type, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[SamplePartitionType](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_sample_partition_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetParsedGeometryType(geometry_type ParsedGeometryType) { //gd:NavigationPolygon.set_parsed_geometry_type
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_parsed_geometry_type, 0|(gdextension.SizeInt<<4), &struct{ geometry_type ParsedGeometryType }{geometry_type})
+	r_args := struct{ geometry_type ParsedGeometryType }{geometry_type}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_parsed_geometry_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetParsedGeometryType() ParsedGeometryType { //gd:NavigationPolygon.get_parsed_geometry_type
-	var r_ret = jumponly.Call[ParsedGeometryType](gd.ObjectChecked(self.AsObject()), methods.get_parsed_geometry_type, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[ParsedGeometryType](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_parsed_geometry_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetParsedCollisionMask(mask int64) { //gd:NavigationPolygon.set_parsed_collision_mask
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_parsed_collision_mask, 0|(gdextension.SizeInt<<4), &struct{ mask int64 }{mask})
+	r_args := struct{ mask int64 }{mask}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_parsed_collision_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetParsedCollisionMask() int64 { //gd:NavigationPolygon.get_parsed_collision_mask
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_parsed_collision_mask, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_parsed_collision_mask, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetParsedCollisionMaskValue(layer_number int64, value bool) { //gd:NavigationPolygon.set_parsed_collision_mask_value
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_parsed_collision_mask_value, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		layer_number int64
 		value        bool
-	}{layer_number, value})
+	}{layer_number, value}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_parsed_collision_mask_value, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetParsedCollisionMaskValue(layer_number int64) bool { //gd:NavigationPolygon.get_parsed_collision_mask_value
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_parsed_collision_mask_value, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ layer_number int64 }{layer_number})
+	r_args := struct{ layer_number int64 }{layer_number}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_parsed_collision_mask_value, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSourceGeometryMode(geometry_mode SourceGeometryMode) { //gd:NavigationPolygon.set_source_geometry_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_source_geometry_mode, 0|(gdextension.SizeInt<<4), &struct{ geometry_mode SourceGeometryMode }{geometry_mode})
+	r_args := struct{ geometry_mode SourceGeometryMode }{geometry_mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_source_geometry_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSourceGeometryMode() SourceGeometryMode { //gd:NavigationPolygon.get_source_geometry_mode
-	var r_ret = jumponly.Call[SourceGeometryMode](gd.ObjectChecked(self.AsObject()), methods.get_source_geometry_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[SourceGeometryMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_source_geometry_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSourceGeometryGroupName(group_name String.Name) { //gd:NavigationPolygon.set_source_geometry_group_name
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_source_geometry_group_name, 0|(gdextension.SizeStringName<<4), &struct{ group_name gdextension.StringName }{pointers.Get(gd.InternalStringName(group_name))})
+	r_args := struct{ group_name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(group_name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_source_geometry_group_name, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(group_name)
 }
 func (self class) GetSourceGeometryGroupName() String.Name { //gd:NavigationPolygon.get_source_geometry_group_name
-	var r_ret = noescape.Call[gdextension.StringName](gd.ObjectChecked(self.AsObject()), methods.get_source_geometry_group_name, gdextension.SizeStringName, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.StringName](methods.get_source_geometry_group_name, gdunsafe.Shape(gdunsafe.ShapeStringName), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) SetAgentRadius(agent_radius float64) { //gd:NavigationPolygon.set_agent_radius
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_agent_radius, 0|(gdextension.SizeFloat<<4), &struct{ agent_radius float64 }{agent_radius})
+	r_args := struct{ agent_radius float64 }{agent_radius}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_agent_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAgentRadius() float64 { //gd:NavigationPolygon.get_agent_radius
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_agent_radius, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_agent_radius, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBakingRect(rect Rect2.PositionSize) { //gd:NavigationPolygon.set_baking_rect
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_baking_rect, 0|(gdextension.SizeRect2<<4), &struct{ rect Rect2.PositionSize }{rect})
+	r_args := struct{ rect Rect2.PositionSize }{rect}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_baking_rect, gdunsafe.Shape(0|(gdunsafe.ShapeRect2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBakingRect() Rect2.PositionSize { //gd:NavigationPolygon.get_baking_rect
-	var r_ret = jumponly.Call[Rect2.PositionSize](gd.ObjectChecked(self.AsObject()), methods.get_baking_rect, gdextension.SizeRect2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Rect2.PositionSize](gd.ObjectChecked(self.AsObject()), methods.get_baking_rect, gdunsafe.Shape(gdunsafe.ShapeRect2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBakingRectOffset(rect_offset Vector2.XY) { //gd:NavigationPolygon.set_baking_rect_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_baking_rect_offset, 0|(gdextension.SizeVector2<<4), &struct{ rect_offset Vector2.XY }{rect_offset})
+	r_args := struct{ rect_offset Vector2.XY }{rect_offset}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_baking_rect_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBakingRectOffset() Vector2.XY { //gd:NavigationPolygon.get_baking_rect_offset
-	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_baking_rect_offset, gdextension.SizeVector2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_baking_rect_offset, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Clear() { //gd:NavigationPolygon.clear
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsNavigationPolygon() Advanced         { return Advanced(o) }

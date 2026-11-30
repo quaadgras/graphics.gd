@@ -17,9 +17,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -62,7 +63,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -72,7 +75,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -105,44 +108,44 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.GLTFDocument
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_image_format                   gdextension.MethodForClass `hash:"83702148"`
-	get_image_format                   gdextension.MethodForClass `hash:"201670096"`
-	set_lossy_quality                  gdextension.MethodForClass `hash:"373806689"`
-	get_lossy_quality                  gdextension.MethodForClass `hash:"1740695150"`
-	set_fallback_image_format          gdextension.MethodForClass `hash:"83702148"`
-	get_fallback_image_format          gdextension.MethodForClass `hash:"201670096"`
-	set_fallback_image_quality         gdextension.MethodForClass `hash:"373806689"`
-	get_fallback_image_quality         gdextension.MethodForClass `hash:"1740695150"`
-	set_root_node_mode                 gdextension.MethodForClass `hash:"463633402"`
-	get_root_node_mode                 gdextension.MethodForClass `hash:"948057992"`
-	set_texture_map_mode               gdextension.MethodForClass `hash:"3144426102"`
-	get_texture_map_mode               gdextension.MethodForClass `hash:"2113256994"`
-	set_visibility_mode                gdextension.MethodForClass `hash:"2803579218"`
-	get_visibility_mode                gdextension.MethodForClass `hash:"3885445962"`
-	append_from_file                   gdextension.MethodForClass `hash:"866380864"`
-	append_from_buffer                 gdextension.MethodForClass `hash:"1616081266"`
-	append_from_scene                  gdextension.MethodForClass `hash:"1622574258"`
-	generate_scene                     gdextension.MethodForClass `hash:"596118388"`
-	generate_buffer                    gdextension.MethodForClass `hash:"741783455"`
-	write_to_filesystem                gdextension.MethodForClass `hash:"1784551478"`
-	import_object_model_property       gdextension.MethodForClass `hash:"1206708632"`
-	export_object_model_property       gdextension.MethodForClass `hash:"314209806"`
-	register_gltf_document_extension   gdextension.MethodForClass `hash:"3752678331"`
-	unregister_gltf_document_extension gdextension.MethodForClass `hash:"2684415758"`
-	get_supported_gltf_extensions      gdextension.MethodForClass `hash:"2981934095"`
+	set_image_format                   gdunsafe.Method `hash:"83702148"`
+	get_image_format                   gdunsafe.Method `hash:"201670096"`
+	set_lossy_quality                  gdunsafe.Method `hash:"373806689"`
+	get_lossy_quality                  gdunsafe.Method `hash:"1740695150"`
+	set_fallback_image_format          gdunsafe.Method `hash:"83702148"`
+	get_fallback_image_format          gdunsafe.Method `hash:"201670096"`
+	set_fallback_image_quality         gdunsafe.Method `hash:"373806689"`
+	get_fallback_image_quality         gdunsafe.Method `hash:"1740695150"`
+	set_root_node_mode                 gdunsafe.Method `hash:"463633402"`
+	get_root_node_mode                 gdunsafe.Method `hash:"948057992"`
+	set_texture_map_mode               gdunsafe.Method `hash:"3144426102"`
+	get_texture_map_mode               gdunsafe.Method `hash:"2113256994"`
+	set_visibility_mode                gdunsafe.Method `hash:"2803579218"`
+	get_visibility_mode                gdunsafe.Method `hash:"3885445962"`
+	append_from_file                   gdunsafe.Method `hash:"866380864"`
+	append_from_buffer                 gdunsafe.Method `hash:"1616081266"`
+	append_from_scene                  gdunsafe.Method `hash:"1622574258"`
+	generate_scene                     gdunsafe.Method `hash:"596118388"`
+	generate_buffer                    gdunsafe.Method `hash:"741783455"`
+	write_to_filesystem                gdunsafe.Method `hash:"1784551478"`
+	import_object_model_property       gdunsafe.Method `hash:"1206708632"`
+	export_object_model_property       gdunsafe.Method `hash:"314209806"`
+	register_gltf_document_extension   gdunsafe.Method `hash:"3752678331"`
+	unregister_gltf_document_extension gdunsafe.Method `hash:"2684415758"`
+	get_supported_gltf_extensions      gdunsafe.Method `hash:"2981934095"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("GLTFDocument")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("GLTFDocument")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -334,14 +337,14 @@ type class [1]gdclass.GLTFDocument
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewGLTFDocument(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewGLTFDocument(obj[0])
 		return true
 	}
@@ -357,15 +360,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetGLTFDocument(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.GLTFDocument{gdclass.NewGLTFDocument(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.GLTFDocument{gdclass.NewGLTFDocument(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -477,84 +480,99 @@ func (self Instance) SetVisibilityMode(value VisibilityMode) Instance { //gd:GLT
 }
 
 func (self class) SetImageFormat(image_format String.Readable) { //gd:GLTFDocument.set_image_format
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_image_format, 0|(gdextension.SizeString<<4), &struct{ image_format gdextension.String }{pointers.Get(gd.InternalString(image_format))})
+	r_args := struct{ image_format gdunsafe.String }{pointers.Get(gd.InternalString(image_format))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_image_format, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(image_format)
 }
 func (self class) GetImageFormat() String.Readable { //gd:GLTFDocument.get_image_format
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_image_format, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_image_format, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetLossyQuality(lossy_quality float64) { //gd:GLTFDocument.set_lossy_quality
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_lossy_quality, 0|(gdextension.SizeFloat<<4), &struct{ lossy_quality float64 }{lossy_quality})
+	r_args := struct{ lossy_quality float64 }{lossy_quality}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_lossy_quality, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLossyQuality() float64 { //gd:GLTFDocument.get_lossy_quality
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_lossy_quality, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_lossy_quality, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFallbackImageFormat(fallback_image_format String.Readable) { //gd:GLTFDocument.set_fallback_image_format
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_fallback_image_format, 0|(gdextension.SizeString<<4), &struct{ fallback_image_format gdextension.String }{pointers.Get(gd.InternalString(fallback_image_format))})
+	r_args := struct{ fallback_image_format gdunsafe.String }{pointers.Get(gd.InternalString(fallback_image_format))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fallback_image_format, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(fallback_image_format)
 }
 func (self class) GetFallbackImageFormat() String.Readable { //gd:GLTFDocument.get_fallback_image_format
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_fallback_image_format, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_fallback_image_format, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetFallbackImageQuality(fallback_image_quality float64) { //gd:GLTFDocument.set_fallback_image_quality
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_fallback_image_quality, 0|(gdextension.SizeFloat<<4), &struct{ fallback_image_quality float64 }{fallback_image_quality})
+	r_args := struct{ fallback_image_quality float64 }{fallback_image_quality}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_fallback_image_quality, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFallbackImageQuality() float64 { //gd:GLTFDocument.get_fallback_image_quality
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_fallback_image_quality, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_fallback_image_quality, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRootNodeMode(root_node_mode RootNodeMode) { //gd:GLTFDocument.set_root_node_mode
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_root_node_mode, 0|(gdextension.SizeInt<<4), &struct{ root_node_mode RootNodeMode }{root_node_mode})
+	r_args := struct{ root_node_mode RootNodeMode }{root_node_mode}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_root_node_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRootNodeMode() RootNodeMode { //gd:GLTFDocument.get_root_node_mode
-	var r_ret = jumponly.Call[RootNodeMode](gd.ObjectChecked(self.AsObject()), methods.get_root_node_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[RootNodeMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_root_node_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTextureMapMode(texture_map_mode TextureMapMode) { //gd:GLTFDocument.set_texture_map_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_texture_map_mode, 0|(gdextension.SizeInt<<4), &struct{ texture_map_mode TextureMapMode }{texture_map_mode})
+	r_args := struct{ texture_map_mode TextureMapMode }{texture_map_mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_map_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureMapMode() TextureMapMode { //gd:GLTFDocument.get_texture_map_mode
-	var r_ret = noescape.Call[TextureMapMode](gd.ObjectChecked(self.AsObject()), methods.get_texture_map_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[TextureMapMode](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_texture_map_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVisibilityMode(visibility_mode VisibilityMode) { //gd:GLTFDocument.set_visibility_mode
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_visibility_mode, 0|(gdextension.SizeInt<<4), &struct{ visibility_mode VisibilityMode }{visibility_mode})
+	r_args := struct{ visibility_mode VisibilityMode }{visibility_mode}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_visibility_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVisibilityMode() VisibilityMode { //gd:GLTFDocument.get_visibility_mode
-	var r_ret = jumponly.Call[VisibilityMode](gd.ObjectChecked(self.AsObject()), methods.get_visibility_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[VisibilityMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_visibility_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AppendFromFile(path String.Readable, state [1]gdclass.GLTFState, flags int64, base_path String.Readable) Error.Code { //gd:GLTFDocument.append_from_file
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.append_from_file, gdextension.SizeInt|(gdextension.SizeString<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeString<<16), &struct {
-		path      gdextension.String
-		state     gdextension.Object
+	r_args := struct {
+		path      gdunsafe.String
+		state     gdunsafe.Object
 		flags     int64
-		base_path gdextension.String
-	}{pointers.Get(gd.InternalString(path)), gdextension.Object(gdreference.GetObject(gdclass.GetGLTFState(state[0])[0])), flags, pointers.Get(gd.InternalString(base_path))})
+		base_path gdunsafe.String
+	}{pointers.Get(gd.InternalString(path)), gdreference.GetObject(gdclass.GetGLTFState(state[0])[0]), flags, pointers.Get(gd.InternalString(base_path))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.append_from_file, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeString<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	runtime.KeepAlive(state[0].Anchor())
@@ -563,12 +581,13 @@ func (self class) AppendFromFile(path String.Readable, state [1]gdclass.GLTFStat
 	return ret
 }
 func (self class) AppendFromBuffer(bytes Packed.Bytes, base_path String.Readable, state [1]gdclass.GLTFState, flags int64) Error.Code { //gd:GLTFDocument.append_from_buffer
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.append_from_buffer, gdextension.SizeInt|(gdextension.SizePackedArray<<4)|(gdextension.SizeString<<8)|(gdextension.SizeObject<<12)|(gdextension.SizeInt<<16), &struct {
-		bytes     gdextension.PackedArray[byte]
-		base_path gdextension.String
-		state     gdextension.Object
+	r_args := struct {
+		bytes     gdunsafe.PackedArray[byte]
+		base_path gdunsafe.String
+		state     gdunsafe.Object
 		flags     int64
-	}{pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](bytes.Array))), pointers.Get(gd.InternalString(base_path)), gdextension.Object(gdreference.GetObject(gdclass.GetGLTFState(state[0])[0])), flags})
+	}{pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](bytes.Array))), pointers.Get(gd.InternalString(base_path)), gdreference.GetObject(gdclass.GetGLTFState(state[0])[0]), flags}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.append_from_buffer, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeObject<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bytes)
 	runtime.KeepAlive(base_path)
@@ -577,11 +596,12 @@ func (self class) AppendFromBuffer(bytes Packed.Bytes, base_path String.Readable
 	return ret
 }
 func (self class) AppendFromScene(node [1]gdclass.Node, state [1]gdclass.GLTFState, flags int64) Error.Code { //gd:GLTFDocument.append_from_scene
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.append_from_scene, gdextension.SizeInt|(gdextension.SizeObject<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeInt<<12), &struct {
-		node  gdextension.Object
-		state gdextension.Object
+	r_args := struct {
+		node  gdunsafe.Object
+		state gdunsafe.Object
 		flags int64
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetNode(node[0])[0])), gdextension.Object(gdreference.GetObject(gdclass.GetGLTFState(state[0])[0])), flags})
+	}{gdreference.GetObject(gdclass.GetNode(node[0])[0]), gdreference.GetObject(gdclass.GetGLTFState(state[0])[0]), flags}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.append_from_scene, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(node[0].Anchor())
 	runtime.KeepAlive(state[0].Anchor())
@@ -589,29 +609,32 @@ func (self class) AppendFromScene(node [1]gdclass.Node, state [1]gdclass.GLTFSta
 	return ret
 }
 func (self class) GenerateScene(state [1]gdclass.GLTFState, bake_fps float64, trimming bool, remove_immutable_tracks bool) [1]gdclass.Node { //gd:GLTFDocument.generate_scene
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.generate_scene, gdextension.SizeObject|(gdextension.SizeObject<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeBool<<12)|(gdextension.SizeBool<<16), &struct {
-		state                   gdextension.Object
+	r_args := struct {
+		state                   gdunsafe.Object
 		bake_fps                float64
 		trimming                bool
 		remove_immutable_tracks bool
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetGLTFState(state[0])[0])), bake_fps, trimming, remove_immutable_tracks})
+	}{gdreference.GetObject(gdclass.GetGLTFState(state[0])[0]), bake_fps, trimming, remove_immutable_tracks}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.generate_scene, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeBool<<12)|(gdunsafe.ShapeBool<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(state[0].Anchor())
 	var ret = [1]gdclass.Node{gdclass.NewNode(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) GenerateBuffer(state [1]gdclass.GLTFState) Packed.Bytes { //gd:GLTFDocument.generate_buffer
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.generate_buffer, gdextension.SizePackedArray|(gdextension.SizeObject<<4), &struct{ state gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetGLTFState(state[0])[0]))})
+	r_args := struct{ state gdunsafe.Object }{gdreference.GetObject(gdclass.GetGLTFState(state[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[byte]](methods.generate_buffer, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(state[0].Anchor())
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
 }
 func (self class) WriteToFilesystem(state [1]gdclass.GLTFState, path String.Readable) Error.Code { //gd:GLTFDocument.write_to_filesystem
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.write_to_filesystem, gdextension.SizeInt|(gdextension.SizeObject<<4)|(gdextension.SizeString<<8), &struct {
-		state gdextension.Object
-		path  gdextension.String
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetGLTFState(state[0])[0])), pointers.Get(gd.InternalString(path))})
+	r_args := struct {
+		state gdunsafe.Object
+		path  gdunsafe.String
+	}{gdreference.GetObject(gdclass.GetGLTFState(state[0])[0]), pointers.Get(gd.InternalString(path))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.write_to_filesystem, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(state[0].Anchor())
 	runtime.KeepAlive(path)
@@ -619,22 +642,24 @@ func (self class) WriteToFilesystem(state [1]gdclass.GLTFState, path String.Read
 	return ret
 }
 func (self class) ImportObjectModelProperty(state [1]gdclass.GLTFState, json_pointer String.Readable) [1]gdclass.GLTFObjectModelProperty { //gd:GLTFDocument.import_object_model_property
-	var r_ret = noescape.CallStatic[gdextension.Object](methods.import_object_model_property, gdextension.SizeObject|(gdextension.SizeObject<<4)|(gdextension.SizeString<<8), &struct {
-		state        gdextension.Object
-		json_pointer gdextension.String
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetGLTFState(state[0])[0])), pointers.Get(gd.InternalString(json_pointer))})
+	r_args := struct {
+		state        gdunsafe.Object
+		json_pointer gdunsafe.String
+	}{gdreference.GetObject(gdclass.GetGLTFState(state[0])[0]), pointers.Get(gd.InternalString(json_pointer))}
+	var r_ret = (gdunsafe.Object{}).CallShaped[gdunsafe.Object](methods.import_object_model_property, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(state[0].Anchor())
 	runtime.KeepAlive(json_pointer)
 	var ret = [1]gdclass.GLTFObjectModelProperty{gdclass.NewGLTFObjectModelProperty(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) ExportObjectModelProperty(state [1]gdclass.GLTFState, node_path Path.ToNode, godot_node [1]gdclass.Node, gltf_node_index int64) [1]gdclass.GLTFObjectModelProperty { //gd:GLTFDocument.export_object_model_property
-	var r_ret = noescape.CallStatic[gdextension.Object](methods.export_object_model_property, gdextension.SizeObject|(gdextension.SizeObject<<4)|(gdextension.SizeNodePath<<8)|(gdextension.SizeObject<<12)|(gdextension.SizeInt<<16), &struct {
-		state           gdextension.Object
-		node_path       gdextension.NodePath
-		godot_node      gdextension.Object
+	r_args := struct {
+		state           gdunsafe.Object
+		node_path       gdunsafe.NodePath
+		godot_node      gdunsafe.Object
 		gltf_node_index int64
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetGLTFState(state[0])[0])), pointers.Get(gd.InternalNodePath(node_path)), gdextension.Object(gdreference.GetObject(gdclass.GetNode(godot_node[0])[0])), gltf_node_index})
+	}{gdreference.GetObject(gdclass.GetGLTFState(state[0])[0]), pointers.Get(gd.InternalNodePath(node_path)), gdreference.GetObject(gdclass.GetNode(godot_node[0])[0]), gltf_node_index}
+	var r_ret = (gdunsafe.Object{}).CallShaped[gdunsafe.Object](methods.export_object_model_property, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeNodePath<<8)|(gdunsafe.ShapeObject<<12)|(gdunsafe.ShapeInt<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(state[0].Anchor())
 	runtime.KeepAlive(node_path)
 	runtime.KeepAlive(godot_node[0].Anchor())
@@ -642,18 +667,21 @@ func (self class) ExportObjectModelProperty(state [1]gdclass.GLTFState, node_pat
 	return ret
 }
 func (self class) RegisterGltfDocumentExtension(extension [1]gdclass.GLTFDocumentExtension, first_priority bool) { //gd:GLTFDocument.register_gltf_document_extension
-	noescape.CallStatic[struct{}](methods.register_gltf_document_extension, 0|(gdextension.SizeObject<<4)|(gdextension.SizeBool<<8), &struct {
-		extension      gdextension.Object
+	r_args := struct {
+		extension      gdunsafe.Object
 		first_priority bool
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetGLTFDocumentExtension(extension[0])[0])), first_priority})
+	}{gdreference.GetObject(gdclass.GetGLTFDocumentExtension(extension[0])[0]), first_priority}
+	(gdunsafe.Object{}).CallShaped[struct{}](methods.register_gltf_document_extension, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(extension[0].Anchor())
 }
 func (self class) UnregisterGltfDocumentExtension(extension [1]gdclass.GLTFDocumentExtension) { //gd:GLTFDocument.unregister_gltf_document_extension
-	noescape.CallStatic[struct{}](methods.unregister_gltf_document_extension, 0|(gdextension.SizeObject<<4), &struct{ extension gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetGLTFDocumentExtension(extension[0])[0]))})
+	r_args := struct{ extension gdunsafe.Object }{gdreference.GetObject(gdclass.GetGLTFDocumentExtension(extension[0])[0])}
+	(gdunsafe.Object{}).CallShaped[struct{}](methods.unregister_gltf_document_extension, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(extension[0].Anchor())
 }
 func (self class) GetSupportedGltfExtensions() Packed.Strings { //gd:GLTFDocument.get_supported_gltf_extensions
-	var r_ret = noescape.CallStatic[gd.PackedPointers](methods.get_supported_gltf_extensions, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = (gdunsafe.Object{}).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_supported_gltf_extensions, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }

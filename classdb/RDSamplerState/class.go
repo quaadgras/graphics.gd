@@ -12,9 +12,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -53,7 +54,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -63,7 +66,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -96,49 +99,49 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.RDSamplerState
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_mag_filter       gdextension.MethodForClass `hash:"1493420382"`
-	get_mag_filter       gdextension.MethodForClass `hash:"2209202801"`
-	set_min_filter       gdextension.MethodForClass `hash:"1493420382"`
-	get_min_filter       gdextension.MethodForClass `hash:"2209202801"`
-	set_mip_filter       gdextension.MethodForClass `hash:"1493420382"`
-	get_mip_filter       gdextension.MethodForClass `hash:"2209202801"`
-	set_repeat_u         gdextension.MethodForClass `hash:"246127626"`
-	get_repeat_u         gdextension.MethodForClass `hash:"3227895872"`
-	set_repeat_v         gdextension.MethodForClass `hash:"246127626"`
-	get_repeat_v         gdextension.MethodForClass `hash:"3227895872"`
-	set_repeat_w         gdextension.MethodForClass `hash:"246127626"`
-	get_repeat_w         gdextension.MethodForClass `hash:"3227895872"`
-	set_lod_bias         gdextension.MethodForClass `hash:"373806689"`
-	get_lod_bias         gdextension.MethodForClass `hash:"1740695150"`
-	set_use_anisotropy   gdextension.MethodForClass `hash:"2586408642"`
-	get_use_anisotropy   gdextension.MethodForClass `hash:"36873697"`
-	set_anisotropy_max   gdextension.MethodForClass `hash:"373806689"`
-	get_anisotropy_max   gdextension.MethodForClass `hash:"1740695150"`
-	set_enable_compare   gdextension.MethodForClass `hash:"2586408642"`
-	get_enable_compare   gdextension.MethodForClass `hash:"36873697"`
-	set_compare_op       gdextension.MethodForClass `hash:"2573711505"`
-	get_compare_op       gdextension.MethodForClass `hash:"269730778"`
-	set_min_lod          gdextension.MethodForClass `hash:"373806689"`
-	get_min_lod          gdextension.MethodForClass `hash:"1740695150"`
-	set_max_lod          gdextension.MethodForClass `hash:"373806689"`
-	get_max_lod          gdextension.MethodForClass `hash:"1740695150"`
-	set_border_color     gdextension.MethodForClass `hash:"1115869595"`
-	get_border_color     gdextension.MethodForClass `hash:"3514246478"`
-	set_unnormalized_uvw gdextension.MethodForClass `hash:"2586408642"`
-	get_unnormalized_uvw gdextension.MethodForClass `hash:"36873697"`
+	set_mag_filter       gdunsafe.Method `hash:"1493420382"`
+	get_mag_filter       gdunsafe.Method `hash:"2209202801"`
+	set_min_filter       gdunsafe.Method `hash:"1493420382"`
+	get_min_filter       gdunsafe.Method `hash:"2209202801"`
+	set_mip_filter       gdunsafe.Method `hash:"1493420382"`
+	get_mip_filter       gdunsafe.Method `hash:"2209202801"`
+	set_repeat_u         gdunsafe.Method `hash:"246127626"`
+	get_repeat_u         gdunsafe.Method `hash:"3227895872"`
+	set_repeat_v         gdunsafe.Method `hash:"246127626"`
+	get_repeat_v         gdunsafe.Method `hash:"3227895872"`
+	set_repeat_w         gdunsafe.Method `hash:"246127626"`
+	get_repeat_w         gdunsafe.Method `hash:"3227895872"`
+	set_lod_bias         gdunsafe.Method `hash:"373806689"`
+	get_lod_bias         gdunsafe.Method `hash:"1740695150"`
+	set_use_anisotropy   gdunsafe.Method `hash:"2586408642"`
+	get_use_anisotropy   gdunsafe.Method `hash:"36873697"`
+	set_anisotropy_max   gdunsafe.Method `hash:"373806689"`
+	get_anisotropy_max   gdunsafe.Method `hash:"1740695150"`
+	set_enable_compare   gdunsafe.Method `hash:"2586408642"`
+	get_enable_compare   gdunsafe.Method `hash:"36873697"`
+	set_compare_op       gdunsafe.Method `hash:"2573711505"`
+	get_compare_op       gdunsafe.Method `hash:"269730778"`
+	set_min_lod          gdunsafe.Method `hash:"373806689"`
+	get_min_lod          gdunsafe.Method `hash:"1740695150"`
+	set_max_lod          gdunsafe.Method `hash:"373806689"`
+	get_max_lod          gdunsafe.Method `hash:"1740695150"`
+	set_border_color     gdunsafe.Method `hash:"1115869595"`
+	get_border_color     gdunsafe.Method `hash:"3514246478"`
+	set_unnormalized_uvw gdunsafe.Method `hash:"2586408642"`
+	get_unnormalized_uvw gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("RDSamplerState")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("RDSamplerState")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -157,14 +160,14 @@ type class [1]gdclass.RDSamplerState
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewRDSamplerState(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewRDSamplerState(obj[0])
 		return true
 	}
@@ -180,15 +183,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetRDSamplerState(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.RDSamplerState{gdclass.NewRDSamplerState(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.RDSamplerState{gdclass.NewRDSamplerState(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -404,151 +407,181 @@ func (self Instance) SetUnnormalizedUvw(value bool) Instance { //gd:RDSamplerSta
 }
 
 func (self class) SetMagFilter(p_member Rendering.SamplerFilter) { //gd:RDSamplerState.set_mag_filter
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_mag_filter, 0|(gdextension.SizeInt<<4), &struct{ p_member Rendering.SamplerFilter }{p_member})
+	r_args := struct{ p_member Rendering.SamplerFilter }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_mag_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMagFilter() Rendering.SamplerFilter { //gd:RDSamplerState.get_mag_filter
-	var r_ret = jumponly.Call[Rendering.SamplerFilter](gd.ObjectChecked(self.AsObject()), methods.get_mag_filter, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.SamplerFilter](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_mag_filter, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMinFilter(p_member Rendering.SamplerFilter) { //gd:RDSamplerState.set_min_filter
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_min_filter, 0|(gdextension.SizeInt<<4), &struct{ p_member Rendering.SamplerFilter }{p_member})
+	r_args := struct{ p_member Rendering.SamplerFilter }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_min_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMinFilter() Rendering.SamplerFilter { //gd:RDSamplerState.get_min_filter
-	var r_ret = jumponly.Call[Rendering.SamplerFilter](gd.ObjectChecked(self.AsObject()), methods.get_min_filter, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.SamplerFilter](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_min_filter, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMipFilter(p_member Rendering.SamplerFilter) { //gd:RDSamplerState.set_mip_filter
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_mip_filter, 0|(gdextension.SizeInt<<4), &struct{ p_member Rendering.SamplerFilter }{p_member})
+	r_args := struct{ p_member Rendering.SamplerFilter }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_mip_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMipFilter() Rendering.SamplerFilter { //gd:RDSamplerState.get_mip_filter
-	var r_ret = jumponly.Call[Rendering.SamplerFilter](gd.ObjectChecked(self.AsObject()), methods.get_mip_filter, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.SamplerFilter](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_mip_filter, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRepeatU(p_member Rendering.SamplerRepeatMode) { //gd:RDSamplerState.set_repeat_u
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_repeat_u, 0|(gdextension.SizeInt<<4), &struct{ p_member Rendering.SamplerRepeatMode }{p_member})
+	r_args := struct{ p_member Rendering.SamplerRepeatMode }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_repeat_u, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRepeatU() Rendering.SamplerRepeatMode { //gd:RDSamplerState.get_repeat_u
-	var r_ret = jumponly.Call[Rendering.SamplerRepeatMode](gd.ObjectChecked(self.AsObject()), methods.get_repeat_u, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.SamplerRepeatMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_repeat_u, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRepeatV(p_member Rendering.SamplerRepeatMode) { //gd:RDSamplerState.set_repeat_v
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_repeat_v, 0|(gdextension.SizeInt<<4), &struct{ p_member Rendering.SamplerRepeatMode }{p_member})
+	r_args := struct{ p_member Rendering.SamplerRepeatMode }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_repeat_v, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRepeatV() Rendering.SamplerRepeatMode { //gd:RDSamplerState.get_repeat_v
-	var r_ret = jumponly.Call[Rendering.SamplerRepeatMode](gd.ObjectChecked(self.AsObject()), methods.get_repeat_v, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.SamplerRepeatMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_repeat_v, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRepeatW(p_member Rendering.SamplerRepeatMode) { //gd:RDSamplerState.set_repeat_w
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_repeat_w, 0|(gdextension.SizeInt<<4), &struct{ p_member Rendering.SamplerRepeatMode }{p_member})
+	r_args := struct{ p_member Rendering.SamplerRepeatMode }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_repeat_w, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRepeatW() Rendering.SamplerRepeatMode { //gd:RDSamplerState.get_repeat_w
-	var r_ret = jumponly.Call[Rendering.SamplerRepeatMode](gd.ObjectChecked(self.AsObject()), methods.get_repeat_w, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.SamplerRepeatMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_repeat_w, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLodBias(p_member float64) { //gd:RDSamplerState.set_lod_bias
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_lod_bias, 0|(gdextension.SizeFloat<<4), &struct{ p_member float64 }{p_member})
+	r_args := struct{ p_member float64 }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_lod_bias, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLodBias() float64 { //gd:RDSamplerState.get_lod_bias
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_lod_bias, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_lod_bias, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUseAnisotropy(p_member bool) { //gd:RDSamplerState.set_use_anisotropy
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_anisotropy, 0|(gdextension.SizeBool<<4), &struct{ p_member bool }{p_member})
+	r_args := struct{ p_member bool }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_anisotropy, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUseAnisotropy() bool { //gd:RDSamplerState.get_use_anisotropy
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_use_anisotropy, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_use_anisotropy, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAnisotropyMax(p_member float64) { //gd:RDSamplerState.set_anisotropy_max
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_anisotropy_max, 0|(gdextension.SizeFloat<<4), &struct{ p_member float64 }{p_member})
+	r_args := struct{ p_member float64 }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_anisotropy_max, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAnisotropyMax() float64 { //gd:RDSamplerState.get_anisotropy_max
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_anisotropy_max, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_anisotropy_max, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEnableCompare(p_member bool) { //gd:RDSamplerState.set_enable_compare
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_enable_compare, 0|(gdextension.SizeBool<<4), &struct{ p_member bool }{p_member})
+	r_args := struct{ p_member bool }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_enable_compare, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEnableCompare() bool { //gd:RDSamplerState.get_enable_compare
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_enable_compare, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_enable_compare, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCompareOp(p_member Rendering.CompareOperator) { //gd:RDSamplerState.set_compare_op
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_compare_op, 0|(gdextension.SizeInt<<4), &struct{ p_member Rendering.CompareOperator }{p_member})
+	r_args := struct{ p_member Rendering.CompareOperator }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_compare_op, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCompareOp() Rendering.CompareOperator { //gd:RDSamplerState.get_compare_op
-	var r_ret = jumponly.Call[Rendering.CompareOperator](gd.ObjectChecked(self.AsObject()), methods.get_compare_op, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.CompareOperator](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_compare_op, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMinLod(p_member float64) { //gd:RDSamplerState.set_min_lod
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_min_lod, 0|(gdextension.SizeFloat<<4), &struct{ p_member float64 }{p_member})
+	r_args := struct{ p_member float64 }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_min_lod, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMinLod() float64 { //gd:RDSamplerState.get_min_lod
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_min_lod, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_min_lod, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMaxLod(p_member float64) { //gd:RDSamplerState.set_max_lod
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_max_lod, 0|(gdextension.SizeFloat<<4), &struct{ p_member float64 }{p_member})
+	r_args := struct{ p_member float64 }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_max_lod, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxLod() float64 { //gd:RDSamplerState.get_max_lod
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_max_lod, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_max_lod, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBorderColor(p_member Rendering.SamplerBorderColor) { //gd:RDSamplerState.set_border_color
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_border_color, 0|(gdextension.SizeInt<<4), &struct{ p_member Rendering.SamplerBorderColor }{p_member})
+	r_args := struct{ p_member Rendering.SamplerBorderColor }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_border_color, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBorderColor() Rendering.SamplerBorderColor { //gd:RDSamplerState.get_border_color
-	var r_ret = jumponly.Call[Rendering.SamplerBorderColor](gd.ObjectChecked(self.AsObject()), methods.get_border_color, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Rendering.SamplerBorderColor](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_border_color, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUnnormalizedUvw(p_member bool) { //gd:RDSamplerState.set_unnormalized_uvw
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_unnormalized_uvw, 0|(gdextension.SizeBool<<4), &struct{ p_member bool }{p_member})
+	r_args := struct{ p_member bool }{p_member}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_unnormalized_uvw, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUnnormalizedUvw() bool { //gd:RDSamplerState.get_unnormalized_uvw
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_unnormalized_uvw, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_unnormalized_uvw, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

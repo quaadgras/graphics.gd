@@ -15,9 +15,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -62,7 +63,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -72,7 +75,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -105,49 +108,49 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.ColorPicker
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_pick_color       gdextension.MethodForClass `hash:"2920490490"`
-	get_pick_color       gdextension.MethodForClass `hash:"3444240500"`
-	set_deferred_mode    gdextension.MethodForClass `hash:"2586408642"`
-	is_deferred_mode     gdextension.MethodForClass `hash:"36873697"`
-	set_color_mode       gdextension.MethodForClass `hash:"1579114136"`
-	get_color_mode       gdextension.MethodForClass `hash:"392907674"`
-	set_edit_alpha       gdextension.MethodForClass `hash:"2586408642"`
-	is_editing_alpha     gdextension.MethodForClass `hash:"36873697"`
-	set_edit_intensity   gdextension.MethodForClass `hash:"2586408642"`
-	is_editing_intensity gdextension.MethodForClass `hash:"36873697"`
-	set_can_add_swatches gdextension.MethodForClass `hash:"2586408642"`
-	are_swatches_enabled gdextension.MethodForClass `hash:"36873697"`
-	set_presets_visible  gdextension.MethodForClass `hash:"2586408642"`
-	are_presets_visible  gdextension.MethodForClass `hash:"36873697"`
-	set_modes_visible    gdextension.MethodForClass `hash:"2586408642"`
-	are_modes_visible    gdextension.MethodForClass `hash:"36873697"`
-	set_sampler_visible  gdextension.MethodForClass `hash:"2586408642"`
-	is_sampler_visible   gdextension.MethodForClass `hash:"36873697"`
-	set_sliders_visible  gdextension.MethodForClass `hash:"2586408642"`
-	are_sliders_visible  gdextension.MethodForClass `hash:"36873697"`
-	set_hex_visible      gdextension.MethodForClass `hash:"2586408642"`
-	is_hex_visible       gdextension.MethodForClass `hash:"36873697"`
-	add_preset           gdextension.MethodForClass `hash:"2920490490"`
-	erase_preset         gdextension.MethodForClass `hash:"2920490490"`
-	get_presets          gdextension.MethodForClass `hash:"1392750486"`
-	add_recent_preset    gdextension.MethodForClass `hash:"2920490490"`
-	erase_recent_preset  gdextension.MethodForClass `hash:"2920490490"`
-	get_recent_presets   gdextension.MethodForClass `hash:"1392750486"`
-	set_picker_shape     gdextension.MethodForClass `hash:"3981373861"`
-	get_picker_shape     gdextension.MethodForClass `hash:"1143229889"`
+	set_pick_color       gdunsafe.Method `hash:"2920490490"`
+	get_pick_color       gdunsafe.Method `hash:"3444240500"`
+	set_deferred_mode    gdunsafe.Method `hash:"2586408642"`
+	is_deferred_mode     gdunsafe.Method `hash:"36873697"`
+	set_color_mode       gdunsafe.Method `hash:"1579114136"`
+	get_color_mode       gdunsafe.Method `hash:"392907674"`
+	set_edit_alpha       gdunsafe.Method `hash:"2586408642"`
+	is_editing_alpha     gdunsafe.Method `hash:"36873697"`
+	set_edit_intensity   gdunsafe.Method `hash:"2586408642"`
+	is_editing_intensity gdunsafe.Method `hash:"36873697"`
+	set_can_add_swatches gdunsafe.Method `hash:"2586408642"`
+	are_swatches_enabled gdunsafe.Method `hash:"36873697"`
+	set_presets_visible  gdunsafe.Method `hash:"2586408642"`
+	are_presets_visible  gdunsafe.Method `hash:"36873697"`
+	set_modes_visible    gdunsafe.Method `hash:"2586408642"`
+	are_modes_visible    gdunsafe.Method `hash:"36873697"`
+	set_sampler_visible  gdunsafe.Method `hash:"2586408642"`
+	is_sampler_visible   gdunsafe.Method `hash:"36873697"`
+	set_sliders_visible  gdunsafe.Method `hash:"2586408642"`
+	are_sliders_visible  gdunsafe.Method `hash:"36873697"`
+	set_hex_visible      gdunsafe.Method `hash:"2586408642"`
+	is_hex_visible       gdunsafe.Method `hash:"36873697"`
+	add_preset           gdunsafe.Method `hash:"2920490490"`
+	erase_preset         gdunsafe.Method `hash:"2920490490"`
+	get_presets          gdunsafe.Method `hash:"1392750486"`
+	add_recent_preset    gdunsafe.Method `hash:"2920490490"`
+	erase_recent_preset  gdunsafe.Method `hash:"2920490490"`
+	get_recent_presets   gdunsafe.Method `hash:"1392750486"`
+	set_picker_shape     gdunsafe.Method `hash:"3981373861"`
+	get_picker_shape     gdunsafe.Method `hash:"1143229889"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("ColorPicker")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("ColorPicker")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -212,14 +215,14 @@ type class [1]gdclass.ColorPicker
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewColorPicker(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewColorPicker(obj[0])
 		return true
 	}
@@ -235,15 +238,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetColorPicker(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.ColorPicker{gdclass.NewColorPicker(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.ColorPicker{gdclass.NewColorPicker(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -405,149 +408,179 @@ func (self Instance) SetPresetsVisible(value bool) Instance { //gd:ColorPicker.p
 }
 
 func (self class) SetPickColor(color Color.RGBA) { //gd:ColorPicker.set_pick_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_pick_color, 0|(gdextension.SizeColor<<4), &struct{ color Color.RGBA }{color})
+	r_args := struct{ color Color.RGBA }{color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_pick_color, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPickColor() Color.RGBA { //gd:ColorPicker.get_pick_color
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_pick_color, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_pick_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDeferredMode(mode bool) { //gd:ColorPicker.set_deferred_mode
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_deferred_mode, 0|(gdextension.SizeBool<<4), &struct{ mode bool }{mode})
+	r_args := struct{ mode bool }{mode}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_deferred_mode, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDeferredMode() bool { //gd:ColorPicker.is_deferred_mode
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_deferred_mode, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_deferred_mode, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetColorMode(color_mode ColorModeType) { //gd:ColorPicker.set_color_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_color_mode, 0|(gdextension.SizeInt<<4), &struct{ color_mode ColorModeType }{color_mode})
+	r_args := struct{ color_mode ColorModeType }{color_mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_color_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetColorMode() ColorModeType { //gd:ColorPicker.get_color_mode
-	var r_ret = jumponly.Call[ColorModeType](gd.ObjectChecked(self.AsObject()), methods.get_color_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[ColorModeType](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_color_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEditAlpha(show bool) { //gd:ColorPicker.set_edit_alpha
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_edit_alpha, 0|(gdextension.SizeBool<<4), &struct{ show bool }{show})
+	r_args := struct{ show bool }{show}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_edit_alpha, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEditingAlpha() bool { //gd:ColorPicker.is_editing_alpha
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_editing_alpha, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_editing_alpha, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEditIntensity(show bool) { //gd:ColorPicker.set_edit_intensity
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_edit_intensity, 0|(gdextension.SizeBool<<4), &struct{ show bool }{show})
+	r_args := struct{ show bool }{show}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_edit_intensity, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEditingIntensity() bool { //gd:ColorPicker.is_editing_intensity
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_editing_intensity, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_editing_intensity, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCanAddSwatches(enabled bool) { //gd:ColorPicker.set_can_add_swatches
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_can_add_swatches, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_can_add_swatches, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AreSwatchesEnabled() bool { //gd:ColorPicker.are_swatches_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.are_swatches_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.are_swatches_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPresetsVisible(visible bool) { //gd:ColorPicker.set_presets_visible
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_presets_visible, 0|(gdextension.SizeBool<<4), &struct{ visible bool }{visible})
+	r_args := struct{ visible bool }{visible}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_presets_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ArePresetsVisible() bool { //gd:ColorPicker.are_presets_visible
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.are_presets_visible, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.are_presets_visible, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetModesVisible(visible bool) { //gd:ColorPicker.set_modes_visible
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_modes_visible, 0|(gdextension.SizeBool<<4), &struct{ visible bool }{visible})
+	r_args := struct{ visible bool }{visible}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_modes_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AreModesVisible() bool { //gd:ColorPicker.are_modes_visible
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.are_modes_visible, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.are_modes_visible, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSamplerVisible(visible bool) { //gd:ColorPicker.set_sampler_visible
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_sampler_visible, 0|(gdextension.SizeBool<<4), &struct{ visible bool }{visible})
+	r_args := struct{ visible bool }{visible}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sampler_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSamplerVisible() bool { //gd:ColorPicker.is_sampler_visible
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_sampler_visible, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_sampler_visible, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSlidersVisible(visible bool) { //gd:ColorPicker.set_sliders_visible
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_sliders_visible, 0|(gdextension.SizeBool<<4), &struct{ visible bool }{visible})
+	r_args := struct{ visible bool }{visible}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sliders_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AreSlidersVisible() bool { //gd:ColorPicker.are_sliders_visible
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.are_sliders_visible, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.are_sliders_visible, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHexVisible(visible bool) { //gd:ColorPicker.set_hex_visible
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_hex_visible, 0|(gdextension.SizeBool<<4), &struct{ visible bool }{visible})
+	r_args := struct{ visible bool }{visible}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_hex_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsHexVisible() bool { //gd:ColorPicker.is_hex_visible
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_hex_visible, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_hex_visible, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AddPreset(color Color.RGBA) { //gd:ColorPicker.add_preset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_preset, 0|(gdextension.SizeColor<<4), &struct{ color Color.RGBA }{color})
+	r_args := struct{ color Color.RGBA }{color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_preset, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ErasePreset(color Color.RGBA) { //gd:ColorPicker.erase_preset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.erase_preset, 0|(gdextension.SizeColor<<4), &struct{ color Color.RGBA }{color})
+	r_args := struct{ color Color.RGBA }{color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.erase_preset, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPresets() Packed.Array[Color.RGBA] { //gd:ColorPicker.get_presets
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_presets, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[Color.RGBA]](methods.get_presets, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Color.RGBA](Array.Through(gd.WrapPacked[gd.PackedColorArray, Color.RGBA](pointers.Let[gd.PackedColorArray](r_ret))))
 	return ret
 }
 func (self class) AddRecentPreset(color Color.RGBA) { //gd:ColorPicker.add_recent_preset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_recent_preset, 0|(gdextension.SizeColor<<4), &struct{ color Color.RGBA }{color})
+	r_args := struct{ color Color.RGBA }{color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_recent_preset, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) EraseRecentPreset(color Color.RGBA) { //gd:ColorPicker.erase_recent_preset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.erase_recent_preset, 0|(gdextension.SizeColor<<4), &struct{ color Color.RGBA }{color})
+	r_args := struct{ color Color.RGBA }{color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.erase_recent_preset, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRecentPresets() Packed.Array[Color.RGBA] { //gd:ColorPicker.get_recent_presets
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_recent_presets, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[Color.RGBA]](methods.get_recent_presets, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Color.RGBA](Array.Through(gd.WrapPacked[gd.PackedColorArray, Color.RGBA](pointers.Let[gd.PackedColorArray](r_ret))))
 	return ret
 }
 func (self class) SetPickerShape(shape PickerShapeType) { //gd:ColorPicker.set_picker_shape
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_picker_shape, 0|(gdextension.SizeInt<<4), &struct{ shape PickerShapeType }{shape})
+	r_args := struct{ shape PickerShapeType }{shape}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_picker_shape, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPickerShape() PickerShapeType { //gd:ColorPicker.get_picker_shape
-	var r_ret = jumponly.Call[PickerShapeType](gd.ObjectChecked(self.AsObject()), methods.get_picker_shape, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[PickerShapeType](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_picker_shape, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -4,7 +4,7 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"graphics.gd/internal/gdextension"
+	gdunsafe "graphics.gd"
 )
 
 // Deferred references occupy otherwise-unused capacity in [Object]: bit 63 of
@@ -20,7 +20,7 @@ import (
 // cheap and carry the per-instance context.
 const deferredBit uint64 = 1 << 63
 
-var deferredFuncs atomic.Pointer[[]func(gdextension.ObjectID) gdextension.Object]
+var deferredFuncs atomic.Pointer[[]func(gdunsafe.ObjectID) gdunsafe.Object]
 var deferredMutex sync.Mutex
 
 // Resolver indexes the deferred-resolution function table.
@@ -30,10 +30,10 @@ type Resolver uint64
 // receives the context object ID the wrapper was created with (zero if none)
 // and returns the resolved object, or zero if it cannot be resolved. Safe to
 // call from any goroutine, at any time, including before startup.
-func NewResolver(fn func(context gdextension.ObjectID) gdextension.Object) Resolver {
+func NewResolver(fn func(context gdunsafe.ObjectID) gdunsafe.Object) Resolver {
 	deferredMutex.Lock()
 	defer deferredMutex.Unlock()
-	var table []func(gdextension.ObjectID) gdextension.Object
+	var table []func(gdunsafe.ObjectID) gdunsafe.Object
 	if existing := deferredFuncs.Load(); existing != nil {
 		table = append(table, *existing...)
 	}
@@ -47,7 +47,7 @@ func NewResolver(fn func(context gdextension.ObjectID) gdextension.Object) Resol
 // object ID and revalidated through the object database on each subsequent
 // access, so the reference reads as null once the resolved object is freed.
 // The engine (or the resolver itself) is expected to own the resolved object.
-func DeferObject(context gdextension.ObjectID, resolver Resolver) Object {
+func DeferObject(context gdunsafe.ObjectID, resolver Resolver) Object {
 	return Object{
 		assigned: object{objectID: context},
 		sentinel: new(object),
@@ -55,19 +55,19 @@ func DeferObject(context gdextension.ObjectID, resolver Resolver) Object {
 	}
 }
 
-func resolveDeferred(obj Object) gdextension.Object {
+func resolveDeferred(obj Object) gdunsafe.Object {
 	if id := obj.sentinel.objectID; id != 0 {
-		return gdextension.Host.Objects.Lookup(id)
+		return gdunsafe.ObjectID(id).Object()
 	}
 	table := deferredFuncs.Load()
 	index := obj.revision &^ deferredBit
 	if table == nil || index >= uint64(len(*table)) {
-		return 0
+		return gdunsafe.Object{}
 	}
 	raw := (*table)[index](obj.assigned.objectID)
-	if raw != 0 {
-		var id gdextension.ObjectID
-		gdextension.Host.Objects.ID.Get(raw, gdextension.CallReturns[gdextension.ObjectID](&id))
+	if raw != (gdunsafe.Object{}) {
+		var id gdunsafe.ObjectID
+		id = gdunsafe.ObjectID(raw.ID())
 		obj.sentinel.objectID = id
 	}
 	return raw

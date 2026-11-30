@@ -31,9 +31,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -76,7 +77,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -86,7 +89,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -119,104 +122,104 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.Animation
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	add_track                         gdextension.MethodForClass `hash:"3843682357"`
-	remove_track                      gdextension.MethodForClass `hash:"1286410249"`
-	get_track_count                   gdextension.MethodForClass `hash:"3905245786"`
-	track_get_type                    gdextension.MethodForClass `hash:"3445944217"`
-	track_get_path                    gdextension.MethodForClass `hash:"408788394"`
-	track_set_path                    gdextension.MethodForClass `hash:"2761262315"`
-	find_track                        gdextension.MethodForClass `hash:"245376003"`
-	track_move_up                     gdextension.MethodForClass `hash:"1286410249"`
-	track_move_down                   gdextension.MethodForClass `hash:"1286410249"`
-	track_move_to                     gdextension.MethodForClass `hash:"3937882851"`
-	track_swap                        gdextension.MethodForClass `hash:"3937882851"`
-	track_set_imported                gdextension.MethodForClass `hash:"300928843"`
-	track_is_imported                 gdextension.MethodForClass `hash:"1116898809"`
-	track_set_enabled                 gdextension.MethodForClass `hash:"300928843"`
-	track_is_enabled                  gdextension.MethodForClass `hash:"1116898809"`
-	position_track_insert_key         gdextension.MethodForClass `hash:"2540608232"`
-	rotation_track_insert_key         gdextension.MethodForClass `hash:"4165004800"`
-	scale_track_insert_key            gdextension.MethodForClass `hash:"2540608232"`
-	blend_shape_track_insert_key      gdextension.MethodForClass `hash:"1534913637"`
-	position_track_interpolate        gdextension.MethodForClass `hash:"3530011197"`
-	rotation_track_interpolate        gdextension.MethodForClass `hash:"2915876792"`
-	scale_track_interpolate           gdextension.MethodForClass `hash:"3530011197"`
-	blend_shape_track_interpolate     gdextension.MethodForClass `hash:"2482365182"`
-	track_insert_key                  gdextension.MethodForClass `hash:"808952278"`
-	track_remove_key                  gdextension.MethodForClass `hash:"3937882851"`
-	track_remove_key_at_time          gdextension.MethodForClass `hash:"1602489585"`
-	track_set_key_value               gdextension.MethodForClass `hash:"2060538656"`
-	track_set_key_transition          gdextension.MethodForClass `hash:"3506521499"`
-	track_set_key_time                gdextension.MethodForClass `hash:"3506521499"`
-	track_get_key_transition          gdextension.MethodForClass `hash:"3085491603"`
-	track_get_key_count               gdextension.MethodForClass `hash:"923996154"`
-	track_get_key_value               gdextension.MethodForClass `hash:"678354945"`
-	track_get_key_time                gdextension.MethodForClass `hash:"3085491603"`
-	track_find_key                    gdextension.MethodForClass `hash:"4230953007"`
-	track_set_interpolation_type      gdextension.MethodForClass `hash:"4112932513"`
-	track_get_interpolation_type      gdextension.MethodForClass `hash:"1530756894"`
-	track_set_interpolation_loop_wrap gdextension.MethodForClass `hash:"300928843"`
-	track_get_interpolation_loop_wrap gdextension.MethodForClass `hash:"1116898809"`
-	track_is_compressed               gdextension.MethodForClass `hash:"1116898809"`
-	value_track_set_update_mode       gdextension.MethodForClass `hash:"2854058312"`
-	value_track_get_update_mode       gdextension.MethodForClass `hash:"1440326473"`
-	value_track_interpolate           gdextension.MethodForClass `hash:"747269075"`
-	method_track_get_name             gdextension.MethodForClass `hash:"351665558"`
-	method_track_get_params           gdextension.MethodForClass `hash:"2345056839"`
-	bezier_track_insert_key           gdextension.MethodForClass `hash:"3656773645"`
-	bezier_track_set_key_value        gdextension.MethodForClass `hash:"3506521499"`
-	bezier_track_set_key_in_handle    gdextension.MethodForClass `hash:"1719223284"`
-	bezier_track_set_key_out_handle   gdextension.MethodForClass `hash:"1719223284"`
-	bezier_track_get_key_value        gdextension.MethodForClass `hash:"3085491603"`
-	bezier_track_get_key_in_handle    gdextension.MethodForClass `hash:"3016396712"`
-	bezier_track_get_key_out_handle   gdextension.MethodForClass `hash:"3016396712"`
-	bezier_track_interpolate          gdextension.MethodForClass `hash:"1900462983"`
-	audio_track_insert_key            gdextension.MethodForClass `hash:"4021027286"`
-	audio_track_set_key_stream        gdextension.MethodForClass `hash:"3886397084"`
-	audio_track_set_key_start_offset  gdextension.MethodForClass `hash:"3506521499"`
-	audio_track_set_key_end_offset    gdextension.MethodForClass `hash:"3506521499"`
-	audio_track_get_key_stream        gdextension.MethodForClass `hash:"635277205"`
-	audio_track_get_key_start_offset  gdextension.MethodForClass `hash:"3085491603"`
-	audio_track_get_key_end_offset    gdextension.MethodForClass `hash:"3085491603"`
-	audio_track_set_use_blend         gdextension.MethodForClass `hash:"300928843"`
-	audio_track_is_use_blend          gdextension.MethodForClass `hash:"1116898809"`
-	animation_track_insert_key        gdextension.MethodForClass `hash:"158676774"`
-	animation_track_set_key_animation gdextension.MethodForClass `hash:"117615382"`
-	animation_track_get_key_animation gdextension.MethodForClass `hash:"351665558"`
-	add_marker                        gdextension.MethodForClass `hash:"4135858297"`
-	remove_marker                     gdextension.MethodForClass `hash:"3304788590"`
-	has_marker                        gdextension.MethodForClass `hash:"2619796661"`
-	get_marker_at_time                gdextension.MethodForClass `hash:"4079494655"`
-	get_next_marker                   gdextension.MethodForClass `hash:"4079494655"`
-	get_prev_marker                   gdextension.MethodForClass `hash:"4079494655"`
-	get_marker_time                   gdextension.MethodForClass `hash:"2349060816"`
-	get_marker_names                  gdextension.MethodForClass `hash:"1139954409"`
-	get_marker_color                  gdextension.MethodForClass `hash:"3742943038"`
-	set_marker_color                  gdextension.MethodForClass `hash:"4260178595"`
-	set_length                        gdextension.MethodForClass `hash:"373806689"`
-	get_length                        gdextension.MethodForClass `hash:"1740695150"`
-	set_loop_mode                     gdextension.MethodForClass `hash:"3155355575"`
-	get_loop_mode                     gdextension.MethodForClass `hash:"1988889481"`
-	set_step                          gdextension.MethodForClass `hash:"373806689"`
-	get_step                          gdextension.MethodForClass `hash:"1740695150"`
-	clear                             gdextension.MethodForClass `hash:"3218959716"`
-	copy_track                        gdextension.MethodForClass `hash:"148001024"`
-	optimize                          gdextension.MethodForClass `hash:"3303583852"`
-	compress                          gdextension.MethodForClass `hash:"3608408117"`
-	is_capture_included               gdextension.MethodForClass `hash:"36873697"`
+	add_track                         gdunsafe.Method `hash:"3843682357"`
+	remove_track                      gdunsafe.Method `hash:"1286410249"`
+	get_track_count                   gdunsafe.Method `hash:"3905245786"`
+	track_get_type                    gdunsafe.Method `hash:"3445944217"`
+	track_get_path                    gdunsafe.Method `hash:"408788394"`
+	track_set_path                    gdunsafe.Method `hash:"2761262315"`
+	find_track                        gdunsafe.Method `hash:"245376003"`
+	track_move_up                     gdunsafe.Method `hash:"1286410249"`
+	track_move_down                   gdunsafe.Method `hash:"1286410249"`
+	track_move_to                     gdunsafe.Method `hash:"3937882851"`
+	track_swap                        gdunsafe.Method `hash:"3937882851"`
+	track_set_imported                gdunsafe.Method `hash:"300928843"`
+	track_is_imported                 gdunsafe.Method `hash:"1116898809"`
+	track_set_enabled                 gdunsafe.Method `hash:"300928843"`
+	track_is_enabled                  gdunsafe.Method `hash:"1116898809"`
+	position_track_insert_key         gdunsafe.Method `hash:"2540608232"`
+	rotation_track_insert_key         gdunsafe.Method `hash:"4165004800"`
+	scale_track_insert_key            gdunsafe.Method `hash:"2540608232"`
+	blend_shape_track_insert_key      gdunsafe.Method `hash:"1534913637"`
+	position_track_interpolate        gdunsafe.Method `hash:"3530011197"`
+	rotation_track_interpolate        gdunsafe.Method `hash:"2915876792"`
+	scale_track_interpolate           gdunsafe.Method `hash:"3530011197"`
+	blend_shape_track_interpolate     gdunsafe.Method `hash:"2482365182"`
+	track_insert_key                  gdunsafe.Method `hash:"808952278"`
+	track_remove_key                  gdunsafe.Method `hash:"3937882851"`
+	track_remove_key_at_time          gdunsafe.Method `hash:"1602489585"`
+	track_set_key_value               gdunsafe.Method `hash:"2060538656"`
+	track_set_key_transition          gdunsafe.Method `hash:"3506521499"`
+	track_set_key_time                gdunsafe.Method `hash:"3506521499"`
+	track_get_key_transition          gdunsafe.Method `hash:"3085491603"`
+	track_get_key_count               gdunsafe.Method `hash:"923996154"`
+	track_get_key_value               gdunsafe.Method `hash:"678354945"`
+	track_get_key_time                gdunsafe.Method `hash:"3085491603"`
+	track_find_key                    gdunsafe.Method `hash:"4230953007"`
+	track_set_interpolation_type      gdunsafe.Method `hash:"4112932513"`
+	track_get_interpolation_type      gdunsafe.Method `hash:"1530756894"`
+	track_set_interpolation_loop_wrap gdunsafe.Method `hash:"300928843"`
+	track_get_interpolation_loop_wrap gdunsafe.Method `hash:"1116898809"`
+	track_is_compressed               gdunsafe.Method `hash:"1116898809"`
+	value_track_set_update_mode       gdunsafe.Method `hash:"2854058312"`
+	value_track_get_update_mode       gdunsafe.Method `hash:"1440326473"`
+	value_track_interpolate           gdunsafe.Method `hash:"747269075"`
+	method_track_get_name             gdunsafe.Method `hash:"351665558"`
+	method_track_get_params           gdunsafe.Method `hash:"2345056839"`
+	bezier_track_insert_key           gdunsafe.Method `hash:"3656773645"`
+	bezier_track_set_key_value        gdunsafe.Method `hash:"3506521499"`
+	bezier_track_set_key_in_handle    gdunsafe.Method `hash:"1719223284"`
+	bezier_track_set_key_out_handle   gdunsafe.Method `hash:"1719223284"`
+	bezier_track_get_key_value        gdunsafe.Method `hash:"3085491603"`
+	bezier_track_get_key_in_handle    gdunsafe.Method `hash:"3016396712"`
+	bezier_track_get_key_out_handle   gdunsafe.Method `hash:"3016396712"`
+	bezier_track_interpolate          gdunsafe.Method `hash:"1900462983"`
+	audio_track_insert_key            gdunsafe.Method `hash:"4021027286"`
+	audio_track_set_key_stream        gdunsafe.Method `hash:"3886397084"`
+	audio_track_set_key_start_offset  gdunsafe.Method `hash:"3506521499"`
+	audio_track_set_key_end_offset    gdunsafe.Method `hash:"3506521499"`
+	audio_track_get_key_stream        gdunsafe.Method `hash:"635277205"`
+	audio_track_get_key_start_offset  gdunsafe.Method `hash:"3085491603"`
+	audio_track_get_key_end_offset    gdunsafe.Method `hash:"3085491603"`
+	audio_track_set_use_blend         gdunsafe.Method `hash:"300928843"`
+	audio_track_is_use_blend          gdunsafe.Method `hash:"1116898809"`
+	animation_track_insert_key        gdunsafe.Method `hash:"158676774"`
+	animation_track_set_key_animation gdunsafe.Method `hash:"117615382"`
+	animation_track_get_key_animation gdunsafe.Method `hash:"351665558"`
+	add_marker                        gdunsafe.Method `hash:"4135858297"`
+	remove_marker                     gdunsafe.Method `hash:"3304788590"`
+	has_marker                        gdunsafe.Method `hash:"2619796661"`
+	get_marker_at_time                gdunsafe.Method `hash:"4079494655"`
+	get_next_marker                   gdunsafe.Method `hash:"4079494655"`
+	get_prev_marker                   gdunsafe.Method `hash:"4079494655"`
+	get_marker_time                   gdunsafe.Method `hash:"2349060816"`
+	get_marker_names                  gdunsafe.Method `hash:"1139954409"`
+	get_marker_color                  gdunsafe.Method `hash:"3742943038"`
+	set_marker_color                  gdunsafe.Method `hash:"4260178595"`
+	set_length                        gdunsafe.Method `hash:"373806689"`
+	get_length                        gdunsafe.Method `hash:"1740695150"`
+	set_loop_mode                     gdunsafe.Method `hash:"3155355575"`
+	get_loop_mode                     gdunsafe.Method `hash:"1988889481"`
+	set_step                          gdunsafe.Method `hash:"373806689"`
+	get_step                          gdunsafe.Method `hash:"1740695150"`
+	clear                             gdunsafe.Method `hash:"3218959716"`
+	copy_track                        gdunsafe.Method `hash:"148001024"`
+	optimize                          gdunsafe.Method `hash:"3303583852"`
+	compress                          gdunsafe.Method `hash:"3608408117"`
+	is_capture_included               gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("Animation")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("Animation")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -947,14 +950,14 @@ type class [1]gdclass.Animation
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewAnimation(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewAnimation(obj[0])
 		return true
 	}
@@ -970,15 +973,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetAnimation(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.Animation{gdclass.NewAnimation(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.Animation{gdclass.NewAnimation(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -1032,658 +1035,743 @@ func (self Instance) CaptureIncluded() bool { //gd:Animation.capture_included
 }
 
 func (self class) AddTrack(atype TrackType, at_position int64) int64 { //gd:Animation.add_track
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.add_track, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		atype       TrackType
 		at_position int64
-	}{atype, at_position})
+	}{atype, at_position}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.add_track, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) RemoveTrack(track_idx int64) { //gd:Animation.remove_track
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_track, 0|(gdextension.SizeInt<<4), &struct{ track_idx int64 }{track_idx})
+	r_args := struct{ track_idx int64 }{track_idx}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_track, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTrackCount() int64 { //gd:Animation.get_track_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_track_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_track_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) TrackGetType(track_idx int64) TrackType { //gd:Animation.track_get_type
-	var r_ret = noescape.Call[TrackType](gd.ObjectChecked(self.AsObject()), methods.track_get_type, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ track_idx int64 }{track_idx})
+	r_args := struct{ track_idx int64 }{track_idx}
+	var r_ret = gdcast.To[TrackType](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.track_get_type, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) TrackGetPath(track_idx int64) Path.ToNode { //gd:Animation.track_get_path
-	var r_ret = noescape.Call[gdextension.NodePath](gd.ObjectChecked(self.AsObject()), methods.track_get_path, gdextension.SizeNodePath|(gdextension.SizeInt<<4), &struct{ track_idx int64 }{track_idx})
+	r_args := struct{ track_idx int64 }{track_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.NodePath](methods.track_get_path, gdunsafe.Shape(gdunsafe.ShapeNodePath|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
 }
 func (self class) TrackSetPath(track_idx int64, path Path.ToNode) { //gd:Animation.track_set_path
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.track_set_path, 0|(gdextension.SizeInt<<4)|(gdextension.SizeNodePath<<8), &struct {
+	r_args := struct {
 		track_idx int64
-		path      gdextension.NodePath
-	}{track_idx, pointers.Get(gd.InternalNodePath(path))})
+		path      gdunsafe.NodePath
+	}{track_idx, pointers.Get(gd.InternalNodePath(path))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.track_set_path, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeNodePath<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
 func (self class) FindTrack(path Path.ToNode, atype TrackType) int64 { //gd:Animation.find_track
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.find_track, gdextension.SizeInt|(gdextension.SizeNodePath<<4)|(gdextension.SizeInt<<8), &struct {
-		path  gdextension.NodePath
+	r_args := struct {
+		path  gdunsafe.NodePath
 		atype TrackType
-	}{pointers.Get(gd.InternalNodePath(path)), atype})
+	}{pointers.Get(gd.InternalNodePath(path)), atype}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.find_track, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeNodePath<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	var ret = r_ret
 	return ret
 }
 func (self class) TrackMoveUp(track_idx int64) { //gd:Animation.track_move_up
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.track_move_up, 0|(gdextension.SizeInt<<4), &struct{ track_idx int64 }{track_idx})
+	r_args := struct{ track_idx int64 }{track_idx}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.track_move_up, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) TrackMoveDown(track_idx int64) { //gd:Animation.track_move_down
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.track_move_down, 0|(gdextension.SizeInt<<4), &struct{ track_idx int64 }{track_idx})
+	r_args := struct{ track_idx int64 }{track_idx}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.track_move_down, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) TrackMoveTo(track_idx int64, to_idx int64) { //gd:Animation.track_move_to
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.track_move_to, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		track_idx int64
 		to_idx    int64
-	}{track_idx, to_idx})
+	}{track_idx, to_idx}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.track_move_to, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) TrackSwap(track_idx int64, with_idx int64) { //gd:Animation.track_swap
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.track_swap, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		track_idx int64
 		with_idx  int64
-	}{track_idx, with_idx})
+	}{track_idx, with_idx}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.track_swap, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) TrackSetImported(track_idx int64, imported bool) { //gd:Animation.track_set_imported
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.track_set_imported, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		track_idx int64
 		imported  bool
-	}{track_idx, imported})
+	}{track_idx, imported}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.track_set_imported, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) TrackIsImported(track_idx int64) bool { //gd:Animation.track_is_imported
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.track_is_imported, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ track_idx int64 }{track_idx})
+	r_args := struct{ track_idx int64 }{track_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.track_is_imported, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) TrackSetEnabled(track_idx int64, enabled bool) { //gd:Animation.track_set_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.track_set_enabled, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		track_idx int64
 		enabled   bool
-	}{track_idx, enabled})
+	}{track_idx, enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.track_set_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) TrackIsEnabled(track_idx int64) bool { //gd:Animation.track_is_enabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.track_is_enabled, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ track_idx int64 }{track_idx})
+	r_args := struct{ track_idx int64 }{track_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.track_is_enabled, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) PositionTrackInsertKey(track_idx int64, time float64, position Vector3.XYZ) int64 { //gd:Animation.position_track_insert_key
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.position_track_insert_key, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeVector3<<12), &struct {
+	r_args := struct {
 		track_idx int64
 		time      float64
 		position  Vector3.XYZ
-	}{track_idx, time, position})
+	}{track_idx, time, position}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.position_track_insert_key, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeVector3<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) RotationTrackInsertKey(track_idx int64, time float64, rotation Quaternion.IJKX) int64 { //gd:Animation.rotation_track_insert_key
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.rotation_track_insert_key, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeQuaternion<<12), &struct {
+	r_args := struct {
 		track_idx int64
 		time      float64
 		rotation  Quaternion.IJKX
-	}{track_idx, time, rotation})
+	}{track_idx, time, rotation}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.rotation_track_insert_key, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeQuaternion<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ScaleTrackInsertKey(track_idx int64, time float64, scale Vector3.XYZ) int64 { //gd:Animation.scale_track_insert_key
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.scale_track_insert_key, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeVector3<<12), &struct {
+	r_args := struct {
 		track_idx int64
 		time      float64
 		scale     Vector3.XYZ
-	}{track_idx, time, scale})
+	}{track_idx, time, scale}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.scale_track_insert_key, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeVector3<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) BlendShapeTrackInsertKey(track_idx int64, time float64, amount float64) int64 { //gd:Animation.blend_shape_track_insert_key
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.blend_shape_track_insert_key, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12), &struct {
+	r_args := struct {
 		track_idx int64
 		time      float64
 		amount    float64
-	}{track_idx, time, amount})
+	}{track_idx, time, amount}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.blend_shape_track_insert_key, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) PositionTrackInterpolate(track_idx int64, time_sec float64, backward bool) Vector3.XYZ { //gd:Animation.position_track_interpolate
-	var r_ret = noescape.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.position_track_interpolate, gdextension.SizeVector3|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		track_idx int64
 		time_sec  float64
 		backward  bool
-	}{track_idx, time_sec, backward})
+	}{track_idx, time_sec, backward}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3.XYZ](methods.position_track_interpolate, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) RotationTrackInterpolate(track_idx int64, time_sec float64, backward bool) Quaternion.IJKX { //gd:Animation.rotation_track_interpolate
-	var r_ret = noescape.Call[Quaternion.IJKX](gd.ObjectChecked(self.AsObject()), methods.rotation_track_interpolate, gdextension.SizeQuaternion|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		track_idx int64
 		time_sec  float64
 		backward  bool
-	}{track_idx, time_sec, backward})
+	}{track_idx, time_sec, backward}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Quaternion.IJKX](methods.rotation_track_interpolate, gdunsafe.Shape(gdunsafe.ShapeQuaternion|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ScaleTrackInterpolate(track_idx int64, time_sec float64, backward bool) Vector3.XYZ { //gd:Animation.scale_track_interpolate
-	var r_ret = noescape.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.scale_track_interpolate, gdextension.SizeVector3|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		track_idx int64
 		time_sec  float64
 		backward  bool
-	}{track_idx, time_sec, backward})
+	}{track_idx, time_sec, backward}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3.XYZ](methods.scale_track_interpolate, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) BlendShapeTrackInterpolate(track_idx int64, time_sec float64, backward bool) float64 { //gd:Animation.blend_shape_track_interpolate
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.blend_shape_track_interpolate, gdextension.SizeFloat|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		track_idx int64
 		time_sec  float64
 		backward  bool
-	}{track_idx, time_sec, backward})
+	}{track_idx, time_sec, backward}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.blend_shape_track_interpolate, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) TrackInsertKey(track_idx int64, time float64, key variant.Any, transition float64) int64 { //gd:Animation.track_insert_key
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.track_insert_key, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeVariant<<12)|(gdextension.SizeFloat<<16), &struct {
+	r_args := struct {
 		track_idx  int64
 		time       float64
-		key        gdextension.Variant
+		key        gdunsafe.Variant
 		transition float64
-	}{track_idx, time, gdextension.Variant(pointers.Get(gd.InternalVariant(key))), transition})
+	}{track_idx, time, pointers.Get(gd.InternalVariant(key)), transition}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.track_insert_key, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeVariant<<12)|(gdunsafe.ShapeFloat<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(key)
 	var ret = r_ret
 	return ret
 }
 func (self class) TrackRemoveKey(track_idx int64, key_idx int64) { //gd:Animation.track_remove_key
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.track_remove_key, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		track_idx int64
 		key_idx   int64
-	}{track_idx, key_idx})
+	}{track_idx, key_idx}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.track_remove_key, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) TrackRemoveKeyAtTime(track_idx int64, time float64) { //gd:Animation.track_remove_key_at_time
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.track_remove_key_at_time, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		track_idx int64
 		time      float64
-	}{track_idx, time})
+	}{track_idx, time}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.track_remove_key_at_time, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) TrackSetKeyValue(track_idx int64, key int64, value variant.Any) { //gd:Animation.track_set_key_value
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.track_set_key_value, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVariant<<12), &struct {
+	r_args := struct {
 		track_idx int64
 		key       int64
-		value     gdextension.Variant
-	}{track_idx, key, gdextension.Variant(pointers.Get(gd.InternalVariant(value)))})
+		value     gdunsafe.Variant
+	}{track_idx, key, pointers.Get(gd.InternalVariant(value))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.track_set_key_value, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeVariant<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(value)
 }
 func (self class) TrackSetKeyTransition(track_idx int64, key_idx int64, transition float64) { //gd:Animation.track_set_key_transition
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.track_set_key_transition, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12), &struct {
+	r_args := struct {
 		track_idx  int64
 		key_idx    int64
 		transition float64
-	}{track_idx, key_idx, transition})
+	}{track_idx, key_idx, transition}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.track_set_key_transition, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) TrackSetKeyTime(track_idx int64, key_idx int64, time float64) { //gd:Animation.track_set_key_time
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.track_set_key_time, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12), &struct {
+	r_args := struct {
 		track_idx int64
 		key_idx   int64
 		time      float64
-	}{track_idx, key_idx, time})
+	}{track_idx, key_idx, time}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.track_set_key_time, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) TrackGetKeyTransition(track_idx int64, key_idx int64) float64 { //gd:Animation.track_get_key_transition
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.track_get_key_transition, gdextension.SizeFloat|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		track_idx int64
 		key_idx   int64
-	}{track_idx, key_idx})
+	}{track_idx, key_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.track_get_key_transition, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) TrackGetKeyCount(track_idx int64) int64 { //gd:Animation.track_get_key_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.track_get_key_count, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ track_idx int64 }{track_idx})
+	r_args := struct{ track_idx int64 }{track_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.track_get_key_count, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) TrackGetKeyValue(track_idx int64, key_idx int64) variant.Any { //gd:Animation.track_get_key_value
-	var r_ret = noescape.Call[gdextension.Variant](gd.ObjectChecked(self.AsObject()), methods.track_get_key_value, gdextension.SizeVariant|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		track_idx int64
 		key_idx   int64
-	}{track_idx, key_idx})
+	}{track_idx, key_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Variant](methods.track_get_key_value, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) TrackGetKeyTime(track_idx int64, key_idx int64) float64 { //gd:Animation.track_get_key_time
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.track_get_key_time, gdextension.SizeFloat|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		track_idx int64
 		key_idx   int64
-	}{track_idx, key_idx})
+	}{track_idx, key_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.track_get_key_time, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) TrackFindKey(track_idx int64, time float64, find_mode FindMode, limit bool, backward bool) int64 { //gd:Animation.track_find_key
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.track_find_key, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeInt<<12)|(gdextension.SizeBool<<16)|(gdextension.SizeBool<<20), &struct {
+	r_args := struct {
 		track_idx int64
 		time      float64
 		find_mode FindMode
 		limit     bool
 		backward  bool
-	}{track_idx, time, find_mode, limit, backward})
+	}{track_idx, time, find_mode, limit, backward}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.track_find_key, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeBool<<16)|(gdunsafe.ShapeBool<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) TrackSetInterpolationType(track_idx int64, interpolation InterpolationType) { //gd:Animation.track_set_interpolation_type
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.track_set_interpolation_type, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		track_idx     int64
 		interpolation InterpolationType
-	}{track_idx, interpolation})
+	}{track_idx, interpolation}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.track_set_interpolation_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) TrackGetInterpolationType(track_idx int64) InterpolationType { //gd:Animation.track_get_interpolation_type
-	var r_ret = noescape.Call[InterpolationType](gd.ObjectChecked(self.AsObject()), methods.track_get_interpolation_type, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ track_idx int64 }{track_idx})
+	r_args := struct{ track_idx int64 }{track_idx}
+	var r_ret = gdcast.To[InterpolationType](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.track_get_interpolation_type, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) TrackSetInterpolationLoopWrap(track_idx int64, interpolation bool) { //gd:Animation.track_set_interpolation_loop_wrap
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.track_set_interpolation_loop_wrap, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		track_idx     int64
 		interpolation bool
-	}{track_idx, interpolation})
+	}{track_idx, interpolation}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.track_set_interpolation_loop_wrap, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) TrackGetInterpolationLoopWrap(track_idx int64) bool { //gd:Animation.track_get_interpolation_loop_wrap
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.track_get_interpolation_loop_wrap, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ track_idx int64 }{track_idx})
+	r_args := struct{ track_idx int64 }{track_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.track_get_interpolation_loop_wrap, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) TrackIsCompressed(track_idx int64) bool { //gd:Animation.track_is_compressed
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.track_is_compressed, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ track_idx int64 }{track_idx})
+	r_args := struct{ track_idx int64 }{track_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.track_is_compressed, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ValueTrackSetUpdateMode(track_idx int64, mode UpdateMode) { //gd:Animation.value_track_set_update_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.value_track_set_update_mode, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		track_idx int64
 		mode      UpdateMode
-	}{track_idx, mode})
+	}{track_idx, mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.value_track_set_update_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ValueTrackGetUpdateMode(track_idx int64) UpdateMode { //gd:Animation.value_track_get_update_mode
-	var r_ret = noescape.Call[UpdateMode](gd.ObjectChecked(self.AsObject()), methods.value_track_get_update_mode, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ track_idx int64 }{track_idx})
+	r_args := struct{ track_idx int64 }{track_idx}
+	var r_ret = gdcast.To[UpdateMode](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.value_track_get_update_mode, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ValueTrackInterpolate(track_idx int64, time_sec float64, backward bool) variant.Any { //gd:Animation.value_track_interpolate
-	var r_ret = noescape.Call[gdextension.Variant](gd.ObjectChecked(self.AsObject()), methods.value_track_interpolate, gdextension.SizeVariant|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeBool<<12), &struct {
+	r_args := struct {
 		track_idx int64
 		time_sec  float64
 		backward  bool
-	}{track_idx, time_sec, backward})
+	}{track_idx, time_sec, backward}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Variant](methods.value_track_interpolate, gdunsafe.Shape(gdunsafe.ShapeVariant|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 func (self class) MethodTrackGetName(track_idx int64, key_idx int64) String.Name { //gd:Animation.method_track_get_name
-	var r_ret = noescape.Call[gdextension.StringName](gd.ObjectChecked(self.AsObject()), methods.method_track_get_name, gdextension.SizeStringName|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		track_idx int64
 		key_idx   int64
-	}{track_idx, key_idx})
+	}{track_idx, key_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.StringName](methods.method_track_get_name, gdunsafe.Shape(gdunsafe.ShapeStringName|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) MethodTrackGetParams(track_idx int64, key_idx int64) Array.Any { //gd:Animation.method_track_get_params
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.method_track_get_params, gdextension.SizeArray|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		track_idx int64
 		key_idx   int64
-	}{track_idx, key_idx})
+	}{track_idx, key_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.method_track_get_params, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) BezierTrackInsertKey(track_idx int64, time float64, value float64, in_handle Vector2.XY, out_handle Vector2.XY) int64 { //gd:Animation.bezier_track_insert_key
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.bezier_track_insert_key, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeFloat<<12)|(gdextension.SizeVector2<<16)|(gdextension.SizeVector2<<20), &struct {
+	r_args := struct {
 		track_idx  int64
 		time       float64
 		value      float64
 		in_handle  Vector2.XY
 		out_handle Vector2.XY
-	}{track_idx, time, value, in_handle, out_handle})
+	}{track_idx, time, value, in_handle, out_handle}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.bezier_track_insert_key, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeVector2<<16)|(gdunsafe.ShapeVector2<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) BezierTrackSetKeyValue(track_idx int64, key_idx int64, value float64) { //gd:Animation.bezier_track_set_key_value
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.bezier_track_set_key_value, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12), &struct {
+	r_args := struct {
 		track_idx int64
 		key_idx   int64
 		value     float64
-	}{track_idx, key_idx, value})
+	}{track_idx, key_idx, value}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.bezier_track_set_key_value, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) BezierTrackSetKeyInHandle(track_idx int64, key_idx int64, in_handle Vector2.XY, balanced_value_time_ratio float64) { //gd:Animation.bezier_track_set_key_in_handle
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.bezier_track_set_key_in_handle, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVector2<<12)|(gdextension.SizeFloat<<16), &struct {
+	r_args := struct {
 		track_idx                 int64
 		key_idx                   int64
 		in_handle                 Vector2.XY
 		balanced_value_time_ratio float64
-	}{track_idx, key_idx, in_handle, balanced_value_time_ratio})
+	}{track_idx, key_idx, in_handle, balanced_value_time_ratio}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.bezier_track_set_key_in_handle, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeVector2<<12)|(gdunsafe.ShapeFloat<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) BezierTrackSetKeyOutHandle(track_idx int64, key_idx int64, out_handle Vector2.XY, balanced_value_time_ratio float64) { //gd:Animation.bezier_track_set_key_out_handle
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.bezier_track_set_key_out_handle, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeVector2<<12)|(gdextension.SizeFloat<<16), &struct {
+	r_args := struct {
 		track_idx                 int64
 		key_idx                   int64
 		out_handle                Vector2.XY
 		balanced_value_time_ratio float64
-	}{track_idx, key_idx, out_handle, balanced_value_time_ratio})
+	}{track_idx, key_idx, out_handle, balanced_value_time_ratio}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.bezier_track_set_key_out_handle, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeVector2<<12)|(gdunsafe.ShapeFloat<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) BezierTrackGetKeyValue(track_idx int64, key_idx int64) float64 { //gd:Animation.bezier_track_get_key_value
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.bezier_track_get_key_value, gdextension.SizeFloat|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		track_idx int64
 		key_idx   int64
-	}{track_idx, key_idx})
+	}{track_idx, key_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.bezier_track_get_key_value, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) BezierTrackGetKeyInHandle(track_idx int64, key_idx int64) Vector2.XY { //gd:Animation.bezier_track_get_key_in_handle
-	var r_ret = noescape.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.bezier_track_get_key_in_handle, gdextension.SizeVector2|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		track_idx int64
 		key_idx   int64
-	}{track_idx, key_idx})
+	}{track_idx, key_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2.XY](methods.bezier_track_get_key_in_handle, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) BezierTrackGetKeyOutHandle(track_idx int64, key_idx int64) Vector2.XY { //gd:Animation.bezier_track_get_key_out_handle
-	var r_ret = noescape.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.bezier_track_get_key_out_handle, gdextension.SizeVector2|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		track_idx int64
 		key_idx   int64
-	}{track_idx, key_idx})
+	}{track_idx, key_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2.XY](methods.bezier_track_get_key_out_handle, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) BezierTrackInterpolate(track_idx int64, time float64) float64 { //gd:Animation.bezier_track_interpolate
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.bezier_track_interpolate, gdextension.SizeFloat|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		track_idx int64
 		time      float64
-	}{track_idx, time})
+	}{track_idx, time}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.bezier_track_interpolate, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AudioTrackInsertKey(track_idx int64, time float64, stream [1]gdclass.Resource, start_offset float64, end_offset float64) int64 { //gd:Animation.audio_track_insert_key
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.audio_track_insert_key, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeObject<<12)|(gdextension.SizeFloat<<16)|(gdextension.SizeFloat<<20), &struct {
+	r_args := struct {
 		track_idx    int64
 		time         float64
-		stream       gdextension.Object
+		stream       gdunsafe.Object
 		start_offset float64
 		end_offset   float64
-	}{track_idx, time, gdextension.Object(gdreference.GetObject(gdclass.GetResource(stream[0])[0])), start_offset, end_offset})
+	}{track_idx, time, gdreference.GetObject(gdclass.GetResource(stream[0])[0]), start_offset, end_offset}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.audio_track_insert_key, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeObject<<12)|(gdunsafe.ShapeFloat<<16)|(gdunsafe.ShapeFloat<<20)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(stream[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AudioTrackSetKeyStream(track_idx int64, key_idx int64, stream [1]gdclass.Resource) { //gd:Animation.audio_track_set_key_stream
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.audio_track_set_key_stream, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeObject<<12), &struct {
+	r_args := struct {
 		track_idx int64
 		key_idx   int64
-		stream    gdextension.Object
-	}{track_idx, key_idx, gdextension.Object(gdreference.GetObject(gdclass.GetResource(stream[0])[0]))})
+		stream    gdunsafe.Object
+	}{track_idx, key_idx, gdreference.GetObject(gdclass.GetResource(stream[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.audio_track_set_key_stream, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeObject<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(stream[0].Anchor())
 }
 func (self class) AudioTrackSetKeyStartOffset(track_idx int64, key_idx int64, offset float64) { //gd:Animation.audio_track_set_key_start_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.audio_track_set_key_start_offset, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12), &struct {
+	r_args := struct {
 		track_idx int64
 		key_idx   int64
 		offset    float64
-	}{track_idx, key_idx, offset})
+	}{track_idx, key_idx, offset}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.audio_track_set_key_start_offset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AudioTrackSetKeyEndOffset(track_idx int64, key_idx int64, offset float64) { //gd:Animation.audio_track_set_key_end_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.audio_track_set_key_end_offset, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12), &struct {
+	r_args := struct {
 		track_idx int64
 		key_idx   int64
 		offset    float64
-	}{track_idx, key_idx, offset})
+	}{track_idx, key_idx, offset}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.audio_track_set_key_end_offset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AudioTrackGetKeyStream(track_idx int64, key_idx int64) [1]gdclass.Resource { //gd:Animation.audio_track_get_key_stream
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.audio_track_get_key_stream, gdextension.SizeObject|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		track_idx int64
 		key_idx   int64
-	}{track_idx, key_idx})
+	}{track_idx, key_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.audio_track_get_key_stream, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Resource{gdclass.NewResource(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) AudioTrackGetKeyStartOffset(track_idx int64, key_idx int64) float64 { //gd:Animation.audio_track_get_key_start_offset
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.audio_track_get_key_start_offset, gdextension.SizeFloat|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		track_idx int64
 		key_idx   int64
-	}{track_idx, key_idx})
+	}{track_idx, key_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.audio_track_get_key_start_offset, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AudioTrackGetKeyEndOffset(track_idx int64, key_idx int64) float64 { //gd:Animation.audio_track_get_key_end_offset
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.audio_track_get_key_end_offset, gdextension.SizeFloat|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		track_idx int64
 		key_idx   int64
-	}{track_idx, key_idx})
+	}{track_idx, key_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.audio_track_get_key_end_offset, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AudioTrackSetUseBlend(track_idx int64, enable bool) { //gd:Animation.audio_track_set_use_blend
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.audio_track_set_use_blend, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		track_idx int64
 		enable    bool
-	}{track_idx, enable})
+	}{track_idx, enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.audio_track_set_use_blend, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AudioTrackIsUseBlend(track_idx int64) bool { //gd:Animation.audio_track_is_use_blend
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.audio_track_is_use_blend, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ track_idx int64 }{track_idx})
+	r_args := struct{ track_idx int64 }{track_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.audio_track_is_use_blend, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AnimationTrackInsertKey(track_idx int64, time float64, animation String.Name) int64 { //gd:Animation.animation_track_insert_key
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.animation_track_insert_key, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeStringName<<12), &struct {
+	r_args := struct {
 		track_idx int64
 		time      float64
-		animation gdextension.StringName
-	}{track_idx, time, pointers.Get(gd.InternalStringName(animation))})
+		animation gdunsafe.StringName
+	}{track_idx, time, pointers.Get(gd.InternalStringName(animation))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.animation_track_insert_key, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeStringName<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(animation)
 	var ret = r_ret
 	return ret
 }
 func (self class) AnimationTrackSetKeyAnimation(track_idx int64, key_idx int64, animation String.Name) { //gd:Animation.animation_track_set_key_animation
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.animation_track_set_key_animation, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeStringName<<12), &struct {
+	r_args := struct {
 		track_idx int64
 		key_idx   int64
-		animation gdextension.StringName
-	}{track_idx, key_idx, pointers.Get(gd.InternalStringName(animation))})
+		animation gdunsafe.StringName
+	}{track_idx, key_idx, pointers.Get(gd.InternalStringName(animation))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.animation_track_set_key_animation, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeStringName<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(animation)
 }
 func (self class) AnimationTrackGetKeyAnimation(track_idx int64, key_idx int64) String.Name { //gd:Animation.animation_track_get_key_animation
-	var r_ret = noescape.Call[gdextension.StringName](gd.ObjectChecked(self.AsObject()), methods.animation_track_get_key_animation, gdextension.SizeStringName|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		track_idx int64
 		key_idx   int64
-	}{track_idx, key_idx})
+	}{track_idx, key_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.StringName](methods.animation_track_get_key_animation, gdunsafe.Shape(gdunsafe.ShapeStringName|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) AddMarker(name String.Name, time float64) { //gd:Animation.add_marker
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_marker, 0|(gdextension.SizeStringName<<4)|(gdextension.SizeFloat<<8), &struct {
-		name gdextension.StringName
+	r_args := struct {
+		name gdunsafe.StringName
 		time float64
-	}{pointers.Get(gd.InternalStringName(name)), time})
+	}{pointers.Get(gd.InternalStringName(name)), time}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_marker, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) RemoveMarker(name String.Name) { //gd:Animation.remove_marker
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_marker, 0|(gdextension.SizeStringName<<4), &struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))})
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_marker, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) HasMarker(name String.Name) bool { //gd:Animation.has_marker
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.has_marker, gdextension.SizeBool|(gdextension.SizeStringName<<4), &struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))})
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_marker, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
 	return ret
 }
 func (self class) GetMarkerAtTime(time float64) String.Name { //gd:Animation.get_marker_at_time
-	var r_ret = noescape.Call[gdextension.StringName](gd.ObjectChecked(self.AsObject()), methods.get_marker_at_time, gdextension.SizeStringName|(gdextension.SizeFloat<<4), &struct{ time float64 }{time})
+	r_args := struct{ time float64 }{time}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.StringName](methods.get_marker_at_time, gdunsafe.Shape(gdunsafe.ShapeStringName|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) GetNextMarker(time float64) String.Name { //gd:Animation.get_next_marker
-	var r_ret = noescape.Call[gdextension.StringName](gd.ObjectChecked(self.AsObject()), methods.get_next_marker, gdextension.SizeStringName|(gdextension.SizeFloat<<4), &struct{ time float64 }{time})
+	r_args := struct{ time float64 }{time}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.StringName](methods.get_next_marker, gdunsafe.Shape(gdunsafe.ShapeStringName|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) GetPrevMarker(time float64) String.Name { //gd:Animation.get_prev_marker
-	var r_ret = noescape.Call[gdextension.StringName](gd.ObjectChecked(self.AsObject()), methods.get_prev_marker, gdextension.SizeStringName|(gdextension.SizeFloat<<4), &struct{ time float64 }{time})
+	r_args := struct{ time float64 }{time}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.StringName](methods.get_prev_marker, gdunsafe.Shape(gdunsafe.ShapeStringName|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) GetMarkerTime(name String.Name) float64 { //gd:Animation.get_marker_time
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_marker_time, gdextension.SizeFloat|(gdextension.SizeStringName<<4), &struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))})
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_marker_time, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
 	return ret
 }
 func (self class) GetMarkerNames() Packed.Strings { //gd:Animation.get_marker_names
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_marker_names, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_marker_names, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) GetMarkerColor(name String.Name) Color.RGBA { //gd:Animation.get_marker_color
-	var r_ret = noescape.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_marker_color, gdextension.SizeColor|(gdextension.SizeStringName<<4), &struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))})
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Color.RGBA](methods.get_marker_color, gdunsafe.Shape(gdunsafe.ShapeColor|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMarkerColor(name String.Name, color Color.RGBA) { //gd:Animation.set_marker_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_marker_color, 0|(gdextension.SizeStringName<<4)|(gdextension.SizeColor<<8), &struct {
-		name  gdextension.StringName
+	r_args := struct {
+		name  gdunsafe.StringName
 		color Color.RGBA
-	}{pointers.Get(gd.InternalStringName(name)), color})
+	}{pointers.Get(gd.InternalStringName(name)), color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_marker_color, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeColor<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) SetLength(time_sec float64) { //gd:Animation.set_length
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_length, 0|(gdextension.SizeFloat<<4), &struct{ time_sec float64 }{time_sec})
+	r_args := struct{ time_sec float64 }{time_sec}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLength() float64 { //gd:Animation.get_length
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_length, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_length, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetLoopMode(loop_mode LoopMode) { //gd:Animation.set_loop_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_loop_mode, 0|(gdextension.SizeInt<<4), &struct{ loop_mode LoopMode }{loop_mode})
+	r_args := struct{ loop_mode LoopMode }{loop_mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_loop_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLoopMode() LoopMode { //gd:Animation.get_loop_mode
-	var r_ret = jumponly.Call[LoopMode](gd.ObjectChecked(self.AsObject()), methods.get_loop_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[LoopMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_loop_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetStep(size_sec float64) { //gd:Animation.set_step
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_step, 0|(gdextension.SizeFloat<<4), &struct{ size_sec float64 }{size_sec})
+	r_args := struct{ size_sec float64 }{size_sec}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_step, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStep() float64 { //gd:Animation.get_step
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_step, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_step, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Clear() { //gd:Animation.clear
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) CopyTrack(track_idx int64, to_animation [1]gdclass.Animation) { //gd:Animation.copy_track
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.copy_track, 0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8), &struct {
+	r_args := struct {
 		track_idx    int64
-		to_animation gdextension.Object
-	}{track_idx, gdextension.Object(gdreference.GetObject(gdclass.GetAnimation(to_animation[0])[0]))})
+		to_animation gdunsafe.Object
+	}{track_idx, gdreference.GetObject(gdclass.GetAnimation(to_animation[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.copy_track, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(to_animation[0].Anchor())
 }
 func (self class) Optimize(allowed_velocity_err float64, allowed_angular_err float64, precision int64) { //gd:Animation.optimize
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.optimize, 0|(gdextension.SizeFloat<<4)|(gdextension.SizeFloat<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		allowed_velocity_err float64
 		allowed_angular_err  float64
 		precision            int64
-	}{allowed_velocity_err, allowed_angular_err, precision})
+	}{allowed_velocity_err, allowed_angular_err, precision}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.optimize, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Compress(page_size int64, fps int64, split_tolerance float64) { //gd:Animation.compress
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.compress, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeFloat<<12), &struct {
+	r_args := struct {
 		page_size       int64
 		fps             int64
 		split_tolerance float64
-	}{page_size, fps, split_tolerance})
+	}{page_size, fps, split_tolerance}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.compress, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCaptureIncluded() bool { //gd:Animation.is_capture_included
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_capture_included, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_capture_included, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

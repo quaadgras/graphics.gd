@@ -3,18 +3,16 @@ package gd_test
 import (
 	"testing"
 
+	gdunsafe "graphics.gd"
 	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/variant"
 	"graphics.gd/variant/Float"
 	"graphics.gd/variant/Vector3"
 )
 
 func TestZero(t *testing.T) {
-	var raw [3]uint64
-	gdextension.Host.Variants.Zero(gdextension.CallReturns[gdextension.Variant](&raw))
-	if raw[0] != 0 || raw[1] != 0 || raw[2] != 0 {
-		t.Fatal("Zero variant should be [0, 0, 0], got", raw)
+	if raw := gdunsafe.Nil(); raw != (gdunsafe.Variant{}) {
+		t.Fatal("the nil variant should be the zero Variant, got", raw)
 	}
 }
 

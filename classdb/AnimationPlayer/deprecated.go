@@ -6,8 +6,9 @@ package AnimationPlayer
 
 import "runtime"
 import "graphics.gd/internal/pointers"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/variant/Path"
 import "graphics.gd/variant/String"
@@ -91,7 +92,8 @@ func (self Instance) GetRoot() string { //gd:AnimationPlayer.get_root
 //
 // [AnimationMixer.CallbackModeProcess]: https://pkg.go.dev/graphics.gd/classdb/AnimationMixer#Instance.CallbackModeProcess
 func (self class) SetProcessCallback(mode AnimationProcessCallback) { //gd:AnimationPlayer.set_process_callback
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_process_callback, 0|(gdextension.SizeInt<<4), &struct{ mode AnimationProcessCallback }{mode})
+	r_args := struct{ mode AnimationProcessCallback }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_process_callback, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 
@@ -99,7 +101,8 @@ func (self class) SetProcessCallback(mode AnimationProcessCallback) { //gd:Anima
 //
 // [AnimationMixer.CallbackModeProcess]: https://pkg.go.dev/graphics.gd/classdb/AnimationMixer#Instance.CallbackModeProcess
 func (self class) GetProcessCallback() AnimationProcessCallback { //gd:AnimationPlayer.get_process_callback
-	var r_ret = noescape.Call[AnimationProcessCallback](gd.ObjectChecked(self.AsObject()), methods.get_process_callback, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[AnimationProcessCallback](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_process_callback, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -109,7 +112,8 @@ func (self class) GetProcessCallback() AnimationProcessCallback { //gd:Animation
 //
 // [AnimationMixer.CallbackModeMethod]: https://pkg.go.dev/graphics.gd/classdb/AnimationMixer#Instance.CallbackModeMethod
 func (self class) SetMethodCallMode(mode AnimationMethodCallMode) { //gd:AnimationPlayer.set_method_call_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_method_call_mode, 0|(gdextension.SizeInt<<4), &struct{ mode AnimationMethodCallMode }{mode})
+	r_args := struct{ mode AnimationMethodCallMode }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_method_call_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 
@@ -117,7 +121,8 @@ func (self class) SetMethodCallMode(mode AnimationMethodCallMode) { //gd:Animati
 //
 // [AnimationMixer.CallbackModeMethod]: https://pkg.go.dev/graphics.gd/classdb/AnimationMixer#Instance.CallbackModeMethod
 func (self class) GetMethodCallMode() AnimationMethodCallMode { //gd:AnimationPlayer.get_method_call_mode
-	var r_ret = noescape.Call[AnimationMethodCallMode](gd.ObjectChecked(self.AsObject()), methods.get_method_call_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[AnimationMethodCallMode](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_method_call_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -127,7 +132,8 @@ func (self class) GetMethodCallMode() AnimationMethodCallMode { //gd:AnimationPl
 //
 // [AnimationMixer.RootNode]: https://pkg.go.dev/graphics.gd/classdb/AnimationMixer#Instance.RootNode
 func (self class) SetRoot(path Path.ToNode) { //gd:AnimationPlayer.set_root
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_root, 0|(gdextension.SizeNodePath<<4), &struct{ path gdextension.NodePath }{pointers.Get(gd.InternalNodePath(path))})
+	r_args := struct{ path gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(path))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_root, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
@@ -136,7 +142,8 @@ func (self class) SetRoot(path Path.ToNode) { //gd:AnimationPlayer.set_root
 //
 // [AnimationMixer.RootNode]: https://pkg.go.dev/graphics.gd/classdb/AnimationMixer#Instance.RootNode
 func (self class) GetRoot() Path.ToNode { //gd:AnimationPlayer.get_root
-	var r_ret = noescape.Call[gdextension.NodePath](gd.ObjectChecked(self.AsObject()), methods.get_root, gdextension.SizeNodePath, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.NodePath](methods.get_root, gdunsafe.Shape(gdunsafe.ShapeNodePath), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret

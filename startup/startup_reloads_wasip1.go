@@ -19,10 +19,11 @@ import (
 	"os"
 	"slices"
 
+	gdunsafe "graphics.gd"
 	EngineClass "graphics.gd/classdb/Engine"
 	gd "graphics.gd/internal"
 	internal "graphics.gd/internal"
-	"graphics.gd/internal/gdextension"
+	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/internal/ring"
@@ -39,7 +40,7 @@ import (
 //go:wasmexport reloads_adopt
 func reloads_adopt(class uint64, obj uint64) uint64 {
 	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
-	return uint64(gd.ExtensionInstanceAdopt(gdextension.ExtensionClassID(class), gdextension.Object(obj)))
+	return uint64(gd.ExtensionInstanceAdopt(uintptr(class), gdcast.To[gdunsafe.Object](obj)))
 }
 
 // reloads_ready signals that the guest's registrations are queued: the
@@ -125,9 +126,9 @@ func (engine *engineAsSharedLibrary) Rendering() iter.Seq[Float.X] {
 }
 
 func init() {
-	gdextension.On.Engine = gdextension.CallbacksForEngine{
-		Init: func(level gdextension.InitializationLevel) {
-			gd.Init(level)
+	lifecycle.Engine = engineCallbacks{
+		Init: func(level gdunsafe.InitializationLevel) {
+			gd.Init(gdunsafe.InitializationLevel(level))
 			if level == 2 {
 				for _, fn := range gd.StartupFunctions {
 					fn()
@@ -137,7 +138,7 @@ func init() {
 				}
 			}
 		},
-		Exit: func(level gdextension.InitializationLevel) {
+		Exit: func(level gdunsafe.InitializationLevel) {
 			// On a module swap the engine keeps running and never fires
 			// exit callbacks, so cleanup normally runs at the end of
 			// Scene. When the host does forward the scene level exit,
@@ -149,14 +150,14 @@ func init() {
 			}
 		},
 	}
-	gdextension.On.MainLoop.FirstFrame = func() {
+	lifecycle.MainLoop.FirstFrame = func() {
 		internal.LinkPlatform() // the platform API classes exist now (see internal.PlatformLinks)
 		Callable.Cycle()
 		if EngineClass.IsEditorHint() {
 			editorSetup()
 		}
 	}
-	gdextension.On.MainLoop.EveryFrame = func() {
+	lifecycle.MainLoop.EveryFrame = func() {
 		Callable.Cycle()
 		// Nothing drains the guest's ring at callback returns (natively
 		// gd.c does), so flush buffered calls once a frame, as the native
@@ -170,5 +171,5 @@ func init() {
 		gdreference.GC(gd.Free)
 		pointers.Cycle()
 	}
-	gdextension.On.MainLoop.FinalFrame = func() {}
+	lifecycle.MainLoop.FinalFrame = func() {}
 }

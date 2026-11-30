@@ -43,9 +43,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -90,7 +91,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -100,7 +103,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -133,91 +136,91 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.Tree
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	clear                           gdextension.MethodForClass `hash:"3218959716"`
-	create_item                     gdextension.MethodForClass `hash:"528467046"`
-	get_root                        gdextension.MethodForClass `hash:"1514277247"`
-	set_column_custom_minimum_width gdextension.MethodForClass `hash:"3937882851"`
-	set_column_expand               gdextension.MethodForClass `hash:"300928843"`
-	set_column_expand_ratio         gdextension.MethodForClass `hash:"3937882851"`
-	set_column_clip_content         gdextension.MethodForClass `hash:"300928843"`
-	is_column_expanding             gdextension.MethodForClass `hash:"1116898809"`
-	is_column_clipping_content      gdextension.MethodForClass `hash:"1116898809"`
-	get_column_expand_ratio         gdextension.MethodForClass `hash:"923996154"`
-	get_column_width                gdextension.MethodForClass `hash:"923996154"`
-	get_custom_drawing_canvas_item  gdextension.MethodForClass `hash:"2944877500"`
-	set_hide_root                   gdextension.MethodForClass `hash:"2586408642"`
-	is_root_hidden                  gdextension.MethodForClass `hash:"36873697"`
-	get_next_selected               gdextension.MethodForClass `hash:"873446299"`
-	get_selected                    gdextension.MethodForClass `hash:"1514277247"`
-	set_selected                    gdextension.MethodForClass `hash:"2662547442"`
-	get_selected_column             gdextension.MethodForClass `hash:"3905245786"`
-	get_pressed_button              gdextension.MethodForClass `hash:"3905245786"`
-	set_select_mode                 gdextension.MethodForClass `hash:"3223887270"`
-	get_select_mode                 gdextension.MethodForClass `hash:"100748571"`
-	deselect_all                    gdextension.MethodForClass `hash:"3218959716"`
-	set_columns                     gdextension.MethodForClass `hash:"1286410249"`
-	get_columns                     gdextension.MethodForClass `hash:"3905245786"`
-	get_edited                      gdextension.MethodForClass `hash:"1514277247"`
-	get_edited_column               gdextension.MethodForClass `hash:"3905245786"`
-	edit_selected                   gdextension.MethodForClass `hash:"2595650253"`
-	get_custom_popup_rect           gdextension.MethodForClass `hash:"1639390495"`
-	get_item_area_rect              gdextension.MethodForClass `hash:"47968679"`
-	get_item_at_position            gdextension.MethodForClass `hash:"4193340126"`
-	get_column_at_position          gdextension.MethodForClass `hash:"3820158470"`
-	get_drop_section_at_position    gdextension.MethodForClass `hash:"3820158470"`
-	get_button_id_at_position       gdextension.MethodForClass `hash:"3820158470"`
-	ensure_cursor_is_visible        gdextension.MethodForClass `hash:"3218959716"`
-	set_column_titles_visible       gdextension.MethodForClass `hash:"2586408642"`
-	are_column_titles_visible       gdextension.MethodForClass `hash:"36873697"`
-	set_column_title                gdextension.MethodForClass `hash:"501894301"`
-	get_column_title                gdextension.MethodForClass `hash:"844755477"`
-	set_column_title_tooltip_text   gdextension.MethodForClass `hash:"501894301"`
-	get_column_title_tooltip_text   gdextension.MethodForClass `hash:"844755477"`
-	set_column_title_alignment      gdextension.MethodForClass `hash:"3276431499"`
-	get_column_title_alignment      gdextension.MethodForClass `hash:"4171562184"`
-	set_column_title_direction      gdextension.MethodForClass `hash:"1707680378"`
-	get_column_title_direction      gdextension.MethodForClass `hash:"4235602388"`
-	set_column_title_language       gdextension.MethodForClass `hash:"501894301"`
-	get_column_title_language       gdextension.MethodForClass `hash:"844755477"`
-	get_scroll                      gdextension.MethodForClass `hash:"3341600327"`
-	scroll_to_item                  gdextension.MethodForClass `hash:"1314737213"`
-	set_h_scroll_enabled            gdextension.MethodForClass `hash:"2586408642"`
-	is_h_scroll_enabled             gdextension.MethodForClass `hash:"36873697"`
-	set_v_scroll_enabled            gdextension.MethodForClass `hash:"2586408642"`
-	is_v_scroll_enabled             gdextension.MethodForClass `hash:"36873697"`
-	set_scroll_hint_mode            gdextension.MethodForClass `hash:"415911924"`
-	get_scroll_hint_mode            gdextension.MethodForClass `hash:"553087187"`
-	set_tile_scroll_hint            gdextension.MethodForClass `hash:"2586408642"`
-	is_scroll_hint_tiled            gdextension.MethodForClass `hash:"2240911060"`
-	set_hide_folding                gdextension.MethodForClass `hash:"2586408642"`
-	is_folding_hidden               gdextension.MethodForClass `hash:"36873697"`
-	set_enable_recursive_folding    gdextension.MethodForClass `hash:"2586408642"`
-	is_recursive_folding_enabled    gdextension.MethodForClass `hash:"36873697"`
-	set_enable_drag_unfolding       gdextension.MethodForClass `hash:"2586408642"`
-	is_drag_unfolding_enabled       gdextension.MethodForClass `hash:"36873697"`
-	set_drop_mode_flags             gdextension.MethodForClass `hash:"1286410249"`
-	get_drop_mode_flags             gdextension.MethodForClass `hash:"3905245786"`
-	set_allow_rmb_select            gdextension.MethodForClass `hash:"2586408642"`
-	get_allow_rmb_select            gdextension.MethodForClass `hash:"36873697"`
-	set_allow_reselect              gdextension.MethodForClass `hash:"2586408642"`
-	get_allow_reselect              gdextension.MethodForClass `hash:"36873697"`
-	set_allow_search                gdextension.MethodForClass `hash:"2586408642"`
-	get_allow_search                gdextension.MethodForClass `hash:"36873697"`
-	set_auto_tooltip                gdextension.MethodForClass `hash:"2586408642"`
-	is_auto_tooltip_enabled         gdextension.MethodForClass `hash:"36873697"`
+	clear                           gdunsafe.Method `hash:"3218959716"`
+	create_item                     gdunsafe.Method `hash:"528467046"`
+	get_root                        gdunsafe.Method `hash:"1514277247"`
+	set_column_custom_minimum_width gdunsafe.Method `hash:"3937882851"`
+	set_column_expand               gdunsafe.Method `hash:"300928843"`
+	set_column_expand_ratio         gdunsafe.Method `hash:"3937882851"`
+	set_column_clip_content         gdunsafe.Method `hash:"300928843"`
+	is_column_expanding             gdunsafe.Method `hash:"1116898809"`
+	is_column_clipping_content      gdunsafe.Method `hash:"1116898809"`
+	get_column_expand_ratio         gdunsafe.Method `hash:"923996154"`
+	get_column_width                gdunsafe.Method `hash:"923996154"`
+	get_custom_drawing_canvas_item  gdunsafe.Method `hash:"2944877500"`
+	set_hide_root                   gdunsafe.Method `hash:"2586408642"`
+	is_root_hidden                  gdunsafe.Method `hash:"36873697"`
+	get_next_selected               gdunsafe.Method `hash:"873446299"`
+	get_selected                    gdunsafe.Method `hash:"1514277247"`
+	set_selected                    gdunsafe.Method `hash:"2662547442"`
+	get_selected_column             gdunsafe.Method `hash:"3905245786"`
+	get_pressed_button              gdunsafe.Method `hash:"3905245786"`
+	set_select_mode                 gdunsafe.Method `hash:"3223887270"`
+	get_select_mode                 gdunsafe.Method `hash:"100748571"`
+	deselect_all                    gdunsafe.Method `hash:"3218959716"`
+	set_columns                     gdunsafe.Method `hash:"1286410249"`
+	get_columns                     gdunsafe.Method `hash:"3905245786"`
+	get_edited                      gdunsafe.Method `hash:"1514277247"`
+	get_edited_column               gdunsafe.Method `hash:"3905245786"`
+	edit_selected                   gdunsafe.Method `hash:"2595650253"`
+	get_custom_popup_rect           gdunsafe.Method `hash:"1639390495"`
+	get_item_area_rect              gdunsafe.Method `hash:"47968679"`
+	get_item_at_position            gdunsafe.Method `hash:"4193340126"`
+	get_column_at_position          gdunsafe.Method `hash:"3820158470"`
+	get_drop_section_at_position    gdunsafe.Method `hash:"3820158470"`
+	get_button_id_at_position       gdunsafe.Method `hash:"3820158470"`
+	ensure_cursor_is_visible        gdunsafe.Method `hash:"3218959716"`
+	set_column_titles_visible       gdunsafe.Method `hash:"2586408642"`
+	are_column_titles_visible       gdunsafe.Method `hash:"36873697"`
+	set_column_title                gdunsafe.Method `hash:"501894301"`
+	get_column_title                gdunsafe.Method `hash:"844755477"`
+	set_column_title_tooltip_text   gdunsafe.Method `hash:"501894301"`
+	get_column_title_tooltip_text   gdunsafe.Method `hash:"844755477"`
+	set_column_title_alignment      gdunsafe.Method `hash:"3276431499"`
+	get_column_title_alignment      gdunsafe.Method `hash:"4171562184"`
+	set_column_title_direction      gdunsafe.Method `hash:"1707680378"`
+	get_column_title_direction      gdunsafe.Method `hash:"4235602388"`
+	set_column_title_language       gdunsafe.Method `hash:"501894301"`
+	get_column_title_language       gdunsafe.Method `hash:"844755477"`
+	get_scroll                      gdunsafe.Method `hash:"3341600327"`
+	scroll_to_item                  gdunsafe.Method `hash:"1314737213"`
+	set_h_scroll_enabled            gdunsafe.Method `hash:"2586408642"`
+	is_h_scroll_enabled             gdunsafe.Method `hash:"36873697"`
+	set_v_scroll_enabled            gdunsafe.Method `hash:"2586408642"`
+	is_v_scroll_enabled             gdunsafe.Method `hash:"36873697"`
+	set_scroll_hint_mode            gdunsafe.Method `hash:"415911924"`
+	get_scroll_hint_mode            gdunsafe.Method `hash:"553087187"`
+	set_tile_scroll_hint            gdunsafe.Method `hash:"2586408642"`
+	is_scroll_hint_tiled            gdunsafe.Method `hash:"2240911060"`
+	set_hide_folding                gdunsafe.Method `hash:"2586408642"`
+	is_folding_hidden               gdunsafe.Method `hash:"36873697"`
+	set_enable_recursive_folding    gdunsafe.Method `hash:"2586408642"`
+	is_recursive_folding_enabled    gdunsafe.Method `hash:"36873697"`
+	set_enable_drag_unfolding       gdunsafe.Method `hash:"2586408642"`
+	is_drag_unfolding_enabled       gdunsafe.Method `hash:"36873697"`
+	set_drop_mode_flags             gdunsafe.Method `hash:"1286410249"`
+	get_drop_mode_flags             gdunsafe.Method `hash:"3905245786"`
+	set_allow_rmb_select            gdunsafe.Method `hash:"2586408642"`
+	get_allow_rmb_select            gdunsafe.Method `hash:"36873697"`
+	set_allow_reselect              gdunsafe.Method `hash:"2586408642"`
+	get_allow_reselect              gdunsafe.Method `hash:"36873697"`
+	set_allow_search                gdunsafe.Method `hash:"2586408642"`
+	get_allow_search                gdunsafe.Method `hash:"36873697"`
+	set_auto_tooltip                gdunsafe.Method `hash:"2586408642"`
+	is_auto_tooltip_enabled         gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("Tree")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("Tree")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -707,14 +710,14 @@ type class [1]gdclass.Tree
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewTree(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewTree(obj[0])
 		return true
 	}
@@ -730,15 +733,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetTree(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.Tree{gdclass.NewTree(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.Tree{gdclass.NewTree(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -968,421 +971,493 @@ func (self Instance) SetTileScrollHint(value bool) Instance { //gd:Tree.tile_scr
 }
 
 func (self class) Clear() { //gd:Tree.clear
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) CreateItem(parent [1]gdclass.TreeItem, index int64) [1]gdclass.TreeItem { //gd:Tree.create_item
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.create_item, gdextension.SizeObject|(gdextension.SizeObject<<4)|(gdextension.SizeInt<<8), &struct {
-		parent gdextension.Object
+	r_args := struct {
+		parent gdunsafe.Object
 		index  int64
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetTreeItem(parent[0])[0])), index})
+	}{gdreference.GetObject(gdclass.GetTreeItem(parent[0])[0]), index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.create_item, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(parent[0].Anchor())
 	var ret = [1]gdclass.TreeItem{gdclass.NewTreeItem(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) GetRoot() [1]gdclass.TreeItem { //gd:Tree.get_root
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_root, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_root, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.TreeItem{gdclass.NewTreeItem(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) SetColumnCustomMinimumWidth(column int64, min_width int64) { //gd:Tree.set_column_custom_minimum_width
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_column_custom_minimum_width, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		column    int64
 		min_width int64
-	}{column, min_width})
+	}{column, min_width}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_column_custom_minimum_width, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetColumnExpand(column int64, expand bool) { //gd:Tree.set_column_expand
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_column_expand, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		column int64
 		expand bool
-	}{column, expand})
+	}{column, expand}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_column_expand, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetColumnExpandRatio(column int64, ratio int64) { //gd:Tree.set_column_expand_ratio
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_column_expand_ratio, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		column int64
 		ratio  int64
-	}{column, ratio})
+	}{column, ratio}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_column_expand_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetColumnClipContent(column int64, enable bool) { //gd:Tree.set_column_clip_content
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_column_clip_content, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		column int64
 		enable bool
-	}{column, enable})
+	}{column, enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_column_clip_content, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsColumnExpanding(column int64) bool { //gd:Tree.is_column_expanding
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_column_expanding, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ column int64 }{column})
+	r_args := struct{ column int64 }{column}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_column_expanding, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) IsColumnClippingContent(column int64) bool { //gd:Tree.is_column_clipping_content
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_column_clipping_content, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ column int64 }{column})
+	r_args := struct{ column int64 }{column}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_column_clipping_content, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetColumnExpandRatio(column int64) int64 { //gd:Tree.get_column_expand_ratio
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_column_expand_ratio, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ column int64 }{column})
+	r_args := struct{ column int64 }{column}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_column_expand_ratio, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetColumnWidth(column int64) int64 { //gd:Tree.get_column_width
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_column_width, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ column int64 }{column})
+	r_args := struct{ column int64 }{column}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_column_width, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCustomDrawingCanvasItem() RID.Any { //gd:Tree.get_custom_drawing_canvas_item
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_custom_drawing_canvas_item, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.get_custom_drawing_canvas_item, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHideRoot(enable bool) { //gd:Tree.set_hide_root
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_hide_root, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_hide_root, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsRootHidden() bool { //gd:Tree.is_root_hidden
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_root_hidden, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_root_hidden, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetNextSelected(from [1]gdclass.TreeItem) [1]gdclass.TreeItem { //gd:Tree.get_next_selected
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_next_selected, gdextension.SizeObject|(gdextension.SizeObject<<4), &struct{ from gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetTreeItem(from[0])[0]))})
+	r_args := struct{ from gdunsafe.Object }{gdreference.GetObject(gdclass.GetTreeItem(from[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_next_selected, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(from[0].Anchor())
 	var ret = [1]gdclass.TreeItem{gdclass.NewTreeItem(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) GetSelected() [1]gdclass.TreeItem { //gd:Tree.get_selected
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_selected, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_selected, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.TreeItem{gdclass.NewTreeItem(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) SetSelected(item [1]gdclass.TreeItem, column int64) { //gd:Tree.set_selected
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_selected, 0|(gdextension.SizeObject<<4)|(gdextension.SizeInt<<8), &struct {
-		item   gdextension.Object
+	r_args := struct {
+		item   gdunsafe.Object
 		column int64
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetTreeItem(item[0])[0])), column})
+	}{gdreference.GetObject(gdclass.GetTreeItem(item[0])[0]), column}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_selected, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(item[0].Anchor())
 }
 func (self class) GetSelectedColumn() int64 { //gd:Tree.get_selected_column
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_selected_column, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_selected_column, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetPressedButton() int64 { //gd:Tree.get_pressed_button
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_pressed_button, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_pressed_button, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSelectMode(mode SelectMode) { //gd:Tree.set_select_mode
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_select_mode, 0|(gdextension.SizeInt<<4), &struct{ mode SelectMode }{mode})
+	r_args := struct{ mode SelectMode }{mode}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_select_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSelectMode() SelectMode { //gd:Tree.get_select_mode
-	var r_ret = jumponly.Call[SelectMode](gd.ObjectChecked(self.AsObject()), methods.get_select_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[SelectMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_select_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) DeselectAll() { //gd:Tree.deselect_all
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.deselect_all, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.deselect_all, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetColumns(amount int64) { //gd:Tree.set_columns
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_columns, 0|(gdextension.SizeInt<<4), &struct{ amount int64 }{amount})
+	r_args := struct{ amount int64 }{amount}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_columns, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetColumns() int64 { //gd:Tree.get_columns
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_columns, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_columns, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetEdited() [1]gdclass.TreeItem { //gd:Tree.get_edited
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_edited, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_edited, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.TreeItem{gdclass.NewTreeItem(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) GetEditedColumn() int64 { //gd:Tree.get_edited_column
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_edited_column, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_edited_column, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) EditSelected(force_edit bool) bool { //gd:Tree.edit_selected
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.edit_selected, gdextension.SizeBool|(gdextension.SizeBool<<4), &struct{ force_edit bool }{force_edit})
+	r_args := struct{ force_edit bool }{force_edit}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.edit_selected, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCustomPopupRect() Rect2.PositionSize { //gd:Tree.get_custom_popup_rect
-	var r_ret = jumponly.Call[Rect2.PositionSize](gd.ObjectChecked(self.AsObject()), methods.get_custom_popup_rect, gdextension.SizeRect2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Rect2.PositionSize](gd.ObjectChecked(self.AsObject()), methods.get_custom_popup_rect, gdunsafe.Shape(gdunsafe.ShapeRect2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetItemAreaRect(item [1]gdclass.TreeItem, column int64, button_index int64) Rect2.PositionSize { //gd:Tree.get_item_area_rect
-	var r_ret = noescape.Call[Rect2.PositionSize](gd.ObjectChecked(self.AsObject()), methods.get_item_area_rect, gdextension.SizeRect2|(gdextension.SizeObject<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
-		item         gdextension.Object
+	r_args := struct {
+		item         gdunsafe.Object
 		column       int64
 		button_index int64
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetTreeItem(item[0])[0])), column, button_index})
+	}{gdreference.GetObject(gdclass.GetTreeItem(item[0])[0]), column, button_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Rect2.PositionSize](methods.get_item_area_rect, gdunsafe.Shape(gdunsafe.ShapeRect2|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(item[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetItemAtPosition(position Vector2.XY) [1]gdclass.TreeItem { //gd:Tree.get_item_at_position
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_item_at_position, gdextension.SizeObject|(gdextension.SizeVector2<<4), &struct{ position Vector2.XY }{position})
+	r_args := struct{ position Vector2.XY }{position}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_item_at_position, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.TreeItem{gdclass.NewTreeItem(gdreference.LetObject(r_ret))}
 	return ret
 }
 func (self class) GetColumnAtPosition(position Vector2.XY) int64 { //gd:Tree.get_column_at_position
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_column_at_position, gdextension.SizeInt|(gdextension.SizeVector2<<4), &struct{ position Vector2.XY }{position})
+	r_args := struct{ position Vector2.XY }{position}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_column_at_position, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetDropSectionAtPosition(position Vector2.XY) int64 { //gd:Tree.get_drop_section_at_position
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_drop_section_at_position, gdextension.SizeInt|(gdextension.SizeVector2<<4), &struct{ position Vector2.XY }{position})
+	r_args := struct{ position Vector2.XY }{position}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_drop_section_at_position, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetButtonIdAtPosition(position Vector2.XY) int64 { //gd:Tree.get_button_id_at_position
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_button_id_at_position, gdextension.SizeInt|(gdextension.SizeVector2<<4), &struct{ position Vector2.XY }{position})
+	r_args := struct{ position Vector2.XY }{position}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_button_id_at_position, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) EnsureCursorIsVisible() { //gd:Tree.ensure_cursor_is_visible
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.ensure_cursor_is_visible, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.ensure_cursor_is_visible, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetColumnTitlesVisible(visible bool) { //gd:Tree.set_column_titles_visible
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_column_titles_visible, 0|(gdextension.SizeBool<<4), &struct{ visible bool }{visible})
+	r_args := struct{ visible bool }{visible}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_column_titles_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AreColumnTitlesVisible() bool { //gd:Tree.are_column_titles_visible
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.are_column_titles_visible, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.are_column_titles_visible, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetColumnTitle(column int64, title String.Readable) { //gd:Tree.set_column_title
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_column_title, 0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		column int64
-		title  gdextension.String
-	}{column, pointers.Get(gd.InternalString(title))})
+		title  gdunsafe.String
+	}{column, pointers.Get(gd.InternalString(title))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_column_title, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(title)
 }
 func (self class) GetColumnTitle(column int64) String.Readable { //gd:Tree.get_column_title
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_column_title, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ column int64 }{column})
+	r_args := struct{ column int64 }{column}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_column_title, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetColumnTitleTooltipText(column int64, tooltip_text String.Readable) { //gd:Tree.set_column_title_tooltip_text
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_column_title_tooltip_text, 0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		column       int64
-		tooltip_text gdextension.String
-	}{column, pointers.Get(gd.InternalString(tooltip_text))})
+		tooltip_text gdunsafe.String
+	}{column, pointers.Get(gd.InternalString(tooltip_text))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_column_title_tooltip_text, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(tooltip_text)
 }
 func (self class) GetColumnTitleTooltipText(column int64) String.Readable { //gd:Tree.get_column_title_tooltip_text
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_column_title_tooltip_text, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ column int64 }{column})
+	r_args := struct{ column int64 }{column}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_column_title_tooltip_text, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetColumnTitleAlignment(column int64, title_alignment GUI.HorizontalAlignment) { //gd:Tree.set_column_title_alignment
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_column_title_alignment, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		column          int64
 		title_alignment GUI.HorizontalAlignment
-	}{column, title_alignment})
+	}{column, title_alignment}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_column_title_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetColumnTitleAlignment(column int64) GUI.HorizontalAlignment { //gd:Tree.get_column_title_alignment
-	var r_ret = noescape.Call[GUI.HorizontalAlignment](gd.ObjectChecked(self.AsObject()), methods.get_column_title_alignment, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ column int64 }{column})
+	r_args := struct{ column int64 }{column}
+	var r_ret = gdcast.To[GUI.HorizontalAlignment](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_column_title_alignment, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetColumnTitleDirection(column int64, direction Control.TextDirection) { //gd:Tree.set_column_title_direction
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_column_title_direction, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		column    int64
 		direction Control.TextDirection
-	}{column, direction})
+	}{column, direction}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_column_title_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetColumnTitleDirection(column int64) Control.TextDirection { //gd:Tree.get_column_title_direction
-	var r_ret = noescape.Call[Control.TextDirection](gd.ObjectChecked(self.AsObject()), methods.get_column_title_direction, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ column int64 }{column})
+	r_args := struct{ column int64 }{column}
+	var r_ret = gdcast.To[Control.TextDirection](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_column_title_direction, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetColumnTitleLanguage(column int64, language String.Readable) { //gd:Tree.set_column_title_language
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_column_title_language, 0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		column   int64
-		language gdextension.String
-	}{column, pointers.Get(gd.InternalString(language))})
+		language gdunsafe.String
+	}{column, pointers.Get(gd.InternalString(language))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_column_title_language, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(language)
 }
 func (self class) GetColumnTitleLanguage(column int64) String.Readable { //gd:Tree.get_column_title_language
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_column_title_language, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ column int64 }{column})
+	r_args := struct{ column int64 }{column}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_column_title_language, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetScroll() Vector2.XY { //gd:Tree.get_scroll
-	var r_ret = noescape.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_scroll, gdextension.SizeVector2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2.XY](methods.get_scroll, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ScrollToItem(item [1]gdclass.TreeItem, center_on_item bool) { //gd:Tree.scroll_to_item
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.scroll_to_item, 0|(gdextension.SizeObject<<4)|(gdextension.SizeBool<<8), &struct {
-		item           gdextension.Object
+	r_args := struct {
+		item           gdunsafe.Object
 		center_on_item bool
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetTreeItem(item[0])[0])), center_on_item})
+	}{gdreference.GetObject(gdclass.GetTreeItem(item[0])[0]), center_on_item}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.scroll_to_item, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(item[0].Anchor())
 }
 func (self class) SetHScrollEnabled(h_scroll bool) { //gd:Tree.set_h_scroll_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_h_scroll_enabled, 0|(gdextension.SizeBool<<4), &struct{ h_scroll bool }{h_scroll})
+	r_args := struct{ h_scroll bool }{h_scroll}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_h_scroll_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsHScrollEnabled() bool { //gd:Tree.is_h_scroll_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_h_scroll_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_h_scroll_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetVScrollEnabled(h_scroll bool) { //gd:Tree.set_v_scroll_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_v_scroll_enabled, 0|(gdextension.SizeBool<<4), &struct{ h_scroll bool }{h_scroll})
+	r_args := struct{ h_scroll bool }{h_scroll}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_v_scroll_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsVScrollEnabled() bool { //gd:Tree.is_v_scroll_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_v_scroll_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_v_scroll_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetScrollHintMode(scroll_hint_mode ScrollHintMode) { //gd:Tree.set_scroll_hint_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_scroll_hint_mode, 0|(gdextension.SizeInt<<4), &struct{ scroll_hint_mode ScrollHintMode }{scroll_hint_mode})
+	r_args := struct{ scroll_hint_mode ScrollHintMode }{scroll_hint_mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scroll_hint_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetScrollHintMode() ScrollHintMode { //gd:Tree.get_scroll_hint_mode
-	var r_ret = jumponly.Call[ScrollHintMode](gd.ObjectChecked(self.AsObject()), methods.get_scroll_hint_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[ScrollHintMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_scroll_hint_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTileScrollHint(tile_scroll_hint bool) { //gd:Tree.set_tile_scroll_hint
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_tile_scroll_hint, 0|(gdextension.SizeBool<<4), &struct{ tile_scroll_hint bool }{tile_scroll_hint})
+	r_args := struct{ tile_scroll_hint bool }{tile_scroll_hint}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tile_scroll_hint, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsScrollHintTiled() bool { //gd:Tree.is_scroll_hint_tiled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_scroll_hint_tiled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_scroll_hint_tiled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetHideFolding(hide bool) { //gd:Tree.set_hide_folding
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_hide_folding, 0|(gdextension.SizeBool<<4), &struct{ hide bool }{hide})
+	r_args := struct{ hide bool }{hide}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_hide_folding, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFoldingHidden() bool { //gd:Tree.is_folding_hidden
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_folding_hidden, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_folding_hidden, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEnableRecursiveFolding(enable bool) { //gd:Tree.set_enable_recursive_folding
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_enable_recursive_folding, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_enable_recursive_folding, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsRecursiveFoldingEnabled() bool { //gd:Tree.is_recursive_folding_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_recursive_folding_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_recursive_folding_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEnableDragUnfolding(enable bool) { //gd:Tree.set_enable_drag_unfolding
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_enable_drag_unfolding, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_enable_drag_unfolding, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDragUnfoldingEnabled() bool { //gd:Tree.is_drag_unfolding_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_drag_unfolding_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_drag_unfolding_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDropModeFlags(flags int64) { //gd:Tree.set_drop_mode_flags
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_drop_mode_flags, 0|(gdextension.SizeInt<<4), &struct{ flags int64 }{flags})
+	r_args := struct{ flags int64 }{flags}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_drop_mode_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDropModeFlags() int64 { //gd:Tree.get_drop_mode_flags
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_drop_mode_flags, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_drop_mode_flags, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAllowRmbSelect(allow bool) { //gd:Tree.set_allow_rmb_select
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_allow_rmb_select, 0|(gdextension.SizeBool<<4), &struct{ allow bool }{allow})
+	r_args := struct{ allow bool }{allow}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_allow_rmb_select, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAllowRmbSelect() bool { //gd:Tree.get_allow_rmb_select
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_allow_rmb_select, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_allow_rmb_select, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAllowReselect(allow bool) { //gd:Tree.set_allow_reselect
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_allow_reselect, 0|(gdextension.SizeBool<<4), &struct{ allow bool }{allow})
+	r_args := struct{ allow bool }{allow}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_allow_reselect, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAllowReselect() bool { //gd:Tree.get_allow_reselect
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_allow_reselect, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_allow_reselect, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAllowSearch(allow bool) { //gd:Tree.set_allow_search
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_allow_search, 0|(gdextension.SizeBool<<4), &struct{ allow bool }{allow})
+	r_args := struct{ allow bool }{allow}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_allow_search, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAllowSearch() bool { //gd:Tree.get_allow_search
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_allow_search, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_allow_search, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAutoTooltip(enable bool) { //gd:Tree.set_auto_tooltip
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_auto_tooltip, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_auto_tooltip, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAutoTooltipEnabled() bool { //gd:Tree.is_auto_tooltip_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_auto_tooltip_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_auto_tooltip_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -16,9 +16,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -59,7 +60,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -69,7 +72,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -102,54 +105,54 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.SkeletonModification2DJiggle
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_target_node              gdextension.MethodForClass `hash:"1348162250"`
-	get_target_node              gdextension.MethodForClass `hash:"4075236667"`
-	set_jiggle_data_chain_length gdextension.MethodForClass `hash:"1286410249"`
-	get_jiggle_data_chain_length gdextension.MethodForClass `hash:"2455072627"`
-	set_stiffness                gdextension.MethodForClass `hash:"373806689"`
-	get_stiffness                gdextension.MethodForClass `hash:"1740695150"`
-	set_mass                     gdextension.MethodForClass `hash:"373806689"`
-	get_mass                     gdextension.MethodForClass `hash:"1740695150"`
-	set_damping                  gdextension.MethodForClass `hash:"373806689"`
-	get_damping                  gdextension.MethodForClass `hash:"1740695150"`
-	set_use_gravity              gdextension.MethodForClass `hash:"2586408642"`
-	get_use_gravity              gdextension.MethodForClass `hash:"36873697"`
-	set_gravity                  gdextension.MethodForClass `hash:"743155724"`
-	get_gravity                  gdextension.MethodForClass `hash:"3341600327"`
-	set_use_colliders            gdextension.MethodForClass `hash:"2586408642"`
-	get_use_colliders            gdextension.MethodForClass `hash:"36873697"`
-	set_collision_mask           gdextension.MethodForClass `hash:"1286410249"`
-	get_collision_mask           gdextension.MethodForClass `hash:"3905245786"`
-	reset                        gdextension.MethodForClass `hash:"3218959716"`
-	set_jiggle_joint_bone2d_node gdextension.MethodForClass `hash:"2761262315"`
-	get_jiggle_joint_bone2d_node gdextension.MethodForClass `hash:"408788394"`
-	set_jiggle_joint_bone_index  gdextension.MethodForClass `hash:"3937882851"`
-	get_jiggle_joint_bone_index  gdextension.MethodForClass `hash:"923996154"`
-	set_jiggle_joint_override    gdextension.MethodForClass `hash:"300928843"`
-	get_jiggle_joint_override    gdextension.MethodForClass `hash:"1116898809"`
-	set_jiggle_joint_stiffness   gdextension.MethodForClass `hash:"1602489585"`
-	get_jiggle_joint_stiffness   gdextension.MethodForClass `hash:"2339986948"`
-	set_jiggle_joint_mass        gdextension.MethodForClass `hash:"1602489585"`
-	get_jiggle_joint_mass        gdextension.MethodForClass `hash:"2339986948"`
-	set_jiggle_joint_damping     gdextension.MethodForClass `hash:"1602489585"`
-	get_jiggle_joint_damping     gdextension.MethodForClass `hash:"2339986948"`
-	set_jiggle_joint_use_gravity gdextension.MethodForClass `hash:"300928843"`
-	get_jiggle_joint_use_gravity gdextension.MethodForClass `hash:"1116898809"`
-	set_jiggle_joint_gravity     gdextension.MethodForClass `hash:"163021252"`
-	get_jiggle_joint_gravity     gdextension.MethodForClass `hash:"2299179447"`
+	set_target_node              gdunsafe.Method `hash:"1348162250"`
+	get_target_node              gdunsafe.Method `hash:"4075236667"`
+	set_jiggle_data_chain_length gdunsafe.Method `hash:"1286410249"`
+	get_jiggle_data_chain_length gdunsafe.Method `hash:"2455072627"`
+	set_stiffness                gdunsafe.Method `hash:"373806689"`
+	get_stiffness                gdunsafe.Method `hash:"1740695150"`
+	set_mass                     gdunsafe.Method `hash:"373806689"`
+	get_mass                     gdunsafe.Method `hash:"1740695150"`
+	set_damping                  gdunsafe.Method `hash:"373806689"`
+	get_damping                  gdunsafe.Method `hash:"1740695150"`
+	set_use_gravity              gdunsafe.Method `hash:"2586408642"`
+	get_use_gravity              gdunsafe.Method `hash:"36873697"`
+	set_gravity                  gdunsafe.Method `hash:"743155724"`
+	get_gravity                  gdunsafe.Method `hash:"3341600327"`
+	set_use_colliders            gdunsafe.Method `hash:"2586408642"`
+	get_use_colliders            gdunsafe.Method `hash:"36873697"`
+	set_collision_mask           gdunsafe.Method `hash:"1286410249"`
+	get_collision_mask           gdunsafe.Method `hash:"3905245786"`
+	reset                        gdunsafe.Method `hash:"3218959716"`
+	set_jiggle_joint_bone2d_node gdunsafe.Method `hash:"2761262315"`
+	get_jiggle_joint_bone2d_node gdunsafe.Method `hash:"408788394"`
+	set_jiggle_joint_bone_index  gdunsafe.Method `hash:"3937882851"`
+	get_jiggle_joint_bone_index  gdunsafe.Method `hash:"923996154"`
+	set_jiggle_joint_override    gdunsafe.Method `hash:"300928843"`
+	get_jiggle_joint_override    gdunsafe.Method `hash:"1116898809"`
+	set_jiggle_joint_stiffness   gdunsafe.Method `hash:"1602489585"`
+	get_jiggle_joint_stiffness   gdunsafe.Method `hash:"2339986948"`
+	set_jiggle_joint_mass        gdunsafe.Method `hash:"1602489585"`
+	get_jiggle_joint_mass        gdunsafe.Method `hash:"2339986948"`
+	set_jiggle_joint_damping     gdunsafe.Method `hash:"1602489585"`
+	get_jiggle_joint_damping     gdunsafe.Method `hash:"2339986948"`
+	set_jiggle_joint_use_gravity gdunsafe.Method `hash:"300928843"`
+	get_jiggle_joint_use_gravity gdunsafe.Method `hash:"1116898809"`
+	set_jiggle_joint_gravity     gdunsafe.Method `hash:"163021252"`
+	get_jiggle_joint_gravity     gdunsafe.Method `hash:"2299179447"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("SkeletonModification2DJiggle")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("SkeletonModification2DJiggle")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -353,14 +356,14 @@ type class [1]gdclass.SkeletonModification2DJiggle
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewSkeletonModification2DJiggle(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewSkeletonModification2DJiggle(obj[0])
 		return true
 	}
@@ -376,15 +379,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetSkeletonModification2DJiggle(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.SkeletonModification2DJiggle{gdclass.NewSkeletonModification2DJiggle(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.SkeletonModification2DJiggle{gdclass.NewSkeletonModification2DJiggle(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -483,201 +486,236 @@ func (self Instance) SetGravity(value Vector2.XY) Instance { //gd:SkeletonModifi
 }
 
 func (self class) SetTargetNode(target_nodepath Path.ToNode) { //gd:SkeletonModification2DJiggle.set_target_node
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_target_node, 0|(gdextension.SizeNodePath<<4), &struct{ target_nodepath gdextension.NodePath }{pointers.Get(gd.InternalNodePath(target_nodepath))})
+	r_args := struct{ target_nodepath gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(target_nodepath))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_target_node, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(target_nodepath)
 }
 func (self class) GetTargetNode() Path.ToNode { //gd:SkeletonModification2DJiggle.get_target_node
-	var r_ret = noescape.Call[gdextension.NodePath](gd.ObjectChecked(self.AsObject()), methods.get_target_node, gdextension.SizeNodePath, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.NodePath](methods.get_target_node, gdunsafe.Shape(gdunsafe.ShapeNodePath), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
 }
 func (self class) SetJiggleDataChainLength(length int64) { //gd:SkeletonModification2DJiggle.set_jiggle_data_chain_length
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_jiggle_data_chain_length, 0|(gdextension.SizeInt<<4), &struct{ length int64 }{length})
+	r_args := struct{ length int64 }{length}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_jiggle_data_chain_length, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJiggleDataChainLength() int64 { //gd:SkeletonModification2DJiggle.get_jiggle_data_chain_length
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_jiggle_data_chain_length, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_jiggle_data_chain_length, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetStiffness(stiffness float64) { //gd:SkeletonModification2DJiggle.set_stiffness
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_stiffness, 0|(gdextension.SizeFloat<<4), &struct{ stiffness float64 }{stiffness})
+	r_args := struct{ stiffness float64 }{stiffness}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stiffness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStiffness() float64 { //gd:SkeletonModification2DJiggle.get_stiffness
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_stiffness, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_stiffness, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMass(mass float64) { //gd:SkeletonModification2DJiggle.set_mass
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_mass, 0|(gdextension.SizeFloat<<4), &struct{ mass float64 }{mass})
+	r_args := struct{ mass float64 }{mass}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mass, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMass() float64 { //gd:SkeletonModification2DJiggle.get_mass
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_mass, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_mass, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDamping(damping float64) { //gd:SkeletonModification2DJiggle.set_damping
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_damping, 0|(gdextension.SizeFloat<<4), &struct{ damping float64 }{damping})
+	r_args := struct{ damping float64 }{damping}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_damping, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDamping() float64 { //gd:SkeletonModification2DJiggle.get_damping
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_damping, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_damping, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUseGravity(use_gravity bool) { //gd:SkeletonModification2DJiggle.set_use_gravity
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_gravity, 0|(gdextension.SizeBool<<4), &struct{ use_gravity bool }{use_gravity})
+	r_args := struct{ use_gravity bool }{use_gravity}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_gravity, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUseGravity() bool { //gd:SkeletonModification2DJiggle.get_use_gravity
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_use_gravity, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_use_gravity, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetGravity(gravity Vector2.XY) { //gd:SkeletonModification2DJiggle.set_gravity
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_gravity, 0|(gdextension.SizeVector2<<4), &struct{ gravity Vector2.XY }{gravity})
+	r_args := struct{ gravity Vector2.XY }{gravity}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_gravity, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGravity() Vector2.XY { //gd:SkeletonModification2DJiggle.get_gravity
-	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_gravity, gdextension.SizeVector2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_gravity, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUseColliders(use_colliders bool) { //gd:SkeletonModification2DJiggle.set_use_colliders
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_colliders, 0|(gdextension.SizeBool<<4), &struct{ use_colliders bool }{use_colliders})
+	r_args := struct{ use_colliders bool }{use_colliders}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_colliders, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUseColliders() bool { //gd:SkeletonModification2DJiggle.get_use_colliders
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_use_colliders, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_use_colliders, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCollisionMask(collision_mask int64) { //gd:SkeletonModification2DJiggle.set_collision_mask
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_collision_mask, 0|(gdextension.SizeInt<<4), &struct{ collision_mask int64 }{collision_mask})
+	r_args := struct{ collision_mask int64 }{collision_mask}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_collision_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionMask() int64 { //gd:SkeletonModification2DJiggle.get_collision_mask
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_collision_mask, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_collision_mask, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Reset() { //gd:SkeletonModification2DJiggle.reset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.reset, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.reset, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetJiggleJointBone2dNode(joint_idx int64, bone2d_node Path.ToNode) { //gd:SkeletonModification2DJiggle.set_jiggle_joint_bone2d_node
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_jiggle_joint_bone2d_node, 0|(gdextension.SizeInt<<4)|(gdextension.SizeNodePath<<8), &struct {
+	r_args := struct {
 		joint_idx   int64
-		bone2d_node gdextension.NodePath
-	}{joint_idx, pointers.Get(gd.InternalNodePath(bone2d_node))})
+		bone2d_node gdunsafe.NodePath
+	}{joint_idx, pointers.Get(gd.InternalNodePath(bone2d_node))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_jiggle_joint_bone2d_node, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeNodePath<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(bone2d_node)
 }
 func (self class) GetJiggleJointBone2dNode(joint_idx int64) Path.ToNode { //gd:SkeletonModification2DJiggle.get_jiggle_joint_bone2d_node
-	var r_ret = noescape.Call[gdextension.NodePath](gd.ObjectChecked(self.AsObject()), methods.get_jiggle_joint_bone2d_node, gdextension.SizeNodePath|(gdextension.SizeInt<<4), &struct{ joint_idx int64 }{joint_idx})
+	r_args := struct{ joint_idx int64 }{joint_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.NodePath](methods.get_jiggle_joint_bone2d_node, gdunsafe.Shape(gdunsafe.ShapeNodePath|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
 }
 func (self class) SetJiggleJointBoneIndex(joint_idx int64, bone_idx int64) { //gd:SkeletonModification2DJiggle.set_jiggle_joint_bone_index
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_jiggle_joint_bone_index, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		joint_idx int64
 		bone_idx  int64
-	}{joint_idx, bone_idx})
+	}{joint_idx, bone_idx}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_jiggle_joint_bone_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJiggleJointBoneIndex(joint_idx int64) int64 { //gd:SkeletonModification2DJiggle.get_jiggle_joint_bone_index
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_jiggle_joint_bone_index, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ joint_idx int64 }{joint_idx})
+	r_args := struct{ joint_idx int64 }{joint_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_jiggle_joint_bone_index, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetJiggleJointOverride(joint_idx int64, override bool) { //gd:SkeletonModification2DJiggle.set_jiggle_joint_override
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_jiggle_joint_override, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		joint_idx int64
 		override  bool
-	}{joint_idx, override})
+	}{joint_idx, override}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_jiggle_joint_override, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJiggleJointOverride(joint_idx int64) bool { //gd:SkeletonModification2DJiggle.get_jiggle_joint_override
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_jiggle_joint_override, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ joint_idx int64 }{joint_idx})
+	r_args := struct{ joint_idx int64 }{joint_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_jiggle_joint_override, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetJiggleJointStiffness(joint_idx int64, stiffness float64) { //gd:SkeletonModification2DJiggle.set_jiggle_joint_stiffness
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_jiggle_joint_stiffness, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		joint_idx int64
 		stiffness float64
-	}{joint_idx, stiffness})
+	}{joint_idx, stiffness}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_jiggle_joint_stiffness, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJiggleJointStiffness(joint_idx int64) float64 { //gd:SkeletonModification2DJiggle.get_jiggle_joint_stiffness
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_jiggle_joint_stiffness, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ joint_idx int64 }{joint_idx})
+	r_args := struct{ joint_idx int64 }{joint_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_jiggle_joint_stiffness, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetJiggleJointMass(joint_idx int64, mass float64) { //gd:SkeletonModification2DJiggle.set_jiggle_joint_mass
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_jiggle_joint_mass, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		joint_idx int64
 		mass      float64
-	}{joint_idx, mass})
+	}{joint_idx, mass}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_jiggle_joint_mass, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJiggleJointMass(joint_idx int64) float64 { //gd:SkeletonModification2DJiggle.get_jiggle_joint_mass
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_jiggle_joint_mass, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ joint_idx int64 }{joint_idx})
+	r_args := struct{ joint_idx int64 }{joint_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_jiggle_joint_mass, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetJiggleJointDamping(joint_idx int64, damping float64) { //gd:SkeletonModification2DJiggle.set_jiggle_joint_damping
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_jiggle_joint_damping, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		joint_idx int64
 		damping   float64
-	}{joint_idx, damping})
+	}{joint_idx, damping}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_jiggle_joint_damping, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJiggleJointDamping(joint_idx int64) float64 { //gd:SkeletonModification2DJiggle.get_jiggle_joint_damping
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_jiggle_joint_damping, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ joint_idx int64 }{joint_idx})
+	r_args := struct{ joint_idx int64 }{joint_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_jiggle_joint_damping, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetJiggleJointUseGravity(joint_idx int64, use_gravity bool) { //gd:SkeletonModification2DJiggle.set_jiggle_joint_use_gravity
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_jiggle_joint_use_gravity, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		joint_idx   int64
 		use_gravity bool
-	}{joint_idx, use_gravity})
+	}{joint_idx, use_gravity}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_jiggle_joint_use_gravity, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJiggleJointUseGravity(joint_idx int64) bool { //gd:SkeletonModification2DJiggle.get_jiggle_joint_use_gravity
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_jiggle_joint_use_gravity, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ joint_idx int64 }{joint_idx})
+	r_args := struct{ joint_idx int64 }{joint_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_jiggle_joint_use_gravity, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetJiggleJointGravity(joint_idx int64, gravity Vector2.XY) { //gd:SkeletonModification2DJiggle.set_jiggle_joint_gravity
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_jiggle_joint_gravity, 0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2<<8), &struct {
+	r_args := struct {
 		joint_idx int64
 		gravity   Vector2.XY
-	}{joint_idx, gravity})
+	}{joint_idx, gravity}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_jiggle_joint_gravity, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJiggleJointGravity(joint_idx int64) Vector2.XY { //gd:SkeletonModification2DJiggle.get_jiggle_joint_gravity
-	var r_ret = noescape.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_jiggle_joint_gravity, gdextension.SizeVector2|(gdextension.SizeInt<<4), &struct{ joint_idx int64 }{joint_idx})
+	r_args := struct{ joint_idx int64 }{joint_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2.XY](methods.get_jiggle_joint_gravity, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

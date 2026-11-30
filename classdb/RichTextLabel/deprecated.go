@@ -5,8 +5,8 @@
 package RichTextLabel
 
 import "runtime"
-import "graphics.gd/internal/gdextension"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 
 /*
@@ -25,7 +25,8 @@ func (self Instance) IsReady() bool { //gd:RichTextLabel.is_ready
 //
 // [IsFinished]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.IsFinished
 func (self class) IsReady() bool { //gd:RichTextLabel.is_ready
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_ready, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_ready, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -10,9 +10,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -56,7 +57,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -66,7 +69,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -99,57 +102,57 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.Polygon2D
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_polygon               gdextension.MethodForClass `hash:"1509147220"`
-	get_polygon               gdextension.MethodForClass `hash:"2961356807"`
-	set_uv                    gdextension.MethodForClass `hash:"1509147220"`
-	get_uv                    gdextension.MethodForClass `hash:"2961356807"`
-	set_color                 gdextension.MethodForClass `hash:"2920490490"`
-	get_color                 gdextension.MethodForClass `hash:"3444240500"`
-	set_polygons              gdextension.MethodForClass `hash:"381264803"`
-	get_polygons              gdextension.MethodForClass `hash:"3995934104"`
-	set_vertex_colors         gdextension.MethodForClass `hash:"3546319833"`
-	get_vertex_colors         gdextension.MethodForClass `hash:"1392750486"`
-	set_texture               gdextension.MethodForClass `hash:"4051416890"`
-	get_texture               gdextension.MethodForClass `hash:"3635182373"`
-	set_texture_offset        gdextension.MethodForClass `hash:"743155724"`
-	get_texture_offset        gdextension.MethodForClass `hash:"3341600327"`
-	set_texture_rotation      gdextension.MethodForClass `hash:"373806689"`
-	get_texture_rotation      gdextension.MethodForClass `hash:"1740695150"`
-	set_texture_scale         gdextension.MethodForClass `hash:"743155724"`
-	get_texture_scale         gdextension.MethodForClass `hash:"3341600327"`
-	set_invert_enabled        gdextension.MethodForClass `hash:"2586408642"`
-	get_invert_enabled        gdextension.MethodForClass `hash:"36873697"`
-	set_antialiased           gdextension.MethodForClass `hash:"2586408642"`
-	get_antialiased           gdextension.MethodForClass `hash:"36873697"`
-	set_invert_border         gdextension.MethodForClass `hash:"373806689"`
-	get_invert_border         gdextension.MethodForClass `hash:"1740695150"`
-	set_offset                gdextension.MethodForClass `hash:"743155724"`
-	get_offset                gdextension.MethodForClass `hash:"3341600327"`
-	add_bone                  gdextension.MethodForClass `hash:"703042815"`
-	get_bone_count            gdextension.MethodForClass `hash:"3905245786"`
-	get_bone_path             gdextension.MethodForClass `hash:"408788394"`
-	get_bone_weights          gdextension.MethodForClass `hash:"1542882410"`
-	erase_bone                gdextension.MethodForClass `hash:"1286410249"`
-	clear_bones               gdextension.MethodForClass `hash:"3218959716"`
-	set_bone_path             gdextension.MethodForClass `hash:"2761262315"`
-	set_bone_weights          gdextension.MethodForClass `hash:"1345852415"`
-	set_skeleton              gdextension.MethodForClass `hash:"1348162250"`
-	get_skeleton              gdextension.MethodForClass `hash:"4075236667"`
-	set_internal_vertex_count gdextension.MethodForClass `hash:"1286410249"`
-	get_internal_vertex_count gdextension.MethodForClass `hash:"3905245786"`
+	set_polygon               gdunsafe.Method `hash:"1509147220"`
+	get_polygon               gdunsafe.Method `hash:"2961356807"`
+	set_uv                    gdunsafe.Method `hash:"1509147220"`
+	get_uv                    gdunsafe.Method `hash:"2961356807"`
+	set_color                 gdunsafe.Method `hash:"2920490490"`
+	get_color                 gdunsafe.Method `hash:"3444240500"`
+	set_polygons              gdunsafe.Method `hash:"381264803"`
+	get_polygons              gdunsafe.Method `hash:"3995934104"`
+	set_vertex_colors         gdunsafe.Method `hash:"3546319833"`
+	get_vertex_colors         gdunsafe.Method `hash:"1392750486"`
+	set_texture               gdunsafe.Method `hash:"4051416890"`
+	get_texture               gdunsafe.Method `hash:"3635182373"`
+	set_texture_offset        gdunsafe.Method `hash:"743155724"`
+	get_texture_offset        gdunsafe.Method `hash:"3341600327"`
+	set_texture_rotation      gdunsafe.Method `hash:"373806689"`
+	get_texture_rotation      gdunsafe.Method `hash:"1740695150"`
+	set_texture_scale         gdunsafe.Method `hash:"743155724"`
+	get_texture_scale         gdunsafe.Method `hash:"3341600327"`
+	set_invert_enabled        gdunsafe.Method `hash:"2586408642"`
+	get_invert_enabled        gdunsafe.Method `hash:"36873697"`
+	set_antialiased           gdunsafe.Method `hash:"2586408642"`
+	get_antialiased           gdunsafe.Method `hash:"36873697"`
+	set_invert_border         gdunsafe.Method `hash:"373806689"`
+	get_invert_border         gdunsafe.Method `hash:"1740695150"`
+	set_offset                gdunsafe.Method `hash:"743155724"`
+	get_offset                gdunsafe.Method `hash:"3341600327"`
+	add_bone                  gdunsafe.Method `hash:"703042815"`
+	get_bone_count            gdunsafe.Method `hash:"3905245786"`
+	get_bone_path             gdunsafe.Method `hash:"408788394"`
+	get_bone_weights          gdunsafe.Method `hash:"1542882410"`
+	erase_bone                gdunsafe.Method `hash:"1286410249"`
+	clear_bones               gdunsafe.Method `hash:"3218959716"`
+	set_bone_path             gdunsafe.Method `hash:"2761262315"`
+	set_bone_weights          gdunsafe.Method `hash:"1345852415"`
+	set_skeleton              gdunsafe.Method `hash:"1348162250"`
+	get_skeleton              gdunsafe.Method `hash:"4075236667"`
+	set_internal_vertex_count gdunsafe.Method `hash:"1286410249"`
+	get_internal_vertex_count gdunsafe.Method `hash:"3905245786"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("Polygon2D")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("Polygon2D")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -236,14 +239,14 @@ type class [1]gdclass.Polygon2D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewPolygon2D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewPolygon2D(obj[0])
 		return true
 	}
@@ -259,15 +262,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetPolygon2D(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.Polygon2D{gdclass.NewPolygon2D(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.Polygon2D{gdclass.NewPolygon2D(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -488,214 +491,252 @@ func (self Instance) SetInternalVertexCount(value int) Instance { //gd:Polygon2D
 }
 
 func (self class) SetPolygon(polygon Packed.Array[Vector2.XY]) { //gd:Polygon2D.set_polygon
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_polygon, 0|(gdextension.SizePackedArray<<4), &struct {
-		polygon gdextension.PackedArray[Vector2.XY]
-	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](polygon))})
+	r_args := struct {
+		polygon gdunsafe.PackedArray[Vector2.XY]
+	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](polygon))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_polygon, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(polygon)
 }
 func (self class) GetPolygon() Packed.Array[Vector2.XY] { //gd:Polygon2D.get_polygon
-	var r_ret = jumponly.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_polygon, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[Vector2.XY]](methods.get_polygon, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
 	return ret
 }
 func (self class) SetUv(uv Packed.Array[Vector2.XY]) { //gd:Polygon2D.set_uv
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_uv, 0|(gdextension.SizePackedArray<<4), &struct {
-		uv gdextension.PackedArray[Vector2.XY]
-	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](uv))})
+	r_args := struct {
+		uv gdunsafe.PackedArray[Vector2.XY]
+	}{pointers.Get(gd.InternalPacked[gd.PackedVector2Array, Vector2.XY](uv))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_uv, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(uv)
 }
 func (self class) GetUv() Packed.Array[Vector2.XY] { //gd:Polygon2D.get_uv
-	var r_ret = jumponly.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_uv, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[Vector2.XY]](methods.get_uv, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
 	return ret
 }
 func (self class) SetColor(color Color.RGBA) { //gd:Polygon2D.set_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_color, 0|(gdextension.SizeColor<<4), &struct{ color Color.RGBA }{color})
+	r_args := struct{ color Color.RGBA }{color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_color, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetColor() Color.RGBA { //gd:Polygon2D.get_color
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_color, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPolygons(polygons Array.Any) { //gd:Polygon2D.set_polygons
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_polygons, 0|(gdextension.SizeArray<<4), &struct{ polygons gdextension.Array }{pointers.Get(gd.InternalArray(polygons))})
+	r_args := struct{ polygons gdunsafe.Array }{pointers.Get(gd.InternalArray(polygons))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_polygons, gdunsafe.Shape(0|(gdunsafe.ShapeArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(polygons)
 }
 func (self class) GetPolygons() Array.Any { //gd:Polygon2D.get_polygons
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_polygons, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_polygons, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) SetVertexColors(vertex_colors Packed.Array[Color.RGBA]) { //gd:Polygon2D.set_vertex_colors
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_vertex_colors, 0|(gdextension.SizePackedArray<<4), &struct {
-		vertex_colors gdextension.PackedArray[Color.RGBA]
-	}{pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](vertex_colors))})
+	r_args := struct {
+		vertex_colors gdunsafe.PackedArray[Color.RGBA]
+	}{pointers.Get(gd.InternalPacked[gd.PackedColorArray, Color.RGBA](vertex_colors))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertex_colors, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(vertex_colors)
 }
 func (self class) GetVertexColors() Packed.Array[Color.RGBA] { //gd:Polygon2D.get_vertex_colors
-	var r_ret = jumponly.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_vertex_colors, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[Color.RGBA]](methods.get_vertex_colors, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[Color.RGBA](Array.Through(gd.WrapPacked[gd.PackedColorArray, Color.RGBA](pointers.Let[gd.PackedColorArray](r_ret))))
 	return ret
 }
 func (self class) SetTexture(texture [1]gdclass.Texture2D) { //gd:Polygon2D.set_texture
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_texture, 0|(gdextension.SizeObject<<4), &struct{ texture gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0]))})
+	r_args := struct{ texture gdunsafe.Object }{gdreference.GetObject(gdclass.GetTexture2D(texture[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(texture[0].Anchor())
 }
 func (self class) GetTexture() [1]gdclass.Texture2D { //gd:Polygon2D.get_texture
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_texture, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_texture, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Texture2D{gdclass.NewTexture2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetTextureOffset(texture_offset Vector2.XY) { //gd:Polygon2D.set_texture_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_texture_offset, 0|(gdextension.SizeVector2<<4), &struct{ texture_offset Vector2.XY }{texture_offset})
+	r_args := struct{ texture_offset Vector2.XY }{texture_offset}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureOffset() Vector2.XY { //gd:Polygon2D.get_texture_offset
-	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_texture_offset, gdextension.SizeVector2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_texture_offset, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTextureRotation(texture_rotation float64) { //gd:Polygon2D.set_texture_rotation
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_texture_rotation, 0|(gdextension.SizeFloat<<4), &struct{ texture_rotation float64 }{texture_rotation})
+	r_args := struct{ texture_rotation float64 }{texture_rotation}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureRotation() float64 { //gd:Polygon2D.get_texture_rotation
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_texture_rotation, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_texture_rotation, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetTextureScale(texture_scale Vector2.XY) { //gd:Polygon2D.set_texture_scale
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_texture_scale, 0|(gdextension.SizeVector2<<4), &struct{ texture_scale Vector2.XY }{texture_scale})
+	r_args := struct{ texture_scale Vector2.XY }{texture_scale}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_scale, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureScale() Vector2.XY { //gd:Polygon2D.get_texture_scale
-	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_texture_scale, gdextension.SizeVector2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_texture_scale, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetInvertEnabled(invert bool) { //gd:Polygon2D.set_invert_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_invert_enabled, 0|(gdextension.SizeBool<<4), &struct{ invert bool }{invert})
+	r_args := struct{ invert bool }{invert}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_invert_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInvertEnabled() bool { //gd:Polygon2D.get_invert_enabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_invert_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_invert_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAntialiased(antialiased bool) { //gd:Polygon2D.set_antialiased
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_antialiased, 0|(gdextension.SizeBool<<4), &struct{ antialiased bool }{antialiased})
+	r_args := struct{ antialiased bool }{antialiased}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_antialiased, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAntialiased() bool { //gd:Polygon2D.get_antialiased
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_antialiased, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_antialiased, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetInvertBorder(invert_border float64) { //gd:Polygon2D.set_invert_border
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_invert_border, 0|(gdextension.SizeFloat<<4), &struct{ invert_border float64 }{invert_border})
+	r_args := struct{ invert_border float64 }{invert_border}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_invert_border, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInvertBorder() float64 { //gd:Polygon2D.get_invert_border
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_invert_border, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_invert_border, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOffset(offset Vector2.XY) { //gd:Polygon2D.set_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_offset, 0|(gdextension.SizeVector2<<4), &struct{ offset Vector2.XY }{offset})
+	r_args := struct{ offset Vector2.XY }{offset}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffset() Vector2.XY { //gd:Polygon2D.get_offset
-	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_offset, gdextension.SizeVector2, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_offset, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AddBone(path Path.ToNode, weights Packed.Array[float32]) { //gd:Polygon2D.add_bone
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_bone, 0|(gdextension.SizeNodePath<<4)|(gdextension.SizePackedArray<<8), &struct {
-		path    gdextension.NodePath
-		weights gdextension.PackedArray[float32]
-	}{pointers.Get(gd.InternalNodePath(path)), pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](weights))})
+	r_args := struct {
+		path    gdunsafe.NodePath
+		weights gdunsafe.PackedArray[float32]
+	}{pointers.Get(gd.InternalNodePath(path)), pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](weights))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_bone, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)|(gdunsafe.ShapePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 	runtime.KeepAlive(weights)
 }
 func (self class) GetBoneCount() int64 { //gd:Polygon2D.get_bone_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_bone_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_bone_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetBonePath(index int64) Path.ToNode { //gd:Polygon2D.get_bone_path
-	var r_ret = noescape.Call[gdextension.NodePath](gd.ObjectChecked(self.AsObject()), methods.get_bone_path, gdextension.SizeNodePath|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.NodePath](methods.get_bone_path, gdunsafe.Shape(gdunsafe.ShapeNodePath|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
 }
 func (self class) GetBoneWeights(index int64) Packed.Array[float32] { //gd:Polygon2D.get_bone_weights
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_bone_weights, gdextension.SizePackedArray|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[float32]](methods.get_bone_weights, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[float32](Array.Through(gd.WrapPacked[gd.PackedFloat32Array, float32](pointers.Let[gd.PackedFloat32Array](r_ret))))
 	return ret
 }
 func (self class) EraseBone(index int64) { //gd:Polygon2D.erase_bone
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.erase_bone, 0|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.erase_bone, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ClearBones() { //gd:Polygon2D.clear_bones
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_bones, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_bones, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetBonePath(index int64, path Path.ToNode) { //gd:Polygon2D.set_bone_path
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_bone_path, 0|(gdextension.SizeInt<<4)|(gdextension.SizeNodePath<<8), &struct {
+	r_args := struct {
 		index int64
-		path  gdextension.NodePath
-	}{index, pointers.Get(gd.InternalNodePath(path))})
+		path  gdunsafe.NodePath
+	}{index, pointers.Get(gd.InternalNodePath(path))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bone_path, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeNodePath<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
 func (self class) SetBoneWeights(index int64, weights Packed.Array[float32]) { //gd:Polygon2D.set_bone_weights
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_bone_weights, 0|(gdextension.SizeInt<<4)|(gdextension.SizePackedArray<<8), &struct {
+	r_args := struct {
 		index   int64
-		weights gdextension.PackedArray[float32]
-	}{index, pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](weights))})
+		weights gdunsafe.PackedArray[float32]
+	}{index, pointers.Get(gd.InternalPacked[gd.PackedFloat32Array, float32](weights))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bone_weights, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(weights)
 }
 func (self class) SetSkeleton(skeleton Path.ToNode) { //gd:Polygon2D.set_skeleton
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_skeleton, 0|(gdextension.SizeNodePath<<4), &struct{ skeleton gdextension.NodePath }{pointers.Get(gd.InternalNodePath(skeleton))})
+	r_args := struct{ skeleton gdunsafe.NodePath }{pointers.Get(gd.InternalNodePath(skeleton))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_skeleton, gdunsafe.Shape(0|(gdunsafe.ShapeNodePath<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(skeleton)
 }
 func (self class) GetSkeleton() Path.ToNode { //gd:Polygon2D.get_skeleton
-	var r_ret = noescape.Call[gdextension.NodePath](gd.ObjectChecked(self.AsObject()), methods.get_skeleton, gdextension.SizeNodePath, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.NodePath](methods.get_skeleton, gdunsafe.Shape(gdunsafe.ShapeNodePath), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Path.ToNode(String.Via(gd.WrapNodePath(pointers.New[gd.NodePath](r_ret))))
 	return ret
 }
 func (self class) SetInternalVertexCount(internal_vertex_count int64) { //gd:Polygon2D.set_internal_vertex_count
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_internal_vertex_count, 0|(gdextension.SizeInt<<4), &struct{ internal_vertex_count int64 }{internal_vertex_count})
+	r_args := struct{ internal_vertex_count int64 }{internal_vertex_count}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_internal_vertex_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInternalVertexCount() int64 { //gd:Polygon2D.get_internal_vertex_count
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_internal_vertex_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_internal_vertex_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

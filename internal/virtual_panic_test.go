@@ -3,17 +3,21 @@
 package gd_test
 
 import (
+	"unsafe"
+
 	"fmt"
 	"sync"
 	"testing"
+
+	gdunsafe "graphics.gd"
+
+	"graphics.gd/internal/gdcast"
 
 	"graphics.gd/classdb"
 	"graphics.gd/classdb/ClassDB"
 	"graphics.gd/classdb/Node"
 	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
-	"graphics.gd/internal/noescape"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/variant/Float"
 	"graphics.gd/variant/Object"
@@ -47,8 +51,8 @@ func TestVirtualPanic(t *testing.T) {
 		class, method := gd.NewStringName("Object"), gd.NewStringName("notification")
 		defer class.Free()
 		defer method.Free()
-		notify := gdextension.Host.Objects.Method.Lookup(pointers.Get(class), pointers.Get(method), notificationHash)
-		if notify == 0 {
+		notify := gdcast.Class(pointers.Get(class)).MethodByName(pointers.Get(method), notificationHash)
+		if notify == (gdunsafe.Method{}) {
 			t.Fatal("Object.notification method bind not found: the hash has drifted from this engine build")
 		}
 		args := notifyArgs{what: int64(Node.NotificationProcess)}
@@ -62,9 +66,9 @@ func TestVirtualPanic(t *testing.T) {
 			var got string
 			func() {
 				defer func() { reached = recover() }()
-				noescape.Call[struct{}](object, notify, shapeNotification, &args) // queued: runs Process
-				marker.SetName(want)                                              // queued behind it
-				got = marker.Name()                                               // runs the batch
+				object.CallShaped[struct{}](notify, gdunsafe.Shape(shapeNotification), unsafe.Pointer(&args)) // queued: runs Process
+				marker.SetName(want)                                                                          // queued behind it
+				got = marker.Name()                                                                           // runs the batch
 			}()
 			if reached != nil {
 				t.Fatalf("round %d: the panic unwound through the engine: %v", round, reached)

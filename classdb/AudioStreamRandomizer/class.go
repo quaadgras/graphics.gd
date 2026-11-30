@@ -10,9 +10,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -52,7 +53,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -62,7 +65,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -95,36 +98,36 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.AudioStreamRandomizer
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	add_stream                    gdextension.MethodForClass `hash:"1892018854"`
-	move_stream                   gdextension.MethodForClass `hash:"3937882851"`
-	remove_stream                 gdextension.MethodForClass `hash:"1286410249"`
-	set_stream                    gdextension.MethodForClass `hash:"111075094"`
-	get_stream                    gdextension.MethodForClass `hash:"2739380747"`
-	set_stream_probability_weight gdextension.MethodForClass `hash:"1602489585"`
-	get_stream_probability_weight gdextension.MethodForClass `hash:"2339986948"`
-	set_streams_count             gdextension.MethodForClass `hash:"1286410249"`
-	get_streams_count             gdextension.MethodForClass `hash:"3905245786"`
-	set_random_pitch              gdextension.MethodForClass `hash:"373806689"`
-	get_random_pitch              gdextension.MethodForClass `hash:"1740695150"`
-	set_random_pitch_semitones    gdextension.MethodForClass `hash:"373806689"`
-	get_random_pitch_semitones    gdextension.MethodForClass `hash:"1740695150"`
-	set_random_volume_offset_db   gdextension.MethodForClass `hash:"373806689"`
-	get_random_volume_offset_db   gdextension.MethodForClass `hash:"1740695150"`
-	set_playback_mode             gdextension.MethodForClass `hash:"3950967023"`
-	get_playback_mode             gdextension.MethodForClass `hash:"3943055077"`
+	add_stream                    gdunsafe.Method `hash:"1892018854"`
+	move_stream                   gdunsafe.Method `hash:"3937882851"`
+	remove_stream                 gdunsafe.Method `hash:"1286410249"`
+	set_stream                    gdunsafe.Method `hash:"111075094"`
+	get_stream                    gdunsafe.Method `hash:"2739380747"`
+	set_stream_probability_weight gdunsafe.Method `hash:"1602489585"`
+	get_stream_probability_weight gdunsafe.Method `hash:"2339986948"`
+	set_streams_count             gdunsafe.Method `hash:"1286410249"`
+	get_streams_count             gdunsafe.Method `hash:"3905245786"`
+	set_random_pitch              gdunsafe.Method `hash:"373806689"`
+	get_random_pitch              gdunsafe.Method `hash:"1740695150"`
+	set_random_pitch_semitones    gdunsafe.Method `hash:"373806689"`
+	get_random_pitch_semitones    gdunsafe.Method `hash:"1740695150"`
+	set_random_volume_offset_db   gdunsafe.Method `hash:"373806689"`
+	get_random_volume_offset_db   gdunsafe.Method `hash:"1740695150"`
+	set_playback_mode             gdunsafe.Method `hash:"3950967023"`
+	get_playback_mode             gdunsafe.Method `hash:"3943055077"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("AudioStreamRandomizer")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("AudioStreamRandomizer")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -212,14 +215,14 @@ type class [1]gdclass.AudioStreamRandomizer
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewAudioStreamRandomizer(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewAudioStreamRandomizer(obj[0])
 		return true
 	}
@@ -235,15 +238,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetAudioStreamRandomizer(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.AudioStreamRandomizer{gdclass.NewAudioStreamRandomizer(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.AudioStreamRandomizer{gdclass.NewAudioStreamRandomizer(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -322,98 +325,115 @@ func (self Instance) SetStreamsCount(value int) Instance { //gd:AudioStreamRando
 }
 
 func (self class) AddStream(index int64, stream [1]gdclass.AudioStream, weight float64) { //gd:AudioStreamRandomizer.add_stream
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_stream, 0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8)|(gdextension.SizeFloat<<12), &struct {
+	r_args := struct {
 		index  int64
-		stream gdextension.Object
+		stream gdunsafe.Object
 		weight float64
-	}{index, gdextension.Object(gdreference.GetObject(gdclass.GetAudioStream(stream[0])[0])), weight})
+	}{index, gdreference.GetObject(gdclass.GetAudioStream(stream[0])[0]), weight}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_stream, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(stream[0].Anchor())
 }
 func (self class) MoveStream(index_from int64, index_to int64) { //gd:AudioStreamRandomizer.move_stream
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.move_stream, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		index_from int64
 		index_to   int64
-	}{index_from, index_to})
+	}{index_from, index_to}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.move_stream, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveStream(index int64) { //gd:AudioStreamRandomizer.remove_stream
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_stream, 0|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_stream, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetStream(index int64, stream [1]gdclass.AudioStream) { //gd:AudioStreamRandomizer.set_stream
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_stream, 0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8), &struct {
+	r_args := struct {
 		index  int64
-		stream gdextension.Object
-	}{index, gdextension.Object(gdreference.GetObject(gdclass.GetAudioStream(stream[0])[0]))})
+		stream gdunsafe.Object
+	}{index, gdreference.GetObject(gdclass.GetAudioStream(stream[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stream, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(stream[0].Anchor())
 }
 func (self class) GetStream(index int64) [1]gdclass.AudioStream { //gd:AudioStreamRandomizer.get_stream
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_stream, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_stream, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.AudioStream{gdclass.NewAudioStream(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetStreamProbabilityWeight(index int64, weight float64) { //gd:AudioStreamRandomizer.set_stream_probability_weight
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_stream_probability_weight, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		index  int64
 		weight float64
-	}{index, weight})
+	}{index, weight}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stream_probability_weight, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStreamProbabilityWeight(index int64) float64 { //gd:AudioStreamRandomizer.get_stream_probability_weight
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_stream_probability_weight, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_stream_probability_weight, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetStreamsCount(count int64) { //gd:AudioStreamRandomizer.set_streams_count
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_streams_count, 0|(gdextension.SizeInt<<4), &struct{ count int64 }{count})
+	r_args := struct{ count int64 }{count}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_streams_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStreamsCount() int64 { //gd:AudioStreamRandomizer.get_streams_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_streams_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_streams_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRandomPitch(scale float64) { //gd:AudioStreamRandomizer.set_random_pitch
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_random_pitch, 0|(gdextension.SizeFloat<<4), &struct{ scale float64 }{scale})
+	r_args := struct{ scale float64 }{scale}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_random_pitch, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRandomPitch() float64 { //gd:AudioStreamRandomizer.get_random_pitch
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_random_pitch, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_random_pitch, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRandomPitchSemitones(semitones float64) { //gd:AudioStreamRandomizer.set_random_pitch_semitones
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_random_pitch_semitones, 0|(gdextension.SizeFloat<<4), &struct{ semitones float64 }{semitones})
+	r_args := struct{ semitones float64 }{semitones}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_random_pitch_semitones, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRandomPitchSemitones() float64 { //gd:AudioStreamRandomizer.get_random_pitch_semitones
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_random_pitch_semitones, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_random_pitch_semitones, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRandomVolumeOffsetDb(db_offset float64) { //gd:AudioStreamRandomizer.set_random_volume_offset_db
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_random_volume_offset_db, 0|(gdextension.SizeFloat<<4), &struct{ db_offset float64 }{db_offset})
+	r_args := struct{ db_offset float64 }{db_offset}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_random_volume_offset_db, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRandomVolumeOffsetDb() float64 { //gd:AudioStreamRandomizer.get_random_volume_offset_db
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_random_volume_offset_db, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_random_volume_offset_db, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPlaybackMode(mode PlaybackMode) { //gd:AudioStreamRandomizer.set_playback_mode
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_playback_mode, 0|(gdextension.SizeInt<<4), &struct{ mode PlaybackMode }{mode})
+	r_args := struct{ mode PlaybackMode }{mode}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_playback_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPlaybackMode() PlaybackMode { //gd:AudioStreamRandomizer.get_playback_mode
-	var r_ret = jumponly.Call[PlaybackMode](gd.ObjectChecked(self.AsObject()), methods.get_playback_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[PlaybackMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_playback_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

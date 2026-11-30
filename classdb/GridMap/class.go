@@ -22,9 +22,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -70,7 +71,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -80,7 +83,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -113,75 +116,75 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.GridMap
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_collision_layer                gdextension.MethodForClass `hash:"1286410249"`
-	get_collision_layer                gdextension.MethodForClass `hash:"3905245786"`
-	set_collision_mask                 gdextension.MethodForClass `hash:"1286410249"`
-	get_collision_mask                 gdextension.MethodForClass `hash:"3905245786"`
-	set_collision_mask_value           gdextension.MethodForClass `hash:"300928843"`
-	get_collision_mask_value           gdextension.MethodForClass `hash:"1116898809"`
-	set_collision_layer_value          gdextension.MethodForClass `hash:"300928843"`
-	get_collision_layer_value          gdextension.MethodForClass `hash:"1116898809"`
-	set_collision_priority             gdextension.MethodForClass `hash:"373806689"`
-	get_collision_priority             gdextension.MethodForClass `hash:"1740695150"`
-	set_collision_visibility_mode      gdextension.MethodForClass `hash:"4160694578"`
-	get_collision_visibility_mode      gdextension.MethodForClass `hash:"3729798365"`
-	set_physics_material               gdextension.MethodForClass `hash:"1784508650"`
-	get_physics_material               gdextension.MethodForClass `hash:"2521850424"`
-	set_bake_navigation                gdextension.MethodForClass `hash:"2586408642"`
-	is_baking_navigation               gdextension.MethodForClass `hash:"2240911060"`
-	set_navigation_map                 gdextension.MethodForClass `hash:"2722037293"`
-	get_navigation_map                 gdextension.MethodForClass `hash:"2944877500"`
-	set_mesh_library                   gdextension.MethodForClass `hash:"1488083439"`
-	get_mesh_library                   gdextension.MethodForClass `hash:"3350993772"`
-	set_cell_size                      gdextension.MethodForClass `hash:"3460891852"`
-	get_cell_size                      gdextension.MethodForClass `hash:"3360562783"`
-	set_cell_scale                     gdextension.MethodForClass `hash:"373806689"`
-	get_cell_scale                     gdextension.MethodForClass `hash:"1740695150"`
-	set_octant_size                    gdextension.MethodForClass `hash:"1286410249"`
-	get_octant_size                    gdextension.MethodForClass `hash:"3905245786"`
-	set_cell_item                      gdextension.MethodForClass `hash:"3449088946"`
-	get_cell_item                      gdextension.MethodForClass `hash:"3724960147"`
-	get_cell_item_orientation          gdextension.MethodForClass `hash:"3724960147"`
-	get_cell_item_basis                gdextension.MethodForClass `hash:"3493604918"`
-	get_basis_with_orthogonal_index    gdextension.MethodForClass `hash:"2816196998"`
-	get_orthogonal_index_from_basis    gdextension.MethodForClass `hash:"4210359952"`
-	local_to_map                       gdextension.MethodForClass `hash:"1257687843"`
-	map_to_local                       gdextension.MethodForClass `hash:"1088329196"`
-	resource_changed                   gdextension.MethodForClass `hash:"968641751"`
-	set_center_x                       gdextension.MethodForClass `hash:"2586408642"`
-	get_center_x                       gdextension.MethodForClass `hash:"36873697"`
-	set_center_y                       gdextension.MethodForClass `hash:"2586408642"`
-	get_center_y                       gdextension.MethodForClass `hash:"36873697"`
-	set_center_z                       gdextension.MethodForClass `hash:"2586408642"`
-	get_center_z                       gdextension.MethodForClass `hash:"36873697"`
-	clear                              gdextension.MethodForClass `hash:"3218959716"`
-	get_used_cells                     gdextension.MethodForClass `hash:"3995934104"`
-	get_used_cells_by_item             gdextension.MethodForClass `hash:"663333327"`
-	get_used_octants                   gdextension.MethodForClass `hash:"3995934104"`
-	get_used_octants_by_item           gdextension.MethodForClass `hash:"663333327"`
-	get_used_cells_in_octant           gdextension.MethodForClass `hash:"2658725580"`
-	get_used_cells_in_octant_by_item   gdextension.MethodForClass `hash:"2384667821"`
-	get_octants_in_bounds              gdextension.MethodForClass `hash:"2489849902"`
-	get_used_octants_in_bounds         gdextension.MethodForClass `hash:"2489849902"`
-	get_octant_coords_from_cell_coords gdextension.MethodForClass `hash:"2075501597"`
-	get_meshes                         gdextension.MethodForClass `hash:"3995934104"`
-	get_bake_meshes                    gdextension.MethodForClass `hash:"2915620761"`
-	get_bake_mesh_instance             gdextension.MethodForClass `hash:"937000113"`
-	clear_baked_meshes                 gdextension.MethodForClass `hash:"3218959716"`
-	make_baked_meshes                  gdextension.MethodForClass `hash:"3609286057"`
+	set_collision_layer                gdunsafe.Method `hash:"1286410249"`
+	get_collision_layer                gdunsafe.Method `hash:"3905245786"`
+	set_collision_mask                 gdunsafe.Method `hash:"1286410249"`
+	get_collision_mask                 gdunsafe.Method `hash:"3905245786"`
+	set_collision_mask_value           gdunsafe.Method `hash:"300928843"`
+	get_collision_mask_value           gdunsafe.Method `hash:"1116898809"`
+	set_collision_layer_value          gdunsafe.Method `hash:"300928843"`
+	get_collision_layer_value          gdunsafe.Method `hash:"1116898809"`
+	set_collision_priority             gdunsafe.Method `hash:"373806689"`
+	get_collision_priority             gdunsafe.Method `hash:"1740695150"`
+	set_collision_visibility_mode      gdunsafe.Method `hash:"4160694578"`
+	get_collision_visibility_mode      gdunsafe.Method `hash:"3729798365"`
+	set_physics_material               gdunsafe.Method `hash:"1784508650"`
+	get_physics_material               gdunsafe.Method `hash:"2521850424"`
+	set_bake_navigation                gdunsafe.Method `hash:"2586408642"`
+	is_baking_navigation               gdunsafe.Method `hash:"2240911060"`
+	set_navigation_map                 gdunsafe.Method `hash:"2722037293"`
+	get_navigation_map                 gdunsafe.Method `hash:"2944877500"`
+	set_mesh_library                   gdunsafe.Method `hash:"1488083439"`
+	get_mesh_library                   gdunsafe.Method `hash:"3350993772"`
+	set_cell_size                      gdunsafe.Method `hash:"3460891852"`
+	get_cell_size                      gdunsafe.Method `hash:"3360562783"`
+	set_cell_scale                     gdunsafe.Method `hash:"373806689"`
+	get_cell_scale                     gdunsafe.Method `hash:"1740695150"`
+	set_octant_size                    gdunsafe.Method `hash:"1286410249"`
+	get_octant_size                    gdunsafe.Method `hash:"3905245786"`
+	set_cell_item                      gdunsafe.Method `hash:"3449088946"`
+	get_cell_item                      gdunsafe.Method `hash:"3724960147"`
+	get_cell_item_orientation          gdunsafe.Method `hash:"3724960147"`
+	get_cell_item_basis                gdunsafe.Method `hash:"3493604918"`
+	get_basis_with_orthogonal_index    gdunsafe.Method `hash:"2816196998"`
+	get_orthogonal_index_from_basis    gdunsafe.Method `hash:"4210359952"`
+	local_to_map                       gdunsafe.Method `hash:"1257687843"`
+	map_to_local                       gdunsafe.Method `hash:"1088329196"`
+	resource_changed                   gdunsafe.Method `hash:"968641751"`
+	set_center_x                       gdunsafe.Method `hash:"2586408642"`
+	get_center_x                       gdunsafe.Method `hash:"36873697"`
+	set_center_y                       gdunsafe.Method `hash:"2586408642"`
+	get_center_y                       gdunsafe.Method `hash:"36873697"`
+	set_center_z                       gdunsafe.Method `hash:"2586408642"`
+	get_center_z                       gdunsafe.Method `hash:"36873697"`
+	clear                              gdunsafe.Method `hash:"3218959716"`
+	get_used_cells                     gdunsafe.Method `hash:"3995934104"`
+	get_used_cells_by_item             gdunsafe.Method `hash:"663333327"`
+	get_used_octants                   gdunsafe.Method `hash:"3995934104"`
+	get_used_octants_by_item           gdunsafe.Method `hash:"663333327"`
+	get_used_cells_in_octant           gdunsafe.Method `hash:"2658725580"`
+	get_used_cells_in_octant_by_item   gdunsafe.Method `hash:"2384667821"`
+	get_octants_in_bounds              gdunsafe.Method `hash:"2489849902"`
+	get_used_octants_in_bounds         gdunsafe.Method `hash:"2489849902"`
+	get_octant_coords_from_cell_coords gdunsafe.Method `hash:"2075501597"`
+	get_meshes                         gdunsafe.Method `hash:"3995934104"`
+	get_bake_meshes                    gdunsafe.Method `hash:"2915620761"`
+	get_bake_mesh_instance             gdunsafe.Method `hash:"937000113"`
+	clear_baked_meshes                 gdunsafe.Method `hash:"3218959716"`
+	make_baked_meshes                  gdunsafe.Method `hash:"3609286057"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("GridMap")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("GridMap")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -516,14 +519,14 @@ type class [1]gdclass.GridMap
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewGridMap(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewGridMap(obj[0])
 		return true
 	}
@@ -539,15 +542,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetGridMap(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.GridMap{gdclass.NewGridMap(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.GridMap{gdclass.NewGridMap(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -740,311 +743,366 @@ func (self Instance) SetBakeNavigation(value bool) Instance { //gd:GridMap.bake_
 }
 
 func (self class) SetCollisionLayer(layer int64) { //gd:GridMap.set_collision_layer
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_collision_layer, 0|(gdextension.SizeInt<<4), &struct{ layer int64 }{layer})
+	r_args := struct{ layer int64 }{layer}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionLayer() int64 { //gd:GridMap.get_collision_layer
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_collision_layer, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_collision_layer, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCollisionMask(mask int64) { //gd:GridMap.set_collision_mask
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_collision_mask, 0|(gdextension.SizeInt<<4), &struct{ mask int64 }{mask})
+	r_args := struct{ mask int64 }{mask}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionMask() int64 { //gd:GridMap.get_collision_mask
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_collision_mask, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_collision_mask, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCollisionMaskValue(layer_number int64, value bool) { //gd:GridMap.set_collision_mask_value
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_collision_mask_value, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		layer_number int64
 		value        bool
-	}{layer_number, value})
+	}{layer_number, value}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_mask_value, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionMaskValue(layer_number int64) bool { //gd:GridMap.get_collision_mask_value
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_collision_mask_value, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ layer_number int64 }{layer_number})
+	r_args := struct{ layer_number int64 }{layer_number}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_collision_mask_value, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCollisionLayerValue(layer_number int64, value bool) { //gd:GridMap.set_collision_layer_value
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_collision_layer_value, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		layer_number int64
 		value        bool
-	}{layer_number, value})
+	}{layer_number, value}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_layer_value, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionLayerValue(layer_number int64) bool { //gd:GridMap.get_collision_layer_value
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_collision_layer_value, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ layer_number int64 }{layer_number})
+	r_args := struct{ layer_number int64 }{layer_number}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_collision_layer_value, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCollisionPriority(priority float64) { //gd:GridMap.set_collision_priority
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_collision_priority, 0|(gdextension.SizeFloat<<4), &struct{ priority float64 }{priority})
+	r_args := struct{ priority float64 }{priority}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_priority, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionPriority() float64 { //gd:GridMap.get_collision_priority
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_collision_priority, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_collision_priority, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCollisionVisibilityMode(visibility_mode DebugVisibilityMode) { //gd:GridMap.set_collision_visibility_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_collision_visibility_mode, 0|(gdextension.SizeInt<<4), &struct{ visibility_mode DebugVisibilityMode }{visibility_mode})
+	r_args := struct{ visibility_mode DebugVisibilityMode }{visibility_mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_visibility_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionVisibilityMode() DebugVisibilityMode { //gd:GridMap.get_collision_visibility_mode
-	var r_ret = noescape.Call[DebugVisibilityMode](gd.ObjectChecked(self.AsObject()), methods.get_collision_visibility_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[DebugVisibilityMode](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_collision_visibility_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPhysicsMaterial(material [1]gdclass.PhysicsMaterial) { //gd:GridMap.set_physics_material
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_physics_material, 0|(gdextension.SizeObject<<4), &struct{ material gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetPhysicsMaterial(material[0])[0]))})
+	r_args := struct{ material gdunsafe.Object }{gdreference.GetObject(gdclass.GetPhysicsMaterial(material[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_physics_material, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(material[0].Anchor())
 }
 func (self class) GetPhysicsMaterial() [1]gdclass.PhysicsMaterial { //gd:GridMap.get_physics_material
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_physics_material, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_physics_material, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.PhysicsMaterial{gdclass.NewPhysicsMaterial(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetBakeNavigation(bake_navigation bool) { //gd:GridMap.set_bake_navigation
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_bake_navigation, 0|(gdextension.SizeBool<<4), &struct{ bake_navigation bool }{bake_navigation})
+	r_args := struct{ bake_navigation bool }{bake_navigation}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bake_navigation, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsBakingNavigation() bool { //gd:GridMap.is_baking_navigation
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_baking_navigation, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_baking_navigation, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetNavigationMap(navigation_map RID.Any) { //gd:GridMap.set_navigation_map
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_navigation_map, 0|(gdextension.SizeRID<<4), &struct{ navigation_map RID.Any }{navigation_map})
+	r_args := struct{ navigation_map RID.Any }{navigation_map}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_navigation_map, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNavigationMap() RID.Any { //gd:GridMap.get_navigation_map
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_navigation_map, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.get_navigation_map, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMeshLibrary(mesh_library [1]gdclass.MeshLibrary) { //gd:GridMap.set_mesh_library
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_mesh_library, 0|(gdextension.SizeObject<<4), &struct{ mesh_library gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetMeshLibrary(mesh_library[0])[0]))})
+	r_args := struct{ mesh_library gdunsafe.Object }{gdreference.GetObject(gdclass.GetMeshLibrary(mesh_library[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mesh_library, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(mesh_library[0].Anchor())
 }
 func (self class) GetMeshLibrary() [1]gdclass.MeshLibrary { //gd:GridMap.get_mesh_library
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_mesh_library, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_mesh_library, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.MeshLibrary{gdclass.NewMeshLibrary(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) SetCellSize(size Vector3.XYZ) { //gd:GridMap.set_cell_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_cell_size, 0|(gdextension.SizeVector3<<4), &struct{ size Vector3.XYZ }{size})
+	r_args := struct{ size Vector3.XYZ }{size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cell_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCellSize() Vector3.XYZ { //gd:GridMap.get_cell_size
-	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_cell_size, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_cell_size, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCellScale(scale float64) { //gd:GridMap.set_cell_scale
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_cell_scale, 0|(gdextension.SizeFloat<<4), &struct{ scale float64 }{scale})
+	r_args := struct{ scale float64 }{scale}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cell_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCellScale() float64 { //gd:GridMap.get_cell_scale
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_cell_scale, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_cell_scale, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOctantSize(size int64) { //gd:GridMap.set_octant_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_octant_size, 0|(gdextension.SizeInt<<4), &struct{ size int64 }{size})
+	r_args := struct{ size int64 }{size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_octant_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOctantSize() int64 { //gd:GridMap.get_octant_size
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_octant_size, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_octant_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCellItem(position Vector3i.XYZ, item int64, orientation int64) { //gd:GridMap.set_cell_item
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_cell_item, 0|(gdextension.SizeVector3i<<4)|(gdextension.SizeInt<<8)|(gdextension.SizeInt<<12), &struct {
+	r_args := struct {
 		position    Vector3i.XYZ
 		item        int64
 		orientation int64
-	}{position, item, orientation})
+	}{position, item, orientation}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cell_item, gdunsafe.Shape(0|(gdunsafe.ShapeVector3i<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCellItem(position Vector3i.XYZ) int64 { //gd:GridMap.get_cell_item
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_cell_item, gdextension.SizeInt|(gdextension.SizeVector3i<<4), &struct{ position Vector3i.XYZ }{position})
+	r_args := struct{ position Vector3i.XYZ }{position}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_cell_item, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector3i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCellItemOrientation(position Vector3i.XYZ) int64 { //gd:GridMap.get_cell_item_orientation
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_cell_item_orientation, gdextension.SizeInt|(gdextension.SizeVector3i<<4), &struct{ position Vector3i.XYZ }{position})
+	r_args := struct{ position Vector3i.XYZ }{position}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_cell_item_orientation, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeVector3i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetCellItemBasis(position Vector3i.XYZ) Basis.XYZ { //gd:GridMap.get_cell_item_basis
-	var r_ret = noescape.Call[Basis.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_cell_item_basis, gdextension.SizeBasis|(gdextension.SizeVector3i<<4), &struct{ position Vector3i.XYZ }{position})
+	r_args := struct{ position Vector3i.XYZ }{position}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Basis.XYZ](methods.get_cell_item_basis, gdunsafe.Shape(gdunsafe.ShapeBasis|(gdunsafe.ShapeVector3i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Basis.Transposed(r_ret)
 	return ret
 }
 func (self class) GetBasisWithOrthogonalIndex(index int64) Basis.XYZ { //gd:GridMap.get_basis_with_orthogonal_index
-	var r_ret = noescape.Call[Basis.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_basis_with_orthogonal_index, gdextension.SizeBasis|(gdextension.SizeInt<<4), &struct{ index int64 }{index})
+	r_args := struct{ index int64 }{index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Basis.XYZ](methods.get_basis_with_orthogonal_index, gdunsafe.Shape(gdunsafe.ShapeBasis|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Basis.Transposed(r_ret)
 	return ret
 }
 func (self class) GetOrthogonalIndexFromBasis(basis Basis.XYZ) int64 { //gd:GridMap.get_orthogonal_index_from_basis
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_orthogonal_index_from_basis, gdextension.SizeInt|(gdextension.SizeBasis<<4), &struct{ basis Basis.XYZ }{Basis.Transposed(basis)})
+	r_args := struct{ basis Basis.XYZ }{Basis.Transposed(basis)}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_orthogonal_index_from_basis, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeBasis<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) LocalToMap(local_position Vector3.XYZ) Vector3i.XYZ { //gd:GridMap.local_to_map
-	var r_ret = noescape.Call[Vector3i.XYZ](gd.ObjectChecked(self.AsObject()), methods.local_to_map, gdextension.SizeVector3i|(gdextension.SizeVector3<<4), &struct{ local_position Vector3.XYZ }{local_position})
+	r_args := struct{ local_position Vector3.XYZ }{local_position}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3i.XYZ](methods.local_to_map, gdunsafe.Shape(gdunsafe.ShapeVector3i|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) MapToLocal(map_position Vector3i.XYZ) Vector3.XYZ { //gd:GridMap.map_to_local
-	var r_ret = noescape.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.map_to_local, gdextension.SizeVector3|(gdextension.SizeVector3i<<4), &struct{ map_position Vector3i.XYZ }{map_position})
+	r_args := struct{ map_position Vector3i.XYZ }{map_position}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3.XYZ](methods.map_to_local, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeVector3i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCenterX(enable bool) { //gd:GridMap.set_center_x
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_center_x, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_center_x, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCenterX() bool { //gd:GridMap.get_center_x
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_center_x, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_center_x, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCenterY(enable bool) { //gd:GridMap.set_center_y
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_center_y, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_center_y, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCenterY() bool { //gd:GridMap.get_center_y
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_center_y, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_center_y, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCenterZ(enable bool) { //gd:GridMap.set_center_z
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_center_z, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_center_z, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCenterZ() bool { //gd:GridMap.get_center_z
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_center_z, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_center_z, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) Clear() { //gd:GridMap.clear
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUsedCells() Array.Contains[Vector3i.XYZ] { //gd:GridMap.get_used_cells
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_used_cells, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_used_cells, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Vector3i.XYZ](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetUsedCellsByItem(item int64) Array.Contains[Vector3i.XYZ] { //gd:GridMap.get_used_cells_by_item
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_used_cells_by_item, gdextension.SizeArray|(gdextension.SizeInt<<4), &struct{ item int64 }{item})
+	r_args := struct{ item int64 }{item}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_used_cells_by_item, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Vector3i.XYZ](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetUsedOctants() Array.Contains[Vector3i.XYZ] { //gd:GridMap.get_used_octants
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_used_octants, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_used_octants, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Vector3i.XYZ](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetUsedOctantsByItem(item int64) Array.Contains[Vector3i.XYZ] { //gd:GridMap.get_used_octants_by_item
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_used_octants_by_item, gdextension.SizeArray|(gdextension.SizeInt<<4), &struct{ item int64 }{item})
+	r_args := struct{ item int64 }{item}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_used_octants_by_item, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Vector3i.XYZ](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetUsedCellsInOctant(octant_coords Vector3i.XYZ) Array.Contains[Vector3i.XYZ] { //gd:GridMap.get_used_cells_in_octant
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_used_cells_in_octant, gdextension.SizeArray|(gdextension.SizeVector3i<<4), &struct{ octant_coords Vector3i.XYZ }{octant_coords})
+	r_args := struct{ octant_coords Vector3i.XYZ }{octant_coords}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_used_cells_in_octant, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeVector3i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Vector3i.XYZ](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetUsedCellsInOctantByItem(octant_coords Vector3i.XYZ, item int64) Array.Contains[Vector3i.XYZ] { //gd:GridMap.get_used_cells_in_octant_by_item
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_used_cells_in_octant_by_item, gdextension.SizeArray|(gdextension.SizeVector3i<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		octant_coords Vector3i.XYZ
 		item          int64
-	}{octant_coords, item})
+	}{octant_coords, item}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_used_cells_in_octant_by_item, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeVector3i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Vector3i.XYZ](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetOctantsInBounds(bounds AABB.PositionSize) Array.Contains[Vector3i.XYZ] { //gd:GridMap.get_octants_in_bounds
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_octants_in_bounds, gdextension.SizeArray|(gdextension.SizeAABB<<4), &struct{ bounds AABB.PositionSize }{bounds})
+	r_args := struct{ bounds AABB.PositionSize }{bounds}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_octants_in_bounds, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeAABB<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Vector3i.XYZ](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetUsedOctantsInBounds(bounds AABB.PositionSize) Array.Contains[Vector3i.XYZ] { //gd:GridMap.get_used_octants_in_bounds
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_used_octants_in_bounds, gdextension.SizeArray|(gdextension.SizeAABB<<4), &struct{ bounds AABB.PositionSize }{bounds})
+	r_args := struct{ bounds AABB.PositionSize }{bounds}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_used_octants_in_bounds, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeAABB<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Vector3i.XYZ](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetOctantCoordsFromCellCoords(cell_coords Vector3i.XYZ) Vector3i.XYZ { //gd:GridMap.get_octant_coords_from_cell_coords
-	var r_ret = noescape.Call[Vector3i.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_octant_coords_from_cell_coords, gdextension.SizeVector3i|(gdextension.SizeVector3i<<4), &struct{ cell_coords Vector3i.XYZ }{cell_coords})
+	r_args := struct{ cell_coords Vector3i.XYZ }{cell_coords}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3i.XYZ](methods.get_octant_coords_from_cell_coords, gdunsafe.Shape(gdunsafe.ShapeVector3i|(gdunsafe.ShapeVector3i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetMeshes() Array.Any { //gd:GridMap.get_meshes
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_meshes, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_meshes, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetBakeMeshes() Array.Any { //gd:GridMap.get_bake_meshes
-	var r_ret = noescape.Call[gdextension.Array](gd.ObjectChecked(self.AsObject()), methods.get_bake_meshes, gdextension.SizeArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_bake_meshes, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetBakeMeshInstance(idx int64) RID.Any { //gd:GridMap.get_bake_mesh_instance
-	var r_ret = noescape.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_bake_mesh_instance, gdextension.SizeRID|(gdextension.SizeInt<<4), &struct{ idx int64 }{idx})
+	r_args := struct{ idx int64 }{idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.get_bake_mesh_instance, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ClearBakedMeshes() { //gd:GridMap.clear_baked_meshes
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_baked_meshes, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_baked_meshes, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MakeBakedMeshes(gen_lightmap_uv bool, lightmap_uv_texel_size float64) { //gd:GridMap.make_baked_meshes
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.make_baked_meshes, 0|(gdextension.SizeBool<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		gen_lightmap_uv        bool
 		lightmap_uv_texel_size float64
-	}{gen_lightmap_uv, lightmap_uv_texel_size})
+	}{gen_lightmap_uv, lightmap_uv_texel_size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.make_baked_meshes, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 

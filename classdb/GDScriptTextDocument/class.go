@@ -14,9 +14,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -53,7 +54,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -62,7 +65,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -95,40 +98,40 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.GDScriptTextDocument
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	show_native_symbol_in_editor gdextension.MethodForClass `hash:"83702148"`
-	didOpen                      gdextension.MethodForClass `hash:"1114965689"`
-	didClose                     gdextension.MethodForClass `hash:"1114965689"`
-	didChange                    gdextension.MethodForClass `hash:"1114965689"`
-	willSaveWaitUntil            gdextension.MethodForClass `hash:"1114965689"`
-	didSave                      gdextension.MethodForClass `hash:"1114965689"`
-	nativeSymbol                 gdextension.MethodForClass `hash:"3762224011"`
-	documentSymbol               gdextension.MethodForClass `hash:"3877611628"`
-	completion                   gdextension.MethodForClass `hash:"3877611628"`
-	resolve                      gdextension.MethodForClass `hash:"1333564645"`
-	rename                       gdextension.MethodForClass `hash:"1333564645"`
-	prepareRename                gdextension.MethodForClass `hash:"3762224011"`
-	references                   gdextension.MethodForClass `hash:"3877611628"`
-	foldingRange                 gdextension.MethodForClass `hash:"3877611628"`
-	codeLens                     gdextension.MethodForClass `hash:"3877611628"`
-	documentLink                 gdextension.MethodForClass `hash:"3877611628"`
-	colorPresentation            gdextension.MethodForClass `hash:"3877611628"`
-	hover                        gdextension.MethodForClass `hash:"3762224011"`
-	definition                   gdextension.MethodForClass `hash:"3877611628"`
-	declaration                  gdextension.MethodForClass `hash:"3762224011"`
-	signatureHelp                gdextension.MethodForClass `hash:"3762224011"`
+	show_native_symbol_in_editor gdunsafe.Method `hash:"83702148"`
+	didOpen                      gdunsafe.Method `hash:"1114965689"`
+	didClose                     gdunsafe.Method `hash:"1114965689"`
+	didChange                    gdunsafe.Method `hash:"1114965689"`
+	willSaveWaitUntil            gdunsafe.Method `hash:"1114965689"`
+	didSave                      gdunsafe.Method `hash:"1114965689"`
+	nativeSymbol                 gdunsafe.Method `hash:"3762224011"`
+	documentSymbol               gdunsafe.Method `hash:"3877611628"`
+	completion                   gdunsafe.Method `hash:"3877611628"`
+	resolve                      gdunsafe.Method `hash:"1333564645"`
+	rename                       gdunsafe.Method `hash:"1333564645"`
+	prepareRename                gdunsafe.Method `hash:"3762224011"`
+	references                   gdunsafe.Method `hash:"3877611628"`
+	foldingRange                 gdunsafe.Method `hash:"3877611628"`
+	codeLens                     gdunsafe.Method `hash:"3877611628"`
+	documentLink                 gdunsafe.Method `hash:"3877611628"`
+	colorPresentation            gdunsafe.Method `hash:"3877611628"`
+	hover                        gdunsafe.Method `hash:"3762224011"`
+	definition                   gdunsafe.Method `hash:"3877611628"`
+	declaration                  gdunsafe.Method `hash:"3762224011"`
+	signatureHelp                gdunsafe.Method `hash:"3762224011"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("GDScriptTextDocument")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("GDScriptTextDocument")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, true)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -147,14 +150,14 @@ type class [1]gdclass.GDScriptTextDocument
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewGDScriptTextDocument(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewGDScriptTextDocument(obj[0])
 		return true
 	}
@@ -170,15 +173,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetGDScriptTextDocument(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.GDScriptTextDocument{gdclass.NewGDScriptTextDocument(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.GDScriptTextDocument{gdclass.NewGDScriptTextDocument(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }

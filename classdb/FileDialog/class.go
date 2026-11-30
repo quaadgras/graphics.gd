@@ -18,9 +18,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -66,7 +67,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -76,7 +79,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -109,69 +112,69 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.FileDialog
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	clear_filters                  gdextension.MethodForClass `hash:"3218959716"`
-	add_filter                     gdextension.MethodForClass `hash:"914921954"`
-	set_filters                    gdextension.MethodForClass `hash:"4015028928"`
-	get_filters                    gdextension.MethodForClass `hash:"1139954409"`
-	clear_filename_filter          gdextension.MethodForClass `hash:"3218959716"`
-	set_filename_filter            gdextension.MethodForClass `hash:"83702148"`
-	get_filename_filter            gdextension.MethodForClass `hash:"201670096"`
-	get_option_name                gdextension.MethodForClass `hash:"844755477"`
-	get_option_values              gdextension.MethodForClass `hash:"647634434"`
-	get_option_default             gdextension.MethodForClass `hash:"923996154"`
-	set_option_name                gdextension.MethodForClass `hash:"501894301"`
-	set_option_values              gdextension.MethodForClass `hash:"3353661094"`
-	set_option_default             gdextension.MethodForClass `hash:"3937882851"`
-	set_option_count               gdextension.MethodForClass `hash:"1286410249"`
-	get_option_count               gdextension.MethodForClass `hash:"3905245786"`
-	add_option                     gdextension.MethodForClass `hash:"149592325"`
-	get_selected_options           gdextension.MethodForClass `hash:"3102165223"`
-	get_current_dir                gdextension.MethodForClass `hash:"201670096"`
-	get_current_file               gdextension.MethodForClass `hash:"201670096"`
-	get_current_path               gdextension.MethodForClass `hash:"201670096"`
-	set_current_dir                gdextension.MethodForClass `hash:"83702148"`
-	set_current_file               gdextension.MethodForClass `hash:"83702148"`
-	set_current_path               gdextension.MethodForClass `hash:"83702148"`
-	set_mode_overrides_title       gdextension.MethodForClass `hash:"2586408642"`
-	is_mode_overriding_title       gdextension.MethodForClass `hash:"36873697"`
-	set_file_mode                  gdextension.MethodForClass `hash:"3654936397"`
-	get_file_mode                  gdextension.MethodForClass `hash:"4074825319"`
-	set_display_mode               gdextension.MethodForClass `hash:"2692197101"`
-	get_display_mode               gdextension.MethodForClass `hash:"1092104624"`
-	get_vbox                       gdextension.MethodForClass `hash:"915758477"`
-	get_line_edit                  gdextension.MethodForClass `hash:"4071694264"`
-	set_access                     gdextension.MethodForClass `hash:"4104413466"`
-	get_access                     gdextension.MethodForClass `hash:"3344081076"`
-	set_root_subfolder             gdextension.MethodForClass `hash:"83702148"`
-	get_root_subfolder             gdextension.MethodForClass `hash:"201670096"`
-	set_show_hidden_files          gdextension.MethodForClass `hash:"2586408642"`
-	is_showing_hidden_files        gdextension.MethodForClass `hash:"36873697"`
-	set_use_native_dialog          gdextension.MethodForClass `hash:"2586408642"`
-	get_use_native_dialog          gdextension.MethodForClass `hash:"36873697"`
-	set_customization_flag_enabled gdextension.MethodForClass `hash:"3849177100"`
-	is_customization_flag_enabled  gdextension.MethodForClass `hash:"3722277863"`
-	deselect_all                   gdextension.MethodForClass `hash:"3218959716"`
-	set_favorite_list              gdextension.MethodForClass `hash:"4015028928"`
-	get_favorite_list              gdextension.MethodForClass `hash:"2981934095"`
-	set_recent_list                gdextension.MethodForClass `hash:"4015028928"`
-	get_recent_list                gdextension.MethodForClass `hash:"2981934095"`
-	set_get_icon_callback          gdextension.MethodForClass `hash:"1611583062"`
-	set_get_thumbnail_callback     gdextension.MethodForClass `hash:"1611583062"`
-	popup_file_dialog              gdextension.MethodForClass `hash:"3218959716"`
-	invalidate                     gdextension.MethodForClass `hash:"3218959716"`
+	clear_filters                  gdunsafe.Method `hash:"3218959716"`
+	add_filter                     gdunsafe.Method `hash:"914921954"`
+	set_filters                    gdunsafe.Method `hash:"4015028928"`
+	get_filters                    gdunsafe.Method `hash:"1139954409"`
+	clear_filename_filter          gdunsafe.Method `hash:"3218959716"`
+	set_filename_filter            gdunsafe.Method `hash:"83702148"`
+	get_filename_filter            gdunsafe.Method `hash:"201670096"`
+	get_option_name                gdunsafe.Method `hash:"844755477"`
+	get_option_values              gdunsafe.Method `hash:"647634434"`
+	get_option_default             gdunsafe.Method `hash:"923996154"`
+	set_option_name                gdunsafe.Method `hash:"501894301"`
+	set_option_values              gdunsafe.Method `hash:"3353661094"`
+	set_option_default             gdunsafe.Method `hash:"3937882851"`
+	set_option_count               gdunsafe.Method `hash:"1286410249"`
+	get_option_count               gdunsafe.Method `hash:"3905245786"`
+	add_option                     gdunsafe.Method `hash:"149592325"`
+	get_selected_options           gdunsafe.Method `hash:"3102165223"`
+	get_current_dir                gdunsafe.Method `hash:"201670096"`
+	get_current_file               gdunsafe.Method `hash:"201670096"`
+	get_current_path               gdunsafe.Method `hash:"201670096"`
+	set_current_dir                gdunsafe.Method `hash:"83702148"`
+	set_current_file               gdunsafe.Method `hash:"83702148"`
+	set_current_path               gdunsafe.Method `hash:"83702148"`
+	set_mode_overrides_title       gdunsafe.Method `hash:"2586408642"`
+	is_mode_overriding_title       gdunsafe.Method `hash:"36873697"`
+	set_file_mode                  gdunsafe.Method `hash:"3654936397"`
+	get_file_mode                  gdunsafe.Method `hash:"4074825319"`
+	set_display_mode               gdunsafe.Method `hash:"2692197101"`
+	get_display_mode               gdunsafe.Method `hash:"1092104624"`
+	get_vbox                       gdunsafe.Method `hash:"915758477"`
+	get_line_edit                  gdunsafe.Method `hash:"4071694264"`
+	set_access                     gdunsafe.Method `hash:"4104413466"`
+	get_access                     gdunsafe.Method `hash:"3344081076"`
+	set_root_subfolder             gdunsafe.Method `hash:"83702148"`
+	get_root_subfolder             gdunsafe.Method `hash:"201670096"`
+	set_show_hidden_files          gdunsafe.Method `hash:"2586408642"`
+	is_showing_hidden_files        gdunsafe.Method `hash:"36873697"`
+	set_use_native_dialog          gdunsafe.Method `hash:"2586408642"`
+	get_use_native_dialog          gdunsafe.Method `hash:"36873697"`
+	set_customization_flag_enabled gdunsafe.Method `hash:"3849177100"`
+	is_customization_flag_enabled  gdunsafe.Method `hash:"3722277863"`
+	deselect_all                   gdunsafe.Method `hash:"3218959716"`
+	set_favorite_list              gdunsafe.Method `hash:"4015028928"`
+	get_favorite_list              gdunsafe.Method `hash:"2981934095"`
+	set_recent_list                gdunsafe.Method `hash:"4015028928"`
+	get_recent_list                gdunsafe.Method `hash:"2981934095"`
+	set_get_icon_callback          gdunsafe.Method `hash:"1611583062"`
+	set_get_thumbnail_callback     gdunsafe.Method `hash:"1611583062"`
+	popup_file_dialog              gdunsafe.Method `hash:"3218959716"`
+	invalidate                     gdunsafe.Method `hash:"3218959716"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("FileDialog")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("FileDialog")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -473,14 +476,14 @@ type class [1]gdclass.FileDialog
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewFileDialog(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewFileDialog(obj[0])
 		return true
 	}
@@ -496,15 +499,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetFileDialog(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.FileDialog{gdclass.NewFileDialog(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.FileDialog{gdclass.NewFileDialog(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -836,284 +839,334 @@ func (self Instance) SetCurrentPath(value string) Instance { //gd:FileDialog.cur
 }
 
 func (self class) ClearFilters() { //gd:FileDialog.clear_filters
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_filters, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_filters, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddFilter(filter String.Readable, description String.Readable, mime_type String.Readable) { //gd:FileDialog.add_filter
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_filter, 0|(gdextension.SizeString<<4)|(gdextension.SizeString<<8)|(gdextension.SizeString<<12), &struct {
-		filter      gdextension.String
-		description gdextension.String
-		mime_type   gdextension.String
-	}{pointers.Get(gd.InternalString(filter)), pointers.Get(gd.InternalString(description)), pointers.Get(gd.InternalString(mime_type))})
+	r_args := struct {
+		filter      gdunsafe.String
+		description gdunsafe.String
+		mime_type   gdunsafe.String
+	}{pointers.Get(gd.InternalString(filter)), pointers.Get(gd.InternalString(description)), pointers.Get(gd.InternalString(mime_type))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_filter, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(filter)
 	runtime.KeepAlive(description)
 	runtime.KeepAlive(mime_type)
 }
 func (self class) SetFilters(filters Packed.Strings) { //gd:FileDialog.set_filters
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_filters, 0|(gdextension.SizePackedArray<<4), &struct {
-		filters gdextension.PackedArray[gdextension.String]
-	}{pointers.Get(gd.InternalPackedStrings(filters))})
+	r_args := struct {
+		filters gdunsafe.PackedArray[gdunsafe.String]
+	}{pointers.Get(gd.InternalPackedStrings(filters))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_filters, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(filters)
 }
 func (self class) GetFilters() Packed.Strings { //gd:FileDialog.get_filters
-	var r_ret = jumponly.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_filters, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_filters, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) ClearFilenameFilter() { //gd:FileDialog.clear_filename_filter
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.clear_filename_filter, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_filename_filter, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetFilenameFilter(filter String.Readable) { //gd:FileDialog.set_filename_filter
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_filename_filter, 0|(gdextension.SizeString<<4), &struct{ filter gdextension.String }{pointers.Get(gd.InternalString(filter))})
+	r_args := struct{ filter gdunsafe.String }{pointers.Get(gd.InternalString(filter))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_filename_filter, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(filter)
 }
 func (self class) GetFilenameFilter() String.Readable { //gd:FileDialog.get_filename_filter
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_filename_filter, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_filename_filter, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetOptionName(option int64) String.Readable { //gd:FileDialog.get_option_name
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_option_name, gdextension.SizeString|(gdextension.SizeInt<<4), &struct{ option int64 }{option})
+	r_args := struct{ option int64 }{option}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_option_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetOptionValues(option int64) Packed.Strings { //gd:FileDialog.get_option_values
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_option_values, gdextension.SizePackedArray|(gdextension.SizeInt<<4), &struct{ option int64 }{option})
+	r_args := struct{ option int64 }{option}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_option_values, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) GetOptionDefault(option int64) int64 { //gd:FileDialog.get_option_default
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_option_default, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ option int64 }{option})
+	r_args := struct{ option int64 }{option}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_option_default, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOptionName(option int64, name String.Readable) { //gd:FileDialog.set_option_name
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_option_name, 0|(gdextension.SizeInt<<4)|(gdextension.SizeString<<8), &struct {
+	r_args := struct {
 		option int64
-		name   gdextension.String
-	}{option, pointers.Get(gd.InternalString(name))})
+		name   gdunsafe.String
+	}{option, pointers.Get(gd.InternalString(name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_option_name, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeString<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
 func (self class) SetOptionValues(option int64, values Packed.Strings) { //gd:FileDialog.set_option_values
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_option_values, 0|(gdextension.SizeInt<<4)|(gdextension.SizePackedArray<<8), &struct {
+	r_args := struct {
 		option int64
-		values gdextension.PackedArray[gdextension.String]
-	}{option, pointers.Get(gd.InternalPackedStrings(values))})
+		values gdunsafe.PackedArray[gdunsafe.String]
+	}{option, pointers.Get(gd.InternalPackedStrings(values))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_option_values, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapePackedArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(values)
 }
 func (self class) SetOptionDefault(option int64, default_value_index int64) { //gd:FileDialog.set_option_default
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_option_default, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		option              int64
 		default_value_index int64
-	}{option, default_value_index})
+	}{option, default_value_index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_option_default, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetOptionCount(count int64) { //gd:FileDialog.set_option_count
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_option_count, 0|(gdextension.SizeInt<<4), &struct{ count int64 }{count})
+	r_args := struct{ count int64 }{count}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_option_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOptionCount() int64 { //gd:FileDialog.get_option_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_option_count, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_option_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) AddOption(name String.Readable, values Packed.Strings, default_value_index int64) { //gd:FileDialog.add_option
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.add_option, 0|(gdextension.SizeString<<4)|(gdextension.SizePackedArray<<8)|(gdextension.SizeInt<<12), &struct {
-		name                gdextension.String
-		values              gdextension.PackedArray[gdextension.String]
+	r_args := struct {
+		name                gdunsafe.String
+		values              gdunsafe.PackedArray[gdunsafe.String]
 		default_value_index int64
-	}{pointers.Get(gd.InternalString(name)), pointers.Get(gd.InternalPackedStrings(values)), default_value_index})
+	}{pointers.Get(gd.InternalString(name)), pointers.Get(gd.InternalPackedStrings(values)), default_value_index}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_option, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapePackedArray<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(values)
 }
 func (self class) GetSelectedOptions() Dictionary.Any { //gd:FileDialog.get_selected_options
-	var r_ret = noescape.Call[gdextension.Dictionary](gd.ObjectChecked(self.AsObject()), methods.get_selected_options, gdextension.SizeDictionary, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Dictionary](methods.get_selected_options, gdunsafe.Shape(gdunsafe.ShapeDictionary), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) GetCurrentDir() String.Readable { //gd:FileDialog.get_current_dir
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_current_dir, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_current_dir, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetCurrentFile() String.Readable { //gd:FileDialog.get_current_file
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_current_file, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_current_file, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) GetCurrentPath() String.Readable { //gd:FileDialog.get_current_path
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_current_path, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_current_path, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetCurrentDir(dir String.Readable) { //gd:FileDialog.set_current_dir
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_current_dir, 0|(gdextension.SizeString<<4), &struct{ dir gdextension.String }{pointers.Get(gd.InternalString(dir))})
+	r_args := struct{ dir gdunsafe.String }{pointers.Get(gd.InternalString(dir))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_current_dir, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(dir)
 }
 func (self class) SetCurrentFile(file String.Readable) { //gd:FileDialog.set_current_file
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_current_file, 0|(gdextension.SizeString<<4), &struct{ file gdextension.String }{pointers.Get(gd.InternalString(file))})
+	r_args := struct{ file gdunsafe.String }{pointers.Get(gd.InternalString(file))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_current_file, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(file)
 }
 func (self class) SetCurrentPath(path String.Readable) { //gd:FileDialog.set_current_path
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_current_path, 0|(gdextension.SizeString<<4), &struct{ path gdextension.String }{pointers.Get(gd.InternalString(path))})
+	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_current_path, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(path)
 }
 func (self class) SetModeOverridesTitle(override bool) { //gd:FileDialog.set_mode_overrides_title
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_mode_overrides_title, 0|(gdextension.SizeBool<<4), &struct{ override bool }{override})
+	r_args := struct{ override bool }{override}
+	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_mode_overrides_title, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsModeOverridingTitle() bool { //gd:FileDialog.is_mode_overriding_title
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_mode_overriding_title, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_mode_overriding_title, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetFileMode(mode FileMode) { //gd:FileDialog.set_file_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_file_mode, 0|(gdextension.SizeInt<<4), &struct{ mode FileMode }{mode})
+	r_args := struct{ mode FileMode }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_file_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFileMode() FileMode { //gd:FileDialog.get_file_mode
-	var r_ret = jumponly.Call[FileMode](gd.ObjectChecked(self.AsObject()), methods.get_file_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[FileMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_file_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDisplayMode(mode DisplayMode) { //gd:FileDialog.set_display_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_display_mode, 0|(gdextension.SizeInt<<4), &struct{ mode DisplayMode }{mode})
+	r_args := struct{ mode DisplayMode }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_display_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDisplayMode() DisplayMode { //gd:FileDialog.get_display_mode
-	var r_ret = jumponly.Call[DisplayMode](gd.ObjectChecked(self.AsObject()), methods.get_display_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[DisplayMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_display_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetVbox() [1]gdclass.VBoxContainer { //gd:FileDialog.get_vbox
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_vbox, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_vbox, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.VBoxContainer{gdclass.NewVBoxContainer(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
 	return ret
 }
 func (self class) GetLineEdit() [1]gdclass.LineEdit { //gd:FileDialog.get_line_edit
-	var r_ret = jumponly.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.get_line_edit, gdextension.SizeObject, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_line_edit, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.LineEdit{gdclass.NewLineEdit(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
 	return ret
 }
 func (self class) SetAccess(access Access) { //gd:FileDialog.set_access
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_access, 0|(gdextension.SizeInt<<4), &struct{ access Access }{access})
+	r_args := struct{ access Access }{access}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_access, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAccess() Access { //gd:FileDialog.get_access
-	var r_ret = jumponly.Call[Access](gd.ObjectChecked(self.AsObject()), methods.get_access, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Access](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_access, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetRootSubfolder(dir String.Readable) { //gd:FileDialog.set_root_subfolder
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_root_subfolder, 0|(gdextension.SizeString<<4), &struct{ dir gdextension.String }{pointers.Get(gd.InternalString(dir))})
+	r_args := struct{ dir gdunsafe.String }{pointers.Get(gd.InternalString(dir))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_root_subfolder, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(dir)
 }
 func (self class) GetRootSubfolder() String.Readable { //gd:FileDialog.get_root_subfolder
-	var r_ret = noescape.Call[gdextension.String](gd.ObjectChecked(self.AsObject()), methods.get_root_subfolder, gdextension.SizeString, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_root_subfolder, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) SetShowHiddenFiles(show bool) { //gd:FileDialog.set_show_hidden_files
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_show_hidden_files, 0|(gdextension.SizeBool<<4), &struct{ show bool }{show})
+	r_args := struct{ show bool }{show}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_show_hidden_files, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsShowingHiddenFiles() bool { //gd:FileDialog.is_showing_hidden_files
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_showing_hidden_files, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_showing_hidden_files, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUseNativeDialog(native bool) { //gd:FileDialog.set_use_native_dialog
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_use_native_dialog, 0|(gdextension.SizeBool<<4), &struct{ native bool }{native})
+	r_args := struct{ native bool }{native}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_native_dialog, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUseNativeDialog() bool { //gd:FileDialog.get_use_native_dialog
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_use_native_dialog, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_use_native_dialog, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCustomizationFlagEnabled(flag Customization, enabled bool) { //gd:FileDialog.set_customization_flag_enabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_customization_flag_enabled, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		flag    Customization
 		enabled bool
-	}{flag, enabled})
+	}{flag, enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_customization_flag_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCustomizationFlagEnabled(flag Customization) bool { //gd:FileDialog.is_customization_flag_enabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_customization_flag_enabled, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ flag Customization }{flag})
+	r_args := struct{ flag Customization }{flag}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_customization_flag_enabled, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) DeselectAll() { //gd:FileDialog.deselect_all
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.deselect_all, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.deselect_all, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetFavoriteList(favorites Packed.Strings) { //gd:FileDialog.set_favorite_list
-	noescape.CallStatic[struct{}](methods.set_favorite_list, 0|(gdextension.SizePackedArray<<4), &struct {
-		favorites gdextension.PackedArray[gdextension.String]
-	}{pointers.Get(gd.InternalPackedStrings(favorites))})
+	r_args := struct {
+		favorites gdunsafe.PackedArray[gdunsafe.String]
+	}{pointers.Get(gd.InternalPackedStrings(favorites))}
+	(gdunsafe.Object{}).CallShaped[struct{}](methods.set_favorite_list, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(favorites)
 }
 func (self class) GetFavoriteList() Packed.Strings { //gd:FileDialog.get_favorite_list
-	var r_ret = noescape.CallStatic[gd.PackedPointers](methods.get_favorite_list, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = (gdunsafe.Object{}).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_favorite_list, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) SetRecentList(recents Packed.Strings) { //gd:FileDialog.set_recent_list
-	noescape.CallStatic[struct{}](methods.set_recent_list, 0|(gdextension.SizePackedArray<<4), &struct {
-		recents gdextension.PackedArray[gdextension.String]
-	}{pointers.Get(gd.InternalPackedStrings(recents))})
+	r_args := struct {
+		recents gdunsafe.PackedArray[gdunsafe.String]
+	}{pointers.Get(gd.InternalPackedStrings(recents))}
+	(gdunsafe.Object{}).CallShaped[struct{}](methods.set_recent_list, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(recents)
 }
 func (self class) GetRecentList() Packed.Strings { //gd:FileDialog.get_recent_list
-	var r_ret = noescape.CallStatic[gd.PackedPointers](methods.get_recent_list, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = (gdunsafe.Object{}).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_recent_list, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) SetGetIconCallback(callback Callable.Function) { //gd:FileDialog.set_get_icon_callback
-	noescape.CallStatic[struct{}](methods.set_get_icon_callback, 0|(gdextension.SizeCallable<<4), &struct{ callback gdextension.Callable }{pointers.Get(gd.InternalCallable(callback))})
+	r_args := struct{ callback gdunsafe.Callable }{pointers.Get(gd.InternalCallable(callback))}
+	(gdunsafe.Object{}).CallShaped[struct{}](methods.set_get_icon_callback, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 }
 func (self class) SetGetThumbnailCallback(callback Callable.Function) { //gd:FileDialog.set_get_thumbnail_callback
-	noescape.CallStatic[struct{}](methods.set_get_thumbnail_callback, 0|(gdextension.SizeCallable<<4), &struct{ callback gdextension.Callable }{pointers.Get(gd.InternalCallable(callback))})
+	r_args := struct{ callback gdunsafe.Callable }{pointers.Get(gd.InternalCallable(callback))}
+	(gdunsafe.Object{}).CallShaped[struct{}](methods.set_get_thumbnail_callback, gdunsafe.Shape(0|(gdunsafe.ShapeCallable<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callback)
 }
 func (self class) PopupFileDialog() { //gd:FileDialog.popup_file_dialog
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.popup_file_dialog, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.popup_file_dialog, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Invalidate() { //gd:FileDialog.invalidate
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.invalidate, 0, &struct{}{})
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.invalidate, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 

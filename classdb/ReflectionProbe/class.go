@@ -29,9 +29,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -74,7 +75,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -84,7 +87,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -117,49 +120,49 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.ReflectionProbe
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	set_intensity             gdextension.MethodForClass `hash:"373806689"`
-	get_intensity             gdextension.MethodForClass `hash:"1740695150"`
-	set_blend_distance        gdextension.MethodForClass `hash:"373806689"`
-	get_blend_distance        gdextension.MethodForClass `hash:"1740695150"`
-	set_ambient_mode          gdextension.MethodForClass `hash:"1748981278"`
-	get_ambient_mode          gdextension.MethodForClass `hash:"1014607621"`
-	set_ambient_color         gdextension.MethodForClass `hash:"2920490490"`
-	get_ambient_color         gdextension.MethodForClass `hash:"3444240500"`
-	set_ambient_color_energy  gdextension.MethodForClass `hash:"373806689"`
-	get_ambient_color_energy  gdextension.MethodForClass `hash:"1740695150"`
-	set_max_distance          gdextension.MethodForClass `hash:"373806689"`
-	get_max_distance          gdextension.MethodForClass `hash:"1740695150"`
-	set_mesh_lod_threshold    gdextension.MethodForClass `hash:"373806689"`
-	get_mesh_lod_threshold    gdextension.MethodForClass `hash:"1740695150"`
-	set_size                  gdextension.MethodForClass `hash:"3460891852"`
-	get_size                  gdextension.MethodForClass `hash:"3360562783"`
-	set_origin_offset         gdextension.MethodForClass `hash:"3460891852"`
-	get_origin_offset         gdextension.MethodForClass `hash:"3360562783"`
-	set_as_interior           gdextension.MethodForClass `hash:"2586408642"`
-	is_set_as_interior        gdextension.MethodForClass `hash:"36873697"`
-	set_enable_box_projection gdextension.MethodForClass `hash:"2586408642"`
-	is_box_projection_enabled gdextension.MethodForClass `hash:"36873697"`
-	set_enable_shadows        gdextension.MethodForClass `hash:"2586408642"`
-	are_shadows_enabled       gdextension.MethodForClass `hash:"36873697"`
-	set_cull_mask             gdextension.MethodForClass `hash:"1286410249"`
-	get_cull_mask             gdextension.MethodForClass `hash:"3905245786"`
-	set_reflection_mask       gdextension.MethodForClass `hash:"1286410249"`
-	get_reflection_mask       gdextension.MethodForClass `hash:"3905245786"`
-	set_update_mode           gdextension.MethodForClass `hash:"4090221187"`
-	get_update_mode           gdextension.MethodForClass `hash:"2367550552"`
+	set_intensity             gdunsafe.Method `hash:"373806689"`
+	get_intensity             gdunsafe.Method `hash:"1740695150"`
+	set_blend_distance        gdunsafe.Method `hash:"373806689"`
+	get_blend_distance        gdunsafe.Method `hash:"1740695150"`
+	set_ambient_mode          gdunsafe.Method `hash:"1748981278"`
+	get_ambient_mode          gdunsafe.Method `hash:"1014607621"`
+	set_ambient_color         gdunsafe.Method `hash:"2920490490"`
+	get_ambient_color         gdunsafe.Method `hash:"3444240500"`
+	set_ambient_color_energy  gdunsafe.Method `hash:"373806689"`
+	get_ambient_color_energy  gdunsafe.Method `hash:"1740695150"`
+	set_max_distance          gdunsafe.Method `hash:"373806689"`
+	get_max_distance          gdunsafe.Method `hash:"1740695150"`
+	set_mesh_lod_threshold    gdunsafe.Method `hash:"373806689"`
+	get_mesh_lod_threshold    gdunsafe.Method `hash:"1740695150"`
+	set_size                  gdunsafe.Method `hash:"3460891852"`
+	get_size                  gdunsafe.Method `hash:"3360562783"`
+	set_origin_offset         gdunsafe.Method `hash:"3460891852"`
+	get_origin_offset         gdunsafe.Method `hash:"3360562783"`
+	set_as_interior           gdunsafe.Method `hash:"2586408642"`
+	is_set_as_interior        gdunsafe.Method `hash:"36873697"`
+	set_enable_box_projection gdunsafe.Method `hash:"2586408642"`
+	is_box_projection_enabled gdunsafe.Method `hash:"36873697"`
+	set_enable_shadows        gdunsafe.Method `hash:"2586408642"`
+	are_shadows_enabled       gdunsafe.Method `hash:"36873697"`
+	set_cull_mask             gdunsafe.Method `hash:"1286410249"`
+	get_cull_mask             gdunsafe.Method `hash:"3905245786"`
+	set_reflection_mask       gdunsafe.Method `hash:"1286410249"`
+	get_reflection_mask       gdunsafe.Method `hash:"3905245786"`
+	set_update_mode           gdunsafe.Method `hash:"4090221187"`
+	get_update_mode           gdunsafe.Method `hash:"2367550552"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("ReflectionProbe")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("ReflectionProbe")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -178,14 +181,14 @@ type class [1]gdclass.ReflectionProbe
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewReflectionProbe(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewReflectionProbe(obj[0])
 		return true
 	}
@@ -201,15 +204,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetReflectionProbe(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.ReflectionProbe{gdclass.NewReflectionProbe(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.ReflectionProbe{gdclass.NewReflectionProbe(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -460,151 +463,181 @@ func (self Instance) SetAmbientColorEnergy(value Float.X) Instance { //gd:Reflec
 }
 
 func (self class) SetIntensity(intensity float64) { //gd:ReflectionProbe.set_intensity
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_intensity, 0|(gdextension.SizeFloat<<4), &struct{ intensity float64 }{intensity})
+	r_args := struct{ intensity float64 }{intensity}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_intensity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetIntensity() float64 { //gd:ReflectionProbe.get_intensity
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_intensity, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_intensity, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetBlendDistance(blend_distance float64) { //gd:ReflectionProbe.set_blend_distance
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_blend_distance, 0|(gdextension.SizeFloat<<4), &struct{ blend_distance float64 }{blend_distance})
+	r_args := struct{ blend_distance float64 }{blend_distance}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_blend_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBlendDistance() float64 { //gd:ReflectionProbe.get_blend_distance
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_blend_distance, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_blend_distance, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAmbientMode(ambient AmbientMode) { //gd:ReflectionProbe.set_ambient_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_ambient_mode, 0|(gdextension.SizeInt<<4), &struct{ ambient AmbientMode }{ambient})
+	r_args := struct{ ambient AmbientMode }{ambient}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ambient_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAmbientMode() AmbientMode { //gd:ReflectionProbe.get_ambient_mode
-	var r_ret = jumponly.Call[AmbientMode](gd.ObjectChecked(self.AsObject()), methods.get_ambient_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[AmbientMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_ambient_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAmbientColor(ambient Color.RGBA) { //gd:ReflectionProbe.set_ambient_color
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_ambient_color, 0|(gdextension.SizeColor<<4), &struct{ ambient Color.RGBA }{ambient})
+	r_args := struct{ ambient Color.RGBA }{ambient}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ambient_color, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAmbientColor() Color.RGBA { //gd:ReflectionProbe.get_ambient_color
-	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_ambient_color, gdextension.SizeColor, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Color.RGBA](gd.ObjectChecked(self.AsObject()), methods.get_ambient_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAmbientColorEnergy(ambient_energy float64) { //gd:ReflectionProbe.set_ambient_color_energy
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_ambient_color_energy, 0|(gdextension.SizeFloat<<4), &struct{ ambient_energy float64 }{ambient_energy})
+	r_args := struct{ ambient_energy float64 }{ambient_energy}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ambient_color_energy, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAmbientColorEnergy() float64 { //gd:ReflectionProbe.get_ambient_color_energy
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_ambient_color_energy, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_ambient_color_energy, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMaxDistance(max_distance float64) { //gd:ReflectionProbe.set_max_distance
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_max_distance, 0|(gdextension.SizeFloat<<4), &struct{ max_distance float64 }{max_distance})
+	r_args := struct{ max_distance float64 }{max_distance}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxDistance() float64 { //gd:ReflectionProbe.get_max_distance
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_max_distance, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_max_distance, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetMeshLodThreshold(ratio float64) { //gd:ReflectionProbe.set_mesh_lod_threshold
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_mesh_lod_threshold, 0|(gdextension.SizeFloat<<4), &struct{ ratio float64 }{ratio})
+	r_args := struct{ ratio float64 }{ratio}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mesh_lod_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMeshLodThreshold() float64 { //gd:ReflectionProbe.get_mesh_lod_threshold
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_mesh_lod_threshold, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_mesh_lod_threshold, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetSize(size Vector3.XYZ) { //gd:ReflectionProbe.set_size
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_size, 0|(gdextension.SizeVector3<<4), &struct{ size Vector3.XYZ }{size})
+	r_args := struct{ size Vector3.XYZ }{size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSize() Vector3.XYZ { //gd:ReflectionProbe.get_size
-	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_size, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_size, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetOriginOffset(origin_offset Vector3.XYZ) { //gd:ReflectionProbe.set_origin_offset
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_origin_offset, 0|(gdextension.SizeVector3<<4), &struct{ origin_offset Vector3.XYZ }{origin_offset})
+	r_args := struct{ origin_offset Vector3.XYZ }{origin_offset}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_origin_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOriginOffset() Vector3.XYZ { //gd:ReflectionProbe.get_origin_offset
-	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_origin_offset, gdextension.SizeVector3, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[Vector3.XYZ](gd.ObjectChecked(self.AsObject()), methods.get_origin_offset, gdunsafe.Shape(gdunsafe.ShapeVector3), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetAsInterior(enable bool) { //gd:ReflectionProbe.set_as_interior
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_as_interior, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_as_interior, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSetAsInterior() bool { //gd:ReflectionProbe.is_set_as_interior
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_set_as_interior, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_set_as_interior, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEnableBoxProjection(enable bool) { //gd:ReflectionProbe.set_enable_box_projection
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_enable_box_projection, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_enable_box_projection, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsBoxProjectionEnabled() bool { //gd:ReflectionProbe.is_box_projection_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_box_projection_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_box_projection_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetEnableShadows(enable bool) { //gd:ReflectionProbe.set_enable_shadows
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_enable_shadows, 0|(gdextension.SizeBool<<4), &struct{ enable bool }{enable})
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_enable_shadows, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AreShadowsEnabled() bool { //gd:ReflectionProbe.are_shadows_enabled
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.are_shadows_enabled, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.are_shadows_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCullMask(layers int64) { //gd:ReflectionProbe.set_cull_mask
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_cull_mask, 0|(gdextension.SizeInt<<4), &struct{ layers int64 }{layers})
+	r_args := struct{ layers int64 }{layers}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cull_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCullMask() int64 { //gd:ReflectionProbe.get_cull_mask
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_cull_mask, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_cull_mask, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetReflectionMask(layers int64) { //gd:ReflectionProbe.set_reflection_mask
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_reflection_mask, 0|(gdextension.SizeInt<<4), &struct{ layers int64 }{layers})
+	r_args := struct{ layers int64 }{layers}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_reflection_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetReflectionMask() int64 { //gd:ReflectionProbe.get_reflection_mask
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_reflection_mask, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_reflection_mask, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetUpdateMode(mode UpdateMode) { //gd:ReflectionProbe.set_update_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_update_mode, 0|(gdextension.SizeInt<<4), &struct{ mode UpdateMode }{mode})
+	r_args := struct{ mode UpdateMode }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_update_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUpdateMode() UpdateMode { //gd:ReflectionProbe.get_update_mode
-	var r_ret = jumponly.Call[UpdateMode](gd.ObjectChecked(self.AsObject()), methods.get_update_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[UpdateMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_update_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

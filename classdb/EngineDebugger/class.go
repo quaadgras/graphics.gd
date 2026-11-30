@@ -13,9 +13,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/internal/ie"
@@ -54,7 +55,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ String.Readable
 var _ Path.ToNode
 var _ Packed.CompressionMode
@@ -63,7 +66,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -96,42 +99,42 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.EngineDebugger
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	is_active                  gdextension.MethodForClass `hash:"2240911060"`
-	register_profiler          gdextension.MethodForClass `hash:"3651669560"`
-	unregister_profiler        gdextension.MethodForClass `hash:"3304788590"`
-	is_profiling               gdextension.MethodForClass `hash:"2041966384"`
-	has_profiler               gdextension.MethodForClass `hash:"2041966384"`
-	profiler_add_frame_data    gdextension.MethodForClass `hash:"1895267858"`
-	profiler_enable            gdextension.MethodForClass `hash:"3192561009"`
-	register_message_capture   gdextension.MethodForClass `hash:"1874754934"`
-	unregister_message_capture gdextension.MethodForClass `hash:"3304788590"`
-	has_capture                gdextension.MethodForClass `hash:"2041966384"`
-	line_poll                  gdextension.MethodForClass `hash:"3218959716"`
-	send_message               gdextension.MethodForClass `hash:"1209351045"`
-	debug                      gdextension.MethodForClass `hash:"2751962654"`
-	script_debug               gdextension.MethodForClass `hash:"2442343672"`
-	set_lines_left             gdextension.MethodForClass `hash:"1286410249"`
-	get_lines_left             gdextension.MethodForClass `hash:"3905245786"`
-	set_depth                  gdextension.MethodForClass `hash:"1286410249"`
-	get_depth                  gdextension.MethodForClass `hash:"3905245786"`
-	is_breakpoint              gdextension.MethodForClass `hash:"921227809"`
-	is_skipping_breakpoints    gdextension.MethodForClass `hash:"36873697"`
-	insert_breakpoint          gdextension.MethodForClass `hash:"3780747571"`
-	remove_breakpoint          gdextension.MethodForClass `hash:"3780747571"`
-	clear_breakpoints          gdextension.MethodForClass `hash:"3218959716"`
+	is_active                  gdunsafe.Method `hash:"2240911060"`
+	register_profiler          gdunsafe.Method `hash:"3651669560"`
+	unregister_profiler        gdunsafe.Method `hash:"3304788590"`
+	is_profiling               gdunsafe.Method `hash:"2041966384"`
+	has_profiler               gdunsafe.Method `hash:"2041966384"`
+	profiler_add_frame_data    gdunsafe.Method `hash:"1895267858"`
+	profiler_enable            gdunsafe.Method `hash:"3192561009"`
+	register_message_capture   gdunsafe.Method `hash:"1874754934"`
+	unregister_message_capture gdunsafe.Method `hash:"3304788590"`
+	has_capture                gdunsafe.Method `hash:"2041966384"`
+	line_poll                  gdunsafe.Method `hash:"3218959716"`
+	send_message               gdunsafe.Method `hash:"1209351045"`
+	debug                      gdunsafe.Method `hash:"2751962654"`
+	script_debug               gdunsafe.Method `hash:"2442343672"`
+	set_lines_left             gdunsafe.Method `hash:"1286410249"`
+	get_lines_left             gdunsafe.Method `hash:"3905245786"`
+	set_depth                  gdunsafe.Method `hash:"1286410249"`
+	get_depth                  gdunsafe.Method `hash:"3905245786"`
+	is_breakpoint              gdunsafe.Method `hash:"921227809"`
+	is_skipping_breakpoints    gdunsafe.Method `hash:"36873697"`
+	insert_breakpoint          gdunsafe.Method `hash:"3780747571"`
+	remove_breakpoint          gdunsafe.Method `hash:"3780747571"`
+	clear_breakpoints          gdunsafe.Method `hash:"3218959716"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("EngineDebugger")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("EngineDebugger")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -140,7 +143,7 @@ var self [1]gdclass.EngineDebugger
 var once sync.Once
 
 func singleton() {
-	self[0] = gdclass.NewEngineDebugger(gdreference.RawObject(gdextension.Host.Objects.Global(sname)))
+	self[0] = gdclass.NewEngineDebugger(gdreference.RawObject(gdunsafe.Singleton(sname)))
 }
 
 /*
@@ -334,14 +337,14 @@ type class [1]gdclass.EngineDebugger
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewEngineDebugger(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewEngineDebugger(obj[0])
 		return true
 	}
@@ -352,162 +355,185 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 
 func (self class) IsActive() bool { //gd:EngineDebugger.is_active
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_active, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_active, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) RegisterProfiler(name String.Name, profiler [1]gdclass.EngineProfiler) { //gd:EngineDebugger.register_profiler
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.register_profiler, 0|(gdextension.SizeStringName<<4)|(gdextension.SizeObject<<8), &struct {
-		name     gdextension.StringName
-		profiler gdextension.Object
-	}{pointers.Get(gd.InternalStringName(name)), gdextension.Object(gdreference.GetObject(gdclass.GetEngineProfiler(profiler[0])[0]))})
+	r_args := struct {
+		name     gdunsafe.StringName
+		profiler gdunsafe.Object
+	}{pointers.Get(gd.InternalStringName(name)), gdreference.GetObject(gdclass.GetEngineProfiler(profiler[0])[0])}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.register_profiler, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(profiler[0].Anchor())
 }
 func (self class) UnregisterProfiler(name String.Name) { //gd:EngineDebugger.unregister_profiler
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.unregister_profiler, 0|(gdextension.SizeStringName<<4), &struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))})
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.unregister_profiler, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 func (self class) IsProfiling(name String.Name) bool { //gd:EngineDebugger.is_profiling
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_profiling, gdextension.SizeBool|(gdextension.SizeStringName<<4), &struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))})
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_profiling, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	var ret = r_ret
 	return ret
 }
 func (self class) HasProfiler(name String.Name) bool { //gd:EngineDebugger.has_profiler
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.has_profiler, gdextension.SizeBool|(gdextension.SizeStringName<<4), &struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))})
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.has_profiler, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	var ret = r_ret
 	return ret
 }
 func (self class) ProfilerAddFrameData(name String.Name, data Array.Any) { //gd:EngineDebugger.profiler_add_frame_data
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.profiler_add_frame_data, 0|(gdextension.SizeStringName<<4)|(gdextension.SizeArray<<8), &struct {
-		name gdextension.StringName
-		data gdextension.Array
-	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalArray(data))})
+	r_args := struct {
+		name gdunsafe.StringName
+		data gdunsafe.Array
+	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalArray(data))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.profiler_add_frame_data, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(data)
 }
 func (self class) ProfilerEnable(name String.Name, enable bool, arguments Array.Any) { //gd:EngineDebugger.profiler_enable
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.profiler_enable, 0|(gdextension.SizeStringName<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeArray<<12), &struct {
-		name      gdextension.StringName
+	r_args := struct {
+		name      gdunsafe.StringName
 		enable    bool
-		arguments gdextension.Array
-	}{pointers.Get(gd.InternalStringName(name)), enable, pointers.Get(gd.InternalArray(arguments))})
+		arguments gdunsafe.Array
+	}{pointers.Get(gd.InternalStringName(name)), enable, pointers.Get(gd.InternalArray(arguments))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.profiler_enable, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeArray<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(arguments)
 }
 func (self class) RegisterMessageCapture(name String.Name, callable Callable.Function) { //gd:EngineDebugger.register_message_capture
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.register_message_capture, 0|(gdextension.SizeStringName<<4)|(gdextension.SizeCallable<<8), &struct {
-		name     gdextension.StringName
-		callable gdextension.Callable
-	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalCallable(callable))})
+	r_args := struct {
+		name     gdunsafe.StringName
+		callable gdunsafe.Callable
+	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalCallable(callable))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.register_message_capture, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeCallable<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(callable)
 }
 func (self class) UnregisterMessageCapture(name String.Name) { //gd:EngineDebugger.unregister_message_capture
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.unregister_message_capture, 0|(gdextension.SizeStringName<<4), &struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))})
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.unregister_message_capture, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 }
 func (self class) HasCapture(name String.Name) bool { //gd:EngineDebugger.has_capture
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.has_capture, gdextension.SizeBool|(gdextension.SizeStringName<<4), &struct{ name gdextension.StringName }{pointers.Get(gd.InternalStringName(name))})
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.has_capture, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	var ret = r_ret
 	return ret
 }
 func (self class) LinePoll() { //gd:EngineDebugger.line_poll
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.line_poll, 0, &struct{}{})
+	r_args := struct{}{}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.line_poll, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 func (self class) SendMessage(message String.Readable, data Array.Any) { //gd:EngineDebugger.send_message
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.send_message, 0|(gdextension.SizeString<<4)|(gdextension.SizeArray<<8), &struct {
-		message gdextension.String
-		data    gdextension.Array
-	}{pointers.Get(gd.InternalString(message)), pointers.Get(gd.InternalArray(data))})
+	r_args := struct {
+		message gdunsafe.String
+		data    gdunsafe.Array
+	}{pointers.Get(gd.InternalString(message)), pointers.Get(gd.InternalArray(data))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.send_message, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeArray<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(message)
 	runtime.KeepAlive(data)
 }
 func (self class) Debug(can_continue bool, is_error_breakpoint bool) { //gd:EngineDebugger.debug
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.debug, 0|(gdextension.SizeBool<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		can_continue        bool
 		is_error_breakpoint bool
-	}{can_continue, is_error_breakpoint})
+	}{can_continue, is_error_breakpoint}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.debug, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) ScriptDebug(language [1]gdclass.ScriptLanguage, can_continue bool, is_error_breakpoint bool) { //gd:EngineDebugger.script_debug
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.script_debug, 0|(gdextension.SizeObject<<4)|(gdextension.SizeBool<<8)|(gdextension.SizeBool<<12), &struct {
-		language            gdextension.Object
+	r_args := struct {
+		language            gdunsafe.Object
 		can_continue        bool
 		is_error_breakpoint bool
-	}{gdextension.Object(gdreference.GetObject(gdclass.GetScriptLanguage(language[0])[0])), can_continue, is_error_breakpoint})
+	}{gdreference.GetObject(gdclass.GetScriptLanguage(language[0])[0]), can_continue, is_error_breakpoint}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.script_debug, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(language[0].Anchor())
 }
 func (self class) SetLinesLeft(lines int64) { //gd:EngineDebugger.set_lines_left
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_lines_left, 0|(gdextension.SizeInt<<4), &struct{ lines int64 }{lines})
+	r_args := struct{ lines int64 }{lines}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_lines_left, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) GetLinesLeft() int64 { //gd:EngineDebugger.get_lines_left
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.get_lines_left, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_lines_left, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDepth(depth int64) { //gd:EngineDebugger.set_depth
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.set_depth, 0|(gdextension.SizeInt<<4), &struct{ depth int64 }{depth})
+	r_args := struct{ depth int64 }{depth}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_depth, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) GetDepth() int64 { //gd:EngineDebugger.get_depth
 	once.Do(singleton)
-	var r_ret = noescape.Call[int64](gdreference.GetObject(self.AsObject()[0]), methods.get_depth, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_depth, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) IsBreakpoint(line int64, source String.Name) bool { //gd:EngineDebugger.is_breakpoint
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_breakpoint, gdextension.SizeBool|(gdextension.SizeInt<<4)|(gdextension.SizeStringName<<8), &struct {
+	r_args := struct {
 		line   int64
-		source gdextension.StringName
-	}{line, pointers.Get(gd.InternalStringName(source))})
+		source gdunsafe.StringName
+	}{line, pointers.Get(gd.InternalStringName(source))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_breakpoint, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(source)
 	var ret = r_ret
 	return ret
 }
 func (self class) IsSkippingBreakpoints() bool { //gd:EngineDebugger.is_skipping_breakpoints
 	once.Do(singleton)
-	var r_ret = noescape.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_skipping_breakpoints, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_skipping_breakpoints, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
 func (self class) InsertBreakpoint(line int64, source String.Name) { //gd:EngineDebugger.insert_breakpoint
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.insert_breakpoint, 0|(gdextension.SizeInt<<4)|(gdextension.SizeStringName<<8), &struct {
+	r_args := struct {
 		line   int64
-		source gdextension.StringName
-	}{line, pointers.Get(gd.InternalStringName(source))})
+		source gdunsafe.StringName
+	}{line, pointers.Get(gd.InternalStringName(source))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.insert_breakpoint, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(source)
 }
 func (self class) RemoveBreakpoint(line int64, source String.Name) { //gd:EngineDebugger.remove_breakpoint
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.remove_breakpoint, 0|(gdextension.SizeInt<<4)|(gdextension.SizeStringName<<8), &struct {
+	r_args := struct {
 		line   int64
-		source gdextension.StringName
-	}{line, pointers.Get(gd.InternalStringName(source))})
+		source gdunsafe.StringName
+	}{line, pointers.Get(gd.InternalStringName(source))}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.remove_breakpoint, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(source)
 }
 func (self class) ClearBreakpoints() { //gd:EngineDebugger.clear_breakpoints
 	once.Do(singleton)
-	noescape.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.clear_breakpoints, 0, &struct{}{})
+	r_args := struct{}{}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.clear_breakpoints, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 }
 
 func (self class) Virtual(name string) reflect.Value {

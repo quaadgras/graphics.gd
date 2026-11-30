@@ -4,11 +4,13 @@ import (
 	"fmt"
 	"reflect"
 
+	gdunsafe "graphics.gd"
+	"graphics.gd/variant"
+
 	"graphics.gd/classdb/Engine"
 	"graphics.gd/classdb/Node"
 	"graphics.gd/classdb/Resource"
 	gd "graphics.gd/internal"
-	"graphics.gd/internal/gdextension"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/variant/Array"
@@ -19,26 +21,26 @@ import (
 	"graphics.gd/variant/String"
 )
 
-func propertyOf(class gd.StringName, field reflect.StructField, push_into gdextension.PropertyList) bool {
+func propertyOf(class gd.StringName, field reflect.StructField, push_into gdunsafe.PropertyList) bool {
 	var name = String.ToSnakeCase(field.Name)
 	tag, ok := field.Tag.Lookup("gd")
 	if ok {
 		name = tag
 	}
-	var vtype gdextension.VariantType
+	var vtype variant.Type
 	var hint PropertyHint
 	var hintString = nameOf(field.Type)
 	var enum = registerEnumsFor(class, field.Type)
 	var className = nameOf(field.Type)
 	if instance, ok := field.Type.MethodByName("Instance"); ok && instance.Type.NumOut() == 2 && field.Type.Name() == "ID" {
-		vtype = gdextension.TypeObject
+		vtype = variant.TypeObject
 		className = nameOf(instance.Type.Out(0))
 		hintString = className
 		field.Type = instance.Type.Out(0)
 	} else {
 		switch {
 		case enum != nil:
-			vtype = gdextension.TypeInt
+			vtype = variant.TypeInt
 			hint |= PropertyHintEnum
 			hintString = ""
 			var first = true
@@ -50,7 +52,7 @@ func propertyOf(class gd.StringName, field reflect.StructField, push_into gdexte
 				first = false
 			}
 		case field.Type.Kind() == reflect.Pointer && field.Type.Implements(reflect.TypeFor[[0]interface{ Super() Resource.Instance }]().Elem()):
-			vtype = gdextension.TypeObject
+			vtype = variant.TypeObject
 			hint |= PropertyHintResourceType
 			hintString = nameOf(field.Type.Elem())
 		default:
@@ -58,13 +60,13 @@ func propertyOf(class gd.StringName, field reflect.StructField, push_into gdexte
 			if !ok {
 				return false
 			}
-			if vtype == gdextension.TypeObject {
+			if vtype == variant.TypeObject {
 				hintString = nameOf(field.Type)
 			}
-			if vtype == gdextension.TypeArray {
+			if vtype == variant.TypeArray {
 				var ok bool
 				var elem reflect.Type
-				var etype gdextension.VariantType
+				var etype variant.Type
 				if field.Type.Implements(reflect.TypeFor[Array.Interface]()) {
 					elem = reflect.Zero(field.Type).Interface().(Array.Interface).ElemType()
 					etype, ok = gd.VariantTypeOf(elem)
@@ -75,10 +77,10 @@ func propertyOf(class gd.StringName, field reflect.StructField, push_into gdexte
 				if !ok {
 					return false
 				}
-				if etype != gdextension.TypeNil {
+				if etype != variant.TypeNil {
 					hint |= PropertyHintArrayType
 					if elem.Implements(reflect.TypeFor[Resource.Any]()) {
-						hintString = fmt.Sprintf("%d/%d:%s", gdextension.TypeObject, PropertyHintResourceType, nameOf(elem)) // MAKE_RESOURCE_TYPE_HINT
+						hintString = fmt.Sprintf("%d/%d:%s", variant.TypeObject, PropertyHintResourceType, nameOf(elem)) // MAKE_RESOURCE_TYPE_HINT
 					} else {
 						hintString = etype.String()
 					}
@@ -93,22 +95,22 @@ func propertyOf(class gd.StringName, field reflect.StructField, push_into gdexte
 		hint |= PropertyHintNodeType
 	}
 	var usage = PropertyUsageStorage | PropertyUsageEditor
-	if vtype == gdextension.TypeNil {
+	if vtype == variant.TypeNil {
 		usage |= PropertyUsageNilIsVariant
 	}
 	if rangeHint, ok := field.Tag.Lookup("range"); ok {
 		hint |= PropertyHintRange
 		hintString = rangeHint
 	}
-	gdextension.Host.ClassDB.PropertyList.Push(push_into,
-		vtype,
-		pointers.Get(gd.NewStringName(name)),
-		pointers.Get(gd.NewStringName(className)),
-		uint32(hint),
-		pointers.Get(gd.NewString(hintString)),
-		uint32(usage),
-		0,
-	)
+	push_into.Push(gdunsafe.Property{
+		Type:       variant.Type(vtype),
+		Name:       pointers.Get(gd.NewStringName(name)),
+		ClassName:  pointers.Get(gd.NewStringName(className)),
+		Hint:       uint32(hint),
+		HintString: pointers.Get(gd.NewString(hintString)),
+		Usage:      uint32(usage),
+		Meta:       0,
+	})
 	return true
 }
 
@@ -165,7 +167,7 @@ func (instance *instanceImplementation) Set(name gd.StringName, value gd.Variant
 	onSetter, hasOnSetter := val.(interface {
 		OnSet(string, any)
 	})
-	if value.Type() == gdextension.TypeNil {
+	if value.Type() == variant.TypeNil {
 		nilVal := reflect.Zero(field.Type())
 		field.Set(nilVal)
 		if hasOnSetter {
@@ -174,7 +176,7 @@ func (instance *instanceImplementation) Set(name gd.StringName, value gd.Variant
 		return true
 	}
 	if reflect.PointerTo(field.Type()).Implements(reflect.TypeFor[Enum.Pointer]()) {
-		if value.Type() != gdextension.TypeInt {
+		if value.Type() != variant.TypeInt {
 			return false
 		}
 		intVal := int(value.Int())
@@ -186,7 +188,7 @@ func (instance *instanceImplementation) Set(name gd.StringName, value gd.Variant
 	}
 	var isExtensionClass bool
 	var converted reflect.Value
-	if value.Type() == gdextension.TypeObject && field.Kind() != reflect.Uint64 { // support setting Object.ID fields with Object
+	if value.Type() == variant.TypeObject && field.Kind() != reflect.Uint64 { // support setting Object.ID fields with Object
 		obj := gd.VariantAsObject(value)
 		ext := gd.ExtensionInstanceLookup(gdreference.GetObject(obj))
 		// only assign the Go instance directly when the field can hold it,
@@ -211,7 +213,7 @@ func (instance *instanceImplementation) Set(name gd.StringName, value gd.Variant
 			if ref, ok := field.Interface().(RefCounted.Any); ok {
 				ref := ref.AsRefCounted()[0]
 				if ref.Unreference() {
-					gdextension.Host.Objects.Unsafe.Free(gdreference.GetObject(gdreference.Object(ref)))
+					gdreference.GetObject(gdreference.Object(ref)).Free()
 				}
 			}
 		}
@@ -279,31 +281,31 @@ func (instance *instanceImplementation) Get(name gd.StringName) (gd.Variant, boo
 	return gd.NewVariant(field.Interface()), true
 }
 
-func (instance *instanceImplementation) GetPropertyList() gdextension.PropertyList {
+func (instance *instanceImplementation) GetPropertyList() gdunsafe.PropertyList {
 	val, ok := instance.Interface()
 	if !ok {
-		return 0
+		return gdunsafe.PropertyList{}
 	}
 	if impl, ok := val.(interface {
 		GetPropertyList() []Object.PropertyInfo
 	}); ok {
 		var list = impl.GetPropertyList()
-		var results = gdextension.Host.ClassDB.PropertyList.Make(len(list))
+		var results = gdunsafe.NewPropertyList(len(list))
 		for _, info := range list {
 			vtype, _ := gd.VariantTypeOf(info.Type)
-			gdextension.Host.ClassDB.PropertyList.Push(results,
-				vtype,
-				pointers.Get(gd.NewStringName(info.Name)),
-				pointers.Get(gd.NewStringName(info.ClassName)),
-				uint32(info.Hint),
-				pointers.Get(gd.NewString(info.HintString)),
-				uint32(info.Usage),
-				0,
-			)
+			results.Push(gdunsafe.Property{
+				Type:       variant.Type(vtype),
+				Name:       pointers.Get(gd.NewStringName(info.Name)),
+				ClassName:  pointers.Get(gd.NewStringName(info.ClassName)),
+				Hint:       uint32(info.Hint),
+				HintString: pointers.Get(gd.NewString(info.HintString)),
+				Usage:      uint32(info.Usage),
+				Meta:       0,
+			})
 		}
 		return results
 	}
-	return 0
+	return gdunsafe.PropertyList{}
 }
 
 func (instance *instanceImplementation) PropertyCanRevert(name gd.StringName) bool {
@@ -380,7 +382,7 @@ func (instance *instanceImplementation) PropertyGetRevert(name gd.StringName) (g
 	return gd.NewVariant(value.Elem().Interface()), true
 }
 
-func (instance *instanceImplementation) ValidateProperty(list gdextension.PropertyList) bool {
+func (instance *instanceImplementation) ValidateProperty(property *gdunsafe.Property) bool {
 	val, ok := instance.Interface()
 	if !ok {
 		return false
@@ -390,12 +392,12 @@ func (instance *instanceImplementation) ValidateProperty(list gdextension.Proper
 		ValidateProperty(Object.PropertyInfo) bool
 	}:
 		return bool(validate.ValidateProperty(Object.PropertyInfo{
-			ClassName:  pointers.Raw[gd.StringName](gdextension.Host.ClassDB.PropertyList.Info.ClassName(list)).String(),
-			Usage:      int(gdextension.Host.ClassDB.PropertyList.Info.Usage(list)),
-			Type:       gd.ConvieniantGoTypeOf(gdextension.Host.ClassDB.PropertyList.Info.Type(list)),
-			HintString: pointers.Raw[gd.String](gdextension.Host.ClassDB.PropertyList.Info.HinString(list)).String(),
-			Hint:       int(gdextension.Host.ClassDB.PropertyList.Info.Hint(list)),
-			Name:       pointers.Raw[gd.StringName](gdextension.Host.ClassDB.PropertyList.Info.Name(list)).String(),
+			ClassName:  pointers.Raw[gd.StringName](property.ClassName).String(),
+			Usage:      int(property.Usage),
+			Type:       gd.ConvieniantGoTypeOf(variant.Type(property.Type)),
+			HintString: pointers.Raw[gd.String](property.HintString).String(),
+			Hint:       int(property.Hint),
+			Name:       pointers.Raw[gd.StringName](property.Name).String(),
 		}))
 	}
 	return true

@@ -1,7 +1,7 @@
 package gdreference
 
 import (
-	"graphics.gd/internal/gdextension"
+	gdunsafe "graphics.gd"
 )
 
 type Type int
@@ -15,7 +15,7 @@ const (
 	TypeStatic             // Allocated at init.
 )
 
-func GC(free func(gdextension.Object)) {
+func GC(free func(gdunsafe.Object)) {
 	Barrier()
 	for chunk := range pool {
 		for i := range pool[chunk] {
@@ -23,15 +23,15 @@ func GC(free func(gdextension.Object)) {
 			if obj.objectID == 0 {
 				continue
 			}
-			if obj.inEngine == 0 {
+			if obj.inEngine == (gdunsafe.Object{}) {
 				if obj.objectID != 0 {
-					raw := gdextension.Host.Objects.Lookup(obj.objectID)
+					raw := gdunsafe.ObjectID(obj.objectID).Object()
 					*obj = object{}
 					free(raw)
 				}
 				pool_free = append(pool_free, obj)
 			} else if obj.objectID != 0 {
-				obj.inEngine = 0
+				obj.inEngine = gdunsafe.Object{}
 			}
 		}
 	}

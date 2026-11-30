@@ -157,15 +157,15 @@ func EngineTypeAsGoType(pkg, meta string, gdType string) string {
 	case "enum::Error":
 		return "Error.Code"
 	case "const uint8_t **":
-		return "gdextension.Pointer"
+		return "gdunsafe.Pointer"
 	case "const void*", "const uint8_t*", "const uint8_t *":
-		return "gdextension.Pointer"
+		return "gdunsafe.Pointer"
 	case "float*":
 		return "*float64"
 	case "int32_t*":
 		return "*int32"
 	case "void*", "uint8_t*":
-		return "gdextension.Pointer"
+		return "gdunsafe.Pointer"
 	case "Object":
 		return "[1]gdreference.Object"
 	case "RefCounted":

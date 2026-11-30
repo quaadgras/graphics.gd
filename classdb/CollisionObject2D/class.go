@@ -17,9 +17,10 @@ import "runtime"
 import "slices"
 import "graphics.gd/internal/pointers"
 import "graphics.gd/internal/callframe"
-import "graphics.gd/internal/gdextension"
 import "graphics.gd/internal/gdreference"
-import "graphics.gd/internal/noescape"
+import "unsafe"
+import "graphics.gd/internal/gdcast"
+import gdunsafe "graphics.gd"
 import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
@@ -65,7 +66,9 @@ var _ variant.Any
 var _ Callable.Function
 var _ Dictionary.Any
 var _ RID.Any
-var _ noescape.Variant
+var _ unsafe.Pointer
+var _ gdunsafe.Object
+var _ = gdcast.To[int, int]
 var _ = jumponly.PtrcallFn
 var _ String.Readable
 var _ Path.ToNode
@@ -75,7 +78,7 @@ var _ Float.X
 var _ Signal.Any
 var _ Angle.Radians
 var _ Euler.Radians
-var _ gdextension.Object
+var _ gdunsafe.Object
 var _ = slices.Delete[[]struct{}, struct{}]
 
 /*
@@ -110,55 +113,55 @@ type Singleton[T gdclass.Interface] = Extension[T]
 // Instance of the class with convieniently typed arguments and results.
 type Instance [1]gdclass.CollisionObject2D
 
-var otype gdextension.ObjectType
-var sname gdextension.StringName
+var otype gdunsafe.ClassTag
+var sname gdunsafe.StringName
 var methods struct {
-	get_rid                                     gdextension.MethodForClass `hash:"2944877500"`
-	set_collision_layer                         gdextension.MethodForClass `hash:"1286410249"`
-	get_collision_layer                         gdextension.MethodForClass `hash:"3905245786"`
-	set_collision_mask                          gdextension.MethodForClass `hash:"1286410249"`
-	get_collision_mask                          gdextension.MethodForClass `hash:"3905245786"`
-	set_collision_layer_value                   gdextension.MethodForClass `hash:"300928843"`
-	get_collision_layer_value                   gdextension.MethodForClass `hash:"1116898809"`
-	set_collision_mask_value                    gdextension.MethodForClass `hash:"300928843"`
-	get_collision_mask_value                    gdextension.MethodForClass `hash:"1116898809"`
-	set_collision_priority                      gdextension.MethodForClass `hash:"373806689"`
-	get_collision_priority                      gdextension.MethodForClass `hash:"1740695150"`
-	set_disable_mode                            gdextension.MethodForClass `hash:"1919204045"`
-	get_disable_mode                            gdextension.MethodForClass `hash:"3172846349"`
-	set_pickable                                gdextension.MethodForClass `hash:"2586408642"`
-	is_pickable                                 gdextension.MethodForClass `hash:"36873697"`
-	create_shape_owner                          gdextension.MethodForClass `hash:"3429307534"`
-	remove_shape_owner                          gdextension.MethodForClass `hash:"1286410249"`
-	get_shape_owners                            gdextension.MethodForClass `hash:"969006518"`
-	shape_owner_set_transform                   gdextension.MethodForClass `hash:"30160968"`
-	shape_owner_get_transform                   gdextension.MethodForClass `hash:"3836996910"`
-	shape_owner_get_owner                       gdextension.MethodForClass `hash:"3332903315"`
-	shape_owner_set_disabled                    gdextension.MethodForClass `hash:"300928843"`
-	is_shape_owner_disabled                     gdextension.MethodForClass `hash:"1116898809"`
-	shape_owner_set_one_way_collision           gdextension.MethodForClass `hash:"300928843"`
-	is_shape_owner_one_way_collision_enabled    gdextension.MethodForClass `hash:"1116898809"`
-	shape_owner_set_one_way_collision_margin    gdextension.MethodForClass `hash:"1602489585"`
-	get_shape_owner_one_way_collision_margin    gdextension.MethodForClass `hash:"2339986948"`
-	get_shape_owner_one_way_collision_direction gdextension.MethodForClass `hash:"2299179447"`
-	shape_owner_set_one_way_collision_direction gdextension.MethodForClass `hash:"163021252"`
-	shape_owner_add_shape                       gdextension.MethodForClass `hash:"2077425081"`
-	shape_owner_get_shape_count                 gdextension.MethodForClass `hash:"923996154"`
-	shape_owner_get_shape                       gdextension.MethodForClass `hash:"3106725749"`
-	shape_owner_get_shape_index                 gdextension.MethodForClass `hash:"3175239445"`
-	shape_owner_remove_shape                    gdextension.MethodForClass `hash:"3937882851"`
-	shape_owner_clear_shapes                    gdextension.MethodForClass `hash:"1286410249"`
-	shape_find_owner                            gdextension.MethodForClass `hash:"923996154"`
+	get_rid                                     gdunsafe.Method `hash:"2944877500"`
+	set_collision_layer                         gdunsafe.Method `hash:"1286410249"`
+	get_collision_layer                         gdunsafe.Method `hash:"3905245786"`
+	set_collision_mask                          gdunsafe.Method `hash:"1286410249"`
+	get_collision_mask                          gdunsafe.Method `hash:"3905245786"`
+	set_collision_layer_value                   gdunsafe.Method `hash:"300928843"`
+	get_collision_layer_value                   gdunsafe.Method `hash:"1116898809"`
+	set_collision_mask_value                    gdunsafe.Method `hash:"300928843"`
+	get_collision_mask_value                    gdunsafe.Method `hash:"1116898809"`
+	set_collision_priority                      gdunsafe.Method `hash:"373806689"`
+	get_collision_priority                      gdunsafe.Method `hash:"1740695150"`
+	set_disable_mode                            gdunsafe.Method `hash:"1919204045"`
+	get_disable_mode                            gdunsafe.Method `hash:"3172846349"`
+	set_pickable                                gdunsafe.Method `hash:"2586408642"`
+	is_pickable                                 gdunsafe.Method `hash:"36873697"`
+	create_shape_owner                          gdunsafe.Method `hash:"3429307534"`
+	remove_shape_owner                          gdunsafe.Method `hash:"1286410249"`
+	get_shape_owners                            gdunsafe.Method `hash:"969006518"`
+	shape_owner_set_transform                   gdunsafe.Method `hash:"30160968"`
+	shape_owner_get_transform                   gdunsafe.Method `hash:"3836996910"`
+	shape_owner_get_owner                       gdunsafe.Method `hash:"3332903315"`
+	shape_owner_set_disabled                    gdunsafe.Method `hash:"300928843"`
+	is_shape_owner_disabled                     gdunsafe.Method `hash:"1116898809"`
+	shape_owner_set_one_way_collision           gdunsafe.Method `hash:"300928843"`
+	is_shape_owner_one_way_collision_enabled    gdunsafe.Method `hash:"1116898809"`
+	shape_owner_set_one_way_collision_margin    gdunsafe.Method `hash:"1602489585"`
+	get_shape_owner_one_way_collision_margin    gdunsafe.Method `hash:"2339986948"`
+	get_shape_owner_one_way_collision_direction gdunsafe.Method `hash:"2299179447"`
+	shape_owner_set_one_way_collision_direction gdunsafe.Method `hash:"163021252"`
+	shape_owner_add_shape                       gdunsafe.Method `hash:"2077425081"`
+	shape_owner_get_shape_count                 gdunsafe.Method `hash:"923996154"`
+	shape_owner_get_shape                       gdunsafe.Method `hash:"3106725749"`
+	shape_owner_get_shape_index                 gdunsafe.Method `hash:"3175239445"`
+	shape_owner_remove_shape                    gdunsafe.Method `hash:"3937882851"`
+	shape_owner_clear_shapes                    gdunsafe.Method `hash:"1286410249"`
+	shape_find_owner                            gdunsafe.Method `hash:"923996154"`
 }
 
 func init() {
 	gd.Links = append(gd.Links, func() {
-		sname = gdextension.Host.Strings.Intern.UTF8("CollisionObject2D")
-		otype = gdextension.Host.Objects.Type(sname)
+		sname = gdunsafe.UTF8.DecodeName("CollisionObject2D")
+		otype = gdunsafe.Class(sname).Tag()
 		gd.LinkMethods(sname, &methods, false)
 	})
 	gd.RegisterCleanup(func() {
-		noescape.Free(gdextension.TypeStringName, &sname)
+		gdunsafe.Free(sname)
 	})
 }
 func (self Instance) ID() ID { return ID(Object.Instance(self.AsObject()).ID()) }
@@ -236,11 +239,11 @@ Note: [InputEvent] requires [InputPickable] to be true and at least one [Collisi
 [Shape2D]: https://pkg.go.dev/graphics.gd/classdb/Shape2D
 */
 func (Instance) _input_event(impl func(ptr gdclass.Receiver, viewport Viewport.Instance, event InputEvent.Instance, shape_idx int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var viewport = [1]gdclass.Viewport{gdclass.NewViewport(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var viewport = [1]gdclass.Viewport{gdclass.NewViewport(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetViewport(viewport[0])[0])
-		var event = [1]gdclass.InputEvent{gdclass.NewInputEvent(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
+		var event = [1]gdclass.InputEvent{gdclass.NewInputEvent(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetInputEvent(event[0])[0])
 		var shape_idx = gd.UnsafeGet[int64](p_args, 2)
@@ -257,7 +260,7 @@ Called when the mouse pointer enters any of this object's shapes. Requires [Inpu
 [InputPickable]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject2D#Instance.InputPickable
 */
 func (Instance) _mouse_enter(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -271,7 +274,7 @@ Called when the mouse pointer exits all this object's shapes. Requires [InputPic
 [InputPickable]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject2D#Instance.InputPickable
 */
 func (Instance) _mouse_exit(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
@@ -285,7 +288,7 @@ Called when the mouse pointer enters any of this object's shapes or moves from o
 [Shape2D]: https://pkg.go.dev/graphics.gd/classdb/Shape2D
 */
 func (Instance) _mouse_shape_enter(impl func(ptr gdclass.Receiver, shape_idx int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, int(shape_idx))
@@ -300,7 +303,7 @@ Called when the mouse pointer exits any of this object's shapes. 'shape_idx' is 
 [Shape2D]: https://pkg.go.dev/graphics.gd/classdb/Shape2D
 */
 func (Instance) _mouse_shape_exit(impl func(ptr gdclass.Receiver, shape_idx int)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, int(shape_idx))
@@ -525,14 +528,14 @@ type class [1]gdclass.CollisionObject2D
 
 func (o class) AsObject() [1]gdreference.Object { return *(*[1]gdreference.Object)(ie.As(&o)) }
 func (self *class) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewCollisionObject2D(obj[0])
 		return true
 	}
 	return false
 }
 func (self *Instance) SetObject(obj [1]gdreference.Object) bool {
-	if gdextension.Host.Objects.Cast(gdreference.GetObject(obj[0]), otype) != 0 {
+	if gdreference.GetObject(obj[0]).Cast(otype) != (gdunsafe.Object{}) {
 		self[0] = gdclass.NewCollisionObject2D(obj[0])
 		return true
 	}
@@ -548,15 +551,15 @@ func New() Instance {
 				raw, _ := gdreference.EndObject(New().AsObject()[0])
 				gdreference.SetObject(gdclass.GetCollisionObject2D(placeholder[0])[0], raw)
 				gd.RegisterCleanup(func() {
-					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != 0 {
-						gdextension.Host.Objects.Unsafe.Free(raw)
+					if raw := gdreference.GetObject(placeholder.AsObject()[0]); raw != (gdunsafe.Object{}) {
+						raw.Free()
 					}
 				})
 			}
 		})
 		return placeholder
 	}
-	casted := Instance([1]gdclass.CollisionObject2D{gdclass.NewCollisionObject2D(gdreference.OwnObject(gdextension.Host.Objects.Make(sname), gd.Free))})
+	casted := Instance([1]gdclass.CollisionObject2D{gdclass.NewCollisionObject2D(gdreference.OwnObject(gdunsafe.New(gdunsafe.Class(sname)), gd.Free))})
 	gd.ObjectNotification(casted.AsObject()[0], 0, false)
 	return casted
 }
@@ -640,11 +643,11 @@ func (self Instance) SetInputPickable(value bool) Instance { //gd:CollisionObjec
 	return self
 }
 func (class) _input_event(impl func(ptr gdclass.Receiver, viewport [1]gdclass.Viewport, event [1]gdclass.InputEvent, shape_idx int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
-		var viewport = [1]gdclass.Viewport{gdclass.NewViewport(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 0), gd.Free))}
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var viewport = [1]gdclass.Viewport{gdclass.NewViewport(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 0), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetViewport(viewport[0])[0])
-		var event = [1]gdclass.InputEvent{gdclass.NewInputEvent(gdreference.OwnObject(gd.UnsafeGet[gdextension.Object](p_args, 1), gd.Free))}
+		var event = [1]gdclass.InputEvent{gdclass.NewInputEvent(gdreference.OwnObject(gd.UnsafeGet[gdunsafe.Object](p_args, 1), gd.Free))}
 
 		defer gdreference.EndObject(gdclass.GetInputEvent(event[0])[0])
 		var shape_idx = gd.UnsafeGet[int64](p_args, 2)
@@ -653,26 +656,26 @@ func (class) _input_event(impl func(ptr gdclass.Receiver, viewport [1]gdclass.Vi
 	}
 }
 func (class) _mouse_enter(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _mouse_exit(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		impl(self)
 	}
 }
 func (class) _mouse_shape_enter(impl func(ptr gdclass.Receiver, shape_idx int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, shape_idx)
 	}
 }
 func (class) _mouse_shape_exit(impl func(ptr gdclass.Receiver, shape_idx int64)) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdextension.Pointer) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var shape_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		impl(self, shape_idx)
@@ -680,220 +683,256 @@ func (class) _mouse_shape_exit(impl func(ptr gdclass.Receiver, shape_idx int64))
 }
 
 func (self class) GetRid() RID.Any { //gd:CollisionObject2D.get_rid
-	var r_ret = jumponly.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_rid, gdextension.SizeRID, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[RID.Any](gd.ObjectChecked(self.AsObject()), methods.get_rid, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCollisionLayer(layer int64) { //gd:CollisionObject2D.set_collision_layer
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_collision_layer, 0|(gdextension.SizeInt<<4), &struct{ layer int64 }{layer})
+	r_args := struct{ layer int64 }{layer}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionLayer() int64 { //gd:CollisionObject2D.get_collision_layer
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_collision_layer, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_collision_layer, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCollisionMask(mask int64) { //gd:CollisionObject2D.set_collision_mask
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_collision_mask, 0|(gdextension.SizeInt<<4), &struct{ mask int64 }{mask})
+	r_args := struct{ mask int64 }{mask}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionMask() int64 { //gd:CollisionObject2D.get_collision_mask
-	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_collision_mask, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_collision_mask, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCollisionLayerValue(layer_number int64, value bool) { //gd:CollisionObject2D.set_collision_layer_value
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_collision_layer_value, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		layer_number int64
 		value        bool
-	}{layer_number, value})
+	}{layer_number, value}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_layer_value, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionLayerValue(layer_number int64) bool { //gd:CollisionObject2D.get_collision_layer_value
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_collision_layer_value, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ layer_number int64 }{layer_number})
+	r_args := struct{ layer_number int64 }{layer_number}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_collision_layer_value, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCollisionMaskValue(layer_number int64, value bool) { //gd:CollisionObject2D.set_collision_mask_value
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_collision_mask_value, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		layer_number int64
 		value        bool
-	}{layer_number, value})
+	}{layer_number, value}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_mask_value, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionMaskValue(layer_number int64) bool { //gd:CollisionObject2D.get_collision_mask_value
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.get_collision_mask_value, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ layer_number int64 }{layer_number})
+	r_args := struct{ layer_number int64 }{layer_number}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_collision_mask_value, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetCollisionPriority(priority float64) { //gd:CollisionObject2D.set_collision_priority
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_collision_priority, 0|(gdextension.SizeFloat<<4), &struct{ priority float64 }{priority})
+	r_args := struct{ priority float64 }{priority}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_priority, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionPriority() float64 { //gd:CollisionObject2D.get_collision_priority
-	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_collision_priority, gdextension.SizeFloat, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_collision_priority, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetDisableMode(mode DisableMode) { //gd:CollisionObject2D.set_disable_mode
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_disable_mode, 0|(gdextension.SizeInt<<4), &struct{ mode DisableMode }{mode})
+	r_args := struct{ mode DisableMode }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_disable_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDisableMode() DisableMode { //gd:CollisionObject2D.get_disable_mode
-	var r_ret = jumponly.Call[DisableMode](gd.ObjectChecked(self.AsObject()), methods.get_disable_mode, gdextension.SizeInt, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gdcast.To[DisableMode](jumponly.Call[int64](gd.ObjectChecked(self.AsObject()), methods.get_disable_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) SetPickable(enabled bool) { //gd:CollisionObject2D.set_pickable
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_pickable, 0|(gdextension.SizeBool<<4), &struct{ enabled bool }{enabled})
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_pickable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPickable() bool { //gd:CollisionObject2D.is_pickable
-	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_pickable, gdextension.SizeBool, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_pickable, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) CreateShapeOwner(owner [1]gdreference.Object) int64 { //gd:CollisionObject2D.create_shape_owner
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.create_shape_owner, gdextension.SizeInt|(gdextension.SizeObject<<4), &struct{ owner gdextension.Object }{gdextension.Object(gdreference.GetObject(gdclass.GetObject(owner[0])[0]))})
+	r_args := struct{ owner gdunsafe.Object }{gdreference.GetObject(gdclass.GetObject(owner[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.create_shape_owner, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(owner[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) RemoveShapeOwner(owner_id int64) { //gd:CollisionObject2D.remove_shape_owner
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.remove_shape_owner, 0|(gdextension.SizeInt<<4), &struct{ owner_id int64 }{owner_id})
+	r_args := struct{ owner_id int64 }{owner_id}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_shape_owner, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetShapeOwners() Packed.Array[int32] { //gd:CollisionObject2D.get_shape_owners
-	var r_ret = noescape.Call[gd.PackedPointers](gd.ObjectChecked(self.AsObject()), methods.get_shape_owners, gdextension.SizePackedArray, &struct{}{})
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[int32]](methods.get_shape_owners, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) ShapeOwnerSetTransform(owner_id int64, transform Transform2D.OriginXY) { //gd:CollisionObject2D.shape_owner_set_transform
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.shape_owner_set_transform, 0|(gdextension.SizeInt<<4)|(gdextension.SizeTransform2D<<8), &struct {
+	r_args := struct {
 		owner_id  int64
 		transform Transform2D.OriginXY
-	}{owner_id, transform})
+	}{owner_id, transform}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.shape_owner_set_transform, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeTransform2D<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ShapeOwnerGetTransform(owner_id int64) Transform2D.OriginXY { //gd:CollisionObject2D.shape_owner_get_transform
-	var r_ret = noescape.Call[Transform2D.OriginXY](gd.ObjectChecked(self.AsObject()), methods.shape_owner_get_transform, gdextension.SizeTransform2D|(gdextension.SizeInt<<4), &struct{ owner_id int64 }{owner_id})
+	r_args := struct{ owner_id int64 }{owner_id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Transform2D.OriginXY](methods.shape_owner_get_transform, gdunsafe.Shape(gdunsafe.ShapeTransform2D|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ShapeOwnerGetOwner(owner_id int64) [1]gdreference.Object { //gd:CollisionObject2D.shape_owner_get_owner
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.shape_owner_get_owner, gdextension.SizeObject|(gdextension.SizeInt<<4), &struct{ owner_id int64 }{owner_id})
+	r_args := struct{ owner_id int64 }{owner_id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.shape_owner_get_owner, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdreference.Object{gdreference.LetObject(r_ret)}
 	return ret
 }
 func (self class) ShapeOwnerSetDisabled(owner_id int64, disabled bool) { //gd:CollisionObject2D.shape_owner_set_disabled
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.shape_owner_set_disabled, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		owner_id int64
 		disabled bool
-	}{owner_id, disabled})
+	}{owner_id, disabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.shape_owner_set_disabled, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsShapeOwnerDisabled(owner_id int64) bool { //gd:CollisionObject2D.is_shape_owner_disabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_shape_owner_disabled, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ owner_id int64 }{owner_id})
+	r_args := struct{ owner_id int64 }{owner_id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_shape_owner_disabled, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ShapeOwnerSetOneWayCollision(owner_id int64, enable bool) { //gd:CollisionObject2D.shape_owner_set_one_way_collision
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.shape_owner_set_one_way_collision, 0|(gdextension.SizeInt<<4)|(gdextension.SizeBool<<8), &struct {
+	r_args := struct {
 		owner_id int64
 		enable   bool
-	}{owner_id, enable})
+	}{owner_id, enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.shape_owner_set_one_way_collision, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsShapeOwnerOneWayCollisionEnabled(owner_id int64) bool { //gd:CollisionObject2D.is_shape_owner_one_way_collision_enabled
-	var r_ret = noescape.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_shape_owner_one_way_collision_enabled, gdextension.SizeBool|(gdextension.SizeInt<<4), &struct{ owner_id int64 }{owner_id})
+	r_args := struct{ owner_id int64 }{owner_id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_shape_owner_one_way_collision_enabled, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ShapeOwnerSetOneWayCollisionMargin(owner_id int64, margin float64) { //gd:CollisionObject2D.shape_owner_set_one_way_collision_margin
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.shape_owner_set_one_way_collision_margin, 0|(gdextension.SizeInt<<4)|(gdextension.SizeFloat<<8), &struct {
+	r_args := struct {
 		owner_id int64
 		margin   float64
-	}{owner_id, margin})
+	}{owner_id, margin}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.shape_owner_set_one_way_collision_margin, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetShapeOwnerOneWayCollisionMargin(owner_id int64) float64 { //gd:CollisionObject2D.get_shape_owner_one_way_collision_margin
-	var r_ret = noescape.Call[float64](gd.ObjectChecked(self.AsObject()), methods.get_shape_owner_one_way_collision_margin, gdextension.SizeFloat|(gdextension.SizeInt<<4), &struct{ owner_id int64 }{owner_id})
+	r_args := struct{ owner_id int64 }{owner_id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_shape_owner_one_way_collision_margin, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) GetShapeOwnerOneWayCollisionDirection(owner_id int64) Vector2.XY { //gd:CollisionObject2D.get_shape_owner_one_way_collision_direction
-	var r_ret = noescape.Call[Vector2.XY](gd.ObjectChecked(self.AsObject()), methods.get_shape_owner_one_way_collision_direction, gdextension.SizeVector2|(gdextension.SizeInt<<4), &struct{ owner_id int64 }{owner_id})
+	r_args := struct{ owner_id int64 }{owner_id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2.XY](methods.get_shape_owner_one_way_collision_direction, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ShapeOwnerSetOneWayCollisionDirection(owner_id int64, direction Vector2.XY) { //gd:CollisionObject2D.shape_owner_set_one_way_collision_direction
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.shape_owner_set_one_way_collision_direction, 0|(gdextension.SizeInt<<4)|(gdextension.SizeVector2<<8), &struct {
+	r_args := struct {
 		owner_id  int64
 		direction Vector2.XY
-	}{owner_id, direction})
+	}{owner_id, direction}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.shape_owner_set_one_way_collision_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector2<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ShapeOwnerAddShape(owner_id int64, shape [1]gdclass.Shape2D) { //gd:CollisionObject2D.shape_owner_add_shape
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.shape_owner_add_shape, 0|(gdextension.SizeInt<<4)|(gdextension.SizeObject<<8), &struct {
+	r_args := struct {
 		owner_id int64
-		shape    gdextension.Object
-	}{owner_id, gdextension.Object(gdreference.GetObject(gdclass.GetShape2D(shape[0])[0]))})
+		shape    gdunsafe.Object
+	}{owner_id, gdreference.GetObject(gdclass.GetShape2D(shape[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.shape_owner_add_shape, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(shape[0].Anchor())
 }
 func (self class) ShapeOwnerGetShapeCount(owner_id int64) int64 { //gd:CollisionObject2D.shape_owner_get_shape_count
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.shape_owner_get_shape_count, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ owner_id int64 }{owner_id})
+	r_args := struct{ owner_id int64 }{owner_id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.shape_owner_get_shape_count, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ShapeOwnerGetShape(owner_id int64, shape_id int64) [1]gdclass.Shape2D { //gd:CollisionObject2D.shape_owner_get_shape
-	var r_ret = noescape.Call[gdextension.Object](gd.ObjectChecked(self.AsObject()), methods.shape_owner_get_shape, gdextension.SizeObject|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		owner_id int64
 		shape_id int64
-	}{owner_id, shape_id})
+	}{owner_id, shape_id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.shape_owner_get_shape, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Shape2D{gdclass.NewShape2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (self class) ShapeOwnerGetShapeIndex(owner_id int64, shape_id int64) int64 { //gd:CollisionObject2D.shape_owner_get_shape_index
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.shape_owner_get_shape_index, gdextension.SizeInt|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		owner_id int64
 		shape_id int64
-	}{owner_id, shape_id})
+	}{owner_id, shape_id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.shape_owner_get_shape_index, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
 }
 func (self class) ShapeOwnerRemoveShape(owner_id int64, shape_id int64) { //gd:CollisionObject2D.shape_owner_remove_shape
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.shape_owner_remove_shape, 0|(gdextension.SizeInt<<4)|(gdextension.SizeInt<<8), &struct {
+	r_args := struct {
 		owner_id int64
 		shape_id int64
-	}{owner_id, shape_id})
+	}{owner_id, shape_id}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.shape_owner_remove_shape, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ShapeOwnerClearShapes(owner_id int64) { //gd:CollisionObject2D.shape_owner_clear_shapes
-	noescape.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.shape_owner_clear_shapes, 0|(gdextension.SizeInt<<4), &struct{ owner_id int64 }{owner_id})
+	r_args := struct{ owner_id int64 }{owner_id}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.shape_owner_clear_shapes, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ShapeFindOwner(shape_index int64) int64 { //gd:CollisionObject2D.shape_find_owner
-	var r_ret = noescape.Call[int64](gd.ObjectChecked(self.AsObject()), methods.shape_find_owner, gdextension.SizeInt|(gdextension.SizeInt<<4), &struct{ shape_index int64 }{shape_index})
+	r_args := struct{ shape_index int64 }{shape_index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.shape_find_owner, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -14,6 +14,6 @@ package sticky
 //	result    – r_ret   (GDExtensionTypePtr)
 //	args      – p_args  (const GDExtensionConstTypePtr*)
 //
-// All args are raw pointer values (gdextension.Pointer is uintptr); the thunks
+// All args are raw pointer values (gdunsafe.Pointer is uintptr); the thunks
 // pass the engine's C ABI argument registers through unchanged.
 var Dispatch func(instance, userdata, result, args uintptr)
