@@ -52,7 +52,6 @@ static void gd_clear(void *p, uint64_t size) { memset(p, 0, size); }
 import "C"
 
 import (
-	"reflect"
 	"unicode/utf16"
 	"unicode/utf8"
 	"unsafe"
@@ -124,9 +123,6 @@ func advance[P ~address](ptr P, offset uintptr) P {
 
 // addressOf returns the address as an integer.
 func addressOf[P ~address](ptr P) uintptr { return uintptr(address(ptr).raw) }
-
-// missing is what is not here yet.
-func missing(name string) { panic("gdunsafe: " + name + " is not in the cpp build yet") }
 
 // Init has the engine call impl. The engine is started by the program, not the
 // program by the engine: see engineNew.
@@ -729,7 +725,6 @@ func gd_memory_free(ptr MutablePointer, padded bool) { C.gd_release(ptr.raw) }
 func gd_memory_clear(ptr MutablePointer, size int64) {
 	C.gd_clear(ptr.raw, C.uint64_t(size))
 }
-func gd_memory_sizeof(native_struct word) (_ int64) { missing("gd_memory_sizeof"); return }
 
 // versionInfo returns an entry of what Engine.get_version_info returns.
 func versionInfo(key string) (value Variant) {
@@ -759,8 +754,6 @@ func gd_version_string() word      { return versionText("string") }
 func gd_version_status() word      { return versionText("status") }
 func gd_version_build() word       { return versionText("build") }
 func gd_version_hash() word        { return versionText("hash") }
-
-func gd_library_location() (_ word) { missing("gd_library_location"); return }
 
 func gd_thread_is_main() bool { return thread_is_main() != 0 }
 
@@ -926,7 +919,16 @@ func gd_variant_copy(v Variant, deep bool, result *Variant) {
 	}
 }
 
+// gd_variant_from makes a variant. The engine keeps a handle in what a variant
+// has as bytes, which takes memory that the collector knows to be one: result
+// may not be, as it can be on the stack of a caller that says it does not escape.
 func gd_variant_from(vtype uint32, value unsafe.Pointer, result *Variant) {
+	made := new(Variant)
+	variant_from(vtype, value, made)
+	*result = *made
+}
+
+func variant_from(vtype uint32, value unsafe.Pointer, result *Variant) {
 	switch variant.Type(vtype) {
 	case variant.TypeBool:
 		variant_from_bool(result, *(*uint8)(value))
@@ -1089,8 +1091,6 @@ func gd_variant_into(vtype uint32, v Variant, result unsafe.Pointer) {
 		variant_to_vector4s(result, &v)
 	}
 }
-
-func gd_variant_data(vtype uint32, v Variant) (_ Pointer) { missing("gd_variant_data"); return }
 
 func gd_variant_object_id(v Variant) (id uint64) {
 	if variant.Type(gd_variant_type(v)) == variant.TypeObject {
@@ -1655,155 +1655,3 @@ func gd_object_id(object word) (id uint64) {
 }
 func gd_object_from_id(id uint64) word   { return object_by_id(&id) }
 func gd_object_singleton(name word) word { return engine_get_singleton(engine_singleton(), &name) }
-
-func gd_object_call(method word, object word, args []Variant, result *Variant, err *Error) {
-	frame, count := pointersTo(args)
-	method_call(method, object, frame, count, result, err)
-}
-
-// CallShaped calls a method with the arguments at args, packed as shape
-// says, and returns its result, which the caller knows to be a T: use
-// struct{} for a method with no result.
-//
-// The call is made at once, on the caller's thread.
-func (obj Object) CallShaped[T Returnable](method Method, shape Shape, args unsafe.Pointer) (result T) {
-	values := boxedArguments(shape, 1, args, func(i int32) uint32 { return method_get_argument(method.raw, i) })
-	var v Variant
-	var err Error
-	gd_object_call(method.raw, obj.raw, values, &v, &err)
-	checkCall("a method", err)
-	release(values)
-	switch r := any(&result).(type) {
-	case *struct{}:
-		variant_destroy(&v)
-	case *Variant:
-		*r = v
-	case *Object:
-		r.raw = variant_to_object(&v)
-		if gd_object_id(r.raw)>>63 != 0 {
-			refcounted_reference(r.raw) // the variant's own is let go of
-		}
-		variant_destroy(&v)
-	default:
-		unboxed(uint32(typeOf(reflect.TypeFor[T]())), &v, unsafe.Pointer(&result))
-	}
-	return result
-}
-
-// CallShapedAnywhere is [Object.CallShaped] for the methods that the engine
-// itself guards against concurrent use.
-func (obj Object) CallShapedAnywhere[T Returnable](method Method, shape Shape, args unsafe.Pointer) T {
-	return obj.CallShaped[T](method, shape, args)
-}
-
-// What is not here yet.
-
-func gd_method_call(method word, object word, shape Shape, args unsafe.Pointer, result unsafe.Pointer) {
-	missing("gd_method_call")
-}
-
-func gd_method_send(method word, object word, shape Shape, args unsafe.Pointer) {
-	missing("gd_method_send")
-}
-
-func gd_method_call_now(method word, object word, shape Shape, args unsafe.Pointer, result unsafe.Pointer) {
-	missing("gd_method_call_now")
-}
-
-func gd_ref_get(ref Pointer) (_ word) {
-	missing("gd_ref_get")
-	return
-}
-
-func gd_object_associate(object word, association token) {
-	missing("gd_object_associate")
-}
-
-func gd_object_dissociate(object word) {
-	missing("gd_object_dissociate")
-}
-
-func gd_script_instance_new(instance token) (_ word) {
-	missing("gd_script_instance_new")
-	return
-}
-
-func gd_script_placeholder_new(language word, script word, owner word) (_ word) {
-	missing("gd_script_placeholder_new")
-	return
-}
-
-func gd_script_placeholder_update(placeholder word, properties word, values word) {
-	missing("gd_script_placeholder_update")
-}
-
-func gd_object_set_script_instance(object word, instance word) {
-	missing("gd_object_set_script_instance")
-}
-
-func gd_object_get_script_instance(object word, language word) (_ token) {
-	missing("gd_object_get_script_instance")
-	return
-}
-
-func gd_object_has_script_method(object word, method word) (_ bool) {
-	missing("gd_object_has_script_method")
-	return
-}
-
-func gd_object_call_script_method(object word, method word, args []Variant, result *Variant, err *Error) {
-	missing("gd_object_call_script_method")
-}
-
-func gd_script_property_add(add word, userdata Pointer, name word, value Variant) {
-	missing("gd_script_property_add")
-}
-
-func gd_editor_add_documentation(xml string) {
-	missing("gd_editor_add_documentation")
-}
-
-func gd_editor_add_plugin(class_name word) {
-	missing("gd_editor_add_plugin")
-}
-
-func gd_editor_remove_plugin(class_name word) {
-	missing("gd_editor_remove_plugin")
-}
-
-func gd_file_access_write(file word, buf []byte) {
-	missing("gd_file_access_write")
-}
-
-func gd_file_access_read(file word, buf []byte) (_ int64) {
-	missing("gd_file_access_read")
-	return
-}
-
-func gd_image_data(image word) (_ Pointer) {
-	missing("gd_image_data")
-	return
-}
-
-func gd_image_edit(image word) (_ MutablePointer) {
-	missing("gd_image_edit")
-	return
-}
-
-func gd_image_byte(image word, offset int64) (_ byte) {
-	missing("gd_image_byte")
-	return
-}
-
-func gd_xml_parser_load(parser word, buf unsafe.Pointer, size int) (_ int64) {
-	missing("gd_xml_parser_load")
-	return
-}
-
-func gd_worker_thread_pool_add_task(pool word, task token, high_priority bool, description word) {
-	missing("gd_worker_thread_pool_add_task")
-}
-
-func gd_worker_thread_pool_add_group_task(pool word, task token, elements int32, tasks int32, high_priority bool, description word) {
-	missing("gd_worker_thread_pool_add_group_task")
-}

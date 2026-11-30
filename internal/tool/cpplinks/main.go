@@ -541,6 +541,7 @@ func rewrite(name string, src []byte) (out []byte, direct, total int, err error)
 		}
 		var calls []*ast.CallExpr
 		var args *ast.AssignStmt
+		var kept []string // what the method keeps alive
 		ast.Inspect(fn.Body, func(n ast.Node) bool {
 			switch n := n.(type) {
 			case *ast.AssignStmt:
@@ -548,6 +549,9 @@ func rewrite(name string, src []byte) (out []byte, direct, total int, err error)
 					args = n
 				}
 			case *ast.CallExpr:
+				if text(n.Fun) == "runtime.KeepAlive" {
+					kept = append(kept, text(n))
+				}
 				if _, _, ok := shaped(n, text); ok {
 					calls = append(calls, n)
 				}
@@ -623,15 +627,11 @@ func rewrite(name string, src []byte) (out []byte, direct, total int, err error)
 		}
 		for _, call := range calls {
 			self, _, _ := shaped(call, text)
-			list := append([]string{self}, passed...)
-			var expr string
-			switch {
-			case written:
-				expr = fmt.Sprintf("func() (r_made %s) { %s(%s); return r_made }()", goResult, link, strings.Join(append([]string{"&r_made"}, list...), ", "))
-			default:
-				expr = convert(link + "(" + strings.Join(list, ", ") + ")")
-			}
-			edits = append(edits, edit{offset(call.Pos()), offset(call.End()), expr})
+			edits = append(edits, edit{offset(call.Pos()), offset(call.End()), direction{
+				link: link, self: self, result: goResult, args: passed,
+				written: written, convert: convert,
+				anywhere: anywhere(call), kept: kept,
+			}.expression()})
 		}
 		if len(fields) == 0 {
 			edits = append(edits, edit{offset(args.Pos()), offset(args.End()), ""})
@@ -648,6 +648,62 @@ func rewrite(name string, src []byte) (out []byte, direct, total int, err error)
 	out = append(out, decls.String()...)
 	out, err = format.Source(out)
 	return out, direct, total, err
+}
+
+// direction is a call of a method by its C++ name.
+type direction struct {
+	link     string
+	self     string   // the object
+	result   string   // the type of the result
+	args     []string // what is passed, of r_args
+	written  bool     // the result is, where the first argument points
+	convert  func(string) string
+	anywhere bool     // it is called on the caller's thread, whichever that is
+	kept     []string // what has to be alive until it has been called
+}
+
+// expression returns the call. One that a goroutine of the program's own makes
+// is the main thread's to make, with arguments and a result that are not on the
+// goroutine's stack.
+func (d direction) expression() string {
+	call := func(result, object string, args []string) string {
+		list := append([]string{object}, args...)
+		if d.written {
+			list = append([]string{result}, list...)
+		}
+		return d.link + "(" + strings.Join(list, ", ") + ")"
+	}
+	names, values := "r_object", d.self
+	var away []string
+	if len(d.args) > 0 {
+		names, values = names+", r_away", values+", r_args"
+		for _, arg := range d.args {
+			away = append(away, strings.ReplaceAll(arg, "r_args.", "r_away."))
+		}
+	}
+	keep := strings.Join(d.kept, "; ")
+	switch {
+	case d.result == "struct{}" && d.anywhere:
+		return call("", d.self, d.args)
+	case d.result == "struct{}":
+		return fmt.Sprintf("if gd.Elsewhere() { %s := %s; gd.Later(r_object, func() { %s; %s }) } else { %s }",
+			names, values, call("", "r_object", away), keep, call("", d.self, d.args))
+	case d.anywhere && !d.written:
+		return d.convert(call("", d.self, d.args))
+	case d.anywhere:
+		return fmt.Sprintf("func() (r_made %s) { %s; return r_made }()", d.result, call("&r_made", d.self, d.args))
+	case d.written:
+		return fmt.Sprintf("func() (r_made %s) { if gd.Elsewhere() { %s, r_into := %s, new(%s); gd.Wait(func() { %s; %s }); return *r_into }; %s; return r_made }()",
+			d.result, names, values, d.result, call("r_into", "r_object", away), keep, call("&r_made", d.self, d.args))
+	}
+	return fmt.Sprintf("func() (r_made %s) { if gd.Elsewhere() { %s, r_into := %s, new(%s); gd.Wait(func() { *r_into = %s; %s }); return *r_into }; return %s }()",
+		d.result, names, values, d.result, d.convert(call("", "r_object", away)), keep, d.convert(call("", d.self, d.args)))
+}
+
+// anywhere reports whether a call that is shaped is made on the caller's thread.
+func anywhere(call *ast.CallExpr) bool {
+	fn := call.Fun.(*ast.IndexExpr).X.(*ast.SelectorExpr)
+	return fn.Sel.Name == "CallShapedAnywhere"
 }
 
 // shaped returns the object and the result of a call of a method by its shape,

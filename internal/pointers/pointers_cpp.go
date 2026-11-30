@@ -29,7 +29,7 @@ type entry[S Size] struct {
 
 // what the state of an entry is made of.
 const (
-	owned  = 1 << iota // to be freed by End
+	owned  = 1 << iota // made by New
 	static             // made by Add, and not freed
 	raw                // made by Raw, with no protections
 	pinned
@@ -211,8 +211,7 @@ type Liveness[S Size] interface {
 }
 
 // End the lifetime of the pointer, returning the underlying pointer value
-// and ok=true if this is the first time the pointer has been freed, and it is
-// ours to free.
+// and ok=true if this is the first time the pointer has been freed.
 func End[T Generic[T, Raw], Raw Size](ptr T) (Raw, bool) {
 	p := Structure[T, Raw](ptr)
 	if p.entry == nil || p.entry.is(static|raw) {
@@ -223,7 +222,7 @@ func End[T Generic[T, Raw], Raw Size](ptr T) (Raw, bool) {
 		return zero[Raw](), false
 	}
 	p.entry.keep()
-	if was&owned == 0 || p.entry.value == zero[Raw]() {
+	if p.entry.value == zero[Raw]() {
 		return zero[Raw](), false
 	}
 	return p.entry.value, true

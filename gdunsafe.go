@@ -559,7 +559,7 @@ var (
 	functions    threadsafe.Handles[MethodImplementation, token]
 	callables    threadsafe.Handles[CallableImplementation, token]
 	associations threadsafe.Handles[ObjectAssociation, token]
-	tasks        threadsafe.Handles[*task, token]
+	tasks        threadsafe.Handles[heldTask, token]
 
 	// virtuals remembers the function handed out for each virtual method of
 	// each class: the engine asks again for every object.
@@ -1865,7 +1865,7 @@ func xmlParserLoad(parser uintptr, buf unsafe.Pointer, size int) int {
 func workerThreadPoolAddTask(pool uintptr, fn func(), highPriority bool, description uintptr) {
 	t := &task{single: fn}
 	t.left.Store(1)
-	gd_worker_thread_pool_add_task(word(pool), tasks.New(t), highPriority, word(description))
+	gd_worker_thread_pool_add_task(word(pool), tasks.New(heldTask{t}), highPriority, word(description))
 }
 func workerThreadPoolAddGroupTask(pool uintptr, fn func(index int), elements, threads int, highPriority bool, description uintptr) {
 	if elements <= 0 {
@@ -1873,8 +1873,12 @@ func workerThreadPoolAddGroupTask(pool uintptr, fn func(index int), elements, th
 	}
 	t := &task{group: fn}
 	t.left.Store(int32(elements))
-	gd_worker_thread_pool_add_group_task(word(pool), tasks.New(t), int32(elements), int32(threads), highPriority, word(description))
+	gd_worker_thread_pool_add_group_task(word(pool), tasks.New(heldTask{t}), int32(elements), int32(threads), highPriority, word(description))
 }
+
+// heldTask is what the table of tasks has: compiler.gd refuses to load what is
+// in one of pointers, which is made as a table of pointers to any type is.
+type heldTask struct{ *task }
 
 // task is a function queued on a worker thread pool, and how many more
 // times it is still to run.

@@ -304,3 +304,191 @@ func on_callable_argument_count(id uint64) int64 {
 	threadcheck.Mark()
 	return int64(callables.Get(token(id)).ArgumentCount())
 }
+
+// Associations.
+
+//go:linkname on_association_created github.com/splizard/godot.c_gd_on_association_created
+func on_association_created(object word) uint64 {
+	if extension == nil {
+		return 0
+	}
+	association := extension.NewAssociation(Object{raw: object})
+	if association == nil {
+		return 0
+	}
+	return uint64(associations.New(association))
+}
+
+//go:linkname on_association_removed github.com/splizard/godot.c_gd_on_association_removed
+func on_association_removed(association uint64) {
+	if association == 0 {
+		return
+	}
+	associations.Get(token(association)).Removed()
+	associations.Del(token(association))
+}
+
+//go:linkname on_association_reference github.com/splizard/godot.c_gd_on_association_reference
+func on_association_reference(association uint64, increment uint8) uint8 {
+	if association == 0 {
+		return 1
+	}
+	return bool8(associations.Get(token(association)).Reference(increment != 0))
+}
+
+// Scripts.
+
+func script(instance uint64) ScriptImplementation {
+	impl, _ := instances.Get(untagged(token(instance))).(ScriptImplementation)
+	return impl
+}
+
+//go:linkname on_script_is_category github.com/splizard/godot.c_gd_on_script_is_category
+func on_script_is_category(instance uint64, info word) uint8 {
+	impl := script(instance)
+	if impl == nil {
+		return 0
+	}
+	property := propertyInfo(info)
+	if !impl.IsCategory(&property) {
+		return 0
+	}
+	gd_property_info_set(info, uint32(property.Type), property.Name.raw, property.ClassName.raw, property.Hint, property.HintString.raw, property.Usage)
+	return 1
+}
+
+//go:linkname on_script_get_owner github.com/splizard/godot.c_gd_on_script_get_owner
+func on_script_get_owner(instance uint64) word {
+	if impl := script(instance); impl != nil {
+		return impl.Owner().raw
+	}
+	return nil
+}
+
+//go:linkname on_script_get_property_state github.com/splizard/godot.c_gd_on_script_get_property_state
+func on_script_get_property_state(instance uint64, state word) {
+	if impl := script(instance); impl != nil {
+		impl.PropertyState(func(property StringName, value Variant) bool {
+			gd_script_property_add(state, Pointer{}, property.raw, value)
+			return true
+		})
+	}
+}
+
+//go:linkname on_script_get_property_type github.com/splizard/godot.c_gd_on_script_get_property_type
+func on_script_get_property_type(instance uint64, property *word, valid *uint8) uint32 {
+	impl := script(instance)
+	if impl == nil {
+		*valid = 0
+		return 0
+	}
+	vtype, ok := impl.PropertyType(StringName{raw: *property})
+	*valid = bool8(ok)
+	return uint32(vtype)
+}
+
+//go:linkname on_script_set_fallback github.com/splizard/godot.c_gd_on_script_set_fallback
+func on_script_set_fallback(instance uint64, property *word, value *Variant) uint8 {
+	impl := script(instance)
+	return bool8(impl != nil && impl.SetFallback(StringName{raw: *property}, *value))
+}
+
+//go:linkname on_script_get_fallback github.com/splizard/godot.c_gd_on_script_get_fallback
+func on_script_get_fallback(instance uint64, property *word, result *Variant) uint8 {
+	impl := script(instance)
+	if impl == nil {
+		return 0
+	}
+	v, ok := impl.GetFallback(StringName{raw: *property})
+	if ok {
+		*result = v
+	}
+	return bool8(ok)
+}
+
+//go:linkname on_script_get_method_list github.com/splizard/godot.c_gd_on_script_get_method_list
+func on_script_get_method_list(instance uint64) word {
+	if impl := script(instance); impl != nil {
+		return impl.MethodList().raw
+	}
+	return nil
+}
+
+//go:linkname on_script_reference github.com/splizard/godot.c_gd_on_script_reference
+func on_script_reference(instance uint64, increment uint8) uint8 {
+	impl := script(instance)
+	return bool8(impl == nil || impl.Reference(increment != 0))
+}
+
+//go:linkname on_script_has_method github.com/splizard/godot.c_gd_on_script_has_method
+func on_script_has_method(instance uint64, method *word) uint8 {
+	impl := script(instance)
+	return bool8(impl != nil && impl.HasMethod(StringName{raw: *method}))
+}
+
+//go:linkname on_script_method_argument_count github.com/splizard/godot.c_gd_on_script_method_argument_count
+func on_script_method_argument_count(instance uint64, method *word) int64 {
+	if impl := script(instance); impl != nil {
+		return int64(impl.MethodArgumentCount(StringName{raw: *method}))
+	}
+	return 0
+}
+
+//go:linkname on_script_call github.com/splizard/godot.c_gd_on_script_call
+func on_script_call(instance uint64, method *word, count int64, args **Variant, result *Variant, err *Error) {
+	impl := script(instance)
+	if impl == nil {
+		*result, *err = Variant{}, ErrInstanceIsNull()
+		return
+	}
+	*result, *err = impl.Call(StringName{raw: *method}, variantsAt(args, count))
+}
+
+//go:linkname on_script_get github.com/splizard/godot.c_gd_on_script_get
+func on_script_get(instance uint64) word {
+	if impl := script(instance); impl != nil {
+		return impl.Script().raw
+	}
+	return nil
+}
+
+//go:linkname on_script_is_placeholder github.com/splizard/godot.c_gd_on_script_is_placeholder
+func on_script_is_placeholder(instance uint64) uint8 {
+	impl := script(instance)
+	return bool8(impl != nil && impl.IsPlaceholder())
+}
+
+//go:linkname on_script_get_language github.com/splizard/godot.c_gd_on_script_get_language
+func on_script_get_language(instance uint64) word {
+	if impl := script(instance); impl != nil {
+		return impl.Language().raw
+	}
+	return nil
+}
+
+// The editor.
+
+//go:linkname on_editor_classes_used github.com/splizard/godot.c_gd_on_editor_classes_used
+func on_editor_classes_used(classes *PackedArray[String]) {
+	if extension != nil {
+		extension.EditorClassesUsed(classes)
+	}
+}
+
+// Tasks, which run on the engine's threads.
+
+//go:linkname on_task github.com/splizard/godot.c_gd_on_task
+func on_task(id uint64) {
+	t := tasks.Get(token(id))
+	t.single()
+	tasks.Del(token(id))
+}
+
+//go:linkname on_group_task github.com/splizard/godot.c_gd_on_group_task
+func on_group_task(id uint64, index uint32) {
+	t := tasks.Get(token(id))
+	t.group(int(index))
+	if t.left.Add(-1) == 0 {
+		tasks.Del(token(id))
+	}
+}

@@ -1,7 +1,6 @@
 package gdreference
 
 import (
-	"runtime"
 	"unsafe"
 
 	gdunsafe "graphics.gd"
@@ -16,12 +15,6 @@ var now uint64 = 2
 func Barrier() {
 	if threadcheck.Main() {
 		now++
-	}
-}
-
-func init() {
-	if unsafe.Sizeof(runtime.Cleanup{}) != unsafe.Sizeof(object{}) && !cleanupIsID {
-		panic("gdreference: size of runtime.Cleanup does not match size of object")
 	}
 }
 
@@ -119,8 +112,7 @@ func OwnObject(obj gdunsafe.Object, free func(gdunsafe.Object)) Object {
 		result.assigned.objectID = id
 	} else {
 		sentinel = new(object)
-		cleanup := ownThreadObject(sentinel, obj, free)
-		*sentinel = *(*object)(unsafe.Pointer(&cleanup))
+		*sentinel = object{objectID: gdunsafe.ObjectID(ownThreadObject(sentinel, obj, free)), inEngine: obj}
 	}
 	result.assigned.inEngine = obj
 	result.sentinel = sentinel
@@ -254,13 +246,13 @@ func EndObject(obj Object) (gdunsafe.Object, bool) {
 		*obj.sentinel = object{}
 		pool_free = append(pool_free, obj.sentinel)
 	case TypeThread:
-		disownThreadObject((*runtime.Cleanup)(unsafe.Pointer(obj.sentinel)))
+		disownThreadObject(uint64(obj.sentinel.objectID))
 		// The engine owns the object now: leave the wrapper usable as a
 		// looked-up borrow (parity with the pooled main-thread case) so a
 		// goroutine can keep calling methods on a node it has handed over,
 		// e.g. after adding it to the scene tree. The zero inEngine field
-		// distinguishes this state from live cleanup bits, whose first word
-		// is a non-zero cleanup id.
+		// distinguishes this state from a live sentinel, which has the object
+		// and the id that it is owned by.
 		var id gdunsafe.ObjectID
 		id = gdunsafe.ObjectID(raw.ID())
 		*obj.sentinel = object{inEngine: gdunsafe.Object{}, objectID: id}

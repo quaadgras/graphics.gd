@@ -196,10 +196,29 @@ func gd_object_set_instance_id(object word, class_name word, instance token) {
 }
 
 // gd_object_association returns the id of the instance that an object of one
-// of the program's classes has. Nothing else is associated with one yet.
-func gd_object_association(object word, create bool) token { return token(instance_id(object)) }
+// of the program's classes has, which is what the engine has it by, or what
+// else is associated with the object.
+func gd_object_association(object word, create bool) token {
+	if id := instance_id(object); id != 0 {
+		return token(id)
+	}
+	return token(association_get(object, bool8(create)))
+}
+func gd_object_associate(object word, association token) {
+	association_set(object, uint64(association))
+}
+func gd_object_dissociate(object word) { association_free(object) }
 
 func gd_ref_set(ref MutablePointer, object word) { ref_assign(ref.raw, object) }
+
+//go:linkname association_set github.com/splizard/godot.c_gd_association_set
+func association_set(object word, association uint64)
+
+//go:linkname association_get github.com/splizard/godot.c_gd_association_get
+func association_get(object word, create uint8) uint64
+
+//go:linkname association_free github.com/splizard/godot.c_gd_association_free
+func association_free(object word)
 
 // Callables.
 

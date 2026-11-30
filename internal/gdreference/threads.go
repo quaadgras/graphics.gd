@@ -1,10 +1,8 @@
 package gdreference
 
 import (
-	"reflect"
 	"runtime"
 	"sync"
-	"unsafe"
 
 	gdunsafe "graphics.gd"
 
@@ -18,29 +16,25 @@ import (
 // for [FreeThreadObjects] to free.
 var threads struct {
 	sync.Mutex
-	owned map[uint64]*threadObject // by the id of the cleanup that frees it
+	last  uint64                   // id given to one
+	owned map[uint64]*threadObject // by id
 }
 
 type threadObject struct {
-	id   uint64
-	obj  gdunsafe.Object
-	free func(gdunsafe.Object)
+	id      uint64
+	obj     gdunsafe.Object
+	free    func(gdunsafe.Object)
+	cleanup runtime.Cleanup
 }
-
-func init() {
-	// the id of a cleanup is how its object is found again.
-	if field := reflect.TypeFor[runtime.Cleanup]().Field(0); field.Name != "id" || (field.Type.Kind() != reflect.Uint64 && !cleanupIsID) || field.Offset != 0 {
-		panic("gdreference: runtime.Cleanup no longer starts with its id")
-	}
-}
-
-func cleanupID(cleanup *runtime.Cleanup) uint64 { return *(*uint64)(unsafe.Pointer(cleanup)) }
 
 // ownThreadObject has the object freed when the sentinel is garbage collected,
-// returning the cleanup to store in the sentinel.
-func ownThreadObject(sentinel *object, obj gdunsafe.Object, free func(gdunsafe.Object)) runtime.Cleanup {
-	owned := &threadObject{obj: obj, free: free}
-	cleanup := runtime.AddCleanup(sentinel, func(owned *threadObject) {
+// returning the id of it, which is never zero, to store in the sentinel.
+func ownThreadObject(sentinel *object, obj gdunsafe.Object, free func(gdunsafe.Object)) uint64 {
+	threads.Lock()
+	defer threads.Unlock()
+	threads.last++
+	owned := &threadObject{id: threads.last, obj: obj, free: free}
+	owned.cleanup = runtime.AddCleanup(sentinel, func(owned *threadObject) {
 		// Queue the free behind any still-buffered cross-thread calls
 		// that reference the object: the wrapper was necessarily alive
 		// when those were recorded, so FIFO order runs the free after
@@ -48,14 +42,11 @@ func ownThreadObject(sentinel *object, obj gdunsafe.Object, free func(gdunsafe.O
 		// the next Callable.Cycle, which can precede the frame drain.
 		ring.Threads.Defer(owned.release)
 	}, owned)
-	owned.id = cleanupID(&cleanup)
-	threads.Lock()
 	if threads.owned == nil {
 		threads.owned = make(map[uint64]*threadObject)
 	}
 	threads.owned[owned.id] = owned
-	threads.Unlock()
-	return cleanup
+	return owned.id
 }
 
 // release frees the object, unless the engine was given it in the meantime
@@ -70,13 +61,15 @@ func (owned *threadObject) release() {
 	}
 }
 
-// disownThreadObject stops the cleanup in the sentinel from freeing its
-// object, as the engine owns it now.
-func disownThreadObject(cleanup *runtime.Cleanup) {
+// disownThreadObject stops the object with the id from being freed with its
+// sentinel, as the engine owns it now.
+func disownThreadObject(id uint64) {
 	threads.Lock()
-	delete(threads.owned, cleanupID(cleanup))
-	threads.Unlock()
-	cleanup.Stop()
+	defer threads.Unlock()
+	if owned, ok := threads.owned[id]; ok {
+		delete(threads.owned, id)
+		owned.cleanup.Stop()
+	}
 }
 
 // FreeThreadObjects frees every object created off the main thread that Go

@@ -7,6 +7,7 @@ import (
 	"os"
 	"runtime"
 	"slices"
+	"testing"
 	"time"
 	_ "unsafe" // for go:linkname
 
@@ -55,7 +56,11 @@ func init() {
 	}
 	setMainExtension()
 	gdunsafe.Init(extension, nil, nil, nil)
-	engine := engineNew(os.Args)
+	args := os.Args
+	if testing.Testing() {
+		args = []string{os.Args[0], "--headless", "--path", "graphics"} // the arguments are the tests'
+	}
+	engine := engineNew(args)
 	if engine == (gdunsafe.Object{}) {
 		os.Exit(0)
 	}
