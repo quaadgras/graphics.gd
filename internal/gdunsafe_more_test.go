@@ -52,9 +52,9 @@ func TestUnsafeMore(t *testing.T) {
 	})
 
 	t.Run("Memory", func(t *testing.T) {
-		ptr := gdunsafe.Alloc(16)
+		ptr := gdunsafe.Allocation(16)
 		if ptr == 0 {
-			t.Fatal("Alloc returned nothing")
+			t.Fatal("Allocation returned nothing")
 		}
 		ptr.Clear(16)
 		var zero [16]byte

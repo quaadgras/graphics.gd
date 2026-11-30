@@ -18,7 +18,7 @@ func copyIntoEngine(bytes int, args unsafe.Pointer, into gdunsafe.Pointer) gduns
 // CopyBufferToEngine returns a copy of buf in the engine's memory, which
 // [CopyBufferToGo] frees.
 func CopyBufferToEngine(buf []byte) gdunsafe.Pointer {
-	ptr := gdunsafe.Alloc(uintptr(len(buf)))
+	ptr := gdunsafe.Allocation(uintptr(len(buf)))
 	w := ptr
 	w.Write(buf)
 	return gdunsafe.Pointer(ptr)

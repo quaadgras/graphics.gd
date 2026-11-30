@@ -720,16 +720,16 @@ func engineLog(level uint32, text, code, fn, file string, line int, notifyEditor
 
 // Engine memory.
 
-// Alloc allocates size bytes with the engine's allocator.
-func Alloc(size uintptr) MutablePointer { return gd_memory_alloc(int64(size), false) }
+// Allocation returns size bytes allocated with the engine's allocator.
+func Allocation(size uintptr) MutablePointer { return gd_memory_alloc(int64(size), false) }
 
-// Resize resizes an allocation made by [Alloc], keeping its contents. It
+// Resize resizes an allocation made by [Allocation], keeping its contents. It
 // may move.
 func (ptr MutablePointer) Resize(size uintptr) MutablePointer {
 	return gd_memory_resize(ptr, int64(size), false)
 }
 
-// Free releases an allocation made by [Alloc].
+// Free releases an allocation made by [Allocation].
 func (ptr MutablePointer) Free() { gd_memory_free(ptr, false) }
 
 // Clear zeroes size bytes.
@@ -1928,7 +1928,7 @@ func (list MethodList) push(name StringName, function word, flags MethodFlags, r
 	var memory MutablePointer
 	if len(values) > 0 {
 		size := unsafe.Sizeof(Variant{}) * uintptr(len(values))
-		memory = Alloc(size)
+		memory = Allocation(size)
 		memory.write(unsafe.Pointer(unsafe.SliceData(values)), size)
 		kept, _ := defaults.Lookup(list.raw)
 		defaults.Insert(list.raw, append(kept, memory))

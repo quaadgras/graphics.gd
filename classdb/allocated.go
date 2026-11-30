@@ -36,7 +36,7 @@ func allocateFields(rtype reflect.Type, base unsafe.Pointer) []gdunsafe.Pointer 
 		if pointersIn(elem) {
 			panic(fmt.Sprintf("classdb: %s.%s: Engine.Allocated[%s] can hold a Go pointer, which the collector would not see", rtype, field.Name, elem))
 		}
-		addr := gdunsafe.Pointer(gdunsafe.Alloc(uintptr(int(elem.Size()))))
+		addr := gdunsafe.Pointer(gdunsafe.Allocation(uintptr(int(elem.Size()))))
 		gdunsafe.MutablePointer(addr).Clear(uintptr(int(elem.Size())))
 		*(*unsafe.Pointer)(unsafe.Add(base, field.Offset)) = unsafe.Pointer(uintptr(addr))
 		allocs = append(allocs, addr)
