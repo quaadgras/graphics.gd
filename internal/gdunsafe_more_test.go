@@ -553,8 +553,7 @@ func TestUnsafeMore(t *testing.T) {
 	})
 
 	t.Run("ClassMembers", func(t *testing.T) {
-		name := gdunsafe.Class(intern("GdunsafeMembersTest"))
-		gdunsafe.RegisterClass(name, &unsafeClass{name: name})
+		name := gdunsafe.RegisterClass("GdunsafeMembersTest", &unsafeClass{name: gdunsafe.Class(intern("GdunsafeMembersTest"))})
 		defer name.Unregister()
 		// The engine takes a class's members on its main thread, which the
 		// tests are not on.

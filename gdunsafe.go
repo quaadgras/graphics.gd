@@ -1612,14 +1612,17 @@ func (list MethodList) Free() {
 	}
 }
 
-// RegisterClass registers an extension class under a name.
-func RegisterClass(name Class, class ClassImplementation) {
+// RegisterClass registers an extension class under a name, and returns
+// the Class, which the caller owns.
+func RegisterClass(name string, class ClassImplementation) Class {
+	sname := UTF8.DecodeName(name)
 	id, ok := idOf(class)
 	if !ok {
 		id = tagged(classes.New(class))
 	}
-	gd_class_register(StringName(name).raw, StringName(class.Parent()).raw, id,
+	gd_class_register(sname.raw, StringName(class.Parent()).raw, id,
 		class.IsVirtual(), class.IsAbstract(), class.IsExposed(), class.IsRuntime(), class.Icon().raw)
+	return Class(sname)
 }
 
 // Unregister removes an extension class. Classes that inherit it must be

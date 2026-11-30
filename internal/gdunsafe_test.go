@@ -287,8 +287,7 @@ func TestUnsafe(t *testing.T) {
 	})
 
 	t.Run("Classes", func(t *testing.T) {
-		name := gdunsafe.Class(intern("GdunsafeTestNode"))
-		gdunsafe.RegisterClass(name, &unsafeClass{name: name})
+		name := gdunsafe.RegisterClass("GdunsafeTestNode", &unsafeClass{name: gdunsafe.Class(intern("GdunsafeTestNode"))})
 		defer name.Unregister()
 		methods := gdunsafe.NewMethodList(1)
 		result := gdunsafe.NewPropertyList(1)
