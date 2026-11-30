@@ -13,6 +13,7 @@
 #include "core/extension/gdextension_interface.gen.h"
 #include "core/extension/godot_instance.h"
 #include "core/extension/libgodot.h"
+#include "core/object/method_bind.h"
 #include "core/object/ref_counted.h"
 #include "core/templates/hash_map.h"
 #include "core/variant/callable.h"
@@ -451,6 +452,11 @@ void gd_instance_assign(Object *object, const StringName *p_class, uint64_t id) 
 }
 uint64_t gd_instance_id(const Object *object) {
 	return object ? gd_id(object->_get_extension_instance()) : 0;
+}
+
+// What is inline in the engine is only in the program if the engine uses it.
+uint32_t gd_method_argument(const MethodBind *method, int32_t argument) {
+	return (uint32_t)method->get_argument_type(argument);
 }
 
 void gd_ref_assign(Ref<RefCounted> *ref, Object *object) { ref->reference_ptr(object); }

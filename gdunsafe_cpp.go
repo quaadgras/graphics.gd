@@ -669,7 +669,7 @@ func class_instantiate(name *word) word
 //go:linkname class_get_method godot.c__ZN7ClassDB29get_method_with_compatibilityERK10StringNameS2_mPbS3_
 func class_get_method(class, name *word, hash uint64, exists, deprecated *uint8) word
 
-//go:linkname method_get_argument godot.c__ZNK10MethodBind17get_argument_typeEi
+//go:linkname method_get_argument godot.c_gd_method_argument
 func method_get_argument(method word, argument int32) uint32
 
 //go:linkname object_destroy godot.c__Z9memdeleteI6ObjectEP6Object
