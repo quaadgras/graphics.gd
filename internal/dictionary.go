@@ -15,7 +15,7 @@ func (d Dictionary) Index(key Variant) Variant {
 	// the value comes back as a copy, which the result owns (Nil if the key
 	// is missing).
 	value, _ := pointers.Get(d).Lookup(pointers.Get(key))
-	return pointers.New[Variant]([3]uint64(value))
+	return pointers.New[Variant](value)
 }
 
 func (d Dictionary) SetIndex(key Variant, value Variant) {

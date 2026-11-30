@@ -172,11 +172,11 @@ func (c Callable) Call(args ...Variant) Variant {
 		ring.Main.Flush()
 	}
 	result, _ := pointers.Get(c).Call(values...)
-	return pointers.New[Variant]([3]uint64(result))
+	return pointers.New[Variant](result)
 }
 func (c Callable) CallDeferred() Variant {
 	var ptr = pointers.Get(c)
-	return pointers.New[Variant]([3]uint64(callBuiltinMethod[gdunsafe.Variant](unsafe.Pointer(&ptr), builtin.Callable.call_deferred, gdunsafe.ShapeVariant|gdunsafe.ShapeCallable<<4, nil)))
+	return pointers.New[Variant](callBuiltinMethod[gdunsafe.Variant](unsafe.Pointer(&ptr), builtin.Callable.call_deferred, gdunsafe.ShapeVariant|gdunsafe.ShapeCallable<<4, nil))
 }
 func (c Callable) Bind(args ...Variant) Callable {
 	var ptr = pointers.Get(c)
@@ -529,7 +529,7 @@ func ObjectGet(o gdreference.Object, name StringName) Variant {
 	})))
 	runtime.KeepAlive(o.Anchor())
 	runtime.KeepAlive(name)
-	return pointers.New[Variant]([3]uint64(ret))
+	return pointers.New[Variant](ret)
 }
 func ObjectSet(o gdreference.Object, name StringName, value Variant) {
 	gdreference.GetObject(o).CallShaped[struct{}](object_methods.set, gdunsafe.Shape(0|gdunsafe.ShapeStringName<<4|gdunsafe.ShapeVariant<<8), unsafe.Pointer(&struct {
@@ -555,7 +555,7 @@ func ObjectGetMeta(o gdreference.Object, name StringName) Variant {
 	})))
 	runtime.KeepAlive(o.Anchor())
 	runtime.KeepAlive(name)
-	return pointers.New[Variant]([3]uint64(ret))
+	return pointers.New[Variant](ret)
 }
 func ObjectSetMeta(o gdreference.Object, name StringName, value Variant) {
 	gdreference.GetObject(o).CallShaped[struct{}](object_methods.set_meta, gdunsafe.Shape(0|gdunsafe.ShapeStringName<<4|gdunsafe.ShapeVariant<<8), unsafe.Pointer(&struct {
@@ -608,10 +608,10 @@ func ObjectCall(o gdreference.Object, method StringName, args ...Variant) (Varia
 			ring.Main.Flush()
 			raw, err = objectCallRaw(o, method, args)
 		})
-		return pointers.New[Variant]([3]uint64(raw)), err
+		return pointers.New[Variant](raw), err
 	}
 	raw, err := objectCallRaw(o, method, args)
-	return pointers.New[Variant]([3]uint64(raw)), err
+	return pointers.New[Variant](raw), err
 }
 
 // objectCallRaw performs the engine crossings of [ObjectCall] on the calling
@@ -651,7 +651,7 @@ func ObjectCanTranslateMessages(o gdreference.Object) bool {
 func ObjectGetScript(o gdreference.Object) Variant {
 	var ret = gdcast.To[gdunsafe.Variant](gdreference.GetObject(o).CallShaped[gdunsafe.Variant](object_methods.get_script, gdunsafe.Shape(gdunsafe.ShapeVariant), nil))
 	runtime.KeepAlive(o.Anchor())
-	return pointers.New[Variant]([3]uint64(ret))
+	return pointers.New[Variant](ret)
 }
 func ObjectNotifyPropertyListChanged(o gdreference.Object) {
 	gdreference.GetObject(o).CallShaped[struct{}](object_methods.notify_property_list_changed, gdunsafe.Shape(0), nil)
@@ -798,7 +798,7 @@ func ObjectGetIndex(o gdreference.Object, i int) Variant {
 		int64(i),
 	})))
 	runtime.KeepAlive(o.Anchor())
-	return pointers.New[Variant]([3]uint64(ret))
+	return pointers.New[Variant](ret)
 }
 
 func (rc RefCounted) Reference() {

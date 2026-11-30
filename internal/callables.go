@@ -56,7 +56,7 @@ func (callable *comparableCallable) Call(args gdunsafe.Variants) (result gdunsaf
 			to_type = rtype.In(i)
 		}
 		var err error
-		vargs[i], err = ConvertToDesiredGoType(pointers.Let[Variant]([3]uint64(args.Index(i))), to_type)
+		vargs[i], err = ConvertToDesiredGoType(pointers.Let[Variant](args.Index(i)), to_type)
 		if err != nil {
 			vtype, _ := VariantTypeOf(rtype.In(i))
 			if _, failure := args.ExpectedArg(i, vtype); failure.Failed() {

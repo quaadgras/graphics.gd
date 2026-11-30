@@ -85,7 +85,7 @@ func wire_on_class_virtual(id uint64, method uint64, hash uint32) uint64 {
 
 //go:wasmexport gd_on_instance_set
 func wire_on_instance_set(instance uint64, property uint64, v0, v1, v2 uint64) uint32 {
-	ok := ids.InstanceSet(uintptr(instance), StringName{raw: word(property)}, Variant{v0, v1, v2})
+	ok := ids.InstanceSet(uintptr(instance), StringName{raw: word(property)}, Variant{raw: [3]uint64{v0, v1, v2}})
 	drain()
 	return wireBool(ok)
 }

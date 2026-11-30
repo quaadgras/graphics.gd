@@ -496,7 +496,8 @@ func (reloadsExtension) InstanceSet(instance uintptr, property gdunsafe.StringNa
 	if g == nil {
 		return false
 	}
-	stack := []uint64{uint64(instance), reloadsNameWord(property), value[0], value[1], value[2]}
+	words := gdcast.To[[3]uint64](value)
+	stack := []uint64{uint64(instance), reloadsNameWord(property), words[0], words[1], words[2]}
 	reloadsCall(g.on_instance_set, stack)
 	return uint32(stack[0]) != 0
 }

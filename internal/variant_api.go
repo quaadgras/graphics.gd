@@ -14,7 +14,7 @@ import (
 
 // Copy returns a copy of the variant that will belong to the provided context.
 func (variant Variant) Copy() Variant {
-	return pointers.New[Variant]([3]uint64(pointers.Get(variant).Copy(false)))
+	return pointers.New[Variant](pointers.Get(variant).Copy(false))
 }
 
 // Type returns the variant's type, similar to [reflect.Kind] but for a variant
@@ -27,7 +27,7 @@ func (variant Variant) Type() VariantPkg.Type {
 // indiciating whether the get operation was valid.
 func (variant Variant) Get(key Variant) (val Variant, ok bool) {
 	raw, ok := pointers.Get(variant).Lookup(pointers.Get(key))
-	return pointers.New[Variant]([3]uint64(raw)), ok
+	return pointers.New[Variant](raw), ok
 }
 
 // Set sets the value specified by the given key variant to the given value
@@ -53,10 +53,10 @@ func (variant Variant) Iterator() Iterator {
 	if !ok {
 		panic("failed to initialize iterator")
 	}
-	halves := gdcast.To[[2][3]uint64](raw)
+	halves := gdcast.To[[2]gdunsafe.Variant](raw)
 	return Iterator{
 		over: pointers.New[Variant](halves[0]),
-		iter: pointers.New[iterator]([3]uint64(halves[1])),
+		iter: pointers.New[iterator](halves[1]),
 	}
 }
 

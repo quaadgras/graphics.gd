@@ -11,10 +11,8 @@ import (
 )
 
 func TestZero(t *testing.T) {
-	var raw [3]uint64
-	raw = gdunsafe.Nil()
-	if raw[0] != 0 || raw[1] != 0 || raw[2] != 0 {
-		t.Fatal("Zero variant should be [0, 0, 0], got", raw)
+	if raw := gdunsafe.Nil(); raw != (gdunsafe.Variant{}) {
+		t.Fatal("the nil variant should be the zero Variant, got", raw)
 	}
 }
 

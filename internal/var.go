@@ -69,7 +69,7 @@ func (s Variant) Free() {
 	if !ok {
 		return
 	}
-	gdunsafe.Variant(ptr).Free()
+	ptr.Free()
 }
 
 // Iterator iterates over a variant's elements. It is gdunsafe's, kept as
@@ -80,23 +80,23 @@ type Iterator struct {
 	iter iterator
 }
 
-type iterator pointers.Type[iterator, [3]uint64]
+type iterator pointers.Type[iterator, gdunsafe.Variant]
 
 func (iter iterator) Free() {
 	if ptr, ok := pointers.End(iter); ok {
-		gdunsafe.Variant(ptr).Free()
+		ptr.Free()
 	}
 }
 
 // unsafeIterator is gdunsafe's iterator, put back together.
 func (iter Iterator) unsafeIterator() gdunsafe.Iterator {
-	return gdcast.To[gdunsafe.Iterator]([2][3]uint64{pointers.Get(iter.over), [3]uint64(pointers.Get(iter.iter))})
+	return gdcast.To[gdunsafe.Iterator]([2]gdunsafe.Variant{pointers.Get(iter.over), pointers.Get(iter.iter)})
 }
 
 func (iter Iterator) Next() bool {
 	raw := iter.unsafeIterator()
 	next := raw.Next()
-	pointers.Set(iter.iter, [3]uint64(gdcast.To[[2][3]uint64](raw)[1]))
+	pointers.Set(iter.iter, gdcast.To[[2]gdunsafe.Variant](raw)[1])
 	return next
 }
 
@@ -105,7 +105,7 @@ func (iter Iterator) Value() Variant {
 	if !ok {
 		panic("failed to get iterator value")
 	}
-	return pointers.New[Variant]([3]uint64(raw))
+	return pointers.New[Variant](raw)
 }
 
 func variantTypeFromName(s string) (variant.Type, reflect.Type) {

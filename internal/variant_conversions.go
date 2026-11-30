@@ -343,9 +343,9 @@ func CutVariant(v any, cut bool) Variant {
 		panic("gd.Variant: unsupported type " + reflect.TypeOf(v).String())
 	}
 	if cut {
-		return pointers.Let[Variant]([3]uint64(ret))
+		return pointers.Let[Variant](ret)
 	} else {
-		return pointers.New[Variant]([3]uint64(ret))
+		return pointers.New[Variant](ret)
 	}
 }
 
@@ -522,13 +522,13 @@ func (variant Variant) ConvenientInterface() any {
 		converted := make(map[any]any, n)
 		for i := 0; i < n; i++ {
 			keyRaw := pointers.Get(keys).Index(i)
-			key := pointers.Raw[Variant]([3]uint64(keyRaw))
+			key := pointers.Raw[Variant](keyRaw)
 			index := key.ConvenientInterface()
 			if index != nil && !reflect.TypeOf(index).Comparable() {
 				index = key.Interface()
 			}
 			valRaw, _ := pointers.Get(dictionary).Lookup(keyRaw)
-			converted[index] = pointers.Raw[Variant]([3]uint64(valRaw)).ConvenientInterface()
+			converted[index] = pointers.Raw[Variant](valRaw).ConvenientInterface()
 			valRaw.Free()
 			keyRaw.Free()
 		}
@@ -539,7 +539,7 @@ func (variant Variant) ConvenientInterface() any {
 		converted := make([]any, n)
 		for i := 0; i < n; i++ {
 			raw := pointers.Get(array).Index(i)
-			converted[i] = pointers.Raw[Variant]([3]uint64(raw)).ConvenientInterface()
+			converted[i] = pointers.Raw[Variant](raw).ConvenientInterface()
 			raw.Free()
 		}
 		return converted

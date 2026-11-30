@@ -173,7 +173,7 @@ func handover(v gd.Variant) gdunsafe.Variant {
 
 func (extension) InstanceSet(instance uintptr, field gdunsafe.StringName, value gdunsafe.Variant) bool {
 	defer gd.Recover()
-	return instanceOf(instance).Set(pointers.Let[gd.StringName](field), pointers.Let[gd.Variant]([3]uint64(value)).Copy())
+	return instanceOf(instance).Set(pointers.Let[gd.StringName](field), pointers.Let[gd.Variant](value).Copy())
 }
 
 func (extension) InstanceGet(instance uintptr, field gdunsafe.StringName) (result gdunsafe.Variant, ok bool) {
@@ -292,7 +292,7 @@ func (extension) DynamicCall(instance uintptr, fn uintptr, args gdunsafe.Variant
 	}
 	var variants = make([]gd.Variant, args.Len())
 	for i := range variants {
-		variants[i] = pointers.Let[gd.Variant]([3]uint64(args.Index(i)))
+		variants[i] = pointers.Let[gd.Variant](args.Index(i))
 	}
 	v, err := methodOf(fn).dynamic(receiver, variants...)
 	gdreference.Barrier()

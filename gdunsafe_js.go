@@ -425,7 +425,7 @@ func gd_variant_nil(result *Variant) {
 //go:wasmimport gd gd_variant_type
 func web_variant_type(v0, v1, v2 uint64) uint32
 
-func gd_variant_type(v Variant) uint32 { return web_variant_type(v[0], v[1], v[2]) }
+func gd_variant_type(v Variant) uint32 { return web_variant_type(v.raw[0], v.raw[1], v.raw[2]) }
 
 //go:wasmimport gd gd_variant_copy
 func web_variant_copy(v0, v1, v2 uint64, deep uint32, result uint32)
@@ -433,7 +433,7 @@ func web_variant_copy(v0, v1, v2 uint64, deep uint32, result uint32)
 func gd_variant_copy(v Variant, deep bool, result *Variant) {
 	m := mark()
 	r := out(unsafe.Pointer(result), sizeVariant)
-	web_variant_copy(v[0], v[1], v[2], webBool(deep), r)
+	web_variant_copy(v.raw[0], v.raw[1], v.raw[2], webBool(deep), r)
 	back(unsafe.Pointer(result), r, sizeVariant)
 	release(m)
 }
@@ -441,7 +441,7 @@ func gd_variant_copy(v Variant, deep bool, result *Variant) {
 //go:wasmimport gd gd_variant_free
 func web_variant_free(v0, v1, v2 uint64)
 
-func gd_variant_free(v Variant) { web_variant_free(v[0], v[1], v[2]) }
+func gd_variant_free(v Variant) { web_variant_free(v.raw[0], v.raw[1], v.raw[2]) }
 
 //go:wasmimport gd gd_variant_from
 func web_variant_from(vtype uint32, value uint32, result uint32)
@@ -461,7 +461,7 @@ func gd_variant_into(vtype uint32, v Variant, result unsafe.Pointer) {
 	m := mark()
 	size := valueSize(vtype)
 	r := out(result, size)
-	web_variant_into(vtype, v[0], v[1], v[2], r)
+	web_variant_into(vtype, v.raw[0], v.raw[1], v.raw[2], r)
 	back(result, r, size)
 	release(m)
 }
@@ -470,29 +470,29 @@ func gd_variant_into(vtype uint32, v Variant, result unsafe.Pointer) {
 func web_variant_data(vtype uint32, v0, v1, v2 uint64) uint32
 
 func gd_variant_data(vtype uint32, v Variant) Pointer {
-	return Pointer(web_variant_data(vtype, v[0], v[1], v[2]))
+	return Pointer(web_variant_data(vtype, v.raw[0], v.raw[1], v.raw[2]))
 }
 
 //go:wasmimport gd gd_variant_object_id
 func web_variant_object_id(v0, v1, v2 uint64) uint64
 
-func gd_variant_object_id(v Variant) uint64 { return web_variant_object_id(v[0], v[1], v[2]) }
+func gd_variant_object_id(v Variant) uint64 { return web_variant_object_id(v.raw[0], v.raw[1], v.raw[2]) }
 
 //go:wasmimport gd gd_variant_bool
 func web_variant_bool(v0, v1, v2 uint64) uint32
 
-func gd_variant_bool(v Variant) bool { return web_variant_bool(v[0], v[1], v[2]) != 0 }
+func gd_variant_bool(v Variant) bool { return web_variant_bool(v.raw[0], v.raw[1], v.raw[2]) != 0 }
 
 //go:wasmimport gd gd_variant_text
 func web_variant_text(v0, v1, v2 uint64) uint32
 
-func gd_variant_text(v Variant) word { return web_variant_text(v[0], v[1], v[2]) }
+func gd_variant_text(v Variant) word { return web_variant_text(v.raw[0], v.raw[1], v.raw[2]) }
 
 //go:wasmimport gd gd_variant_hash
 func web_variant_hash(v0, v1, v2 uint64, recursion_count int64) int64
 
 func gd_variant_hash(v Variant, recursion_count int64) int64 {
-	return web_variant_hash(v[0], v[1], v[2], recursion_count)
+	return web_variant_hash(v.raw[0], v.raw[1], v.raw[2], recursion_count)
 }
 
 //go:wasmimport gd gd_variant_call
@@ -506,7 +506,7 @@ func gd_variant_call(v Variant, method word, args []Variant, result *Variant, er
 	a, n := inVariants(args)
 	r := out(unsafe.Pointer(result), sizeVariant)
 	e := out(unsafe.Pointer(err), sizeError)
-	web_variant_call(v[0], v[1], v[2], method, n, a, r, e)
+	web_variant_call(v.raw[0], v.raw[1], v.raw[2], method, n, a, r, e)
 	back(unsafe.Pointer(result), r, sizeVariant)
 	back(unsafe.Pointer(err), e, sizeError)
 	release(m)
@@ -518,7 +518,7 @@ func web_variant_evaluate(op uint32, a0, a1, a2 uint64, b0, b1, b2 uint64, resul
 func gd_variant_evaluate(op uint32, a Variant, b Variant, result *Variant) bool {
 	m := mark()
 	r := out(unsafe.Pointer(result), sizeVariant)
-	ok := web_variant_evaluate(op, a[0], a[1], a[2], b[0], b[1], b[2], r) != 0
+	ok := web_variant_evaluate(op, a.raw[0], a.raw[1], a.raw[2], b.raw[0], b.raw[1], b.raw[2], r) != 0
 	back(unsafe.Pointer(result), r, sizeVariant)
 	release(m)
 	return ok
@@ -528,14 +528,14 @@ func gd_variant_evaluate(op uint32, a Variant, b Variant, result *Variant) bool 
 func web_variant_has_method(v0, v1, v2 uint64, method uint32) uint32
 
 func gd_variant_has_method(v Variant, method word) bool {
-	return web_variant_has_method(v[0], v[1], v[2], method) != 0
+	return web_variant_has_method(v.raw[0], v.raw[1], v.raw[2], method) != 0
 }
 
 //go:wasmimport gd gd_variant_hash_compare
 func web_variant_hash_compare(a0, a1, a2 uint64, b0, b1, b2 uint64) uint32
 
 func gd_variant_hash_compare(a Variant, b Variant) bool {
-	return web_variant_hash_compare(a[0], a[1], a[2], b[0], b[1], b[2]) != 0
+	return web_variant_hash_compare(a.raw[0], a.raw[1], a.raw[2], b.raw[0], b.raw[1], b.raw[2]) != 0
 }
 
 // variantResult makes a call that writes a variant result and reports
@@ -563,7 +563,7 @@ func variantInPlace(v *Variant, call func(at uint32) uint32) bool {
 func web_variant_get(v0, v1, v2 uint64, k0, k1, k2 uint64, result uint32) uint32
 
 func gd_variant_get(v Variant, key Variant, result *Variant) bool {
-	return variantResult(result, func(r uint32) uint32 { return web_variant_get(v[0], v[1], v[2], key[0], key[1], key[2], r) })
+	return variantResult(result, func(r uint32) uint32 { return web_variant_get(v.raw[0], v.raw[1], v.raw[2], key.raw[0], key.raw[1], key.raw[2], r) })
 }
 
 //go:wasmimport gd gd_variant_set
@@ -571,7 +571,7 @@ func web_variant_set(v uint32, k0, k1, k2 uint64, x0, x1, x2 uint64) uint32
 
 func gd_variant_set(v *Variant, key Variant, value Variant) bool {
 	return variantInPlace(v, func(at uint32) uint32 {
-		return web_variant_set(at, key[0], key[1], key[2], value[0], value[1], value[2])
+		return web_variant_set(at, key.raw[0], key.raw[1], key.raw[2], value.raw[0], value.raw[1], value.raw[2])
 	})
 }
 
@@ -579,14 +579,14 @@ func gd_variant_set(v *Variant, key Variant, value Variant) bool {
 func web_variant_get_named(v0, v1, v2 uint64, name uint32, result uint32) uint32
 
 func gd_variant_get_named(v Variant, name word, result *Variant) bool {
-	return variantResult(result, func(r uint32) uint32 { return web_variant_get_named(v[0], v[1], v[2], name, r) })
+	return variantResult(result, func(r uint32) uint32 { return web_variant_get_named(v.raw[0], v.raw[1], v.raw[2], name, r) })
 }
 
 //go:wasmimport gd gd_variant_set_named
 func web_variant_set_named(v uint32, name uint32, x0, x1, x2 uint64) uint32
 
 func gd_variant_set_named(v *Variant, name word, value Variant) bool {
-	return variantInPlace(v, func(at uint32) uint32 { return web_variant_set_named(at, name, value[0], value[1], value[2]) })
+	return variantInPlace(v, func(at uint32) uint32 { return web_variant_set_named(at, name, value.raw[0], value.raw[1], value.raw[2]) })
 }
 
 //go:wasmimport gd gd_variant_get_keyed
@@ -594,7 +594,7 @@ func web_variant_get_keyed(v0, v1, v2 uint64, k0, k1, k2 uint64, result uint32) 
 
 func gd_variant_get_keyed(v Variant, key Variant, result *Variant) bool {
 	return variantResult(result, func(r uint32) uint32 {
-		return web_variant_get_keyed(v[0], v[1], v[2], key[0], key[1], key[2], r)
+		return web_variant_get_keyed(v.raw[0], v.raw[1], v.raw[2], key.raw[0], key.raw[1], key.raw[2], r)
 	})
 }
 
@@ -603,7 +603,7 @@ func web_variant_set_keyed(v uint32, k0, k1, k2 uint64, x0, x1, x2 uint64) uint3
 
 func gd_variant_set_keyed(v *Variant, key Variant, value Variant) bool {
 	return variantInPlace(v, func(at uint32) uint32 {
-		return web_variant_set_keyed(at, key[0], key[1], key[2], value[0], value[1], value[2])
+		return web_variant_set_keyed(at, key.raw[0], key.raw[1], key.raw[2], value.raw[0], value.raw[1], value.raw[2])
 	})
 }
 
@@ -613,7 +613,7 @@ func web_variant_has_key(v0, v1, v2 uint64, k0, k1, k2 uint64, valid uint32) uin
 func gd_variant_has_key(v Variant, key Variant, valid *bool) bool {
 	m := mark()
 	at := out(unsafe.Pointer(valid), 1)
-	ok := web_variant_has_key(v[0], v[1], v[2], key[0], key[1], key[2], at) != 0
+	ok := web_variant_has_key(v.raw[0], v.raw[1], v.raw[2], key.raw[0], key.raw[1], key.raw[2], at) != 0
 	back(unsafe.Pointer(valid), at, 1)
 	release(m)
 	return ok
@@ -626,7 +626,7 @@ func gd_variant_get_indexed(v Variant, index int64, result *Variant, out_of_boun
 	m := mark()
 	r := out(unsafe.Pointer(result), sizeVariant)
 	o := out(unsafe.Pointer(out_of_bounds), 1)
-	ok := web_variant_get_indexed(v[0], v[1], v[2], index, r, o) != 0
+	ok := web_variant_get_indexed(v.raw[0], v.raw[1], v.raw[2], index, r, o) != 0
 	back(unsafe.Pointer(result), r, sizeVariant)
 	back(unsafe.Pointer(out_of_bounds), o, 1)
 	release(m)
@@ -640,7 +640,7 @@ func gd_variant_set_indexed(v *Variant, index int64, value Variant, out_of_bound
 	m := mark()
 	at := in(unsafe.Pointer(v), sizeVariant)
 	o := out(unsafe.Pointer(out_of_bounds), 1)
-	ok := web_variant_set_indexed(at, index, value[0], value[1], value[2], o) != 0
+	ok := web_variant_set_indexed(at, index, value.raw[0], value.raw[1], value.raw[2], o) != 0
 	back(unsafe.Pointer(v), at, sizeVariant)
 	back(unsafe.Pointer(out_of_bounds), o, 1)
 	release(m)
@@ -651,14 +651,14 @@ func gd_variant_set_indexed(v *Variant, index int64, value Variant, out_of_bound
 func web_variant_iter_init(v0, v1, v2 uint64, iter uint32) uint32
 
 func gd_variant_iter_init(v Variant, iter *Variant) bool {
-	return variantInPlace(iter, func(at uint32) uint32 { return web_variant_iter_init(v[0], v[1], v[2], at) })
+	return variantInPlace(iter, func(at uint32) uint32 { return web_variant_iter_init(v.raw[0], v.raw[1], v.raw[2], at) })
 }
 
 //go:wasmimport gd gd_variant_iter_next
 func web_variant_iter_next(v0, v1, v2 uint64, iter uint32) uint32
 
 func gd_variant_iter_next(v Variant, iter *Variant) bool {
-	return variantInPlace(iter, func(at uint32) uint32 { return web_variant_iter_next(v[0], v[1], v[2], at) })
+	return variantInPlace(iter, func(at uint32) uint32 { return web_variant_iter_next(v.raw[0], v.raw[1], v.raw[2], at) })
 }
 
 //go:wasmimport gd gd_variant_iter_get
@@ -666,7 +666,7 @@ func web_variant_iter_get(v0, v1, v2 uint64, i0, i1, i2 uint64, result uint32) u
 
 func gd_variant_iter_get(v Variant, iter Variant, result *Variant) bool {
 	return variantResult(result, func(r uint32) uint32 {
-		return web_variant_iter_get(v[0], v[1], v[2], iter[0], iter[1], iter[2], r)
+		return web_variant_iter_get(v.raw[0], v.raw[1], v.raw[2], iter.raw[0], iter.raw[1], iter.raw[2], r)
 	})
 }
 
@@ -943,7 +943,7 @@ func gd_array_get(array word, index int64, result *Variant) {
 func web_array_set(array uint32, index int64, v0, v1, v2 uint64)
 
 func gd_array_set(array word, index int64, value Variant) {
-	web_array_set(array, index, value[0], value[1], value[2])
+	web_array_set(array, index, value.raw[0], value.raw[1], value.raw[2])
 }
 
 //go:wasmimport gd gd_array_ref
@@ -961,29 +961,29 @@ func gd_array_ref(array *word, from word) {
 func web_array_set_typed(array uint32, vtype uint32, class_name uint32, s0, s1, s2 uint64)
 
 func gd_array_set_typed(array word, vtype uint32, class_name word, script Variant) {
-	web_array_set_typed(array, vtype, class_name, script[0], script[1], script[2])
+	web_array_set_typed(array, vtype, class_name, script.raw[0], script.raw[1], script.raw[2])
 }
 
 //go:wasmimport gd gd_dictionary_get
 func web_dictionary_get(dictionary uint32, k0, k1, k2 uint64, result uint32) uint32
 
 func gd_dictionary_get(dictionary word, key Variant, result *Variant) bool {
-	return variantResult(result, func(r uint32) uint32 { return web_dictionary_get(dictionary, key[0], key[1], key[2], r) })
+	return variantResult(result, func(r uint32) uint32 { return web_dictionary_get(dictionary, key.raw[0], key.raw[1], key.raw[2], r) })
 }
 
 //go:wasmimport gd gd_dictionary_set
 func web_dictionary_set(dictionary uint32, k0, k1, k2 uint64, v0, v1, v2 uint64)
 
 func gd_dictionary_set(dictionary word, key Variant, value Variant) {
-	web_dictionary_set(dictionary, key[0], key[1], key[2], value[0], value[1], value[2])
+	web_dictionary_set(dictionary, key.raw[0], key.raw[1], key.raw[2], value.raw[0], value.raw[1], value.raw[2])
 }
 
 //go:wasmimport gd gd_dictionary_set_typed
 func web_dictionary_set_typed(dictionary uint32, key_type uint32, key_class uint32, k0, k1, k2 uint64, value_type uint32, value_class uint32, v0, v1, v2 uint64)
 
 func gd_dictionary_set_typed(dictionary word, key_type uint32, key_class word, key_script Variant, value_type uint32, value_class word, value_script Variant) {
-	web_dictionary_set_typed(dictionary, key_type, key_class, key_script[0], key_script[1], key_script[2],
-		value_type, value_class, value_script[0], value_script[1], value_script[2])
+	web_dictionary_set_typed(dictionary, key_type, key_class, key_script.raw[0], key_script.raw[1], key_script.raw[2],
+		value_type, value_class, value_script.raw[0], value_script.raw[1], value_script.raw[2])
 }
 
 //go:wasmimport gd gd_packed_array_data
@@ -1386,7 +1386,7 @@ func gd_object_call_script_method(object word, method word, args []Variant, resu
 func web_script_property_add(add uint32, userdata uint32, name uint32, v0, v1, v2 uint64)
 
 func gd_script_property_add(add word, userdata Pointer, name word, value Variant) {
-	web_script_property_add(add, uint32(userdata), name, value[0], value[1], value[2])
+	web_script_property_add(add, uint32(userdata), name, value.raw[0], value.raw[1], value.raw[2])
 }
 
 // Editor.

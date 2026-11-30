@@ -134,7 +134,7 @@ func web_on_class_virtual(id uint32, method uint32, hash uint32) uint32 {
 //go:wasmexport gd_on_instance_set
 func web_on_instance_set(instance uint32, property uint32, v0, v1, v2 uint64) uint32 {
 	defer leave(threadcheck.EnterFrame())
-	value := Variant{v0, v1, v2}
+	value := Variant{raw: [3]uint64{v0, v1, v2}}
 	if byID(instance) {
 		return webBool(ids.InstanceSet(uintptr(instance), webName(property), value))
 	}
@@ -422,7 +422,7 @@ func web_on_script_get_property_type(instance uint32, property uint32, valid uin
 func web_on_script_set_fallback(instance uint32, property uint32, v0, v1, v2 uint64) uint32 {
 	defer leave(threadcheck.EnterFrame())
 	impl := webScript(instance)
-	return webBool(impl != nil && impl.SetFallback(webName(property), Variant{v0, v1, v2}))
+	return webBool(impl != nil && impl.SetFallback(webName(property), Variant{raw: [3]uint64{v0, v1, v2}}))
 }
 
 //go:wasmexport gd_on_script_get_fallback

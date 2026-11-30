@@ -22,7 +22,7 @@ func IntsCollectAs[T, S ~int | ~int64 | ~int32](seq iter.Seq[S]) []T {
 
 func (a Array) Index(index int64) Variant {
 	// the element comes back as a copy, which the result owns.
-	return pointers.New[Variant]([3]uint64(pointers.Get(a).Index(int(index))))
+	return pointers.New[Variant](pointers.Get(a).Index(int(index)))
 }
 
 func (a Array) SetIndex(index int64, value Variant) {

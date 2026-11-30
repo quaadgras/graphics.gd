@@ -4,7 +4,10 @@ package gdunsafe
 
 // Variant can hold a value of any type in [Any]. It is released with
 // [Variant.Free].
-type Variant [5]uint64
+type Variant struct {
+	_   [0]distinct[Variant]
+	raw [5]uint64
+}
 
 const (
 	bytes8x4  Shape = 10 + iota // four 8-byte values
