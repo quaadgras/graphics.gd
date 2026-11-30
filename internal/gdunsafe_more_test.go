@@ -10,6 +10,7 @@ import (
 	"unsafe"
 
 	gdunsafe "graphics.gd"
+	"graphics.gd/classdb/OS"
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/ring"
 	"graphics.gd/variant"
@@ -516,11 +517,14 @@ func TestUnsafeMore(t *testing.T) {
 		if got := parent.CallShapedAnywhere[int64](count, countShape, unsafe.Pointer(&internal)); got != 1 {
 			t.Fatalf("children, asked at once: %d", got)
 		}
-		if _, err := parent.Call(count, gdunsafe.NewVariant(false), gdunsafe.NewVariant(false)); !err.Failed() {
-			t.Fatal("a call with too many arguments succeeded")
-		}
-		if _, err := parent.Call(count, gdunsafe.NewVariant(Vector2.XY{})); !err.Failed() {
-			t.Fatal("a call with a vector for a boolean succeeded")
+		// A release build of the engine does not check a method's arguments.
+		if OS.IsDebugBuild() {
+			if _, err := parent.Call(count, gdunsafe.NewVariant(false), gdunsafe.NewVariant(false)); !err.Failed() {
+				t.Fatal("a call with too many arguments succeeded")
+			}
+			if _, err := parent.Call(count, gdunsafe.NewVariant(Vector2.XY{})); !err.Failed() {
+				t.Fatal("a call with a vector for a boolean succeeded")
+			}
 		}
 		if parent.HasScriptMethod(intern("anything")) {
 			t.Fatal("an object with no script has a script method")

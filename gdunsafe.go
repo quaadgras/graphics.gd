@@ -1530,8 +1530,9 @@ func (obj Object) ID() ObjectID { return ObjectID(gd_object_id(obj.raw)) }
 // exists.
 func (id ObjectID) Object() Object { return Object{raw: gd_object_from_id(uint64(id))} }
 
-// Call calls a method with variant arguments, which the engine checks and
-// converts.
+// Call calls a method with variant arguments, which the engine converts. Only
+// a debug build of the engine checks them: to a release build, arguments that
+// are missing and have no default are read from memory that is not theirs.
 func (obj Object) Call(method Method, args ...Variant) (result Variant, err Error) {
 	gd_object_call(method.raw, obj.raw, args, &result, &err)
 	return result, err
