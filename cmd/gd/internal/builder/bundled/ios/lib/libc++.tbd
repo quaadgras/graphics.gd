@@ -223,4 +223,13 @@ exports:
     - __ZNKSt13runtime_error4whatEv
     - __ZdlPvm
     - __ZdaPvm
+    - __ZNKSt3__123__match_any_but_newlineIcE6__execERNS_7__stateIcEE
+    - __ZNKSt3__16locale4nameEv
+    - __ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSEc
+    - __ZNSt3__113basic_filebufIcNS_11char_traitsIcEEEC1Ev
+    - __ZNSt3__113basic_istreamIcNS_11char_traitsIcEEE4readEPcl
+    - __ZNSt3__115__get_classnameEPKcb
+    - __ZNSt3__120__get_collation_nameEPKc
+    - __ZNSt3__16__sortIRNS_6__lessIffEEPfEEvT0_S5_T_
+    - __ZNSt3__17collateIcE2idE
 ...
