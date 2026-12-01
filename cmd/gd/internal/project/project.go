@@ -180,26 +180,20 @@ func Setup(build_godot func() error) error {
 	if err := build_godot(); err != nil {
 		return xray.New(err)
 	}
-	// On android (Termux) there is normally no godot binary to query or run as
-	// a subprocess: the Godot Android Editor app opens the project instead and
-	// imports resources itself when it does, so the compatibility version is
-	// the one gd targets. The exception is the headless verbs, where
-	// build_godot has produced the static musl editor and pointed
-	// tooling.Godot at it — then the normal query/import path applies.
-	gdextension_version := tooling.Godot.Version
+	// The compatibility minimum is the engine whose extension API the
+	// bindings are generated for: the version gd targets, in numbers alone
+	// (as every machine's gd writes it, whichever editor it has), not what
+	// an installed editor prints (an Android device's has none to ask).
+	gdextension_version := versionNumbers(tooling.Godot.Version)
+	// On android (Termux) there is normally no godot binary to run as a
+	// subprocess: the Godot Android Editor app opens the project instead and
+	// imports resources itself when it does. The exception is the headless
+	// verbs, where build_godot has produced the static musl editor and
+	// pointed tooling.Godot at it — then the normal import path applies.
 	if runtime.GOOS != "android" || tooling.Godot.Path != "" {
-		var err error
-		gdextension_version, err = tooling.Godot.Output(tooling.Godot.VersionFlags...)
-		if err != nil {
-			return xray.New(err)
-		}
 		if tooling.Godot.Name == "blazium" {
 			gdextension_version = "4.1.0"
 		}
-		// only the numbers: the rest names the build ("stable.official",
-		// "stable.custom_build.7f7882f94"), which differs between the
-		// editors gd runs and would rewrite the file each time it does.
-		gdextension_version = versionNumbers(gdextension_version)
 		if err := Import(); err != nil {
 			return xray.New(err)
 		}
