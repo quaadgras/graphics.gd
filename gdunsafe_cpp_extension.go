@@ -100,13 +100,15 @@ func gd_property_info_hint_string(info word) word {
 }
 
 // propertyText returns the text of the last property of a list, which is the
-// list's.
+// list's: the copies are let go of before they are returned, and what is
+// returned is read first, as a destructor leaves what it destroys empty.
 func propertyText(list word) (name, class, hint word) {
 	properties_text(list, &name, &class, &hint)
+	listName, listClass, listHint := name, class, hint
 	string_name_destroy(unsafe.Pointer(&name))
 	string_name_destroy(unsafe.Pointer(&class))
 	string_destroy(unsafe.Pointer(&hint))
-	return name, class, hint
+	return listName, listClass, listHint
 }
 func gd_property_info_set(info word, vtype uint32, name word, class_name word, hint uint32, hint_string word, usage uint32) {
 	properties_set(info, vtype, &name, &class_name, hint, &hint_string, usage)

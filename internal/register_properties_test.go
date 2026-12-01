@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"graphics.gd/classdb"
+	"graphics.gd/classdb/ClassDB"
 	"graphics.gd/classdb/GDScript"
 	"graphics.gd/classdb/Node"
 	"graphics.gd/classdb/Resource"
@@ -65,6 +66,21 @@ func set_values() -> void:
 	self.test_vector = Vector2(100, 200)
 	self.test_enum = CustomEnum.THREE
 `
+
+// The class itself has the properties, as well as what its instances list.
+func TestClassHasExportedProperties(t *testing.T) {
+	runOnMain(t, func(t testing.TB) {
+		var names = make(map[string]bool)
+		for _, property := range ClassDB.ClassGetPropertyList("TestingExportedProperties", true) {
+			names[property.Name] = true
+		}
+		for _, name := range []string{"test_int", "test_string", "test_float", "test_vector", "test_enum"} {
+			if !names[name] {
+				t.Errorf("class has no property %q, it has %v", name, names)
+			}
+		}
+	})
+}
 
 func TestRegisterExportedProperties(t *testing.T) {
 	runOnMain(t, func(t testing.TB) {
