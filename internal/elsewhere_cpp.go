@@ -27,3 +27,6 @@ func Later(obj gdunsafe.Object, fn func()) {
 // Wait has the main thread run fn, after what was given to [Later], and waits
 // for it.
 func Wait(fn func()) { ring.Threads.Run(fn) }
+
+// LaterStatic is [Later] for a method of a class.
+func LaterStatic(fn func()) { ring.Threads.Defer(fn) }

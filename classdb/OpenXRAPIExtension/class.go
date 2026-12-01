@@ -812,7 +812,7 @@ func (self class) IsRunning() bool { //gd:OpenXRAPIExtension.is_running
 	return ret
 }
 func (self class) SetCustomPlaySpace(space uintptr) { //gd:OpenXRAPIExtension.set_custom_play_space
-	r_args := struct{ space gdunsafe.Pointer }{gdunsafe.Pointer(space)}
+	r_args := struct{ space gdunsafe.Pointer }{gd.PointerOf(space)}
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_custom_play_space, gdunsafe.Shape(0|(gdunsafe.ShapePointer<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }

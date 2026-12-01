@@ -58,12 +58,14 @@ type binding struct {
 	symbol string
 	result string // C++ types
 	params []string
+	static bool
 }
 
 var (
 	functions = make(map[string]function)
 	bindings  = make(map[string]*binding) // by class and method, as Node3D.set_position
 	counted   = make(map[string]bool)     // classes whose objects are reference counted
+	editor    = make(map[string]bool)     // classes that the editor has, and templates do not
 )
 
 func main() {
@@ -84,7 +86,7 @@ func main() {
 	}
 }
 
-// readAPI reads which classes are counted from the engine's API description.
+// readAPI reads which classes are counted, and which are the editor's, from the engine's API description.
 func readAPI() error {
 	data, err := os.ReadFile(*apiFile)
 	if err != nil {
@@ -94,6 +96,7 @@ func readAPI() error {
 		Classes []struct {
 			Name    string `json:"name"`
 			Counted bool   `json:"is_refcounted"`
+			Type    string `json:"api_type"`
 		} `json:"classes"`
 	}
 	if err := json.Unmarshal(data, &api); err != nil {
@@ -101,18 +104,20 @@ func readAPI() error {
 	}
 	for _, class := range api.Classes {
 		counted[class.Name] = class.Counted
+		editor[class.Name] = class.Type == "editor"
 	}
 	return nil
 }
 
 var (
-	funcLine  = regexp.MustCompile(`^func (c_\w+)\((.*)\)( \S+)? \{$`)
-	bindLine  = regexp.MustCompile(`(c__ZN7ClassDB11bind_method\w+)\(c23\.String\("(\w+)"\), &(g_\w+)`)
-	nameLine  = regexp.MustCompile(`c__Z8D_METHOD\w+\(\w+, c23\.String\("(\w+)"`)
-	debugLine = regexp.MustCompile(`(c__ZN7ClassDB11bind_methodI16MethodDefinition\w+)\(&\w+, &(g_\w+)`)
-	pmfLine   = regexp.MustCompile(`(g_\w+)\.__pfn = fd_(c_\w+)$`)
-	adjLine   = regexp.MustCompile(`(g_\w+)\.__adj = c23\.Long\(([^)]*)\)$`)
-	inLine    = regexp.MustCompile(`^func c_(_ZN\w+)13_bind_methodsEv\(`)
+	funcLine   = regexp.MustCompile(`^func (c_\w+)\((.*)\)( \S+)? \{$`)
+	bindLine   = regexp.MustCompile(`(c__ZN7ClassDB11bind_method\w+)\(c23\.String\("(\w+)"\), &(g_\w+)`)
+	nameLine   = regexp.MustCompile(`c__Z8D_METHOD\w+\(\w+, c23\.String\("(\w+)"`)
+	staticLine = regexp.MustCompile(`(c__ZN7ClassDB18bind_static_methodI\w+)\(.*?, (?:c23\.String\("(\w+)"\)|&\w+), fd_(c_\w+)`)
+	debugLine  = regexp.MustCompile(`(c__ZN7ClassDB11bind_methodI16MethodDefinition\w+)\(&\w+, &(g_\w+)`)
+	pmfLine    = regexp.MustCompile(`(g_\w+)\.__pfn = fd_(c_\w+)$`)
+	adjLine    = regexp.MustCompile(`(g_\w+)\.__adj = c23\.Long\(([^)]*)\)$`)
+	inLine     = regexp.MustCompile(`^func c_(_ZN\w+)13_bind_methodsEv\(`)
 )
 
 // readEngine reads the translated engine's files.
@@ -152,6 +157,16 @@ func readEngine() error {
 				if m := nameLine.FindStringSubmatch(line); m != nil {
 					method = m[1]
 				}
+			case class != "" && strings.Contains(line, "bind_static_methodI"):
+				if m := staticLine.FindStringSubmatch(line); m != nil {
+					if m[2] != "" {
+						method = m[2]
+					}
+					if method != "" {
+						found = append(found, bound{class, method, m[1], m[3], source(file)})
+					}
+					method = ""
+				}
 			case class != "" && strings.Contains(line, "bind_methodI"):
 				if m := debugLine.FindStringSubmatch(line); m != nil && method != "" {
 					found = append(found, bound{class, method, m[1], m[2], source(file)})
@@ -184,7 +199,9 @@ func readEngine() error {
 	}
 	var names []string
 	for _, b := range found {
-		names = append(names, strings.TrimPrefix(b.template, "c_"), b.class)
+		// (The name of an enumeration that has none starts with a dot,
+		// which c++filt does not take.)
+		names = append(names, strings.ReplaceAll(strings.TrimPrefix(b.template, "c_"), "_x2e_", "_"), b.class)
 	}
 	plain, err := demangle(names)
 	if err != nil {
@@ -194,16 +211,25 @@ func readEngine() error {
 		if binds[bound{class: b.class, method: b.method, file: b.file}] < translations[b.file] {
 			continue // not in every configuration
 		}
+		static := strings.HasPrefix(b.template, "c__ZN7ClassDB18bind_static_method")
 		symbol, ok := pmfs[b.pmf]
+		if static {
+			symbol, ok = b.pmf, true // the function itself
+		}
 		if !ok || adjusted[b.pmf] || strings.HasPrefix(symbol, "c_w_") {
 			continue
 		}
-		result, params, ok := memberPointer(plain[2*i])
+		of, result, params, ok := pointer(plain[2*i], static)
 		if !ok {
 			continue
 		}
-		class := className(b.class)
-		bindings[class+"."+b.method] = &binding{symbol: symbol, result: result, params: params}
+		// A method is one of the class that its pointer is of, whichever
+		// binds it.
+		class := of[strings.LastIndex(of, ":")+1:]
+		if static {
+			class = className(b.class)
+		}
+		bindings[class+"."+b.method] = &binding{symbol: symbol, result: result, params: params, static: static}
 	}
 	return nil
 }
@@ -260,29 +286,37 @@ func demangle(names []string) ([]string, error) {
 	return plain, nil
 }
 
-// memberPointer returns the result and the parameters of the pointer to a
-// member function that a bind_method was instantiated for.
-func memberPointer(name string) (result string, params []string, ok bool) {
-	_, rest, ok := strings.Cut(name, "bind_method<")
+// pointer returns the class, the result and the parameters of the pointer to a
+// function that a bind_method, or a bind_static_method, was instantiated for.
+func pointer(name string, static bool) (class, result string, params []string, ok bool) {
+	_, rest, ok := strings.Cut(name, "method<")
 	if !ok {
-		return "", nil, false
+		return "", "", nil, false
 	}
 	args := split(rest, '>')
 	if len(args) < 2 {
-		return "", nil, false
+		return "", "", nil, false
 	}
-	pointer := args[1]
-	at := strings.Index(pointer, "::*)(")
+	pointer, star := args[1], "::*)("
+	if static {
+		star = "(*)("
+	}
+	at := strings.Index(pointer, star)
 	if at < 0 {
-		return "", nil, false
+		return "", "", nil, false
 	}
-	open := strings.LastIndex(pointer[:at], " (")
-	if open < 0 {
-		return "", nil, false
+	open := at
+	if !static {
+		if open = strings.LastIndex(pointer[:at], " ("); open < 0 {
+			return "", "", nil, false
+		}
+	}
+	if !static {
+		class = pointer[open+len(" (") : at]
 	}
 	result = strings.TrimSpace(pointer[:open])
-	params = split(pointer[at+len("::*)("):], ')')
-	return result, params, true
+	params = split(pointer[at+len(star):], ')')
+	return class, result, params, true
 }
 
 // split returns the items of a list that ends with end, without it.
@@ -370,85 +404,209 @@ func same(goType, cppType string) bool {
 	return false
 }
 
-// argument returns the type that a parameter is declared as, and the
-// expression that passes a value to it, which is of the type goType.
-func argument(goType, cppType, translated, value string) (decl, expr string, ok bool) {
-	if scalar, is := scalars[translated]; is {
-		switch {
-		case scalar == "bool":
-			return "bool", value, goType == "bool"
-		case strings.HasPrefix(scalar, "float"):
-			return scalar, scalar + "(" + value + ")", goType == "float64"
-		}
-		// An integer, or an enumeration, whose type here is an integer's.
-		if goType == "bool" || goType == "float64" || strings.HasPrefix(goType, "gdunsafe.") || counterparts[goType] != nil {
-			return "", "", false
-		}
-		return scalar, scalar + "(" + value + ")", true
-	}
-	if !strings.HasPrefix(translated, "*") {
-		return "", "", false
-	}
-	of, byReference := strings.CutSuffix(cppType, " const&")
-	switch {
-	case goType == "gdunsafe.Object":
-		switch {
-		case strings.HasPrefix(of, "Ref<") && byReference:
-			return "*gdunsafe.Object", "&" + value, true
-		case strings.HasPrefix(of, "RequiredParam<"):
-			// The engine has the address of what is in it as that of a Ref, if
-			// the class is counted: the memory here is not one.
-			class := strings.TrimSuffix(strings.TrimPrefix(of, "RequiredParam<"), ">")
-			return "*gdunsafe.Object", "&" + value, !counted[class]
-		case strings.HasSuffix(cppType, "*") && !strings.HasSuffix(cppType, "**") && strings.HasPrefix(translated, "*struct_"):
-			return "gdunsafe.Object", value, true
-		}
-	case same(goType, of) && (byReference || plain(goType)):
-		return "*" + goType, "&" + value, true
-	case of == "ObjectID" && goType == "int64":
-		return "*" + goType, "&" + value, true
-	case strings.HasPrefix(of, "BitField<") && !strings.HasPrefix(goType, "gdunsafe.") && counterparts[goType] == nil && goType != "bool" && goType != "float64":
-		return "*" + goType, "&" + value, true
-	}
-	return "", "", false
+// owners are the last part of the names of the functions (package gd's Copy and
+// Free) that copy values of a type and free them.
+var owners = map[string]string{
+	"gdunsafe.String":     "String",
+	"gdunsafe.StringName": "StringName",
+	"gdunsafe.NodePath":   "NodePath",
+	"gdunsafe.Array":      "Array",
+	"gdunsafe.Dictionary": "Dictionary",
+	"gdunsafe.Variant":    "Variant",
+	"gdunsafe.Callable":   "Callable",
+	"gdunsafe.Signal":     "Signal",
+	"gdunsafe.Object":     "Ref",
+
+	"gdunsafe.PackedArray[byte]":            "Bytes",
+	"gdunsafe.PackedArray[int32]":           "Int32s",
+	"gdunsafe.PackedArray[int64]":           "Int64s",
+	"gdunsafe.PackedArray[float32]":         "Float32s",
+	"gdunsafe.PackedArray[float64]":         "Float64s",
+	"gdunsafe.PackedArray[gdunsafe.String]": "Strings",
+	"gdunsafe.PackedArray[Vector2.XY]":      "Vector2s",
+	"gdunsafe.PackedArray[Vector3.XYZ]":     "Vector3s",
+	"gdunsafe.PackedArray[Color.RGBA]":      "Colors",
+	"gdunsafe.PackedArray[Vector4.XYZW]":    "Vector4s",
 }
 
-// result returns how a result is declared: its type if it is returned, and
-// whether it is written through the first parameter. convert converts what is
-// returned to the type here.
-func result(goType, cppType, translated string) (decl string, written bool, convert func(string) string, ok bool) {
+// variantTypes are the types of variants that the engine's types are, for the
+// elements of typed arrays: what is not one is a class.
+var variantTypes = map[string]int{
+	"Variant": 0, "bool": 1, "int": 2, "long": 2, "unsigned int": 2, "unsigned long": 2, "float": 3, "double": 3, "String": 4,
+	"Vector2": 5, "Vector2i": 6, "Rect2": 7, "Rect2i": 8, "Vector3": 9, "Vector3i": 10, "Transform2D": 11,
+	"Vector4": 12, "Vector4i": 13, "Plane": 14, "Quaternion": 15, "AABB": 16, "Basis": 17, "Transform3D": 18,
+	"Projection": 19, "Color": 20, "StringName": 21, "NodePath": 22, "RID": 23, "Object": 24,
+	"Callable": 25, "Signal": 26, "Dictionary": 27, "Array": 28, "Vector<unsigned char>": 29, "Vector<int>": 30,
+	"Vector<long>": 31, "Vector<float>": 32, "Vector<double>": 33, "Vector<String>": 34, "Vector<Vector2>": 35,
+	"Vector<Vector3>": 36, "Vector<Color>": 37, "Vector<Vector4>": 38,
+}
+
+const object = 24
+
+// element returns the arguments that say what a type of elements is.
+func element(cppType string) (string, bool) {
+	if t, ok := variantTypes[cppType]; ok && t != object {
+		return fmt.Sprintf("%d, \"\"", t), true
+	}
+	class := cppType[strings.LastIndex(cppType, ":")+1:]
+	if strings.HasPrefix(cppType, "Array") || strings.HasPrefix(cppType, "Dictionary") || strings.HasPrefix(cppType, "TypedArray<") {
+		return "", false
+	}
+	if _, ok := counted[class]; !ok {
+		return "", false // not a class that is known
+	}
+	return fmt.Sprintf("%d, %q", object, class), true
+}
+
+// passing is how an argument is passed.
+type passing struct {
+	decl string // the type that the parameter is declared as
+	expr string // the argument, if it is not an address
+	in   string // the type of the value that is in memory
+	own  string // the type of that which the method is given, if it is not the value
+	make string // the function that makes that of the value,
+	args string // what it has for arguments besides,
+	free string // and the one that frees it, if any does
+}
+
+// argument returns how a value of the type goType is passed.
+func argument(goType, cppType, translated, value string) (passing, bool) {
+	address := func() (passing, bool) { return passing{decl: "*" + goType, in: goType}, true }
+	owned := func(own, make, args, free string) (passing, bool) {
+		return passing{decl: "*" + own, in: goType, own: own, make: make, args: args, free: free}, true
+	}
+	no := func() (passing, bool) { return passing{}, false }
+	// An integer, or an enumeration, whose type here is an integer's.
+	integer := goType != "bool" && goType != "float64" && !strings.HasPrefix(goType, "gdunsafe.") && counterparts[goType] == nil
+	scalar := func(scalar string) bool {
+		switch {
+		case scalar == "bool":
+			return goType == "bool"
+		case strings.HasPrefix(scalar, "float"):
+			return goType == "float64"
+		}
+		return integer
+	}
+	if s, is := scalars[translated]; is {
+		if !scalar(s) {
+			return no()
+		}
+		if s == "bool" {
+			return passing{decl: s, expr: value}, true
+		}
+		return passing{decl: s, expr: s + "(" + value + ")"}, true
+	}
+	if !strings.HasPrefix(translated, "*") {
+		return no()
+	}
+	of, byReference := strings.CutSuffix(cppType, " const&")
+	if s, found := scalars[translated[1:]]; found {
+		if !byReference || !scalar(s) {
+			return no()
+		}
+		return passing{decl: "*" + s, expr: "new(" + s + "(" + value + "))"}, true
+	}
+	list, typed := strings.CutPrefix(of, "TypedArray<")
+	if !typed {
+		list, typed = strings.CutPrefix(of, "TypedDictionary<")
+	}
+	owner, isOwned := owners[goType]
+	switch {
+	case typed && (goType == "gdunsafe.Array" || goType == "gdunsafe.Dictionary"):
+		// It may be untyped here.
+		types := ""
+		for _, t := range split(list, '>') {
+			e, ok := element(t)
+			if !ok {
+				return no()
+			}
+			types += ", " + e
+		}
+		if goType == "gdunsafe.Dictionary" {
+			return owned(goType, "gd.OwnTypedDictionary", types, "gd.FreeDictionary")
+		}
+		return owned(goType, "gd.OwnTyped", types, "gd.FreeArray")
+	case goType == "gdunsafe.String" && of == "IPAddress":
+		return owned("gd.Address", "gd.OwnAddress", "", "")
+	case goType == "gdunsafe.Array" && of == "Vector<Variant>":
+		return owned("gd.Variants", "gd.OwnVariants", "", "gd.FreeVariants")
+	case goType == "gdunsafe.Object":
+		switch {
+		case strings.HasPrefix(of, "Ref<") && byReference, strings.HasPrefix(of, "RequiredParam<"):
+			return address()
+		case strings.HasPrefix(of, "Ref<"):
+			return owned(goType, "gd.CopyRef", "", "gd.FreeRef")
+		case strings.HasSuffix(cppType, "*") && !strings.HasSuffix(cppType, "**") && strings.HasPrefix(translated, "*struct_"):
+			return passing{decl: "gdunsafe.Object", expr: value}, true
+		}
+	case goType == "gdunsafe.Pointer" && strings.HasPrefix(of, "GDExtensionConstPtr<"):
+		return address()
+	case same(goType, of) && (byReference || plain(goType)):
+		return address()
+	case same(goType, of) && isOwned:
+		return owned(goType, "gd.Copy"+owner, "", "gd.Free"+owner)
+	case of == "ObjectID" && goType == "int64":
+		return address()
+	case strings.HasPrefix(of, "BitField<") && integer:
+		return address()
+	}
+	return no()
+}
+
+// returning is how a result is returned.
+type returning struct {
+	decl    string              // the type that is returned, or written
+	written bool                // it is, through the first parameter
+	convert func(string) string // what is returned to the type here
+	make    string              // or the function that makes that, of what is returned or written
+}
+
+func result(goType, cppType, translated string) (returning, bool) {
 	is := func(v string) string { return v }
+	called := func(fn string) func(string) string { return func(v string) string { return fn + "(" + v + ")" } }
+	no := returning{}
 	if goType == "struct{}" {
-		return "", false, is, cppType == "void" && translated == ""
+		return returning{"", false, is, ""}, cppType == "void" && translated == ""
 	}
 	if scalar, found := scalars[translated]; found {
 		switch {
 		case scalar == "bool":
-			return "bool", false, is, goType == "bool"
+			return returning{"bool", false, is, ""}, goType == "bool"
 		case strings.HasPrefix(scalar, "float"):
-			return scalar, false, func(v string) string { return "float64(" + v + ")" }, goType == "float64"
+			return returning{scalar, false, called("float64"), ""}, goType == "float64"
 		}
-		return scalar, false, func(v string) string { return "int64(" + v + ")" }, goType == "int64"
+		return returning{scalar, false, called("int64"), ""}, goType == "int64"
 	}
 	of, byReference := strings.CutSuffix(cppType, " const&")
-	switch {
-	case strings.HasPrefix(goType, "gdunsafe.PackedArray["):
-		// what makes one may write it through Vector's write, which takes
-		// its own address for that of the Vector it is in: that is refused
-		// of memory that is a type of Go's.
-		return "", false, nil, false
-	case translated == "" && same(goType, cppType):
-		return goType, true, is, true
-	case translated == "" && goType == "gdunsafe.Object" && strings.HasPrefix(cppType, "Ref<"):
-		return goType, true, is, true
-	case translated == "" && goType == "int64" && (strings.HasPrefix(cppType, "BitField<") || cppType == "ObjectID"):
-		return goType, true, is, true
-	case byReference && same(goType, of) && plain(goType) && strings.HasPrefix(translated, "*struct_"):
-		return "*" + goType, false, func(v string) string { return "*" + v }, true
-	case goType == "gdunsafe.Object" && strings.HasSuffix(cppType, "*") && strings.HasPrefix(translated, "*struct_"):
-		return goType, false, is, true
+	owner, isOwned := owners[goType]
+	if translated == "" {
+		switch {
+		case same(goType, cppType):
+			return returning{goType, true, is, ""}, true
+		case goType == "gdunsafe.Object" && (strings.HasPrefix(of, "Ref<") || strings.HasPrefix(of, "RequiredResult<")):
+			// What is in a counted RequiredResult is a Ref, and else a pointer.
+			return returning{goType, true, is, ""}, true
+		case goType == "gdunsafe.String" && cppType == "IPAddress":
+			return returning{"gd.Address", true, nil, "gd.MakeAddress"}, true
+		case goType == "gdunsafe.Array" && cppType == "Vector<Variant>":
+			return returning{"gd.Variants", true, nil, "gd.MakeVariants"}, true
+		case goType == "int64" && (strings.HasPrefix(cppType, "BitField<") || cppType == "ObjectID"):
+			return returning{goType, true, is, ""}, true
+		}
+		return no, false
 	}
-	return "", false, nil, false
+	if !strings.HasPrefix(translated, "*struct_") {
+		return no, false
+	}
+	switch {
+	case byReference && same(goType, of) && plain(goType):
+		return returning{"*" + goType, false, func(v string) string { return "*" + v }, ""}, true
+	case byReference && isOwned && (same(goType, of) || goType == "gdunsafe.Object" && strings.HasPrefix(of, "Ref<")):
+		return returning{"*" + goType, false, nil, "gd.Copy" + owner}, true
+	case goType == "gdunsafe.Object" && strings.HasSuffix(cppType, "*"):
+		return returning{goType, false, is, ""}, true
+	}
+	return no, false
 }
 
 var reasons = make(map[string]int)
@@ -481,7 +639,14 @@ func writeClasses() error {
 		if err := os.MkdirAll(dir, 0o777); err != nil {
 			return err
 		}
-		for name, content := range map[string][]byte{"class.go": out, "cpplinks.s": []byte("// Declares nothing: class.go has functions that are linked to.\n")} {
+		contents := map[string][]byte{"class.go": out, "cpplinks.s": []byte("// Declares nothing: class.go has functions that are linked to.\n")}
+		if editor[filepath.Base(dir)] {
+			// There is nothing to link to in a template.
+			const template = "template_release"
+			contents["class.go"] = append([]byte("//go:build !"+template+"\n\n"), out...)
+			contents["class_template.go"] = append([]byte("//go:build "+template+"\n\n"), src...)
+		}
+		for name, content := range contents {
 			path, err := filepath.Abs(filepath.Join(dir, name))
 			if err != nil {
 				return err
@@ -508,7 +673,7 @@ func writeClasses() error {
 			list = append(list, fmt.Sprintf("%6d %s", n, reason))
 		}
 		sort.Sort(sort.Reverse(sort.StringSlice(list)))
-		log.Print(strings.Join(list[:min(len(list), 60)], "\n"))
+		log.Print(strings.Join(list, "\n"))
 	}
 	return nil
 }
@@ -567,10 +732,19 @@ func rewrite(name string, src []byte) (out []byte, direct, total int, err error)
 			continue
 		}
 		total++
-		key := m[1] + "." + m[2]
+		// (Names that mean something to Go have a _ after them, and a
+		// class may have another name here.)
+		class := m[1]
+		if class == "Startup" {
+			class = "GodotInstance"
+		}
+		key := class + "." + m[2]
+		if bindings[key] == nil {
+			key = class + "." + strings.TrimSuffix(m[2], "_")
+		}
 		bound := bindings[key]
 		if bound == nil {
-			reasons["not bound, or not by a pointer to a function with a name"]++
+			reasons["not bound, or not by a pointer to a function with a name: "+key]++
 			continue
 		}
 		engine, ok := functions[bound.symbol]
@@ -589,54 +763,64 @@ func rewrite(name string, src []byte) (out []byte, direct, total int, err error)
 			}
 		}
 		_, goResult, _ := shaped(calls[0], text)
-		decl, written, convert, ok := result(goResult, bound.result, engine.result)
+		returned, ok := result(goResult, bound.result, engine.result)
 		if !ok {
 			reasons["result "+goResult+" of "+bound.result+" "+engine.result]++
 			continue
 		}
 		params := engine.params
-		var declaration, passed []string
-		if written {
+		var declaration []string
+		var passed []passing
+		if returned.written {
 			if len(params) == 0 {
 				continue
 			}
 			params = params[1:]
-			declaration = append(declaration, "*"+decl)
+			declaration = append(declaration, "*"+returned.decl)
 		}
-		if len(params) != 1+len(fields) || len(bound.params) != len(fields) {
+		if !bound.static {
+			if len(params) == 0 {
+				continue
+			}
+			params = params[1:]
+			declaration = append(declaration, "gdunsafe.Object")
+		}
+		if len(params) != len(fields) || len(bound.params) != len(fields) {
 			reasons["another number of parameters"]++
 			continue
 		}
-		declaration = append(declaration, "gdunsafe.Object")
 		for i, field := range fields {
-			var d, e string
-			d, e, ok = argument(types[i], bound.params[i], params[1+i], "r_args."+field)
+			var p passing
+			p, ok = argument(types[i], bound.params[i], params[i], "r_args."+field)
 			if !ok {
-				reasons["argument "+types[i]+" for "+bound.params[i]+" "+params[1+i]]++
+				reasons["argument "+types[i]+" for "+bound.params[i]+" "+params[i]]++
 				break
 			}
-			declaration, passed = append(declaration, d), append(passed, e)
+			declaration, passed = append(declaration, p.decl), append(passed, p)
 		}
 		if !ok {
 			continue
 		}
 		direct++
-		link := "cpp_" + m[2]
-		if !declared[link] {
-			declared[link] = true
-			returns := decl
-			if written {
+		to := direction{
+			link: "cpp_" + m[2], static: bound.static, result: goResult, fields: fields, args: passed,
+			returned: returned, kept: kept,
+		}
+		if !declared[to.link] {
+			declared[to.link] = true
+			returns := returned.decl
+			if returned.written {
 				returns = ""
 			}
-			fmt.Fprintf(&decls, "\n//go:linkname %s github.com/splizard/godot.%s\nfunc %s(%s) %s\n", link, bound.symbol, link, strings.Join(declaration, ", "), returns)
+			fmt.Fprintf(&decls, "\n//go:linkname %s github.com/splizard/godot.%s\nfunc %s(%s) %s\n", to.link, bound.symbol, to.link, strings.Join(declaration, ", "), returns)
+			if frame := to.frame(); frame != "" {
+				fmt.Fprintf(&decls, "\nvar %s gd.Frames[struct{ %s }]\n", to.frames(), frame)
+			}
 		}
 		for _, call := range calls {
-			self, _, _ := shaped(call, text)
-			edits = append(edits, edit{offset(call.Pos()), offset(call.End()), direction{
-				link: link, self: self, result: goResult, args: passed,
-				written: written, convert: convert,
-				anywhere: anywhere(call), kept: kept,
-			}.expression()})
+			to.self, _, _ = shaped(call, text)
+			to.anywhere = anywhere(call)
+			edits = append(edits, edit{offset(call.Pos()), offset(call.End()), to.expression()})
 		}
 		if len(fields) == 0 {
 			edits = append(edits, edit{offset(args.Pos()), offset(args.End()), ""})
@@ -659,50 +843,153 @@ func rewrite(name string, src []byte) (out []byte, direct, total int, err error)
 type direction struct {
 	link     string
 	self     string   // the object
+	static   bool     // there is none
 	result   string   // the type of the result
-	args     []string // what is passed, of r_args
-	written  bool     // the result is, where the first argument points
-	convert  func(string) string
+	fields   []string // the names of the arguments
+	args     []passing
+	returned returning
 	anywhere bool     // it is called on the caller's thread, whichever that is
 	kept     []string // what has to be alive until it has been called
 }
+
+// pointers reports whether values of a type have pointers: it is the engine's,
+// or Address, which is made of one.
+func pointers(goType string) bool {
+	return strings.HasPrefix(goType, "gdunsafe.") || strings.HasPrefix(goType, "gd.")
+}
+
+// frame returns the fields of the memory that the method is called with, if any
+// of it has pointers (see package gd's Frames).
+func (d direction) frame() string {
+	var fields []string
+	need := d.returned.make != "" || d.returned.written && pointers(d.returned.decl)
+	for i, arg := range d.args {
+		if arg.in == "" {
+			continue
+		}
+		need = need || pointers(arg.in)
+		fields = append(fields, fmt.Sprintf("a%d %s", i, arg.in))
+		if arg.own != "" {
+			fields = append(fields, fmt.Sprintf("o%d %s", i, arg.own))
+		}
+	}
+	if d.returned.written {
+		fields = append(fields, "written "+d.returned.decl)
+	}
+	if d.returned.make != "" {
+		fields = append(fields, "made "+d.result)
+	}
+	if !need {
+		return ""
+	}
+	return strings.Join(fields, "; ")
+}
+
+// frames returns the name of the variable that has the method's frames.
+func (d direction) frames() string { return strings.Replace(d.link, "cpp_", "cppframes_", 1) }
+
+// call returns statements that call the method, with the arguments that are the
+// fields of args, and assign what it returns to result.
+func (d direction) call(object, args, result string) string {
+	var list, before, after []string
+	framed := d.frame() != ""
+	if framed {
+		before = append(before, "r_frame := "+d.frames()+".Take()")
+	}
+	into := "r_into"
+	switch {
+	case d.returned.written && framed:
+		into = "r_frame.written"
+		list = append(list, "&"+into)
+	case d.returned.written:
+		list = append(list, "&"+into)
+		before = append(before, "var r_into "+d.returned.decl)
+	}
+	if !d.static {
+		list = append(list, object)
+	}
+	for i, arg := range d.args {
+		value := args + "." + d.fields[i]
+		switch {
+		case arg.in == "":
+			list = append(list, strings.ReplaceAll(arg.expr, "r_args.", args+"."))
+			continue
+		case !framed:
+			list = append(list, "&"+value)
+			continue
+		}
+		in, own := fmt.Sprintf("r_frame.a%d", i), fmt.Sprintf("r_frame.o%d", i)
+		before = append(before, in+" = "+value)
+		if arg.own == "" {
+			list = append(list, "&"+in)
+			continue
+		}
+		before = append(before, arg.make+"(&"+own+", &"+in+arg.args+")")
+		list = append(list, "&"+own)
+		if arg.free != "" {
+			after = append(after, arg.free+"(&"+own+")")
+		}
+	}
+	call := d.link + "(" + strings.Join(list, ", ") + ")"
+	switch {
+	case d.returned.make != "":
+		if d.returned.written {
+			after = append([]string{d.returned.make + "(&r_frame.made, &r_frame.written)"}, after...)
+		} else {
+			call = d.returned.make + "(&r_frame.made, " + call + ")"
+		}
+		after = append(after, result+" = r_frame.made")
+	case d.returned.written:
+		after = append([]string{result + " = " + d.returned.convert(into)}, after...)
+	case d.result != "struct{}":
+		call = result + " = " + d.returned.convert(call)
+	}
+	if framed {
+		after = append(after, d.frames()+".Put(r_frame)")
+	}
+	return strings.Join(append(append(before, call), after...), "; ")
+}
+
+// simple reports whether a call is an expression.
+func (d direction) simple() bool { return d.frame() == "" && !d.returned.written }
 
 // expression returns the call. One that a goroutine of the program's own makes
 // is the main thread's to make, with arguments and a result that are not on the
 // goroutine's stack.
 func (d direction) expression() string {
-	call := func(result, object string, args []string) string {
-		list := append([]string{object}, args...)
-		if d.written {
-			list = append([]string{result}, list...)
+	here := d.call(d.self, "r_args", "r_made")
+	if d.anywhere {
+		if d.result == "struct{}" {
+			return "{ " + here + " }"
 		}
-		return d.link + "(" + strings.Join(list, ", ") + ")"
+		if d.simple() {
+			return strings.TrimPrefix(here, "r_made = ")
+		}
+		return fmt.Sprintf("func() (r_made %s) { %s; return r_made }()", d.result, here)
 	}
-	names, values := "r_object", d.self
-	var away []string
+	names, values := []string{}, []string{}
+	if !d.static {
+		names, values = append(names, "r_object"), append(values, d.self)
+	}
 	if len(d.args) > 0 {
-		names, values = names+", r_away", values+", r_args"
-		for _, arg := range d.args {
-			away = append(away, strings.ReplaceAll(arg, "r_args.", "r_away."))
-		}
+		names, values = append(names, "r_away"), append(values, "r_args")
 	}
 	keep := strings.Join(d.kept, "; ")
-	switch {
-	case d.result == "struct{}" && d.anywhere:
-		return call("", d.self, d.args)
-	case d.result == "struct{}":
-		return fmt.Sprintf("if gd.Elsewhere() { %s := %s; gd.Later(r_object, func() { %s; %s }) } else { %s }",
-			names, values, call("", "r_object", away), keep, call("", d.self, d.args))
-	case d.anywhere && !d.written:
-		return d.convert(call("", d.self, d.args))
-	case d.anywhere:
-		return fmt.Sprintf("func() (r_made %s) { %s; return r_made }()", d.result, call("&r_made", d.self, d.args))
-	case d.written:
-		return fmt.Sprintf("func() (r_made %s) { if gd.Elsewhere() { %s, r_into := %s, new(%s); gd.Wait(func() { %s; %s }); return *r_into }; %s; return r_made }()",
-			d.result, names, values, d.result, call("r_into", "r_object", away), keep, call("&r_made", d.self, d.args))
+	if d.result == "struct{}" {
+		later := "gd.Later(r_object, "
+		if d.static {
+			later = "gd.LaterStatic("
+		}
+		taken := ""
+		if len(names) > 0 {
+			taken = strings.Join(names, ", ") + " := " + strings.Join(values, ", ") + "; "
+		}
+		return fmt.Sprintf("if gd.Elsewhere() { %s%sfunc() { %s; %s }) } else { %s }",
+			taken, later, d.call("r_object", "r_away", ""), keep, here)
 	}
-	return fmt.Sprintf("func() (r_made %s) { if gd.Elsewhere() { %s, r_into := %s, new(%s); gd.Wait(func() { *r_into = %s; %s }); return *r_into }; return %s }()",
-		d.result, names, values, d.result, d.convert(call("", "r_object", away)), keep, d.convert(call("", d.self, d.args)))
+	names, values = append(names, "r_waited"), append(values, "new("+d.result+")")
+	return fmt.Sprintf("func() (r_made %s) { if gd.Elsewhere() { %s := %s; gd.Wait(func() { %s; %s }); return *r_waited }; %s; return r_made }()",
+		d.result, strings.Join(names, ", "), strings.Join(values, ", "), d.call("r_object", "r_away", "*r_waited"), keep, here)
 }
 
 // anywhere reports whether a call that is shaped is made on the caller's thread.

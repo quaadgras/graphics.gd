@@ -245,7 +245,7 @@ func (name Name) loadFromRawPointerValue(val string, pin bool) string {
 		return fmt.Sprintf("gdmemory.WrapPointer[%s](%s)", elem, val)
 	}
 	if name == "uintptr" {
-		return fmt.Sprintf("uintptr(%s)", val)
+		return fmt.Sprintf("gd.AddressOf(%s)", val)
 	}
 	// The gd.Wrap* helpers pack tracked frame-temporary state on the main
 	// thread and anchored GC-managed state off it, so that goroutine-held
@@ -379,7 +379,7 @@ func (name Name) LoadOntoCallFrame(val string) string {
 		return fmt.Sprintf("\tcallframe.Arg(frame, gdmemory.UnwrapPointer[%s](%s))\n", elem, val)
 	}
 	if name == "uintptr" {
-		return fmt.Sprintf("\tcallframe.Arg(frame, gdunsafe.Pointer(%s))\n", val)
+		return fmt.Sprintf("\tcallframe.Arg(frame, gd.PointerOf(%s))\n", val)
 	}
 	if strings.HasPrefix(string(name), "Array.Contains[") {
 		return fmt.Sprintf("\tcallframe.Arg(frame, pointers.Get(gd.InternalArray(%v)))\n", val)
@@ -555,7 +555,7 @@ func (name Name) CallframeValue(val string) string {
 		return fmt.Sprintf("gdmemory.UnwrapPointer[%s](%s)", elem, val)
 	}
 	if name == "uintptr" {
-		return fmt.Sprintf("gdunsafe.Pointer(%s)", val)
+		return fmt.Sprintf("gd.PointerOf(%s)", val)
 	}
 	if strings.HasPrefix(string(name), "Array.Contains[") {
 		return fmt.Sprintf("pointers.Get(gd.InternalArray(%v))", val)
