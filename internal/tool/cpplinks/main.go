@@ -432,6 +432,11 @@ func result(goType, cppType, translated string) (decl string, written bool, conv
 	}
 	of, byReference := strings.CutSuffix(cppType, " const&")
 	switch {
+	case strings.HasPrefix(goType, "gdunsafe.PackedArray["):
+		// what makes one may write it through Vector's write, which takes
+		// its own address for that of the Vector it is in: that is refused
+		// of memory that is a type of Go's.
+		return "", false, nil, false
 	case translated == "" && same(goType, cppType):
 		return goType, true, is, true
 	case translated == "" && goType == "gdunsafe.Object" && strings.HasPrefix(cppType, "Ref<"):
