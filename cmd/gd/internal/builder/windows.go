@@ -32,8 +32,14 @@ func (Windows) Build(args ...string) error {
 			if err := os.Setenv("CC", zig+" cc -target x86_64-windows-gnu"); err != nil {
 				return xray.New(err)
 			}
+			if err := os.Setenv("CXX", zig+" c++ -target x86_64-windows-gnu"); err != nil { // a package's C++ too
+				return xray.New(err)
+			}
 		case "arm64":
 			if err := os.Setenv("CC", zig+" cc -target aarch64-windows-gnu"); err != nil {
+				return xray.New(err)
+			}
+			if err := os.Setenv("CXX", zig+" c++ -target aarch64-windows-gnu"); err != nil { // a package's C++ too
 				return xray.New(err)
 			}
 		default:

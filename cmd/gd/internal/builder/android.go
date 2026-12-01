@@ -105,7 +105,30 @@ func (android Android) build(testing, bake bool, args ...string) error {
 			return xray.New(err)
 		}
 		// -isystem, as the headers of a platform are not held to -Werror.
-		if err := os.Setenv("CC", zig+" cc -target "+target+" -nostdlib -isystem "+sdk.Include+" -isystem "+sdk.IncludeArch+" -L"+sdk.Lib); err != nil {
+		// -rtlib=compiler-rt: zig's compiler-rt, as the NDK links its
+		// builtins. A package's #cgo LDFLAGS naming a library of the
+		// platform (-lm, -llog) has zig take the link for one against the
+		// system's libc, and leave its compiler-rt out: clang's helpers,
+		// such as the __aarch64_* it calls for atomics on android/arm64
+		// (outline atomics, which zig cannot be told not to use), are then
+		// left for the device's libraries to provide, which they do not,
+		// and the device refuses to load the library.
+		cc := zig + " cc -target " + target + " -nostdlib -rtlib=compiler-rt -isystem " + sdk.Include + " -isystem " + sdk.IncludeArch + " -L" + sdk.Lib
+		if err := os.Setenv("CC", cc); err != nil {
+			return xray.New(err)
+		}
+		// and CXX, for a package's C++ (cgo compiles it with CXX, which is
+		// otherwise the host's, and links with it too). C++ has a standard
+		// library, zig's libc++, which is linked statically and is built
+		// against the platform's libc: so this has no -nostdlib, and finds
+		// libc by ZIG_LIBC, at the API level of the bundled stubs. It is set
+		// for this build alone, as it is no libc for what zig builds next.
+		cxx := zig + " c++ -target " + target + "." + androidAPI + " -rtlib=compiler-rt -L" + sdk.Lib
+		if err := os.Setenv("CXX", cxx); err != nil {
+			return xray.New(err)
+		}
+		defer restoreEnv("ZIG_LIBC")()
+		if err := os.Setenv("ZIG_LIBC", sdk.LibC); err != nil {
 			return xray.New(err)
 		}
 		if err := os.Setenv("GOARCH", GOARCH); err != nil {

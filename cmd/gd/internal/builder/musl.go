@@ -123,9 +123,19 @@ func (musl Musl) Build(args ...string) (err error) {
 		if err := os.Setenv("CC", zig+" cc -target x86_64-linux-musl -static"); err != nil {
 			return xray.New(err)
 		}
+		// and CXX, for a package's C++ (cgo compiles it with CXX, which is
+		// otherwise the host's, whose libstdc++ the musl link does not have).
+		if err := os.Setenv("CXX", zig+" c++ -target x86_64-linux-musl -static"); err != nil {
+			return xray.New(err)
+		}
 	case "arm64":
 		target = "aarch64-linux-musl"
 		if err := os.Setenv("CC", zig+" cc -target aarch64-linux-musl -static"); err != nil {
+			return xray.New(err)
+		}
+		// and CXX, for a package's C++ (cgo compiles it with CXX, which is
+		// otherwise the host's, whose libstdc++ the musl link does not have).
+		if err := os.Setenv("CXX", zig+" c++ -target aarch64-linux-musl -static"); err != nil {
 			return xray.New(err)
 		}
 	default:
@@ -193,17 +203,28 @@ func muslWorkDirectory() (string, error) {
 	return dir, os.MkdirAll(dir, 0o755)
 }
 
-// restoreCC returns a func that restores CC to its value at the time of the
+// restoreCC returns a func that restores CC and CXX to their values at the time of the
 // call. The musl builder points CC at zig targeting musl for its own compile;
 // when it runs as tooling for another target (the on-device android extension
 // build relies on the ambient CC) that must not leak out.
-func restoreCC() func() {
-	cc, ok := os.LookupEnv("CC")
+func restoreCC() func() { return restoreEnv("CC", "CXX") }
+
+// restoreEnv returns a func that restores the named environment variables to
+// their values (or absence) at the time of the call.
+func restoreEnv(names ...string) func() {
+	values := make(map[string]string)
+	for _, name := range names {
+		if value, ok := os.LookupEnv(name); ok {
+			values[name] = value
+		}
+	}
 	return func() {
-		if ok {
-			os.Setenv("CC", cc)
-		} else {
-			os.Unsetenv("CC")
+		for _, name := range names {
+			if value, ok := values[name]; ok {
+				os.Setenv(name, value)
+			} else {
+				os.Unsetenv(name)
+			}
 		}
 	}
 }
