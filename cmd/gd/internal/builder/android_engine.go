@@ -205,7 +205,28 @@ func exportAndroid(mode, presetName string) error {
 	if err := useAndroidEngine(presetName, mode == "--export-debug"); err != nil {
 		return err
 	}
-	return tooling.Godot.Exec("--headless", mode, presetName)
+	if err := tooling.Godot.Exec("--headless", mode, presetName); err != nil {
+		return err
+	}
+	// What the project adds to it (see android_additions.go), before
+	// anyone signs it.
+	presets, err := loadAndroidPresets()
+	if err != nil {
+		return err
+	}
+	for _, p := range presets {
+		if p.name == presetName && p.exportPath != "" {
+			apk := p.exportPath
+			if !filepath.IsAbs(apk) {
+				apk = filepath.Join(project.GraphicsDirectory, apk)
+			}
+			if _, err := os.Stat(apk); err != nil {
+				return nil // none made: the caller says so
+			}
+			return addToAndroidExport(apk)
+		}
+	}
+	return nil
 }
 
 // replaceInZip copies the zip at src to dst, with the named entries read

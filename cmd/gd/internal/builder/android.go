@@ -870,7 +870,7 @@ func (android Android) packageAab(apkPath string) error {
 	}
 	if err := os.Remove(
 		filepath.Join(project.ReleasesDirectory, "android", "decompiled", "res", "values-anydpi-v26", "mipmaps.xml"),
-	); err != nil {
+	); err != nil && !os.IsNotExist(err) { // gone already from an APK reworked (see reworkAPK)
 		return xray.New(err)
 	}
 	public, err := os.ReadFile(
