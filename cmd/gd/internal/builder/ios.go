@@ -322,6 +322,7 @@ func (ios IOS) BuildMain(args ...string) error {
 	// setting, but gd re-assembles the plist here, so enforce the same
 	// mapping directly rather than trust whatever value came through.
 	plist := enforceOrientation(replacer.Replace(string(info)), readOrientation(project.GraphicsDirectory))
+	plist = applyIOSPreset(plist, func(name string) string { return iosOption(name, "") })
 	if err := os.WriteFile(filepath.Join(apple_name+".app", "Info.plist"), []byte(plist), 0o644); err != nil {
 		return xray.New(err)
 	}
