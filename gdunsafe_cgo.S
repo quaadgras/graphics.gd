@@ -1,4 +1,4 @@
-//go:build cgo
+//go:build cgo && !cpp
 
 /*
  * Assembled by the C toolchain in cgo builds. This file plays the role the

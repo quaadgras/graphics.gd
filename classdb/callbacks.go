@@ -254,12 +254,12 @@ func (extension) PointerCall(instance uintptr, fn uintptr, args gdunsafe.Pointer
 }
 
 func (extension) VirtualCall(instance uintptr, fn uintptr, args gdunsafe.PointerTo[gdunsafe.Pointer], result gdunsafe.MutablePointer) {
-	virtualCall(uintptr(instance), gdunsafe.Pointer(fn), gdunsafe.Pointer(result), gdunsafe.Pointer(args))
+	virtualCall(uintptr(instance), fn, gdunsafe.Pointer(result), gdunsafe.Pointer(args))
 }
 
 // virtualCall calls a virtual function: callData is the word the engine
 // was given for it (see virtualWord).
-func virtualCall(instance uintptr, callData, result, args gdunsafe.Pointer) {
+func virtualCall(instance, callData uintptr, result, args gdunsafe.Pointer) {
 	defer gd.Recover()
 	pv := virtualOf(callData)
 	if pv.tick != nil && instance != 0 {

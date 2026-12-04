@@ -31,161 +31,153 @@ func InternalVariant(extract VariantPkg.Any) Variant {
 	if extract.Type() == VariantPkg.TypeNil {
 		return Variant{}
 	}
-	_, state := VariantPkg.Proxy(extract, func() (VariantProxy, complex128) {
-		return VariantProxy{}, 0
-	})
-	return pointers.Load[Variant](state)
+	proxy, state := VariantPkg.Proxy(extract, newVariantProxy)
+	return proxy.load(state)
 }
 
-// VariantProxy is engine-backed proxy state for a variant, the anchor
-// carries the GC lifetime of goroutine-created variants — see anchors.go.
-type VariantProxy struct {
-	anchor *Variant
+func (proxy VariantProxy) Bool(raw complex128) bool {
+	return variantAsValueType[bool](proxy.load(raw))
 }
-
-func (VariantProxy) Bool(raw complex128) bool {
-	return variantAsValueType[bool](pointers.Load[Variant](raw))
+func (proxy VariantProxy) Int(raw complex128) int64 {
+	return variantAsValueType[int64](proxy.load(raw))
 }
-func (VariantProxy) Int(raw complex128) int64 {
-	return variantAsValueType[int64](pointers.Load[Variant](raw))
+func (proxy VariantProxy) Float(raw complex128) float64 {
+	return variantAsValueType[float64](proxy.load(raw))
 }
-func (VariantProxy) Float(raw complex128) float64 {
-	return variantAsValueType[float64](pointers.Load[Variant](raw))
+func (proxy VariantProxy) Vector2(raw complex128) Vector2Type.XY {
+	return variantAsValueType[Vector2Type.XY](proxy.load(raw))
 }
-func (VariantProxy) Vector2(raw complex128) Vector2Type.XY {
-	return variantAsValueType[Vector2Type.XY](pointers.Load[Variant](raw))
+func (proxy VariantProxy) Vector2i(raw complex128) Vector2iType.XY {
+	return variantAsValueType[Vector2iType.XY](proxy.load(raw))
 }
-func (VariantProxy) Vector2i(raw complex128) Vector2iType.XY {
-	return variantAsValueType[Vector2iType.XY](pointers.Load[Variant](raw))
+func (proxy VariantProxy) Rect2(raw complex128) Rect2Type.PositionSize {
+	return variantAsValueType[Rect2Type.PositionSize](proxy.load(raw))
 }
-func (VariantProxy) Rect2(raw complex128) Rect2Type.PositionSize {
-	return variantAsValueType[Rect2Type.PositionSize](pointers.Load[Variant](raw))
+func (proxy VariantProxy) Rect2i(raw complex128) Rect2iType.PositionSize {
+	return variantAsValueType[Rect2iType.PositionSize](proxy.load(raw))
 }
-func (VariantProxy) Rect2i(raw complex128) Rect2iType.PositionSize {
-	return variantAsValueType[Rect2iType.PositionSize](pointers.Load[Variant](raw))
+func (proxy VariantProxy) Vector3(raw complex128) Vector3Type.XYZ {
+	return variantAsValueType[Vector3Type.XYZ](proxy.load(raw))
 }
-func (VariantProxy) Vector3(raw complex128) Vector3Type.XYZ {
-	return variantAsValueType[Vector3Type.XYZ](pointers.Load[Variant](raw))
+func (proxy VariantProxy) Vector3i(raw complex128) Vector3iType.XYZ {
+	return variantAsValueType[Vector3iType.XYZ](proxy.load(raw))
 }
-func (VariantProxy) Vector3i(raw complex128) Vector3iType.XYZ {
-	return variantAsValueType[Vector3iType.XYZ](pointers.Load[Variant](raw))
+func (proxy VariantProxy) Transform2D(raw complex128) Transform2DType.OriginXY {
+	return variantAsValueType[Transform2DType.OriginXY](proxy.load(raw))
 }
-func (VariantProxy) Transform2D(raw complex128) Transform2DType.OriginXY {
-	return variantAsValueType[Transform2DType.OriginXY](pointers.Load[Variant](raw))
+func (proxy VariantProxy) Vector4(raw complex128) Vector4Type.XYZW {
+	return variantAsValueType[Vector4Type.XYZW](proxy.load(raw))
 }
-func (VariantProxy) Vector4(raw complex128) Vector4Type.XYZW {
-	return variantAsValueType[Vector4Type.XYZW](pointers.Load[Variant](raw))
+func (proxy VariantProxy) Vector4i(raw complex128) Vector4iType.XYZW {
+	return variantAsValueType[Vector4iType.XYZW](proxy.load(raw))
 }
-func (VariantProxy) Vector4i(raw complex128) Vector4iType.XYZW {
-	return variantAsValueType[Vector4iType.XYZW](pointers.Load[Variant](raw))
+func (proxy VariantProxy) Plane(raw complex128) PlaneType.NormalD {
+	return variantAsValueType[PlaneType.NormalD](proxy.load(raw))
 }
-func (VariantProxy) Plane(raw complex128) PlaneType.NormalD {
-	return variantAsValueType[PlaneType.NormalD](pointers.Load[Variant](raw))
+func (proxy VariantProxy) Quaternion(raw complex128) QuaternionType.IJKX {
+	return variantAsValueType[QuaternionType.IJKX](proxy.load(raw))
 }
-func (VariantProxy) Quaternion(raw complex128) QuaternionType.IJKX {
-	return variantAsValueType[QuaternionType.IJKX](pointers.Load[Variant](raw))
-}
-func (VariantProxy) AABB(raw complex128) AABBType.PositionSize {
-	return variantAsValueType[AABBType.PositionSize](pointers.Load[Variant](raw))
+func (proxy VariantProxy) AABB(raw complex128) AABBType.PositionSize {
+	return variantAsValueType[AABBType.PositionSize](proxy.load(raw))
 }
 
 // The engine stores a basis by rows, Go by columns (axes).
-func (VariantProxy) Basis(raw complex128) BasisType.XYZ {
-	return BasisType.Transposed(variantAsValueType[BasisType.XYZ](pointers.Load[Variant](raw)))
+func (proxy VariantProxy) Basis(raw complex128) BasisType.XYZ {
+	return BasisType.Transposed(variantAsValueType[BasisType.XYZ](proxy.load(raw)))
 }
-func (VariantProxy) Transform3D(raw complex128) Transform3DType.BasisOrigin {
-	return Transposed(variantAsValueType[Transform3DType.BasisOrigin](pointers.Load[Variant](raw)))
+func (proxy VariantProxy) Transform3D(raw complex128) Transform3DType.BasisOrigin {
+	return Transposed(variantAsValueType[Transform3DType.BasisOrigin](proxy.load(raw)))
 }
-func (VariantProxy) Projection(raw complex128) ProjectionType.XYZW {
-	return variantAsValueType[ProjectionType.XYZW](pointers.Load[Variant](raw))
+func (proxy VariantProxy) Projection(raw complex128) ProjectionType.XYZW {
+	return variantAsValueType[ProjectionType.XYZW](proxy.load(raw))
 }
-func (VariantProxy) Color(raw complex128) ColorType.RGBA {
-	return variantAsValueType[ColorType.RGBA](pointers.Load[Variant](raw))
+func (proxy VariantProxy) Color(raw complex128) ColorType.RGBA {
+	return variantAsValueType[ColorType.RGBA](proxy.load(raw))
 }
-func (VariantProxy) Interface(raw complex128) any {
-	return pointers.Load[Variant](raw).ConvenientInterface()
+func (proxy VariantProxy) Interface(raw complex128) any {
+	return proxy.load(raw).ConvenientInterface()
 }
-func (VariantProxy) RID(raw complex128) RIDType.Any {
-	return variantAsValueType[RIDType.Any](pointers.Load[Variant](raw))
+func (proxy VariantProxy) RID(raw complex128) RIDType.Any {
+	return variantAsValueType[RIDType.Any](proxy.load(raw))
 }
-func (VariantProxy) Bytes(raw complex128) []byte {
-	packed := variantAsPointerType[PackedByteArray](pointers.Load[Variant](raw))
+func (proxy VariantProxy) Bytes(raw complex128) []byte {
+	packed := variantAsPointerType[PackedByteArray](proxy.load(raw))
 	return packed.Bytes()
 }
 
-func (VariantProxy) New(val any) complex128 {
-	return pointers.Pack(NewVariant(val))
+func (proxy VariantProxy) New(val any) complex128 {
+	return proxy.store(NewVariant(val))
 }
-func (VariantProxy) NewBool(val bool) complex128 {
-	return pointers.Pack(pointers.New[Variant](gdunsafe.NewVariant(val)))
+func (proxy VariantProxy) NewBool(val bool) complex128 {
+	return proxy.store(pointers.New[Variant](gdunsafe.NewVariant(val)))
 }
-func (VariantProxy) NewInt(val int64) complex128 {
-	return pointers.Pack(pointers.New[Variant](gdunsafe.NewVariant(val)))
+func (proxy VariantProxy) NewInt(val int64) complex128 {
+	return proxy.store(pointers.New[Variant](gdunsafe.NewVariant(val)))
 }
-func (VariantProxy) NewFloat(val float64) complex128 {
-	return pointers.Pack(pointers.New[Variant](gdunsafe.NewVariant(val)))
+func (proxy VariantProxy) NewFloat(val float64) complex128 {
+	return proxy.store(pointers.New[Variant](gdunsafe.NewVariant(val)))
 }
-func (VariantProxy) NewVector2(val Vector2Type.XY) complex128 {
-	return pointers.Pack(pointers.New[Variant](gdunsafe.NewVariant(val)))
+func (proxy VariantProxy) NewVector2(val Vector2Type.XY) complex128 {
+	return proxy.store(pointers.New[Variant](gdunsafe.NewVariant(val)))
 }
-func (VariantProxy) NewVector2i(val Vector2iType.XY) complex128 {
-	return pointers.Pack(pointers.New[Variant](gdunsafe.NewVariant(val)))
+func (proxy VariantProxy) NewVector2i(val Vector2iType.XY) complex128 {
+	return proxy.store(pointers.New[Variant](gdunsafe.NewVariant(val)))
 }
-func (VariantProxy) NewRect2(val Rect2Type.PositionSize) complex128 {
-	return pointers.Pack(pointers.New[Variant](gdunsafe.NewVariant(val)))
+func (proxy VariantProxy) NewRect2(val Rect2Type.PositionSize) complex128 {
+	return proxy.store(pointers.New[Variant](gdunsafe.NewVariant(val)))
 }
-func (VariantProxy) NewRect2i(val Rect2iType.PositionSize) complex128 {
-	return pointers.Pack(pointers.New[Variant](gdunsafe.NewVariant(val)))
+func (proxy VariantProxy) NewRect2i(val Rect2iType.PositionSize) complex128 {
+	return proxy.store(pointers.New[Variant](gdunsafe.NewVariant(val)))
 }
-func (VariantProxy) NewVector3(val Vector3Type.XYZ) complex128 {
-	return pointers.Pack(pointers.New[Variant](gdunsafe.NewVariant(val)))
+func (proxy VariantProxy) NewVector3(val Vector3Type.XYZ) complex128 {
+	return proxy.store(pointers.New[Variant](gdunsafe.NewVariant(val)))
 }
-func (VariantProxy) NewVector3i(val Vector3iType.XYZ) complex128 {
-	return pointers.Pack(pointers.New[Variant](gdunsafe.NewVariant(val)))
+func (proxy VariantProxy) NewVector3i(val Vector3iType.XYZ) complex128 {
+	return proxy.store(pointers.New[Variant](gdunsafe.NewVariant(val)))
 }
-func (VariantProxy) NewTransform2D(val Transform2DType.OriginXY) complex128 {
-	return pointers.Pack(pointers.New[Variant](gdunsafe.NewVariant(val)))
+func (proxy VariantProxy) NewTransform2D(val Transform2DType.OriginXY) complex128 {
+	return proxy.store(pointers.New[Variant](gdunsafe.NewVariant(val)))
 }
-func (VariantProxy) NewVector4(val Vector4Type.XYZW) complex128 {
-	return pointers.Pack(pointers.New[Variant](gdunsafe.NewVariant(val)))
+func (proxy VariantProxy) NewVector4(val Vector4Type.XYZW) complex128 {
+	return proxy.store(pointers.New[Variant](gdunsafe.NewVariant(val)))
 }
-func (VariantProxy) NewVector4i(val Vector4iType.XYZW) complex128 {
-	return pointers.Pack(pointers.New[Variant](gdunsafe.NewVariant(val)))
+func (proxy VariantProxy) NewVector4i(val Vector4iType.XYZW) complex128 {
+	return proxy.store(pointers.New[Variant](gdunsafe.NewVariant(val)))
 }
-func (VariantProxy) NewPlane(val PlaneType.NormalD) complex128 {
-	return pointers.Pack(pointers.New[Variant](gdunsafe.NewVariant(val)))
+func (proxy VariantProxy) NewPlane(val PlaneType.NormalD) complex128 {
+	return proxy.store(pointers.New[Variant](gdunsafe.NewVariant(val)))
 }
-func (VariantProxy) NewQuaternion(val QuaternionType.IJKX) complex128 {
-	return pointers.Pack(pointers.New[Variant](gdunsafe.NewVariant(val)))
+func (proxy VariantProxy) NewQuaternion(val QuaternionType.IJKX) complex128 {
+	return proxy.store(pointers.New[Variant](gdunsafe.NewVariant(val)))
 }
-func (VariantProxy) NewAABB(val AABBType.PositionSize) complex128 {
-	return pointers.Pack(pointers.New[Variant](gdunsafe.NewVariant(val)))
+func (proxy VariantProxy) NewAABB(val AABBType.PositionSize) complex128 {
+	return proxy.store(pointers.New[Variant](gdunsafe.NewVariant(val)))
 }
-func (VariantProxy) NewBasis(val BasisType.XYZ) complex128 {
+func (proxy VariantProxy) NewBasis(val BasisType.XYZ) complex128 {
 	val = BasisType.Transposed(val) // (rows, as the engine stores it)
-	return pointers.Pack(pointers.New[Variant](gdunsafe.NewVariant(val)))
+	return proxy.store(pointers.New[Variant](gdunsafe.NewVariant(val)))
 }
-func (VariantProxy) NewTransform3D(val Transform3DType.BasisOrigin) complex128 {
+func (proxy VariantProxy) NewTransform3D(val Transform3DType.BasisOrigin) complex128 {
 	val = Transposed(val) // (rows, as the engine stores it)
-	return pointers.Pack(pointers.New[Variant](gdunsafe.NewVariant(val)))
+	return proxy.store(pointers.New[Variant](gdunsafe.NewVariant(val)))
 }
-func (VariantProxy) NewProjection(val ProjectionType.XYZW) complex128 {
-	return pointers.Pack(pointers.New[Variant](gdunsafe.NewVariant(val)))
+func (proxy VariantProxy) NewProjection(val ProjectionType.XYZW) complex128 {
+	return proxy.store(pointers.New[Variant](gdunsafe.NewVariant(val)))
 }
-func (VariantProxy) NewColor(val ColorType.RGBA) complex128 {
-	return pointers.Pack(pointers.New[Variant](gdunsafe.NewVariant(val)))
+func (proxy VariantProxy) NewColor(val ColorType.RGBA) complex128 {
+	return proxy.store(pointers.New[Variant](gdunsafe.NewVariant(val)))
 }
-func (VariantProxy) NewRID(val RIDType.Any) complex128 {
-	return pointers.Pack(pointers.New[Variant](gdunsafe.NewVariant(val)))
+func (proxy VariantProxy) NewRID(val RIDType.Any) complex128 {
+	return proxy.store(pointers.New[Variant](gdunsafe.NewVariant(val)))
 }
 
-func (VariantProxy) NewBytes(val []byte) complex128 {
+func (proxy VariantProxy) NewBytes(val []byte) complex128 {
 	var arr = pointers.Get(NewPackedByteSlice(val))
-	return pointers.Pack(pointers.New[Variant](gdunsafe.NewVariant(arr)))
+	return proxy.store(pointers.New[Variant](gdunsafe.NewVariant(arr)))
 }
 
-func (VariantProxy) Convert(raw complex128, rtype reflect.Type) reflect.Value {
-	rvalue, err := convertVariantToDesiredGoType(pointers.Load[Variant](raw), rtype)
+func (proxy VariantProxy) Convert(raw complex128, rtype reflect.Type) reflect.Value {
+	rvalue, err := convertVariantToDesiredGoType(proxy.load(raw), rtype)
 	if err != nil {
 		panic(err)
 	}
@@ -217,18 +209,18 @@ func (VariantProxy) Hash(complex128, int) uint32 {
 func (VariantProxy) Duplicate(raw complex128) VariantPkg.Any {
 	panic("not implemented")
 }
-func (VariantProxy) Type(raw complex128) VariantPkg.Type {
-	return VariantPkg.Type(pointers.Load[Variant](raw).Type())
+func (proxy VariantProxy) Type(raw complex128) VariantPkg.Type {
+	return VariantPkg.Type(proxy.load(raw).Type())
 }
-func (VariantProxy) String(raw complex128) string {
+func (proxy VariantProxy) String(raw complex128) string {
 	// the text is freed at once, untracked: a tracked temporary here races
 	// the main thread's Cycle when called off it (as in StringName.String).
-	return pointers.Get(pointers.Load[Variant](raw)).String()
+	return pointers.Get(proxy.load(raw)).String()
 }
 
-func (VariantProxy) KeepAlive(val complex128) bool {
-	return !pointers.Bad(pointers.Load[Variant](val))
+func (proxy VariantProxy) KeepAlive(val complex128) bool {
+	return !pointers.Bad(proxy.load(val))
 }
-func (VariantProxy) Free(val complex128) {
-	pointers.Load[Variant](val).Free()
+func (proxy VariantProxy) Free(val complex128) {
+	proxy.load(val).Free()
 }

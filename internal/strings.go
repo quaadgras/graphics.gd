@@ -132,7 +132,7 @@ func (s String) NodePath() NodePath {
 
 func (n NodePath) InternalString() String {
 	var ptr = pointers.Get(n)
-	return pointers.New[String](makeValue[gdunsafe.String](builtin.creation.String[2], gdunsafe.ShapeString|gdunsafe.ShapeNodePath<<4, unsafe.Pointer(&ptr)))
+	return pointers.New[String](makeValue[gdunsafe.String](builtin.creation.String[3], gdunsafe.ShapeString|gdunsafe.ShapeNodePath<<4, unsafe.Pointer(&ptr)))
 }
 
 func (n NodePath) String() string {
@@ -164,8 +164,8 @@ func InternalString(s StringType.Unicode) String {
 		static_strings[str] = name
 		return pointers.Raw[String](name)
 	}
-	_, ptr := StringType.Proxy(s, StringCacheCheck, NewStringProxy)
-	return pointers.Load[String](ptr)
+	proxy, state := StringType.Proxy(s, StringCacheCheck, NewStringProxy)
+	return proxy.load(state)
 }
 
 func StringCacheCheck(_ StringProxy, raw complex128) bool { return true }
@@ -174,55 +174,46 @@ func NewStringProxy() (StringProxy, complex128) {
 	return WrapString(NewString(""))
 }
 
-// StringProxy is engine-backed proxy state for a unicode string. The anchor
-// is nil for main-thread (frame-temporary) strings and carries the GC
-// lifetime of goroutine-created strings — see anchors.go. Methods always
-// operate on the packed state; the anchor only needs to travel with the
-// proxy value.
-type StringProxy struct {
-	anchor *String
-}
-
 func (proxy StringProxy) Len(raw complex128) int {
-	return pointers.Load[String](raw).Len()
+	return proxy.load(raw).Len()
 }
 func (proxy StringProxy) Slice(raw complex128, index int, close int) StringType.Unicode {
-	s := pointers.Load[String](raw)
+	s := proxy.load(raw)
 	s = s.Substr(Int(index), Int(close))
 	return StringType.Via(WrapString(s))
 }
 func (proxy StringProxy) String(raw complex128) string {
-	return pointers.Load[String](raw).String()
+	return proxy.load(raw).String()
 }
 func (proxy StringProxy) Index(raw complex128, n int) byte {
-	return byte(pointers.Get(pointers.Load[String](raw)).Index(n))
+	return byte(pointers.Get(proxy.load(raw)).Index(n))
 }
 func (proxy StringProxy) DecodeRune(raw complex128) (StringType.Rune, int, StringType.Unicode) {
-	s := pointers.Load[String](raw)
+	s := proxy.load(raw)
 	next := s.Substr(0, s.Length())
-	return StringType.Rune(pointers.Get(pointers.Load[String](raw)).Index(0)), 0, StringType.Via(WrapString(next))
+	return StringType.Rune(pointers.Get(proxy.load(raw)).Index(0)), 0, StringType.Via(WrapString(next))
 }
 func (proxy StringProxy) AppendRune(raw complex128, r StringType.Rune) StringType.Unicode {
-	s := pointers.Load[String](raw)
+	s := proxy.load(raw)
 	str := s.Substr(0, s.Length())
 	pointers.Set(str, stringAppendRune(pointers.Get(str), rune(r)))
 	return StringType.Via(WrapString(str))
 }
 func (proxy StringProxy) AppendOther(raw complex128, api StringType.API, raw2 complex128) StringType.Unicode {
-	s := pointers.Load[String](raw)
-	s2 := pointers.Load[String](raw2)
+	s := proxy.load(raw)
+	s2 := otherString(api, raw2)
 	sub := s.Substr(0, s.Length())
 	pointers.Set(sub, stringAppend(pointers.Get(sub), pointers.Get(s2)))
 	return StringType.Via(WrapString(sub))
 }
 func (proxy StringProxy) AppendString(raw complex128, str string) StringType.Unicode {
-	s := pointers.Load[String](raw)
+	s := proxy.load(raw)
 	sub := s.Substr(0, s.Length())
 	pointers.Set(sub, stringAppend(pointers.Get(sub), pointers.Get(NewString(str))))
 	return StringType.Via(WrapString(sub))
 }
 func (proxy StringProxy) CompareOther(raw complex128, other_api StringType.API, raw2 complex128) int {
-	return int(pointers.Load[String](raw).CasecmpTo(pointers.Load[String](raw2)))
+	return int(proxy.load(raw).CasecmpTo(otherString(other_api, raw2)))
 }
 
 func InternalNodePath(s Path.ToNode) NodePath {
@@ -236,8 +227,8 @@ func InternalNodePath(s Path.ToNode) NodePath {
 		free(name)
 		return pointers.Raw[NodePath](path)
 	}
-	_, ptr := StringType.Proxy(s, NodePathCheck, NewNodePathProxy)
-	return pointers.Load[NodePath](ptr)
+	proxy, state := StringType.Proxy(s, NodePathCheck, NewNodePathProxy)
+	return proxy.load(state)
 }
 
 func NodePathCheck(_ NodePathProxy, raw complex128) bool { return true }
@@ -246,57 +237,51 @@ func NewNodePathProxy() (NodePathProxy, complex128) {
 	return WrapNodePath(NewString("").NodePath())
 }
 
-// NodePathProxy is engine-backed proxy state for a node path, the anchor
-// carries the GC lifetime of goroutine-created paths — see anchors.go.
-type NodePathProxy struct {
-	anchor *NodePath
+func (proxy NodePathProxy) Len(raw complex128) int {
+	return proxy.load(raw).InternalString().Len()
 }
-
-func (NodePathProxy) Len(raw complex128) int {
-	return pointers.Load[NodePath](raw).InternalString().Len()
-}
-func (NodePathProxy) Slice(raw complex128, index int, close int) StringType.Unicode {
+func (proxy NodePathProxy) Slice(raw complex128, index int, close int) StringType.Unicode {
 	// The slice of a path is returned as a plain string wrapper (previously
 	// it round-tripped through NodePath but was packed as a StringProxy
 	// anyway, relying on the two engine types sharing a pointer shape —
 	// the typed wrap is required now that the anchor's cleanup runs the
 	// wrapper's own destructor).
-	s := pointers.Load[NodePath](raw)
+	s := proxy.load(raw)
 	return StringType.Via(WrapString(s.InternalString().Substr(Int(index), Int(close))))
 }
-func (NodePathProxy) String(raw complex128) string {
-	return pointers.Load[NodePath](raw).String()
+func (proxy NodePathProxy) String(raw complex128) string {
+	return proxy.load(raw).String()
 }
-func (NodePathProxy) Index(raw complex128, n int) byte {
-	return byte(pointers.Get(pointers.Load[NodePath](raw).InternalString()).Index(n))
+func (proxy NodePathProxy) Index(raw complex128, n int) byte {
+	return byte(pointers.Get(proxy.load(raw).InternalString()).Index(n))
 }
-func (NodePathProxy) DecodeRune(raw complex128) (StringType.Rune, int, StringType.Unicode) {
-	s := pointers.Load[NodePath](raw)
+func (proxy NodePathProxy) DecodeRune(raw complex128) (StringType.Rune, int, StringType.Unicode) {
+	s := proxy.load(raw)
 	str := s.InternalString()
 	next := str.Substr(0, 1)
 	return StringType.Rune(pointers.Get(str).Index(0)), 0, StringType.Via(WrapString(next))
 }
-func (NodePathProxy) AppendRune(raw complex128, r StringType.Rune) StringType.Unicode {
-	s := pointers.Load[NodePath](raw)
+func (proxy NodePathProxy) AppendRune(raw complex128, r StringType.Rune) StringType.Unicode {
+	s := proxy.load(raw)
 	str := s.InternalString()
 	pointers.Set(str, stringAppendRune(pointers.Get(str), rune(r)))
 	return StringType.Via(WrapNodePath(str.NodePath()))
 }
-func (NodePathProxy) AppendOther(raw complex128, api StringType.API, raw2 complex128) StringType.Unicode {
-	s := pointers.Load[NodePath](raw)
-	s2 := pointers.Load[NodePath](raw2)
+func (proxy NodePathProxy) AppendOther(raw complex128, api StringType.API, raw2 complex128) StringType.Unicode {
+	s := proxy.load(raw)
+	s2 := otherNodePath(api, raw2)
 	sub := s.InternalString()
 	pointers.Set(sub, stringAppend(pointers.Get(sub), pointers.Get(s2.InternalString())))
 	return StringType.Via(WrapNodePath(sub.NodePath()))
 }
-func (NodePathProxy) AppendString(raw complex128, str string) StringType.Unicode {
-	s := pointers.Load[NodePath](raw)
+func (proxy NodePathProxy) AppendString(raw complex128, str string) StringType.Unicode {
+	s := proxy.load(raw)
 	sub := s.InternalString()
 	pointers.Set(sub, stringAppend(pointers.Get(sub), pointers.Get(NewString(str))))
 	return StringType.Via(WrapNodePath(sub.NodePath()))
 }
-func (NodePathProxy) CompareOther(raw complex128, other_api StringType.API, raw2 complex128) int {
-	return int(pointers.Load[NodePath](raw).InternalString().CasecmpTo(pointers.Load[NodePath](raw2).InternalString()))
+func (proxy NodePathProxy) CompareOther(raw complex128, other_api StringType.API, raw2 complex128) int {
+	return int(proxy.load(raw).InternalString().CasecmpTo(otherNodePath(other_api, raw2).InternalString()))
 }
 
 func InternalStringName(s StringType.Name) StringName {
@@ -308,8 +293,8 @@ func InternalStringName(s StringType.Name) StringName {
 		static_string_names[str] = name
 		return pointers.Raw[StringName](name)
 	}
-	_, ptr := StringType.Proxy(s, StringNameCheck, NewStringNameProxy)
-	return pointers.Load[StringName](ptr)
+	proxy, state := StringType.Proxy(s, StringNameCheck, NewStringNameProxy)
+	return proxy.load(state)
 }
 
 func StringNameCheck(_ StringNameProxy, raw complex128) bool { return true }
@@ -318,54 +303,48 @@ func NewStringNameProxy() (StringNameProxy, complex128) {
 	return WrapStringName(NewStringName(""))
 }
 
-// StringNameProxy is engine-backed proxy state for a string name, the anchor
-// carries the GC lifetime of goroutine-created names — see anchors.go.
-type StringNameProxy struct {
-	anchor *StringName
+func (proxy StringNameProxy) Len(raw complex128) int {
+	return int(proxy.load(raw).Length())
 }
-
-func (StringNameProxy) Len(raw complex128) int {
-	return int(pointers.Load[StringName](raw).Length())
-}
-func (StringNameProxy) Slice(raw complex128, index int, close int) StringType.Unicode {
-	s := pointers.Load[StringName](raw)
+func (proxy StringNameProxy) Slice(raw complex128, index int, close int) StringType.Unicode {
+	s := proxy.load(raw)
 	return StringType.Via(WrapStringName(s.Substr(Int(index), Int(close)).StringName()))
 }
-func (StringNameProxy) String(raw complex128) string {
-	return pointers.Load[StringName](raw).String()
+func (proxy StringNameProxy) String(raw complex128) string {
+	return proxy.load(raw).String()
 }
-func (StringNameProxy) Index(raw complex128, n int) byte {
-	name := pointers.Load[StringName](raw)
+func (proxy StringNameProxy) Index(raw complex128, n int) byte {
+	name := proxy.load(raw)
 	s := name.Substr(0, name.Length())
 	return byte(pointers.Get(s).Index(n))
 }
-func (StringNameProxy) DecodeRune(raw complex128) (StringType.Rune, int, StringType.Unicode) {
-	s := pointers.Load[StringName](raw)
+func (proxy StringNameProxy) DecodeRune(raw complex128) (StringType.Rune, int, StringType.Unicode) {
+	s := proxy.load(raw)
 	next := s.Substr(0, 1).StringName()
 	return StringType.Rune(pointers.Get(s.Substr(0, s.Length())).Index(0)), 0, StringType.Via(WrapStringName(next))
 }
-func (StringNameProxy) AppendRune(raw complex128, r StringType.Rune) StringType.Unicode {
-	s := pointers.Load[StringName](raw)
+func (proxy StringNameProxy) AppendRune(raw complex128, r StringType.Rune) StringType.Unicode {
+	s := proxy.load(raw)
 	str := s.Substr(0, s.Length())
 	pointers.Set(str, stringAppendRune(pointers.Get(str), rune(r)))
 	return StringType.Via(WrapStringName(str.StringName()))
 }
-func (StringNameProxy) AppendOther(raw complex128, api StringType.API, raw2 complex128) StringType.Unicode {
-	s := pointers.Load[StringName](raw)
-	s2 := pointers.Load[StringName](raw2).String()
+func (proxy StringNameProxy) AppendOther(raw complex128, api StringType.API, raw2 complex128) StringType.Unicode {
+	s := proxy.load(raw)
+	s2 := otherStringName(api, raw2).String()
 	sub := s.Substr(0, s.Length())
 	pointers.Set(sub, stringAppend(pointers.Get(sub), pointers.Get(NewString(s2))))
 	return StringType.Via(WrapStringName(sub.StringName()))
 }
-func (StringNameProxy) AppendString(raw complex128, str string) StringType.Unicode {
-	s := pointers.Load[StringName](raw)
+func (proxy StringNameProxy) AppendString(raw complex128, str string) StringType.Unicode {
+	s := proxy.load(raw)
 	sub := s.Substr(0, s.Length())
 	pointers.Set(sub, stringAppend(pointers.Get(sub), pointers.Get(NewString(str))))
 	return StringType.Via(WrapStringName(sub.StringName()))
 }
-func (StringNameProxy) CompareOther(raw complex128, other_api StringType.API, raw2 complex128) int {
-	other := pointers.Load[StringName](raw2)
-	return int(pointers.Load[StringName](raw).CasecmpTo(other.Substr(0, other.Length())))
+func (proxy StringNameProxy) CompareOther(raw complex128, other_api StringType.API, raw2 complex128) int {
+	other := otherStringName(other_api, raw2)
+	return int(proxy.load(raw).CasecmpTo(other.Substr(0, other.Length())))
 }
 
 // stringAppend returns s with other appended, which replaces s.
@@ -378,4 +357,28 @@ func stringAppend(s, other gdunsafe.String) gdunsafe.String {
 func stringAppendRune(s gdunsafe.String, r rune) gdunsafe.String {
 	s.AppendRune(r)
 	return s
+}
+
+// otherString returns the text of another API's state as an engine string.
+func otherString(api StringType.API, state complex128) String {
+	if proxy, ok := api.(StringProxy); ok {
+		return proxy.load(state)
+	}
+	return NewString(api.String(state))
+}
+
+// otherStringName returns the text of another API's state as an engine name.
+func otherStringName(api StringType.API, state complex128) StringName {
+	if proxy, ok := api.(StringNameProxy); ok {
+		return proxy.load(state)
+	}
+	return NewStringName(api.String(state))
+}
+
+// otherNodePath returns the text of another API's state as an engine path.
+func otherNodePath(api StringType.API, state complex128) NodePath {
+	if proxy, ok := api.(NodePathProxy); ok {
+		return proxy.load(state)
+	}
+	return NewString(api.String(state)).NodePath()
 }

@@ -1,3 +1,5 @@
+//go:build !cpp
+
 // Package gdcast views a value as another type of the same layout, such as
 // one of graphics.gd's handles as the word it holds.
 package gdcast

@@ -1,4 +1,4 @@
-//go:build cgo
+//go:build cgo && !cpp
 
 // Package stubflush provides an empty definition of the C ring-flush symbol
 // so that the ring package's unit tests can link without pulling in the

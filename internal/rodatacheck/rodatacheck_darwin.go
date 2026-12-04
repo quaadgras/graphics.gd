@@ -1,4 +1,4 @@
-//go:build darwin && cgo && !O0
+//go:build darwin && cgo && !O0 && !cpp
 
 package rodatacheck
 

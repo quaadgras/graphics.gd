@@ -1,4 +1,4 @@
-//go:build reloads && cgo && !wasm
+//go:build reloads && cgo && !wasm && !cpp
 
 package gdunsafe
 

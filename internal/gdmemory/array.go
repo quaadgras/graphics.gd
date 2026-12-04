@@ -35,11 +35,11 @@ func (p *enginePointerBackedArray[T]) Index(_ complex128, i int) T {
 	}
 	elemSize := int(unsafe.Sizeof([1]T{}))
 	offset := i * elemSize
-	if i < 0 || int(p.ptr)+offset > p.cap-elemSize {
+	if i < 0 || i >= p.cap {
 		panic("out of bounds")
 	}
 	var value T
-	CopyBufferToGo(p.ptr+gdunsafe.Pointer(offset), unsafe.Slice((*byte)(unsafe.Pointer(&value)), unsafe.Sizeof([1]T{})))
+	CopyBufferToGo(p.ptr.Add(uintptr(offset)), unsafe.Slice((*byte)(unsafe.Pointer(&value)), unsafe.Sizeof([1]T{})))
 	return value
 }
 
@@ -49,10 +49,10 @@ func (p *enginePointerBackedArray[T]) SetIndex(_ complex128, i int, v T) {
 	}
 	elemSize := int(unsafe.Sizeof([1]T{}))
 	offset := i * elemSize
-	if i < 0 || int(p.ptr)+offset > p.cap-elemSize {
+	if i < 0 || i >= p.cap {
 		panic("out of bounds")
 	}
-	copyIntoEngine(int(unsafe.Sizeof([1]T{})), unsafe.Pointer(&v), p.ptr+gdunsafe.Pointer(offset))
+	copyIntoEngine(int(unsafe.Sizeof([1]T{})), unsafe.Pointer(&v), p.ptr.Add(uintptr(offset)))
 }
 
 func (p *enginePointerBackedArray[T]) Len(complex128) int { return p.cap }

@@ -10,7 +10,6 @@ import (
 	"graphics.gd/classdb/Resource"
 	"graphics.gd/classdb/SceneTree"
 	gd "graphics.gd/internal"
-	"graphics.gd/internal/pointers"
 	"graphics.gd/variant"
 	"graphics.gd/variant/AABB"
 	"graphics.gd/variant/Array"
@@ -119,7 +118,7 @@ func (c Converter) Callable() Callable.Function {
 }
 func (c Converter) Signal() Signal.Any {
 	sig := gd.NewSignalOf(c.AsObject(), gd.NewStringName("property_list_changed"))
-	return Signal.Via(gd.SignalProxy{}, pointers.Pack(sig))
+	return Signal.Via(gd.WrapSignal(sig))
 }
 func (c Converter) Dictionary() Dictionary.Any {
 	var dict = Dictionary.New[string, string]()

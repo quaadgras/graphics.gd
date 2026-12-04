@@ -34,8 +34,8 @@ func NewDictionary() Dictionary {
 }
 
 func InternalDictionary[K comparable, V any](dict DictionaryType.Map[K, V]) Dictionary {
-	_, state := DictionaryType.As(dict, NewDictionaryProxy[K, V])
-	return pointers.Load[Dictionary](state)
+	proxy, state := DictionaryType.As(dict, NewDictionaryProxy[K, V])
+	return proxy.load(state)
 }
 
 func DictionaryFromMap[V any](val V) DictionaryType.Any {
@@ -51,8 +51,8 @@ func NewDictionaryProxy[K comparable, V any]() (DictionaryProxy[K, V], complex12
 }
 
 func DictionaryAs[T any](dictionary DictionaryType.Any) T {
-	_, state := DictionaryType.As(dictionary, NewDictionaryProxy[VariantPkg.Any, VariantPkg.Any])
-	dict := pointers.Load[Dictionary](state)
+	proxy, state := DictionaryType.As(dictionary, NewDictionaryProxy[VariantPkg.Any, VariantPkg.Any])
+	dict := proxy.load(state)
 	if pointers.Get(dict) == (gdunsafe.Dictionary{}) {
 		return [1]T{}[0]
 	}
@@ -66,14 +66,8 @@ func DictionaryAs[T any](dictionary DictionaryType.Any) T {
 	return result.Interface().(T)
 }
 
-// DictionaryProxy is engine-backed proxy state for a dictionary, the anchor
-// carries the GC lifetime of goroutine-created dictionaries — see anchors.go.
-type DictionaryProxy[K comparable, V any] struct {
-	anchor *Dictionary
-}
-
-func (DictionaryProxy[K, V]) Index(state complex128, key K) V {
-	dict := pointers.Load[Dictionary](state)
+func (proxy DictionaryProxy[K, V]) Index(state complex128, key K) V {
+	dict := proxy.load(state)
 	val := dict.Index(NewVariant(key))
 	value, err := convertVariantToDesiredGoType(val, reflect.TypeFor[V]())
 	if err != nil {
@@ -81,34 +75,34 @@ func (DictionaryProxy[K, V]) Index(state complex128, key K) V {
 	}
 	return value.Interface().(V)
 }
-func (DictionaryProxy[K, V]) Has(state complex128, key K) bool {
-	return bool(pointers.Load[Dictionary](state).Has(NewVariant(key)))
+func (proxy DictionaryProxy[K, V]) Has(state complex128, key K) bool {
+	return bool(proxy.load(state).Has(NewVariant(key)))
 }
-func (DictionaryProxy[K, V]) Lookup(state complex128, key K) (V, bool) {
+func (proxy DictionaryProxy[K, V]) Lookup(state complex128, key K) (V, bool) {
 	k := NewVariant(key)
-	ok := pointers.Load[Dictionary](state).Has(k)
+	ok := proxy.load(state).Has(k)
 	if !ok {
 		return [1]V{}[0], false
 	}
-	value := pointers.Load[Dictionary](state).Index(k)
+	value := proxy.load(state).Index(k)
 	result, err := convertVariantToDesiredGoType(value, reflect.TypeFor[V]())
 	if err != nil {
 		panic(fmt.Sprintf("could not convert variant to desired go type: %v", err))
 	}
 	return result.Interface().(V), true
 }
-func (DictionaryProxy[K, V]) SetIndex(state complex128, key K, val V) {
-	pointers.Load[Dictionary](state).SetIndex(NewVariant(key), NewVariant(val))
+func (proxy DictionaryProxy[K, V]) SetIndex(state complex128, key K, val V) {
+	proxy.load(state).SetIndex(NewVariant(key), NewVariant(val))
 }
-func (DictionaryProxy[K, V]) Clear(state complex128) {
-	pointers.Load[Dictionary](state).Clear()
+func (proxy DictionaryProxy[K, V]) Clear(state complex128) {
+	proxy.load(state).Clear()
 }
-func (DictionaryProxy[K, V]) Sort(state complex128, less func(K, K) bool) {
-	pointers.Load[Dictionary](state).Sort()
+func (proxy DictionaryProxy[K, V]) Sort(state complex128, less func(K, K) bool) {
+	proxy.load(state).Sort()
 }
-func (DictionaryProxy[K, V]) Iter(state complex128) iter.Seq2[K, V] {
+func (proxy DictionaryProxy[K, V]) Iter(state complex128) iter.Seq2[K, V] {
 	return func(yield func(K, V) bool) {
-		dict := pointers.Load[Dictionary](state)
+		dict := proxy.load(state)
 		keys := dict.Keys()
 		for _, key := range keys.Iter() {
 			value := dict.Index(key)
@@ -126,21 +120,21 @@ func (DictionaryProxy[K, V]) Iter(state complex128) iter.Seq2[K, V] {
 		}
 	}
 }
-func (DictionaryProxy[K, V]) Erase(state complex128, key K) bool {
-	return bool(pointers.Load[Dictionary](state).Erase(NewVariant(key)))
+func (proxy DictionaryProxy[K, V]) Erase(state complex128, key K) bool {
+	return bool(proxy.load(state).Erase(NewVariant(key)))
 }
-func (DictionaryProxy[K, V]) Hash(state complex128) uint32 {
-	return uint32(pointers.Load[Dictionary](state).Hash())
+func (proxy DictionaryProxy[K, V]) Hash(state complex128) uint32 {
+	return uint32(proxy.load(state).Hash())
 }
-func (DictionaryProxy[K, V]) Len(state complex128) int {
-	return int(pointers.Load[Dictionary](state).Size())
+func (proxy DictionaryProxy[K, V]) Len(state complex128) int {
+	return int(proxy.load(state).Size())
 }
-func (DictionaryProxy[K, V]) IsReadOnly(state complex128) bool {
-	return bool(pointers.Load[Dictionary](state).IsReadOnly())
+func (proxy DictionaryProxy[K, V]) IsReadOnly(state complex128) bool {
+	return bool(proxy.load(state).IsReadOnly())
 }
-func (DictionaryProxy[K, V]) MakeReadOnly(state complex128) {
-	pointers.Load[Dictionary](state).MakeReadOnly()
+func (proxy DictionaryProxy[K, V]) MakeReadOnly(state complex128) {
+	proxy.load(state).MakeReadOnly()
 }
 func (proxy DictionaryProxy[K, V]) Any(state complex128) DictionaryType.Any {
-	return DictionaryType.Through(DictionaryProxy[VariantPkg.Any, VariantPkg.Any]{anchor: proxy.anchor}, state)
+	return DictionaryType.Through(DictionaryProxy[VariantPkg.Any, VariantPkg.Any](proxy), state)
 }

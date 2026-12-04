@@ -1,4 +1,4 @@
-//go:build go1.26 && (amd64 || arm64)
+//go:build go1.26 && (amd64 || arm64) && !cpp
 
 // Package threadcheck provides a fast check for whether the current
 // goroutine is running on the main OS thread.

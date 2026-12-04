@@ -285,7 +285,7 @@ func (Instance) _editor_can_reload_from_file(impl func(ptr gdclass.Receiver) boo
 }
 func (Instance) _placeholder_erased(impl func(ptr gdclass.Receiver, placeholder uintptr)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var placeholder = uintptr(gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
+		var placeholder = gd.AddressOf(gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer func(uintptr) (uintptr, bool) { return 0, true }(placeholder)
 		self := gdclass.ReceiverOf(class)
 		impl(self, placeholder)
@@ -716,7 +716,7 @@ func (class) _editor_can_reload_from_file(impl func(ptr gdclass.Receiver) bool) 
 }
 func (class) _placeholder_erased(impl func(ptr gdclass.Receiver, placeholder uintptr)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		var placeholder = uintptr(gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
+		var placeholder = gd.AddressOf(gd.UnsafeGet[gdunsafe.Pointer](p_args, 0))
 		defer func(uintptr) (uintptr, bool) { return 0, true }(placeholder)
 		self := gdclass.ReceiverOf(class)
 		impl(self, placeholder)

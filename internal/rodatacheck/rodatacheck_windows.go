@@ -1,4 +1,4 @@
-//go:build windows && cgo && !O0
+//go:build windows && cgo && !O0 && !cpp
 
 package rodatacheck
 

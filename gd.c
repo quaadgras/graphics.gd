@@ -1,3 +1,5 @@
+//go:build !cpp
+
 // gd.c implements gd.h on top of GDExtension: the engine's side of the
 // interface. It compiles on its own, or it is included by the translation
 // unit that owns the implementation (which sets GD_API to choose the linkage

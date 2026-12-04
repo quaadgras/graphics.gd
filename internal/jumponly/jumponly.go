@@ -1,4 +1,4 @@
-//go:build go1.26 && (amd64 || arm64) && !O0
+//go:build go1.26 && (amd64 || arm64) && !O0 && !cpp
 
 package jumponly
 

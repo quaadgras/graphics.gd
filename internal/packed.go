@@ -60,7 +60,7 @@ func (p PackedByteArray) SetIndex(idx Int, value byte) {
 	if packedSet(p, builtin.PackedByteArray.set, gdunsafe.ShapeInt, idx, int64(value)) {
 		return
 	}
-	gdmemory.Set[byte](packedData(pointers.Get(p))+gdunsafe.Pointer(idx)*gdunsafe.Pointer(unsafe.Sizeof(value)), value)
+	gdmemory.Set[byte](packedData(pointers.Get(p)).Add(uintptr(idx)*unsafe.Sizeof(value)), value)
 }
 
 // packedSet writes one element of a packed array through the engine's own
@@ -128,7 +128,7 @@ func (p PackedInt32Array) SetIndex(idx Int, value int32) {
 	if packedSet(p, builtin.PackedInt32Array.set, gdunsafe.ShapeInt, idx, int64(value)) {
 		return
 	}
-	gdmemory.Set[int32](packedData(pointers.Get(p))+gdunsafe.Pointer(idx)*gdunsafe.Pointer(unsafe.Sizeof(value)), value)
+	gdmemory.Set[int32](packedData(pointers.Get(p)).Add(uintptr(idx)*unsafe.Sizeof(value)), value)
 }
 
 func (p PackedInt32Array) Free() {
@@ -150,7 +150,7 @@ func (p PackedInt64Array) SetIndex(idx Int, value int64) {
 	if packedSet(p, builtin.PackedInt64Array.set, gdunsafe.ShapeInt, idx, value) {
 		return
 	}
-	gdmemory.Set[int64](packedData(pointers.Get(p))+gdunsafe.Pointer(idx)*gdunsafe.Pointer(unsafe.Sizeof(value)), value)
+	gdmemory.Set[int64](packedData(pointers.Get(p)).Add(uintptr(idx)*unsafe.Sizeof(value)), value)
 }
 
 func (p PackedInt64Array) Free() {
@@ -170,7 +170,7 @@ func (p PackedFloat32Array) SetIndex(idx Int, value float32) {
 	if packedSet(p, builtin.PackedFloat32Array.set, gdunsafe.ShapeFloat, idx, float64(value)) {
 		return
 	}
-	gdmemory.Set[float32](packedData(pointers.Get(p))+gdunsafe.Pointer(idx)*gdunsafe.Pointer(unsafe.Sizeof(value)), value)
+	gdmemory.Set[float32](packedData(pointers.Get(p)).Add(uintptr(idx)*unsafe.Sizeof(value)), value)
 }
 
 func (p PackedFloat32Array) Free() {
@@ -190,7 +190,7 @@ func (p PackedFloat64Array) SetIndex(idx Int, value float64) {
 	if packedSet(p, builtin.PackedFloat64Array.set, gdunsafe.ShapeFloat, idx, value) {
 		return
 	}
-	gdmemory.Set[float64](packedData(pointers.Get(p))+gdunsafe.Pointer(idx)*gdunsafe.Pointer(unsafe.Sizeof(value)), value)
+	gdmemory.Set[float64](packedData(pointers.Get(p)).Add(uintptr(idx)*unsafe.Sizeof(value)), value)
 }
 
 func (p PackedFloat64Array) Free() {
@@ -225,14 +225,14 @@ func (p PackedStringArray) SetIndex(idx Int, value String) {
 		return // the engine takes its own share of the string
 	}
 	raw, _ := pointers.End(value.Copy())
-	gdmemory.Set(packedStringData(pointers.Get(p))+gdunsafe.Pointer(idx)*gdunsafe.Pointer(unsafe.Sizeof(gdunsafe.String{})), raw)
+	gdmemory.Set(packedStringData(pointers.Get(p)).Add(uintptr(idx)*unsafe.Sizeof(gdunsafe.String{})), raw)
 }
 
 func (p PackedStringArray) AsSlice() []String {
 	var ptr = packedStringData(pointers.Get(p))
 	var slice = make([]String, p.Size())
 	for i := range slice {
-		slice[i] = pointers.Raw[String](gdmemory.Get[gdunsafe.String](ptr + gdunsafe.Pointer(i)*gdunsafe.Pointer(unsafe.Sizeof([1]gdunsafe.String{}[0])))).Copy()
+		slice[i] = pointers.Raw[String](gdmemory.Get[gdunsafe.String](ptr.Add(uintptr(i) * unsafe.Sizeof([1]gdunsafe.String{}[0])))).Copy()
 	}
 	return slice
 }
@@ -251,7 +251,7 @@ func (p PackedVector2Array) SetIndex(idx Int, value Vector2) {
 	if packedSet(p, builtin.PackedVector2Array.set, gdunsafe.ShapeVector2, idx, value) {
 		return
 	}
-	gdmemory.Set[Vector2](packedData(pointers.Get(p))+gdunsafe.Pointer(idx)*gdunsafe.Pointer(unsafe.Sizeof(value)), value)
+	gdmemory.Set[Vector2](packedData(pointers.Get(p)).Add(uintptr(idx)*unsafe.Sizeof(value)), value)
 }
 
 func (p PackedVector2Array) Free() {
@@ -271,7 +271,7 @@ func (p PackedVector3Array) SetIndex(idx Int, value Vector3) {
 	if packedSet(p, builtin.PackedVector3Array.set, gdunsafe.ShapeVector3, idx, value) {
 		return
 	}
-	gdmemory.Set[Vector3](packedData(pointers.Get(p))+gdunsafe.Pointer(idx)*gdunsafe.Pointer(unsafe.Sizeof(value)), value)
+	gdmemory.Set[Vector3](packedData(pointers.Get(p)).Add(uintptr(idx)*unsafe.Sizeof(value)), value)
 }
 
 func (p PackedVector3Array) Free() {
@@ -291,7 +291,7 @@ func (p PackedVector4Array) SetIndex(idx Int, value Vector4) {
 	if packedSet(p, builtin.PackedVector4Array.set, gdunsafe.ShapeVector4, idx, value) {
 		return
 	}
-	gdmemory.Set[Vector4](packedData(pointers.Get(p))+gdunsafe.Pointer(idx)*gdunsafe.Pointer(unsafe.Sizeof(value)), value)
+	gdmemory.Set[Vector4](packedData(pointers.Get(p)).Add(uintptr(idx)*unsafe.Sizeof(value)), value)
 }
 
 func (p PackedVector4Array) Free() {
@@ -311,7 +311,7 @@ func (p PackedColorArray) SetIndex(idx Int, value Color) {
 	if packedSet(p, builtin.PackedColorArray.set, gdunsafe.ShapeColor, idx, value) {
 		return
 	}
-	gdmemory.Set[Color](packedData(pointers.Get(p))+gdunsafe.Pointer(idx)*gdunsafe.Pointer(unsafe.Sizeof(value)), value)
+	gdmemory.Set[Color](packedData(pointers.Get(p)).Add(uintptr(idx)*unsafe.Sizeof(value)), value)
 }
 
 func (p PackedColorArray) Free() {
@@ -455,8 +455,8 @@ func NewPackedReadableStringSlice(data []StringType.Unicode) PackedStringArray {
 	var array = NewPackedStringArray()
 	array.Resize(Int(len(data)))
 	for i, str := range data {
-		_, raw := StringType.Proxy(str, StringCacheCheck, NewStringProxy)
-		array.SetIndex(Int(i), pointers.Load[String](raw))
+		text, raw := StringType.Proxy(str, StringCacheCheck, NewStringProxy)
+		array.SetIndex(Int(i), text.load(raw))
 	}
 	return array
 }

@@ -6,8 +6,11 @@ import (
 	gdunsafe "graphics.gd"
 )
 
+// null is no address.
+var null gdunsafe.Pointer
+
 func copyIntoEngine(bytes int, args unsafe.Pointer, into gdunsafe.Pointer) gdunsafe.Pointer {
-	if into == 0 {
+	if into == null {
 		panic("nil pointer dereference")
 	}
 	w := gdunsafe.MutablePointer(into)
@@ -26,7 +29,7 @@ func CopyBufferToEngine(buf []byte) gdunsafe.Pointer {
 
 // CopyBufferToGo fills buf from the engine's memory at ptr, and frees it.
 func CopyBufferToGo(ptr gdunsafe.Pointer, buf []byte) {
-	if ptr == 0 {
+	if ptr == null {
 		panic("nil pointer dereference")
 	}
 	r := ptr

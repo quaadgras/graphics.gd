@@ -5,7 +5,6 @@ import (
 	"testing"
 
 	gd "graphics.gd/internal"
-	"graphics.gd/internal/pointers"
 	"graphics.gd/variant"
 )
 
@@ -49,7 +48,7 @@ func TestConvenientRoundTrip(t *testing.T) {
 // unwraps to convenience types.
 func TestAdvancedRoundTrip(t *testing.T) {
 	v := gd.NewVariant("hello")
-	wrapped := variant.Implementation(gd.VariantProxy{}, pointers.Pack(v))
+	wrapped := variant.Implementation(gd.WrapVariant(v))
 	if s, ok := wrapped.Interface().(string); !ok || s != "hello" {
 		t.Fatalf("expected string %q, got %[2]T %[2]v", "hello", wrapped.Interface())
 	}

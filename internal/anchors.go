@@ -1,4 +1,4 @@
-//go:build !generate
+//go:build !generate && !cpp
 
 package gd
 
@@ -205,3 +205,101 @@ func WrapSignal(s Signal) (SignalProxy, complex128) {
 	anchor, state := anchored(s)
 	return SignalProxy{anchor: anchor}, state
 }
+
+// The proxies, each with the state that it is packed as: the packed state has
+// no room for the anchor, which travels with the proxy.
+
+// StringProxy is engine-backed proxy state for a unicode string. The anchor
+// is nil for main-thread (frame-temporary) strings and carries the GC
+// lifetime of goroutine-created strings — see anchors.go. Methods always
+// operate on the packed state; the anchor only needs to travel with the
+// proxy value.
+type StringProxy struct {
+	anchor *String
+}
+
+func (StringProxy) load(state complex128) String { return pointers.Load[String](state) }
+
+// StringNameProxy is engine-backed proxy state for a string name, the anchor
+// carries the GC lifetime of goroutine-created names — see anchors.go.
+type StringNameProxy struct {
+	anchor *StringName
+}
+
+func (StringNameProxy) load(state complex128) StringName { return pointers.Load[StringName](state) }
+
+// NodePathProxy is engine-backed proxy state for a node path, the anchor
+// carries the GC lifetime of goroutine-created paths — see anchors.go.
+type NodePathProxy struct {
+	anchor *NodePath
+}
+
+func (NodePathProxy) load(state complex128) NodePath { return pointers.Load[NodePath](state) }
+
+// ArrayProxy is engine-backed proxy state for an array, the anchor carries
+// the GC lifetime of goroutine-created arrays — see anchors.go.
+type ArrayProxy[T any] struct {
+	anchor *Array
+}
+
+func (ArrayProxy[T]) load(state complex128) Array { return pointers.Load[Array](state) }
+
+// DictionaryProxy is engine-backed proxy state for a dictionary, the anchor
+// carries the GC lifetime of goroutine-created dictionaries — see anchors.go.
+type DictionaryProxy[K comparable, V any] struct {
+	anchor *Dictionary
+}
+
+func (DictionaryProxy[K, V]) load(state complex128) Dictionary {
+	return pointers.Load[Dictionary](state)
+}
+
+// PackedProxy is engine-backed proxy state for a packed array, the anchor
+// carries the GC lifetime of goroutine-created arrays — see anchors.go.
+type PackedProxy[P Packed[P, V], V gdunsafe.Packable] struct {
+	anchor *P
+}
+
+func (PackedProxy[P, V]) load(state complex128) P {
+	return pointers.Load[P, gdunsafe.PackedArray[V]](state)
+}
+
+// PackedStringArrayProxy is engine-backed proxy state for a packed string
+// array, the anchor carries the GC lifetime of goroutine-created arrays —
+// see anchors.go.
+type PackedStringArrayProxy struct {
+	anchor *PackedStringArray
+}
+
+func (PackedStringArrayProxy) load(state complex128) PackedStringArray {
+	return pointers.Load[PackedStringArray](state)
+}
+
+// VariantProxy is engine-backed proxy state for a variant, the anchor
+// carries the GC lifetime of goroutine-created variants — see anchors.go.
+type VariantProxy struct {
+	anchor *Variant
+}
+
+func (VariantProxy) load(state complex128) Variant { return pointers.Load[Variant](state) }
+
+// CallableProxy is engine-backed proxy state for a callable, the anchor
+// carries the GC lifetime of goroutine-created callables — see anchors.go.
+type CallableProxy struct {
+	anchor *Callable
+}
+
+func (CallableProxy) load(state complex128) Callable { return pointers.Load[Callable](state) }
+
+// SignalProxy is engine-backed proxy state for a signal, the anchor carries
+// the GC lifetime of goroutine-created signals — see anchors.go.
+type SignalProxy struct {
+	anchor *Signal
+}
+
+func (SignalProxy) load(state complex128) Signal { return pointers.Load[Signal](state) }
+
+// store returns the state of a variant.
+func (VariantProxy) store(v Variant) complex128 { return pointers.Pack(v) }
+
+func newVariantProxy() (VariantProxy, complex128) { return VariantProxy{}, 0 }
