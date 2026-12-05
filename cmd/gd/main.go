@@ -174,9 +174,10 @@ func gd(args ...string) error {
 	// An ordinary Go module (one that does not use graphics.gd) is built,
 	// run and tested as go would, with gd's compiler.
 	kind := project.Nothing
+	var projectDir string
 	if len(args) == 0 || args[0] == "build" || args[0] == "run" || args[0] == "test" || args[0] == "install" || strings.HasPrefix(args[0], "-") {
 		if wd, err := os.Getwd(); err == nil {
-			kind, _ = project.Detect(wd, args)
+			kind, projectDir = project.Detect(wd, args)
 		}
 	}
 	if kind == project.Go {
@@ -244,13 +245,27 @@ func gd(args ...string) error {
 	// engine-as-library startup path (musl hosts run the
 	// statically-linked editor binary directly) and the c-shared path
 	// (the extension loaded into a godot editor process). Set
-	// GD_NO_RELOAD=1 to opt out. Cross-compile targets keep their
+	// GD_NO_RELOAD=1 to opt out, and GD_RELOAD=1 to force it on even when
+	// a dependency needs cgo. Cross-compile targets keep their
 	// native builds (mergeTags ignores GD_EXTRA_TAGS off the allowed
 	// list, and the env is only set for the local development flow).
 	// No reload mode on-device (Termux): the reloads host rebuilds the guest
 	// with the Go toolchain, which the Godot Android Editor app that loads
 	// the extension does not have.
 	reloadMode := kind == project.Graphics && len(args) == 0 && os.Getenv("GD_NO_RELOAD") == "" && os.Getenv("GOOS") == "" && runtime.GOOS != "android"
+	if reloadMode && os.Getenv("GD_RELOAD") == "" && projectDir != "" {
+		// The guest is compiled with CGO_ENABLED=0, where a dependency with
+		// cgo files keeps only its non-cgo ones: go-sqlite3's is a stub that
+		// fails at runtime ("Binary was compiled with 'CGO_ENABLED=0'...").
+		// Such a project builds the extension natively instead, which has
+		// cgo. Detection is best-effort: a go list it cannot run keeps hot
+		// reloading.
+		if cgo, err := builder.CgoPackages(projectDir); err == nil && len(cgo) > 0 {
+			reloadMode = false
+			fmt.Fprintf(os.Stderr, "gd: %s needs cgo, which the hot-reload guest is built without, so the extension is built natively instead (no hot reload)\n", cgo[0])
+			fmt.Fprintln(os.Stderr, "gd: set GD_RELOAD=1 to hot reload anyway")
+		}
+	}
 	if reloadMode {
 		// The reloads host is the project built with the reloads tag; on
 		// musl hosts the build happens inside project.Setup via the musl
