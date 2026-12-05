@@ -67,3 +67,21 @@ func TestCgoPackagesIgnoresGraphicsGD(t *testing.T) {
 		t.Errorf("CgoPackages = %v, want none", pkgs)
 	}
 }
+
+func TestCgoPackagesIgnoresCgoGuardedImport(t *testing.T) {
+	t.Setenv("GOWORK", "off")
+	// the cgo package is imported only by a file the guest's
+	// CGO_ENABLED=0 build leaves out, so the guest never builds it.
+	dir := writeModule(t, "example.com/m", false)
+	guarded := "//go:build cgo\n\npackage main\n\nimport _ \"example.com/m/cdep\"\n"
+	if err := os.WriteFile(filepath.Join(dir, "use_cgo.go"), []byte(guarded), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	pkgs, err := CgoPackages(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(pkgs) != 0 {
+		t.Errorf("CgoPackages = %v, want none", pkgs)
+	}
+}
