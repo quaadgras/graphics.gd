@@ -324,7 +324,7 @@ func (Instance) _get_name(impl func(ptr gdclass.Receiver) string) (cb gd.Extensi
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalStringName(String.Name(String.From(ret))))
+		ptr, ok := gd.EndStringName(gd.InternalStringName(String.Name(String.From(ret))))
 
 		if !ok {
 			return
@@ -804,7 +804,7 @@ func (class) _get_name(impl func(ptr gdclass.Receiver) String.Name) (cb gd.Exten
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalStringName(ret))
+		ptr, ok := gd.EndStringName(gd.InternalStringName(ret))
 
 		if !ok {
 			return

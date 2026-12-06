@@ -686,6 +686,13 @@ func Raw[T Generic[T, P], P Size](ptr P) T {
 	return T(result)
 }
 
+// IsRaw reports whether the pointer was made with [Raw], and has a value:
+// one that is somebody else's to free, which [End] does not give up.
+func IsRaw[T Generic[T, P], P Size](ptr T) bool {
+	p := (Structure[T, P])(ptr)
+	return p.revision == 0 && p.sentinal == 0 && p.checksum != zero[P]()
+}
+
 // Pin the pointer, preventing it from being freed until [Free] is called on it.
 func Pin[T Generic[T, P], P Size](ptr T) T {
 	p := (Structure[T, P])(ptr)

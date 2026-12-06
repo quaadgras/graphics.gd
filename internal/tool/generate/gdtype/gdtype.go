@@ -309,12 +309,26 @@ func (name Name) loadFromRawPointerValue(val string, pin bool) string {
 	}
 }
 
+// EndResult is [Name.EndPointer] for the result of a function that the
+// engine called, which it keeps: a string that is one of Go's constants is
+// copied for it (see gd.EndString).
+func (name Name) EndResult(val string) string {
+	switch name {
+	case "String.Readable":
+		return fmt.Sprintf("gd.EndString(gd.InternalString(%v))", val)
+	case "String.Name":
+		return fmt.Sprintf("gd.EndStringName(gd.InternalStringName(%v))", val)
+	}
+	// an object that Go has only borrowed is a result all the same.
+	return strings.Replace(name.EndPointer(val), "gdreference.EndObject(", "gdreference.ResultObject(", 1)
+}
+
 func (name Name) EndPointer(val string) string {
 	if strings.HasPrefix(string(name), "Engine.Pointer[") {
 		return "gdmemory.Barrier()"
 	}
 	if name == "uintptr" {
-		return fmt.Sprintf("func(uintptr)(uintptr,bool){return 0,true}(%s)", val)
+		return fmt.Sprintf("func(v uintptr)(uintptr,bool){return v,true}(%s)", val)
 	}
 	if strings.HasPrefix(string(name), "Array.Contains[") {
 		return fmt.Sprintf("pointers.End(gd.InternalArray(%v))", val)

@@ -10,6 +10,7 @@ import (
 	"graphics.gd/variant"
 
 	gd "graphics.gd/internal"
+	"graphics.gd/internal/gdclass"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
 	"graphics.gd/internal/threadsafe"
@@ -46,6 +47,12 @@ func registerMethods(class gd.StringName, rtype reflect.Type, renames map[uintpt
 			}
 		}
 		if method.Name == "OnRegister" {
+			continue
+		}
+		// the implementation of a virtual method that deals in what only
+		// the engine has a use for (the uintptr of a script instance) is
+		// not also a method that scripts can call.
+		if !methodIsCallable(method) && reflect.New(rtype).Interface().(gdclass.Interface).Virtual("_"+String.ToSnakeCase(method.Name)).IsValid() {
 			continue
 		}
 		elligible = append(elligible, method)
@@ -550,4 +557,20 @@ func slowCall(hasContext bool, method reflect.Value, p_args, p_ret gdunsafe.Poin
 			panic(fmt.Sprintf("gdextension: unsupported Go -> Godot type %v", reflect.TypeOf(val)))
 		}
 	}
+}
+
+// methodIsCallable reports whether every argument and result of the method
+// is of a type that a variant can hold.
+func methodIsCallable(method reflect.Method) bool {
+	for i := 1; i < method.Type.NumIn(); i++ {
+		if _, ok := gd.VariantTypeOf(method.Type.In(i)); !ok {
+			return false
+		}
+	}
+	for i := 0; i < method.Type.NumOut(); i++ {
+		if _, ok := gd.VariantTypeOf(method.Type.Out(i)); !ok {
+			return false
+		}
+	}
+	return true
 }

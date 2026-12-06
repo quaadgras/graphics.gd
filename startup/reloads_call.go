@@ -17,34 +17,101 @@ import (
 // reloadsTrace enables the GD_RELOADS_TRACE diagnostics.
 var reloadsTrace = os.Getenv("GD_RELOADS_TRACE") != ""
 
-// reloadsGuestMu is held by the thread running guest code. Go's wasm port
-// is single-threaded: the guest's stack pointer, current goroutine and
-// scheduler live in the module's globals and memory, which every caller
-// shares, so two threads inside it at once corrupt it (issue #348: the
-// editor's thumbnail thread validates a Go resource's properties while
-// the main thread is inspecting it). Godot calls extensions from any
-// thread (worker pools, resource loading, editor previews), so every way
-// into the guest takes this lock: engine callbacks (reloadsCallPooled),
-// the module's _start (reloadsRun) and instance hand-over.
+// The guest runs one thread at a time. Go's wasm port is single-threaded:
+// the guest's stack pointer, current goroutine and scheduler live in the
+// module's globals and memory, which every caller shares, so two threads
+// inside it at once corrupt it (issue #348: the editor's thumbnail thread
+// validates a Go resource's properties while the main thread is inspecting
+// it). Godot calls extensions from any thread (worker pools, resource
+// loading, the editor's scan of the project's files), so every way into the
+// guest is an entry here: engine callbacks (reloadsCallPooled), the module's
+// _start (reloadsRun) and instance hand-over.
 //
-// The lock is let go whenever the guest calls out to the host (see
-// reloadsOutsideGuest). The guest is then parked in an import, which is
-// the state it is in when a callback nests on the same thread, so another
-// thread may enter it just the same. That keeps nested callbacks from
-// needing a re-entrant lock, and an engine call that waits on threads
-// which call back into the guest (a WorkerThreadPool group, say) from
-// deadlocking. Callbacks from other threads therefore wait for the guest
-// rather than running beside it, as they would natively.
-var reloadsGuestMu sync.Mutex
+// The guest is let go whenever it calls out to the host (see
+// reloadsOutsideGuest). It is then parked in an import, which is the state
+// it is in when a callback nests on the same thread, so another thread may
+// enter it just the same, and an engine call that waits on threads which
+// call back into the guest (a WorkerThreadPool group, say) does not
+// deadlock.
+//
+// What the guest was let go for is not the import's to take back at any
+// time, though: the frames of whoever entered meanwhile are on the guest's
+// one stack above those of the import's caller, so that caller only goes on
+// once they are gone, as it would if they were nested calls of its own
+// thread. The entries are therefore a stack: an import returns to the guest
+// when the entry it was called from is the last one again. (Two threads
+// that took turns inside the guest, each returning from its imports as it
+// pleased, ran over each other's frames: the editor's file scan asking for
+// the class of every .go script, while the main thread started up.)
+var reloadsGuestState struct {
+	sync.Mutex
+	turn    sync.Cond
+	running bool   // a thread is running guest code
+	entries []*int // those inside the guest, the running one last
+}
 
-// reloadsOutsideGuest wraps a host function the guest imports, releasing
-// the guest for as long as the host runs (see reloadsGuestMu). The lock is
-// taken back on the way out, also when the host function panics, which is
-// how a dead guest is unwound (reloadsUnwindDeadGuest).
+func init() { reloadsGuestState.turn.L = &reloadsGuestState.Mutex }
+
+// reloadsGuestEnter waits for the guest to be parked or empty and enters
+// it, for a call that reloadsGuestLeave ends.
+func reloadsGuestEnter() *int {
+	entry := new(int)
+	g := &reloadsGuestState
+	g.Lock()
+	for g.running {
+		g.turn.Wait()
+	}
+	g.running = true
+	g.entries = append(g.entries, entry)
+	g.Unlock()
+	return entry
+}
+
+// reloadsGuestLeave ends the call that the entry was for.
+func reloadsGuestLeave(entry *int) {
+	g := &reloadsGuestState
+	g.Lock()
+	if n := len(g.entries); n > 0 && g.entries[n-1] == entry {
+		g.entries = g.entries[:n-1]
+	}
+	g.running = false
+	g.turn.Broadcast()
+	g.Unlock()
+}
+
+// reloadsGuestEnteredAbove reports whether a thread is inside the guest on
+// top of its _start, which waits in the host for it to be done.
+func reloadsGuestEnteredAbove() bool {
+	g := &reloadsGuestState
+	g.Lock()
+	defer g.Unlock()
+	return len(g.entries) > 1
+}
+
+// reloadsOutsideGuest wraps a host function the guest imports, letting go
+// of the guest for as long as the host runs (see reloadsGuestState). It is
+// taken back on the way out, once whoever entered it meanwhile has left,
+// also when the host function panics, which is how a dead guest is unwound
+// (reloadsUnwindDeadGuest).
 func reloadsOutsideGuest(fn api.GoModuleFunc) api.GoModuleFunc {
 	return func(ctx context.Context, m api.Module, stack []uint64) {
-		reloadsGuestMu.Unlock()
-		defer reloadsGuestMu.Lock()
+		g := &reloadsGuestState
+		g.Lock()
+		var entry *int
+		if n := len(g.entries); n > 0 {
+			entry = g.entries[n-1]
+		}
+		g.running = false
+		g.turn.Broadcast()
+		g.Unlock()
+		defer func() {
+			g.Lock()
+			for g.running || (len(g.entries) > 0 && g.entries[len(g.entries)-1] != entry) {
+				g.turn.Wait()
+			}
+			g.running = true
+			g.Unlock()
+		}()
 		fn(ctx, m, stack)
 	}
 }
@@ -65,8 +132,8 @@ type reloadsCallPool struct {
 
 // reloadsCallPools is keyed by the handle the generated bindings resolved
 // for each export (reloadsBindGuest); it is cleared on every guest swap.
-// It belongs to the thread holding reloadsGuestMu, as does
-// reloadsCallDepth.
+// It belongs to the thread running the guest (see reloadsGuestState), as
+// does reloadsCallDepth.
 var reloadsCallPools = map[api.Function]*reloadsCallPool{}
 
 var reloadsCallDepth int
@@ -109,8 +176,7 @@ func reloadsUnwindDeadGuest() {
 }
 
 func reloadsCallPooled(fn api.Function, stack []uint64) {
-	reloadsGuestMu.Lock()
-	defer reloadsGuestMu.Unlock()
+	defer reloadsGuestLeave(reloadsGuestEnter())
 	if reloadsGuestDead.Load() {
 		clear(stack) // zero results: the engine reads them as the answer
 		return

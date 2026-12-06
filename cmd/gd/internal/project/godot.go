@@ -51,11 +51,13 @@ func setupGodot(dir string, build_godot func() error) error {
 // the Android and iOS exports refuse to go without, in a project.godot that
 // has not. It is what the editor offers to do when such a preset is added.
 func RequireETC2ASTC() error {
-	const (
-		section = "[rendering]"
-		key     = "textures/vram_compression/import_etc2_astc"
-		setting = key + "=true"
-	)
+	return setProjectSetting("[rendering]", "textures/vram_compression/import_etc2_astc", "true", true)
+}
+
+// setProjectSetting gives a setting of project.godot the value, written as
+// the file has it, unless it has that value already.
+func setProjectSetting(section, key, value string, report bool) error {
+	setting := key + "=" + value
 	path := filepath.Join(GraphicsDirectory, "project.godot")
 	data, err := os.ReadFile(path)
 	if err != nil {
@@ -76,8 +78,8 @@ func RequireETC2ASTC() error {
 		if !inSection {
 			continue
 		}
-		if value, ok := strings.CutPrefix(trimmed, key+"="); ok {
-			if value == "true" {
+		if was, ok := strings.CutPrefix(trimmed, key+"="); ok {
+			if was == value {
 				return nil
 			}
 			lines[i] = setting
@@ -105,6 +107,8 @@ func RequireETC2ASTC() error {
 	if err := os.WriteFile(path, []byte(strings.Join(lines, "\n")), 0o644); err != nil {
 		return xray.New(err)
 	}
-	fmt.Fprintf(os.Stderr, "gd: turned on %s in %s, which Android and iOS exports require\n", key, path)
+	if report {
+		fmt.Fprintf(os.Stderr, "gd: turned on %s in %s, which Android and iOS exports require\n", key, path)
+	}
 	return nil
 }

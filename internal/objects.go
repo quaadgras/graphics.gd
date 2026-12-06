@@ -36,6 +36,12 @@ var ExtensionWithClasses func(gdunsafe.ExtensionImplementation) gdunsafe.Extensi
 // replacement.
 var ExtensionInstanceAdopt func(class uintptr, obj gdunsafe.Object) uintptr
 
+// ScriptInstanceAdopt attaches the class of a script (see
+// graphics.gd/internal/golang) to an object that the script is attached to
+// already, for a module that takes over from another. Installed by the
+// script language.
+var ScriptInstanceAdopt func(script, owner gdunsafe.Object)
+
 type NotificationType int32
 
 func PointerWithOwnershipTransferredToGo(ptr gdunsafe.Object) gdreference.Object {

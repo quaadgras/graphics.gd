@@ -43,6 +43,18 @@ func reloads_adopt(class uint64, obj uint64) uint64 {
 	return uint64(gd.ExtensionInstanceAdopt(uintptr(class), gdcast.To[gdunsafe.Object](obj)))
 }
 
+// reloads_adopt_script attaches the class of a script to an object that has
+// a script instance of the previous module's: the host gives that instance
+// to this module, in place of a new one (see gd_script_instance_new there).
+//
+//go:wasmexport reloads_adopt_script
+func reloads_adopt_script(script uint64, owner uint64) {
+	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	if gd.ScriptInstanceAdopt != nil {
+		gd.ScriptInstanceAdopt(gdcast.To[gdunsafe.Object](script), gdcast.To[gdunsafe.Object](owner))
+	}
+}
+
 // reloads_ready signals that the guest's registrations are queued: the
 // host binds this module's exports and replays the engine initialization
 // levels into on_engine_init before returning, so the call comes back
@@ -57,6 +69,17 @@ func reloads_ready()
 //
 //go:wasmimport reloads yield
 func reloads_yield() uint32
+
+// reloads_build has the host build the project again if its source has
+// changed, and reports whether the project builds (1) or not (0): what the
+// compiler said is shown by the host.
+//
+//go:wasmimport reloads build
+func reloads_build() uint32
+
+func init() {
+	editorBuild = func() bool { return reloads_build() != 0 }
+}
 
 const (
 	reloadsKeepRunning = 0

@@ -57,6 +57,12 @@ var reloadsSession func()
 // be a no-op rather than a second session or a second engine.
 var reloadsDone bool
 
+// reloadsLoading is set while the reloads session runs for [LoadingScene],
+// and reloadsGaveUp when it gave up on reloading there before it began (see
+// reloadsFallback): the engine was then started as LoadingScene starts it,
+// for the project's main function to go on with.
+var reloadsLoading, reloadsGaveUp bool
+
 // reloadsLeaveMain ends the reloads host's main function without
 // returning to the project's code.
 var reloadsLeaveMain = func() {}
@@ -72,6 +78,9 @@ func Scene() {
 	}
 	if reloadsSession != nil {
 		reloadsSession()
+		if reloadsGaveUp {
+			return // to LoadingScene, with the engine started natively.
+		}
 		reloadsDone = true
 		return
 	}
@@ -100,7 +109,15 @@ func LoadingScene() {
 		// before the session ever begins, so the guest never registers
 		// and the engine finds no GoMainLoop (#333). Run the session
 		// here instead; the project's later Scene call finds it done.
+		reloadsLoading = true
 		Scene()
+		reloadsLoading = false
+		if reloadsGaveUp {
+			// The host could not reload the project, and has started the
+			// engine with the classes it has itself: the project goes on
+			// from here as it does in a build that is not a reloads host.
+			return
+		}
 		// The engine is gone, and whatever the project does between
 		// here and its Scene call expects a live one (that code ran
 		// inside the guest): the host's main ends here.

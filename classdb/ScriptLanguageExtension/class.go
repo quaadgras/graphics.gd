@@ -368,7 +368,7 @@ func (Instance) _get_name(impl func(ptr gdclass.Receiver) string) (cb gd.Extensi
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -386,7 +386,7 @@ func (Instance) _get_type(impl func(ptr gdclass.Receiver) string) (cb gd.Extensi
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -398,7 +398,7 @@ func (Instance) _get_extension(impl func(ptr gdclass.Receiver) string) (cb gd.Ex
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -529,7 +529,7 @@ func (Instance) _validate_path(impl func(ptr gdclass.Receiver, path string) stri
 		defer pointers.End(gd.InternalString(path))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, path.String())
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -541,7 +541,7 @@ func (Instance) _create_script(impl func(ptr gdclass.Receiver) Object.Instance) 
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := gdreference.EndObject(ret[0])
+		ptr, ok := gdreference.ResultObject(ret[0])
 
 		if !ok {
 			return
@@ -602,7 +602,7 @@ func (Instance) _make_function(impl func(ptr gdclass.Receiver, class_name string
 		defer pointers.End(gd.InternalPackedStrings(function_args))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, class_name.String(), function_name.String(), function_args.Strings())
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -694,7 +694,7 @@ func (Instance) _auto_indent_code(impl func(ptr gdclass.Receiver, code string, f
 		var to_line = gd.UnsafeGet[int64](p_args, 2)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, code.String(), int(from_line), int(to_line))
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -746,7 +746,7 @@ func (Instance) _debug_get_error(impl func(ptr gdclass.Receiver) string) (cb gd.
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -774,7 +774,7 @@ func (Instance) _debug_get_stack_level_function(impl func(ptr gdclass.Receiver, 
 		var level = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(level))
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -791,7 +791,7 @@ func (Instance) _debug_get_stack_level_source(impl func(ptr gdclass.Receiver, le
 		var level = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(level))
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -834,7 +834,7 @@ func (Instance) _debug_get_stack_level_instance(impl func(ptr gdclass.Receiver, 
 		var level = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(level))
-		ptr, ok := func(uintptr) (uintptr, bool) { return 0, true }(ret)
+		ptr, ok := func(v uintptr) (uintptr, bool) { return v, true }(ret)
 
 		if !ok {
 			return
@@ -865,7 +865,7 @@ func (Instance) _debug_parse_stack_level_expression(impl func(ptr gdclass.Receiv
 		var max_depth = gd.UnsafeGet[int64](p_args, 3)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(level), expression.String(), int(max_subitems), int(max_depth))
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -1084,7 +1084,7 @@ func (class) _get_name(impl func(ptr gdclass.Receiver) String.Readable) (cb gd.E
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return
@@ -1102,7 +1102,7 @@ func (class) _get_type(impl func(ptr gdclass.Receiver) String.Readable) (cb gd.E
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return
@@ -1114,7 +1114,7 @@ func (class) _get_extension(impl func(ptr gdclass.Receiver) String.Readable) (cb
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return
@@ -1245,7 +1245,7 @@ func (class) _validate_path(impl func(ptr gdclass.Receiver, path String.Readable
 		defer pointers.End(gd.InternalString(path))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, path)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return
@@ -1257,7 +1257,7 @@ func (class) _create_script(impl func(ptr gdclass.Receiver) [1]gdreference.Objec
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := gdreference.EndObject(ret[0])
+		ptr, ok := gdreference.ResultObject(ret[0])
 
 		if !ok {
 			return
@@ -1314,7 +1314,7 @@ func (class) _make_function(impl func(ptr gdclass.Receiver, class_name String.Re
 		defer pointers.End(gd.InternalPackedStrings(function_args))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, class_name, function_name, function_args)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return
@@ -1406,7 +1406,7 @@ func (class) _auto_indent_code(impl func(ptr gdclass.Receiver, code String.Reada
 		var to_line = gd.UnsafeGet[int64](p_args, 2)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, code, from_line, to_line)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return
@@ -1458,7 +1458,7 @@ func (class) _debug_get_error(impl func(ptr gdclass.Receiver) String.Readable) (
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return
@@ -1486,7 +1486,7 @@ func (class) _debug_get_stack_level_function(impl func(ptr gdclass.Receiver, lev
 		var level = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, level)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return
@@ -1499,7 +1499,7 @@ func (class) _debug_get_stack_level_source(impl func(ptr gdclass.Receiver, level
 		var level = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, level)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return
@@ -1542,7 +1542,7 @@ func (class) _debug_get_stack_level_instance(impl func(ptr gdclass.Receiver, lev
 		var level = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, level)
-		ptr, ok := func(uintptr) (uintptr, bool) { return 0, true }(ret)
+		ptr, ok := func(v uintptr) (uintptr, bool) { return v, true }(ret)
 
 		if !ok {
 			return
@@ -1573,7 +1573,7 @@ func (class) _debug_parse_stack_level_expression(impl func(ptr gdclass.Receiver,
 		var max_depth = gd.UnsafeGet[int64](p_args, 3)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, level, expression, max_subitems, max_depth)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return
@@ -2078,6 +2078,12 @@ type Code struct {
 	Location            int             `gd:"location"`
 }
 type Completion struct {
+	Result   Error.Code         `gd:"result"`
+	Force    bool               `gd:"force"`
+	CallHint string             `gd:"call_hint"`
+	Options  []CompletionOption `gd:"options"`
+}
+type CompletionOption struct {
 	Kind       CodeCompletionKind `gd:"kind"`
 	Display    string             `gd:"display"`
 	InsertText string             `gd:"insert_text"`
@@ -2087,13 +2093,10 @@ type Completion struct {
 		B float32
 		A float32
 	} `gd:"font_color"`
-	Icon         string     `gd:"icon"`
-	DefaultValue string     `gd:"default_value"`
-	Location     string     `gd:"location"`
-	Matches      []int32    `gd:"matches"`
-	Force        bool       `gd:"force"`
-	CallHint     string     `gd:"call_hint"`
-	Result       Error.Code `gd:"result"`
+	Icon         string                 `gd:"icon"`
+	DefaultValue string                 `gd:"default_value"`
+	Location     CodeCompletionLocation `gd:"location"`
+	Matches      []int32                `gd:"matches"`
 }
 type Constant struct {
 	Name  string `gd:"name"`

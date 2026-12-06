@@ -365,6 +365,17 @@ func newDictionary(val reflect.Value) Dictionary {
 			if tag := field.Tag.Get("gd"); tag != "" {
 				name = tag
 			}
+			if field.Type == reflect.TypeFor[reflect.Type]() {
+				// the type of a property or an argument (Object.PropertyInfo)
+				// is to the engine the number of a variant type, with zero for
+				// any.
+				vtype := VariantPkg.Type(0)
+				if rtype, _ := rvalue.Interface().(reflect.Type); rtype != nil {
+					vtype, _ = VariantTypeOf(rtype)
+				}
+				dict.SetIndex(NewVariant(name), NewVariant(int(vtype)))
+				continue
+			}
 			dict.SetIndex(NewVariant(name), NewVariant(rvalue.Interface()))
 		}
 	}

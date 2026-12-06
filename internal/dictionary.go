@@ -39,7 +39,18 @@ func InternalDictionary[K comparable, V any](dict DictionaryType.Map[K, V]) Dict
 }
 
 func DictionaryFromMap[V any](val V) DictionaryType.Any {
-	converted := NewVariant(val).Interface()
+	var converted any
+	if slice := reflect.ValueOf(val); slice.IsValid() && slice.Kind() == reflect.Slice {
+		// a list that the engine takes as a dictionary has each element by
+		// its index (ScriptLanguageExtension._get_public_constants).
+		indexed := reflect.MakeMapWithSize(reflect.MapOf(reflect.TypeFor[int](), slice.Type().Elem()), slice.Len())
+		for i := range slice.Len() {
+			indexed.SetMapIndex(reflect.ValueOf(i), slice.Index(i))
+		}
+		converted = NewVariant(indexed.Interface()).Interface()
+	} else {
+		converted = NewVariant(val).Interface()
+	}
 	if converted == nil {
 		return DictionaryType.New[VariantPkg.Any, VariantPkg.Any]()
 	}

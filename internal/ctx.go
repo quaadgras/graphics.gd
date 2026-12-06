@@ -5,9 +5,7 @@ package gd
 import (
 	"fmt"
 	"os"
-	"runtime"
 	"runtime/debug"
-	"strings"
 
 	gdunsafe "graphics.gd"
 	"graphics.gd/internal/pointers"
@@ -39,21 +37,7 @@ func recovery(err any) {
 	if traceALL || traceSystem {
 		EngineLog(0, fmt.Sprint(err, "\n", string(debug.Stack())), "", "gd.recovery", "err.go", 18, true)
 	} else {
-		name, file, line := "", "", 0
-		var buf [10]uintptr
-		for i := range runtime.Callers(0, buf[:]) {
-			pc := buf[i]
-			if pc == 0 {
-				break
-			}
-			fn := runtime.FuncForPC(pc)
-			name = fn.Name()
-			if strings.HasPrefix(name, "runtime.") || strings.HasPrefix(name, "graphics.gd") {
-				continue
-			}
-			file, line = fn.FileLine(pc)
-			break
-		}
-		EngineLog(0, fmt.Sprint(err), "", name, file, line, true)
+		// a deferred call that recovers runs above what panicked.
+		LogError(fmt.Sprint(err), UserFrames(0), true)
 	}
 }

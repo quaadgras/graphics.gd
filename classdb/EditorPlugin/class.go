@@ -1035,7 +1035,7 @@ func (Instance) _get_plugin_name(impl func(ptr gdclass.Receiver) string) (cb gd.
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -1282,7 +1282,7 @@ func (Instance) _get_unsaved_status(impl func(ptr gdclass.Receiver, for_scene st
 		defer pointers.End(gd.InternalString(for_scene))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, for_scene.String())
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -2056,7 +2056,7 @@ func (class) _get_plugin_name(impl func(ptr gdclass.Receiver) String.Readable) (
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return
@@ -2134,7 +2134,7 @@ func (class) _get_unsaved_status(impl func(ptr gdclass.Receiver, for_scene Strin
 		defer pointers.End(gd.InternalString(for_scene))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, for_scene)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return

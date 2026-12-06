@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"runtime"
+	"slices"
 	"strings"
 	"unsafe"
 
@@ -129,6 +130,12 @@ func init() {
 		for _, raw := range release {
 			gd.Free(raw)
 		}
+		// only now are the classes unregistered, a class after those that
+		// extend it.
+		for _, unregister := range slices.Backward(unregisters) {
+			unregister()
+		}
+		unregisters = nil
 		virtualPinner.Unpin()
 		virtualPinner = runtime.Pinner{}
 		pinnedVirtuals = nil

@@ -17,15 +17,18 @@ package startup
 // on the engine main thread; each engine iteration runs inside the
 // guest's yield host-call; engine callbacks forward into the guest as
 // nested calls, from whichever thread the engine makes them on. Only one
-// thread runs guest code at a time (see reloadsGuestMu), and the host's
+// thread runs guest code at a time (see reloadsGuestState), and the host's
 // own bookkeeping of classes, instances, callables and method tokens is
 // guarded by reloadsStateMu. The watcher goroutine touches nothing but
 // atomics and the build cache.
 
 import (
+	"bytes"
 	"context"
+	"errors"
 	"fmt"
 	"hash/fnv"
+	"io"
 	"io/fs"
 	"os"
 	"os/exec"
@@ -172,15 +175,32 @@ func reloadsGuestFS() (wazero.FSConfig, bool) {
 	return wazero.NewFSConfig().WithDirMount("/", "/"), true
 }
 
-func reloadsBuildGuest() error {
+func reloadsBuildGuest() (err error) {
+	reloadsBuilding.Lock()
+	defer reloadsBuilding.Unlock()
 	dir := reloadsProjectDir()
+	stamp := reloadsSourceStamp(dir)
+	defer func() {
+		reloadsBuiltStamp.Store(stamp)
+		reloadsBuiltOK.Store(err == nil)
+	}()
 	out := filepath.Join(dir, "graphics", "library.wasm")
-	cmd := exec.Command("go", "build", "-o", out, ".")
-	cmd.Env = append(os.Environ(), "GOOS=wasip1", "GOARCH=wasm", "CGO_ENABLED=0")
-	cmd.Dir = dir
+	if _, err := os.Stat(filepath.Join(dir, "project.godot")); err == nil {
+		// the Go module is the Godot project: there is no graphics directory.
+		out = filepath.Join(dir, ".godot", "library.wasm")
+		os.MkdirAll(filepath.Dir(out), 0o755)
+	}
+	var failure bytes.Buffer
+	cmd := reloadsGo(dir, "build", "-tags="+reloadsGuestTags(), "-o", out, ".")
 	cmd.Stdout = os.Stdout
-	cmd.Stderr = os.Stderr
-	if err := cmd.Run(); err != nil {
+	cmd.Stderr = io.MultiWriter(os.Stderr, &failure)
+	err = cmd.Run()
+	go reloadsListExports(dir, out)
+	if err != nil {
+		// what the compiler said is shown in the editor too, by the engine's
+		// main thread (see reloadsReportBuild).
+		report := "Go build failed:\n" + strings.TrimSpace(failure.String())
+		reloadsBuildFailure.Store(&report)
 		return err
 	}
 	data, err := os.ReadFile(out)
@@ -193,6 +213,130 @@ func reloadsBuildGuest() error {
 	}
 	reloadsCompiled.Store(&compiled)
 	return nil
+}
+
+// reloadsListExports writes, beside the guest, where the compiler left what
+// each package of the project exports (a line for each: its import path, =,
+// and the file), as the build that was just run left them: the Go script
+// language reads the types of what a script imports from them, to tell the
+// editor about the script as it is written (see internal/golang). It is
+// written after a build that failed too, for what did build.
+func reloadsListExports(dir, out string) {
+	reloadsListing.Lock()
+	defer reloadsListing.Unlock()
+	cmd := reloadsGo(dir, "list", "-tags="+reloadsGuestTags(), "-e", "-export", "-deps", "-f", "{{if .Export}}{{.ImportPath}}={{.Export}}{{end}}", ".")
+	list, _ := cmd.Output()
+	if len(list) == 0 {
+		return
+	}
+	if err := os.WriteFile(out+".exports.tmp", list, 0o644); err == nil {
+		os.Rename(out+".exports.tmp", out+".exports")
+	}
+}
+
+var reloadsListing sync.Mutex
+
+// reloadsGo returns a go command that builds the guest of the project in
+// dir, to be run. It is run by gd (gd go ...), which has go build with what
+// is not stored in the project (the registration of its scripts, which may
+// be new, or gone) and with gd's compiler, when there is a gd to run it:
+// the one that started this process, or else the one that is installed, as
+// an editor that was started by itself (the extension loaded into it) has
+// nothing of gd in its environment, and may not have go in its PATH either.
+func reloadsGo(dir string, args ...string) *exec.Cmd {
+	var cmd *exec.Cmd
+	if gd := reloadsInstalled("GD_COMMAND", "bin", "gd"); gd != "" {
+		cmd = exec.Command(gd, append([]string{"go"}, args...)...)
+	} else {
+		cmd = exec.Command(reloadsInstalled("", filepath.Join("go", "bin"), "go"), args...)
+	}
+	cmd.Env = append(os.Environ(), "GOOS=wasip1", "GOARCH=wasm", "CGO_ENABLED=0")
+	cmd.Dir = dir
+	return cmd
+}
+
+// reloadsInstalled returns the path of a command: what the environment
+// variable says, if it is set, or else the command as it is installed in a
+// directory of GDPATH (~/gd unless the environment says otherwise), or in
+// the PATH. With neither it is the name, for a variable that has none, and
+// nothing for one that does.
+func reloadsInstalled(variable, directory, name string) string {
+	if variable != "" {
+		if set := os.Getenv(variable); set != "" {
+			return set
+		}
+	}
+	if runtime.GOOS == "windows" {
+		name += ".exe"
+	}
+	gdpath := os.Getenv("GDPATH")
+	if home, err := os.UserHomeDir(); gdpath == "" && err == nil {
+		gdpath = filepath.Join(home, "gd")
+	}
+	if installed := filepath.Join(gdpath, directory, name); gdpath != "" {
+		if info, err := os.Stat(installed); err == nil && !info.IsDir() {
+			return installed
+		}
+	}
+	if found, err := exec.LookPath(name); err == nil {
+		return found
+	}
+	if variable != "" {
+		return ""
+	}
+	return name
+}
+
+// reloadsGuestTags returns the build tags of the guest: those that GOFLAGS
+// has, which the flag would otherwise replace, and editor, as the guest is
+// what the editor runs of the project (the tag is for what a project has
+// for the editor alone, like what graphics.gd tells the editor of a Go
+// script as it is written, which an exported project does not carry).
+func reloadsGuestTags() string {
+	tags := "editor"
+	for _, flag := range strings.Fields(os.Getenv("GOFLAGS")) {
+		if given, ok := strings.CutPrefix(strings.TrimPrefix(flag, "-"), "-tags="); ok && given != "" {
+			tags = given + "," + tags
+		}
+	}
+	return tags
+}
+
+// What the last build of the guest was of (see reloadsSourceStamp) and
+// whether it succeeded: one build runs at a time, for the watcher or for
+// the editor when it is about to run the project (see reloadsHostBuild).
+var (
+	reloadsBuilding     sync.Mutex
+	reloadsBuiltStamp   atomic.Uint64
+	reloadsBuiltOK      atomic.Bool
+	reloadsBuildFailure atomic.Pointer[string] // what is yet to be shown of a failed build
+)
+
+// reloadsReportBuild has the engine show what the compiler said of a build
+// that failed, where the engine shows its errors (the editor's output). It
+// is called on the engine's main thread.
+func reloadsReportBuild() {
+	if failure := reloadsBuildFailure.Swap(nil); failure != nil && gd.Linked {
+		EngineClass.Raise(errors.New(*failure))
+	}
+}
+
+// reloadsHostBuild is called by the guest when the editor is about to run
+// the project: the guest is built now if the source has changed since it
+// was last built, and whether the project builds is reported, so that a
+// project that does not is not run as it was.
+func reloadsHostBuild(_ context.Context, _ api.Module, stack []uint64) {
+	if reloadsSourceStamp(reloadsProjectDir()) != reloadsBuiltStamp.Load() {
+		fmt.Fprintln(os.Stderr, "graphics.gd: source change detected, rebuilding...")
+		if err := reloadsBuildGuest(); err == nil {
+			reloadsExitCode.CompareAndSwap(reloadsKeepRunning, reloadsSwap)
+		}
+	}
+	reloadsReportBuild()
+	stack[0] = 0
+	if reloadsBuiltOK.Load() {
+		stack[0] = 1
+	}
 }
 
 // reloadsSourceStamp hashes the name, size and mtime of every .go file
@@ -225,17 +369,14 @@ func reloadsSourceStamp(dir string) uint64 {
 
 func reloadsWatch() {
 	dir := reloadsProjectDir()
-	last := reloadsSourceStamp(dir)
 	for {
 		time.Sleep(500 * time.Millisecond)
 		if reloadsExitCode.Load() == reloadsShutdown {
 			return
 		}
-		stamp := reloadsSourceStamp(dir)
-		if stamp == last {
+		if reloadsSourceStamp(dir) == reloadsBuiltStamp.Load() {
 			continue
 		}
-		last = stamp
 		fmt.Fprintln(os.Stderr, "graphics.gd: source change detected, rebuilding...")
 		if err := reloadsBuildGuest(); err != nil {
 			fmt.Fprintln(os.Stderr, "graphics.gd: reload build failed, keeping the running build:", err)
@@ -281,6 +422,7 @@ var (
 	reloadsEngineClassID    uint64                             // last engine id handed out
 	reloadsDeduped          = map[string]bool{}                // classes whose re-registration was skipped this session
 	reloadsInstances        = map[uint64]reloadsInstanceInfo{} // extension instances by id
+	reloadsInstanceOf       = map[uint64]uint64{}              // the id of an object's instance
 	reloadsEngineTokens     = map[uint64]reloadsMethodKey{}    // engine token -> the method it stands for
 	reloadsEngineTokenOf    = map[reloadsMethodKey]uint64{}    // and back, a method keeps its engine token across modules
 	reloadsModuleTokens     = map[reloadsMethodKey]uint64{}    // current module's token for each method (0: it has none)
@@ -367,16 +509,20 @@ func reloadsAdoptInstances() {
 			continue // class no longer exists; the object stays inert
 		}
 		stack := []uint64{uint64(token), p.info.obj}
-		reloadsGuestMu.Lock()
+		entry := reloadsGuestEnter()
 		err := reloadsAdoptFn.CallWithStack(reloadsCtx, stack)
-		reloadsGuestMu.Unlock()
+		reloadsGuestLeave(entry)
 		if err != nil {
 			fmt.Fprintln(os.Stderr, "graphics.gd: failed to adopt instance of", p.info.class+":", err)
 			continue
 		}
+		if reloadsTrace {
+			fmt.Fprintf(os.Stderr, "graphics.gd: handed over %s %x: id %d\n", p.info.class, p.info.obj, stack[0])
+		}
 		if newID := stack[0]; newID != 0 {
 			reloadsStateMu.Lock()
 			reloadsInstances[newID] = reloadsInstanceInfo{obj: p.info.obj, class: p.info.class, epoch: current}
+			reloadsInstanceOf[p.info.obj] = newID
 			reloadsStateMu.Unlock()
 		}
 	}
@@ -512,6 +658,7 @@ func reloadsInstantiateControl() error {
 	_, err := reloadsRuntime.NewHostModuleBuilder("reloads").
 		NewFunctionBuilder().WithGoModuleFunction(reloadsOutsideGuest(reloadsHostReady), nil, nil).Export("ready").
 		NewFunctionBuilder().WithGoModuleFunction(reloadsOutsideGuest(reloadsHostYield), nil, []api.ValueType{api.ValueTypeI32}).Export("yield").
+		NewFunctionBuilder().WithGoModuleFunction(reloadsOutsideGuest(reloadsHostBuild), nil, []api.ValueType{api.ValueTypeI32}).Export("build").
 		Instantiate(reloadsCtx)
 	return err
 }
@@ -541,6 +688,17 @@ func reloadsHostReady(_ context.Context, m api.Module, stack []uint64) {
 	// Hand engine objects that survived a module swap over to this
 	// module, now that its classes are registered.
 	reloadsAdoptInstances()
+	if adopt := m.ExportedFunction("reloads_adopt_script"); adopt != nil {
+		reloadsScriptAdoptFn = func(script, owner uint64) {
+			entry := reloadsGuestEnter()
+			err := adopt.CallWithStack(reloadsCtx, []uint64{script, owner})
+			reloadsGuestLeave(entry)
+			if err != nil {
+				fmt.Fprintln(os.Stderr, "graphics.gd: failed to hand over a script instance:", err)
+			}
+		}
+		reloadsAdoptScripts()
+	}
 	reloadsStateMu.Lock()
 	fmt.Fprintln(os.Stderr, "graphics.gd: serving classes:", reloadsClasses)
 	reloadsStateMu.Unlock()
@@ -560,8 +718,12 @@ func reloadsHostReady(_ context.Context, m api.Module, stack []uint64) {
 }
 
 func reloadsHostYield(_ context.Context, m api.Module, stack []uint64) {
+	reloadsReportBuild()
 	reloadsUnwindDeadGuest()
 	if code := reloadsExitCode.Load(); code != reloadsKeepRunning {
+		if code == reloadsSwap {
+			reloadsKeepScripts() // while the module can still be asked.
+		}
 		stack[0] = uint64(code)
 		return
 	}
@@ -570,10 +732,26 @@ func reloadsHostYield(_ context.Context, m api.Module, stack []uint64) {
 		// the frame chain wakes us with something to do.
 		reloadsPark()
 		reloadsUnwindDeadGuest()
+		if reloadsExitCode.Load() == reloadsSwap {
+			reloadsKeepScripts()
+		}
 		stack[0] = uint64(reloadsExitCode.Load())
 		return
 	}
-	if reloadsEngine().Library.Iteration() {
+	iterate := func() bool {
+		// A thread that is inside the guest on top of its _start has to be
+		// done before _start goes on, and may be waiting on this one for
+		// that (the engine's main thread): the frames keep coming.
+		for {
+			if reloadsEngine().Library.Iteration() {
+				return true
+			}
+			if !reloadsGuestEnteredAbove() || reloadsExitCode.Load() != reloadsKeepRunning {
+				return false
+			}
+		}
+	}
+	if iterate() {
 		reloadsExitCode.Store(reloadsShutdown)
 		// Tear the engine down before handing control back: the guest
 		// must outlive the scene tree (its nodes call into the guest's
@@ -639,7 +817,16 @@ func reloadsFallback(reason string, err error) {
 		fmt.Fprintf(os.Stderr, "graphics.gd: hot reloading is off (%s)\n", reason)
 	}
 	reloadsSession = nil // Scene takes the ordinary path from here on.
+	reloadsFellBack = reloadsNative != nil
 	classdb.ReloadsFallback()
+	if reloadsLoading && !engineStarted {
+		// The project is in its LoadingScene call, which returns to it with
+		// the engine started: what it does next (adding nodes to the tree,
+		// say) is part of the project too, and its Scene call runs it.
+		reloadsGaveUp = true
+		LoadingScene()
+		return
+	}
 	Scene()
 }
 
@@ -668,7 +855,7 @@ func reloadsRun() {
 	// cannot target wasm runs the host's classes instead of opening an
 	// editor with none of them.
 	if err := reloadsPrepareRuntime(); err != nil {
-		reloadsFallback("the project does not build for wasip1/wasm", err)
+		reloadsFallback("the project does not build for wasip1/wasm, so it runs as it was when gd last built it", err)
 		return
 	}
 	defer reloadsRuntime.Close(reloadsCtx)
@@ -788,9 +975,9 @@ func reloadsRun() {
 		}
 		// The module's _start runs the project's main inside this call,
 		// and leaves it only when the module exits, so the guest is
-		// entered here (see reloadsGuestMu) and only let go once the
+		// entered here (see reloadsGuestState) and only let go once the
 		// module is closed.
-		reloadsGuestMu.Lock()
+		entry := reloadsGuestEnter()
 		mod, err := reloadsRuntime.InstantiateModule(reloadsCtx, compiled, config)
 		if err != nil && !reloadsGuestDead.Load() {
 			if exit, ok := err.(*sys.ExitError); !ok || exit.ExitCode() != 0 {
@@ -802,7 +989,7 @@ func reloadsRun() {
 		if mod != nil {
 			mod.Close(reloadsCtx)
 		}
-		reloadsGuestMu.Unlock()
+		reloadsGuestLeave(entry)
 		if reloadsGuestDead.Load() {
 			// The guest exited on its own (see reloadsGuestDied): its
 			// build would only die again, so drop it and run host-driven

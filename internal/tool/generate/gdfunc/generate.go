@@ -261,7 +261,7 @@ func Generate(w io.Writer, classDB map[string]gdjson.Class, pkg string, class gd
 				// Engine.Pointer returns are unwrapped back to gdunsafe.Pointer.
 				fmt.Fprintf(w, "\t\t"+prefix+"UnsafeSet(p_back, %s)\n", gdtype.Name(result).CallframeValue(ret))
 			} else if isPtr {
-				fmt.Fprintf(w, "ptr, ok := %s\n", gdtype.Name(result).EndPointer(ret))
+				fmt.Fprintf(w, "ptr, ok := %s\n", gdtype.Name(result).EndResult(ret))
 				fmt.Fprintf(w, "\n\t\tif !ok {\n")
 				fmt.Fprintf(w, "\t\t\treturn\n")
 				fmt.Fprintf(w, "\t\t}\n")

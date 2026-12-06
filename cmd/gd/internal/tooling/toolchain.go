@@ -64,6 +64,9 @@ type toolchain struct {
 // wrapping jar tools in a `java -jar` launch.
 func (exe toolchain) command(path string, args ...string) (*exec.Cmd, error) {
 	if !exe.Jar {
+		if exe.Name == "go" {
+			args = overlaid(args)
+		}
 		return exec.Command(path, args...), nil
 	}
 	java, err := exec.LookPath("java")

@@ -1,204 +1,95 @@
 package golang
 
 import (
-	gdunsafe "graphics.gd"
-	"graphics.gd/classdb"
 	"graphics.gd/classdb/Script"
 	"graphics.gd/classdb/ScriptLanguage"
 	"graphics.gd/classdb/ScriptLanguageExtension"
+	"graphics.gd/internal/gdclass"
 	"graphics.gd/variant/Object"
 )
 
+// Language is the "Go" script language.
 type Language struct {
 	ScriptLanguageExtension.Extension[Language] `gd:"GoLanguage"`
+
+	frames   int
+	receiver string // the class of the script that FindFunction was last asked of
+	project  string // the directory of the project, for resource
+	profiler profiler
 }
 
-func (lang *Language) GetName() string { return "Go" }
-func (lang *Language) Init()           {}
-func (lang *Language) GetType() string { return classdb.NameFor[GoScript]() }
-
-// GetExtension should return the file extension for source files.
-func (lang *Language) GetExtension() string { return "go" }
-
-func (lang *Language) Finish() {}
-
-// GetReservedWords returns a list of reserved words that cannot be used as
-// identifiers.
-func (lang *Language) GetReservedWords() []string {
-	return []string{
-		"break", "default", "func", "interface", "select",
-		"case", "defer", "go", "map", "struct",
-		"chan", "else", "goto", "package", "switch",
-		"const", "fallthrough", "if", "range", "type",
-		"continue", "for", "import", "return", "var",
-	}
-}
-
-// IsControlFlowKeyword returns true if the keyword is a control flow keyword.
-func (lang *Language) IsControlFlowKeyword(keyword string) bool {
+func (*Language) GetName() string      { return "Go" }
+func (*Language) Init()                {}
+func (*Language) GetType() string      { return "GoScript" }
+func (*Language) GetExtension() string { return "go" }
+func (*Language) Finish()              {}
+func (*Language) IsControlFlowKeyword(keyword string) bool {
 	switch keyword {
-	case "break", "continue", "fallthrough", "return", "for", "if", "defer", "switch", "else", "goto":
+	case "break", "case", "continue", "default", "defer", "else", "fallthrough", "for", "go", "goto", "if", "range", "return", "select", "switch":
 		return true
-	default:
-		return false
 	}
+	return false
 }
-
-func (lang *Language) GetCommentDelimiters() []string {
-	return []string{"//", "/* "}
+func (*Language) GetReservedWords() []string {
+	return []string{"break", "case", "chan", "const", "continue", "default", "defer", "else", "fallthrough", "for", "func", "go", "goto", "if", "import", "interface", "map", "package", "range", "return", "select", "struct", "switch", "type", "var"}
 }
+func (*Language) GetCommentDelimiters() []string    { return []string{"//", "/* */"} }
+func (*Language) GetDocCommentDelimiters() []string { return nil }
+func (*Language) GetStringDelimiters() []string     { return []string{`" "`, "` `", "' '"} }
 
-// GetDocCommentDelimiters should return the comment delimeters for the language.
-func (lang *Language) GetDocCommentDelimiters() []string {
-	return []string{"//", "/* "}
-}
-
-// GetStringDelimiters should return the string delimiters for the language.
-func (lang *Language) GetStringDelimiters() []string {
-	return []string{"\" \"", "' '", "` `"}
-}
-
-func (lang *Language) MakeTemplate(template string, class_name string, base_class_name string) Script.Instance {
-	return Script.Nil
-}
-
-func (lang *Language) GetBuiltinTemplates(object string) [][]ScriptLanguageExtension.Template {
+func (*Language) CreateScript() Object.Instance { return new(GoScript).AsObject() }
+func (*Language) HasNamedClasses() bool         { return true }
+func (*Language) SupportsBuiltinMode() bool     { return false }
+func (*Language) SupportsDocumentation() bool   { return true }
+func (*Language) CanInheritFromFile() bool      { return false }
+func (*Language) OpenInExternalEditor(script Script.Instance, line int, column int) error {
 	return nil
 }
-
-func (lang *Language) IsUsingTemplates() bool {
-	return false
-}
-
-func (lang *Language) Validate(script, path string, functions, errors, warnings, safe_lines bool) ScriptLanguageExtension.Validation {
-	return ScriptLanguageExtension.Validation{}
-}
-func (lang *Language) ValidatePath(path string) string {
-	return ""
-}
-func (lang *Language) CreateScript() Object.Instance {
-	return Object.Nil
-}
-
-func (lang *Language) HasNamedClasses() bool       { return false }
-func (lang *Language) SupportsBuiltinMode() bool   { return false }
-func (lang *Language) SupportsDocumentation() bool { return false }
-func (lang *Language) CanInheritFromFile() bool    { return false }
-
-func (lang *Language) FindFunction(class_name, function_name string) int {
-	return 0
-}
-func (lang *Language) MakeFunction(class_name, function_name string, function_args []string) string {
-	return ""
-}
-func (lang *Language) CanMakeFunction() bool {
-	return false
-}
-func (lang *Language) OpenInExternalEditor(script Script.Instance, line int, column int) error {
-	return nil
-}
-func (lang *Language) OverridesExternalEditor() bool {
-	return false
-}
-func (lang *Language) PreferredFileNameCasing() ScriptLanguage.ScriptNameCasing {
+func (*Language) OverridesExternalEditor() bool { return false }
+func (*Language) PreferredFileNameCasing() ScriptLanguage.ScriptNameCasing {
 	return ScriptLanguage.ScriptNameCasingSnakeCase
 }
-func (lang *Language) CompleteCode(code string, path string, owner Object.Instance) ScriptLanguageExtension.Completion {
-	return ScriptLanguageExtension.Completion{}
-}
-func (lang *Language) LookupCode(code, symbol, path string, owner Object.Instance) ScriptLanguageExtension.Code {
-	return ScriptLanguageExtension.Code{}
-}
-func (lang *Language) AutoIndentCode(code string, from, upto int) string {
-	return ""
-}
-func (lang *Language) AddGlobalConstant(name string, value any)      {}
-func (lang *Language) AddNamedGlobalConstant(name string, value any) {}
-func (lang *Language) RemoveNamedGlobalConstant(name string)         {}
-
-func (lang *Language) ThreadEnter() {}
-func (lang *Language) ThreadExit()  {}
-
-func (lang *Language) DebugGetError() string {
-	return ""
-}
-func (lang *Language) DebugGetStackLevelCount() int {
-	return 0
-}
-func (lang *Language) DebugGetStackLevelLine(level int) int {
-	return 0
-}
-func (lang *Language) DebugGetStackLevelFunction(level int) string {
-	return ""
-}
-
-func (lang *Language) DebugGetStackLevelSource(level int) string {
-	return ""
-}
-
-func (lang *Language) DebugGetStackLevelLocals(level, max_subitems, max_depth int) ScriptLanguageExtension.StackLevelLocals {
+func (*Language) AddGlobalConstant(name string, value any)      {}
+func (*Language) AddNamedGlobalConstant(name string, value any) {}
+func (*Language) RemoveNamedGlobalConstant(name string)         {}
+func (*Language) ThreadEnter()                                  {}
+func (*Language) ThreadExit()                                   {}
+func (*Language) DebugGetError() string                         { return "" }
+func (*Language) DebugGetStackLevelCount() int                  { return 0 }
+func (*Language) DebugGetStackLevelLine(level int) int          { return 0 }
+func (*Language) DebugGetStackLevelFunction(level int) string   { return "" }
+func (*Language) DebugGetStackLevelSource(level int) string     { return "" }
+func (*Language) DebugGetStackLevelLocals(level int, max_subitems int, max_depth int) ScriptLanguageExtension.StackLevelLocals {
 	return ScriptLanguageExtension.StackLevelLocals{}
 }
-
-func (lang *Language) DebugGetStackLevelMembers(level, max_subitems, max_depth int) ScriptLanguageExtension.StackLevelMembers {
+func (*Language) DebugGetStackLevelMembers(level int, max_subitems int, max_depth int) ScriptLanguageExtension.StackLevelMembers {
 	return ScriptLanguageExtension.StackLevelMembers{}
 }
-
-func (lang *Language) DebugGetStackLevelInstance(level int) gdunsafe.Pointer {
-	return 0
-}
-
-func (lang *Language) DebugGetGlobals(max_subitems, max_depth int) ScriptLanguageExtension.Globals {
+func (*Language) DebugGetStackLevelInstance(level int) uintptr { return 0 }
+func (*Language) DebugGetGlobals(max_subitems int, max_depth int) ScriptLanguageExtension.Globals {
 	return ScriptLanguageExtension.Globals{}
 }
-
-func (lang *Language) DebugParseStackLevelExpression(level int, expression string, max_subitems, max_depth int) string {
+func (*Language) DebugParseStackLevelExpression(level int, expression string, max_subitems int, max_depth int) string {
 	return ""
 }
+func (*Language) ReloadAllScripts()                                         {}
+func (*Language) ReloadScripts(scripts []Script.Instance, soft_reload bool) {}
+func (*Language) ReloadToolScript(script Script.Instance, soft_reload bool) {}
+func (*Language) GetRecognizedExtensions() []string                         { return []string{"go"} }
 
-func (lang *Language) DebugGetCurrentStackInfo() []ScriptLanguageExtension.StackInfo {
-	return nil
+// Frame is called by the engine every frame: every so often, in the editor,
+// it sees to it that the editor's theme has the icon of a Go script.
+func (l *Language) Frame() {
+	if l.frames++; l.frames%120 == 1 {
+		themeIcon()
+	}
 }
-
-func (lang *Language) ReloadAllScripts()                                          {}
-func (lang *Language) ReloadScripts(scripts []Script.Instance, soft_reload bool)  {}
-func (lang *Language) ReloadToolScript(scripts Script.Instance, soft_reload bool) {}
-
-// GetRecognizedExtensions returns a list of file extensions that the language
-// is aware of.
-func (lang *Language) GetRecognizedExtensions() []string {
-	return []string{"go"}
-}
-
-func (lang *Language) GetPublicFunctions() [][]struct{} {
-	return nil
-}
-
-func (lang *Language) GetPublicConstants() []ScriptLanguageExtension.Constant {
-	return nil
-}
-
-func (lang *Language) GetPublicAnnotations() [][]struct{} {
-	return nil
-}
-
-func (lang *Language) ProfilingStart() {}
-func (lang *Language) ProfilingStop()  {}
-
-func (lang *Language) ProfilingSetSaveNativeCalls(enable bool) {}
-
-func (lang *Language) ProfilingGetAccumulatedData(info_array *ScriptLanguageExtension.ProfilingInfo, info_max int) int {
-	return 0
-}
-
-func (lang *Language) ProfilingGetFrameData(info_array *ScriptLanguageExtension.ProfilingInfo, info_max int) int {
-	return 0
-}
-
-func (lang *Language) Frame() {}
-
-func (lang *Language) HandlesGlobalClassType(ctype string) bool { return false }
-
-func (lang *Language) GetGlobalClassName(path string) ScriptLanguageExtension.ClassName {
-	return ScriptLanguageExtension.ClassName{}
+func (*Language) HandlesGlobalClassType(atype string) bool { return atype == "GoScript" }
+func (*Language) GetGlobalClassName(path string) ScriptLanguageExtension.ClassName {
+	rtype, ok := gdclass.Scripts[path]
+	if !ok {
+		return ScriptLanguageExtension.ClassName{}
+	}
+	info := gdclass.ScriptDescribe(rtype)
+	return ScriptLanguageExtension.ClassName{Name: info.Name, BaseType: info.Base, IsTool: info.Tool}
 }

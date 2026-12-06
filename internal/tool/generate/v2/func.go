@@ -479,7 +479,7 @@ func (classDB ClassDB) simpleVirtualCall(w io.Writer, class gdjson.Class, method
 			// Engine.Pointer returns are unwrapped back to gdunsafe.Pointer.
 			fmt.Fprintf(w, "\t\tgd.UnsafeSet(p_back, %s)\n", gdtype.Name(resultExpert).CallframeValue(ret))
 		} else if needsLifetime {
-			fmt.Fprintf(w, "ptr, ok := %s\n", gdtype.Name(resultExpert).EndPointer(ret))
+			fmt.Fprintf(w, "ptr, ok := %s\n", gdtype.Name(resultExpert).EndResult(ret))
 			fmt.Fprintf(w, "\n\t\tif !ok {\n")
 			fmt.Fprintf(w, "\t\t\treturn\n")
 			fmt.Fprintf(w, "\t\t}\n")

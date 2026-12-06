@@ -5,6 +5,8 @@ import (
 	"sync"
 	"unsafe"
 
+	gdunsafe "graphics.gd"
+
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/gdreference"
 )
@@ -164,3 +166,43 @@ func (class *ExtensionInherits[S, T]) AsObject() [1]gdreference.Object {
 // constructor of the class, so that its code can be generated in the
 // background, before the first material is created.
 var OnRegisterShader func(construct func() reflect.Value)
+
+// ScriptInfo describes a Go class that is attached to objects as a script.
+type ScriptInfo struct {
+	Name       string                // of the class
+	Base       string                // the class it extends
+	Tool       bool                  // runs in the editor
+	Methods    []string              // by the names the engine calls them
+	Signals    []string              // by the names the engine knows them
+	Properties []reflect.StructField // named as the engine knows them
+}
+
+// ScriptAttach and ScriptDescribe are set by classdb, for the Go script
+// language (internal/golang): they are how a Go class is attached to an
+// object that exists already, as its script.
+var (
+	ScriptAttach   func(rtype reflect.Type, owner, script, language gdunsafe.Object) gdunsafe.ScriptInstance
+	ScriptDescribe func(rtype reflect.Type) ScriptInfo
+)
+
+// ScriptProfile is set by the Go script language while the editor profiles
+// the project's scripts: it is called as a method of a script is called by
+// the engine, and what it returns when the method has returned.
+var ScriptProfile func(rtype reflect.Type, method reflect.Method) (done func())
+
+// Scripts are the Go classes that were registered as scripts
+// (classdb/Script.Register), by the path of each script's file.
+var Scripts = make(map[string]reflect.Type)
+
+// OnRegisterScript is set by the Go script language, which is only made
+// known to the engine by a program that registers a script: it is called
+// each time one is.
+var OnRegisterScript func()
+
+// RegisterScript has the class rtype be what the script at path runs.
+func RegisterScript(path string, rtype reflect.Type) {
+	Scripts[path] = rtype
+	if OnRegisterScript != nil {
+		OnRegisterScript()
+	}
+}

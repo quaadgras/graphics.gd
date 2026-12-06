@@ -233,7 +233,7 @@ func (Instance) _make_tooltip_for_path(impl func(ptr gdclass.Receiver, path stri
 		defer gdreference.EndObject(gdclass.GetControl(base[0])[0])
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, path.String(), gd.DictionaryAs[map[string]any](metadata), base)
-		ptr, ok := gdreference.EndObject(gdclass.GetControl(ret[0])[0])
+		ptr, ok := gdreference.ResultObject(gdclass.GetControl(ret[0])[0])
 
 		if !ok {
 			return
@@ -313,7 +313,7 @@ func (class) _make_tooltip_for_path(impl func(ptr gdclass.Receiver, path String.
 		defer gdreference.EndObject(gdclass.GetControl(base[0])[0])
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, path, metadata, base)
-		ptr, ok := gdreference.EndObject(gdclass.GetControl(ret[0])[0])
+		ptr, ok := gdreference.ResultObject(gdclass.GetControl(ret[0])[0])
 
 		if !ok {
 			return

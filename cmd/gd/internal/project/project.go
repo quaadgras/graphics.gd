@@ -55,7 +55,18 @@ var (
 	Version           string // extracted from project.godot config/version
 
 	IncludesGo bool
+	Shared     bool // the Go module and the Godot project are the one directory.
 )
+
+// sharedLayout reports whether dir is a Godot project itself, instead of
+// having one in its graphics directory.
+func sharedLayout(dir string) bool {
+	if _, err := os.Stat(filepath.Join(dir, "graphics", "project.godot")); err == nil {
+		return false
+	}
+	_, err := os.Stat(filepath.Join(dir, "project.godot"))
+	return err == nil
+}
 
 func AndroidSafePackageName(name string) string {
 	return strings.ReplaceAll(name, "-", "_")
@@ -111,6 +122,11 @@ func Setup(build_godot func() error) error {
 	// make them a module that requires graphics.gd (unless gd was asked to
 	// run a particular file, which go runs without one).
 	if _, hasGoMod := findUp(wd, "go.mod"); !hasGoMod && !specificGoFile {
+		// the module is made where the project is, which gd may have been
+		// run from below of.
+		if err := os.Chdir(wd); err != nil {
+			return xray.New(err)
+		}
 		if err := tooling.Go.Exec("mod", "init", filepath.Base(wd)); err != nil {
 			return xray.New(err)
 		}
@@ -120,12 +136,31 @@ func Setup(build_godot func() error) error {
 		if err := tooling.Go.Exec("get", "graphics.gd@release"); err != nil {
 			return xray.New(err)
 		}
+		// gd is a tool of the module, at the version of graphics.gd that it
+		// requires: that is the gd that builds the project from now on.
+		if err := tooling.Go.Exec("get", "-tool", "graphics.gd/cmd/gd"); err != nil {
+			return xray.New(err)
+		}
 	}
 	IncludesGo = true
 	Name = filepath.Base(wd)
 	Directory = wd
 	GraphicsDirectory = filepath.Join(wd, "graphics")
 	ReleasesDirectory = filepath.Join(wd, "releases")
+	// A Godot project that Go code was added to has its go.mod beside its
+	// project.godot: the one directory is the Go module and the Godot
+	// project, with the Go files among its scenes and assets.
+	Shared = sharedLayout(wd)
+	if Shared {
+		GraphicsDirectory = wd
+		// the releases are not resources of the project they are in.
+		if err := os.MkdirAll(ReleasesDirectory, 0o755); err != nil {
+			return xray.New(err)
+		}
+		if err := SetupFile(false, filepath.Join(ReleasesDirectory, ".gdignore"), ""); err != nil {
+			return xray.New(err)
+		}
+	}
 	if runtime.GOOS == "android" {
 		// The Godot Android Editor app cannot read Termux's private home
 		// directory, so the Godot project is staged on shared storage and
@@ -166,7 +201,12 @@ func Setup(build_godot func() error) error {
 			return xray.New(err)
 		}
 	}
-	if err := SetupPresets(filepath.Join(GraphicsDirectory, "export_presets.cfg"), export_presets_cfg, filepath.Base(wd), AndroidSafePackageName(filepath.Base(wd)), AppleSafePackageName(filepath.Base(wd))); err != nil {
+	presets := export_presets_cfg
+	if Shared {
+		// the releases directory is in the project, not beside it.
+		presets = strings.ReplaceAll(presets, `export_path="../releases/`, `export_path="./releases/`)
+	}
+	if err := SetupPresets(filepath.Join(GraphicsDirectory, "export_presets.cfg"), presets, filepath.Base(wd), AndroidSafePackageName(filepath.Base(wd)), AppleSafePackageName(filepath.Base(wd))); err != nil {
 		return xray.New(err)
 	}
 	if err := SetupFile(false, filepath.Join(GraphicsDirectory, ".gitignore"), gitignore); err != nil {
@@ -177,6 +217,12 @@ func Setup(build_godot func() error) error {
 	if err := SetupIcon(); err != nil {
 		return xray.New(err)
 	}
+	// before anything is built: on a musl host, that is next.
+	generated, err := GenerateScripts()
+	if err != nil {
+		return xray.New(err)
+	}
+	tooling.SetOverlay(overlayName(), generated)
 	if err := build_godot(); err != nil {
 		return xray.New(err)
 	}
@@ -198,7 +244,7 @@ func Setup(build_godot func() error) error {
 			return xray.New(err)
 		}
 	}
-	if err := SetupFile(true, filepath.Join(GraphicsDirectory, "library.gdextension"), muslHostLibrary(library_gdextension), gdextension_version); err != nil {
+	if err := SetupFile(true, filepath.Join(GraphicsDirectory, "library.gdextension"), libraryExtension(false), gdextension_version); err != nil {
 		return xray.New(err)
 	}
 	// On android the .godot directory is not created by Import (which is
@@ -206,8 +252,15 @@ func Setup(build_godot func() error) error {
 	if err := os.MkdirAll(filepath.Join(GraphicsDirectory, ".godot"), 0755); err != nil {
 		return xray.New(err)
 	}
-	if err := SetupFile(false, filepath.Join(GraphicsDirectory, ".godot", "extension_list.cfg"), extension_list_cfg); err != nil {
+	if err := setupExtensionList(filepath.Join(GraphicsDirectory, ".godot", "extension_list.cfg")); err != nil {
 		return xray.New(err)
+	}
+	if Shared {
+		// the engine runs main through this main loop, which a project that
+		// gd did not create has yet to name.
+		if err := setProjectSetting("[application]", "run/main_loop_type", `"GoMainLoop"`, false); err != nil {
+			return xray.New(err)
+		}
 	}
 	return nil
 }
@@ -568,4 +621,30 @@ func CopyFile(src, dst string) error {
 		return err
 	}
 	return os.Chmod(dst, srcInfo.Mode())
+}
+
+// setupExtensionList has the list of extensions that the engine loads (which
+// the editor writes as it scans the project) include the project's own, among
+// any others that a project gd did not create has.
+func setupExtensionList(path string) error {
+	entry := strings.TrimSpace(extension_list_cfg)
+	data, err := os.ReadFile(path)
+	if os.IsNotExist(err) {
+		return SetupFile(false, path, extension_list_cfg)
+	}
+	if err != nil {
+		return xray.New(err)
+	}
+	for line := range strings.SplitSeq(string(data), "\n") {
+		if strings.TrimSpace(line) == entry {
+			return nil
+		}
+	}
+	if len(data) > 0 && data[len(data)-1] != '\n' {
+		data = append(data, '\n')
+	}
+	if err := os.WriteFile(path, append(data, entry+"\n"...), 0o644); err != nil {
+		return xray.New(err)
+	}
+	return nil
 }

@@ -333,7 +333,7 @@ func (Instance) _get_importer_name(impl func(ptr gdclass.Receiver) string) (cb g
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -349,7 +349,7 @@ func (Instance) _get_visible_name(impl func(ptr gdclass.Receiver) string) (cb gd
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -382,7 +382,7 @@ func (Instance) _get_preset_name(impl func(ptr gdclass.Receiver, preset_index in
 		var preset_index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(preset_index))
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -435,7 +435,7 @@ func (Instance) _get_save_extension(impl func(ptr gdclass.Receiver) string) (cb 
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -451,7 +451,7 @@ func (Instance) _get_resource_type(impl func(ptr gdclass.Receiver) string) (cb g
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -645,7 +645,7 @@ func (class) _get_importer_name(impl func(ptr gdclass.Receiver) String.Readable)
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return
@@ -657,7 +657,7 @@ func (class) _get_visible_name(impl func(ptr gdclass.Receiver) String.Readable) 
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return
@@ -677,7 +677,7 @@ func (class) _get_preset_name(impl func(ptr gdclass.Receiver, preset_index int64
 		var preset_index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, preset_index)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return
@@ -716,7 +716,7 @@ func (class) _get_save_extension(impl func(ptr gdclass.Receiver) String.Readable
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return
@@ -728,7 +728,7 @@ func (class) _get_resource_type(impl func(ptr gdclass.Receiver) String.Readable)
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return

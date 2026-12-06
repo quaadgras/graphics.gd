@@ -1396,7 +1396,7 @@ func (Instance) _space_get_direct_state(impl func(ptr gdclass.Receiver, space RI
 		var space = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Space2D(space))
-		ptr, ok := gdreference.EndObject(gdclass.GetPhysicsDirectSpaceState2D(ret[0])[0])
+		ptr, ok := gdreference.ResultObject(gdclass.GetPhysicsDirectSpaceState2D(ret[0])[0])
 
 		if !ok {
 			return
@@ -2776,7 +2776,7 @@ func (Instance) _body_get_direct_state(impl func(ptr gdclass.Receiver, body RID.
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Body2D(body))
-		ptr, ok := gdreference.EndObject(gdclass.GetPhysicsDirectBodyState2D(ret[0])[0])
+		ptr, ok := gdreference.ResultObject(gdclass.GetPhysicsDirectBodyState2D(ret[0])[0])
 
 		if !ok {
 			return
@@ -3422,7 +3422,7 @@ func (class) _space_get_direct_state(impl func(ptr gdclass.Receiver, space RID.A
 		var space = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, space)
-		ptr, ok := gdreference.EndObject(gdclass.GetPhysicsDirectSpaceState2D(ret[0])[0])
+		ptr, ok := gdreference.ResultObject(gdclass.GetPhysicsDirectSpaceState2D(ret[0])[0])
 
 		if !ok {
 			return
@@ -4218,7 +4218,7 @@ func (class) _body_get_direct_state(impl func(ptr gdclass.Receiver, body RID.Any
 		var body = gd.UnsafeGet[RID.Any](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, body)
-		ptr, ok := gdreference.EndObject(gdclass.GetPhysicsDirectBodyState2D(ret[0])[0])
+		ptr, ok := gdreference.ResultObject(gdclass.GetPhysicsDirectBodyState2D(ret[0])[0])
 
 		if !ok {
 			return

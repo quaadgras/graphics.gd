@@ -414,7 +414,7 @@ func (Instance) _get_vcs_name(impl func(ptr gdclass.Receiver) string) (cb gd.Ext
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -531,7 +531,7 @@ func (Instance) _get_current_branch_name(impl func(ptr gdclass.Receiver) string)
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -812,7 +812,7 @@ func (class) _get_vcs_name(impl func(ptr gdclass.Receiver) String.Readable) (cb 
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return
@@ -895,7 +895,7 @@ func (class) _get_current_branch_name(impl func(ptr gdclass.Receiver) String.Rea
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return

@@ -57,6 +57,16 @@ func Detect(wd string, args []string) (Kind, string) {
 		return Godot, godotDir
 	}
 	if hasGodot && (!hasGoMod || within(godotDir, goDir)) {
+		// Go files that use graphics.gd, beside a project.godot and with no
+		// go.mod yet: Go code was added to the Godot project.
+		if !hasGoMod {
+			files, _ := filepath.Glob(filepath.Join(godotDir, "*.go"))
+			for _, file := range files {
+				if importsGraphics(file) {
+					return Graphics, godotDir
+				}
+			}
+		}
 		return Godot, godotDir
 	}
 	if hasGoMod {
@@ -135,6 +145,20 @@ func importsStartup(path string) bool {
 	}
 	for _, spec := range file.Imports {
 		if path, err := strconv.Unquote(spec.Path.Value); err == nil && path == "graphics.gd/startup" {
+			return true
+		}
+	}
+	return false
+}
+
+// importsGraphics reports whether the Go file imports a package of graphics.gd.
+func importsGraphics(path string) bool {
+	file, err := parser.ParseFile(token.NewFileSet(), path, nil, parser.ImportsOnly)
+	if err != nil {
+		return false
+	}
+	for _, spec := range file.Imports {
+		if path, err := strconv.Unquote(spec.Path.Value); err == nil && strings.HasPrefix(path, "graphics.gd/") {
 			return true
 		}
 	}

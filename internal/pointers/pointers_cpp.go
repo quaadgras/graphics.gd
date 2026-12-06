@@ -111,6 +111,13 @@ func Raw[T Generic[T, P], P Size](ptr P) T {
 	return T(Structure[T, P]{entry: made(ptr, raw)})
 }
 
+// IsRaw reports whether the pointer was made with [Raw], and has a value:
+// one that is somebody else's to free, which [End] does not give up.
+func IsRaw[T Generic[T, P], P Size](ptr T) bool {
+	p := Structure[T, P](ptr)
+	return p.entry != nil && p.entry.is(raw)
+}
+
 // Cut either ends the pointer (true) or gets it (false).
 func Cut[T Generic[T, P], P Size](ptr T, end bool) P {
 	if end {

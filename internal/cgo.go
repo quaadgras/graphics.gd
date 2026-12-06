@@ -4,6 +4,10 @@ package gd
 
 import (
 	"structs"
+	"unsafe"
+
+	gdunsafe "graphics.gd"
+	"graphics.gd/internal/pointers"
 )
 
 type ObjectID uint64
@@ -112,6 +116,16 @@ type ScriptLanguageExtensionProfilingInfo struct {
 	SelfTime     uint64
 	InternalTime uint64
 }
+
+// SetSignature sets the name of the function that the profile is of. The
+// engine reads the name where it is: it has to be kept.
+func (info *ScriptLanguageExtensionProfilingInfo) SetSignature(name StringName) {
+	raw := pointers.Get(name)
+	info.Signature = *(*gdptr)(unsafe.Pointer(&raw))
+}
+
+var profilingSignature gdunsafe.StringName
+var _ [unsafe.Sizeof(profilingSignature) - unsafe.Sizeof(gdptr(0))]byte // a name is no smaller than a pointer
 type Glyph struct {
 	_ structs.HostLayout
 

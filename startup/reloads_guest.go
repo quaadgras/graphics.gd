@@ -41,6 +41,14 @@ type reloadsImport = func(memory unsafe.Pointer, stack []uint64)
 // the function it stands in front of.
 var reloadsImports = map[string]func(next reloadsImport) reloadsImport{}
 
+// reloadsEditorPlugins are the editor plugin classes that were added, guarded
+// by reloadsStateMu.
+var reloadsEditorPlugins = map[string]bool{}
+
+// reloadsSetInstance is gd_object_set_instance, which sets the instance of an
+// object and leaves its association as it is.
+var reloadsSetInstance reloadsImport
+
 func reloadsValueTypes(letters string) []api.ValueType {
 	types := make([]api.ValueType, len(letters))
 	for i, letter := range letters {
@@ -86,6 +94,15 @@ type reloadsGuestExports struct {
 	on_instance_virtual_call, on_instance_checked_call, on_instance_dynamic_call                        api.Function
 	on_callable_call, on_callable_is_valid, on_callable_free, on_callable_hash                          api.Function
 	on_callable_equal, on_callable_less_than, on_callable_to_string, on_callable_argument_count         api.Function
+
+	// script instances (see reloads_scripts.go).
+	on_script_property_set, on_script_property_get, on_script_property_list  api.Function
+	on_script_property_type, on_script_property_state, on_script_is_category api.Function
+	on_script_set_fallback, on_script_get_fallback, on_script_notification   api.Function
+	on_script_to_string, on_script_reference, on_script_free                 api.Function
+	on_script_owner, on_script_object, on_script_language                    api.Function
+	on_script_method_list, on_script_has_method                              api.Function
+	on_script_method_argument_count, on_script_call                          api.Function
 }
 
 func reloadsBindGuest(mod api.Module) *reloadsGuestExports {
@@ -113,6 +130,25 @@ func reloadsBindGuest(mod api.Module) *reloadsGuestExports {
 	g.on_callable_free, g.on_callable_hash = bind("on_callable_free"), bind("on_callable_hash")
 	g.on_callable_equal, g.on_callable_less_than = bind("on_callable_equal"), bind("on_callable_less_than")
 	g.on_callable_to_string, g.on_callable_argument_count = bind("on_callable_to_string"), bind("on_callable_argument_count")
+	g.on_script_property_set = bind("on_script_property_set")
+	g.on_script_property_get = bind("on_script_property_get")
+	g.on_script_property_list = bind("on_script_property_list")
+	g.on_script_property_type = bind("on_script_property_type")
+	g.on_script_property_state = bind("on_script_property_state")
+	g.on_script_is_category = bind("on_script_is_category")
+	g.on_script_set_fallback = bind("on_script_set_fallback")
+	g.on_script_get_fallback = bind("on_script_get_fallback")
+	g.on_script_notification = bind("on_script_notification")
+	g.on_script_to_string = bind("on_script_to_string")
+	g.on_script_reference = bind("on_script_reference")
+	g.on_script_free = bind("on_script_free")
+	g.on_script_owner = bind("on_script_owner")
+	g.on_script_object = bind("on_script_object")
+	g.on_script_language = bind("on_script_language")
+	g.on_script_method_list = bind("on_script_method_list")
+	g.on_script_has_method = bind("on_script_has_method")
+	g.on_script_method_argument_count = bind("on_script_method_argument_count")
+	g.on_script_call = bind("on_script_call")
 	return g
 }
 
@@ -162,6 +198,28 @@ func init() {
 			reloadsClasses = append(reloadsClasses, name)
 			reloadsStateMu.Unlock()
 			stack[2] = engineID
+			next(memory, stack)
+		}
+	}
+	// An editor plugin is added once: the module that takes over from the one
+	// that added it has its class already (the engine reports the second).
+	reloadsImports["gd_editor_add_plugin"] = func(next reloadsImport) reloadsImport {
+		return func(memory unsafe.Pointer, stack []uint64) {
+			name := reloadsNameOf(stack[0])
+			reloadsStateMu.Lock()
+			added := reloadsEditorPlugins[name]
+			reloadsEditorPlugins[name] = true
+			reloadsStateMu.Unlock()
+			if !added {
+				next(memory, stack)
+			}
+		}
+	}
+	reloadsImports["gd_editor_remove_plugin"] = func(next reloadsImport) reloadsImport {
+		return func(memory unsafe.Pointer, stack []uint64) {
+			reloadsStateMu.Lock()
+			delete(reloadsEditorPlugins, reloadsNameOf(stack[0]))
+			reloadsStateMu.Unlock()
 			next(memory, stack)
 		}
 	}
@@ -254,12 +312,19 @@ func init() {
 				epoch: reloadsEpoch.Load(),
 			}
 			reloadsStateMu.Lock()
+			_, known := reloadsInstanceOf[stack[0]]
 			reloadsInstances[stack[2]] = info
+			reloadsInstanceOf[stack[0]] = stack[2]
 			reloadsStateMu.Unlock()
 			// An object handed over from an earlier module still has that
-			// module's instance as its association, which the engine would keep.
-			if reloadsInstanceID(uintptr(stack[0])) != 0 {
-				reloadsObject(stack[0]).SetAssociation(nil)
+			// module's instance as its association, which the engine keeps:
+			// it refuses another, and one that is removed first is not found
+			// again (Object::set_instance_binding). Its instance is the
+			// one kept here (see gd_object_association below), so only the
+			// instance is set.
+			if known && reloadsSetInstance != nil {
+				reloadsSetInstance(memory, stack)
+				return
 			}
 			next(memory, stack)
 		}
@@ -268,6 +333,21 @@ func init() {
 	// which outlives the module that set it.
 	reloadsImports["gd_object_association"] = func(next reloadsImport) reloadsImport {
 		return func(memory unsafe.Pointer, stack []uint64) {
+			// The instance of an object that was handed over is not found
+			// by the engine: an association that is removed and set again
+			// (see gd_object_set_instance_id above) is one that the engine
+			// has, and does not count (Object::set_instance_binding).
+			reloadsStateMu.Lock()
+			id, ok := reloadsInstanceOf[stack[0]]
+			if ok {
+				info, live := reloadsInstances[id]
+				ok = live && info.obj == stack[0] && info.epoch == reloadsEpoch.Load()
+			}
+			reloadsStateMu.Unlock()
+			if ok {
+				stack[0] = id
+				return
+			}
 			stack[1] = 0 // nothing is made for an object that has none
 			next(memory, stack)
 			if stack[0] != 0 && !reloadsInstanceLive(stack[0]) {
@@ -294,9 +374,15 @@ func init() {
 	}
 	// What the engine would call back for with a value of the guest's that
 	// the host has no stand-in for.
+	reloadsImports["gd_object_set_instance"] = func(next reloadsImport) reloadsImport {
+		reloadsSetInstance = next // for the host (see gd_object_set_instance_id).
+		return func(memory unsafe.Pointer, stack []uint64) {
+			fmt.Fprintln(os.Stderr, "graphics.gd: gd_object_set_instance is not available to a project that is being reloaded")
+		}
+	}
 	for _, name := range []string{
-		"gd_object_set_instance", "gd_object_associate", "gd_object_dissociate",
-		"gd_script_instance_new", "gd_worker_thread_pool_add_task", "gd_worker_thread_pool_add_group_task",
+		"gd_object_associate", "gd_object_dissociate",
+		"gd_worker_thread_pool_add_task", "gd_worker_thread_pool_add_group_task",
 	} {
 		reloadsImports[name] = func(reloadsImport) reloadsImport {
 			return func(memory unsafe.Pointer, stack []uint64) {
@@ -421,7 +507,39 @@ type reloadsExtension struct{ lifecycleCallbacks }
 // The host's extension is the guest's from the start: classdb registers
 // nothing here, so there is nothing of the host's own for the engine to
 // call, and nothing is called for the guest until a module is live.
-func init() { extension = reloadsExtension{} }
+func init() {
+	reloadsNative, _ = extension.(reloadsByID)
+	extension = reloadsExtension{}
+}
+
+// reloadsByID is the part of the program's extension that has its classes.
+type reloadsByID interface {
+	ClassCreate(class uintptr, notify bool) gdunsafe.Object
+	ClassRecreate(class uintptr, obj gdunsafe.Object) uintptr
+	ClassVirtual(class uintptr, name gdunsafe.StringName, hash uint32) uintptr
+	InstanceSet(instance uintptr, property gdunsafe.StringName, value gdunsafe.Variant) bool
+	InstanceGet(instance uintptr, property gdunsafe.StringName) (gdunsafe.Variant, bool)
+	InstancePropertyList(instance uintptr) gdunsafe.PropertyList
+	InstanceHasDefault(instance uintptr, property gdunsafe.StringName) bool
+	InstanceGetDefault(instance uintptr, property gdunsafe.StringName) (gdunsafe.Variant, bool)
+	InstanceValidateProperty(instance uintptr, property *gdunsafe.Property) bool
+	InstanceNotification(instance uintptr, what int32, reversed bool)
+	InstanceString(instance uintptr) gdunsafe.String
+	InstanceReference(instance uintptr, increment bool)
+	InstanceFree(instance uintptr)
+	VirtualCall(instance uintptr, function uintptr, args gdunsafe.PointerTo[gdunsafe.Pointer], result gdunsafe.MutablePointer)
+	PointerCall(instance uintptr, function uintptr, args gdunsafe.PointerTo[gdunsafe.Pointer], result gdunsafe.MutablePointer)
+	DynamicCall(instance uintptr, function uintptr, args gdunsafe.Variants) (gdunsafe.Variant, gdunsafe.Error)
+}
+
+// reloadsNative is what the engine would call in a program that is not a
+// reloads host: the classes that the host has itself. They are the ones the
+// engine has when the host gives up on reloading (see reloadsFallback) and
+// registers them, so from then on (reloadsFellBack) its calls are theirs.
+var (
+	reloadsNative   reloadsByID
+	reloadsFellBack bool
+)
 
 // reloadsInstanceID returns the id an object's instance was given, 0 if it
 // has none.
@@ -452,6 +570,11 @@ func reloadsGuestPropertyList(raw uint64) gdunsafe.PropertyList
 //go:linkname reloadsGuestPropertyListWord graphics%2egd.guestPropertyListWord
 func reloadsGuestPropertyListWord(list gdunsafe.PropertyList) uint64
 
+// reloadsGuestMethodList returns the method list that a guest returned.
+//
+//go:linkname reloadsGuestMethodList graphics%2egd.guestMethodList
+func reloadsGuestMethodList(raw uint64) gdunsafe.MethodList
+
 func reloadsObject(raw uint64) gdunsafe.Object { return gdcast.To[gdunsafe.Object](uintptr(raw)) }
 
 func reloadsNameWord(name gdunsafe.StringName) uint64 {
@@ -468,6 +591,9 @@ func reloadsInstanceGuest(instance uintptr) *reloadsGuestExports {
 }
 
 func (reloadsExtension) ClassCreate(class uintptr, notify bool) gdunsafe.Object {
+	if reloadsFellBack {
+		return reloadsNative.ClassCreate(class, notify)
+	}
 	reloadsStateMu.Lock()
 	id, ok := reloadsClassRemap[uint64(class)]
 	reloadsStateMu.Unlock()
@@ -484,10 +610,16 @@ func (reloadsExtension) ClassCreate(class uintptr, notify bool) gdunsafe.Object 
 }
 
 func (reloadsExtension) ClassRecreate(class uintptr, obj gdunsafe.Object) uintptr {
+	if reloadsFellBack {
+		return reloadsNative.ClassRecreate(class, obj)
+	}
 	return 0
 }
 
 func (reloadsExtension) ClassVirtual(class uintptr, name gdunsafe.StringName, hash uint32) uintptr {
+	if reloadsFellBack {
+		return reloadsNative.ClassVirtual(class, name, hash)
+	}
 	reloadsStateMu.Lock()
 	id, ok := reloadsClassRemap[uint64(class)]
 	className := reloadsEngineClassNames[uint64(class)]
@@ -509,6 +641,9 @@ func (reloadsExtension) ClassVirtual(class uintptr, name gdunsafe.StringName, ha
 }
 
 func (reloadsExtension) InstanceSet(instance uintptr, property gdunsafe.StringName, value gdunsafe.Variant) bool {
+	if reloadsFellBack {
+		return reloadsNative.InstanceSet(instance, property, value)
+	}
 	g := reloadsInstanceGuest(instance)
 	if g == nil {
 		return false
@@ -520,6 +655,9 @@ func (reloadsExtension) InstanceSet(instance uintptr, property gdunsafe.StringNa
 }
 
 func (reloadsExtension) InstanceGet(instance uintptr, property gdunsafe.StringName) (gdunsafe.Variant, bool) {
+	if reloadsFellBack {
+		return reloadsNative.InstanceGet(instance, property)
+	}
 	g := reloadsInstanceGuest(instance)
 	if g == nil {
 		return gdunsafe.Variant{}, false
@@ -531,6 +669,9 @@ func (reloadsExtension) InstanceGet(instance uintptr, property gdunsafe.StringNa
 }
 
 func (reloadsExtension) InstancePropertyList(instance uintptr) gdunsafe.PropertyList {
+	if reloadsFellBack {
+		return reloadsNative.InstancePropertyList(instance)
+	}
 	g := reloadsInstanceGuest(instance)
 	if g == nil {
 		return gdunsafe.PropertyList{}
@@ -541,6 +682,9 @@ func (reloadsExtension) InstancePropertyList(instance uintptr) gdunsafe.Property
 }
 
 func (reloadsExtension) InstanceHasDefault(instance uintptr, property gdunsafe.StringName) bool {
+	if reloadsFellBack {
+		return reloadsNative.InstanceHasDefault(instance, property)
+	}
 	g := reloadsInstanceGuest(instance)
 	if g == nil {
 		return false
@@ -551,6 +695,9 @@ func (reloadsExtension) InstanceHasDefault(instance uintptr, property gdunsafe.S
 }
 
 func (reloadsExtension) InstanceGetDefault(instance uintptr, property gdunsafe.StringName) (gdunsafe.Variant, bool) {
+	if reloadsFellBack {
+		return reloadsNative.InstanceGetDefault(instance, property)
+	}
 	g := reloadsInstanceGuest(instance)
 	if g == nil {
 		return gdunsafe.Variant{}, false
@@ -562,6 +709,9 @@ func (reloadsExtension) InstanceGetDefault(instance uintptr, property gdunsafe.S
 }
 
 func (reloadsExtension) InstanceValidateProperty(instance uintptr, property *gdunsafe.Property) bool {
+	if reloadsFellBack {
+		return reloadsNative.InstanceValidateProperty(instance, property)
+	}
 	g := reloadsInstanceGuest(instance)
 	if g == nil {
 		return false
@@ -580,12 +730,19 @@ func (reloadsExtension) InstanceValidateProperty(instance uintptr, property *gdu
 }
 
 func (reloadsExtension) InstanceNotification(instance uintptr, what int32, reversed bool) {
+	if reloadsFellBack {
+		reloadsNative.InstanceNotification(instance, what, reversed)
+		return
+	}
 	if g := reloadsInstanceGuest(instance); g != nil {
 		reloadsCall(g.on_instance_notification, []uint64{uint64(instance), uint64(uint32(what)), reloadsBool(reversed)})
 	}
 }
 
 func (reloadsExtension) InstanceString(instance uintptr) gdunsafe.String {
+	if reloadsFellBack {
+		return reloadsNative.InstanceString(instance)
+	}
 	g := reloadsInstanceGuest(instance)
 	if g == nil {
 		return gdunsafe.String{}
@@ -596,22 +753,37 @@ func (reloadsExtension) InstanceString(instance uintptr) gdunsafe.String {
 }
 
 func (reloadsExtension) InstanceReference(instance uintptr, increment bool) {
+	if reloadsFellBack {
+		reloadsNative.InstanceReference(instance, increment)
+		return
+	}
 	if g := reloadsInstanceGuest(instance); g != nil {
 		reloadsCall(g.on_instance_reference, []uint64{uint64(instance), reloadsBool(increment)})
 	}
 }
 
 func (reloadsExtension) InstanceFree(instance uintptr) {
+	if reloadsFellBack {
+		reloadsNative.InstanceFree(instance)
+		return
+	}
 	if g := reloadsInstanceGuest(instance); g != nil {
 		reloadsCall(g.on_instance_free, []uint64{uint64(instance)})
 	}
 	// Forget the instance now that the engine has released it.
 	reloadsStateMu.Lock()
+	if info, ok := reloadsInstances[uint64(instance)]; ok && reloadsInstanceOf[info.obj] == uint64(instance) {
+		delete(reloadsInstanceOf, info.obj)
+	}
 	delete(reloadsInstances, uint64(instance))
 	reloadsStateMu.Unlock()
 }
 
 func (reloadsExtension) VirtualCall(instance uintptr, function uintptr, args gdunsafe.PointerTo[gdunsafe.Pointer], result gdunsafe.MutablePointer) {
+	if reloadsFellBack {
+		reloadsNative.VirtualCall(instance, function, args, result)
+		return
+	}
 	g := reloadsInstanceGuest(instance)
 	if g == nil {
 		return
@@ -622,6 +794,10 @@ func (reloadsExtension) VirtualCall(instance uintptr, function uintptr, args gdu
 }
 
 func (reloadsExtension) PointerCall(instance uintptr, function uintptr, args gdunsafe.PointerTo[gdunsafe.Pointer], result gdunsafe.MutablePointer) {
+	if reloadsFellBack {
+		reloadsNative.PointerCall(instance, function, args, result)
+		return
+	}
 	g := reloadsInstanceGuest(instance)
 	if g == nil {
 		return
@@ -632,6 +808,9 @@ func (reloadsExtension) PointerCall(instance uintptr, function uintptr, args gdu
 }
 
 func (reloadsExtension) DynamicCall(instance uintptr, function uintptr, args gdunsafe.Variants) (gdunsafe.Variant, gdunsafe.Error) {
+	if reloadsFellBack {
+		return reloadsNative.DynamicCall(instance, function, args)
+	}
 	out := new(reloadsCallResult)
 	if g := reloadsInstanceGuest(instance); g != nil {
 		if fn := reloadsModuleToken(uint64(function)); fn != 0 {

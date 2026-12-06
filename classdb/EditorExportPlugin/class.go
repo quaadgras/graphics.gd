@@ -617,7 +617,7 @@ func (Instance) _customize_scene(impl func(ptr gdclass.Receiver, scene Node.Inst
 		defer pointers.End(gd.InternalString(path))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, scene, path.String())
-		ptr, ok := gdreference.EndObject(gdclass.GetNode(ret[0])[0])
+		ptr, ok := gdreference.ResultObject(gdclass.GetNode(ret[0])[0])
 
 		if !ok {
 			return
@@ -788,7 +788,7 @@ func (Instance) _get_export_option_warning(impl func(ptr gdclass.Receiver, platf
 		defer pointers.End(gd.InternalString(option))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, platform, option.String())
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -826,7 +826,7 @@ func (Instance) _get_name(impl func(ptr gdclass.Receiver) string) (cb gd.Extensi
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -946,7 +946,7 @@ func (Instance) _get_android_manifest_activity_element_contents(impl func(ptr gd
 		var debug = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, platform, debug)
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -970,7 +970,7 @@ func (Instance) _get_android_manifest_application_element_contents(impl func(ptr
 		var debug = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, platform, debug)
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -994,7 +994,7 @@ func (Instance) _get_android_manifest_element_contents(impl func(ptr gdclass.Rec
 		var debug = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, platform, debug)
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -1274,7 +1274,7 @@ func (class) _customize_scene(impl func(ptr gdclass.Receiver, scene [1]gdclass.N
 		defer pointers.End(gd.InternalString(path))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, scene, path)
-		ptr, ok := gdreference.EndObject(gdclass.GetNode(ret[0])[0])
+		ptr, ok := gdreference.ResultObject(gdclass.GetNode(ret[0])[0])
 
 		if !ok {
 			return
@@ -1362,7 +1362,7 @@ func (class) _get_export_option_warning(impl func(ptr gdclass.Receiver, platform
 		defer pointers.End(gd.InternalString(option))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, platform, option)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return
@@ -1390,7 +1390,7 @@ func (class) _get_name(impl func(ptr gdclass.Receiver) String.Readable) (cb gd.E
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return
@@ -1464,7 +1464,7 @@ func (class) _get_android_manifest_activity_element_contents(impl func(ptr gdcla
 		var debug = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, platform, debug)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return
@@ -1480,7 +1480,7 @@ func (class) _get_android_manifest_application_element_contents(impl func(ptr gd
 		var debug = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, platform, debug)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return
@@ -1496,7 +1496,7 @@ func (class) _get_android_manifest_element_contents(impl func(ptr gdclass.Receiv
 		var debug = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, platform, debug)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return

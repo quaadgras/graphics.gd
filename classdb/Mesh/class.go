@@ -439,7 +439,7 @@ func (Instance) _get_blend_shape_name(impl func(ptr gdclass.Receiver, index int)
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(index))
-		ptr, ok := pointers.End(gd.InternalStringName(String.Name(String.From(ret))))
+		ptr, ok := gd.EndStringName(gd.InternalStringName(String.Name(String.From(ret))))
 
 		if !ok {
 			return
@@ -775,7 +775,7 @@ func (class) _get_blend_shape_name(impl func(ptr gdclass.Receiver, index int64) 
 		var index = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, index)
-		ptr, ok := pointers.End(gd.InternalStringName(ret))
+		ptr, ok := gd.EndStringName(gd.InternalStringName(ret))
 
 		if !ok {
 			return

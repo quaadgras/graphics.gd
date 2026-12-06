@@ -207,7 +207,7 @@ func (Instance) _import_scene(impl func(ptr gdclass.Receiver, path string, flags
 		defer pointers.End(gd.InternalDictionary(options))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, path.String(), Flags(flags), gd.DictionaryAs[map[string]any](options))
-		ptr, ok := gdreference.EndObject(ret[0])
+		ptr, ok := gdreference.ResultObject(ret[0])
 
 		if !ok {
 			return
@@ -347,7 +347,7 @@ func (class) _import_scene(impl func(ptr gdclass.Receiver, path String.Readable,
 		defer pointers.End(gd.InternalDictionary(options))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, path, flags, options)
-		ptr, ok := gdreference.EndObject(ret[0])
+		ptr, ok := gdreference.ResultObject(ret[0])
 
 		if !ok {
 			return

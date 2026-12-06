@@ -88,6 +88,10 @@ type Class = gdclass.Interface
 
 var singletons threadsafe.Map[reflect.Type, reflect.Value]
 
+// unregisters has what unregisters each class from the engine, in the order
+// they were registered in.
+var unregisters []func()
+
 // visible_fields is a cache over [reflect.VisibleFields], which walks the
 // struct type and allocates a fresh slice on every call: instance-creation
 // paths ask for the same handful of class types over and over.
@@ -274,7 +278,11 @@ func Register[T Class](exports ...any) {
 			icon:   pointers.Get(iconString),
 		})
 
-		gd.RegisterCleanup(func() {
+		// The class is unregistered as the engine shuts down, once what Go
+		// still holds of its instances has been released (see the cleanup
+		// in callbacks.go, which runs these): the engine reads the class
+		// of an object to release it, which is freed with the class.
+		unregisters = append(unregisters, func() {
 			registered.Unregister()
 			gdunsafe.Free(gdunsafe.StringName(registered))
 			gdclass.Registered.Delete(classType)
@@ -394,7 +402,9 @@ func Register[T Class](exports ...any) {
 		}
 	}
 
-	var deferToEditor = editorOnly || runsInEditor(super)
+	// Scripts and script languages run in the editor as well, but are
+	// classes of the scene level: a game has them too.
+	var deferToEditor = editorOnly || isEditorPlugin(super)
 	if deferToEditor {
 		if gd.LinkedEditor {
 			maybeDefer(register)
@@ -461,11 +471,13 @@ func init() {
 		if Engine.IsEditorHint() {
 			data, err := os.Open(filepath.Join(filepath.Dir(GDExtension.LibraryPath()), "library_documentation.xml"))
 			if err != nil {
-				if errors.Is(err, os.ErrNotExist) {
+				// reloaded on Windows, the program has the project's directory
+				// for its root, where the path of the host is not a path.
+				if errors.Is(err, os.ErrNotExist) || runtime.GOOS == "wasip1" {
 					return
 				}
-
 				Engine.Raise(err)
+				return
 			}
 			var dec = xml.NewDecoder(data)
 			var docs docgen.XML

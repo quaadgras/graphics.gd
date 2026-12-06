@@ -37,25 +37,8 @@ func main() {
 	if runtime.GOOS != "darwin" {
 		os.Unsetenv("SDKROOT")
 	}
-	shim.Run() // gd doubles as the compilers of the SDKs an engine build expects.
-	/*if info, ok := debug.ReadBuildInfo(); ok && info.Main.Version != "(devel)" && info.Main.Version != "" {
-	if dir, goModPath, ok := findProjectGoMod(); ok {
-		if required := readGoModGraphicsVersion(goModPath); required != "" && required != info.Main.Version {
-			if goPath, err := exec.LookPath("go"); err == nil {
-				ensureGoToolGd(goPath, dir, goModPath)
-				cmd := exec.Command(goPath, append([]string{"tool", "gd"}, os.Args[1:]...)...)
-				cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr
-				if err := cmd.Run(); err != nil {
-					if exitErr, ok := err.(*exec.ExitError); ok {
-						os.Exit(exitErr.ExitCode())
-					}
-					os.Exit(1)
-				}
-				os.Exit(0)
-			}
-		}
-	}
-	}*/
+	shim.Run()       // gd doubles as the compilers of the SDKs an engine build expects.
+	runProjectTool() // the version of gd that the project asks for, if this is not it.
 	if err := gd(os.Args[1:]...); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		fmt.Fprintln(os.Stderr, "\nis this error unexpected? open an issue! https://github.com/quaadgras/graphics.gd/issues/new/choose")
@@ -202,6 +185,26 @@ func gd(args ...string) error {
 			return tooling.Go.Exec(args...)
 		case "doc":
 			return doc(args[1:]...)
+		case "go":
+			// a go command, run as gd runs go for the project: with what
+			// registers the project's scripts, which is generated and not
+			// stored in the project (a script may be new), and with gd's
+			// compiler. The editor's extension builds the project again
+			// with it as the source changes (see startup's reloadsGo).
+			if wd, err := os.Getwd(); err == nil {
+				builder.EnableDedup()
+				project.RefreshScripts(wd)
+			}
+			return tooling.Go.Exec(args[1:]...)
+		case "overlay":
+			// what registers the scripts of the project is generated again:
+			// the editor asks for it before it builds what was saved (see
+			// startup's reloadsBuildGuest), as a script may be new.
+			wd, err := os.Getwd()
+			if err != nil {
+				return xray.New(err)
+			}
+			return project.RefreshScripts(wd)
 		case "build", "run", "test":
 		case "install":
 			// go install of a package (gd install ./cmd/foo, pkg@version),
@@ -266,7 +269,38 @@ func gd(args ...string) error {
 			fmt.Fprintln(os.Stderr, "gd: set GD_RELOAD=1 to hot reload anyway")
 		}
 	}
+	if len(args) == 0 && os.Getenv("RUNNING_INSIDE_GODOT") != "" && (reloadMode || kind == project.Godot) {
+		// An editor that was not started by gd has the project open, and is
+		// asking for the project's Go code (the graphics.gd addon runs gd
+		// so): it loads an extension that reloads the code, which has
+		// nothing of the project in it, in place of being started. A
+		// project that cannot be reloaded is built as it is below, for the
+		// editor to load that.
+		dir := projectDir
+		if dir == "" {
+			wd, err := os.Getwd()
+			if err != nil {
+				return xray.New(err)
+			}
+			dir = wd
+		}
+		return insideEditor(dir)
+	}
+	if len(args) == 0 {
+		// The editor flow builds the project with the editor tag: what a
+		// project has for the editor alone (graphics.gd's own is what it
+		// tells the editor of a Go script as it is written: completion,
+		// errors, documentation) is not in what gd builds to run or export.
+		if extra := os.Getenv("GD_EXTRA_TAGS"); extra != "" {
+			os.Setenv("GD_EXTRA_TAGS", extra+",editor")
+		} else {
+			os.Setenv("GD_EXTRA_TAGS", "editor")
+		}
+	}
 	if reloadMode {
+		if self, err := os.Executable(); err == nil {
+			os.Setenv("GD_COMMAND", self) // see "overlay" above.
+		}
 		// The reloads host is the project built with the reloads tag; on
 		// musl hosts the build happens inside project.Setup via the musl
 		// builder, which merges GD_EXTRA_TAGS into its tag set.
@@ -404,7 +438,7 @@ func gd(args ...string) error {
 		tooling.Godot.Path = stale
 	}
 	if project.IncludesGo {
-		if err := libdocs.Process(project.Directory); err != nil {
+		if err := libdocs.Process(project.Directory, project.GraphicsDirectory); err != nil {
 			return xray.New(err)
 		}
 	}
@@ -622,53 +656,4 @@ func openAndroidEditorApp(editorArgs []string) error {
 	}
 	fmt.Println("gd: project synced with", project.GraphicsDirectory)
 	return nil
-}
-
-// findProjectGoMod walks up from the current working directory looking for a go.mod file.
-// Returns the directory containing go.mod, the full path to go.mod, and whether one was found.
-func findProjectGoMod() (dir string, goModPath string, ok bool) {
-	wd, err := os.Getwd()
-	if err != nil {
-		return "", "", false
-	}
-	for last := ""; last != wd; last, wd = wd, filepath.Dir(wd) {
-		path := filepath.Join(wd, "go.mod")
-		if _, err := os.Stat(path); err == nil {
-			return wd, path, true
-		}
-	}
-	return "", "", false
-}
-
-// readGoModGraphicsVersion reads a go.mod file and returns the required version of graphics.gd,
-// or an empty string if graphics.gd is not a dependency.
-func readGoModGraphicsVersion(goModPath string) string {
-	data, err := os.ReadFile(goModPath)
-	if err != nil {
-		return ""
-	}
-	for _, line := range strings.Split(string(data), "\n") {
-		line = strings.TrimSpace(line)
-		if strings.HasPrefix(line, "graphics.gd ") {
-			return strings.TrimSpace(strings.TrimPrefix(line, "graphics.gd "))
-		}
-	}
-	return ""
-}
-
-// ensureGoToolGd checks if graphics.gd/cmd/gd is registered as a tool in go.mod,
-// and if not, runs "go get -tool graphics.gd/cmd/gd" to add it.
-func ensureGoToolGd(goPath, dir, goModPath string) {
-	data, err := os.ReadFile(goModPath)
-	if err != nil {
-		return
-	}
-	if strings.Contains(string(data), "graphics.gd/cmd/gd") {
-		return
-	}
-	cmd := exec.Command(goPath, "get", "-tool", "graphics.gd/cmd/gd")
-	cmd.Dir = dir
-	cmd.Stdout = os.Stdout
-	cmd.Stderr = os.Stderr
-	cmd.Run()
 }

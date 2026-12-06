@@ -265,6 +265,15 @@ func EndObject(obj Object) (gdunsafe.Object, bool) {
 	return raw, true
 }
 
+// ResultObject returns an object for the engine, as the result of a function
+// it called: Go gives up the object if it was Go's ([EndObject]), and one
+// that Go only borrowed, which EndObject does not report as ended, is
+// returned as it is. It reports whether there is an object to return.
+func ResultObject(obj Object) (gdunsafe.Object, bool) {
+	raw, _ := EndObject(obj)
+	return raw, raw != (gdunsafe.Object{})
+}
+
 // CutObject either ends the object (true) or gets it (false)
 func CutObject(obj Object, end bool) gdunsafe.Object {
 	if end {

@@ -44,6 +44,25 @@ func (s String) Copy() String {
 	return pointers.New[String](makeValue[gdunsafe.String](builtin.creation.String[1], gdunsafe.ShapeString|gdunsafe.ShapeString<<4, unsafe.Pointer(&arg)))
 }
 
+// EndString returns a string for the engine to keep, as the result of a
+// function it called: the string itself if it is Go's to give up, and a copy
+// of it if it is one of the constants that are kept for the life of the
+// program (see [InternalString]), which the engine would otherwise free.
+func EndString(s String) (gdunsafe.String, bool) {
+	if pointers.IsRaw(s) {
+		return gdunsafe.UTF8.Decode(s.String()), true
+	}
+	return pointers.End(s)
+}
+
+// EndStringName is [EndString] for a string name.
+func EndStringName(s StringName) (gdunsafe.StringName, bool) {
+	if pointers.IsRaw(s) {
+		return gdunsafe.UTF8.DecodeName(s.String()), true
+	}
+	return pointers.End(s)
+}
+
 func (s String) Free() {
 	ptr, ok := pointers.End(s)
 	if !ok {

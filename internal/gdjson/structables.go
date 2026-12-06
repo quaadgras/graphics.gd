@@ -34,18 +34,24 @@ type CompletionInfo struct {
 	DefaultValue string     `gd:"default_value"`
 }
 
+// Completion is what a script language has for the editor to complete the
+// code with, where the caret is.
 type Completion struct {
+	Result   Error.Code         `gd:"result"`
+	Force    bool               `gd:"force"`
+	CallHint string             `gd:"call_hint"`
+	Options  []CompletionOption `gd:"options"`
+}
+
+type CompletionOption struct {
 	Kind         any        `gd:"kind" type:"CodeCompletionKind"`
 	Display      string     `gd:"display"`
 	InsertText   string     `gd:"insert_text"`
 	FontColor    Color.RGBA `gd:"font_color"`
 	Icon         string     `gd:"icon"`
 	DefaultValue string     `gd:"default_value"`
-	Location     string     `gd:"location"`
+	Location     any        `gd:"location" type:"CodeCompletionLocation"`
 	Matches      []int32    `gd:"matches"`
-	Force        bool       `gd:"force"`
-	CallHint     string     `gd:"call_hint"`
-	Result       Error.Code `gd:"result"`
 }
 
 type DiffLine map[any]any

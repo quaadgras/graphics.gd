@@ -187,7 +187,7 @@ func (Instance) _get_plural_message(impl func(ptr gdclass.Receiver, src_message 
 		defer pointers.End(gd.InternalStringName(context))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, src_message.String(), src_plural_message.String(), int(n), context.String())
-		ptr, ok := pointers.End(gd.InternalStringName(String.Name(String.From(ret))))
+		ptr, ok := gd.EndStringName(gd.InternalStringName(String.Name(String.From(ret))))
 
 		if !ok {
 			return
@@ -209,7 +209,7 @@ func (Instance) _get_message(impl func(ptr gdclass.Receiver, src_message string,
 		defer pointers.End(gd.InternalStringName(context))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, src_message.String(), context.String())
-		ptr, ok := pointers.End(gd.InternalStringName(String.Name(String.From(ret))))
+		ptr, ok := gd.EndStringName(gd.InternalStringName(String.Name(String.From(ret))))
 
 		if !ok {
 			return
@@ -426,7 +426,7 @@ func (class) _get_plural_message(impl func(ptr gdclass.Receiver, src_message Str
 		defer pointers.End(gd.InternalStringName(context))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, src_message, src_plural_message, n, context)
-		ptr, ok := pointers.End(gd.InternalStringName(ret))
+		ptr, ok := gd.EndStringName(gd.InternalStringName(ret))
 
 		if !ok {
 			return
@@ -442,7 +442,7 @@ func (class) _get_message(impl func(ptr gdclass.Receiver, src_message String.Nam
 		defer pointers.End(gd.InternalStringName(context))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, src_message, context)
-		ptr, ok := pointers.End(gd.InternalStringName(ret))
+		ptr, ok := gd.EndStringName(gd.InternalStringName(ret))
 
 		if !ok {
 			return

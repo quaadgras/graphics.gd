@@ -864,7 +864,7 @@ func (Instance) _get_tooltip(impl func(ptr gdclass.Receiver, at_position Vector2
 		var at_position = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, at_position)
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -1032,7 +1032,7 @@ func (Instance) _make_custom_tooltip(impl func(ptr gdclass.Receiver, for_text st
 		defer pointers.End(gd.InternalString(for_text))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, for_text.String())
-		ptr, ok := gdreference.EndObject(ret[0])
+		ptr, ok := gdreference.ResultObject(ret[0])
 
 		if !ok {
 			return
@@ -1065,7 +1065,7 @@ func (Instance) _accessibility_get_contextual_info(impl func(ptr gdclass.Receive
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -1086,7 +1086,7 @@ func (Instance) _get_accessibility_container_name(impl func(ptr gdclass.Receiver
 		defer gdreference.EndObject(gdclass.GetNode(node[0])[0])
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, node)
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -3537,7 +3537,7 @@ func (class) _get_tooltip(impl func(ptr gdclass.Receiver, at_position Vector2.XY
 		var at_position = gd.UnsafeGet[Vector2.XY](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, at_position)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return
@@ -3591,7 +3591,7 @@ func (class) _make_custom_tooltip(impl func(ptr gdclass.Receiver, for_text Strin
 		defer pointers.End(gd.InternalString(for_text))
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, for_text)
-		ptr, ok := gdreference.EndObject(ret[0])
+		ptr, ok := gdreference.ResultObject(ret[0])
 
 		if !ok {
 			return
@@ -3611,7 +3611,7 @@ func (class) _accessibility_get_contextual_info(impl func(ptr gdclass.Receiver) 
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return
@@ -3626,7 +3626,7 @@ func (class) _get_accessibility_container_name(impl func(ptr gdclass.Receiver, n
 		defer gdreference.EndObject(gdclass.GetNode(node[0])[0])
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, node)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return

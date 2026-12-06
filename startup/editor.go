@@ -1,6 +1,9 @@
 package startup
 
 import (
+	"bytes"
+	"errors"
+	"io"
 	"os"
 	"os/exec"
 	"os/user"
@@ -93,9 +96,18 @@ type editorPlugin struct {
 	gdclass.Extension[editorPlugin, editorPluginClass] `gd:"GoEditorPlugin"`
 }
 
+// editorBuild is set by a program that the editor reloads as its source
+// changes, to build the project the way such a program is built.
+var editorBuild func() bool
+
+// Build is called by the editor before it runs the project, which it does
+// not run if the project does not build.
 func (*editorPlugin) Build() bool {
 	if isStub {
 		return true // a Godot project with no Go code, nothing to build.
+	}
+	if editorBuild != nil {
+		return editorBuild()
 	}
 	gd, err := exec.LookPath("gd")
 	if err != nil {
@@ -107,10 +119,12 @@ func (*editorPlugin) Build() bool {
 		return strings.HasPrefix(env, "GOOS=")
 	})
 	cmd.Env = append(environ, "RUNNING_INSIDE_GODOT=1")
+	var failure bytes.Buffer
 	cmd.Stdout = os.Stdout
-	cmd.Stderr = os.Stderr
+	cmd.Stderr = io.MultiWriter(os.Stderr, &failure)
 	if err := cmd.Run(); err != nil {
-		Engine.Raise(err)
+		// with what the compiler said, for the editor's output.
+		Engine.Raise(errors.New("Go build failed:\n" + strings.TrimSpace(failure.String())))
 		return false
 	}
 	return true

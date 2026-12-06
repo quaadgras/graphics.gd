@@ -309,7 +309,7 @@ func (Instance) _get_global_name(impl func(ptr gdclass.Receiver) string) (cb gd.
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalStringName(String.Name(String.From(ret))))
+		ptr, ok := gd.EndStringName(gd.InternalStringName(String.Name(String.From(ret))))
 
 		if !ok {
 			return
@@ -331,7 +331,7 @@ func (Instance) _get_instance_base_type(impl func(ptr gdclass.Receiver) string) 
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalStringName(String.Name(String.From(ret))))
+		ptr, ok := gd.EndStringName(gd.InternalStringName(String.Name(String.From(ret))))
 
 		if !ok {
 			return
@@ -345,7 +345,7 @@ func (Instance) _instance_create(impl func(ptr gdclass.Receiver, for_object Obje
 		defer gdreference.EndObject(for_object[0])
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, for_object)
-		ptr, ok := func(uintptr) (uintptr, bool) { return 0, true }(ret)
+		ptr, ok := func(v uintptr) (uintptr, bool) { return v, true }(ret)
 
 		if !ok {
 			return
@@ -359,7 +359,7 @@ func (Instance) _placeholder_instance_create(impl func(ptr gdclass.Receiver, for
 		defer gdreference.EndObject(for_object[0])
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, for_object)
-		ptr, ok := func(uintptr) (uintptr, bool) { return 0, true }(ret)
+		ptr, ok := func(v uintptr) (uintptr, bool) { return v, true }(ret)
 
 		if !ok {
 			return
@@ -378,7 +378,7 @@ func (Instance) _get_source_code(impl func(ptr gdclass.Receiver) string) (cb gd.
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -411,7 +411,7 @@ func (Instance) _get_doc_class_name(impl func(ptr gdclass.Receiver) string) (cb 
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalStringName(String.Name(String.From(ret))))
+		ptr, ok := gd.EndStringName(gd.InternalStringName(String.Name(String.From(ret))))
 
 		if !ok {
 			return
@@ -435,7 +435,7 @@ func (Instance) _get_class_icon_path(impl func(ptr gdclass.Receiver) string) (cb
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -522,7 +522,7 @@ func (Instance) _get_language(impl func(ptr gdclass.Receiver) ScriptLanguage.Ins
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := gdreference.EndObject(gdclass.GetScriptLanguage(ret[0])[0])
+		ptr, ok := gdreference.ResultObject(gdclass.GetScriptLanguage(ret[0])[0])
 
 		if !ok {
 			return
@@ -740,7 +740,7 @@ func (class) _get_global_name(impl func(ptr gdclass.Receiver) String.Name) (cb g
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalStringName(ret))
+		ptr, ok := gd.EndStringName(gd.InternalStringName(ret))
 
 		if !ok {
 			return
@@ -762,7 +762,7 @@ func (class) _get_instance_base_type(impl func(ptr gdclass.Receiver) String.Name
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalStringName(ret))
+		ptr, ok := gd.EndStringName(gd.InternalStringName(ret))
 
 		if !ok {
 			return
@@ -776,7 +776,7 @@ func (class) _instance_create(impl func(ptr gdclass.Receiver, for_object [1]gdre
 		defer gdreference.EndObject(for_object[0])
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, for_object)
-		ptr, ok := func(uintptr) (uintptr, bool) { return 0, true }(ret)
+		ptr, ok := func(v uintptr) (uintptr, bool) { return v, true }(ret)
 
 		if !ok {
 			return
@@ -790,7 +790,7 @@ func (class) _placeholder_instance_create(impl func(ptr gdclass.Receiver, for_ob
 		defer gdreference.EndObject(for_object[0])
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, for_object)
-		ptr, ok := func(uintptr) (uintptr, bool) { return 0, true }(ret)
+		ptr, ok := func(v uintptr) (uintptr, bool) { return v, true }(ret)
 
 		if !ok {
 			return
@@ -809,7 +809,7 @@ func (class) _get_source_code(impl func(ptr gdclass.Receiver) String.Readable) (
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return
@@ -842,7 +842,7 @@ func (class) _get_doc_class_name(impl func(ptr gdclass.Receiver) String.Name) (c
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalStringName(ret))
+		ptr, ok := gd.EndStringName(gd.InternalStringName(ret))
 
 		if !ok {
 			return
@@ -866,7 +866,7 @@ func (class) _get_class_icon_path(impl func(ptr gdclass.Receiver) String.Readabl
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return
@@ -945,7 +945,7 @@ func (class) _get_language(impl func(ptr gdclass.Receiver) [1]gdclass.ScriptLang
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := gdreference.EndObject(gdclass.GetScriptLanguage(ret[0])[0])
+		ptr, ok := gdreference.ResultObject(gdclass.GetScriptLanguage(ret[0])[0])
 
 		if !ok {
 			return

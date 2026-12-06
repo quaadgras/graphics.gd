@@ -291,7 +291,7 @@ func (Instance) _get_handle_name(impl func(ptr gdclass.Receiver, id int, seconda
 		var secondary = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(id), secondary)
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -695,7 +695,7 @@ func (class) _get_handle_name(impl func(ptr gdclass.Receiver, id int64, secondar
 		var secondary = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, id, secondary)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return

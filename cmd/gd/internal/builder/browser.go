@@ -139,7 +139,7 @@ func (Browser) AssertExportTemplate() error {
 	if err := os.MkdirAll(filepath.Join(project.GraphicsDirectory, ".godot", "public"), 0o755); err != nil {
 		return xray.New(err)
 	}
-	path := filepath.Join(project.GraphicsDirectory, "..", "releases", "js", "wasm", "wasm_exec.js")
+	path := filepath.Join(project.ReleasesDirectory, "js", "wasm", "wasm_exec.js")
 	GOROOT, err := tooling.Go.Output("env", "GOROOT")
 	if err != nil {
 		return xray.New(err)

@@ -134,8 +134,9 @@ func Print(v ...any) { //gd:prints printraw printt
 
 // Raise pushes an error message to Godot's built-in debugger and to the OS terminal.
 func Raise(err error) { //gd:push_error
-	pc, file, line, ok := runtime.Caller(1)
-	if ok {
+	if frames := gd.UserFrames(0); len(frames) > 0 {
+		gd.LogError(err.Error(), frames, false)
+	} else if pc, file, line, ok := runtime.Caller(1); ok {
 		name := runtime.FuncForPC(pc).Name()
 		engineLog(0, err.Error(), "", name, file, int(int32(line)), false)
 	} else {

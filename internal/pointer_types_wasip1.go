@@ -36,3 +36,25 @@ func UnsafeSet[T any](addr gdunsafe.Pointer, value T) {
 	w := gdunsafe.MutablePointer(addr)
 	w.Write(unsafe.Slice((*byte)(unsafe.Pointer(&value)), unsafe.Sizeof(value)))
 }
+
+// UnsafeReplaceArray writes value into the Array slot pointed to by frame
+// after destroying the Array that Godot pre-allocated there (see replace.go).
+// The slot is in the host's memory.
+func UnsafeReplaceArray(frame gdunsafe.Pointer, value gdunsafe.Array) {
+	var old gdunsafe.Array
+	slot := frame // Read moves on past what it read.
+	slot.Read(unsafe.Slice((*byte)(unsafe.Pointer(&old)), unsafe.Sizeof(old)))
+	free(old)
+	UnsafeSet(frame, value)
+}
+
+// UnsafeReplaceDictionary writes value into the Dictionary slot pointed to
+// by frame after destroying the Dictionary that Godot pre-allocated there
+// (see replace.go). The slot is in the host's memory.
+func UnsafeReplaceDictionary(frame gdunsafe.Pointer, value gdunsafe.Dictionary) {
+	var old gdunsafe.Dictionary
+	slot := frame // Read moves on past what it read.
+	slot.Read(unsafe.Slice((*byte)(unsafe.Pointer(&old)), unsafe.Sizeof(old)))
+	free(old)
+	UnsafeSet(frame, value)
+}

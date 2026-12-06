@@ -523,7 +523,7 @@ func (Instance) _get_image_file_extension(impl func(ptr gdclass.Receiver) string
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -659,7 +659,7 @@ func (Instance) _generate_scene_node(impl func(ptr gdclass.Receiver, state GLTFS
 		defer gdreference.EndObject(gdclass.GetNode(scene_parent[0])[0])
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, state, gltf_node, scene_parent)
-		ptr, ok := gdreference.EndObject(gdclass.GetNode3D(ret[0])[0])
+		ptr, ok := gdreference.ResultObject(gdclass.GetNode3D(ret[0])[0])
 
 		if !ok {
 			return
@@ -1188,7 +1188,7 @@ func (class) _get_image_file_extension(impl func(ptr gdclass.Receiver) String.Re
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return
@@ -1273,7 +1273,7 @@ func (class) _generate_scene_node(impl func(ptr gdclass.Receiver, state [1]gdcla
 		defer gdreference.EndObject(gdclass.GetNode(scene_parent[0])[0])
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, state, gltf_node, scene_parent)
-		ptr, ok := gdreference.EndObject(gdclass.GetNode3D(ret[0])[0])
+		ptr, ok := gdreference.ResultObject(gdclass.GetNode3D(ret[0])[0])
 
 		if !ok {
 			return

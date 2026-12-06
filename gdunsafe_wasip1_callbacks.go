@@ -219,3 +219,201 @@ func wire_on_callable_to_string(id uint64) uint64 {
 func wire_on_callable_argument_count(id uint64) int64 {
 	return int64(callables.Get(word(id)).ArgumentCount())
 }
+
+// Scripts. The id is the one that gd_script_instance_new was given.
+
+func wireScript(id uint64) ScriptImplementation {
+	impl, _ := instances.Get(untagged(token(id))).(ScriptImplementation)
+	return impl
+}
+
+//go:wasmexport gd_on_script_property_set
+func wire_on_script_property_set(id uint64, property uint64, v0, v1, v2 uint64) uint32 {
+	impl := wireScript(id)
+	ok := impl != nil && impl.Set(StringName{raw: word(property)}, Variant{raw: [3]uint64{v0, v1, v2}})
+	drain()
+	return wireBool(ok)
+}
+
+//go:wasmexport gd_on_script_property_get
+func wire_on_script_property_get(id uint64, property uint64, result uint64) uint32 {
+	impl := wireScript(id)
+	if impl == nil {
+		return 0
+	}
+	v, ok := impl.Get(StringName{raw: word(property)})
+	if ok {
+		MutablePointerTo[Variant](result).Set(v)
+	}
+	drain()
+	return wireBool(ok)
+}
+
+//go:wasmexport gd_on_script_property_list
+func wire_on_script_property_list(id uint64) uint64 {
+	impl := wireScript(id)
+	if impl == nil {
+		return 0
+	}
+	return uint64(impl.PropertyList().raw)
+}
+
+//go:wasmexport gd_on_script_property_type
+func wire_on_script_property_type(id uint64, property uint64) int64 {
+	impl := wireScript(id)
+	if impl == nil {
+		return -1
+	}
+	vtype, ok := impl.PropertyType(StringName{raw: word(property)})
+	if !ok {
+		return -1
+	}
+	return int64(vtype)
+}
+
+//go:wasmexport gd_on_script_property_state
+func wire_on_script_property_state(id uint64, add uint64, userdata uint64) {
+	impl := wireScript(id)
+	if impl == nil {
+		return
+	}
+	impl.PropertyState(func(property StringName, value Variant) bool {
+		gd_script_property_add(word(add), Pointer(userdata), property.raw, value)
+		return true
+	})
+}
+
+//go:wasmexport gd_on_script_is_category
+func wire_on_script_is_category(id uint64, info uint64) uint32 {
+	impl := wireScript(id)
+	if impl == nil {
+		return 0
+	}
+	property := propertyInfo(word(info))
+	if !impl.IsCategory(&property) {
+		return 0
+	}
+	gd_property_info_set(word(info), uint32(property.Type), property.Name.raw, property.ClassName.raw, property.Hint, property.HintString.raw, property.Usage)
+	return 1
+}
+
+//go:wasmexport gd_on_script_set_fallback
+func wire_on_script_set_fallback(id uint64, property uint64, v0, v1, v2 uint64) uint32 {
+	impl := wireScript(id)
+	return wireBool(impl != nil && impl.SetFallback(StringName{raw: word(property)}, Variant{raw: [3]uint64{v0, v1, v2}}))
+}
+
+//go:wasmexport gd_on_script_get_fallback
+func wire_on_script_get_fallback(id uint64, property uint64, result uint64) uint32 {
+	impl := wireScript(id)
+	if impl == nil {
+		return 0
+	}
+	v, ok := impl.GetFallback(StringName{raw: word(property)})
+	if ok {
+		MutablePointerTo[Variant](result).Set(v)
+	}
+	return wireBool(ok)
+}
+
+//go:wasmexport gd_on_script_notification
+func wire_on_script_notification(id uint64, what int32, reversed uint32) {
+	if impl := wireScript(id); impl != nil {
+		impl.Notification(what, reversed != 0)
+	}
+	drain()
+}
+
+//go:wasmexport gd_on_script_to_string
+func wire_on_script_to_string(id uint64) uint64 {
+	impl := wireScript(id)
+	if impl == nil {
+		return 0
+	}
+	return uint64(impl.EngineString().raw)
+}
+
+//go:wasmexport gd_on_script_reference
+func wire_on_script_reference(id uint64, increment uint32) uint32 {
+	impl := wireScript(id)
+	return wireBool(impl == nil || impl.Reference(increment != 0))
+}
+
+//go:wasmexport gd_on_script_free
+func wire_on_script_free(id uint64) {
+	if freed, ok := instances.Get(untagged(token(id))).(interface{ Free() }); ok {
+		freed.Free()
+	}
+	instances.Del(untagged(token(id)))
+	drain()
+}
+
+//go:wasmexport gd_on_script_owner
+func wire_on_script_owner(id uint64) uint64 {
+	impl := wireScript(id)
+	if impl == nil {
+		return 0
+	}
+	return uint64(impl.Owner().raw)
+}
+
+//go:wasmexport gd_on_script_object
+func wire_on_script_object(id uint64) uint64 {
+	impl := wireScript(id)
+	if impl == nil {
+		return 0
+	}
+	return uint64(impl.Script().raw)
+}
+
+//go:wasmexport gd_on_script_language
+func wire_on_script_language(id uint64) uint64 {
+	impl := wireScript(id)
+	if impl == nil {
+		return 0
+	}
+	return uint64(impl.Language().raw)
+}
+
+//go:wasmexport gd_on_script_is_placeholder
+func wire_on_script_is_placeholder(id uint64) uint32 {
+	impl := wireScript(id)
+	return wireBool(impl != nil && impl.IsPlaceholder())
+}
+
+//go:wasmexport gd_on_script_method_list
+func wire_on_script_method_list(id uint64) uint64 {
+	impl := wireScript(id)
+	if impl == nil {
+		return 0
+	}
+	return uint64(impl.MethodList().raw)
+}
+
+//go:wasmexport gd_on_script_has_method
+func wire_on_script_has_method(id uint64, method uint64) uint32 {
+	impl := wireScript(id)
+	return wireBool(impl != nil && impl.HasMethod(StringName{raw: word(method)}))
+}
+
+//go:wasmexport gd_on_script_method_argument_count
+func wire_on_script_method_argument_count(id uint64, method uint64) int64 {
+	impl := wireScript(id)
+	if impl == nil {
+		return 0
+	}
+	return int64(impl.MethodArgumentCount(StringName{raw: word(method)}))
+}
+
+//go:wasmexport gd_on_script_call
+func wire_on_script_call(id uint64, method uint64, count int64, args uint64, result uint64, err uint64) {
+	impl := wireScript(id)
+	if impl == nil {
+		MutablePointerTo[Error](err).Set(ErrInstanceIsNull())
+		return
+	}
+	v, e := impl.Call(StringName{raw: word(method)}, wireVariants(count, args))
+	MutablePointerTo[Variant](result).Set(v)
+	MutablePointerTo[Error](err).Set(e)
+	drain()
+}

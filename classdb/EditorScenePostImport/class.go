@@ -178,7 +178,7 @@ func (Instance) _post_import(impl func(ptr gdclass.Receiver, scene Node.Instance
 		defer gdreference.EndObject(gdclass.GetNode(scene[0])[0])
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, scene)
-		ptr, ok := gdreference.EndObject(ret[0])
+		ptr, ok := gdreference.ResultObject(ret[0])
 
 		if !ok {
 			return
@@ -242,7 +242,7 @@ func (class) _post_import(impl func(ptr gdclass.Receiver, scene [1]gdclass.Node)
 		defer gdreference.EndObject(gdclass.GetNode(scene[0])[0])
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, scene)
-		ptr, ok := gdreference.EndObject(ret[0])
+		ptr, ok := gdreference.ResultObject(ret[0])
 
 		if !ok {
 			return

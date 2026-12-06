@@ -9,12 +9,14 @@ import (
 	"graphics.gd/internal/docgen"
 )
 
-func Process(packagePath string) error {
+// Process writes the documentation of the Go code at packagePath to the
+// library_documentation.xml of its Godot project, at graphicsPath.
+func Process(packagePath, graphicsPath string) error {
 	pkgsDocs, err := parseDocumentation(packagePath)
 	if err != nil {
 		return fmt.Errorf("failed to parse documentation from Go source: %w", err)
 	}
-	err = serializeDocs(pkgsDocs, filepath.Join(packagePath, "graphics", "library_documentation.xml"))
+	err = serializeDocs(pkgsDocs, filepath.Join(graphicsPath, "library_documentation.xml"))
 	if err != nil {
 		return fmt.Errorf("failed to serialize documentation: %w", err)
 	}

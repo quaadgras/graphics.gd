@@ -183,7 +183,7 @@ func (Instance) _get_render_scene_data(impl func(ptr gdclass.Receiver) RenderSce
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := gdreference.EndObject(gdclass.GetRenderSceneData(ret[0])[0])
+		ptr, ok := gdreference.ResultObject(gdclass.GetRenderSceneData(ret[0])[0])
 
 		if !ok {
 			return
@@ -270,7 +270,7 @@ func (class) _get_render_scene_data(impl func(ptr gdclass.Receiver) [1]gdclass.R
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := gdreference.EndObject(gdclass.GetRenderSceneData(ret[0])[0])
+		ptr, ok := gdreference.ResultObject(gdclass.GetRenderSceneData(ret[0])[0])
 
 		if !ok {
 			return

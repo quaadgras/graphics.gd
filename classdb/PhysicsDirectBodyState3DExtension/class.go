@@ -645,7 +645,7 @@ func (Instance) _get_contact_collider_object(impl func(ptr gdclass.Receiver, con
 		var contact_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(contact_idx))
-		ptr, ok := gdreference.EndObject(ret[0])
+		ptr, ok := gdreference.ResultObject(ret[0])
 
 		if !ok {
 			return
@@ -686,7 +686,7 @@ func (Instance) _get_space_state(impl func(ptr gdclass.Receiver) PhysicsDirectSp
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := gdreference.EndObject(gdclass.GetPhysicsDirectSpaceState3D(ret[0])[0])
+		ptr, ok := gdreference.ResultObject(gdclass.GetPhysicsDirectSpaceState3D(ret[0])[0])
 
 		if !ok {
 			return
@@ -1061,7 +1061,7 @@ func (class) _get_contact_collider_object(impl func(ptr gdclass.Receiver, contac
 		var contact_idx = gd.UnsafeGet[int64](p_args, 0)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, contact_idx)
-		ptr, ok := gdreference.EndObject(ret[0])
+		ptr, ok := gdreference.ResultObject(ret[0])
 
 		if !ok {
 			return
@@ -1102,7 +1102,7 @@ func (class) _get_space_state(impl func(ptr gdclass.Receiver) [1]gdclass.Physics
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := gdreference.EndObject(gdclass.GetPhysicsDirectSpaceState3D(ret[0])[0])
+		ptr, ok := gdreference.ResultObject(gdclass.GetPhysicsDirectSpaceState3D(ret[0])[0])
 
 		if !ok {
 			return

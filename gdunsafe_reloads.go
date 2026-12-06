@@ -60,6 +60,9 @@ func guestVariants(args Variants) (first uint64, count int) { return uint64(args
 // guestPropertyList returns the property list that a guest returned.
 func guestPropertyList(raw uint64) PropertyList { return PropertyList{raw: word(raw)} }
 
+// guestMethodList returns the method list that a guest returned.
+func guestMethodList(raw uint64) MethodList { return MethodList{raw: word(raw)} }
+
 // guestPropertyListWord returns a property list as a guest is passed it.
 func guestPropertyListWord(list PropertyList) uint64 { return uint64(list.raw) }
 

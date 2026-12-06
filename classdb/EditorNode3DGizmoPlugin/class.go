@@ -342,7 +342,7 @@ func (Instance) _get_gizmo_name(impl func(ptr gdclass.Receiver) string) (cb gd.E
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -426,7 +426,7 @@ func (Instance) _get_handle_name(impl func(ptr gdclass.Receiver, gizmo EditorNod
 		var secondary = gd.UnsafeGet[bool](p_args, 2)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, gizmo, int(handle_id), secondary)
-		ptr, ok := pointers.End(gd.InternalString(String.From(ret)))
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
 
 		if !ok {
 			return
@@ -818,7 +818,7 @@ func (class) _get_gizmo_name(impl func(ptr gdclass.Receiver) String.Readable) (c
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return
@@ -872,7 +872,7 @@ func (class) _get_handle_name(impl func(ptr gdclass.Receiver, gizmo [1]gdclass.E
 		var secondary = gd.UnsafeGet[bool](p_args, 2)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, gizmo, handle_id, secondary)
-		ptr, ok := pointers.End(gd.InternalString(ret))
+		ptr, ok := gd.EndString(gd.InternalString(ret))
 
 		if !ok {
 			return
