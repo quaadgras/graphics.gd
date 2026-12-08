@@ -101,11 +101,11 @@ func (browser Browser) BuildMain(args ...string) error {
 
 // export the project with the Web preset. The Go program runs beside the
 // engine in the browser and connects to it itself, so graphics.gd's
-// library.gdextension is left out of the export (which then leaves it out of
+// go.gdextension is left out of the export (which then leaves it out of
 // the exported extension_list.cfg too): the engine has nothing to load for it.
 func (browser Browser) export() error {
 	if project.IncludesGo {
-		restore, err := excludeFromExport("Web", "library.gdextension")
+		restore, err := excludeFromExport("Web", project.ExtensionFile(project.GraphicsDirectory))
 		if err != nil {
 			return xray.New(err)
 		}

@@ -37,6 +37,10 @@ func (MacOS) Build(args ...string) error {
 	if err := os.Setenv("CGO_ENABLED", "1"); err != nil {
 		return xray.New(err)
 	}
+	if runtime.GOOS == "darwin" && (ForEditor || ForHost) {
+		// what an editor on this machine loads is built for this machine.
+		return buildLocalDylib("build", args)
+	}
 	if runtime.GOOS != "darwin" {
 		zig, err := tooling.Zig.Lookup()
 		if err != nil {
@@ -54,7 +58,7 @@ func (MacOS) Build(args ...string) error {
 	if err := os.Setenv("GOARCH", "arm64"); err != nil {
 		return xray.New(err)
 	}
-	if err := tooling.Go.Action("build", args, append(fastcbFlags("macos", ""), "-buildmode=c-shared", "-o", filepath.Join(project.GraphicsDirectory, "darwin_arm64.dylib"))...); err != nil {
+	if err := tooling.Go.Action("build", args, append(fastcbFlags("macos", ""), "-buildmode=c-shared", "-o", filepath.Join(project.GraphicsDirectory, library("darwin_arm64.dylib")))...); err != nil {
 		return xray.New(err)
 	}
 	if runtime.GOOS != "darwin" {
@@ -73,16 +77,16 @@ func (MacOS) Build(args ...string) error {
 	if err := os.Setenv("GOARCH", "amd64"); err != nil {
 		return xray.New(err)
 	}
-	if err := tooling.Go.Action("build", args, append(fastcbFlags("macos", ""), "-buildmode=c-shared", "-o", filepath.Join(project.GraphicsDirectory, "darwin_amd64.dylib"))...); err != nil {
+	if err := tooling.Go.Action("build", args, append(fastcbFlags("macos", ""), "-buildmode=c-shared", "-o", filepath.Join(project.GraphicsDirectory, library("darwin_amd64.dylib")))...); err != nil {
 		return xray.New(err)
 	}
 	err := lipo.Execute(os.Stdout, os.Stderr,
 		[]string{
 			"-create",
-			filepath.Join(project.GraphicsDirectory, "darwin_amd64.dylib"),
-			filepath.Join(project.GraphicsDirectory, "darwin_arm64.dylib"),
+			filepath.Join(project.GraphicsDirectory, library("darwin_amd64.dylib")),
+			filepath.Join(project.GraphicsDirectory, library("darwin_arm64.dylib")),
 			"-output",
-			filepath.Join(project.GraphicsDirectory, "darwin_universal.dylib"),
+			filepath.Join(project.GraphicsDirectory, library("darwin_universal.dylib")),
 		},
 	)
 	if err != 0 {
@@ -111,20 +115,10 @@ func (macos MacOS) Run(args ...string) error {
 	if runtime.GOOS != "darwin" {
 		return fmt.Errorf("gd run: cannot run darwin/universal executable on %v/%v", runtime.GOOS, runtime.GOARCH)
 	}
+	ForEditor = true
 	build, engine := SplitRunArgs(args)
-	if err := tooling.Go.Action("build", build, append(fastcbFlags("macos", ""), "-buildmode=c-shared", "-o", filepath.Join(project.GraphicsDirectory, fmt.Sprintf("darwin_%v.dylib", runtime.GOARCH)))...); err != nil {
-		return xray.New(err)
-	}
-	err := lipo.Execute(os.Stdout, os.Stderr,
-		[]string{
-			"-create",
-			filepath.Join(project.GraphicsDirectory, "darwin_"+runtime.GOARCH+".dylib"),
-			"-output",
-			filepath.Join(project.GraphicsDirectory, "darwin_universal.dylib"),
-		},
-	)
-	if err != 0 {
-		return errors.New("lipo execution failed")
+	if err := buildLocalDylib("build", build); err != nil {
+		return err
 	}
 	if err := os.Chdir(project.GraphicsDirectory); err != nil {
 		return xray.New(err)
@@ -136,23 +130,36 @@ func (MacOS) Test(args ...string) error {
 	if runtime.GOOS != "darwin" {
 		return fmt.Errorf("gd test: cannot run darwin/universal tests on %v/%v", runtime.GOOS, runtime.GOARCH)
 	}
-	if err := tooling.Go.Action("test", args, append(fastcbFlags("macos", ""), "-c", "-buildmode=c-shared", "-o", filepath.Join(project.GraphicsDirectory, fmt.Sprintf("darwin_%v.dylib", runtime.GOARCH)))...); err != nil {
-		return xray.New(err)
-	}
-	err := lipo.Execute(os.Stdout, os.Stderr,
-		[]string{
-			"-create",
-			filepath.Join(project.GraphicsDirectory, "darwin_"+runtime.GOARCH+".dylib"),
-			"-output",
-			filepath.Join(project.GraphicsDirectory, "darwin_universal.dylib"),
-		},
-	)
-	if err != 0 {
-		return errors.New("lipo execution failed")
+	ForEditor = true
+	if err := buildLocalDylib("test", args); err != nil {
+		return err
 	}
 	if err := os.Chdir(project.GraphicsDirectory); err != nil {
 		return xray.New(err)
 	}
 	args = append(args, "--headless")
 	return tooling.Godot.Exec(args...)
+}
+
+// buildLocalDylib builds (or, as a test, compiles) the library that the
+// engine on this machine loads, of this machine's architecture alone, under
+// the name of the universal library that go.gdextension has for macOS.
+func buildLocalDylib(action string, args []string) error {
+	flags := fastcbFlags("macos", "")
+	if action == "test" {
+		flags = append(flags, "-c")
+	}
+	thin := filepath.Join(project.GraphicsDirectory, library("darwin_"+runtime.GOARCH+".dylib"))
+	if err := tooling.Go.Action(action, args, append(flags, "-buildmode=c-shared", "-o", thin)...); err != nil {
+		return xray.New(err)
+	}
+	// the library is replaced, and not written over: a project that is
+	// running has it mapped.
+	universal := filepath.Join(project.GraphicsDirectory, library("darwin_universal.dylib"))
+	status := lipo.Execute(os.Stdout, os.Stderr, []string{"-create", thin, "-output", universal + ".new"})
+	os.Remove(thin)
+	if status != 0 {
+		return errors.New("lipo execution failed")
+	}
+	return xray.New(os.Rename(universal+".new", universal))
 }

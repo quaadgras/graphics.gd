@@ -5,7 +5,6 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
-	"slices"
 	"strings"
 
 	"graphics.gd/cmd/gd/internal/builder"
@@ -28,17 +27,29 @@ const hostPackage = "graphics.gd/cmd/gdhost"
 // requires: it is the same for every project of that version, and stays
 // loaded for as long as the editor runs. dir is the project's Go module, or
 // the Godot project that is to be one.
-func insideEditor(dir string) error {
+//
+// With play, the editor is about to run the project, and what is built is
+// the project itself, as the library that the editor runs it with (see
+// builder.ForEditor): the editor has its own loaded already.
+func insideEditor(dir string, play bool) error {
 	if err := os.Chdir(dir); err != nil {
 		return xray.New(err)
 	}
+	project.Reloads, project.KeepLibraries = true, play
 	if err := project.SetupInsideEditor(dir); err != nil {
 		return err
 	}
 	builder.EnableDedup()
 	tags := "reloads,editor"
-	if extra := os.Getenv("GD_EXTRA_TAGS"); extra != "" {
-		tags = extra + "," + tags
+	if play {
+		tags = "editor"
+	}
+	// an editor that gd started has the tags it was built with in its
+	// environment, which are not those of what it runs.
+	for _, extra := range strings.Split(os.Getenv("GD_EXTRA_TAGS"), ",") {
+		if extra != "" && extra != "reloads" && extra != "editor" {
+			tags = extra + "," + tags
+		}
 	}
 	for name, value := range map[string]string{"GD_EXTRA_TAGS": tags, "CGO_ENABLED": "1"} {
 		if err := os.Setenv(name, value); err != nil {
@@ -77,35 +88,12 @@ func insideEditor(dir string) error {
 			}
 		}()
 	}
-	// The builder writes the libraries of the project, which this is to
-	// leave as they are: what the project has of them is set aside, and
-	// the host is kept under the name of the editor's library.
-	_, name, built := project.EditorLibrary()
-	outputs, err := filepath.Glob(filepath.Join(project.GraphicsDirectory, built[:strings.Index(built, "_")]+"_*"+filepath.Ext(built)))
-	if err != nil {
-		return xray.New(err)
+	// built as a library for editors (see builder.ForHost): the libraries
+	// of the project's exports are left as they are.
+	if play {
+		builder.ForEditor = true
+		return xray.New(builderFor(runtime.GOOS).Build())
 	}
-	outputs = slices.DeleteFunc(outputs, func(path string) bool { return strings.Contains(filepath.Base(path), ".editor.") })
-	for _, path := range outputs {
-		if err := os.Rename(path, path+".kept"); err != nil {
-			return xray.New(err)
-		}
-	}
-	defer func() {
-		// the builder's other libraries (one for each architecture, on a
-		// Mac) are not the project's either.
-		made, _ := filepath.Glob(filepath.Join(project.GraphicsDirectory, built[:strings.Index(built, "_")]+"_*"+filepath.Ext(built)))
-		for _, path := range made {
-			if !strings.Contains(filepath.Base(path), ".editor.") {
-				os.Remove(path)
-			}
-		}
-		for _, path := range outputs {
-			os.Rename(path+".kept", path)
-		}
-	}()
-	if err := builderFor(runtime.GOOS).Build(hostPackage); err != nil {
-		return xray.New(err)
-	}
-	return xray.New(os.Rename(filepath.Join(project.GraphicsDirectory, built), filepath.Join(project.GraphicsDirectory, name)))
+	builder.ForHost = true
+	return xray.New(builderFor(runtime.GOOS).Build(hostPackage))
 }

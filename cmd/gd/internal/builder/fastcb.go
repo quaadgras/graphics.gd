@@ -1,6 +1,7 @@
 package builder
 
 import (
+	"slices"
 	"encoding/json"
 	_ "embed"
 	"fmt"
@@ -197,6 +198,11 @@ func fastcbCallCFiles() (map[string]string, error) {
 func mergeTags(target, base string) string {
 	tags := joinTags(base, optimizeTags())
 	extra := os.Getenv("GD_EXTRA_TAGS")
+	// a library that editors load is built with what the project has for
+	// the editor (see ForEditor): the two go together.
+	if (ForEditor || ForHost) && !slices.Contains(strings.Split(extra, ","), "editor") {
+		extra = joinTags(extra, "editor")
+	}
 	if extra == "" {
 		return tags
 	}

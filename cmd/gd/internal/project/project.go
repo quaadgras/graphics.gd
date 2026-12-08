@@ -25,7 +25,7 @@ var (
 	//go:embed graphics/project.godot
 	project_godot string
 
-	//go:embed graphics/library.gdextension
+	//go:embed graphics/go.gdextension
 	library_gdextension string
 
 	//go:embed graphics/main.tscn
@@ -244,7 +244,7 @@ func Setup(build_godot func() error) error {
 			return xray.New(err)
 		}
 	}
-	if err := SetupFile(true, filepath.Join(GraphicsDirectory, "library.gdextension"), libraryExtension(false), gdextension_version); err != nil {
+	if err := SetupFile(true, filepath.Join(GraphicsDirectory, ExtensionFile(GraphicsDirectory)), muslHostLibrary(editorLibraries(library_gdextension, GraphicsDirectory)), gdextension_version); err != nil {
 		return xray.New(err)
 	}
 	// On android the .godot directory is not created by Import (which is
@@ -279,7 +279,7 @@ func versionNumbers(version string) string {
 	return strings.Join(parts[:n], ".")
 }
 
-// muslHostLibrary scopes the linux entries of the library.gdextension template to
+// muslHostLibrary scopes the linux entries of the go.gdextension template to
 // template_debug/template_release on musl hosts. The editor there is a static binary
 // with the project's Go code already linked in, so it must never dlopen the project's
 // own linux .so: loading one left over from an older toolchain crashes the borrowed
@@ -306,6 +306,9 @@ func muslHostLibrary(library string) string {
 	}
 	var lines []string
 	for _, line := range strings.Split(library, "\n") {
+		if strings.HasPrefix(strings.TrimSpace(line), "linux.editor.") {
+			continue // the editor has the project's Go code in it here.
+		}
 		if rest, ok := strings.CutPrefix(strings.TrimSpace(line), "linux."); ok {
 			if arch, lib, ok := strings.Cut(rest, "="); ok {
 				arch, lib = strings.TrimSpace(arch), strings.TrimSpace(lib)
@@ -326,7 +329,7 @@ func SetupFile(force bool, name, embed string, args ...any) error {
 			embed = fmt.Sprintf(embed, args...)
 		}
 		// an editor open on the project reacts to the file changing (for
-		// library.gdextension, by loading the extension again), so a file
+		// go.gdextension, by loading the extension again), so a file
 		// that already says this is left alone.
 		if was, err := os.ReadFile(name); err == nil && string(was) == embed {
 			return nil
@@ -627,19 +630,35 @@ func CopyFile(src, dst string) error {
 // the editor writes as it scans the project) include the project's own, among
 // any others that a project gd did not create has.
 func setupExtensionList(path string) error {
-	entry := strings.TrimSpace(extension_list_cfg)
+	// the extension's file is beside the directory of the list.
+	name := ExtensionFile(filepath.Dir(filepath.Dir(path)))
+	entry := "res://" + name
 	data, err := os.ReadFile(path)
 	if os.IsNotExist(err) {
-		return SetupFile(false, path, extension_list_cfg)
+		return SetupFile(false, path, entry+"\n")
 	}
 	if err != nil {
 		return xray.New(err)
 	}
-	for line := range strings.SplitSeq(string(data), "\n") {
-		if strings.TrimSpace(line) == entry {
-			return nil
+	// the file's other name, of a project that had it, is not listed too.
+	var kept []string
+	var listed bool
+	for line := range strings.SplitSeq(strings.TrimRight(string(data), "\n"), "\n") {
+		switch strings.TrimSpace(line) {
+		case entry:
+			listed = true
+		case "res://" + ExtensionName, "res://" + LegacyExtensionName:
+			continue
 		}
+		kept = append(kept, line)
 	}
+	if listed && len(kept) == strings.Count(strings.TrimRight(string(data), "\n"), "\n")+1 {
+		return nil
+	}
+	if listed {
+		return xray.New(os.WriteFile(path, []byte(strings.Join(kept, "\n")+"\n"), 0o644))
+	}
+	data = []byte(strings.Join(kept, "\n"))
 	if len(data) > 0 && data[len(data)-1] != '\n' {
 		data = append(data, '\n')
 	}

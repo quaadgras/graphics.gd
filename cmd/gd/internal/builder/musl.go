@@ -237,7 +237,7 @@ func restoreEnv(names ...string) func() {
 // drops extension_list.cfg and the export bundles no extension loaders. The returned func
 // restores everything for the editor and other-platform builds, so callers MUST defer it.
 //
-// With keepLinked, graphics.gd's own library.gdextension stays where it is: its code is
+// With keepLinked, graphics.gd's own go.gdextension stays where it is: its code is
 // linked into the program, which registers it under that path (LIBGODOT_MAIN_EXTENSION) so
 // that the engine does not load it again, and the export leaves it out (see
 // [excludeFromExport]). An editor open on the project never sees it go.
@@ -254,7 +254,7 @@ func ignoreEnabledExtensions(keepLinked bool) (restore func(), err error) {
 			}
 			return nil
 		}
-		if strings.HasSuffix(path, ".gdextension") && !(keepLinked && project.IncludesGo && path == filepath.Join(dir, "library.gdextension")) {
+		if strings.HasSuffix(path, ".gdextension") && !(keepLinked && project.IncludesGo && (path == filepath.Join(dir, project.ExtensionName) || path == filepath.Join(dir, project.LegacyExtensionName))) {
 			found = append(found, path)
 		}
 		return nil
@@ -344,7 +344,7 @@ func (musl Musl) BuildMain(args ...string) error {
 	if project.IncludesGo {
 		// the export template is the Go program, which has graphics.gd's
 		// extension linked in: the export goes without its libraries.
-		restorePreset, err := excludeFromExport("Musl "+arch, "library.gdextension")
+		restorePreset, err := excludeFromExport("Musl "+arch, project.ExtensionFile(project.GraphicsDirectory))
 		if err != nil {
 			return xray.New(err)
 		}

@@ -269,6 +269,22 @@ func gd(args ...string) error {
 			fmt.Fprintln(os.Stderr, "gd: set GD_RELOAD=1 to hot reload anyway")
 		}
 	}
+	project.Reloads = reloadMode
+	project.KeepLibraries = len(args) > 0 && !strings.HasPrefix(args[0], "-")
+	if len(args) == 0 && os.Getenv("RUNNING_INSIDE_GODOT") == "play" {
+		// An editor is about to run the project, which it runs as a
+		// library of its own (see project.editorLibraries): that is built,
+		// and nothing else is done.
+		dir := projectDir
+		if dir == "" {
+			wd, err := os.Getwd()
+			if err != nil {
+				return xray.New(err)
+			}
+			dir = wd
+		}
+		return insideEditor(dir, true)
+	}
 	if len(args) == 0 && os.Getenv("RUNNING_INSIDE_GODOT") != "" && (reloadMode || kind == project.Godot) {
 		// An editor that was not started by gd has the project open, and is
 		// asking for the project's Go code (the graphics.gd addon runs gd
@@ -284,7 +300,7 @@ func gd(args ...string) error {
 			}
 			dir = wd
 		}
-		return insideEditor(dir)
+		return insideEditor(dir, false)
 	}
 	if len(args) == 0 {
 		// The editor flow builds the project with the editor tag: what a
@@ -452,6 +468,9 @@ func gd(args ...string) error {
 		if err := os.Chdir(project.Directory); err != nil {
 			return xray.New(err)
 		}
+		// what the editor loads, not what is exported: the project, or the
+		// library that reloads it.
+		builder.ForEditor, builder.ForHost = !reloadMode, reloadMode
 		if err := platform.Build("-gcflags=graphics.gd/classdb/...=-N -l"); err != nil {
 			if !reloadMode {
 				return xray.New(err)

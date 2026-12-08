@@ -79,7 +79,7 @@ func (Linux) Build(args ...string) error {
 			return xray.New(err)
 		}
 	}
-	return tooling.Go.Action("build", args, append(fastcbFlags("linux", ""), "-buildmode=c-shared", "-o", filepath.Join(project.GraphicsDirectory, fmt.Sprintf("linux_%v.so", GOARCH)))...)
+	return tooling.Go.Action("build", args, append(fastcbFlags("linux", ""), "-buildmode=c-shared", "-o", filepath.Join(project.GraphicsDirectory, library("linux_"+GOARCH+".so")))...)
 }
 
 func (linux Linux) BuildMain(args ...string) error {
@@ -121,6 +121,7 @@ func (linux Linux) Run(args ...string) error {
 	if runtime.GOOS != "linux" || runtime.GOARCH != GOARCH {
 		return fmt.Errorf("gd run: cannot run linux/%v executable on %v/%v", GOARCH, runtime.GOOS, runtime.GOARCH)
 	}
+	ForEditor = true
 	build, engine := SplitRunArgs(args)
 	if err := linux.Build(build...); err != nil {
 		return xray.New(err)
@@ -139,7 +140,8 @@ func (Linux) Test(args ...string) error {
 	if runtime.GOOS != "linux" || runtime.GOARCH != GOARCH {
 		return fmt.Errorf("gd test: cannot run linux/%v tests on %v/%v", GOARCH, runtime.GOOS, runtime.GOARCH)
 	}
-	if err := tooling.Go.Action("test", args, append(fastcbFlags("linux", ""), "-c", "-buildmode=c-shared", "-o", filepath.Join(project.GraphicsDirectory, fmt.Sprintf("linux_%v.so", GOARCH)))...); err != nil {
+	ForEditor = true
+	if err := tooling.Go.Action("test", args, append(fastcbFlags("linux", ""), "-c", "-buildmode=c-shared", "-o", filepath.Join(project.GraphicsDirectory, library("linux_"+GOARCH+".so")))...); err != nil {
 		return xray.New(err)
 	}
 	if err := os.Chdir(project.GraphicsDirectory); err != nil {

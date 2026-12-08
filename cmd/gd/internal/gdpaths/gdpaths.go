@@ -5,6 +5,7 @@ import (
 	"os/user"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strings"
 )
 
@@ -21,6 +22,17 @@ func init() {
 	}
 	Bin = filepath.Join(GDPATH, "bin")
 	Lib = filepath.Join(GDPATH, "lib")
+	// The graphics.gd addon installs Go in GDPATH, for a machine that had
+	// none: an editor that was started by itself runs gd without it in the
+	// PATH, where it goes last, behind any Go that is installed otherwise.
+	goBin := filepath.Join(GDPATH, "go", "bin")
+	name := "go"
+	if runtime.GOOS == "windows" {
+		name = "go.exe"
+	}
+	if _, err := os.Stat(filepath.Join(goBin, name)); err == nil && !slices.Contains(filepath.SplitList(os.Getenv("PATH")), goBin) {
+		os.Setenv("PATH", os.Getenv("PATH")+string(os.PathListSeparator)+goBin)
+	}
 }
 
 // EditorSettings returns the file Godot keeps the editor's settings in,

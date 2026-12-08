@@ -107,7 +107,7 @@ func (windows Windows) buildMainLibgodot(GOARCH string, args ...string) error {
 	}
 	defer restoreExtensions()
 	if handshake && project.IncludesGo {
-		restorePreset, err := excludeFromExport(preset, "library.gdextension")
+		restorePreset, err := excludeFromExport(preset, project.ExtensionFile(project.GraphicsDirectory))
 		if err != nil {
 			return xray.New(err)
 		}

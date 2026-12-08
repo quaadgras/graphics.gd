@@ -59,7 +59,7 @@ func gitApply(src string, args ...string) error {
 
 // excludeFromExport adds the file to the exclude_filter of the named export
 // preset, for the length of an export: the returned func puts the filter back
-// as it was. It is how graphics.gd's library.gdextension is left out of an
+// as it was. It is how graphics.gd's go.gdextension is left out of an
 // export whose template has the Go program (and its extension) linked in, with
 // any editor: the export then has no libraries of it to look for.
 func excludeFromExport(presetName, file string) (restore func(), err error) {

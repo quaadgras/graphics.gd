@@ -46,9 +46,19 @@ import (
 	"github.com/tetratelabs/wazero/sys"
 	gdunsafe "graphics.gd"
 	"graphics.gd/classdb"
+	"graphics.gd/classdb/BaseButton"
+	"graphics.gd/classdb/Control"
+	"graphics.gd/classdb/EditorInterface"
 	EngineClass "graphics.gd/classdb/Engine"
+	"graphics.gd/classdb/Label"
+	"graphics.gd/classdb/PanelContainer"
+	"graphics.gd/classdb/ProgressBar"
+	"graphics.gd/classdb/Shortcut"
 	"graphics.gd/classdb/Startup"
+	"graphics.gd/classdb/VBoxContainer"
 	gd "graphics.gd/internal"
+	"graphics.gd/variant/Object"
+	"graphics.gd/variant/Vector2"
 )
 
 // reloadsGuestPages is the most memory a guest can have, in 64KiB pages: 2GiB.
@@ -167,10 +177,19 @@ func reloadsProjectDir() string {
 // developer's own project in a development session — and reports true,
 // so the caller also hands the guest the host's working directory.
 // Windows has no single root to mount: the project directory stays the
-// guest's root there, as before.
+// guest's root there, as before, and the volume it is on is mounted under
+// its name (/C:), which is where the guest, for which C:/Users is a path
+// relative to its root, looks for an absolute path of the host's.
 func reloadsGuestFS() (wazero.FSConfig, bool) {
 	if runtime.GOOS == "windows" {
-		return wazero.NewFSConfig().WithDirMount(reloadsProjectDir(), "/"), false
+		dir := reloadsProjectDir()
+		config := wazero.NewFSConfig().WithDirMount(dir, "/")
+		if abs, err := filepath.Abs(dir); err == nil {
+			if volume := filepath.VolumeName(abs); len(volume) == 2 {
+				config = config.WithDirMount(volume+`\`, "/"+volume)
+			}
+		}
+		return config, false
 	}
 	return wazero.NewFSConfig().WithDirMount("/", "/"), true
 }
@@ -325,18 +344,253 @@ func reloadsReportBuild() {
 // the project: the guest is built now if the source has changed since it
 // was last built, and whether the project builds is reported, so that a
 // project that does not is not run as it was.
+//
+// A project that the editor runs with a library of its own (see
+// reloadsRunsNatively) is not run either while that library is behind the
+// source, when it is known how the editor was asked to run it (see
+// reloadsRunButtons): the library is built in the background, with the
+// editor still answering, and the editor is asked again when it is built
+// (see reloadsRunLater). The engine reports the run that was put off as a
+// build callback that failed, which is all it knows of it.
 func reloadsHostBuild(_ context.Context, _ api.Module, stack []uint64) {
+	how := reloadsRunNot
+	if reloadsRunAsked.frame == EngineClass.GetProcessFrames() {
+		how = reloadsRunAsked.how
+	}
 	if reloadsSourceStamp(reloadsProjectDir()) != reloadsBuiltStamp.Load() {
 		fmt.Fprintln(os.Stderr, "graphics.gd: source change detected, rebuilding...")
 		if err := reloadsBuildGuest(); err == nil {
 			reloadsExitCode.CompareAndSwap(reloadsKeepRunning, reloadsSwap)
 		}
 	}
+	ok := reloadsBuiltOK.Load()
+	if ok && reloadsRunsNatively() {
+		if how != reloadsRunNot && reloadsRunStale() {
+			if reloadsRunWanted.Swap(how) == reloadsRunNot {
+				reloadsRunResult.Store(reloadsRunBuilding)
+				go func() {
+					result := reloadsRunBuilt
+					if reloadsBuildRun(true) != nil {
+						result = reloadsRunFailed
+					}
+					reloadsRunResult.Store(result)
+				}()
+			}
+			ok = false
+		} else {
+			ok = reloadsBuildRun(true) == nil
+		}
+	}
 	reloadsReportBuild()
 	stack[0] = 0
-	if reloadsBuiltOK.Load() {
+	if ok {
 		stack[0] = 1
 	}
+}
+
+// How the editor was asked to run the project, and what became of the
+// library that is built for it to run.
+const (
+	reloadsRunNot uint32 = iota
+	reloadsRunMain
+	reloadsRunCurrent
+)
+const (
+	reloadsRunBuilding uint32 = iota
+	reloadsRunBuilt
+	reloadsRunFailed
+)
+
+var (
+	// reloadsRunAsked is the button of the editor that was last pressed to
+	// run the project, and the frame it was pressed in: the editor asks
+	// for a build in the same frame. They are the main thread's.
+	reloadsRunAsked struct {
+		how   uint32
+		frame int
+	}
+	reloadsRunHooked bool             // reloadsRunButtons has found the buttons.
+	reloadsRunNotice Control.Instance // shown while the library is built.
+
+	reloadsRunWanted atomic.Uint32 // how to run the project once its library is built.
+	reloadsRunResult atomic.Uint32
+)
+
+// reloadsRunButtons has the editor's buttons that run the project say that
+// they were pressed, before the editor acts on it (a button that toggles
+// says so first): how the project is to be run is not something the editor
+// tells a build, so it is only known for these, which are named after
+// their shortcuts. Any other way of running the project (another plugin, a
+// scene that is picked) waits for its build.
+func reloadsRunButtons() {
+	reloadsRunHooked = true
+	for _, bar := range EditorInterface.GetBaseControl().AsNode().MoreArgs().FindChildren("*", "EditorRunBar", true, false) {
+		for _, node := range bar.MoreArgs().FindChildren("*", "BaseButton", true, false) {
+			button, ok := Object.As[BaseButton.Instance](node)
+			if !ok || button.Shortcut() == Shortcut.Nil {
+				continue
+			}
+			var how uint32
+			switch button.Shortcut().AsResource().ResourceName() {
+			case "Run Project":
+				how = reloadsRunMain
+			case "Run Current Scene":
+				how = reloadsRunCurrent
+			default:
+				continue
+			}
+			button.OnToggled(func(bool) {
+				reloadsRunAsked.how, reloadsRunAsked.frame = how, EngineClass.GetProcessFrames()
+			})
+		}
+	}
+}
+
+// reloadsRunLater is called every frame of an editor: it shows that the
+// project is being built to run, while it is, and has the editor run the
+// project when it is built, the way it was asked to.
+func reloadsRunLater() {
+	if !reloadsRunHooked {
+		reloadsRunButtons()
+	}
+	how := reloadsRunWanted.Load()
+	if how == reloadsRunNot {
+		return
+	}
+	if reloadsRunNotice == Control.Nil {
+		bar := ProgressBar.New()
+		bar.SetIndeterminate(true).SetShowPercentage(false)
+		bar.AsControl().SetCustomMinimumSize(Vector2.New(320, 0))
+		box := VBoxContainer.New()
+		box.AsNode().AddChild(Label.New().SetText("Building the Go project: it runs when it is built.").AsNode())
+		box.AsNode().AddChild(bar.AsNode())
+		panel := PanelContainer.New()
+		panel.AsNode().AddChild(box.AsNode())
+		reloadsRunNotice = panel.AsControl()
+		base := EditorInterface.GetBaseControl()
+		base.AsNode().AddChild(panel.AsNode())
+		// over the editor, as its popups are.
+		reloadsRunNotice.AddThemeStyleboxOverride("panel", base.MoreArgs().GetThemeStylebox("panel", "PopupPanel"))
+		reloadsRunNotice.MoreArgs().SetAnchorsAndOffsetsPreset(Control.PresetCenterTop, Control.PresetModeMinsize, 48)
+	}
+	result := reloadsRunResult.Load()
+	if result == reloadsRunBuilding {
+		return
+	}
+	reloadsRunNotice.AsNode().QueueFree()
+	reloadsRunNotice = Control.Nil
+	reloadsRunWanted.Store(reloadsRunNot)
+	reloadsReportBuild()
+	if result == reloadsRunBuilt {
+		switch how {
+		case reloadsRunMain:
+			EditorInterface.PlayMainScene()
+		case reloadsRunCurrent:
+			EditorInterface.PlayCurrentScene()
+		}
+	}
+}
+
+// reloadsRunsNatively reports whether the editor runs the project with a
+// library other than this one, which the project's go.gdextension says: an
+// entry that the editor alone matches (editor_hint) is this library's, and
+// the project as it runs has another (see gd's project.editorLibraries),
+// which is the project built for this machine, as it is when exported.
+func reloadsRunsNatively() bool {
+	dir := reloadsProjectDir()
+	if _, err := os.Stat(filepath.Join(dir, "project.godot")); err != nil {
+		dir = filepath.Join(dir, "graphics")
+	}
+	data, err := os.ReadFile(filepath.Join(dir, "go.gdextension"))
+	if err != nil {
+		data, err = os.ReadFile(filepath.Join(dir, "library.gdextension"))
+	}
+	if err != nil {
+		return false
+	}
+	platform := map[string]string{"darwin": "macos"}[runtime.GOOS]
+	if platform == "" {
+		platform = runtime.GOOS
+	}
+	for line := range strings.SplitSeq(string(data), "\n") {
+		key, _, _ := strings.Cut(line, "=")
+		if strings.HasPrefix(strings.TrimSpace(key), platform+".") && strings.Contains(key, ".editor_hint") {
+			return true
+		}
+	}
+	return false
+}
+
+// reloadsRunLock is held while the project's library for running is
+// built: by the editor's main thread, which is about to run it, or in the
+// background, after the source changed. It guards reloadsRunBuilt, the
+// stamp of the source (see reloadsSourceStamp) that the library was last
+// built from by this editor.
+var (
+	reloadsRunLock    sync.Mutex
+	reloadsRunStamp   atomic.Uint64
+	reloadsRunStamped atomic.Bool
+)
+
+// reloadsRunStale reports whether the library that the editor runs the
+// project with is yet to be built from the source as it is.
+func reloadsRunStale() bool {
+	dir := reloadsProjectDir()
+	godot := dir
+	if _, err := os.Stat(filepath.Join(dir, "project.godot")); err != nil {
+		godot = filepath.Join(dir, "graphics")
+	}
+	if reloadsRunStamped.Load() && reloadsRunStamp.Load() == reloadsSourceStamp(dir) {
+		if libraries, _ := filepath.Glob(filepath.Join(godot, "*.editor.*")); len(libraries) > 0 {
+			return false
+		}
+	}
+	return true
+}
+
+// reloadsBuildRun has gd build the project as the library that the editor
+// runs it with, unless this editor built it from the source as it is: the
+// library is built in the background as the editor starts and each time
+// the source changes (see reloadsWatch), so an editor that is about to run
+// the project, and waits here, usually has nothing to wait for. A build in
+// the background that fails says so to the terminal alone: what is wrong
+// with the source is reported already, by the build of what the editor
+// reloads, and anything else (the library of a project that is running
+// cannot be written on Windows) is reported when the editor next runs the
+// project.
+func reloadsBuildRun(report bool) error {
+	reloadsRunLock.Lock()
+	defer reloadsRunLock.Unlock()
+	dir := reloadsProjectDir()
+	stamp := reloadsSourceStamp(dir)
+	if !reloadsRunStale() {
+		return nil
+	}
+	gd := reloadsInstalled("GD_COMMAND", "bin", "gd")
+	if gd == "" {
+		return nil // no gd: the project runs with what there is.
+	}
+	fmt.Fprintln(os.Stderr, "graphics.gd: building the project to run...")
+	var failure bytes.Buffer
+	cmd := exec.Command(gd)
+	cmd.Dir = dir
+	cmd.Env = append(slices.DeleteFunc(os.Environ(), func(env string) bool {
+		return strings.HasPrefix(env, "GOOS=") || strings.HasPrefix(env, "GOARCH=") || strings.HasPrefix(env, "RUNNING_INSIDE_GODOT=")
+	}), "RUNNING_INSIDE_GODOT=play")
+	cmd.Stdout = os.Stdout
+	cmd.Stderr = io.MultiWriter(os.Stderr, &failure)
+	if err := cmd.Run(); err != nil {
+		if report {
+			text := "Go build failed:\n" + strings.TrimSpace(failure.String())
+			reloadsBuildFailure.Store(&text)
+		}
+		return err
+	}
+	// built from the source as it was when the build began: a change since
+	// is another build.
+	reloadsRunStamp.Store(stamp)
+	reloadsRunStamped.Store(true)
+	return nil
 }
 
 // reloadsSourceStamp hashes the name, size and mtime of every .go file
@@ -369,10 +623,22 @@ func reloadsSourceStamp(dir string) uint64 {
 
 func reloadsWatch() {
 	dir := reloadsProjectDir()
+	// the library that an editor runs the project with is built behind
+	// it, now and as the source changes, to be there when it is run.
+	runs := func() {
+		if reloadsRunsNatively() && gd.Linked && EngineClass.IsEditorHint() {
+			go reloadsBuildRun(false)
+		}
+	}
+	started := false
 	for {
 		time.Sleep(500 * time.Millisecond)
 		if reloadsExitCode.Load() == reloadsShutdown {
 			return
+		}
+		if !started && gd.Linked {
+			started = true
+			runs()
 		}
 		if reloadsSourceStamp(dir) == reloadsBuiltStamp.Load() {
 			continue
@@ -383,6 +649,7 @@ func reloadsWatch() {
 			continue
 		}
 		reloadsExitCode.CompareAndSwap(reloadsKeepRunning, reloadsSwap)
+		runs()
 	}
 }
 
@@ -643,6 +910,9 @@ func reloadsForwardCallbacks() {
 		}
 		if reloadsCShared && reloadsParked.Load() && reloadsWakeWanted() {
 			resume_main()
+		}
+		if gd.Linked && EngineClass.IsEditorHint() && reloadsRunsNativelyNow() {
+			reloadsRunLater()
 		}
 	}
 	finalFrame := lifecycle.MainLoop.FinalFrame
@@ -949,8 +1219,8 @@ func reloadsRun() {
 		compiled := *reloadsCompiled.Load()
 		config := wazero.NewModuleConfig().
 			WithName(fmt.Sprintf("guest-%d", session)).
-			WithStdout(os.Stdout).
-			WithStderr(os.Stderr).
+			WithStdout(writerFunc(func(p []byte) (int, error) { return os.Stdout.Write(p) })).
+			WithStderr(writerFunc(func(p []byte) (int, error) { return os.Stderr.Write(p) })).
 			WithStdin(os.Stdin).
 			WithArgs("library.wasm").
 			WithSysWalltime().
@@ -1021,3 +1291,13 @@ func reloadsDestroyEngine() {
 		destroy()
 	}
 }
+
+// writerFunc is a writer that calls the function: the guest writes to what
+// os.Stdout and os.Stderr are as it writes, which change (see output.go).
+type writerFunc func(p []byte) (int, error)
+
+func (fn writerFunc) Write(p []byte) (int, error) { return fn(p) }
+
+// reloadsRunsNativelyNow is reloadsRunsNatively as the editor started,
+// which is when the engine read the file that says so.
+var reloadsRunsNativelyNow = sync.OnceValue(reloadsRunsNatively)

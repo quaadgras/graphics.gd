@@ -7,11 +7,14 @@
 package golang
 
 import (
+	"fmt"
 	gdunsafe "graphics.gd"
+	"os"
 
 	"graphics.gd/classdb"
 	"graphics.gd/classdb/Engine"
 	"graphics.gd/classdb/FileAccess"
+	"graphics.gd/classdb/MainLoop"
 	"graphics.gd/classdb/Resource"
 	"graphics.gd/classdb/ResourceFormatLoader"
 	"graphics.gd/classdb/ResourceFormatSaver"
@@ -63,6 +66,16 @@ func activate() {
 				gd.ScriptInstanceAdopt = adopt
 				return
 			}
+		}
+		// An editor that is running already (it has its main loop) has
+		// made itself for the script languages it started with, and has
+		// crashed for one that came later (on Play, in the engine's own
+		// code): the extension was loaded into it as it ran, which the
+		// editor does for one it finds new in the project. Go scripts are
+		// scripts of the editor when it next starts.
+		if Engine.IsEditorHint() && Engine.GetMainLoop() != MainLoop.Nil {
+			fmt.Fprintln(os.Stderr, "graphics.gd: restart the editor for it to load Go scripts")
+			return
 		}
 		language = new(Language).AsScriptLanguage()
 		Engine.RegisterScriptLanguage(language)
