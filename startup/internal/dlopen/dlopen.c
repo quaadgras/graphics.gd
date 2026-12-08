@@ -539,8 +539,13 @@ static void elf_exec_fd(int prog_fd, char **envp) {
   /* envp terminator */
   *--sp = 0;
 
-  /* Environment variables (in reverse order) */
+  /* Environment variables (in reverse order), less the ones that have the
+   * borrowed ld.so load libraries of its own choosing into this process:
+   * a static program has no preloads, and one made for a whole glibc
+   * process (Steam's gameoverlayrenderer.so, which interposes dlsym and
+   * the GL and X11 entry points) faults in ours, where glibc is a guest. */
   for (int i = envc - 1; i >= 0; i--) {
+    if (!strncmp(envp[i], "LD_PRELOAD=", 11) || !strncmp(envp[i], "LD_AUDIT=", 9)) continue;
     *--sp = (long)envp[i];
   }
 
@@ -812,6 +817,22 @@ static bool has_glibc_libc(void) {
     if (access(path, F_OK) != 0) continue;
     snprintf(path, sizeof(path), "%s/libdl.so.2", dirs[i]);
     if (access(path, F_OK) == 0) return true;
+  }
+  /* A container may keep glibc out of the paths above and leave only the
+   * loader at its standard path, a link to the real one: Steam's Linux
+   * Runtime (pressure-vessel) links it to the host's, under /run/parent or
+   * /run/host. A genuine glibc loader has its libc beside it. */
+  char real[PATH_MAX], beside[PATH_MAX + 16];
+  if (realpath(GLIBC_LDSO, real)) {
+    char *slash = strrchr(real, '/');
+    if (slash) {
+      *slash = '\0';
+      snprintf(beside, sizeof(beside), "%s/libc.so.6", real);
+      if (access(beside, F_OK) == 0) {
+        snprintf(beside, sizeof(beside), "%s/libdl.so.2", real);
+        if (access(beside, F_OK) == 0) return true;
+      }
+    }
   }
   /* NixOS keeps glibc in /nix/store, out of the paths above. With nix-ld
    * enabled (NixOS's own way to run binaries built elsewhere) the standard
