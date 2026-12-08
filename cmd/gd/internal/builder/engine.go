@@ -36,16 +36,22 @@ import (
 //
 // The repository (with its branch, tag or commit) is what gets built, when
 // there is none the engine is the stock Godot that the project is exported
-// with. strip_unused_classes leaves out every class the project does not
+// with. A repository that is a directory is built as it stands, with the
+// changes that are yet to be committed there (see [engine.uncommitted]). strip_unused_classes leaves out every class the project does not
 // use (see [engine.profile]), classes names those that the project does
 // use, but in a way that cannot be detected. options are passed to scons,
 // and decide whether Godot's deprecated APIs are left out of the project's
 // Go code too (see [optimizeTags]).
 //
 // gd builds the engine from source with zig, no platform SDKs are needed
-// beyond the ones gd bundles.
+// beyond the ones gd bundles. Every export of the project is of that
+// engine: built as a library that is linked with the Go program where the
+// two are one executable (the libgodot [BuildMode], musl, iOS), and as the
+// export template that loads the Go code as an extension otherwise (see
+// [useEngineTemplate]), unless the export preset names a template of its
+// own (custom_template/release), which is then what it exports with.
 type engine struct {
-	Repository string // git URL, or a path relative to the project.
+	Repository string // git URL, or a directory (relative to the project), built with its uncommitted changes.
 	Ref        string // branch, tag or commit, defaults to the remote's HEAD.
 
 	StripUnusedClasses bool
@@ -256,7 +262,11 @@ func (custom engine) checkoutRef() (dir, commit string, err error) {
 		return "", "", err
 	}
 	head, _ := git("rev-parse", "--verify", "-q", "HEAD")
-	if head != "" && head == custom.Ref {
+	local := false // a directory, whose uncommitted changes are built too.
+	if info, err := os.Stat(repository); err == nil && info.IsDir() {
+		local = true
+	}
+	if head != "" && head == custom.Ref && !local {
 		return dir, head, nil // pinned to the commit that is already checked out.
 	}
 	ref := custom.Ref
@@ -273,12 +283,113 @@ func (custom engine) checkoutRef() (dir, commit string, err error) {
 		fmt.Fprintln(os.Stderr, err)
 		return dir, head, nil
 	}
-	// forced, the handshake is applied to the files of the last checkout.
+	// forced, the handshake (and any uncommitted changes) were applied to
+	// the files of the last checkout.
 	if _, err := git("checkout", "-q", "-f", "--detach", "FETCH_HEAD"); err != nil {
 		return "", "", err
 	}
-	commit, err = git("rev-parse", "HEAD")
-	return dir, commit, err
+	if commit, err = git("rev-parse", "HEAD"); err != nil {
+		return "", "", err
+	}
+	// A directory is built as it stands, with the changes that are yet to
+	// be committed there (when it is the commit being built that they are
+	// changes to, and not another that engine/ref names).
+	var changes string
+	if local {
+		if changes, err = custom.uncommitted(repository, dir, commit); err != nil {
+			return "", "", err
+		}
+	}
+	return dir, commit + changes, nil
+}
+
+// uncommitted copies the changes that the working tree of the repository
+// has to the commit (files that are modified, added, deleted or not yet
+// tracked, ignored files aside) into gd's checkout of that commit at dir,
+// and returns a suffix for the commit that identifies them: empty when
+// there are none, or when the repository has another commit checked out.
+// The files that were added to dir are remembered, to be removed when
+// they are no longer in the repository.
+func (custom engine) uncommitted(repository, dir, commit string) (string, error) {
+	git := func(args ...string) ([]string, error) {
+		cmd := exec.Command("git", append([]string{"-C", repository}, args...)...)
+		var stderr bytes.Buffer
+		cmd.Stderr = &stderr
+		out, err := cmd.Output()
+		if err != nil {
+			return nil, fmt.Errorf("git %s: %w\n%s", strings.Join(args, " "), err, stderr.String())
+		}
+		return strings.FieldsFunc(string(out), func(r rune) bool { return r == 0 }), nil
+	}
+	record := filepath.Join(dir, ".git", "gd-uncommitted")
+	if added, err := os.ReadFile(record); err == nil {
+		for name := range strings.SplitSeq(string(added), "\x00") {
+			if name != "" {
+				os.Remove(filepath.Join(dir, filepath.FromSlash(name)))
+			}
+		}
+		os.Remove(record)
+	}
+	head, err := git("rev-parse", "HEAD")
+	if err != nil || len(head) != 1 || strings.TrimSpace(head[0]) != commit {
+		return "", nil
+	}
+	// deleted files are listed too, there is nothing of them to copy.
+	changed, err := git("diff", "--name-only", "--no-renames", "-z", "HEAD")
+	if err != nil {
+		return "", err
+	}
+	untracked, err := git("ls-files", "--others", "--exclude-standard", "-z")
+	if err != nil {
+		return "", err
+	}
+	names := append(changed, untracked...)
+	if len(names) == 0 {
+		return "", nil
+	}
+	slices.Sort(names)
+	names = slices.Compact(names)
+	hash := sha256.New()
+	var added []string
+	for _, name := range names {
+		from, to := filepath.Join(repository, filepath.FromSlash(name)), filepath.Join(dir, filepath.FromSlash(name))
+		info, err := os.Lstat(from)
+		if err != nil || !info.Mode().IsRegular() {
+			// deleted (a directory is a repository nested in this one,
+			// which is not one of its files).
+			if err != nil {
+				fmt.Fprintln(hash, "D", name)
+				os.Remove(to)
+			}
+			continue
+		}
+		data, err := os.ReadFile(from)
+		if err != nil {
+			return "", err
+		}
+		fmt.Fprintln(hash, "M", name, len(data), info.Mode().Perm())
+		hash.Write(data)
+		if _, err := os.Lstat(to); err != nil {
+			added = append(added, name)
+		}
+		// files that are the same already keep their modification time.
+		if existing, err := os.ReadFile(to); err == nil && bytes.Equal(existing, data) {
+			continue
+		}
+		if err := os.MkdirAll(filepath.Dir(to), 0755); err != nil {
+			return "", err
+		}
+		if err := os.WriteFile(to, data, info.Mode().Perm()); err != nil {
+			return "", err
+		}
+	}
+	if len(added) > 0 {
+		if err := os.WriteFile(record, []byte(strings.Join(added, "\x00")), 0644); err != nil {
+			return "", err
+		}
+	}
+	fmt.Printf("gd: building the engine with the %d uncommitted changes of %s\n", len(names), repository)
+	return "+" + hex.EncodeToString(hash.Sum(nil))[:8], nil
 }
 
 // version of the engine's source code, ie. "4.7.2"

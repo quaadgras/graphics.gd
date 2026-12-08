@@ -107,6 +107,13 @@ func (linux Linux) BuildMain(args ...string) error {
 	if err := os.Chdir(project.GraphicsDirectory); err != nil {
 		return xray.New(err)
 	}
+	// with the engine that the project configures, if any.
+	if err := useEngineTemplate(export[2], "godot.linux.template_release."+strings.TrimPrefix(export[2], "Linux "), func(custom engine) (string, []string, error) {
+		template, err := custom.linuxTemplate(GOARCH)
+		return template, nil, err
+	}); err != nil {
+		return xray.New(err)
+	}
 	if err := tooling.Godot.Exec(export...); err != nil {
 		return xray.New(err)
 	}

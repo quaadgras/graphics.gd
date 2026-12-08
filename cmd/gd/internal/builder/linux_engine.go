@@ -73,7 +73,7 @@ func (custom engine) linux(GOARCH string) (string, error) {
 func (custom engine) combine(zig, src, library, infix string) error {
 	var parts, platform []string
 	if err := filepath.WalkDir(filepath.Join(src, "bin"), func(path string, d os.DirEntry, err error) error {
-		if err != nil || d.IsDir() || !strings.HasSuffix(path, ".a") || !strings.Contains(path, infix) {
+		if err != nil || d.IsDir() || !strings.HasSuffix(path, ".a") || !strings.Contains(path, infix) || isTemplateBuild(path) {
 			return err
 		}
 		if filepath.Dir(path) == filepath.Join(src, "bin") {

@@ -91,8 +91,12 @@ func (windows Windows) buildMainLibgodot(GOARCH string, args ...string) error {
 	if err := os.Chdir(project.GraphicsDirectory); err != nil {
 		return xray.New(err)
 	}
-	if err := setPresetOption(preset, "custom_template/release", ".godot/"+filepath.Base(out)); err != nil {
+	// the template is the program itself here, one that the preset names
+	// by itself cannot be exported with in its place.
+	if set, err := presetTemplate(preset, "custom_template/release", ".godot/"+filepath.Base(out), ""); err != nil {
 		return xray.New(err)
+	} else if !set {
+		return fmt.Errorf("gd: the export preset %q has a template of its own (custom_template/release), which build/mode=libgodot cannot export with: the Go program is the executable. Clear it, or export in the default build mode", preset)
 	}
 	if err := setPresetOption(preset, "binary_format/architecture", arch); err != nil {
 		return xray.New(err)

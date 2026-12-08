@@ -105,6 +105,14 @@ func (macos MacOS) BuildMain(args ...string) error {
 	if err := os.Chdir(project.GraphicsDirectory); err != nil {
 		return xray.New(err)
 	}
+	// with the engine that the project configures, if any, for every
+	// architecture: the preset says which of them an export is of.
+	if err := useEngineTemplate("macOS", "godot.macos.template_release.zip", func(custom engine) (string, []string, error) {
+		template, err := custom.macosTemplate(macosSlices)
+		return template, nil, err
+	}); err != nil {
+		return xray.New(err)
+	}
 	if err := tooling.Godot.Exec("--headless", "--export-release", "macOS"); err != nil {
 		return xray.New(err)
 	}

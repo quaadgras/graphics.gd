@@ -42,40 +42,8 @@ func (custom engine) macos(GOARCH string) (string, error) {
 		return library, nil
 	}
 	warnEngineVersion(src)
-	sdk, err := setupMacOSSDK(filepath.Join(gdpaths.Lib, "macos", "sdk"))
+	root, llvm, err := macosToolchain(triple, prefix, false)
 	if err != nil {
-		return "", err
-	}
-	zig, err := tooling.Zig.Lookup()
-	if err != nil {
-		return "", err
-	}
-	llvm, err := tooling.LLVM.Lookup()
-	if err != nil {
-		return "", err
-	}
-	root := filepath.Join(gdpaths.Lib, "macos", "osxcross")
-	config := shim.Config{
-		Zig:   zig,
-		LLVM:  llvm,
-		Cache: filepath.Join(gdpaths.Lib, "macos", "cache"),
-		Targets: map[string]shim.Target{
-			triple: {
-				System:     []string{filepath.Join(sdk, "usr", "include")},
-				Frameworks: []string{filepath.Join(sdk, "System", "Library", "Frameworks")},
-				Flags: []string{"-U_LIBCPP_HAS_VENDOR_AVAILABILITY_ANNOTATIONS", "-D_LIBCPP_HAS_VENDOR_AVAILABILITY_ANNOTATIONS=1",
-					// zig searches its own darwin headers ahead of the SDK's for
-					// macOS, so the cap of capDarwinAvailability is made here.
-					"-D__MAC_OS_X_VERSION_MIN_REQUIRED=__ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__",
-					"-D__MAC_OS_X_VERSION_MAX_ALLOWED=__MAC_15_5"},
-			},
-		},
-	}
-	var names []string
-	for _, tool := range []string{"cc", "c++", "ar", "ranlib", "as"} {
-		names = append(names, prefix+tool)
-	}
-	if err := shim.Install(filepath.Join(root, "target", "bin"), config, names...); err != nil {
 		return "", err
 	}
 	fmt.Printf("gd: building engine %s for macos/%s (%s), this will take a while\n", commit[:12], GOARCH, engineTarget(false))
@@ -95,7 +63,7 @@ func (custom engine) macos(GOARCH string) (string, error) {
 func (custom engine) combineDarwin(llvm, src, library, infix string) error {
 	var parts []string
 	if err := filepath.WalkDir(filepath.Join(src, "bin"), func(path string, d os.DirEntry, err error) error {
-		if err == nil && !d.IsDir() && strings.HasSuffix(path, ".a") && strings.Contains(path, infix) {
+		if err == nil && !d.IsDir() && strings.HasSuffix(path, ".a") && strings.Contains(path, infix) && !isTemplateBuild(path) {
 			parts = append(parts, path)
 		}
 		return err
@@ -230,4 +198,53 @@ func zigLibDir(zig string) string {
 		}
 	}
 	return lib
+}
+
+// macosToolchain lays out the osxcross toolchain an engine build for
+// macOS expects on another OS (zig, by the names of its tools), returning
+// what OSXCROSS_ROOT is to be along with gd's llvm. With manifest, the
+// tools record what they are asked to link in place of linking it.
+func macosToolchain(triple, prefix string, manifest bool) (root, llvm string, err error) {
+	sdk, err := setupMacOSSDK(filepath.Join(gdpaths.Lib, "macos", "sdk"))
+	if err != nil {
+		return "", "", err
+	}
+	zig, err := tooling.Zig.Lookup()
+	if err != nil {
+		return "", "", err
+	}
+	llvm, err = tooling.LLVM.Lookup()
+	if err != nil {
+		return "", "", err
+	}
+	root = filepath.Join(gdpaths.Lib, "macos", "osxcross")
+	if manifest {
+		root += "-template" // the tools of each are configured apart.
+	}
+	config := shim.Config{
+		Zig:   zig,
+		LLVM:  llvm,
+		Cache: filepath.Join(gdpaths.Lib, "macos", "cache"),
+		// gd links for macOS itself (see [engine.macosTemplate]).
+		Manifest: manifest,
+		Targets: map[string]shim.Target{
+			triple: {
+				System:     []string{filepath.Join(sdk, "usr", "include")},
+				Frameworks: []string{filepath.Join(sdk, "System", "Library", "Frameworks")},
+				Flags: []string{"-U_LIBCPP_HAS_VENDOR_AVAILABILITY_ANNOTATIONS", "-D_LIBCPP_HAS_VENDOR_AVAILABILITY_ANNOTATIONS=1",
+					// zig searches its own darwin headers ahead of the SDK's for
+					// macOS, so the cap of capDarwinAvailability is made here.
+					"-D__MAC_OS_X_VERSION_MIN_REQUIRED=__ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__",
+					"-D__MAC_OS_X_VERSION_MAX_ALLOWED=__MAC_15_5"},
+			},
+		},
+	}
+	var names []string
+	for _, tool := range []string{"cc", "c++", "ar", "ranlib", "as"} {
+		names = append(names, prefix+tool)
+	}
+	if err := shim.Install(filepath.Join(root, "target", "bin"), config, names...); err != nil {
+		return "", "", err
+	}
+	return root, llvm, nil
 }

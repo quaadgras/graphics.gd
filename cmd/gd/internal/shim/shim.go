@@ -38,6 +38,11 @@ type Config struct {
 	// the compiler on its PATH to know what it is for).
 	Default string `json:"default,omitempty"`
 
+	// Manifest has a link write its arguments (as a JSON array) to the
+	// file it was to link, in place of linking it: gd then links what the
+	// build would have, the way it links everything else for the target.
+	Manifest bool `json:"manifest,omitempty"`
+
 	// Swift is an Objective-C source file that swift-frontend compiles
 	// in place of whatever Swift it has been asked to, zig has no Swift.
 	Swift string `json:"swift,omitempty"`
@@ -160,6 +165,13 @@ func Run() {
 	env := append(os.Environ(), "ZIG_GLOBAL_CACHE_DIR="+config.Cache, "ZIG_LOCAL_CACHE_DIR="+config.Cache)
 	switch tool {
 	case "cc", "c++":
+		if output, ok := linking(os.Args[1:]); ok && config.Manifest {
+			manifest, err := json.Marshal(os.Args[1:])
+			if err != nil {
+				fatal(err)
+			}
+			fatal(os.WriteFile(output, manifest, 0644))
+		}
 		args, target := compiler([]string{config.Zig, tool}, os.Args[1:], config)
 		if target.LibC != "" {
 			env = append(env, "ZIG_LIBC="+target.LibC)
@@ -240,6 +252,27 @@ func apple(arch, platform, version string, simulator bool) (zig, key string) {
 		key += "-simulator"
 	}
 	return zig, key
+}
+
+// linking reports whether the compiler has been asked to link (objects
+// or libraries into an output, and not to compile or preprocess), along
+// with the output.
+func linking(args []string) (output string, ok bool) {
+	inputs := false
+	for i, arg := range args {
+		switch {
+		case arg == "-c" || arg == "-E" || arg == "-S" || arg == "-fsyntax-only" || arg == "-M" || arg == "-MM":
+			return "", false
+		case arg == "-o" && i+1 < len(args):
+			output = args[i+1]
+		case strings.HasSuffix(arg, ".o") || strings.HasSuffix(arg, ".a"):
+			inputs = true
+		}
+	}
+	if !inputs {
+		return "", false
+	}
+	return output, output != ""
 }
 
 // compiler translates clang arguments into zig cc ones.

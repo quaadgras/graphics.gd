@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"strings"
 
 	"graphics.gd/cmd/gd/internal/project"
 	"graphics.gd/cmd/gd/internal/tooling"
@@ -77,6 +78,15 @@ func (windows Windows) BuildMain(args ...string) error {
 		if err := setPresetOption("Windows arm64", "binary_format/architecture", "arm64"); err != nil {
 			return xray.New(err)
 		}
+	}
+	// with the engine that the project configures, if any: the name is
+	// the one a libgodot export (see buildMainLibgodot) leaves in the
+	// preset, which is taken back here when there is no engine to build.
+	if err := useEngineTemplate(export[2], "godot.windows.template_release."+strings.TrimPrefix(export[2], "Windows ")+".exe", func(custom engine) (string, []string, error) {
+		template, err := custom.windowsTemplate(GOARCH)
+		return template, []string{filepath.Join(filepath.Dir(template), "godot_console.exe")}, err
+	}); err != nil {
+		return xray.New(err)
 	}
 	if err := tooling.Godot.Exec(export...); err != nil {
 		return xray.New(err)

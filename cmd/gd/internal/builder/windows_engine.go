@@ -39,47 +39,8 @@ func (custom engine) windows(GOARCH string) (string, error) {
 		return library, nil
 	}
 	warnEngineVersion(src)
-	zig, err := tooling.Zig.Lookup()
+	zig, bin, err := windowsToolchain(triple, prefix, GOARCH)
 	if err != nil {
-		return "", err
-	}
-	llvm, err := tooling.LLVM.Lookup()
-	if err != nil {
-		return "", err
-	}
-	bin := filepath.Join(gdpaths.Lib, "windows", "toolchain", triple)
-	// mincore is an API set that forwards to kernel32 and ntdll, which zig's
-	// mingw-w64 has no import library for: an empty one satisfies the link.
-	// Nor has it sapi for arm64 (only x86), whose exports are the COM
-	// registration of the speech API, which the engine reaches through COM
-	// and the GUIDs of uuid instead.
-	lib := filepath.Join(bin, "lib")
-	if err := os.MkdirAll(lib, 0755); err != nil {
-		return "", err
-	}
-	empty := []string{"libmincore.a"}
-	if GOARCH == "arm64" {
-		empty = append(empty, "libsapi.a")
-	}
-	for _, name := range empty {
-		if _, err := os.Stat(filepath.Join(lib, name)); err != nil {
-			if err := archive(zig, filepath.Join(lib, name), nil); err != nil {
-				return "", err
-			}
-		}
-	}
-	config := shim.Config{
-		Zig:     zig,
-		LLVM:    llvm,
-		Cache:   filepath.Join(gdpaths.Lib, "windows", "cache"),
-		Default: triple,
-		Targets: map[string]shim.Target{triple: {Lib: lib}},
-	}
-	var names []string
-	for _, tool := range []string{"clang", "clang++", "ar", "ranlib", "windres", "dlltool"} {
-		names = append(names, prefix+tool)
-	}
-	if err := shim.Install(bin, config, names...); err != nil {
 		return "", err
 	}
 	fmt.Printf("gd: building engine %s for windows/%s (%s), this will take a while\n", commit[:12], GOARCH, engineTarget(false))
@@ -113,4 +74,54 @@ func (custom engine) windows(GOARCH string) (string, error) {
 		return "", err
 	}
 	return library, os.Rename(tmp, library)
+}
+
+// windowsToolchain lays out the MinGW toolchain an engine build for
+// windows expects (zig, by the names of its tools), returning zig and
+// the directory to put on the PATH.
+func windowsToolchain(triple, prefix, GOARCH string) (zig, bin string, err error) {
+	zig, err = tooling.Zig.Lookup()
+	if err != nil {
+		return "", "", err
+	}
+	llvm, err := tooling.LLVM.Lookup()
+	if err != nil {
+		return "", "", err
+	}
+	bin = filepath.Join(gdpaths.Lib, "windows", "toolchain", triple)
+	// mincore is an API set that forwards to kernel32 and ntdll, which zig's
+	// mingw-w64 has no import library for: an empty one satisfies the link.
+	// Nor has it sapi for arm64 (only x86), whose exports are the COM
+	// registration of the speech API, which the engine reaches through COM
+	// and the GUIDs of uuid instead.
+	lib := filepath.Join(bin, "lib")
+	if err := os.MkdirAll(lib, 0755); err != nil {
+		return "", "", err
+	}
+	empty := []string{"libmincore.a"}
+	if GOARCH == "arm64" {
+		empty = append(empty, "libsapi.a")
+	}
+	for _, name := range empty {
+		if _, err := os.Stat(filepath.Join(lib, name)); err != nil {
+			if err := archive(zig, filepath.Join(lib, name), nil); err != nil {
+				return "", "", err
+			}
+		}
+	}
+	config := shim.Config{
+		Zig:     zig,
+		LLVM:    llvm,
+		Cache:   filepath.Join(gdpaths.Lib, "windows", "cache"),
+		Default: triple,
+		Targets: map[string]shim.Target{triple: {Lib: lib}},
+	}
+	var names []string
+	for _, tool := range []string{"clang", "clang++", "ar", "ranlib", "windres", "dlltool"} {
+		names = append(names, prefix+tool)
+	}
+	if err := shim.Install(bin, config, names...); err != nil {
+		return "", "", err
+	}
+	return zig, bin, nil
 }

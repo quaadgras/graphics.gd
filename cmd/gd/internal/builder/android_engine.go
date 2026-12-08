@@ -139,11 +139,14 @@ func useAndroidEngine(presetName string, debug bool) error {
 	}
 	custom, ok := customEngine()
 	if !ok {
-		// leave any template the user has set themselves alone.
-		if current, _ := presetOption(presetName, option); current == androidEngineTemplate(debug) {
-			return setPresetOption(presetName, option, "")
-		}
-		return nil
+		// gd's own goes, any template the preset names itself is left alone.
+		_, err := presetTemplate(presetName, option, "", "")
+		return err
+	}
+	// a template that the preset names by itself is what it exports
+	// with, as in useEngineTemplate.
+	if set, err := presetTemplate(presetName, option, androidEngineTemplate(debug), engineNotice); err != nil || !set {
+		return err
 	}
 	if runtime.GOOS == "android" {
 		return errors.New("gd: projects with a custom engine (project.godot gd/engine/repository) cannot be exported on-device yet")
@@ -196,7 +199,7 @@ func useAndroidEngine(presetName string, debug bool) error {
 			return err
 		}
 	}
-	return setPresetOption(presetName, option, androidEngineTemplate(debug))
+	return nil
 }
 
 // exportAndroid runs the Godot export of an android preset, mode is either
@@ -232,8 +235,9 @@ func exportAndroid(mode, presetName string) error {
 // replaceInZip copies the zip at src to dst, with the named entries read
 // from the given files instead. Native libraries that are not replaced
 // are dropped, so that an export fails when it asks for an architecture
-// which would otherwise silently ship with the stock engine.
-func replaceInZip(src, dst string, replacements map[string]string) error {
+// which would otherwise silently ship with the stock engine, as are the
+// entries named to be.
+func replaceInZip(src, dst string, replacements map[string]string, drop ...string) error {
 	in, err := zip.OpenReader(src)
 	if err != nil {
 		return err
@@ -271,6 +275,9 @@ func replaceInZip(src, dst string, replacements map[string]string) error {
 			continue
 		}
 		if strings.HasPrefix(f.Name, "lib/") && !replaced[filepath.ToSlash(filepath.Dir(f.Name))] {
+			continue
+		}
+		if slices.Contains(drop, f.Name) {
 			continue
 		}
 		w, err := zw.CreateRaw(&f.FileHeader)

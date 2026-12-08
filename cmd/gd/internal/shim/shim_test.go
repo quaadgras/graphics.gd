@@ -117,3 +117,20 @@ func TestWindres(t *testing.T) {
 		}
 	}
 }
+
+func TestLinking(t *testing.T) {
+	for _, test := range []struct {
+		args   []string
+		output string
+	}{
+		{[]string{"-o", "bin/godot", "-arch", "arm64", "main.o", "-framework", "Cocoa", "libcore.a"}, "bin/godot"},
+		{[]string{"-o", "main.o", "-c", "main.mm"}, ""},
+		{[]string{"-E", "main.o", "-o", "out"}, ""},
+		{[]string{"--version"}, ""},
+		{[]string{"-o", "conftest", "conftest.c"}, ""},
+	} {
+		if output, ok := linking(test.args); output != test.output || ok != (test.output != "") {
+			t.Errorf("linking(%q) = %q, %v", test.args, output, ok)
+		}
+	}
+}
