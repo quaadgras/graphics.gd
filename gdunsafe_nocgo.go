@@ -1,4 +1,4 @@
-//go:build !cgo && !wasm && !cpp
+//go:build !cgo && !wasm && !cpp && !godot
 
 package gdunsafe
 

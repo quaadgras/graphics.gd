@@ -17,9 +17,9 @@ const (
 
 func GC(free func(gdunsafe.Object)) {
 	Barrier()
-	for chunk := range pool {
-		for i := range pool[chunk] {
-			obj := &pool[chunk][i]
+	for _, chunk := range pool {
+		for i := range chunk {
+			obj := &chunk[i]
 			if obj.objectID == 0 {
 				continue
 			}

@@ -1,4 +1,4 @@
-//go:build (go1.26) && !cpp
+//go:build (go1.26) && !cpp && !godot
 
 #include "textflag.h"
 

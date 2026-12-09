@@ -1,4 +1,4 @@
-//go:build O0 || !(go1.26 && (amd64 || arm64)) || cpp
+//go:build O0 || !(go1.26 && (amd64 || arm64)) || cpp || godot
 
 package jumponly
 

@@ -46,6 +46,16 @@ func wire_memory_load_u8(addr uint64) uint32
 //go:wasmimport gd gd_memory_load_u64
 func wire_memory_load_u64(addr uint64) uint64
 
+//go:wasmimport gd gd_memory_load_u64_at
+func wire_memory_load_u64_at(frame uint64, index uint64) uint64
+
+// LoadAt returns the eight bytes that the index'th pointer of the list at
+// ptr points to (an argument of a virtual call), which the host reads in
+// one call of its own instead of two.
+func (ptr Pointer) LoadAt(index int) uint64 {
+	return wire_memory_load_u64_at(uint64(ptr), uint64(index))
+}
+
 //go:wasmimport gd gd_memory_store_u8
 func wire_memory_store_u8(addr uint64, value uint32)
 
@@ -726,8 +736,10 @@ func gd_object_singleton(name word) word { return word(wire_object_singleton(uin
 //go:wasmimport gd gd_method_send
 func wire_method_send(method uint64, object uint64, shape uint64, args unsafe.Pointer)
 
+// The host buffers it, where there is something to save by that: a call
+// buffered here would still be a call of the host's each when flushed.
 func gd_method_send(method word, object word, shape Shape, args unsafe.Pointer) {
-	ring.Main.Buffer(uintptr(object), uintptr(method), uint64(shape), args, 0)
+	wire_method_send(uint64(method), uint64(object), uint64(shape), args)
 }
 
 //go:wasmimport gd gd_method_call
@@ -737,7 +749,7 @@ func gd_method_call(method word, object word, shape Shape, args unsafe.Pointer, 
 	if ring.Main.Pending() {
 		ring.Main.Flush()
 	}
-	wire_method_call_now(uint64(method), uint64(object), uint64(shape), args, result)
+	wire_method_call(uint64(method), uint64(object), uint64(shape), args, result)
 }
 
 //go:wasmimport gd gd_method_call_now

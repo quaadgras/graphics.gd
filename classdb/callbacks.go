@@ -264,6 +264,16 @@ func (extension) VirtualCall(instance uintptr, fn uintptr, args gdunsafe.Pointer
 	virtualCall(uintptr(instance), fn, gdunsafe.Pointer(result), gdunsafe.Pointer(args))
 }
 
+// VirtualCallFunc is VirtualCall as a function, for an engine that calls
+// it with nothing in between (see gdunsafe's virtualCaller).
+func (extension) VirtualCallFunc() func(instance, fn uintptr, args gdunsafe.PointerTo[gdunsafe.Pointer], result gdunsafe.MutablePointer) {
+	return virtualCallByID
+}
+
+func virtualCallByID(instance, fn uintptr, args gdunsafe.PointerTo[gdunsafe.Pointer], result gdunsafe.MutablePointer) {
+	virtualCall(instance, fn, gdunsafe.Pointer(result), gdunsafe.Pointer(args))
+}
+
 // virtualCall calls a virtual function: callData is the word the engine
 // was given for it (see virtualWord).
 func virtualCall(instance, callData uintptr, result, args gdunsafe.Pointer) {

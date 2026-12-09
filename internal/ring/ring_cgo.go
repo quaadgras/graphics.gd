@@ -1,4 +1,4 @@
-//go:build cgo && !(gd && wasm) && !cpp
+//go:build cgo && !(gd && wasm) && !cpp && !godot
 
 package ring
 

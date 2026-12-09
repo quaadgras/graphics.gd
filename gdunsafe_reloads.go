@@ -69,8 +69,11 @@ func guestPropertyListWord(list PropertyList) uint64 { return uint64(list.raw) }
 // guestImports is gd.h for a guest, by the name of each function.
 var guestImports = map[string]guestImport{
 	// The engine's memory is this program's.
-	"gd_memory_load_u8":   {"I", "i", func(m wireMemory, s []uint64) { s[0] = uint64(*(*uint8)(addr(Pointer(s[0])))) }},
-	"gd_memory_load_u64":  {"I", "I", func(m wireMemory, s []uint64) { s[0] = *(*uint64)(addr(Pointer(s[0]))) }},
+	"gd_memory_load_u8":  {"I", "i", func(m wireMemory, s []uint64) { s[0] = uint64(*(*uint8)(addr(Pointer(s[0])))) }},
+	"gd_memory_load_u64": {"I", "I", func(m wireMemory, s []uint64) { s[0] = *(*uint64)(addr(Pointer(s[0]))) }},
+	"gd_memory_load_u64_at": {"II", "I", func(m wireMemory, s []uint64) {
+		s[0] = *(*uint64)(addr(*(*Pointer)(addr(Pointer(s[0]) + Pointer(s[1])*8))))
+	}},
 	"gd_memory_store_u8":  {"Ii", "", func(m wireMemory, s []uint64) { *(*uint8)(addr(Pointer(s[0]))) = uint8(s[1]) }},
 	"gd_memory_store_u64": {"II", "", func(m wireMemory, s []uint64) { *(*uint64)(addr(Pointer(s[0]))) = s[1] }},
 
