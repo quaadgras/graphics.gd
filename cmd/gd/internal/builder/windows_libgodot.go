@@ -104,7 +104,7 @@ func (windows Windows) buildMainLibgodot(GOARCH string, args ...string) error {
 	// the Go code is in the executable, nothing is to be loaded as an
 	// extension: an engine with the handshake (see handshake.go) is told so
 	// by the program, others need the extension files out of the way.
-	handshake := hasHandshake(custom.source())
+	handshake := linkedHandshake(custom.source())
 	restoreExtensions, err := ignoreEnabledExtensions(handshake)
 	if err != nil {
 		return xray.New(err)

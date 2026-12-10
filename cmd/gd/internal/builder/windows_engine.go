@@ -84,10 +84,6 @@ func windowsToolchain(triple, prefix, GOARCH string) (zig, bin string, err error
 	if err != nil {
 		return "", "", err
 	}
-	llvm, err := tooling.LLVM.Lookup()
-	if err != nil {
-		return "", "", err
-	}
 	bin = filepath.Join(gdpaths.Lib, "windows", "toolchain", triple)
 	// mincore is an API set that forwards to kernel32 and ntdll, which zig's
 	// mingw-w64 has no import library for: an empty one satisfies the link.
@@ -111,7 +107,6 @@ func windowsToolchain(triple, prefix, GOARCH string) (zig, bin string, err error
 	}
 	config := shim.Config{
 		Zig:     zig,
-		LLVM:    llvm,
 		Cache:   filepath.Join(gdpaths.Lib, "windows", "cache"),
 		Default: triple,
 		Targets: map[string]shim.Target{triple: {Lib: lib}},

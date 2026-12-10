@@ -25,13 +25,15 @@ import (
 var handshake_patch []byte
 
 // applyHandshake gives the engine source at src the handshake, unless it has it
-// already (graphics.gd's fork does), and reports whether it has it.
+// already (graphics.gd's fork does), and reports whether it has it. An engine
+// that does not take the patch is left as it is, without a word: only a build
+// with the Go program linked into the engine has a use for it (see
+// [linkedHandshake]).
 func applyHandshake(src string) bool {
 	if hasHandshake(src) {
 		return true
 	}
-	if err := gitApply(src, "--check"); err != nil {
-		fmt.Fprintf(os.Stderr, "gd: warning: the engine at %s does not take graphics.gd's patch for loading the Go program's own extension (%v), extension files will be moved aside while it is built with\n", src, err)
+	if gitApply(src, "--check") != nil {
 		return false
 	}
 	if err := gitApply(src); err != nil {
@@ -44,6 +46,17 @@ func applyHandshake(src string) bool {
 // hasHandshake reports whether the engine source at src has the handshake.
 func hasHandshake(src string) bool {
 	return gitApply(src, "--reverse", "--check") == nil
+}
+
+// linkedHandshake reports whether the engine source at src has the handshake,
+// for a build that links the Go program into the engine, warning of what is
+// done in its place when it has not.
+func linkedHandshake(src string) bool {
+	if hasHandshake(src) {
+		return true
+	}
+	fmt.Fprintf(os.Stderr, "gd: warning: the engine at %s does not take graphics.gd's patch for loading the Go program's own extension (%v), extension files will be moved aside while it is built with\n", src, gitApply(src, "--check"))
+	return false
 }
 
 func gitApply(src string, args ...string) error {

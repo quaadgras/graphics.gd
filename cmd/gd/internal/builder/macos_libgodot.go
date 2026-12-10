@@ -102,7 +102,7 @@ func (macos MacOS) buildMainLibgodot(args ...string) error {
 		return xray.New(err)
 	}
 	// see windows_libgodot.go (a pack export takes no libraries with it).
-	restoreExtensions, err := ignoreEnabledExtensions(hasHandshake(custom.source()))
+	restoreExtensions, err := ignoreEnabledExtensions(linkedHandshake(custom.source()))
 	if err != nil {
 		return xray.New(err)
 	}

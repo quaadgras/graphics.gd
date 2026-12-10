@@ -192,8 +192,6 @@ func Run() {
 			fatal(err)
 		}
 		fatal(execute(config.Zig, args, env))
-	case "dlltool":
-		fatal(execute(config.LLVM, append([]string{config.LLVM, tool}, os.Args[1:]...), env))
 	default:
 		fatal(execute(config.Zig, append([]string{config.Zig, tool}, os.Args[1:]...), env))
 	}

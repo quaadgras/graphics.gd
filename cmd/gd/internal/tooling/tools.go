@@ -27,7 +27,8 @@ var LLVM = toolchain{
 	VersionPrefix: "clang version 21.",
 	DownloadURL:   "https://release.graphics.gd/llvm.$(GOOS).$(GOARCH)$(EXT)",
 	DownloadEXT:   map[string]string{"linux": "", "windows": ".exe", "darwin": ""},
-	RequiredFor:   "linking iOS builds",
+	RequiredFor:   "linking iOS and macOS builds",
+	DownloadHint:  "unset GOTOOLCHAIN=local (or GDTOOLCHAIN=local) to have gd download its build of the LLVM tools",
 }
 
 var Zig = toolchain{
