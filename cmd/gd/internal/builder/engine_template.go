@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"regexp"
 	"runtime"
@@ -34,6 +35,11 @@ import (
 // of a library build).
 const templateSuffix = "template"
 
+// hostSuffix is the extra_suffix of an engine built as an executable with
+// the host's compiler (see [engine.hostBuild]), whose files are kept
+// apart from those of the build with zig in turn.
+const hostSuffix = templateSuffix + ".host"
+
 // isTemplateBuild reports whether the path is a file of the engine's
 // build as an executable, which a library is not to be combined from.
 func isTemplateBuild(path string) bool {
@@ -50,8 +56,49 @@ func built(src, pattern string) (string, error) {
 	return matches[0], nil
 }
 
+// hostBuild reports whether an engine for the given platform is to be
+// built with what its own build finds on the host, instead of with the
+// toolchain gd downloads (zig): when downloads are turned off (see
+// [tooling.Local]) and the platform is the host's. The engine returned
+// has the compilers that CC and CXX name (as they do for cgo) ahead of
+// its options, and the commit names the kind of build, which keeps it
+// apart from a build of the same engine with zig.
+//
+// Only an executable is built this way: an engine that the Go program is
+// linked with has to be built as that program is.
+func (custom engine) hostBuild(GOOS, GOARCH, commit string) (engine, string, bool) {
+	if !tooling.Local() || GOOS != runtime.GOOS {
+		return custom, commit, false
+	}
+	if GOARCH != runtime.GOARCH && GOOS != "darwin" { // Apple's compilers build for either.
+		return custom, commit, false
+	}
+	var compilers []string
+	for _, name := range []string{"CC", "CXX"} {
+		if value := os.Getenv(name); value != "" {
+			compilers = append(compilers, name+"="+value)
+		}
+	}
+	if cc := strings.Fields(os.Getenv("CC")); GOOS == "windows" && len(cc) > 0 {
+		// the engine's build prefers Microsoft's compiler to any other.
+		name := strings.TrimSuffix(strings.ToLower(filepath.Base(cc[0])), ".exe")
+		if name != "cl" && name != "clang-cl" {
+			compilers = append(compilers, "use_mingw=yes")
+			if strings.Contains(name, "clang") {
+				compilers = append(compilers, "use_llvm=yes")
+			}
+			if path, err := exec.LookPath(cc[0]); err == nil && filepath.Base(filepath.Dir(path)) == "bin" {
+				compilers = append(compilers, "mingw_prefix="+filepath.Dir(filepath.Dir(path)))
+			}
+		}
+	}
+	custom.Options = append(compilers, custom.Options...)
+	return custom, commit + "+host", true
+}
+
 // linuxTemplate builds the engine as an executable for linux, against
-// glibc (the C library that the Go code it loads is built against).
+// glibc (the C library that the Go code it loads is built against), or
+// with the host's compiler against its C library (see [engine.hostBuild]).
 func (custom engine) linuxTemplate(GOARCH string) (string, error) {
 	var arch, triple string
 	switch GOARCH {
@@ -66,6 +113,7 @@ func (custom engine) linuxTemplate(GOARCH string) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	custom, commit, host := custom.hostBuild("linux", GOARCH, commit)
 	template, err := custom.artifact(src, commit, "linux", GOARCH, false, "godot")
 	if err != nil {
 		return "", err
@@ -74,6 +122,19 @@ func (custom engine) linuxTemplate(GOARCH string) (string, error) {
 		return template, nil
 	}
 	warnEngineVersion(src)
+	if host {
+		fmt.Printf("gd: building engine %s for linux/%s (%s, as an export template, with the host's compiler), this will take a while\n", commit[:12], GOARCH, engineTarget(false))
+		if err := custom.scons(src, nil,
+			"platform=linuxbsd", "arch="+arch, "target="+engineTarget(false), "extra_suffix="+hostSuffix,
+		); err != nil {
+			return "", fmt.Errorf("gd: failed to build the custom engine: %w", err)
+		}
+		executable, err := built(src, "godot.linuxbsd."+engineTarget(false)+"."+arch+".*"+hostSuffix)
+		if err != nil {
+			return "", err
+		}
+		return template, copyFile(executable, template)
+	}
 	zig, err := tooling.Zig.Lookup()
 	if err != nil {
 		return "", err
@@ -127,6 +188,7 @@ func (custom engine) windowsTemplate(GOARCH string) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	custom, commit, host := custom.hostBuild("windows", GOARCH, commit)
 	template, err := custom.artifact(src, commit, "windows", GOARCH, false, "godot.exe")
 	if err != nil {
 		return "", err
@@ -135,18 +197,30 @@ func (custom engine) windowsTemplate(GOARCH string) (string, error) {
 		return template, nil
 	}
 	warnEngineVersion(src)
-	_, bin, err := windowsToolchain(triple, prefix, GOARCH)
-	if err != nil {
-		return "", err
-	}
-	fmt.Printf("gd: building engine %s for windows/%s (%s, as an export template), this will take a while\n", commit[:12], GOARCH, engineTarget(false))
-	if err := custom.scons(src, []string{"PATH=" + bin + string(os.PathListSeparator) + os.Getenv("PATH")},
-		"platform=windows", "arch="+arch, "target="+engineTarget(false), "extra_suffix="+templateSuffix,
-		"use_mingw=yes", "use_llvm=yes", "use_static_cpp=yes", "d3d12=no",
-	); err != nil {
-		return "", fmt.Errorf("gd: failed to build the custom engine: %w", err)
+	if host {
+		fmt.Printf("gd: building engine %s for windows/%s (%s, as an export template, with the host's compiler), this will take a while\n", commit[:12], GOARCH, engineTarget(false))
+		if err := custom.scons(src, nil,
+			"platform=windows", "arch="+arch, "target="+engineTarget(false), "extra_suffix="+hostSuffix,
+		); err != nil {
+			return "", fmt.Errorf("gd: failed to build the custom engine: %w", err)
+		}
+	} else {
+		_, bin, err := windowsToolchain(triple, prefix, GOARCH)
+		if err != nil {
+			return "", err
+		}
+		fmt.Printf("gd: building engine %s for windows/%s (%s, as an export template), this will take a while\n", commit[:12], GOARCH, engineTarget(false))
+		if err := custom.scons(src, []string{"PATH=" + bin + string(os.PathListSeparator) + os.Getenv("PATH")},
+			"platform=windows", "arch="+arch, "target="+engineTarget(false), "extra_suffix="+templateSuffix,
+			"use_mingw=yes", "use_llvm=yes", "use_static_cpp=yes", "d3d12=no",
+		); err != nil {
+			return "", fmt.Errorf("gd: failed to build the custom engine: %w", err)
+		}
 	}
 	infix := "godot.windows." + engineTarget(false) + "." + arch + ".*" + templateSuffix
+	if host {
+		infix = "godot.windows." + engineTarget(false) + "." + arch + ".*" + hostSuffix
+	}
 	console, err := built(src, infix+".console.exe")
 	if err != nil {
 		return "", err
@@ -296,6 +370,7 @@ func (custom engine) macosExecutable(slice macosSlice) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	custom, commit, host := custom.hostBuild("darwin", slice.GOARCH, commit)
 	executable, err := custom.artifact(src, commit, "darwin", slice.GOARCH, false, "godot")
 	if err != nil {
 		return "", err
@@ -304,6 +379,20 @@ func (custom engine) macosExecutable(slice macosSlice) (string, error) {
 		return executable, nil
 	}
 	warnEngineVersion(src)
+	if host {
+		// the engine's build links it too, against the SDK it finds.
+		fmt.Printf("gd: building engine %s for macos/%s (%s, as an export template, with the host's compiler), this will take a while\n", commit[:12], slice.GOARCH, engineTarget(false))
+		if err := custom.scons(src, nil,
+			"platform=macos", "arch="+slice.arch, "target="+engineTarget(false), "extra_suffix="+hostSuffix,
+		); err != nil {
+			return "", fmt.Errorf("gd: failed to build the custom engine: %w", err)
+		}
+		linked, err := built(src, "godot.macos."+engineTarget(false)+"."+slice.arch+".*"+hostSuffix)
+		if err != nil {
+			return "", err
+		}
+		return executable, copyFile(linked, executable)
+	}
 	root, _, err := macosToolchain(slice.target, slice.arch+"-apple-darwin16-", true)
 	if err != nil {
 		return "", err

@@ -3,6 +3,8 @@ package builder
 import (
 	"os"
 	"path/filepath"
+	"runtime"
+	"slices"
 	"testing"
 
 	"graphics.gd/cmd/gd/internal/project"
@@ -93,6 +95,53 @@ func TestGDTemplate(t *testing.T) {
 	} {
 		if gdTemplate.MatchString(template) != gd {
 			t.Errorf("%s: gd's is %v, want %v", template, !gd, gd)
+		}
+	}
+}
+
+func TestHostBuild(t *testing.T) {
+	other := "arm64"
+	if runtime.GOARCH == other {
+		other = "amd64"
+	}
+	custom := engine{Options: []string{"lto=full"}}
+
+	t.Setenv("GOTOOLCHAIN", "")
+	t.Setenv("GDTOOLCHAIN", "")
+	t.Setenv("CC", "")
+	t.Setenv("CXX", "")
+	if _, commit, host := custom.hostBuild(runtime.GOOS, runtime.GOARCH, "abc"); host || commit != "abc" {
+		t.Fatalf("with downloads on, the host's compiler is not what builds: host=%v commit=%q", host, commit)
+	}
+
+	t.Setenv("GDTOOLCHAIN", "local")
+	built, commit, host := custom.hostBuild(runtime.GOOS, runtime.GOARCH, "abc")
+	if !host || commit != "abc+host" {
+		t.Fatalf("with downloads off, the host's compiler builds for the host: host=%v commit=%q", host, commit)
+	}
+	if !slices.Equal(built.Options, custom.Options) {
+		t.Fatalf("no compiler is named, options are as they were: %q", built.Options)
+	}
+	foreign := "windows"
+	if runtime.GOOS == foreign {
+		foreign = "linux"
+	}
+	if _, _, host := custom.hostBuild(foreign, runtime.GOARCH, "abc"); host {
+		t.Fatal("another platform is not built with the host's compiler")
+	}
+	if _, _, host := custom.hostBuild(runtime.GOOS, other, "abc"); host != (runtime.GOOS == "darwin") {
+		t.Fatalf("another architecture is built with the host's compiler on macOS alone: host=%v", host)
+	}
+
+	if runtime.GOOS != "windows" {
+		t.Setenv("CC", "clang")
+		t.Setenv("CXX", "clang++")
+		built, _, _ = custom.hostBuild(runtime.GOOS, runtime.GOARCH, "abc")
+		if want := []string{"CC=clang", "CXX=clang++", "lto=full"}; !slices.Equal(built.Options, want) {
+			t.Fatalf("options are %q, want %q", built.Options, want)
+		}
+		if len(custom.Options) != 1 {
+			t.Fatalf("the engine's own options changed: %q", custom.Options)
 		}
 	}
 }
