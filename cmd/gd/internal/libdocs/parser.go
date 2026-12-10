@@ -5,6 +5,7 @@ import (
 	"go/ast"
 	"go/doc"
 	"go/types"
+	"os"
 	"reflect"
 	"strings"
 
@@ -17,6 +18,11 @@ func parseDocumentation(path string) (docgen.XML, error) {
 	cfg := &packages.Config{
 		Mode: packages.NeedName | packages.NeedFiles | packages.NeedSyntax | packages.NeedTypes | packages.NeedImports,
 		Dir:  path,
+	}
+	if os.Getenv("GOARCH") == "thasm" {
+		// compiler.gd's architecture for arm64's code that an engine
+		// interprets, which the types' sizes are not known of here.
+		cfg.Env = append(os.Environ(), "GOARCH=arm64")
 	}
 	pkgs, err := packages.Load(cfg, "graphics.gd/internal/gdclass", ".")
 	if err != nil {

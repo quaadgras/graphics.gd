@@ -117,6 +117,11 @@ func (IOS) Build(args ...string) error {
 	if !project.IncludesGo {
 		return nil
 	}
+	if GOARCH == "thasm" {
+		// The program is a file of the project's, which the engine's
+		// thasm module runs: the app has no code of it.
+		return Godot{}.translate(args...)
+	}
 	ZIG_INCLUDES := filepath.Join(gdpaths.Bin, "lib", "libc", "include", "any-darwin-any")
 	switch GOARCH {
 	case "arm64":
@@ -157,9 +162,19 @@ func (IOS) Build(args ...string) error {
 }
 
 func (ios IOS) BuildMain(args ...string) error {
+	// GOARCH=thasm: the Go program is translated for the engine's thasm
+	// module (see [Godot.translate]), which the project's engine is to
+	// have, and is in the app's pack.
+	thasm := os.Getenv("GOARCH") == "thasm"
+	if thasm {
+		if custom, ok := customEngine(); !ok || custom.Repository == "" {
+			return fmt.Errorf("gd build: GOARCH=thasm needs the project's engine to be one with the thasm module (engine/repository in the [gd] section of project.godot)")
+		}
+	}
 	if err := ios.Build(args...); err != nil {
 		return xray.New(err)
 	}
+	includesGo := project.IncludesGo && !thasm
 
 	if err := os.MkdirAll(filepath.Join(project.ReleasesDirectory, "ios", "arm64"), 0o755); err != nil {
 		return xray.New(err)
@@ -175,7 +190,7 @@ func (ios IOS) BuildMain(args ...string) error {
 	// the linker flags of the linked packages' C code (see cgoLinkFlags),
 	// while the go command still runs in the project, for the link below.
 	var cgoFlags []string
-	if project.IncludesGo {
+	if includesGo {
 		_, tags := userTags("ios", args)
 		flags, err := cgoLinkFlags(mergeTags("ios", tags))
 		if err != nil {
@@ -203,6 +218,13 @@ func (ios IOS) BuildMain(args ...string) error {
 		}
 	}
 
+	if thasm {
+		restore, err := presetFilter("iOS", "include_filter", ThasmLibrary)
+		if err != nil {
+			return xray.New(err)
+		}
+		defer restore()
+	}
 	if existing_project {
 		// Subsequent build: only export .pck, preserve Xcode project
 		tooling.Godot.Exec("--headless", "--export-pack", "iOS", filepath.Join(project.ReleasesDirectory, "ios", "arm64", project.Name+".pck"))
@@ -212,7 +234,7 @@ func (ios IOS) BuildMain(args ...string) error {
 	}
 
 	// Copy the new go.xcframework
-	if project.IncludesGo {
+	if includesGo {
 		if err := project.CopyDir(filepath.Join(project.GraphicsDirectory, "go.xcframework"), filepath.Join(project.ReleasesDirectory, "ios", "arm64", project.Name, "dylibs", "go.xcframework")); err != nil {
 			return xray.New(err)
 		}
@@ -235,7 +257,15 @@ func (ios IOS) BuildMain(args ...string) error {
 	// libraries in the Xcode toolchain and do NOT exist as dylibs on the device,
 	// so we must provide them directly rather than via .tbd stubs.
 	swiftStubs := filepath.Join(apple_name+".app", "swift_stubs.c")
-	if err := os.WriteFile(swiftStubs, []byte(swiftForceLoadStubs), 0o644); err != nil {
+	stubs := swiftForceLoadStubs
+	if thasm {
+		// The entry of the extension's library, which the project that the
+		// engine's exporter made names (dummy.cpp): there is none in the
+		// app, as the extension's entry for thasm is the one the engine
+		// takes (go.thasm), and this is never called.
+		stubs += "\nunsigned char cgo_extension_init(void *get, void *library, void *initialization) { return 0; }\n"
+	}
+	if err := os.WriteFile(swiftStubs, []byte(stubs), 0o644); err != nil {
 		return xray.New(err)
 	}
 	// Compile dummy.cpp and swift_stubs.c to .o files using zig cc.
@@ -273,7 +303,7 @@ func (ios IOS) BuildMain(args ...string) error {
 		dummyObj,
 		stubsObj,
 	}
-	if project.IncludesGo {
+	if includesGo {
 		lld_args = append(lld_args, filepath.Join(".", project.Name, "dylibs", "go.xcframework", "ios-arm64", "libgo.a"))
 		lld_args = append(lld_args, cgoFlags...)
 	}

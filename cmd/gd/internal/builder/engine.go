@@ -412,6 +412,9 @@ func engineVersion(src string) string {
 // scons runs the engine's build system inside of src, with the project's
 // build profile and options on top of the given arguments.
 func (custom engine) scons(src string, env []string, args ...string) error {
+	if err := thasmSet(src, args); err != nil {
+		return err
+	}
 	if custom.StripUnusedClasses {
 		profile, err := custom.profile(src)
 		if err != nil {
@@ -486,6 +489,13 @@ func (custom engine) artifact(src, commit, platform, arch string, debug bool, na
 	fmt.Fprintln(hash, engineRecipe, custom.Options, sdkSum())
 	if hasHandshake(src) {
 		hash.Write(handshake_patch)
+	}
+	if scons, ok := map[string]string{"darwin": "macos", "ios": "ios", "linux": "linuxbsd"}[platform]; ok && thasmModule(src, scons, arch) {
+		set, err := thasmStandardSet()
+		if err != nil {
+			return "", err
+		}
+		fmt.Fprintln(hash, "thasm", set.sum)
 	}
 	if custom.StripUnusedClasses {
 		profile, err := custom.profile(src)

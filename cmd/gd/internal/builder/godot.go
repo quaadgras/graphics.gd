@@ -1,14 +1,20 @@
 package builder
 
 import (
+	"crypto/sha256"
 	_ "embed"
+	"encoding/hex"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"runtime"
 	"slices"
+	"strconv"
 	"strings"
+	"sync"
 
+	"graphics.gd/cmd/gd/internal/gdpaths"
 	"graphics.gd/cmd/gd/internal/project"
 	"graphics.gd/cmd/gd/internal/tooling"
 
@@ -25,8 +31,14 @@ import (
 // engine is the process, and the program is its extension.
 //
 // The engine that the program is linked with is the one for this machine's
-// system (linux, against musl). GOARCH=thasm, a program that an engine
-// loads from a file, is not built by gd yet.
+// system (linux, against musl).
+//
+// GOARCH=thasm is for an engine that cannot have code added to it (an iOS
+// app): the program is compiled to arm64 instructions and translated
+// (compiler.gd's thasm) to a file, go.thasm, that an engine with the
+// fork's thasm module runs. The extension's file names it for such an
+// engine, and what is exported is the project's pack with it, for an
+// engine that is already there.
 type Godot struct {
 	lib string
 	out string
@@ -38,6 +50,9 @@ type Godot struct {
 //go:embed bundled/godot/main.c
 var godotMain []byte
 
+//go:embed bundled/godot/thasm.c
+var thasmMain []byte
+
 func godotTarget(GOARCH string) (triple, arch string, err error) {
 	if runtime.GOOS != "linux" {
 		return "", "", fmt.Errorf("gd: GOOS=godot is built for an engine on linux so far, not on %v", runtime.GOOS)
@@ -48,7 +63,7 @@ func godotTarget(GOARCH string) (triple, arch string, err error) {
 	case "arm64":
 		return "aarch64-linux-musl", "arm64", nil
 	case "thasm":
-		return "", "", fmt.Errorf("gd: GOOS=godot GOARCH=thasm (a program that the engine loads from a file) is not built by gd yet")
+		return "", "arm64", nil
 	default:
 		return "", "", fmt.Errorf("gd: GOOS=godot has no GOARCH=%v", GOARCH)
 	}
@@ -61,6 +76,9 @@ func (godot Godot) Build(args ...string) error {
 	GOARCH := runtime.GOARCH
 	if goarch := os.Getenv("GOARCH"); goarch != "" {
 		GOARCH = goarch
+	}
+	if GOARCH == "thasm" {
+		return godot.translate(args...)
 	}
 	triple, _, err := godotTarget(GOARCH)
 	if err != nil {
@@ -171,6 +189,9 @@ func (godot Godot) BuildMain(args ...string) error {
 	if goarch := os.Getenv("GOARCH"); goarch != "" {
 		GOARCH = goarch
 	}
+	if GOARCH == "thasm" {
+		return godot.pack(args...)
+	}
 	_, arch, err := godotTarget(GOARCH)
 	if err != nil {
 		return err
@@ -240,10 +261,302 @@ func (godot Godot) BuildMain(args ...string) error {
 	return nil
 }
 
+// ThasmLibrary is the project's program for GOARCH=thasm, beside the
+// extension's file, which has an entry for it.
+const ThasmLibrary = "go.thasm"
+
+// thasmPreset is the export preset whose resources a pack for a thasm
+// engine has: the engine is an iOS app's.
+const thasmPreset = "iOS"
+
+// translate builds the project's go.thasm.
+func (godot Godot) translate(args ...string) error {
+	work := project.GraphicsDirectory
+	defer restoreEnv("GOOS", "GOARCH", "GOARM64", "CGO_ENABLED", "GOFLAGS")()
+	os.Setenv("GOOS", "godot")
+	os.Setenv("GOARCH", "thasm")
+	os.Setenv("GOARM64", "v8.1") // atomics are instructions, not calls.
+	os.Setenv("CGO_ENABLED", "0")
+	os.Setenv("GOFLAGS", strings.Join(slices.DeleteFunc(strings.Fields(os.Getenv("GOFLAGS")), func(flag string) bool {
+		return strings.HasPrefix(flag, "-toolexec=")
+	}), " "))
+	args, tags := userTags(mergeTags("godot", ""), args)
+	args = slices.DeleteFunc(args, func(arg string) bool { return strings.HasPrefix(arg, "-ldflags") })
+	if !slices.ContainsFunc(args, func(arg string) bool { return strings.HasPrefix(arg, "-gcflags=all=") }) {
+		args = append(args, "-gcflags=all=-d=checkptr=0")
+	}
+	// (Linked to be anywhere: an engine has the program where it finds
+	// room, which differs by the system and is little on some.)
+	args = append(args, "-buildmode=pie")
+	if tags != "" {
+		args = append(args, "-tags", tags)
+	}
+	unlock, err := lockBuilds(project.GraphicsDirectory)
+	if err != nil {
+		return xray.New(err)
+	}
+	defer unlock()
+	program := filepath.Join(work, fmt.Sprintf("godot_thasm.%d.elf", os.Getpid()))
+	built := filepath.Join(work, fmt.Sprintf("godot_thasm.%d.thasm", os.Getpid()))
+	defer os.Remove(program)
+	defer os.Remove(built)
+	// (compiler.gd, whatever compiles the rest of the project: an app for
+	// iOS has its other code compiled by the stock Go.)
+	if _, err := tooling.Compiler.Lookup(); err != nil {
+		return xray.New(err)
+	}
+	if err := tooling.Compiler.Action("build", args, "-o", program); err != nil {
+		return xray.New(err)
+	}
+	// compiler.gd's translator, with the set of gadgets that an engine of
+	// its version has.
+	if err := tooling.Compiler.Exec("tool", "thasm", program, built); err != nil {
+		return fmt.Errorf("gd: translating the program for GOARCH=thasm: %w", err)
+	}
+	return xray.New(replaceIfChanged(filepath.Join(work, ThasmLibrary), built))
+}
+
+// pack exports the project's pack for an engine that runs go.thasm.
+func (godot Godot) pack(args ...string) error {
+	if err := godot.translate(args...); err != nil {
+		return err
+	}
+	if err := os.Chdir(project.GraphicsDirectory); err != nil {
+		return xray.New(err)
+	}
+	// The program is a file of the project's, which only resources are
+	// exported of otherwise.
+	restore, err := presetFilter(thasmPreset, "include_filter", ThasmLibrary)
+	if err != nil {
+		return xray.New(err)
+	}
+	defer restore()
+	exportPath := filepath.Join(project.ReleasesDirectory, "godot", "thasm", project.Name+".pck")
+	if err := os.MkdirAll(filepath.Dir(exportPath), 0755); err != nil {
+		return xray.New(err)
+	}
+	os.Remove(exportPath)
+	if err := tooling.Godot.Exec("--headless", "--export-pack", thasmPreset, exportPath); err != nil {
+		return xray.New(err)
+	}
+	if _, err := os.Stat(exportPath); err != nil {
+		return fmt.Errorf("gd: the export of preset %q did not produce %s", thasmPreset, exportPath)
+	}
+	fmt.Println("gd: exported", exportPath)
+	return nil
+}
+
+// runThasm runs the project as a thasm program, in the project's engine
+// (one with the thasm module, see [thasmSet]) built for this machine: the
+// engine's executable is put beside the pack, which is how it finds it.
+func (godot Godot) runThasm(args ...string) error {
+	if runtime.GOARCH != "arm64" || (runtime.GOOS != "darwin" && runtime.GOOS != "linux" && runtime.GOOS != "android") {
+		return fmt.Errorf("gd run: a GOARCH=thasm program runs in an arm64 engine for macOS, iOS or linux, not on %s/%s (gd build makes its pack here)", runtime.GOOS, runtime.GOARCH)
+	}
+	custom, ok := customEngine()
+	if !ok || custom.Repository == "" {
+		return fmt.Errorf("gd run: GOARCH=thasm needs the project's engine to be one with the thasm module (engine/repository in the [gd] section of project.godot)")
+	}
+	build, engineArgs := SplitRunArgs(args)
+	engine := filepath.Join(project.ReleasesDirectory, "godot", "thasm", project.Name)
+	if runtime.GOOS == "darwin" {
+		executable, err := custom.macosExecutable(macosSlices[0])
+		if err != nil {
+			return xray.New(err)
+		}
+		if err := copyFile(executable, engine); err != nil {
+			return xray.New(err)
+		}
+	} else if err := thasmEngine(custom, engine); err != nil {
+		return xray.New(err)
+	}
+	if err := os.Chmod(engine, 0o755); err != nil {
+		return xray.New(err)
+	}
+	if err := godot.pack(build...); err != nil {
+		return err
+	}
+	cmd := exec.Command(engine, engineArgs...)
+	cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr
+	return cmd.Run()
+}
+
+// thasmEngine links the project's engine for linux/arm64 (a static
+// library, against musl) as an executable of its own.
+func thasmEngine(custom engine, out string) error {
+	library, err := custom.linux("arm64")
+	if err != nil {
+		return err
+	}
+	const triple = "aarch64-linux-musl"
+	dir := filepath.Join(project.GraphicsDirectory, ".godot")
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return err
+	}
+	source := filepath.Join(dir, "godot_thasm.c")
+	if was, err := os.ReadFile(source); err != nil || string(was) != string(thasmMain) {
+		if err := os.WriteFile(source, thasmMain, 0o644); err != nil {
+			return err
+		}
+	}
+	object := filepath.Join(dir, "godot_thasm.o")
+	if err := tooling.Zig.Exec("cc", "-target", triple, "-O2", "-w", "-c", "-o", object, source); err != nil {
+		return err
+	}
+	if err := os.MkdirAll(filepath.Dir(out), 0o755); err != nil {
+		return err
+	}
+	return linkStatic(out, library, "c++", "-target", triple, "-static", "-s", object, library, "-lpthread", "-lm")
+}
+
+// thasmModule reports whether an engine (its source) built for platform
+// and arch, as scons names them, has the thasm module: the one that loads
+// a GOARCH=thasm program, which is built with a set of gadgets.
+func thasmModule(src, platform, arch string) bool {
+	if arch != "arm64" || !slices.Contains([]string{"macos", "ios", "linuxbsd"}, platform) {
+		return false
+	}
+	_, err := os.Stat(filepath.Join(src, "modules", "thasm", "config.py"))
+	return err == nil
+}
+
+// thasmStandardSet is the set of gadgets that compiler.gd translates a
+// program with ([Godot.translate]) as assembly, and what it is identified
+// by: an engine with the thasm module is built with it, and loads no
+// program of another set. It takes a while to make, so it is kept for the
+// compiler that made it.
+var thasmStandardSet = sync.OnceValues(func() (found thasmGadgets, err error) {
+	set, sum, err := makeThasmSet()
+	return thasmGadgets{set, sum}, err
+})
+
+// thasmGadgets is a set's file and the hash of it.
+type thasmGadgets struct{ file, sum string }
+
+func makeThasmSet() (set, sum string, err error) {
+	compiler, err := tooling.Compiler.Lookup()
+	if err != nil {
+		return "", "", err
+	}
+	if resolved, err := exec.LookPath(compiler); err == nil {
+		compiler = resolved
+	}
+	info, err := os.Stat(compiler)
+	if err != nil {
+		return "", "", err
+	}
+	key := sha256.Sum256(fmt.Appendf(nil, "%s %d %d", compiler, info.Size(), info.ModTime().UnixNano()))
+	dir := filepath.Join(gdpaths.Lib, "thasm")
+	set = filepath.Join(dir, hex.EncodeToString(key[:8])+".S")
+	if _, err := os.Stat(set); err != nil {
+		fmt.Println("gd: making the engine's set of gadgets for thasm programs")
+		if err := os.MkdirAll(dir, 0o755); err != nil {
+			return "", "", err
+		}
+		// (one is kept, they are large.)
+		if old, err := filepath.Glob(filepath.Join(dir, "*.S")); err == nil {
+			for _, name := range old {
+				os.Remove(name)
+			}
+		}
+		tmp := filepath.Join(dir, fmt.Sprintf("tmp%d", os.Getpid()))
+		defer os.Remove(tmp + ".set")
+		defer os.Remove(tmp + ".S")
+		if err := tooling.Compiler.Exec("tool", "thasm", "-set", tmp); err != nil {
+			return "", "", fmt.Errorf("gd: making the set of gadgets for the engine's thasm module: %w", err)
+		}
+		if err := os.Rename(tmp+".S", set); err != nil {
+			return "", "", err
+		}
+	}
+	sum, err = hashFile(set)
+	return set, sum, err
+}
+
+// thasmSet puts the set of gadgets in the source of an engine that is
+// about to be built with the thasm module (scons's args), where it is not
+// kept, for its size.
+func thasmSet(src string, args []string) error {
+	var platform, arch string
+	for _, arg := range args {
+		if value, ok := strings.CutPrefix(arg, "platform="); ok {
+			platform = value
+		}
+		if value, ok := strings.CutPrefix(arg, "arch="); ok {
+			arch = value
+		}
+	}
+	if !thasmModule(src, platform, arch) {
+		return nil
+	}
+	set, err := thasmStandardSet()
+	if err != nil {
+		return err
+	}
+	name := filepath.Join(src, "modules", "thasm", "thimble_set.S")
+	if was, err := hashFile(name); err == nil && was == set.sum {
+		return nil
+	}
+	return copyFile(set.file, name)
+}
+
+// presetFilter adds entry to a filter of the export preset (include_filter
+// or exclude_filter), and returns what puts the filter back as it was.
+func presetFilter(presetName, key, entry string) (restore func(), err error) {
+	path := filepath.Join(project.GraphicsDirectory, "export_presets.cfg")
+	set := func(update func(was string) string) (was string, err error) {
+		data, err := os.ReadFile(path)
+		if err != nil {
+			return "", err
+		}
+		lines := strings.Split(string(data), "\n")
+		inPreset := false
+		for i, line := range lines {
+			trimmed := strings.TrimSpace(line)
+			switch {
+			case strings.HasPrefix(trimmed, "["):
+				inPreset = false
+			case trimmed == "name="+strconv.Quote(presetName):
+				inPreset = true
+			case inPreset && strings.HasPrefix(trimmed, key+"="):
+				was, err := strconv.Unquote(strings.TrimPrefix(trimmed, key+"="))
+				if err != nil {
+					return "", fmt.Errorf("%s of preset %q: %w", key, presetName, err)
+				}
+				now := update(was)
+				if now == was {
+					return was, nil
+				}
+				lines[i] = key + "=" + strconv.Quote(now)
+				return was, os.WriteFile(path, []byte(strings.Join(lines, "\n")), 0o644)
+			}
+		}
+		return "", fmt.Errorf("no %s for preset %q in %s", key, presetName, path)
+	}
+	was, err := set(func(was string) string {
+		for _, filter := range strings.Split(was, ",") {
+			if strings.TrimSpace(filter) == entry {
+				return was
+			}
+		}
+		if strings.TrimSpace(was) == "" {
+			return entry
+		}
+		return was + "," + entry
+	})
+	if err != nil {
+		return func() {}, err
+	}
+	return func() { set(func(string) string { return was }) }, nil
+}
+
 func (godot Godot) Run(args ...string) error {
 	GOARCH := runtime.GOARCH
 	if goarch := os.Getenv("GOARCH"); goarch != "" {
 		GOARCH = goarch
+	}
+	if GOARCH == "thasm" {
+		return godot.runThasm(args...)
 	}
 	if runtime.GOARCH != GOARCH {
 		return fmt.Errorf("gd run: cannot run a %v executable on %v", GOARCH, runtime.GOARCH)

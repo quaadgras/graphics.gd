@@ -239,7 +239,7 @@ func gd(args ...string) error {
 	if goarch := os.Getenv("GOARCH"); goarch != "" {
 		GOARCH = goarch
 	}
-	if GOARCH != "amd64" && GOARCH != "arm64" && GOARCH != "wasm" && !(GOOS == "godot" && GOARCH == "thasm") {
+	if GOARCH != "amd64" && GOARCH != "arm64" && GOARCH != "wasm" && !((GOOS == "godot" || GOOS == "ios") && GOARCH == "thasm") {
 		return errors.New("gd requires an amd64, wasm, or arm64 GOARCH")
 	}
 	// Compile with a copy of the Go compiler that shares generic
