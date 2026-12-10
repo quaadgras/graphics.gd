@@ -2,6 +2,7 @@ package startup
 
 import (
 	"os"
+	"runtime"
 	"testing"
 
 	"graphics.gd/classdb/Engine"
@@ -83,6 +84,9 @@ func init() {
 }
 
 func makeGraphicsPackages() {
+	if runtime.GOOS == "godot" {
+		return // the engine is the program's system: it has no files to write.
+	}
 	if enabled, ok := ProjectSettings.GetSetting(GraphicsPackagesSetting, true).(bool); ok && !enabled {
 		return
 	}

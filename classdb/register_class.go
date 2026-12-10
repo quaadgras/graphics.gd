@@ -472,8 +472,9 @@ func init() {
 			data, err := os.Open(filepath.Join(filepath.Dir(GDExtension.LibraryPath()), "library_documentation.xml"))
 			if err != nil {
 				// reloaded on Windows, the program has the project's directory
-				// for its root, where the path of the host is not a path.
-				if errors.Is(err, os.ErrNotExist) || runtime.GOOS == "wasip1" {
+				// for its root, where the path of the host is not a path, and
+				// a program that has the engine for its system has no files.
+				if errors.Is(err, os.ErrNotExist) || runtime.GOOS == "wasip1" || runtime.GOOS == "godot" {
 					return
 				}
 				Engine.Raise(err)

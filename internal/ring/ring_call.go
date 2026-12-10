@@ -11,7 +11,15 @@ var Call func(object, method uintptr, result unsafe.Pointer, shape uint64, args 
 // Adopt is a no-op here: there is no C side to drain the ring.
 func Adopt() {}
 
+// FlushFunc, if it is set (by the same package), makes a run of the
+// buffered calls on the engine's side, in place of Call for each.
+var FlushFunc func(entries unsafe.Pointer, tail, head uint32)
+
 func flush(entries unsafe.Pointer, tail, head uint32) {
+	if FlushFunc != nil {
+		FlushFunc(entries, tail, head)
+		return
+	}
 	ring := (*[Size]Entry)(entries)
 	for i := tail; i != head; i++ {
 		CrashIndex = i & Mask

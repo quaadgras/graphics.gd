@@ -41,7 +41,7 @@ func on(name string, callback func(w *frame)) {
 		threadcheck.Mark()
 		callback((*frame)(p))
 		if threadcheck.Main() {
-			if ring.Main.Pending() {
+			if !ringDrained && ring.Main.Pending() {
 				ring.Main.Flush()
 			}
 			if ring.Threads.Pending() {
@@ -82,7 +82,7 @@ func onVirtualCall(callback func(w *frame)) {
 			callback(&w)
 		}
 		if main {
-			if ring.Main.Pending() {
+			if !ringDrained && ring.Main.Pending() {
 				ring.Main.Flush()
 			}
 			if ring.Threads.Pending() {
@@ -93,6 +93,7 @@ func onVirtualCall(callback func(w *frame)) {
 	})
 	const name = "gd_on_instance_virtual_call"
 	gd_on(unsafe.Pointer(unsafe.StringData(name)), len(name), handle)
+	armVirtualEntry()
 }
 
 func rawVariant(w *frame, at int) Variant { return Variant{raw: [3]uint64{w[at], w[at+1], w[at+2]}} }

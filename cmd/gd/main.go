@@ -119,6 +119,9 @@ func builderFor(goos string) Builder {
 	case "browser", "js", "web", "wasm":
 		os.Setenv("GOOS", "js")
 		return builder.Browser{}
+	case "godot":
+		// compiler.gd's target: the engine is the program's system.
+		return builder.Godot{}
 	default:
 		fmt.Fprint(os.Stderr, "gd: unsupported GOOS '"+goos+"'\n")
 		os.Exit(1)
@@ -236,12 +239,19 @@ func gd(args ...string) error {
 	if goarch := os.Getenv("GOARCH"); goarch != "" {
 		GOARCH = goarch
 	}
-	if GOARCH != "amd64" && GOARCH != "arm64" && GOARCH != "wasm" {
+	if GOARCH != "amd64" && GOARCH != "arm64" && GOARCH != "wasm" && !(GOOS == "godot" && GOARCH == "thasm") {
 		return errors.New("gd requires an amd64, wasm, or arm64 GOARCH")
 	}
 	// Compile with a copy of the Go compiler that shares generic
 	// instantiations between packages (see builder/dedup.go).
-	builder.EnableDedup()
+	if GOOS == "godot" {
+		// which compiler.gd compiles, not the stock Go.
+		if err := tooling.UseCompiler(); err != nil {
+			return err
+		}
+	} else {
+		builder.EnableDedup()
+	}
 	// Hot reloading is the default development experience: the editor
 	// flow (plain `gd`, no arguments) builds the project with the
 	// reloads tag, so code changes swap in live. This covers the
@@ -393,6 +403,11 @@ func gd(args ...string) error {
 				}
 				os.Chdir(project.Directory)
 				defer os.Chdir(current)
+				if os.Getenv("GOOS") == "godot" {
+					// the engine that the project is in is its own tooling:
+					// one compiler (compiler.gd) builds everything.
+					return builder.Godot{}.Build()
+				}
 				return builder.Musl{}.Build(hostBuildArgs...)
 			}
 		}
@@ -412,7 +427,7 @@ func gd(args ...string) error {
 	if arch := os.Getenv("GOARCH"); arch != "" {
 		GOARCH = arch
 	}
-	if GOOS != "js" {
+	if GOOS != "js" && GOOS != "godot" {
 		if err := os.Setenv("CGO_ENABLED", "1"); err != nil {
 			return xray.New(err)
 		}

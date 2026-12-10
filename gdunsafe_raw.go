@@ -1209,18 +1209,6 @@ func raw_object_call(method, object word, count int64, args, result *Variant, er
 //go:noescape
 func raw_object_call_script_method(object, method word, count int64, args, result *Variant, err *Error)
 
-// gd_method_send makes a call that has no result: at once on the main
-// thread and on the engine's threads (a call costs little here, there is
-// nothing to save by holding it back), and from a goroutine of the
-// program's own in the ring that the main thread drains.
-func gd_method_send(method, object word, shape Shape, args unsafe.Pointer) {
-	if !threadcheck.Main() && !threadcheck.Engine() {
-		ring.Threads.Buffer(object, method, uint64(shape), args, callerpc.Callerpc())
-		return
-	}
-	gd_method_call_now(method, object, shape, args, nil)
-}
-
 // gd_method_call makes a call that has a result, by way of the main thread
 // from a goroutine of the program's own.
 func gd_method_call(method, object word, shape Shape, args, result unsafe.Pointer) {
@@ -1275,6 +1263,9 @@ func gd_object_call(method, object word, args []Variant, result *Variant, err *E
 		// the ring, so the main thread makes the call, in the ring's order.
 		ring.Threads.Run(func() { gd_object_call(method, object, args, result, err) })
 		return
+	}
+	if ring.Main.Pending() && threadcheck.Main() {
+		ring.Main.Flush()
 	}
 	s := stageNew()
 	first := s.variants(args)

@@ -57,6 +57,39 @@ var Go = toolchain{
 	},
 }
 
+// Compiler is compiler.gd (https://compiler.gd), the Go toolchain that
+// compiles a program for the engine itself (GOOS=godot): one go command,
+// which carries its standard library (unpacked in $GDPATH/std). It is
+// installed under another name than the stock go command's.
+//
+// Its version is the commit of compiler.gd that it was built from, which
+// the command reports (go env GDREVISION) and its download is named by: the
+// one that this gd was made with, since the program's host is compiled
+// from both. One built in a source tree ("devel") is taken as it is.
+var Compiler = toolchain{
+	Name:          "compiler.gd",
+	Alias:         "go",
+	VersionFlags:  []string{"env", "GDREVISION"},
+	Version:       CompilerRevision,
+	VersionPrefix: "devel",
+	DownloadHint:  "https://compiler.gd",
+	DownloadURL:   "https://download.compiler.gd/gd-$(GOOS)-$(GOARCH)-$(VERSION)$(EXT)",
+	DownloadEXT:   map[string]string{"linux": ".tar.gz", "darwin": ".tar.gz", "windows": ".zip"},
+	RequiredFor:   "compiling for GOOS=godot",
+
+	// its version is not one that the go command finds a toolchain for.
+	Env: []string{"GOTOOLCHAIN=local"},
+
+	ConvertArguments: map[string]string{
+		"--verbose": "-v",
+	},
+}
+
+// CompilerRevision is the commit of compiler.gd's release branch that
+// [Compiler] is of. (None with GDREVISION is published yet: until one is
+// named here, only a compiler.gd built from source is found.)
+var CompilerRevision = ""
+
 var Velopack = toolchain{
 	Name:          "vpk",
 	Version:       "0.0.1298",

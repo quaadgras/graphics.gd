@@ -42,6 +42,14 @@ type toolchain struct {
 	IsApp         bool
 	Installations map[string]string // expected installations for specific GOOS (with $(HOME) variable)
 
+	// Alias is the name that the tool has in $PATH and in its download,
+	// when that is the name of another tool too (go, which compiler.gd's
+	// command also is): it is installed as Name, and one in $PATH is only
+	// taken for it by its version.
+	Alias string
+
+	Env []string // added to the environment of each invocation
+
 	RequiredFor string // description of why gd needs this toolchain dependency
 
 	ConvertArguments map[string]string
@@ -67,13 +75,36 @@ func (exe toolchain) command(path string, args ...string) (*exec.Cmd, error) {
 		if exe.Name == "go" {
 			args = overlaid(args)
 		}
-		return exec.Command(path, args...), nil
+		cmd := exec.Command(path, args...)
+		if len(exe.Env) > 0 {
+			cmd.Env = append(os.Environ(), exe.Env...)
+		}
+		return cmd, nil
 	}
 	java, err := exec.LookPath("java")
 	if err != nil {
 		return nil, fmt.Errorf("'java' not found in $PATH, required to run %v (install a JRE, e.g. in Termux: pkg install openjdk-17)", exe.Name)
 	}
 	return exec.Command(java, append([]string{"-jar", path}, args...)...), nil
+}
+
+// probe is the command that reports the version of the tool at path.
+func (exe toolchain) probe(path string) *exec.Cmd {
+	cmd := exec.Command(path, exe.VersionFlags...)
+	if len(exe.Env) > 0 {
+		cmd.Env = append(os.Environ(), exe.Env...)
+	}
+	return cmd
+}
+
+// UseCompiler has every go command from here on be compiler.gd's, for a
+// target that only it compiles.
+func UseCompiler() error {
+	if _, err := Compiler.Lookup(); err != nil {
+		return err
+	}
+	Go = Compiler
+	return nil
 }
 
 func (exe toolchain) PathToCommand() string {
@@ -217,7 +248,7 @@ func (exe *toolchain) InstalledVersion() string {
 	if err != nil {
 		return exe.Version
 	}
-	out, err := exec.Command(path, exe.VersionFlags...).CombinedOutput()
+	out, err := exe.probe(path).CombinedOutput()
 	if err != nil {
 		return exe.Version
 	}
@@ -282,6 +313,14 @@ func (exe *toolchain) LookupPlatform(GOOS, GOARCH string) (string, error) {
 	}
 	var name = variables.Replace(exe.Name)
 	var install_path = filepath.Join(install_dir, name)
+	var EXE string
+	if runtime.GOOS == "windows" {
+		EXE = ".exe"
+	}
+	var found = name // in $PATH
+	if exe.Alias != "" {
+		found = exe.Alias
+	}
 	if runtime.GOOS == "windows" {
 		install_path += ".exe"
 	}
@@ -302,7 +341,7 @@ func (exe *toolchain) LookupPlatform(GOOS, GOARCH string) (string, error) {
 			exe.Path = install_path
 			return exe.PathToCommand(), nil
 		}
-		version, err := exec.Command(exe_path, exe.VersionFlags...).CombinedOutput()
+		version, err := exe.probe(exe_path).CombinedOutput()
 		version = bytes.TrimSpace(version)
 		if err == nil {
 			if (exe.Version != "" && string(version) == exe.Version) || (exe.VersionPrefix != "" && strings.HasPrefix(string(version), exe.VersionPrefix)) {
@@ -314,7 +353,15 @@ func (exe *toolchain) LookupPlatform(GOOS, GOARCH string) (string, error) {
 	// some users (ie. NixOS) don't want things to be automatically installed, they
 	// can set their toolchain to local and download/install everything themselves.
 	if Local() || GDPATH == "" {
-		path, err := exec.LookPath(name)
+		path, err := exec.LookPath(found)
+		if err == nil && exe.Alias != "" {
+			// the name is another tool's too (go), which this is not.
+			version, _ := exe.probe(path).CombinedOutput()
+			version = bytes.TrimSpace(version)
+			if !(exe.Version != "" && string(version) == exe.Version) && !strings.HasPrefix(string(version), exe.VersionPrefix) {
+				err = exec.ErrNotFound
+			}
+		}
 		if err != nil {
 			return "", fmt.Errorf(
 				"'%v' %s not found in $PATH (required for %v) and automatic-downloads are disabled, please install it, ie. %v",
@@ -327,8 +374,9 @@ func (exe *toolchain) LookupPlatform(GOOS, GOARCH string) (string, error) {
 	if !exe.IsLibrary && !exe.Jar {
 		// if the expected version of the tool is already installed in $PATH, then we can
 		// just use it.
-		if path, err := exec.LookPath(name); err == nil {
-			version, _ := exec.Command(path, exe.VersionFlags...).CombinedOutput()
+		if path, err := exec.LookPath(found); err == nil {
+			version, _ := exe.probe(path).CombinedOutput()
+			version = bytes.TrimSpace(version)
 			if (exe.Version != "" && string(version) == exe.Version) || (exe.VersionPrefix != "" && strings.HasPrefix(string(version), exe.VersionPrefix)) || (exe.Version == "" && exe.VersionPrefix == "") {
 				exe.Path = path
 				return exe.PathToCommand(), nil
@@ -336,6 +384,12 @@ func (exe *toolchain) LookupPlatform(GOOS, GOARCH string) (string, error) {
 		}
 	}
 	// attempt to automatically download and install the toolchain.
+	if exe.Alias != "" && exe.Version == "" {
+		return "", fmt.Errorf(
+			"'%v' not found in $PATH (required for %v) and gd has no version of it to download yet, please install it, ie. %v",
+			found, exe.RequiredFor, exe.DownloadHint,
+		)
+	}
 	url, ok := exe.Downloads[GOOS][GOARCH]
 	if !ok {
 		url = variables.Replace(exe.DownloadURL)
@@ -355,6 +409,9 @@ func (exe *toolchain) LookupPlatform(GOOS, GOARCH string) (string, error) {
 		return "", xray.New(err)
 	}
 	var unzip = variables.Replace(exe.Unzip)
+	if exe.Alias != "" {
+		unzip = exe.Alias + EXE // the one file of its archive.
+	}
 	if exe.IsApp && runtime.GOOS == "darwin" {
 		unzip = ""
 	}
@@ -436,6 +493,9 @@ func download(name, version, required, hint, url, dest string) error {
 			return fmt.Errorf("unable to resume download of '%v' (required for %v), please delete %v and try again\nGET %s HTTP status: %v", name, required, dest, url, resp.StatusCode)
 		}
 	default:
+		if stat.Size() == 0 {
+			os.Remove(dest) // nothing of it to resume.
+		}
 		return fmt.Errorf(
 			"unable to download '%v' (required for %v) and not found in $PATH, please install it, ie. %v\nGET %s HTTP status: %v",
 			name, required, hint, url, resp.StatusCode,

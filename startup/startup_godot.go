@@ -108,6 +108,9 @@ func init() {
 		}
 	}
 	lifecycle.MainLoop.EveryFrame = func() {
+		// The engine's calls of the program stay in Go's scheduler for the
+		// frame (no-op where the runtime has no such mode).
+		fastcbFrame()
 		Callable.Cycle()
 		ring.Main.Flush()
 		keep_reachable_instances_alive()
@@ -115,5 +118,7 @@ func init() {
 		gdreference.GC(gd.Free)
 		pointers.Cycle()
 	}
-	lifecycle.MainLoop.FinalFrame = func() {}
+	lifecycle.MainLoop.FinalFrame = func() {
+		fastcbShutdown()
+	}
 }
