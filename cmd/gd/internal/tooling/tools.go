@@ -7,7 +7,7 @@ var Godot = toolchain{
 	VersionPrefix: "4.8.", // any 4.8.x install is acceptable, see [toolchain.InstalledVersion].
 	DownloadHint:  "https://godotengine.org/download",
 	DownloadURL:   "https://github.com/godotengine/godot/releases/download/$(VERSION)-stable/Godot_v$(VERSION)-stable_$(OS).zip",
-	DownloadOS:    map[string]string{"windows": "win64.exe", "linux": "linux.$(ARCH)", "darwin": "macos.universal"},
+	DownloadOS:    map[string]string{"windows": "win64.exe", "linux": "linux.$(ARCH)", "darwin": "macos.$(ARCH)"}, // one for each architecture since Godot 4.8,
 	DownloadARCH:  map[string]string{"amd64": "x86_64", "arm64": "arm64"},
 	Unzip:         "Godot_v$(VERSION)-stable_$(OS)",
 	IsApp:         true,

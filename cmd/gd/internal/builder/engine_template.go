@@ -3,7 +3,6 @@ package builder
 import (
 	"bytes"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"os"
 	"os/exec"
@@ -13,7 +12,6 @@ import (
 	"slices"
 	"strings"
 
-	lipo "github.com/konoui/lipo/cmd"
 
 	"graphics.gd/cmd/gd/internal/gdpaths"
 	"graphics.gd/cmd/gd/internal/project"
@@ -341,20 +339,18 @@ func (custom engine) macosTemplate(targets []macosSlice) (string, error) {
 	if err := os.MkdirAll(filepath.Dir(template), 0755); err != nil {
 		return "", err
 	}
-	executable := executables[0]
-	if len(executables) > 1 {
-		executable = filepath.Join(filepath.Dir(template), "godot")
-		if lipo.Execute(os.Stdout, os.Stderr, append(append([]string{"-create"}, executables...), "-output", executable)) != 0 {
-			return "", errors.New("lipo execution failed")
-		}
-	}
 	// only the engine is replaced (as in the android template), the rest
-	// of the app is Godot's own. The export looks for the executable by
-	// the architecture of its preset.
+	// of the app is Godot's own. The template has an executable for each
+	// architecture (since Godot 4.8, one for all of them before), which the
+	// export takes by the architecture of its preset, all of them for a
+	// universal one.
 	const binaries = "macos_template.app/Contents/MacOS/"
-	if err := replaceInZip(filepath.Join(templates, "macos.zip"), template, map[string]string{
-		binaries + "godot_macos_release.universal": executable,
-	}, binaries+"godot_macos_debug.universal"); err != nil {
+	replacements, debug := map[string]string{}, []string{}
+	for i, slice := range targets {
+		replacements[binaries+"godot_macos_release."+slice.arch] = executables[i]
+		debug = append(debug, binaries+"godot_macos_debug."+slice.arch)
+	}
+	if err := replaceInZip(filepath.Join(templates, "macos.zip"), template, replacements, debug...); err != nil {
 		return "", err
 	}
 	return template, nil

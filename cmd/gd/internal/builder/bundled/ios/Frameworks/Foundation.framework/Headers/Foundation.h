@@ -603,6 +603,7 @@ FOUNDATION_EXPORT NSLocaleKey const NSLocaleScriptCode;
 - (nullable id)objectForKey:(NSString *)defaultName;
 - (void)setObject:(nullable id)value forKey:(NSString *)defaultName;
 - (void)removeObjectForKey:(NSString *)defaultName;
+- (void)registerDefaults:(NSDictionary<NSString *, id> *)registrationDictionary;
 - (nullable NSString *)stringForKey:(NSString *)defaultName;
 - (nullable NSArray *)arrayForKey:(NSString *)defaultName;
 - (NSInteger)integerForKey:(NSString *)defaultName;
