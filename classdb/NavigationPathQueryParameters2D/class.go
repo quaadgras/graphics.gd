@@ -309,7 +309,7 @@ func (self Instance) SetSimplifyPath(value bool) Instance { //gd:NavigationPathQ
 }
 
 /*
-The path simplification amount in worlds units.
+The path simplification amount in world units.
 */
 func (self Instance) SimplifyEpsilon() Float.X { //gd:NavigationPathQueryParameters2D.simplify_epsilon
 	return Float.X(Float.X(class(self).GetSimplifyEpsilon()))
@@ -631,7 +631,7 @@ type PathPostProcessing int64 //gd:NavigationPathQueryParameters2D.PathPostProce
 const (
 	// Applies a funnel algorithm to the raw path corridor found by the pathfinding algorithm. This will result in the shortest path possible inside the path corridor. This postprocessing very much depends on the navigation mesh polygon layout and the created corridor. Especially tile- or gridbased layouts can face artificial corners with diagonal movement due to a jagged path corridor imposed by the cell shapes.
 	PathPostprocessingCorridorfunnel PathPostProcessing = 0
-	// Centers every path position in the middle of the traveled navigation mesh polygon edge. This creates better paths for tile- or gridbased layouts that restrict the movement to the cells center.
+	// Centers every position in the middle of the traveled navigation mesh's polygon edge. This creates better paths for tile- or grid-based layouts that restrict the movement to the cells' centers.
 	PathPostprocessingEdgecentered PathPostProcessing = 1
 	// Applies no postprocessing and returns the raw path corridor as found by the pathfinding algorithm.
 	PathPostprocessingNone PathPostProcessing = 2

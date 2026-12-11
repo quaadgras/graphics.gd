@@ -309,7 +309,7 @@ func (self Instance) SetTipBone(value string) Instance { //gd:SkeletonIK3D.tip_b
 }
 
 /*
-First target of the IK chain where the tip bone is placed and, if [OverrideTipBasis] is true, how the tip bone is rotated. If a [TargetNode] path is available the nodes transform is used instead and this property is ignored.
+The first target of the IK chain where the tip bone is placed and, if [OverrideTipBasis] is true, how the tip bone is rotated. If [TargetNode] points to a valid node, that node's transform is used instead and this property is ignored.
 
 [OverrideTipBasis]: https://pkg.go.dev/graphics.gd/classdb/SkeletonIK3D#Instance.OverrideTipBasis
 [TargetNode]: https://pkg.go.dev/graphics.gd/classdb/SkeletonIK3D#Instance.TargetNode

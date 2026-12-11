@@ -7,11 +7,28 @@ A resource used by [AnimationNodeBlendTree].
 
 You can add vertices to the blend space with [AddBlendPoint] and automatically triangulate it by setting [AutoTriangles] to true. Otherwise, use [AddTriangle] and [RemoveTriangle] to triangulate the blend space by hand.
 
+Optionally, signals can be used by setting an [AnimationNodeObserverBlendSpace] through [AnimationTree].
+
+	package main
+
+	import (
+		"graphics.gd/classdb/AnimationNodeObserverBlendSpace"
+		"graphics.gd/classdb/AnimationTree"
+		"graphics.gd/variant/Object"
+	)
+
+	func ExampleAnimationNodeBlendSpace2D(tree AnimationTree.Instance) {
+		var observer = Object.Get(tree, "parameters/BlendSpace/observer").(AnimationNodeObserverBlendSpace.Instance)
+		observer.OnClosestPointChanged(func(closest_point_name string) {})
+	}
+
 [AddBlendPoint]: https://pkg.go.dev/graphics.gd/classdb/AnimationNodeBlendSpace2D#Instance.AddBlendPoint
 [AddTriangle]: https://pkg.go.dev/graphics.gd/classdb/AnimationNodeBlendSpace2D#Instance.AddTriangle
 [AnimationNodeBlendSpace2D]: https://pkg.go.dev/graphics.gd/classdb/AnimationNodeBlendSpace2D
 [AnimationNodeBlendTree]: https://pkg.go.dev/graphics.gd/classdb/AnimationNodeBlendTree
+[AnimationNodeObserverBlendSpace]: https://pkg.go.dev/graphics.gd/classdb/AnimationNodeObserverBlendSpace
 [AnimationRootNode]: https://pkg.go.dev/graphics.gd/classdb/AnimationRootNode
+[AnimationTree]: https://pkg.go.dev/graphics.gd/classdb/AnimationTree
 [AutoTriangles]: https://pkg.go.dev/graphics.gd/classdb/AnimationNodeBlendSpace2D#Instance.AutoTriangles
 [RemoveTriangle]: https://pkg.go.dev/graphics.gd/classdb/AnimationNodeBlendSpace2D#Instance.RemoveTriangle
 [Vector2.XY]: https://pkg.go.dev/graphics.gd/variant/Vector2#XY

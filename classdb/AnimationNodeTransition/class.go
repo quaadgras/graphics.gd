@@ -25,7 +25,11 @@ Note: When using a cross-fade, current_state and current_index change to the nex
 		Object.Get(tree, "parameters/Transition/current_index")
 	}
 
+Optionally, signals can be used by setting an [AnimationNodeObserverTransition] through [AnimationTree].
+
+[AnimationNodeObserverTransition]: https://pkg.go.dev/graphics.gd/classdb/AnimationNodeObserverTransition
 [AnimationNodeStateMachine]: https://pkg.go.dev/graphics.gd/classdb/AnimationNodeStateMachine
+[AnimationTree]: https://pkg.go.dev/graphics.gd/classdb/AnimationTree
 */
 package AnimationNodeTransition
 

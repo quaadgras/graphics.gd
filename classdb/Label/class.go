@@ -158,6 +158,13 @@ var methods struct {
 	get_structured_text_bidi_override         gdunsafe.Method `hash:"3385126229"`
 	set_structured_text_bidi_override_options gdunsafe.Method `hash:"381264803"`
 	get_structured_text_bidi_override_options gdunsafe.Method `hash:"3995934104"`
+	set_resize_font_to_fit                    gdunsafe.Method `hash:"2586408642"`
+	is_resize_font_to_fit_enabled             gdunsafe.Method `hash:"36873697"`
+	set_minimum_font_size                     gdunsafe.Method `hash:"1286410249"`
+	get_minimum_font_size                     gdunsafe.Method `hash:"3905245786"`
+	set_maximum_font_size                     gdunsafe.Method `hash:"1286410249"`
+	get_maximum_font_size                     gdunsafe.Method `hash:"3905245786"`
+	get_rendered_font_size                    gdunsafe.Method `hash:"3905245786"`
 	get_character_bounds                      gdunsafe.Method `hash:"3327874267"`
 }
 
@@ -231,6 +238,15 @@ Returns the total number of printable characters in the text (excluding spaces a
 */
 func (self Instance) GetTotalCharacterCount() int { //gd:Label.get_total_character_count
 	return int(int(Advanced(self).GetTotalCharacterCount()))
+}
+
+/*
+Returns the font size that is currently used for rendering. When [ResizeFontToFit] is enabled, this returns the automatically calculated font size. Otherwise, it returns the theme font size.
+
+[ResizeFontToFit]: https://pkg.go.dev/graphics.gd/classdb/Label#Instance.ResizeFontToFit
+*/
+func (self Instance) GetRenderedFontSize() int { //gd:Label.get_rendered_font_size
+	return int(int(Advanced(self).GetRenderedFontSize()))
 }
 
 /*
@@ -458,6 +474,58 @@ func (self Instance) TabStops() []float32 { //gd:Label.tab_stops
 // SetTabStops sets the property returned by [GetTabStops]. Returns the instance, so that property settings can be chained.
 func (self Instance) SetTabStops(value []float32) Instance { //gd:Label.tab_stops
 	class(self).SetTabStops(Packed.New(value...))
+	return self
+}
+
+/*
+If true, the text size will automatically shrink or grow to fit within the node's bounding rectangle. It will pick the largest font size between [MinimumFontSize] and [MaximumFontSize] that doesn't cause the text to be truncated.
+
+[MaximumFontSize]: https://pkg.go.dev/graphics.gd/classdb/Label#Instance.MaximumFontSize
+[MinimumFontSize]: https://pkg.go.dev/graphics.gd/classdb/Label#Instance.MinimumFontSize
+*/
+func (self Instance) ResizeFontToFit() bool { //gd:Label.resize_font_to_fit
+	return bool(class(self).IsResizeFontToFitEnabled())
+}
+
+// SetResizeFontToFit sets the property returned by [IsResizeFontToFitEnabled]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetResizeFontToFit(value bool) Instance { //gd:Label.resize_font_to_fit
+	class(self).SetResizeFontToFit(value)
+	return self
+}
+
+/*
+The minimum font size used when [ResizeFontToFit] is enabled. Also determines the minimum vertical size of this [Label], potentially used by a parent [Container]. If [MinimumFontSize] is greater than [MaximumFontSize], the minimum font size takes precedence.
+
+[Container]: https://pkg.go.dev/graphics.gd/classdb/Container
+[Label]: https://pkg.go.dev/graphics.gd/classdb/Label
+[MaximumFontSize]: https://pkg.go.dev/graphics.gd/classdb/Label#Instance.MaximumFontSize
+[MinimumFontSize]: https://pkg.go.dev/graphics.gd/classdb/Label#Instance.MinimumFontSize
+[ResizeFontToFit]: https://pkg.go.dev/graphics.gd/classdb/Label#Instance.ResizeFontToFit
+*/
+func (self Instance) MinimumFontSize() int { //gd:Label.minimum_font_size
+	return int(int(class(self).GetMinimumFontSize()))
+}
+
+// SetMinimumFontSize sets the property returned by [GetMinimumFontSize]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetMinimumFontSize(value int) Instance { //gd:Label.minimum_font_size
+	class(self).SetMinimumFontSize(int64(value))
+	return self
+}
+
+/*
+The maximum font size used when [ResizeFontToFit] is enabled. If [MinimumFontSize] is greater than [MaximumFontSize], the minimum font size takes precedence.
+
+[MaximumFontSize]: https://pkg.go.dev/graphics.gd/classdb/Label#Instance.MaximumFontSize
+[MinimumFontSize]: https://pkg.go.dev/graphics.gd/classdb/Label#Instance.MinimumFontSize
+[ResizeFontToFit]: https://pkg.go.dev/graphics.gd/classdb/Label#Instance.ResizeFontToFit
+*/
+func (self Instance) MaximumFontSize() int { //gd:Label.maximum_font_size
+	return int(int(class(self).GetMaximumFontSize()))
+}
+
+// SetMaximumFontSize sets the property returned by [GetMaximumFontSize]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetMaximumFontSize(value int) Instance { //gd:Label.maximum_font_size
+	class(self).SetMaximumFontSize(int64(value))
 	return self
 }
 
@@ -895,6 +963,49 @@ func (self class) GetStructuredTextBidiOverrideOptions() Array.Any { //gd:Label.
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_structured_text_bidi_override_options, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
+	return ret
+}
+func (self class) SetResizeFontToFit(enabled bool) { //gd:Label.set_resize_font_to_fit
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_resize_font_to_fit, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) IsResizeFontToFitEnabled() bool { //gd:Label.is_resize_font_to_fit_enabled
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_resize_font_to_fit_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) SetMinimumFontSize(size int64) { //gd:Label.set_minimum_font_size
+	r_args := struct{ size int64 }{size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_minimum_font_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) GetMinimumFontSize() int64 { //gd:Label.get_minimum_font_size
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_minimum_font_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) SetMaximumFontSize(size int64) { //gd:Label.set_maximum_font_size
+	r_args := struct{ size int64 }{size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_maximum_font_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) GetMaximumFontSize() int64 { //gd:Label.get_maximum_font_size
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_maximum_font_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) GetRenderedFontSize() int64 { //gd:Label.get_rendered_font_size
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_rendered_font_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
 	return ret
 }
 func (self class) GetCharacterBounds(pos int64) Rect2.PositionSize { //gd:Label.get_character_bounds

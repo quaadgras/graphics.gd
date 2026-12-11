@@ -141,7 +141,7 @@ type Interface interface {
 	// [AudioStreamPlayer]: https://pkg.go.dev/graphics.gd/classdb/AudioStreamPlayer
 	// [InstantiatePlayback]: https://pkg.go.dev/graphics.gd/classdb/AudioStream#Instance.InstantiatePlayback
 	InstantiatePlayback() AudioStreamPlayback.Instance
-	// Override this method to customize the name assigned to this audio stream. Unused by the engine.
+	// Override this method to customize the name assigned to this audio stream.
 	GetStreamName() string
 	// Override this method to customize the returned value of [GetLength]. Should return the length of this audio stream, in seconds.
 	//
@@ -229,7 +229,7 @@ func (Instance) _instantiate_playback(impl func(ptr gdclass.Receiver) AudioStrea
 }
 
 /*
-Override this method to customize the name assigned to this audio stream. Unused by the engine.
+Override this method to customize the name assigned to this audio stream.
 */
 func (Instance) _get_stream_name(impl func(ptr gdclass.Receiver) string) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {

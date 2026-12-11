@@ -116,6 +116,8 @@ var methods struct {
 	set_mesh_data       gdunsafe.Method `hash:"1877193149"`
 	clear_mesh_data     gdunsafe.Method `hash:"3218959716"`
 	get_mesh_offset     gdunsafe.Method `hash:"3229777777"`
+	get_vertices        gdunsafe.Method `hash:"2961356807"`
+	get_indices         gdunsafe.Method `hash:"1930428628"`
 	get_mesh            gdunsafe.Method `hash:"4081188045"`
 	get_shape           gdunsafe.Method `hash:"3358509884"`
 }
@@ -182,7 +184,21 @@ func (self Instance) GetMeshOffset() Transform3D.BasisOrigin { //gd:OpenXRPlaneT
 }
 
 /*
-Gets a mesh created from either the mesh data or from our bounding size for this plane.
+Gets the vertex data for the mesh.
+*/
+func (self Instance) GetVertices() []Vector2.XY { //gd:OpenXRPlaneTracker.get_vertices
+	return []Vector2.XY(slices.Collect(Advanced(self).GetVertices().Values()))
+}
+
+/*
+Gets the index data for the mesh.
+*/
+func (self Instance) GetIndices() []int32 { //gd:OpenXRPlaneTracker.get_indices
+	return []int32(slices.Collect(Advanced(self).GetIndices().Values()))
+}
+
+/*
+Gets a mesh created from either the mesh data or from our bounding size for this plane. This mesh is cached and will return the same resource when called while vertex and index data remains unchanged.
 */
 func (self Instance) GetMesh() Mesh.Instance { //gd:OpenXRPlaneTracker.get_mesh
 	return Mesh.Instance(Advanced(self).GetMesh())
@@ -343,6 +359,20 @@ func (self class) GetMeshOffset() Transform3D.BasisOrigin { //gd:OpenXRPlaneTrac
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Transform3D.BasisOrigin](methods.get_mesh_offset, gdunsafe.Shape(gdunsafe.ShapeTransform3D), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = gd.Transposed(r_ret)
+	return ret
+}
+func (self class) GetVertices() Packed.Array[Vector2.XY] { //gd:OpenXRPlaneTracker.get_vertices
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[Vector2.XY]](methods.get_vertices, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = Packed.Array[Vector2.XY](Array.Through(gd.WrapPacked[gd.PackedVector2Array, Vector2.XY](pointers.Let[gd.PackedVector2Array](r_ret))))
+	return ret
+}
+func (self class) GetIndices() Packed.Array[int32] { //gd:OpenXRPlaneTracker.get_indices
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[int32]](methods.get_indices, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
 	return ret
 }
 func (self class) GetMesh() [1]gdclass.Mesh { //gd:OpenXRPlaneTracker.get_mesh

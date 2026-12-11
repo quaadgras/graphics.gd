@@ -3,6 +3,8 @@
 /*
 By changing various properties of this object, such as the motion, you can configure the parameters for [PhysicsServer2D.BodyTestMotion].
 
+Note: For optimal performance results, it is recommended to create this object in advance, store it, and reuse it for every subsequent query.
+
 [PhysicsServer2D.BodyTestMotion]: https://pkg.go.dev/graphics.gd/classdb/PhysicsServer2D#BodyTestMotion
 */
 package PhysicsTestMotionParameters2D

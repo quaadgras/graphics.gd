@@ -3,6 +3,8 @@
 /*
 Describes the motion and collision result from [PhysicsServer3D.BodyTestMotion].
 
+Note: For optimal performance results, it is recommended to create this object in advance, store it, and reuse it for every subsequent query.
+
 [PhysicsServer3D.BodyTestMotion]: https://pkg.go.dev/graphics.gd/classdb/PhysicsServer3D#BodyTestMotion
 */
 package PhysicsTestMotionResult3D

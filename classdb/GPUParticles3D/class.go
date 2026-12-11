@@ -248,11 +248,14 @@ func (self Instance) CaptureAabb() AABB.PositionSize { //gd:GPUParticles3D.captu
 /*
 Emits a single particle. Whether 'xform', 'velocity', 'color' and 'custom' are applied depends on the value of 'flags'. See [EmitFlags].
 
-The default ParticleProcessMaterial will overwrite 'color' and use the contents of 'custom' as (rotation, age, animation, lifetime).
+The default ParticleProcessMaterial needs to have [ParticleProcessMaterial.ParticleFlagPreserveColor] set to true to correctly use the color given from this function.
+
+Additionally, it will use the contents of 'custom' as (rotation, lifetime, animation, lifetime randomness).
 
 Note: [EmitParticle] is only supported on the Forward+ and Mobile rendering methods, not Compatibility.
 
 [EmitParticle]: https://pkg.go.dev/graphics.gd/classdb/GPUParticles3D#Instance.EmitParticle
+[ParticleProcessMaterial.ParticleFlagPreserveColor]: https://pkg.go.dev/graphics.gd/classdb/ParticleProcessMaterial#Instance.ParticleFlagPreserveColor
 */
 func (self Instance) EmitParticle(xform Transform3D.BasisOrigin, velocity Vector3.XYZ, color Color.RGBA, custom Color.RGBA, flags int) { //gd:GPUParticles3D.emit_particle
 	Advanced(self).EmitParticle(Transform3D.BasisOrigin(xform), Vector3.XYZ(velocity), Color.RGBA(color), Color.RGBA(custom), int64(flags))
@@ -688,13 +691,14 @@ func (self Instance) SetTransformAlignChannelFilter(value RenderingServer.Partic
 }
 
 /*
-If true, enables particle trails using a mesh skinning system. Designed to work with [RibbonTrailMesh] and [TubeTrailMesh].
+If true, enables particle trails using a mesh skinning system. Designed to work with [RibbonTrailMesh] and [TubeTrailMesh] or with a custom skinned mesh if [DrawSkin] is set.
 
 Note: [BaseMaterial3D.UseParticleTrails] must also be enabled on the particle mesh's material. Otherwise, setting [TrailEnabled] to true will have no effect.
 
-Note: Unlike [GPUParticles2D], the number of trail sections and subdivisions is set in the [RibbonTrailMesh] or the [TubeTrailMesh]'s properties.
+Note: Unlike [GPUParticles2D], the number of trail sections and subdivisions is set in the [RibbonTrailMesh] or the [TubeTrailMesh]'s properties. If [DrawSkin] is set, the number of trail sections will be based on the number of bones in the skin.
 
 [BaseMaterial3D.UseParticleTrails]: https://pkg.go.dev/graphics.gd/classdb/BaseMaterial3D#Instance.UseParticleTrails
+[DrawSkin]: https://pkg.go.dev/graphics.gd/classdb/GPUParticles3D#Instance.DrawSkin
 [GPUParticles2D]: https://pkg.go.dev/graphics.gd/classdb/GPUParticles2D
 [RibbonTrailMesh]: https://pkg.go.dev/graphics.gd/classdb/RibbonTrailMesh
 [TrailEnabled]: https://pkg.go.dev/graphics.gd/classdb/GPUParticles3D#Instance.TrailEnabled
@@ -815,6 +819,15 @@ func (self Instance) SetDrawPass4(value Mesh.Instance) Instance { //gd:GPUPartic
 	return self
 }
 
+/*
+Defines a skin to use with particle trails when [TrailEnabled] is enabled. It will apply this skin to a skinned mesh assigned as a draw pass. This should be left empty if using [RibbonTrailMesh] or [TubeTrailMesh].
+
+Note: Bones will be positioned in the trail in order based on the ID of the bone, no matter their position in the skeleton. Bone 0, followed by Bone 1, followed by Bone 2, etc. When making a skinned mesh for this purpose, care should be taken that the bones are evenly spaced and facing away from the following bone, or the result will look incorrect. This means that if each parent bone points toward its child, that is 180 degrees off from what it should be, and could result in a trail that looks "inside-out."
+
+[RibbonTrailMesh]: https://pkg.go.dev/graphics.gd/classdb/RibbonTrailMesh
+[TrailEnabled]: https://pkg.go.dev/graphics.gd/classdb/GPUParticles3D#Instance.TrailEnabled
+[TubeTrailMesh]: https://pkg.go.dev/graphics.gd/classdb/TubeTrailMesh
+*/
 func (self Instance) DrawSkin() Skin.Instance { //gd:GPUParticles3D.draw_skin
 	return Skin.Instance(class(self).GetSkin())
 }

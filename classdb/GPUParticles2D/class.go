@@ -267,11 +267,14 @@ func (self MoreArgs) Restart(keep_seed bool) { //gd:GPUParticles2D.restart
 /*
 Emits a single particle. Whether 'xform', 'velocity', 'color' and 'custom' are applied depends on the value of 'flags'. See [EmitFlags].
 
-The default ParticleProcessMaterial will overwrite 'color' and use the contents of 'custom' as (rotation, age, animation, lifetime).
+The default ParticleProcessMaterial needs to have [ParticleProcessMaterial.ParticleFlagPreserveColor] set to true to correctly use the color given from this function.
+
+Additionally, it will use the contents of 'custom' as (rotation, lifetime, animation, lifetime randomness).
 
 Note: [EmitParticle] is only supported on the Forward+ and Mobile rendering methods, not Compatibility.
 
 [EmitParticle]: https://pkg.go.dev/graphics.gd/classdb/GPUParticles2D#Instance.EmitParticle
+[ParticleProcessMaterial.ParticleFlagPreserveColor]: https://pkg.go.dev/graphics.gd/classdb/ParticleProcessMaterial#Instance.ParticleFlagPreserveColor
 */
 func (self Instance) EmitParticle(xform Transform2D.OriginXY, velocity Vector2.XY, color Color.RGBA, custom Color.RGBA, flags int) { //gd:GPUParticles2D.emit_particle
 	Advanced(self).EmitParticle(Transform2D.OriginXY(xform), Vector2.XY(velocity), Color.RGBA(color), Color.RGBA(custom), int64(flags))

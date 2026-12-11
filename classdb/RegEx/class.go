@@ -100,14 +100,14 @@ Note: Godot's regex implementation is based on the [PCRE2] library. You can view
 Tip: You can use [Regexr] to test regular expressions online.
 
 [Compile]: https://pkg.go.dev/graphics.gd/classdb/RegEx#Instance.Compile
-[PCRE2]: https://www.pcre.org/
+[PCRE2]: https://pcre2project.github.io/pcre2/
 [RegExMatch]: https://pkg.go.dev/graphics.gd/classdb/RegExMatch
 [RegExMatch.GetStart]: https://pkg.go.dev/graphics.gd/classdb/RegExMatch#Instance.GetStart
 [RegExMatch.GetString]: https://pkg.go.dev/graphics.gd/classdb/RegExMatch#Instance.GetString
 [Regexr]: https://regexr.com/
 [Search]: https://pkg.go.dev/graphics.gd/classdb/RegEx#Instance.Search
 [SearchAll]: https://pkg.go.dev/graphics.gd/classdb/RegEx#Instance.SearchAll
-[here]: https://www.pcre.org/current/doc/html/pcre2pattern.html
+[here]: https://pcre2project.github.io/pcre2/doc/pcre2pattern/
 */
 package RegEx
 

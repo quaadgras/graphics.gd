@@ -125,6 +125,7 @@ var methods struct {
 	end_debug_label_region                         gdunsafe.Method `hash:"3218959716"`
 	insert_debug_label                             gdunsafe.Method `hash:"83702148"`
 	get_view_count                                 gdunsafe.Method `hash:"3905245786"`
+	get_primary_view_count                         gdunsafe.Method `hash:"3905245786"`
 	get_view_configuration                         gdunsafe.Method `hash:"3905245786"`
 	is_initialized                                 gdunsafe.Method `hash:"2240911060"`
 	is_running                                     gdunsafe.Method `hash:"2240911060"`
@@ -315,6 +316,13 @@ Returns the number of views. It is usually two, one for each eye, but may differ
 */
 func (self Instance) GetViewCount() int { //gd:OpenXRAPIExtension.get_view_count
 	return int(int(Advanced(self).GetViewCount()))
+}
+
+/*
+Returns the view count for the primary viewport.
+*/
+func (self Instance) GetPrimaryViewCount() int { //gd:OpenXRAPIExtension.get_primary_view_count
+	return int(int(Advanced(self).GetPrimaryViewCount()))
 }
 
 /*
@@ -786,6 +794,13 @@ func (self class) InsertDebugLabel(label_name String.Readable) { //gd:OpenXRAPIE
 func (self class) GetViewCount() int64 { //gd:OpenXRAPIExtension.get_view_count
 	r_args := struct{}{}
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_view_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) GetPrimaryViewCount() int64 { //gd:OpenXRAPIExtension.get_primary_view_count
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_primary_view_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

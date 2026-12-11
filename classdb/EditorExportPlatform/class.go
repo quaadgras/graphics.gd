@@ -241,11 +241,15 @@ func (self Instance) GenExportFlags(flags DebugFlags) []string { //gd:EditorExpo
 /*
 Exports project files for the specified preset. This method can be used to implement custom export format, other than PCK and ZIP. One of the callbacks is called for each exported file.
 
-'save_cb' is called for all exported files and have the following arguments: file_path: String, file_data: PackedByteArray, file_index: int, file_count: int, encryption_include_filters: PackedStringArray, encryption_exclude_filters: PackedStringArray, encryption_key: PackedByteArray.
+'save_cb' is called for all exported files and have the following arguments: info: Dictionary, file_data: PackedByteArray. The info dictionary contains the following values: path: String, source_path: String, file_index: int, file_count: int.
 
 'shared_cb' is called for exported native shared/static libraries and have the following arguments: file_path: String, tags: PackedStringArray, target_folder: String.
 
 Note: file_index and file_count are intended for progress tracking only and aren't necessarily unique and precise.
+
+Note: The signature of 'save_cb' changed in Godot 4.8. There is compatibility code to automatically handle the [previous signature] if the passed callable has 7 arguments.
+
+[previous signature]: https://docs.godotengine.org/en/4.7/classes/class_editorexportplatform.html#class-editorexportplatform-method-export-project-files
 */
 func (self Instance) ExportProjectFiles(preset EditorExportPreset.Instance, debug bool, save_cb func(file_path string, file_data []byte, file_index int, file_count int, encryption_include_filters []string, encryption_exclude_filters []string, encryption_key []byte)) error { //gd:EditorExportPlatform.export_project_files
 	return error(gd.ToError(Advanced(self).ExportProjectFiles(preset, debug, Callable.New(save_cb), Callable.New(Callable.Nil))))
@@ -254,11 +258,15 @@ func (self Instance) ExportProjectFiles(preset EditorExportPreset.Instance, debu
 /*
 Exports project files for the specified preset. This method can be used to implement custom export format, other than PCK and ZIP. One of the callbacks is called for each exported file.
 
-'save_cb' is called for all exported files and have the following arguments: file_path: String, file_data: PackedByteArray, file_index: int, file_count: int, encryption_include_filters: PackedStringArray, encryption_exclude_filters: PackedStringArray, encryption_key: PackedByteArray.
+'save_cb' is called for all exported files and have the following arguments: info: Dictionary, file_data: PackedByteArray. The info dictionary contains the following values: path: String, source_path: String, file_index: int, file_count: int.
 
 'shared_cb' is called for exported native shared/static libraries and have the following arguments: file_path: String, tags: PackedStringArray, target_folder: String.
 
 Note: file_index and file_count are intended for progress tracking only and aren't necessarily unique and precise.
+
+Note: The signature of 'save_cb' changed in Godot 4.8. There is compatibility code to automatically handle the [previous signature] if the passed callable has 7 arguments.
+
+[previous signature]: https://docs.godotengine.org/en/4.7/classes/class_editorexportplatform.html#class-editorexportplatform-method-export-project-files
 */
 func (self MoreArgs) ExportProjectFiles(preset EditorExportPreset.Instance, debug bool, save_cb func(file_path string, file_data []byte, file_index int, file_count int, encryption_include_filters []string, encryption_exclude_filters []string, encryption_key []byte), shared_cb func(file_path string, tags []string, target_folder string)) error { //gd:EditorExportPlatform.export_project_files
 	return error(gd.ToError(Advanced(self).ExportProjectFiles(preset, debug, Callable.New(save_cb), Callable.New(shared_cb))))

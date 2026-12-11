@@ -139,6 +139,8 @@ var methods struct {
 	get_tab_idx_at_point          gdunsafe.Method `hash:"3820158470"`
 	set_tab_alignment             gdunsafe.Method `hash:"2413632353"`
 	get_tab_alignment             gdunsafe.Method `hash:"2178122193"`
+	set_tab_sizing                gdunsafe.Method `hash:"3891044528"`
+	get_tab_sizing                gdunsafe.Method `hash:"2145546792"`
 	set_clip_tabs                 gdunsafe.Method `hash:"2586408642"`
 	get_clip_tabs                 gdunsafe.Method `hash:"36873697"`
 	get_tab_offset                gdunsafe.Method `hash:"3905245786"`
@@ -534,6 +536,19 @@ func (self Instance) TabAlignment() AlignmentMode { //gd:TabBar.tab_alignment
 // SetTabAlignment sets the property returned by [GetTabAlignment]. Returns the instance, so that property settings can be chained.
 func (self Instance) SetTabAlignment(value AlignmentMode) Instance { //gd:TabBar.tab_alignment
 	class(self).SetTabAlignment(value)
+	return self
+}
+
+/*
+The sizing strategy used to determine tab widths.
+*/
+func (self Instance) TabSizing() SizingMode { //gd:TabBar.tab_sizing
+	return SizingMode(class(self).GetTabSizing())
+}
+
+// SetTabSizing sets the property returned by [GetTabSizing]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetTabSizing(value SizingMode) Instance { //gd:TabBar.tab_sizing
+	class(self).SetTabSizing(value)
 	return self
 }
 
@@ -935,6 +950,18 @@ func (self class) GetTabAlignment() AlignmentMode { //gd:TabBar.get_tab_alignmen
 	var ret = r_ret
 	return ret
 }
+func (self class) SetTabSizing(tab_sizing SizingMode) { //gd:TabBar.set_tab_sizing
+	r_args := struct{ tab_sizing SizingMode }{tab_sizing}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tab_sizing, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) GetTabSizing() SizingMode { //gd:TabBar.get_tab_sizing
+	r_args := struct{}{}
+	var r_ret = gdcast.To[SizingMode](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_tab_sizing, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
 func (self class) SetClipTabs(clip_tabs bool) { //gd:TabBar.set_clip_tabs
 	r_args := struct{ clip_tabs bool }{clip_tabs}
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_clip_tabs, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
@@ -1284,6 +1311,21 @@ const (
 	AlignmentRight AlignmentMode = 2
 	// Represents the size of the [AlignmentMode] enum.
 	AlignmentMax AlignmentMode = 3
+)
+
+type SizingMode int64 //gd:TabBar.SizingMode
+
+const (
+	// Size tabs individually according to the size of their content.
+	TabSizingFitContent SizingMode = 0
+	// Size tabs uniformly, with the widest tab determining the size of all tabs. This may trigger clipping sooner than other sizing modes due to increased tab sizes.
+	TabSizingUniform SizingMode = 1
+	// Size tabs individually according to their content, expanding to the full width of the tab bar.
+	TabSizingJustify SizingMode = 2
+	// Size tabs equally, expanding to the full width of the tab bar if there is room, otherwise fall back to [TabSizingFitContent].
+	TabSizingExpand SizingMode = 3
+	// Represents the size of the [SizingMode] enum.
+	TabSizingMax SizingMode = 4
 )
 
 type CloseButtonDisplayPolicy int64 //gd:TabBar.CloseButtonDisplayPolicy

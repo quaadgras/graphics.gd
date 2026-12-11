@@ -40,6 +40,7 @@ func LoadSpecification() (*gdjson.Specification, error) {
 	if err := json.NewDecoder(file).Decode(&spec); err != nil {
 		return nil, err
 	}
+	spec.Normalize()
 	return &spec, nil
 }
 

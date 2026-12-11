@@ -109,6 +109,7 @@ var sname gdunsafe.StringName
 var methods struct {
 	create_item                        gdunsafe.Method `hash:"1286410249"`
 	set_item_name                      gdunsafe.Method `hash:"501894301"`
+	set_item_category                  gdunsafe.Method `hash:"3780747571"`
 	set_item_mesh                      gdunsafe.Method `hash:"969122797"`
 	set_item_mesh_transform            gdunsafe.Method `hash:"3616898986"`
 	set_item_mesh_cast_shadow          gdunsafe.Method `hash:"3923400443"`
@@ -118,6 +119,7 @@ var methods struct {
 	set_item_shapes                    gdunsafe.Method `hash:"537221740"`
 	set_item_preview                   gdunsafe.Method `hash:"666127730"`
 	get_item_name                      gdunsafe.Method `hash:"844755477"`
+	get_item_category                  gdunsafe.Method `hash:"659327637"`
 	get_item_mesh                      gdunsafe.Method `hash:"1576363275"`
 	get_item_mesh_transform            gdunsafe.Method `hash:"1965739696"`
 	get_item_mesh_cast_shadow          gdunsafe.Method `hash:"1841766007"`
@@ -176,6 +178,18 @@ Returns 'self' to enable method chaining.
 */
 func (self Instance) SetItemName(id int, name string) Instance { //gd:MeshLibrary.set_item_name
 	Advanced(self).SetItemName(int64(id), String.From(name))
+	return self
+}
+
+/*
+Sets the 'category' for a specific item 'id' for organization in the [GridMap] editor. A category can include / as a delimiter to create subcategories.
+
+Returns 'self' to enable method chaining.
+
+[GridMap]: https://pkg.go.dev/graphics.gd/classdb/GridMap
+*/
+func (self Instance) SetItemCategory(id int, category string) Instance { //gd:MeshLibrary.set_item_category
+	Advanced(self).SetItemCategory(int64(id), String.Name(String.From(category)))
 	return self
 }
 
@@ -269,6 +283,15 @@ Returns the item's name.
 */
 func (self Instance) GetItemName(id int) string { //gd:MeshLibrary.get_item_name
 	return string(Advanced(self).GetItemName(int64(id)).String())
+}
+
+/*
+Returns the category for a specific item 'id'. See also [SetItemCategory].
+
+[SetItemCategory]: https://pkg.go.dev/graphics.gd/classdb/MeshLibrary#Instance.SetItemCategory
+*/
+func (self Instance) GetItemCategory(id int) string { //gd:MeshLibrary.get_item_category
+	return string(Advanced(self).GetItemCategory(int64(id)).String())
 }
 
 /*
@@ -433,6 +456,15 @@ func (self class) SetItemName(id int64, name String.Readable) { //gd:MeshLibrary
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
+func (self class) SetItemCategory(id int64, category String.Name) { //gd:MeshLibrary.set_item_category
+	r_args := struct {
+		id       int64
+		category gdunsafe.StringName
+	}{id, pointers.Get(gd.InternalStringName(category))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_item_category, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(category)
+}
 func (self class) SetItemMesh(id int64, mesh [1]gdclass.Mesh) { //gd:MeshLibrary.set_item_mesh
 	r_args := struct {
 		id   int64
@@ -506,6 +538,13 @@ func (self class) GetItemName(id int64) String.Readable { //gd:MeshLibrary.get_i
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_item_name, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
+	return ret
+}
+func (self class) GetItemCategory(id int64) String.Name { //gd:MeshLibrary.get_item_category
+	r_args := struct{ id int64 }{id}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.StringName](methods.get_item_category, gdunsafe.Shape(gdunsafe.ShapeStringName|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
 	return ret
 }
 func (self class) GetItemMesh(id int64) [1]gdclass.Mesh { //gd:MeshLibrary.get_item_mesh

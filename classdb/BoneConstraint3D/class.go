@@ -216,7 +216,7 @@ func (self Instance) GetReferenceType(index int) ReferenceType { //gd:BoneConstr
 /*
 Sets the reference bone of the setting at 'index' to 'bone_name'.
 
-This bone will be only referenced and not modified by this modifier.
+This bone will only be referenced and not modified by this modifier.
 
 Returns 'self' to enable method chaining.
 */
@@ -237,7 +237,7 @@ func (self Instance) GetReferenceBoneName(index int) string { //gd:BoneConstrain
 /*
 Sets the reference bone of the setting at 'index' to 'bone'.
 
-This bone will be only referenced and not modified by this modifier.
+This bone will only be referenced and not modified by this modifier.
 
 Returns 'self' to enable method chaining.
 */
@@ -258,7 +258,7 @@ func (self Instance) GetReferenceBone(index int) int { //gd:BoneConstraint3D.get
 /*
 Sets the reference node path of the setting at 'index' to 'node'.
 
-This node will be only referenced and not modified by this modifier.
+This node will only be referenced and not modified by this modifier.
 
 Returns 'self' to enable method chaining.
 */
@@ -270,7 +270,7 @@ func (self Instance) SetReferenceNode(index int, node string) Instance { //gd:Bo
 /*
 Returns the reference node path of the setting at 'index'.
 
-This node will be only referenced and not modified by this modifier.
+This node will only be referenced and not modified by this modifier.
 */
 func (self Instance) GetReferenceNode(index int) string { //gd:BoneConstraint3D.get_reference_node
 	return string(Advanced(self).GetReferenceNode(int64(index)).String())
@@ -506,11 +506,11 @@ func init() {
 type ReferenceType int64 //gd:BoneConstraint3D.ReferenceType
 
 const (
-	// The reference target is a bone. In this case, the reference target spaces is local space.
+	// The reference target is a bone. In this case, the reference target space is local space.
 	ReferenceTypeBone ReferenceType = 0
-	// The reference target is a [Node3D]. In this case, the reference target spaces is model space.
+	// The reference target is a [Node3D]. In this case, the reference target space is model space.
 	//
-	// In other words, the reference target's coordinates are treated as if it were placed directly under [Skeleton3D] which parent of the [BoneConstraint3D].
+	// In other words, the reference target's coordinates are treated as if it was placed directly under the [Skeleton3D] parent of the [BoneConstraint3D].
 	//
 	// [BoneConstraint3D]: https://pkg.go.dev/graphics.gd/classdb/BoneConstraint3D
 	// [Node3D]: https://pkg.go.dev/graphics.gd/classdb/Node3D

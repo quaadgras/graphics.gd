@@ -11,7 +11,7 @@ To force an update earlier on, call [UpdateInternals].
 
 Note: For performance and compatibility reasons, the coordinates serialized by [TileMap] are limited to 16-bit signed integers, i.e. the range for X and Y coordinates is from -32768 to 32767. When saving tile data, tiles outside this range are wrapped.
 
-Deprecated: Use multiple [TileMapLayer] nodes instead. To convert a TileMap to a set of TileMapLayer nodes, open the TileMap bottom panel with the node selected, click the toolbox icon in the top-right corner and choose 'Extract TileMap layers as individual TileMapLayer nodes'.
+Deprecated: Use multiple [TileMapLayer] nodes instead. To convert a TileMap to a set of TileMapLayer nodes, open the TileMap bottom panel with the node selected, click the toolbox icon in the toolbar and choose 'Extract TileMap layers as individual TileMapLayer nodes'.
 
 [TileMap]: https://pkg.go.dev/graphics.gd/classdb/TileMap
 [TileMapLayer]: https://pkg.go.dev/graphics.gd/classdb/TileMapLayer

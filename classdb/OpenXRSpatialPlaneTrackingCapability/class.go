@@ -25,6 +25,7 @@ import "graphics.gd/variant/Signal"
 import "graphics.gd/classdb/OpenXRExtensionWrapper"
 import "graphics.gd/classdb/OpenXRFutureResult"
 import "graphics.gd/classdb/OpenXRSpatialComponentData"
+import "graphics.gd/classdb/OpenXRSpatialEntityExtension"
 import "graphics.gd/classdb/OpenXRStructureBase"
 import "graphics.gd/variant/Array"
 import "graphics.gd/variant/Callable"
@@ -103,8 +104,11 @@ type Instance [1]gdclass.OpenXRSpatialPlaneTrackingCapability
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	is_supported           gdunsafe.Method `hash:"2240911060"`
-	start_entity_discovery gdunsafe.Method `hash:"3452714169"`
+	is_supported                gdunsafe.Method `hash:"2240911060"`
+	start_entity_discovery      gdunsafe.Method `hash:"3452714169"`
+	get_built_in_tracking_state gdunsafe.Method `hash:"434811308"`
+	start_built_in_tracking     gdunsafe.Method `hash:"2240911060"`
+	stop_built_in_tracking      gdunsafe.Method `hash:"3216645846"`
 }
 
 func init() {
@@ -187,6 +191,34 @@ func (self MoreArgs) StartEntityDiscovery(spatial_context RID.SpatialContext, co
 	return OpenXRFutureResult.Instance(Advanced(self).StartEntityDiscovery(RID.Any(spatial_context), gd.ArrayFromSlice[Array.Contains[[1]gdclass.OpenXRSpatialComponentData]](component_data), next_snapshot_create, next_snapshot_query, Callable.New(user_callback)))
 }
 
+/*
+Returns the state of the built-in tracking system.
+*/
+func (self Instance) GetBuiltInTrackingState() OpenXRSpatialEntityExtension.TrackingState { //gd:OpenXRSpatialPlaneTrackingCapability.get_built_in_tracking_state
+	return OpenXRSpatialEntityExtension.TrackingState(Advanced(self).GetBuiltInTrackingState())
+}
+
+/*
+Starts the built-in plane tracking logic. This will fail if built-in tracking is already enabled.
+*/
+func (self Instance) StartBuiltInTracking() bool { //gd:OpenXRSpatialPlaneTrackingCapability.start_built_in_tracking
+	return bool(Advanced(self).StartBuiltInTracking())
+}
+
+/*
+Stops the built-in plane tracking logic.
+*/
+func (self Instance) StopBuiltInTracking() { //gd:OpenXRSpatialPlaneTrackingCapability.stop_built_in_tracking
+	Advanced(self).StopBuiltInTracking(true)
+}
+
+/*
+Stops the built-in plane tracking logic.
+*/
+func (self MoreArgs) StopBuiltInTracking(clear_trackers bool) { //gd:OpenXRSpatialPlaneTrackingCapability.stop_built_in_tracking
+	Advanced(self).StopBuiltInTracking(clear_trackers)
+}
+
 // Advanced exposes a 1:1 low-level instance of the class, undocumented, for those who know what they are doing.
 type Advanced = class
 type class [1]gdclass.OpenXRSpatialPlaneTrackingCapability
@@ -252,6 +284,25 @@ func (self class) StartEntityDiscovery(spatial_context RID.Any, component_data A
 	runtime.KeepAlive(user_callback)
 	var ret = [1]gdclass.OpenXRFutureResult{gdclass.NewOpenXRFutureResult(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
+}
+func (self class) GetBuiltInTrackingState() OpenXRSpatialEntityExtension.TrackingState { //gd:OpenXRSpatialPlaneTrackingCapability.get_built_in_tracking_state
+	r_args := struct{}{}
+	var r_ret = gdcast.To[OpenXRSpatialEntityExtension.TrackingState](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_built_in_tracking_state, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) StartBuiltInTracking() bool { //gd:OpenXRSpatialPlaneTrackingCapability.start_built_in_tracking
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.start_built_in_tracking, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) StopBuiltInTracking(clear_trackers bool) { //gd:OpenXRSpatialPlaneTrackingCapability.stop_built_in_tracking
+	r_args := struct{ clear_trackers bool }{clear_trackers}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.stop_built_in_tracking, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsOpenXRSpatialPlaneTrackingCapability() Advanced         { return Advanced(o) }
 func (o Instance) AsOpenXRSpatialPlaneTrackingCapability() Instance      { return o }

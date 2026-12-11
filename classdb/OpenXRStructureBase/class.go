@@ -101,6 +101,7 @@ type Instance [1]gdclass.OpenXRStructureBase
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
+	get_header         gdunsafe.Method `hash:"3744713108"`
 	get_structure_type gdunsafe.Method `hash:"2455072627"`
 	set_next           gdunsafe.Method `hash:"334698771"`
 	get_next           gdunsafe.Method `hash:"2798796760"`
@@ -145,6 +146,13 @@ func (Instance) _get_header(impl func(ptr gdclass.Receiver, next int) int) (cb g
 		ret := impl(self, int(next))
 		gd.UnsafeSet(p_back, int64(ret))
 	}
+}
+
+/*
+Returns the structure pointer (any OpenXR structure that has an XrStructureType) used for this structure. The pointer is valid as long as the instance exists.
+*/
+func (self Instance) GetHeader(next int) int { //gd:OpenXRStructureBase.get_header
+	return int(int(Advanced(self).GetHeader(int64(next))))
 }
 
 /*
@@ -217,6 +225,13 @@ func (class) _get_header(impl func(ptr gdclass.Receiver, next int64) int64) (cb 
 	}
 }
 
+func (self class) GetHeader(next int64) int64 { //gd:OpenXRStructureBase.get_header
+	r_args := struct{ next int64 }{next}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_header, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
 func (self class) GetStructureType() int64 { //gd:OpenXRStructureBase.get_structure_type
 	r_args := struct{}{}
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_structure_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))

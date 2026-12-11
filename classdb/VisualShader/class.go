@@ -219,7 +219,7 @@ func (self Instance) ReplaceNode(atype Type, id int, new_class string) { //gd:Vi
 }
 
 /*
-Returns true if the specified node and port connection exist.
+Returns true if the specified node and port connection exists.
 */
 func (self Instance) IsNodeConnection(atype Type, from_node NodeID, from_port int, to_node NodeID, to_port int) bool { //gd:VisualShader.is_node_connection
 	return bool(Advanced(self).IsNodeConnection(atype, int64(from_node), int64(from_port), int64(to_node), int64(to_port)))

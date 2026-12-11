@@ -3,7 +3,7 @@
 /*
 A control for displaying text that can contain custom fonts, images, and basic formatting. [RichTextLabel] manages these as an internal tag stack. It also adapts itself to given width/heights.
 
-Note: [Newline], [PushParagraph], "\n", "\r\n", p tag, and alignment tags start a new paragraph. Each paragraph is processed independently, in its own BiDi context. If you want to force line wrapping within paragraph, any other line breaking character can be used, for example, Form Feed (U+000C), Next Line (U+0085), Line Separator (U+2028).
+Note: [Newline], [PushParagraph], "\n", "\r\n", the p tag, and alignment tags start a new paragraph. Each paragraph is processed independently, in its own BiDi context. If you want to force line wrapping within a paragraph, any other line breaking character can be used, for example, Form Feed (U+000C), Next Line (U+0085), Line Separator (U+2028).
 
 Note: Assignments to [Text] clear the tag stack and reconstruct it from the property's contents. Any edits made to [Text] will erase previous edits made from other manual sources such as [AppendText] and the push_* / [Pop] methods.
 
@@ -215,6 +215,13 @@ var methods struct {
 	get_tab_size                              gdunsafe.Method `hash:"3905245786"`
 	set_fit_content                           gdunsafe.Method `hash:"2586408642"`
 	is_fit_content_enabled                    gdunsafe.Method `hash:"36873697"`
+	set_resize_font_to_fit                    gdunsafe.Method `hash:"2586408642"`
+	is_resize_font_to_fit_enabled             gdunsafe.Method `hash:"36873697"`
+	set_minimum_font_size                     gdunsafe.Method `hash:"1286410249"`
+	get_minimum_font_size                     gdunsafe.Method `hash:"3905245786"`
+	set_maximum_font_size                     gdunsafe.Method `hash:"1286410249"`
+	get_maximum_font_size                     gdunsafe.Method `hash:"3905245786"`
+	get_rendered_font_size                    gdunsafe.Method `hash:"3905245786"`
 	set_selection_enabled                     gdunsafe.Method `hash:"2586408642"`
 	is_selection_enabled                      gdunsafe.Method `hash:"36873697"`
 	set_context_menu_enabled                  gdunsafe.Method `hash:"2586408642"`
@@ -271,6 +278,8 @@ var methods struct {
 	get_menu                                  gdunsafe.Method `hash:"229722558"`
 	is_menu_visible                           gdunsafe.Method `hash:"36873697"`
 	menu_option                               gdunsafe.Method `hash:"1286410249"`
+	get_resource_access_flags                 gdunsafe.Method `hash:"2228477831"`
+	set_resource_access_flags                 gdunsafe.Method `hash:"4127961739"`
 }
 
 func init() {
@@ -408,7 +417,7 @@ Removes a paragraph of content from the label. Returns true if the paragraph exi
 
 The 'paragraph' argument is the index of the paragraph to remove, it can take values in the interval [0, get_paragraph_count() - 1].
 
-If 'no_invalidate' is set to true, cache for the subsequent paragraphs is not invalidated. Use it for faster updates if deleted paragraph is fully self-contained (have no unclosed tags), or this call is part of the complex edit operation and [InvalidateParagraph] will be called at the end of operation.
+If 'no_invalidate' is set to true, the cache for the subsequent paragraphs is not invalidated. Use it for faster updates if the deleted paragraph is fully self-contained (has no unclosed tags), or this call is part of a complex edit operation and [InvalidateParagraph] will be called at the end of the operation.
 
 [InvalidateParagraph]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.InvalidateParagraph
 */
@@ -421,7 +430,7 @@ Removes a paragraph of content from the label. Returns true if the paragraph exi
 
 The 'paragraph' argument is the index of the paragraph to remove, it can take values in the interval [0, get_paragraph_count() - 1].
 
-If 'no_invalidate' is set to true, cache for the subsequent paragraphs is not invalidated. Use it for faster updates if deleted paragraph is fully self-contained (have no unclosed tags), or this call is part of the complex edit operation and [InvalidateParagraph] will be called at the end of operation.
+If 'no_invalidate' is set to true, the cache for the subsequent paragraphs is not invalidated. Use it for faster updates if the deleted paragraph is fully self-contained (has no unclosed tags), or this call is part of a complex edit operation and [InvalidateParagraph] will be called at the end of the operation.
 
 [InvalidateParagraph]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.InvalidateParagraph
 */
@@ -701,7 +710,7 @@ func (self Instance) SetTableColumnName(column int, name string) Instance { //gd
 }
 
 /*
-Sets color of a table cell. Separate colors for alternating rows can be specified.
+Sets the color of a table cell. Separate colors for alternating rows can be specified.
 
 Returns 'self' to enable method chaining.
 */
@@ -711,7 +720,7 @@ func (self Instance) SetCellRowBackgroundColor(odd_row_bg Color.RGBA, even_row_b
 }
 
 /*
-Sets color of a table cell border.
+Sets the color of a table cell's border.
 
 Returns 'self' to enable method chaining.
 */
@@ -843,7 +852,7 @@ func (self Instance) ScrollToLine(line int) { //gd:RichTextLabel.scroll_to_line
 }
 
 /*
-Scrolls the window's top line to match first line of the 'paragraph'.
+Scrolls the window's top line to match the first line of the 'paragraph'.
 */
 func (self Instance) ScrollToParagraph(paragraph int) { //gd:RichTextLabel.scroll_to_paragraph
 	Advanced(self).ScrollToParagraph(int64(paragraph))
@@ -857,30 +866,39 @@ func (self Instance) ScrollToSelection() { //gd:RichTextLabel.scroll_to_selectio
 }
 
 /*
-Returns the current selection first character index if a selection is active, -1 otherwise. Does not include BBCodes.
+Returns the font size that is currently used for rendering. When [ResizeFontToFit] is enabled, this returns the automatically calculated font size. Otherwise, it returns the theme font size.
+
+[ResizeFontToFit]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.ResizeFontToFit
+*/
+func (self Instance) GetRenderedFontSize() int { //gd:RichTextLabel.get_rendered_font_size
+	return int(int(Advanced(self).GetRenderedFontSize()))
+}
+
+/*
+Returns the current selection's first character index if a selection is active, -1 otherwise. Does not include BBCodes.
 */
 func (self Instance) GetSelectionFrom() int { //gd:RichTextLabel.get_selection_from
 	return int(int(Advanced(self).GetSelectionFrom()))
 }
 
 /*
-Returns the current selection last character index if a selection is active, -1 otherwise. Does not include BBCodes.
+Returns the current selection's last character index if a selection is active, -1 otherwise. Does not include BBCodes.
 */
 func (self Instance) GetSelectionTo() int { //gd:RichTextLabel.get_selection_to
 	return int(int(Advanced(self).GetSelectionTo()))
 }
 
 /*
-Returns the current selection vertical line offset if a selection is active, -1.0 otherwise.
+Returns the current selection's vertical line offset if a selection is active, -1.0 otherwise.
 */
 func (self Instance) GetSelectionLineOffset() Float.X { //gd:RichTextLabel.get_selection_line_offset
 	return Float.X(Float.X(Advanced(self).GetSelectionLineOffset()))
 }
 
 /*
-Select all the text.
+Selects all the text.
 
-If [SelectionEnabled] is false, no selection will occur.
+If [SelectionEnabled] is false, no selection occurs.
 
 [SelectionEnabled]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.SelectionEnabled
 */
@@ -924,7 +942,7 @@ func (self Instance) AppendText(bbcode string) { //gd:RichTextLabel.append_text
 }
 
 /*
-If [Threaded] is enabled, returns true if the background thread has finished text processing, otherwise always return true.
+If [Threaded] is enabled, returns true if the background thread has finished text processing, otherwise always returns true.
 
 [Threaded]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.Threaded
 */
@@ -935,7 +953,7 @@ func (self Instance) IsFinished() bool { //gd:RichTextLabel.is_finished
 /*
 Returns the line number of the character position provided. Line and character numbers are both zero-indexed.
 
-Note: If [Threaded] is enabled, this method returns a value for the loaded part of the document. Use [IsFinished] or [OnFinished] to determine whether document is fully loaded.
+Note: If [Threaded] is enabled, this method returns a value for the loaded part of the document. Use [IsFinished] or [OnFinished] to determine whether the document is fully loaded.
 
 [IsFinished]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.IsFinished
 [OnFinished]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.OnFinished
@@ -948,7 +966,7 @@ func (self Instance) GetCharacterLine(character int) int { //gd:RichTextLabel.ge
 /*
 Returns the paragraph number of the character position provided. Paragraph and character numbers are both zero-indexed.
 
-Note: If [Threaded] is enabled, this method returns a value for the loaded part of the document. Use [IsFinished] or [OnFinished] to determine whether document is fully loaded.
+Note: If [Threaded] is enabled, this method returns a value for the loaded part of the document. Use [IsFinished] or [OnFinished] to determine whether the document is fully loaded.
 
 [IsFinished]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.IsFinished
 [OnFinished]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.OnFinished
@@ -968,7 +986,7 @@ func (self Instance) GetTotalCharacterCount() int { //gd:RichTextLabel.get_total
 /*
 Returns the total number of lines in the text. Wrapped text is counted as multiple lines.
 
-Note: If [Threaded] is enabled, this method returns a value for the loaded part of the document. Use [IsFinished] or [OnFinished] to determine whether document is fully loaded.
+Note: If [Threaded] is enabled, this method returns a value for the loaded part of the document. Use [IsFinished] or [OnFinished] to determine whether the document is fully loaded.
 
 [IsFinished]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.IsFinished
 [OnFinished]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.OnFinished
@@ -983,7 +1001,7 @@ Returns the indexes of the first and last visible characters for the given 'line
 
 Note: If [VisibleCharactersBehavior] is set to [Textserver.VcCharsBeforeShaping] only visible wrapped lines are counted.
 
-Note: If [Threaded] is enabled, this method returns a value for the loaded part of the document. Use [IsFinished] or [OnFinished] to determine whether document is fully loaded.
+Note: If [Threaded] is enabled, this method returns a value for the loaded part of the document. Use [IsFinished] or [OnFinished] to determine whether the document is fully loaded.
 
 [IsFinished]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.IsFinished
 [OnFinished]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.OnFinished
@@ -1000,7 +1018,7 @@ Returns the number of visible lines.
 
 Note: This method returns a correct value only after the label has been drawn.
 
-Note: If [Threaded] is enabled, this method returns a value for the loaded part of the document. Use [IsFinished] or [OnFinished] to determine whether document is fully loaded.
+Note: If [Threaded] is enabled, this method returns a value for the loaded part of the document. Use [IsFinished] or [OnFinished] to determine whether the document is fully loaded.
 
 [IsFinished]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.IsFinished
 [OnFinished]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.OnFinished
@@ -1022,7 +1040,7 @@ Returns the number of visible paragraphs. A paragraph is considered visible if a
 
 Note: This method returns a correct value only after the label has been drawn.
 
-Note: If [Threaded] is enabled, this method returns a value for the loaded part of the document. Use [IsFinished] or [OnFinished] to determine whether document is fully loaded.
+Note: If [Threaded] is enabled, this method returns a value for the loaded part of the document. Use [IsFinished] or [OnFinished] to determine whether the document is fully loaded.
 
 [IsFinished]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.IsFinished
 [OnFinished]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.OnFinished
@@ -1037,7 +1055,7 @@ Returns the height of the content.
 
 Note: This method always returns the full content size, and is not affected by [VisibleRatio] and [VisibleCharacters]. To get the visible content size, use [GetVisibleContentRect].
 
-Note: If [Threaded] is enabled, this method returns a value for the loaded part of the document. Use [IsFinished] or [OnFinished] to determine whether document is fully loaded.
+Note: If [Threaded] is enabled, this method returns a value for the loaded part of the document. Use [IsFinished] or [OnFinished] to determine whether the document is fully loaded.
 
 [GetVisibleContentRect]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.GetVisibleContentRect
 [IsFinished]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.IsFinished
@@ -1055,7 +1073,7 @@ Returns the width of the content.
 
 Note: This method always returns the full content size, and is not affected by [VisibleRatio] and [VisibleCharacters]. To get the visible content size, use [GetVisibleContentRect].
 
-Note: If [Threaded] is enabled, this method returns a value for the loaded part of the document. Use [IsFinished] or [OnFinished] to determine whether document is fully loaded.
+Note: If [Threaded] is enabled, this method returns a value for the loaded part of the document. Use [IsFinished] or [OnFinished] to determine whether the document is fully loaded.
 
 [GetVisibleContentRect]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.GetVisibleContentRect
 [IsFinished]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.IsFinished
@@ -1125,7 +1143,7 @@ func (self Instance) GetVisibleContentRect() Rect2i.PositionSize { //gd:RichText
 /*
 Returns the vertical offset of the line found at the provided index.
 
-Note: If [Threaded] is enabled, this method returns a value for the loaded part of the document. Use [IsFinished] or [OnFinished] to determine whether document is fully loaded.
+Note: If [Threaded] is enabled, this method returns a value for the loaded part of the document. Use [IsFinished] or [OnFinished] to determine whether the document is fully loaded.
 
 [IsFinished]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.IsFinished
 [OnFinished]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.OnFinished
@@ -1138,7 +1156,7 @@ func (self Instance) GetLineOffset(line int) Float.X { //gd:RichTextLabel.get_li
 /*
 Returns the vertical offset of the paragraph found at the provided index.
 
-Note: If [Threaded] is enabled, this method returns a value for the loaded part of the document. Use [IsFinished] or [OnFinished] to determine whether document is fully loaded.
+Note: If [Threaded] is enabled, this method returns a value for the loaded part of the document. Use [IsFinished] or [OnFinished] to determine whether the document is fully loaded.
 
 [IsFinished]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.IsFinished
 [OnFinished]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.OnFinished
@@ -1297,6 +1315,19 @@ func New() Instance {
 }
 
 /*
+The set of locations BBCode is allowed to load resource files from.
+*/
+func (self Instance) ResourceAccessFlags() ResourceAccessFlag { //gd:RichTextLabel.resource_access_flags
+	return ResourceAccessFlag(class(self).GetResourceAccessFlags())
+}
+
+// SetResourceAccessFlags sets the property returned by [GetResourceAccessFlags]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetResourceAccessFlags(value ResourceAccessFlag) Instance { //gd:RichTextLabel.resource_access_flags
+	class(self).SetResourceAccessFlags(value)
+	return self
+}
+
+/*
 If true, the label uses BBCode formatting.
 
 Note: This only affects the contents of [Text], not the tag stack.
@@ -1316,7 +1347,7 @@ func (self Instance) SetBbcodeEnabled(value bool) Instance { //gd:RichTextLabel.
 /*
 The label's text in BBCode format. Is not representative of manual modifications to the internal tag stack. Erases changes made by other methods when edited.
 
-Note: If [BbcodeEnabled] is true, it is unadvised to use the += operator with [Text] (e.g. text += "some string") as it replaces the whole text and can cause slowdowns. It will also erase all BBCode that was added to stack using push_* methods. Use [AppendText] for adding text instead, unless you absolutely need to close a tag that was opened in an earlier method call.
+Note: If [BbcodeEnabled] is true, it is recommended not to use the += operator with [Text] (e.g., text += "some string") as it replaces the whole text and can cause slowdowns. It will also erase all BBCode that was added to the stack using the push_* methods. Use [AppendText] for adding text instead, unless you absolutely need to close a tag that was opened in an earlier method call.
 
 [AppendText]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.AppendText
 [BbcodeEnabled]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.BbcodeEnabled
@@ -1579,9 +1610,9 @@ func (self Instance) SetThreaded(value bool) Instance { //gd:RichTextLabel.threa
 }
 
 /*
-The delay after which the loading progress bar is displayed, in milliseconds. Set to -1 to disable progress bar entirely.
+The delay after which the loading progress bar is displayed, in milliseconds. Set to -1 to disable the progress bar entirely.
 
-Note: Progress bar is displayed only if [Threaded] is enabled.
+Note: The progress bar is displayed only if [Threaded] is enabled.
 
 [Threaded]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.Threaded
 */
@@ -1635,6 +1666,60 @@ func (self Instance) SetDragAndDropSelectionEnabled(value bool) Instance { //gd:
 }
 
 /*
+If true, the text size will automatically shrink or grow to fit within the node's bounding rectangle. It will pick the largest font size between [MinimumFontSize] and [MaximumFontSize] that doesn't cause the text to be truncated.
+
+Font sizes that are overridden with the [font_size] tag are scaled relative to the theme font size. For example, if the theme font size is 16 and [font_size=24] is used with an automatic font size determined to be 32, text in the overridden block will be in size 48.
+
+[MaximumFontSize]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.MaximumFontSize
+[MinimumFontSize]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.MinimumFontSize
+*/
+func (self Instance) ResizeFontToFit() bool { //gd:RichTextLabel.resize_font_to_fit
+	return bool(class(self).IsResizeFontToFitEnabled())
+}
+
+// SetResizeFontToFit sets the property returned by [IsResizeFontToFitEnabled]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetResizeFontToFit(value bool) Instance { //gd:RichTextLabel.resize_font_to_fit
+	class(self).SetResizeFontToFit(value)
+	return self
+}
+
+/*
+The minimum font size used when [ResizeFontToFit] is enabled. Also determines the minimum vertical size of this [RichTextLabel], potentially used by a parent [Container]. If [MinimumFontSize] is greater than [MaximumFontSize], the minimum font size takes precedence.
+
+[Container]: https://pkg.go.dev/graphics.gd/classdb/Container
+[MaximumFontSize]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.MaximumFontSize
+[MinimumFontSize]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.MinimumFontSize
+[ResizeFontToFit]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.ResizeFontToFit
+[RichTextLabel]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel
+*/
+func (self Instance) MinimumFontSize() int { //gd:RichTextLabel.minimum_font_size
+	return int(int(class(self).GetMinimumFontSize()))
+}
+
+// SetMinimumFontSize sets the property returned by [GetMinimumFontSize]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetMinimumFontSize(value int) Instance { //gd:RichTextLabel.minimum_font_size
+	class(self).SetMinimumFontSize(int64(value))
+	return self
+}
+
+/*
+The maximum font size used when [ResizeFontToFit] is enabled. If [MinimumFontSize] is greater than [MaximumFontSize], the minimum font size takes precedence.
+
+[MaximumFontSize]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.MaximumFontSize
+[MinimumFontSize]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.MinimumFontSize
+[ResizeFontToFit]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel#Instance.ResizeFontToFit
+*/
+func (self Instance) MaximumFontSize() int { //gd:RichTextLabel.maximum_font_size
+	return int(int(class(self).GetMaximumFontSize()))
+}
+
+// SetMaximumFontSize sets the property returned by [GetMaximumFontSize]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetMaximumFontSize(value int) Instance { //gd:RichTextLabel.maximum_font_size
+	class(self).SetMaximumFontSize(int64(value))
+	return self
+}
+
+/*
 The number of characters to display. If set to -1, all characters are displayed. This can be useful when animating the text appearing in a dialog box.
 
 Note: Setting this property updates [VisibleRatio] accordingly.
@@ -1670,7 +1755,7 @@ func (self Instance) SetVisibleCharactersBehavior(value TextServer.VisibleCharac
 }
 
 /*
-The fraction of characters to display, relative to the total number of characters (see [GetTotalCharacterCount]). If set to 1.0, all characters are displayed. If set to 0.5, only half of the characters will be displayed. This can be useful when animating the text appearing in a dialog box.
+The fraction of characters to display, relative to the total number of characters (see [GetTotalCharacterCount]). If set to 1.0, all characters are displayed. If set to 0.5, only half of the characters are displayed. This can be useful when animating the text appearing in a dialog box.
 
 Note: Setting this property updates [VisibleCharacters] accordingly.
 
@@ -2304,6 +2389,49 @@ func (self class) IsFitContentEnabled() bool { //gd:RichTextLabel.is_fit_content
 	var ret = r_ret
 	return ret
 }
+func (self class) SetResizeFontToFit(enabled bool) { //gd:RichTextLabel.set_resize_font_to_fit
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_resize_font_to_fit, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) IsResizeFontToFitEnabled() bool { //gd:RichTextLabel.is_resize_font_to_fit_enabled
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_resize_font_to_fit_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) SetMinimumFontSize(size int64) { //gd:RichTextLabel.set_minimum_font_size
+	r_args := struct{ size int64 }{size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_minimum_font_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) GetMinimumFontSize() int64 { //gd:RichTextLabel.get_minimum_font_size
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_minimum_font_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) SetMaximumFontSize(size int64) { //gd:RichTextLabel.set_maximum_font_size
+	r_args := struct{ size int64 }{size}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_maximum_font_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) GetMaximumFontSize() int64 { //gd:RichTextLabel.get_maximum_font_size
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_maximum_font_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) GetRenderedFontSize() int64 { //gd:RichTextLabel.get_rendered_font_size
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_rendered_font_size, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
 func (self class) SetSelectionEnabled(enabled bool) { //gd:RichTextLabel.set_selection_enabled
 	r_args := struct{ enabled bool }{enabled}
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_selection_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
@@ -2660,6 +2788,18 @@ func (self class) MenuOption(option int64) { //gd:RichTextLabel.menu_option
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.menu_option, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
+func (self class) GetResourceAccessFlags() ResourceAccessFlag { //gd:RichTextLabel.get_resource_access_flags
+	r_args := struct{}{}
+	var r_ret = gdcast.To[ResourceAccessFlag](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_resource_access_flags, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) SetResourceAccessFlags(flags ResourceAccessFlag) { //gd:RichTextLabel.set_resource_access_flags
+	r_args := struct{ flags ResourceAccessFlag }{flags}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_resource_access_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
 
 /*
 Triggered when the user clicks on content between meta (URL) tags. If the meta is defined in BBCode, e.g. [url={"key": "value"}]Text[/url], then the parameter for this signal will always be a string type. If a particular type or an object is desired, the [PushMeta] method must be used to manually insert the data into the tag stack. Alternatively, you can convert the string input to the desired type based on its contents (such as calling [JSON.Parse] on it).
@@ -2770,7 +2910,7 @@ const (
 	ListNumbers ListType = 0
 	// Each list item has a letter marker.
 	ListLetters ListType = 1
-	// Each list item has a roman number marker.
+	// Each list item has a Roman numeral marker.
 	ListRoman ListType = 2
 	// Each list item has a filled circle marker.
 	ListDots ListType = 3
@@ -2792,15 +2932,15 @@ const (
 type MetaUnderline int64 //gd:RichTextLabel.MetaUnderline
 
 const (
-	// Meta tag does not display an underline, even if [MetaUnderlined] is true.
+	// The meta tag does not display an underline, even if [MetaUnderlined] is true.
 	//
 	// [MetaUnderlined]: https://pkg.go.dev/graphics.gd/classdb/#Instance.MetaUnderlined
 	MetaUnderlineNever MetaUnderline = 0
-	// If [MetaUnderlined] is true, meta tag always display an underline.
+	// If [MetaUnderlined] is true, the meta tag always displays an underline.
 	//
 	// [MetaUnderlined]: https://pkg.go.dev/graphics.gd/classdb/#Instance.MetaUnderlined
 	MetaUnderlineAlways MetaUnderline = 1
-	// If [MetaUnderlined] is true, meta tag display an underline when the mouse cursor is over it.
+	// If [MetaUnderlined] is true, the meta tag displays an underline when hovered by the mouse cursor.
 	//
 	// [MetaUnderlined]: https://pkg.go.dev/graphics.gd/classdb/#Instance.MetaUnderlined
 	MetaUnderlineOnHover MetaUnderline = 2
@@ -2843,13 +2983,32 @@ const (
 	UpdateWidthUnit ImageUpdateMask = 128
 )
 
+type ResourceAccessFlag int64 //gd:RichTextLabel.ResourceAccessFlag
+
+const (
+	// Allows accessing files under the [Resource] path (res://).
+	//
+	// [Resource]: https://pkg.go.dev/graphics.gd/classdb/Resource
+	ResourceAccessResources ResourceAccessFlag = 1
+	// Allows accessing files under the user data path (user://).
+	ResourceAccessUserdata ResourceAccessFlag = 2
+	// Allows accessing files on the whole local file system.
+	ResourceAccessFilesystem ResourceAccessFlag = 4
+	// Allows accessing named pipes (pipe://).
+	ResourceAccessPipe ResourceAccessFlag = 8
+	// Allows accessing files on network shares.
+	ResourceAccessNetwork ResourceAccessFlag = 16
+)
+
 type ImageUnit int64 //gd:RichTextLabel.ImageUnit
 
 const (
-	// Images drawn with this unit will be in pixels.
+	// Image size is given in pixels.
 	ImageUnitPixel ImageUnit = 0
-	// Images drawn with this unit will be in percentages of the control width.
+	// Image size is given as a percentage of the [RichTextLabel]'s width.
+	//
+	// [RichTextLabel]: https://pkg.go.dev/graphics.gd/classdb/RichTextLabel
 	ImageUnitPercent ImageUnit = 1
-	// Images drawn with this unit will be in percentages of the surrounding font size.
+	// Image size is given as a multiplier of the surrounding font size.
 	ImageUnitEm ImageUnit = 2
 )

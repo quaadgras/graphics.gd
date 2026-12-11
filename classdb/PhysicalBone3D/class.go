@@ -120,6 +120,7 @@ var methods struct {
 	apply_impulse              gdunsafe.Method `hash:"2754756483"`
 	set_joint_type             gdunsafe.Method `hash:"2289552604"`
 	get_joint_type             gdunsafe.Method `hash:"931347320"`
+	get_joint_rid              gdunsafe.Method `hash:"2944877500"`
 	set_joint_offset           gdunsafe.Method `hash:"2952846383"`
 	get_joint_offset           gdunsafe.Method `hash:"3229777777"`
 	set_joint_rotation         gdunsafe.Method `hash:"3460891852"`
@@ -245,6 +246,16 @@ An impulse is time-independent! Applying an impulse every frame would result in 
 */
 func (self MoreArgs) ApplyImpulse(impulse Vector3.XYZ, position Vector3.XYZ) { //gd:PhysicalBone3D.apply_impulse
 	Advanced(self).ApplyImpulse(Vector3.XYZ(impulse), Vector3.XYZ(position))
+}
+
+/*
+Returns the joint's internal [Resource.ID] from the [PhysicsServer3D].
+
+[PhysicsServer3D]: https://pkg.go.dev/graphics.gd/classdb/PhysicsServer3D
+[Resource.ID]: https://pkg.go.dev/graphics.gd/variant/Resource#ID
+*/
+func (self Instance) GetJointRid() RID.Joint3D { //gd:PhysicalBone3D.get_joint_rid
+	return RID.Joint3D(RID.Joint3D(Advanced(self).GetJointRid()))
 }
 
 /*
@@ -584,6 +595,13 @@ func (self class) SetJointType(joint_type JointType) { //gd:PhysicalBone3D.set_j
 func (self class) GetJointType() JointType { //gd:PhysicalBone3D.get_joint_type
 	r_args := struct{}{}
 	var r_ret = gdcast.To[JointType](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_joint_type, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) GetJointRid() RID.Any { //gd:PhysicalBone3D.get_joint_rid
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.get_joint_rid, gdunsafe.Shape(gdunsafe.ShapeRID), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

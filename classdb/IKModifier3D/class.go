@@ -210,6 +210,8 @@ If true, the solver retrieves the bone axis from the bone pose every frame.
 
 If false, the solver retrieves the bone axis from the bone rest and caches it, which increases performance slightly, but position changes in the bone pose made before processing this [IKModifier3D] are ignored.
 
+Note: The rendered gizmo's forward vector (a line between parent and child joints) will only respect the bone pose when this modifier is active.
+
 [IKModifier3D]: https://pkg.go.dev/graphics.gd/classdb/IKModifier3D
 */
 func (self Instance) MutableBoneAxes() bool { //gd:IKModifier3D.mutable_bone_axes

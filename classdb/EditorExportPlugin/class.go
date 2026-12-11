@@ -123,6 +123,7 @@ var methods struct {
 	add_apple_embedded_platform_linker_flags       gdunsafe.Method `hash:"83702148"`
 	add_apple_embedded_platform_bundle_file        gdunsafe.Method `hash:"83702148"`
 	add_apple_embedded_platform_cpp_code           gdunsafe.Method `hash:"83702148"`
+	add_apple_embedded_platform_spm_package        gdunsafe.Method `hash:"3533781844"`
 	add_ios_project_static_lib                     gdunsafe.Method `hash:"83702148"`
 	add_ios_framework                              gdunsafe.Method `hash:"83702148"`
 	add_ios_embedded_framework                     gdunsafe.Method `hash:"83702148"`
@@ -1109,6 +1110,15 @@ func (self Instance) AddAppleEmbeddedPlatformCppCode(code string) { //gd:EditorE
 }
 
 /*
+Adds a Swift Package Manager package to the Apple embedded platform's Xcode project. The 'url' is the URL of the package, 'version' is the version requirement (e.g. "1.0.0"), and 'products' is an array of product names to include from the package.
+
+Note: Only supported on iOS and visionOS.
+*/
+func (self Instance) AddAppleEmbeddedPlatformSpmPackage(url string, version string, products []string) { //gd:EditorExportPlugin.add_apple_embedded_platform_spm_package
+	Advanced(self).AddAppleEmbeddedPlatformSpmPackage(String.From(url), String.From(version), Packed.MakeStrings(products...))
+}
+
+/*
 Adds file or directory matching 'path' to PlugIns directory of macOS app bundle.
 
 Note: This is useful only for macOS exports.
@@ -1586,6 +1596,18 @@ func (self class) AddAppleEmbeddedPlatformCppCode(code String.Readable) { //gd:E
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_apple_embedded_platform_cpp_code, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(code)
+}
+func (self class) AddAppleEmbeddedPlatformSpmPackage(url String.Readable, version String.Readable, products Packed.Strings) { //gd:EditorExportPlugin.add_apple_embedded_platform_spm_package
+	r_args := struct {
+		url      gdunsafe.String
+		version  gdunsafe.String
+		products gdunsafe.PackedArray[gdunsafe.String]
+	}{pointers.Get(gd.InternalString(url)), pointers.Get(gd.InternalString(version)), pointers.Get(gd.InternalPackedStrings(products))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_apple_embedded_platform_spm_package, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapePackedArray<<12)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(url)
+	runtime.KeepAlive(version)
+	runtime.KeepAlive(products)
 }
 func (self class) AddMacosPluginFile(path String.Readable) { //gd:EditorExportPlugin.add_macos_plugin_file
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}

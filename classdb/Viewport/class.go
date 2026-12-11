@@ -1282,7 +1282,9 @@ func (self Instance) SetAudioListenerEnable3d(value bool) Instance { //gd:Viewpo
 /*
 If true, the objects rendered by viewport become subjects of mouse picking process.
 
-Note: The number of simultaneously pickable objects is limited to 64 and they are selected in a non-deterministic order, which can be different in each picking process.
+Note: The number of [CanvasItem]s pickable by a single input is limited to 64 and they are selected in a non-deterministic order. The number of pickable 3D objects is not limited.
+
+[CanvasItem]: https://pkg.go.dev/graphics.gd/classdb/CanvasItem
 */
 func (self Instance) PhysicsObjectPicking() bool { //gd:Viewport.physics_object_picking
 	return bool(class(self).GetPhysicsObjectPicking())
@@ -1295,12 +1297,13 @@ func (self Instance) SetPhysicsObjectPicking(value bool) Instance { //gd:Viewpor
 }
 
 /*
-If true, objects receive mouse picking events sorted primarily by their [CanvasItem.ZIndex] and secondarily by their position in the scene tree. If false, the order is undetermined.
+If true, objects receive mouse picking events sorted primarily by their [CanvasItem.ZIndex] and secondarily by their position in the scene tree. If false, the order is non-deterministic.
 
 Note: This setting is disabled by default because of its potential expensive computational cost.
 
-Note: Sorting happens after selecting the pickable objects. Because of the limitation of 64 simultaneously pickable objects, it is not guaranteed that the object with the highest [CanvasItem.ZIndex] receives the picking event.
+Note: Sorting happens after selecting the pickable objects. If surpassing the maximum of 64 [CanvasItem]s pickable by a single input, it is not guaranteed that the object with the highest [CanvasItem.ZIndex] receives the picking event.
 
+[CanvasItem]: https://pkg.go.dev/graphics.gd/classdb/CanvasItem
 [CanvasItem.ZIndex]: https://pkg.go.dev/graphics.gd/classdb/CanvasItem#Instance.ZIndex
 */
 func (self Instance) PhysicsObjectPickingSort() bool { //gd:Viewport.physics_object_picking_sort
@@ -1318,8 +1321,9 @@ If true, the input_event signal will only be sent to one physics object in the m
 
 If false, an input_event signal will be sent to all physics objects in the mouse picking process.
 
-This applies to 2D CanvasItem object picking only.
+This applies to [CanvasItem] picking only.
 
+[CanvasItem]: https://pkg.go.dev/graphics.gd/classdb/CanvasItem
 [PhysicsObjectPickingSort]: https://pkg.go.dev/graphics.gd/classdb/Viewport#Instance.PhysicsObjectPickingSort
 */
 func (self Instance) PhysicsObjectPickingFirstOnly() bool { //gd:Viewport.physics_object_picking_first_only
@@ -1417,7 +1421,7 @@ func (self Instance) SetSdfScale(value SDFScale) Instance { //gd:Viewport.sdf_sc
 }
 
 /*
-The shadow atlas' resolution (used for omni and spot lights). The value is rounded up to the nearest power of 2.
+The shadow atlas's resolution (used for omni and spot lights). The final value is rounded up to the nearest power of 2.
 
 Note: If this is set to 0, no positional shadows will be visible at all. This can improve performance significantly on low-end systems by reducing both the CPU and GPU load (as fewer draw calls are needed to draw the scene without shadows).
 */

@@ -306,7 +306,7 @@ func (self Instance) SetAddUv2(value bool) Instance { //gd:PrimitiveMesh.add_uv2
 /*
 If [AddUv2] is set, specifies the padding in pixels applied along seams of the mesh. Lower padding values allow making better use of the lightmap texture (resulting in higher texel density), but may introduce visible lightmap bleeding along edges.
 
-If the size of the lightmap texture can't be determined when generating the mesh, UV2 is calculated assuming a texture size of 1024x1024.
+If the size of the lightmap texture can't be determined when generating the mesh, UV2 is calculated assuming a texture size of 1024×1024.
 
 [AddUv2]: https://pkg.go.dev/graphics.gd/classdb/PrimitiveMesh#Instance.AddUv2
 */

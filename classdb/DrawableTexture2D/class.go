@@ -361,7 +361,7 @@ const (
 	DrawableFormatRgba8 DrawableFormat = 0
 	// OpenGL texture format RGBA with four components, each with a bitdepth of 8.
 	//
-	// When drawn to, an sRGB to linear color space conversion is performed.
+	// When drawn to, a linear to sRGB color encoding conversion is performed.
 	DrawableFormatRgba8Srgb DrawableFormat = 1
 	// OpenGL texture format GL_RGBA16F where there are four components, each a 16-bit "half-precision" floating-point value.
 	DrawableFormatRgbah DrawableFormat = 2

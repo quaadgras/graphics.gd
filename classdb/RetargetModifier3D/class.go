@@ -110,18 +110,20 @@ type Instance [1]gdclass.RetargetModifier3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_profile          gdunsafe.Method `hash:"3870374136"`
-	get_profile          gdunsafe.Method `hash:"4291782652"`
-	set_use_global_pose  gdunsafe.Method `hash:"2586408642"`
-	is_using_global_pose gdunsafe.Method `hash:"36873697"`
-	set_enable_flags     gdunsafe.Method `hash:"2687954213"`
-	get_enable_flags     gdunsafe.Method `hash:"358995420"`
-	set_position_enabled gdunsafe.Method `hash:"2586408642"`
-	is_position_enabled  gdunsafe.Method `hash:"36873697"`
-	set_rotation_enabled gdunsafe.Method `hash:"2586408642"`
-	is_rotation_enabled  gdunsafe.Method `hash:"36873697"`
-	set_scale_enabled    gdunsafe.Method `hash:"2586408642"`
-	is_scale_enabled     gdunsafe.Method `hash:"36873697"`
+	set_profile                gdunsafe.Method `hash:"3870374136"`
+	get_profile                gdunsafe.Method `hash:"4291782652"`
+	set_copy_bone_skin_scale   gdunsafe.Method `hash:"2586408642"`
+	is_copying_bone_skin_scale gdunsafe.Method `hash:"36873697"`
+	set_use_global_pose        gdunsafe.Method `hash:"2586408642"`
+	is_using_global_pose       gdunsafe.Method `hash:"36873697"`
+	set_enable_flags           gdunsafe.Method `hash:"2687954213"`
+	get_enable_flags           gdunsafe.Method `hash:"358995420"`
+	set_position_enabled       gdunsafe.Method `hash:"2586408642"`
+	is_position_enabled        gdunsafe.Method `hash:"36873697"`
+	set_rotation_enabled       gdunsafe.Method `hash:"2586408642"`
+	is_rotation_enabled        gdunsafe.Method `hash:"36873697"`
+	set_scale_enabled          gdunsafe.Method `hash:"2586408642"`
+	is_scale_enabled           gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -265,6 +267,26 @@ func (self Instance) SetProfile(value SkeletonProfile.Instance) Instance { //gd:
 }
 
 /*
+If true, copies [Skeleton3D.GetBoneSkinScale] of the source skeleton's bones to the child skeletons' mapped bones.
+
+If false, the skin scale of the child skeletons' mapped bones are reset to Vector3(1, 1, 1) once and will not be overwritten after that.
+
+Note: If you want to use [Skeleton3D.SetBoneSkinScale] on a child skeleton's mapped bone, set this to false. Even if you are not using [Skeleton3D.SetBoneSkinScale] with parent skeleton, Vector3(1, 1, 1) will always be set for the child skeletons' mapped bones.
+
+[Skeleton3D.GetBoneSkinScale]: https://pkg.go.dev/graphics.gd/classdb/Skeleton3D#Instance.GetBoneSkinScale
+[Skeleton3D.SetBoneSkinScale]: https://pkg.go.dev/graphics.gd/classdb/Skeleton3D#Instance.SetBoneSkinScale
+*/
+func (self Instance) CopyBoneSkinScale() bool { //gd:RetargetModifier3D.copy_bone_skin_scale
+	return bool(class(self).IsCopyingBoneSkinScale())
+}
+
+// SetCopyBoneSkinScale sets the property returned by [IsCopyingBoneSkinScale]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetCopyBoneSkinScale(value bool) Instance { //gd:RetargetModifier3D.copy_bone_skin_scale
+	class(self).SetCopyBoneSkinScale(value)
+	return self
+}
+
+/*
 If false, in case the target skeleton has fewer bones than the source skeleton, the source bone parent's transform will be ignored.
 
 Instead, it is possible to retarget between models with different body shapes, and position, rotation, and scale can be retargeted separately.
@@ -311,6 +333,18 @@ func (self class) GetProfile() [1]gdclass.SkeletonProfile { //gd:RetargetModifie
 	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_profile, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.SkeletonProfile{gdclass.NewSkeletonProfile(gd.PointerWithOwnershipTransferredToGo(r_ret))}
+	return ret
+}
+func (self class) SetCopyBoneSkinScale(enabled bool) { //gd:RetargetModifier3D.set_copy_bone_skin_scale
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_copy_bone_skin_scale, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) IsCopyingBoneSkinScale() bool { //gd:RetargetModifier3D.is_copying_bone_skin_scale
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_copying_bone_skin_scale, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
 	return ret
 }
 func (self class) SetUseGlobalPose(use_global_pose bool) { //gd:RetargetModifier3D.set_use_global_pose

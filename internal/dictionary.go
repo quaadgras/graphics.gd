@@ -57,6 +57,17 @@ func DictionaryFromMap[V any](val V) DictionaryType.Any {
 	return converted.(DictionaryType.Any)
 }
 
+// DictionaryMapFromMap returns the Go map (or struct) as a dictionary of the
+// engine's with the given key and value types.
+func DictionaryMapFromMap[T DictionaryType.Map[K, V], K comparable, V any](val any) T {
+	var typed = DictionaryType.Through(NewDictionaryProxy[K, V]())
+	untyped := DictionaryFromMap(val)
+	for key, value := range untyped.Iter() {
+		typed.SetIndex(VariantAs[K](NewVariant(key)), VariantAs[V](NewVariant(value)))
+	}
+	return T(typed)
+}
+
 func NewDictionaryProxy[K comparable, V any]() (DictionaryProxy[K, V], complex128) {
 	return WrapDictionary[K, V](NewDictionary())
 }

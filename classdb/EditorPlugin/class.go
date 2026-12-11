@@ -154,16 +154,10 @@ var methods struct {
 	remove_translation_parser_plugin          gdunsafe.Method `hash:"3116463128"`
 	add_import_plugin                         gdunsafe.Method `hash:"3113975762"`
 	remove_import_plugin                      gdunsafe.Method `hash:"2312482773"`
-	add_scene_format_importer_plugin          gdunsafe.Method `hash:"2764104752"`
-	remove_scene_format_importer_plugin       gdunsafe.Method `hash:"2637776123"`
-	add_scene_post_import_plugin              gdunsafe.Method `hash:"3492436322"`
-	remove_scene_post_import_plugin           gdunsafe.Method `hash:"3045178206"`
 	add_export_plugin                         gdunsafe.Method `hash:"4095952207"`
 	remove_export_plugin                      gdunsafe.Method `hash:"4095952207"`
 	add_export_platform                       gdunsafe.Method `hash:"3431312373"`
 	remove_export_platform                    gdunsafe.Method `hash:"3431312373"`
-	add_node_3d_gizmo_plugin                  gdunsafe.Method `hash:"1541015022"`
-	remove_node_3d_gizmo_plugin               gdunsafe.Method `hash:"1541015022"`
 	add_inspector_plugin                      gdunsafe.Method `hash:"546395733"`
 	remove_inspector_plugin                   gdunsafe.Method `hash:"546395733"`
 	add_resource_conversion_plugin            gdunsafe.Method `hash:"2124849111"`
@@ -172,6 +166,12 @@ var methods struct {
 	set_force_draw_over_forwarding_enabled    gdunsafe.Method `hash:"3218959716"`
 	add_context_menu_plugin                   gdunsafe.Method `hash:"1904221872"`
 	remove_context_menu_plugin                gdunsafe.Method `hash:"2281511854"`
+	add_node_3d_gizmo_plugin                  gdunsafe.Method `hash:"1541015022"`
+	remove_node_3d_gizmo_plugin               gdunsafe.Method `hash:"1541015022"`
+	add_scene_format_importer_plugin          gdunsafe.Method `hash:"2764104752"`
+	remove_scene_format_importer_plugin       gdunsafe.Method `hash:"2637776123"`
+	add_scene_post_import_plugin              gdunsafe.Method `hash:"3492436322"`
+	remove_scene_post_import_plugin           gdunsafe.Method `hash:"3045178206"`
 	get_editor_interface                      gdunsafe.Method `hash:"4223731786"`
 	get_script_create_dialog                  gdunsafe.Method `hash:"3121871482"`
 	add_debugger_plugin                       gdunsafe.Method `hash:"3749880309"`
@@ -500,6 +500,10 @@ type Interface interface {
 	// Override this method in your plugin to provide the name of the plugin when displayed in the Godot editor.
 	//
 	// For main screen plugins, this appears at the top of the screen, to the right of the "2D", "3D", "Script", "Game", and "Asset Store" buttons.
+	//
+	// Note: Main screen plugins should instead use [EditorDock.Title] of a main screen dock.
+	//
+	// [EditorDock.Title]: https://pkg.go.dev/graphics.gd/classdb/EditorDock#Instance.Title
 	GetPluginName() string
 	// Override this method in your plugin to return a [Texture2D] in order to give it an icon.
 	//
@@ -545,56 +549,11 @@ type Interface interface {
 	//
 	// [Texture2D]: https://pkg.go.dev/graphics.gd/classdb/Texture2D
 	GetPluginIcon() Texture2D.Instance
-	// Returns true if this is a main screen editor plugin (it goes in the workspace selector together with 2D, 3D, Script, Game, and Asset Store).
+	// Return true if this is a main screen editor plugin (it goes in the workspace selector together with 2D, 3D, Script, Game, and Asset Store).
 	//
-	// When the plugin's workspace is selected, other main screen plugins will be hidden, but your plugin will not appear automatically. It needs to be added as a child of [EditorInterface.GetEditorMainScreen] and made visible inside [MakeVisible].
+	// You can add a main screen dock by using [EditorDock] with [Editordock.DockLayoutMainScreen] as available layout.
 	//
-	// Use [GetPluginName] and [GetPluginIcon] to customize the plugin button's appearance.
-	//
-	//
-	//
-	// var plugin_control
-	//
-	//
-	//
-	// func _enter_tree():
-	//
-	// 	plugin_control = preload("my_plugin_control.tscn").instantiate()
-	//
-	// 	EditorInterface.get_editor_main_screen().add_child(plugin_control)
-	//
-	// 	plugin_control.hide()
-	//
-	//
-	//
-	// func _has_main_screen():
-	//
-	// 	return true
-	//
-	//
-	//
-	// func _make_visible(visible):
-	//
-	// 	plugin_control.visible = visible
-	//
-	//
-	//
-	// func _get_plugin_name():
-	//
-	// 	return "My Super Cool Plugin 3000"
-	//
-	//
-	//
-	// func _get_plugin_icon():
-	//
-	// 	return EditorInterface.get_editor_theme().get_icon("Node", "EditorIcons")
-	//
-	//
-	//
-	// [EditorInterface.GetEditorMainScreen]: https://pkg.go.dev/graphics.gd/classdb/EditorInterface#GetEditorMainScreen
-	// [GetPluginIcon]: https://pkg.go.dev/graphics.gd/classdb/EditorPlugin#Interface
-	// [GetPluginName]: https://pkg.go.dev/graphics.gd/classdb/EditorPlugin#Interface
-	// [MakeVisible]: https://pkg.go.dev/graphics.gd/classdb/EditorPlugin#Interface
+	// [EditorDock]: https://pkg.go.dev/graphics.gd/classdb/EditorDock
 	HasMainScreen() bool
 	// This function will be called when the editor is requested to become visible. It is used for plugins that edit a specific object type.
 	//
@@ -1030,6 +989,10 @@ func (Instance) _forward_3d_force_draw_over_viewport(impl func(ptr gdclass.Recei
 Override this method in your plugin to provide the name of the plugin when displayed in the Godot editor.
 
 For main screen plugins, this appears at the top of the screen, to the right of the "2D", "3D", "Script", "Game", and "Asset Store" buttons.
+
+Note: Main screen plugins should instead use [EditorDock.Title] of a main screen dock.
+
+[EditorDock.Title]: https://pkg.go.dev/graphics.gd/classdb/EditorDock#Instance.Title
 */
 func (Instance) _get_plugin_name(impl func(ptr gdclass.Receiver) string) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
@@ -1071,51 +1034,11 @@ func (Instance) _get_plugin_icon(impl func(ptr gdclass.Receiver) Texture2D.Insta
 }
 
 /*
-Returns true if this is a main screen editor plugin (it goes in the workspace selector together with 2D, 3D, Script, Game, and Asset Store).
+Return true if this is a main screen editor plugin (it goes in the workspace selector together with 2D, 3D, Script, Game, and Asset Store).
 
-When the plugin's workspace is selected, other main screen plugins will be hidden, but your plugin will not appear automatically. It needs to be added as a child of [EditorInterface.GetEditorMainScreen] and made visible inside [MakeVisible].
+You can add a main screen dock by using [EditorDock] with [Editordock.DockLayoutMainScreen] as available layout.
 
-Use [GetPluginName] and [GetPluginIcon] to customize the plugin button's appearance.
-
-	package main
-
-	import (
-		"graphics.gd/classdb/Control"
-		"graphics.gd/classdb/EditorInterface"
-		"graphics.gd/classdb/EditorPlugin"
-		"graphics.gd/classdb/PackedScene"
-		"graphics.gd/classdb/Resource"
-		"graphics.gd/classdb/Texture2D"
-	)
-
-	type EditorPluginWithMainScreen struct {
-		EditorPlugin.Extension[EditorPluginWithMainScreen]
-
-		pluginControl Control.Instance
-	}
-
-	func (e *EditorPluginWithMainScreen) EnterTree() {
-		e.pluginControl = Resource.Load[PackedScene.Is[Control.Instance]]("my_plugin_control.tscn").Instantiate()
-		EditorInterface.GetEditorMainScreen().AsNode().AddChild(e.pluginControl.AsNode())
-		e.pluginControl.AsCanvasItem().Hide()
-	}
-
-	func (e *EditorPluginWithMainScreen) HasMainScreen() bool { return true }
-
-	func (e *EditorPluginWithMainScreen) MakeVisible(visible bool) {
-		e.pluginControl.AsCanvasItem().SetVisible(visible)
-	}
-
-	func (e *EditorPluginWithMainScreen) GetPluginName() string { return "My Super Cool Plugin 3000" }
-
-	func (e *EditorPluginWithMainScreen) GetPluginIcon() Texture2D.Instance {
-		return EditorInterface.GetEditorTheme().GetIcon("Node", "EditorIcons")
-	}
-
-[EditorInterface.GetEditorMainScreen]: https://pkg.go.dev/graphics.gd/classdb/EditorInterface#GetEditorMainScreen
-[GetPluginIcon]: https://pkg.go.dev/graphics.gd/classdb/EditorPlugin#Interface
-[GetPluginName]: https://pkg.go.dev/graphics.gd/classdb/EditorPlugin#Interface
-[MakeVisible]: https://pkg.go.dev/graphics.gd/classdb/EditorPlugin#Interface
+[EditorDock]: https://pkg.go.dev/graphics.gd/classdb/EditorDock
 */
 func (Instance) _has_main_screen(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
@@ -1684,69 +1607,6 @@ func (self Instance) RemoveImportPlugin(importer EditorImportPlugin.Instance) { 
 }
 
 /*
-Registers a new [EditorSceneFormatImporter]. Scene importers are used to import custom 3D asset formats as scenes.
-
-If 'first_priority' is true, the new import plugin is inserted first in the list and takes precedence over pre-existing plugins.
-
-[EditorSceneFormatImporter]: https://pkg.go.dev/graphics.gd/classdb/EditorSceneFormatImporter
-*/
-func (self Instance) AddSceneFormatImporterPlugin(scene_format_importer EditorSceneFormatImporter.Instance) { //gd:EditorPlugin.add_scene_format_importer_plugin
-	Advanced(self).AddSceneFormatImporterPlugin(scene_format_importer, false)
-}
-
-/*
-Registers a new [EditorSceneFormatImporter]. Scene importers are used to import custom 3D asset formats as scenes.
-
-If 'first_priority' is true, the new import plugin is inserted first in the list and takes precedence over pre-existing plugins.
-
-[EditorSceneFormatImporter]: https://pkg.go.dev/graphics.gd/classdb/EditorSceneFormatImporter
-*/
-func (self MoreArgs) AddSceneFormatImporterPlugin(scene_format_importer EditorSceneFormatImporter.Instance, first_priority bool) { //gd:EditorPlugin.add_scene_format_importer_plugin
-	Advanced(self).AddSceneFormatImporterPlugin(scene_format_importer, first_priority)
-}
-
-/*
-Removes a scene format importer registered by [AddSceneFormatImporterPlugin].
-
-[AddSceneFormatImporterPlugin]: https://pkg.go.dev/graphics.gd/classdb/EditorPlugin#Instance.AddSceneFormatImporterPlugin
-*/
-func (self Instance) RemoveSceneFormatImporterPlugin(scene_format_importer EditorSceneFormatImporter.Instance) { //gd:EditorPlugin.remove_scene_format_importer_plugin
-	Advanced(self).RemoveSceneFormatImporterPlugin(scene_format_importer)
-}
-
-/*
-Add an [EditorScenePostImportPlugin]. These plugins allow customizing the import process of 3D assets by adding new options to the import dialogs.
-
-If 'first_priority' is true, the new import plugin is inserted first in the list and takes precedence over pre-existing plugins.
-
-[EditorScenePostImportPlugin]: https://pkg.go.dev/graphics.gd/classdb/EditorScenePostImportPlugin
-*/
-func (self Instance) AddScenePostImportPlugin(scene_import_plugin EditorScenePostImportPlugin.Instance) { //gd:EditorPlugin.add_scene_post_import_plugin
-	Advanced(self).AddScenePostImportPlugin(scene_import_plugin, false)
-}
-
-/*
-Add an [EditorScenePostImportPlugin]. These plugins allow customizing the import process of 3D assets by adding new options to the import dialogs.
-
-If 'first_priority' is true, the new import plugin is inserted first in the list and takes precedence over pre-existing plugins.
-
-[EditorScenePostImportPlugin]: https://pkg.go.dev/graphics.gd/classdb/EditorScenePostImportPlugin
-*/
-func (self MoreArgs) AddScenePostImportPlugin(scene_import_plugin EditorScenePostImportPlugin.Instance, first_priority bool) { //gd:EditorPlugin.add_scene_post_import_plugin
-	Advanced(self).AddScenePostImportPlugin(scene_import_plugin, first_priority)
-}
-
-/*
-Remove the [EditorScenePostImportPlugin], added with [AddScenePostImportPlugin].
-
-[AddScenePostImportPlugin]: https://pkg.go.dev/graphics.gd/classdb/EditorPlugin#Instance.AddScenePostImportPlugin
-[EditorScenePostImportPlugin]: https://pkg.go.dev/graphics.gd/classdb/EditorScenePostImportPlugin
-*/
-func (self Instance) RemoveScenePostImportPlugin(scene_import_plugin EditorScenePostImportPlugin.Instance) { //gd:EditorPlugin.remove_scene_post_import_plugin
-	Advanced(self).RemoveScenePostImportPlugin(scene_import_plugin)
-}
-
-/*
 Registers a new [EditorExportPlugin]. Export plugins are used to perform tasks when the project is being exported.
 
 See [AddInspectorPlugin] for an example of how to register a plugin.
@@ -1783,28 +1643,6 @@ Removes an export platform registered by [AddExportPlatform].
 */
 func (self Instance) RemoveExportPlatform(platform EditorExportPlatform.Instance) { //gd:EditorPlugin.remove_export_platform
 	Advanced(self).RemoveExportPlatform(platform)
-}
-
-/*
-Registers a new [EditorNode3DGizmoPlugin]. Gizmo plugins are used to add custom gizmos to the 3D preview viewport for a [Node3D].
-
-See [AddInspectorPlugin] for an example of how to register a plugin.
-
-[AddInspectorPlugin]: https://pkg.go.dev/graphics.gd/classdb/EditorPlugin#Instance.AddInspectorPlugin
-[EditorNode3DGizmoPlugin]: https://pkg.go.dev/graphics.gd/classdb/EditorNode3DGizmoPlugin
-[Node3D]: https://pkg.go.dev/graphics.gd/classdb/Node3D
-*/
-func (self Instance) AddNode3dGizmoPlugin(plugin EditorNode3DGizmoPlugin.Instance) { //gd:EditorPlugin.add_node_3d_gizmo_plugin
-	Advanced(self).AddNode3dGizmoPlugin(plugin)
-}
-
-/*
-Removes a gizmo plugin registered by [AddNode3dGizmoPlugin].
-
-[AddNode3dGizmoPlugin]: https://pkg.go.dev/graphics.gd/classdb/EditorPlugin#Instance.AddNode3dGizmoPlugin
-*/
-func (self Instance) RemoveNode3dGizmoPlugin(plugin EditorNode3DGizmoPlugin.Instance) { //gd:EditorPlugin.remove_node_3d_gizmo_plugin
-	Advanced(self).RemoveNode3dGizmoPlugin(plugin)
 }
 
 /*
@@ -1915,6 +1753,91 @@ Removes the specified context menu plugin.
 */
 func (self Instance) RemoveContextMenuPlugin(plugin EditorContextMenuPlugin.Instance) { //gd:EditorPlugin.remove_context_menu_plugin
 	Advanced(self).RemoveContextMenuPlugin(plugin)
+}
+
+/*
+Registers a new [EditorNode3DGizmoPlugin]. Gizmo plugins are used to add custom gizmos to the 3D preview viewport for a [Node3D].
+
+See [AddInspectorPlugin] for an example of how to register a plugin.
+
+[AddInspectorPlugin]: https://pkg.go.dev/graphics.gd/classdb/EditorPlugin#Instance.AddInspectorPlugin
+[EditorNode3DGizmoPlugin]: https://pkg.go.dev/graphics.gd/classdb/EditorNode3DGizmoPlugin
+[Node3D]: https://pkg.go.dev/graphics.gd/classdb/Node3D
+*/
+func (self Instance) AddNode3dGizmoPlugin(plugin EditorNode3DGizmoPlugin.Instance) { //gd:EditorPlugin.add_node_3d_gizmo_plugin
+	Advanced(self).AddNode3dGizmoPlugin(plugin)
+}
+
+/*
+Removes a gizmo plugin registered by [AddNode3dGizmoPlugin].
+
+[AddNode3dGizmoPlugin]: https://pkg.go.dev/graphics.gd/classdb/EditorPlugin#Instance.AddNode3dGizmoPlugin
+*/
+func (self Instance) RemoveNode3dGizmoPlugin(plugin EditorNode3DGizmoPlugin.Instance) { //gd:EditorPlugin.remove_node_3d_gizmo_plugin
+	Advanced(self).RemoveNode3dGizmoPlugin(plugin)
+}
+
+/*
+Registers a new [EditorSceneFormatImporter]. Scene importers are used to import custom 3D asset formats as scenes.
+
+If 'first_priority' is true, the new import plugin is inserted first in the list and takes precedence over pre-existing plugins.
+
+[EditorSceneFormatImporter]: https://pkg.go.dev/graphics.gd/classdb/EditorSceneFormatImporter
+*/
+func (self Instance) AddSceneFormatImporterPlugin(scene_format_importer EditorSceneFormatImporter.Instance) { //gd:EditorPlugin.add_scene_format_importer_plugin
+	Advanced(self).AddSceneFormatImporterPlugin(scene_format_importer, false)
+}
+
+/*
+Registers a new [EditorSceneFormatImporter]. Scene importers are used to import custom 3D asset formats as scenes.
+
+If 'first_priority' is true, the new import plugin is inserted first in the list and takes precedence over pre-existing plugins.
+
+[EditorSceneFormatImporter]: https://pkg.go.dev/graphics.gd/classdb/EditorSceneFormatImporter
+*/
+func (self MoreArgs) AddSceneFormatImporterPlugin(scene_format_importer EditorSceneFormatImporter.Instance, first_priority bool) { //gd:EditorPlugin.add_scene_format_importer_plugin
+	Advanced(self).AddSceneFormatImporterPlugin(scene_format_importer, first_priority)
+}
+
+/*
+Removes a scene format importer registered by [AddSceneFormatImporterPlugin].
+
+[AddSceneFormatImporterPlugin]: https://pkg.go.dev/graphics.gd/classdb/EditorPlugin#Instance.AddSceneFormatImporterPlugin
+*/
+func (self Instance) RemoveSceneFormatImporterPlugin(scene_format_importer EditorSceneFormatImporter.Instance) { //gd:EditorPlugin.remove_scene_format_importer_plugin
+	Advanced(self).RemoveSceneFormatImporterPlugin(scene_format_importer)
+}
+
+/*
+Add an [EditorScenePostImportPlugin]. These plugins allow customizing the import process of 3D assets by adding new options to the import dialogs.
+
+If 'first_priority' is true, the new import plugin is inserted first in the list and takes precedence over pre-existing plugins.
+
+[EditorScenePostImportPlugin]: https://pkg.go.dev/graphics.gd/classdb/EditorScenePostImportPlugin
+*/
+func (self Instance) AddScenePostImportPlugin(scene_import_plugin EditorScenePostImportPlugin.Instance) { //gd:EditorPlugin.add_scene_post_import_plugin
+	Advanced(self).AddScenePostImportPlugin(scene_import_plugin, false)
+}
+
+/*
+Add an [EditorScenePostImportPlugin]. These plugins allow customizing the import process of 3D assets by adding new options to the import dialogs.
+
+If 'first_priority' is true, the new import plugin is inserted first in the list and takes precedence over pre-existing plugins.
+
+[EditorScenePostImportPlugin]: https://pkg.go.dev/graphics.gd/classdb/EditorScenePostImportPlugin
+*/
+func (self MoreArgs) AddScenePostImportPlugin(scene_import_plugin EditorScenePostImportPlugin.Instance, first_priority bool) { //gd:EditorPlugin.add_scene_post_import_plugin
+	Advanced(self).AddScenePostImportPlugin(scene_import_plugin, first_priority)
+}
+
+/*
+Remove the [EditorScenePostImportPlugin], added with [AddScenePostImportPlugin].
+
+[AddScenePostImportPlugin]: https://pkg.go.dev/graphics.gd/classdb/EditorPlugin#Instance.AddScenePostImportPlugin
+[EditorScenePostImportPlugin]: https://pkg.go.dev/graphics.gd/classdb/EditorScenePostImportPlugin
+*/
+func (self Instance) RemoveScenePostImportPlugin(scene_import_plugin EditorScenePostImportPlugin.Instance) { //gd:EditorPlugin.remove_scene_post_import_plugin
+	Advanced(self).RemoveScenePostImportPlugin(scene_import_plugin)
 }
 
 /*
@@ -2388,36 +2311,6 @@ func (self class) RemoveImportPlugin(importer [1]gdclass.EditorImportPlugin) { /
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(importer[0].Anchor())
 }
-func (self class) AddSceneFormatImporterPlugin(scene_format_importer [1]gdclass.EditorSceneFormatImporter, first_priority bool) { //gd:EditorPlugin.add_scene_format_importer_plugin
-	r_args := struct {
-		scene_format_importer gdunsafe.Object
-		first_priority        bool
-	}{gdreference.GetObject(gdclass.GetEditorSceneFormatImporter(scene_format_importer[0])[0]), first_priority}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_scene_format_importer_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
-	runtime.KeepAlive(self[0].Anchor())
-	runtime.KeepAlive(scene_format_importer[0].Anchor())
-}
-func (self class) RemoveSceneFormatImporterPlugin(scene_format_importer [1]gdclass.EditorSceneFormatImporter) { //gd:EditorPlugin.remove_scene_format_importer_plugin
-	r_args := struct{ scene_format_importer gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorSceneFormatImporter(scene_format_importer[0])[0])}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_scene_format_importer_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
-	runtime.KeepAlive(self[0].Anchor())
-	runtime.KeepAlive(scene_format_importer[0].Anchor())
-}
-func (self class) AddScenePostImportPlugin(scene_import_plugin [1]gdclass.EditorScenePostImportPlugin, first_priority bool) { //gd:EditorPlugin.add_scene_post_import_plugin
-	r_args := struct {
-		scene_import_plugin gdunsafe.Object
-		first_priority      bool
-	}{gdreference.GetObject(gdclass.GetEditorScenePostImportPlugin(scene_import_plugin[0])[0]), first_priority}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_scene_post_import_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
-	runtime.KeepAlive(self[0].Anchor())
-	runtime.KeepAlive(scene_import_plugin[0].Anchor())
-}
-func (self class) RemoveScenePostImportPlugin(scene_import_plugin [1]gdclass.EditorScenePostImportPlugin) { //gd:EditorPlugin.remove_scene_post_import_plugin
-	r_args := struct{ scene_import_plugin gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorScenePostImportPlugin(scene_import_plugin[0])[0])}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_scene_post_import_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
-	runtime.KeepAlive(self[0].Anchor())
-	runtime.KeepAlive(scene_import_plugin[0].Anchor())
-}
 func (self class) AddExportPlugin(plugin [1]gdclass.EditorExportPlugin) { //gd:EditorPlugin.add_export_plugin
 	r_args := struct{ plugin gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorExportPlugin(plugin[0])[0])}
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_export_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
@@ -2441,18 +2334,6 @@ func (self class) RemoveExportPlatform(platform [1]gdclass.EditorExportPlatform)
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_export_platform, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(platform[0].Anchor())
-}
-func (self class) AddNode3dGizmoPlugin(plugin [1]gdclass.EditorNode3DGizmoPlugin) { //gd:EditorPlugin.add_node_3d_gizmo_plugin
-	r_args := struct{ plugin gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorNode3DGizmoPlugin(plugin[0])[0])}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_node_3d_gizmo_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
-	runtime.KeepAlive(self[0].Anchor())
-	runtime.KeepAlive(plugin[0].Anchor())
-}
-func (self class) RemoveNode3dGizmoPlugin(plugin [1]gdclass.EditorNode3DGizmoPlugin) { //gd:EditorPlugin.remove_node_3d_gizmo_plugin
-	r_args := struct{ plugin gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorNode3DGizmoPlugin(plugin[0])[0])}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_node_3d_gizmo_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
-	runtime.KeepAlive(self[0].Anchor())
-	runtime.KeepAlive(plugin[0].Anchor())
 }
 func (self class) AddInspectorPlugin(plugin [1]gdclass.EditorInspectorPlugin) { //gd:EditorPlugin.add_inspector_plugin
 	r_args := struct{ plugin gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorInspectorPlugin(plugin[0])[0])}
@@ -2502,6 +2383,48 @@ func (self class) RemoveContextMenuPlugin(plugin [1]gdclass.EditorContextMenuPlu
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_context_menu_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(plugin[0].Anchor())
+}
+func (self class) AddNode3dGizmoPlugin(plugin [1]gdclass.EditorNode3DGizmoPlugin) { //gd:EditorPlugin.add_node_3d_gizmo_plugin
+	r_args := struct{ plugin gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorNode3DGizmoPlugin(plugin[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_node_3d_gizmo_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(plugin[0].Anchor())
+}
+func (self class) RemoveNode3dGizmoPlugin(plugin [1]gdclass.EditorNode3DGizmoPlugin) { //gd:EditorPlugin.remove_node_3d_gizmo_plugin
+	r_args := struct{ plugin gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorNode3DGizmoPlugin(plugin[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_node_3d_gizmo_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(plugin[0].Anchor())
+}
+func (self class) AddSceneFormatImporterPlugin(scene_format_importer [1]gdclass.EditorSceneFormatImporter, first_priority bool) { //gd:EditorPlugin.add_scene_format_importer_plugin
+	r_args := struct {
+		scene_format_importer gdunsafe.Object
+		first_priority        bool
+	}{gdreference.GetObject(gdclass.GetEditorSceneFormatImporter(scene_format_importer[0])[0]), first_priority}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_scene_format_importer_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(scene_format_importer[0].Anchor())
+}
+func (self class) RemoveSceneFormatImporterPlugin(scene_format_importer [1]gdclass.EditorSceneFormatImporter) { //gd:EditorPlugin.remove_scene_format_importer_plugin
+	r_args := struct{ scene_format_importer gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorSceneFormatImporter(scene_format_importer[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_scene_format_importer_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(scene_format_importer[0].Anchor())
+}
+func (self class) AddScenePostImportPlugin(scene_import_plugin [1]gdclass.EditorScenePostImportPlugin, first_priority bool) { //gd:EditorPlugin.add_scene_post_import_plugin
+	r_args := struct {
+		scene_import_plugin gdunsafe.Object
+		first_priority      bool
+	}{gdreference.GetObject(gdclass.GetEditorScenePostImportPlugin(scene_import_plugin[0])[0]), first_priority}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_scene_post_import_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(scene_import_plugin[0].Anchor())
+}
+func (self class) RemoveScenePostImportPlugin(scene_import_plugin [1]gdclass.EditorScenePostImportPlugin) { //gd:EditorPlugin.remove_scene_post_import_plugin
+	r_args := struct{ scene_import_plugin gdunsafe.Object }{gdreference.GetObject(gdclass.GetEditorScenePostImportPlugin(scene_import_plugin[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_scene_post_import_plugin, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(scene_import_plugin[0].Anchor())
 }
 func (self class) GetScriptCreateDialog() [1]gdclass.ScriptCreateDialog { //gd:EditorPlugin.get_script_create_dialog
 	r_args := struct{}{}

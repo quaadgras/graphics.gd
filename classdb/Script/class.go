@@ -269,6 +269,8 @@ func (self Instance) GetScriptConstantMap() map[string]any { //gd:Script.get_scr
 
 /*
 Returns the default value of the specified property.
+
+Note: In GDScript and C#, this method returns null outside of editor builds.
 */
 func (self Instance) GetPropertyDefaultValue(property string) any { //gd:Script.get_property_default_value
 	return any(Advanced(self).GetPropertyDefaultValue(String.Name(String.From(property))).Interface())

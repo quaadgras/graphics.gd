@@ -1946,9 +1946,31 @@ func (self Instance) SetBillboardKeepScale(value bool) Instance { //gd:BaseMater
 }
 
 /*
-The number of horizontal frames in the particle sprite sheet. Only enabled when using [BillboardParticles]. See [BillboardMode].
+If true, enables particles_anim_* properties. The [ParticleProcessMaterial.AnimSpeedMin] or [CPUParticles3D.AnimSpeedMin] should also be set to a value bigger than zero for the animation to play.
+
+Note: For compatibility reasons, this property is ignored and always enabled when [BillboardMode] is set to [BillboardParticles].
 
 [BillboardMode]: https://pkg.go.dev/graphics.gd/classdb/BaseMaterial3D#Instance.BillboardMode
+[CPUParticles3D.AnimSpeedMin]: https://pkg.go.dev/graphics.gd/classdb/CPUParticles3D#Instance.AnimSpeedMin
+[ParticleProcessMaterial.AnimSpeedMin]: https://pkg.go.dev/graphics.gd/classdb/ParticleProcessMaterial#Instance.AnimSpeedMin
+*/
+func (self Instance) ParticlesAnimEnabled() bool { //gd:BaseMaterial3D.particles_anim_enabled
+	return bool(class(self).GetFeature(13))
+}
+
+// SetParticlesAnimEnabled sets the property returned by [GetFeature]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetParticlesAnimEnabled(value bool) Instance { //gd:BaseMaterial3D.particles_anim_enabled
+	class(self).SetFeature(13, value)
+	return self
+}
+
+/*
+The number of horizontal frames in the particle sprite sheet.
+
+Only enabled when [ParticlesAnimEnabled] is true or [BillboardMode] is set to [BillboardParticles].
+
+[BillboardMode]: https://pkg.go.dev/graphics.gd/classdb/BaseMaterial3D#Instance.BillboardMode
+[ParticlesAnimEnabled]: https://pkg.go.dev/graphics.gd/classdb/BaseMaterial3D#Instance.ParticlesAnimEnabled
 */
 func (self Instance) ParticlesAnimHFrames() int { //gd:BaseMaterial3D.particles_anim_h_frames
 	return int(int(class(self).GetParticlesAnimHFrames()))
@@ -1961,9 +1983,12 @@ func (self Instance) SetParticlesAnimHFrames(value int) Instance { //gd:BaseMate
 }
 
 /*
-The number of vertical frames in the particle sprite sheet. Only enabled when using [BillboardParticles]. See [BillboardMode].
+The number of vertical frames in the particle sprite sheet.
+
+Only enabled when [ParticlesAnimEnabled] is true or [BillboardMode] is set to [BillboardParticles].
 
 [BillboardMode]: https://pkg.go.dev/graphics.gd/classdb/BaseMaterial3D#Instance.BillboardMode
+[ParticlesAnimEnabled]: https://pkg.go.dev/graphics.gd/classdb/BaseMaterial3D#Instance.ParticlesAnimEnabled
 */
 func (self Instance) ParticlesAnimVFrames() int { //gd:BaseMaterial3D.particles_anim_v_frames
 	return int(int(class(self).GetParticlesAnimVFrames()))
@@ -1976,9 +2001,12 @@ func (self Instance) SetParticlesAnimVFrames(value int) Instance { //gd:BaseMate
 }
 
 /*
-If true, particle animations are looped. Only enabled when using [BillboardParticles]. See [BillboardMode].
+If true, particle animations are looped.
+
+Only enabled when [ParticlesAnimEnabled] is true or [BillboardMode] is set to [BillboardParticles].
 
 [BillboardMode]: https://pkg.go.dev/graphics.gd/classdb/BaseMaterial3D#Instance.BillboardMode
+[ParticlesAnimEnabled]: https://pkg.go.dev/graphics.gd/classdb/BaseMaterial3D#Instance.ParticlesAnimEnabled
 */
 func (self Instance) ParticlesAnimLoop() bool { //gd:BaseMaterial3D.particles_anim_loop
 	return bool(class(self).GetParticlesAnimLoop())
@@ -3384,7 +3412,7 @@ const (
 	TransparencyDisabled Transparency = 0
 	// The material will use the texture's alpha values for transparency. This is the slowest to render, and disables shadow casting.
 	TransparencyAlpha Transparency = 1
-	// The material will cut off all values below a threshold, the rest will remain opaque. The opaque portions will be rendered in the depth prepass. This is faster to render than alpha blending, but slower than opaque rendering. This also supports casting shadows.
+	// The material will cut off all values below a threshold, the rest will remain opaque. The opaque portions will be rendered in the depth prepass. This is faster to render than alpha blending, but slower than opaque rendering. This also supports casting shadows. For textures using this mode see the Preserve Alpha Test Coverage option in the texture import settings to improve distant rendering and popping.
 	TransparencyAlphaScissor Transparency = 2
 	// The material will cut off all values below a spatially-deterministic threshold, the rest will remain opaque. This is faster to render than alpha blending, but slower than opaque rendering. This also supports casting shadows. Alpha hashing is suited for hair rendering.
 	TransparencyAlphaHash Transparency = 3
@@ -3462,8 +3490,12 @@ const (
 	//
 	// [BentNormalEnabled]: https://pkg.go.dev/graphics.gd/classdb/#Instance.BentNormalEnabled
 	FeatureBentNormalMapping Feature = 12
+	// Constant for setting [ParticlesAnimEnabled].
+	//
+	// [ParticlesAnimEnabled]: https://pkg.go.dev/graphics.gd/classdb/#Instance.ParticlesAnimEnabled
+	FeatureParticlesAnimation Feature = 13
 	// Represents the size of the [Feature] enum.
-	FeatureMax Feature = 13
+	FeatureMax Feature = 14
 )
 
 type BlendMode int64 //gd:BaseMaterial3D.BlendMode
@@ -3643,10 +3675,13 @@ const (
 	//
 	// The [ParticleProcessMaterial.AnimSpeedMin] or [CPUParticles3D.AnimSpeedMin] should also be set to a value bigger than zero for the animation to play.
 	//
+	// For animations without bilboarding, see [ParticlesAnimEnabled].
+	//
 	// [CPUParticles3D]: https://pkg.go.dev/graphics.gd/classdb/CPUParticles3D
 	// [CPUParticles3D.AnimSpeedMin]: https://pkg.go.dev/graphics.gd/classdb/CPUParticles3D#Instance.AnimSpeedMin
 	// [GPUParticles3D]: https://pkg.go.dev/graphics.gd/classdb/GPUParticles3D
 	// [ParticleProcessMaterial.AnimSpeedMin]: https://pkg.go.dev/graphics.gd/classdb/ParticleProcessMaterial#Instance.AnimSpeedMin
+	// [ParticlesAnimEnabled]: https://pkg.go.dev/graphics.gd/classdb/#Instance.ParticlesAnimEnabled
 	BillboardParticles BillboardMode = 3
 )
 

@@ -130,6 +130,8 @@ var methods struct {
 	expand_revertable           gdunsafe.Method `hash:"3218959716"`
 	instantiate_property_editor gdunsafe.Method `hash:"1429914152"`
 	create_default_inspector    gdunsafe.Method `hash:"2419746798"`
+	set_property_clipboard      gdunsafe.Method `hash:"1114965689"`
+	get_property_clipboard      gdunsafe.Method `hash:"1460262497"`
 }
 
 func init() {
@@ -216,6 +218,22 @@ Creates an inspector with the same configuration as the one used in the editor's
 func CreateDefaultInspector(filter_line_edit LineEdit.Instance) Instance { //gd:EditorInspector.create_default_inspector
 	self := Instance{}
 	return Instance(Advanced(self).CreateDefaultInspector(filter_line_edit))
+}
+
+/*
+Sets the property clipboard's content to the given value.
+*/
+func SetPropertyClipboard(value any) { //gd:EditorInspector.set_property_clipboard
+	self := Instance{}
+	Advanced(self).SetPropertyClipboard(variant.New(value))
+}
+
+/*
+Gets the value currently in the property clipboard.
+*/
+func GetPropertyClipboard() any { //gd:EditorInspector.get_property_clipboard
+	self := Instance{}
+	return any(Advanced(self).GetPropertyClipboard().Interface())
 }
 
 // Advanced exposes a 1:1 low-level instance of the class, undocumented, for those who know what they are doing.
@@ -317,6 +335,17 @@ func (self class) CreateDefaultInspector(filter_line_edit [1]gdclass.LineEdit) [
 	var r_ret = (gdunsafe.Object{}).CallShaped[gdunsafe.Object](methods.create_default_inspector, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(filter_line_edit[0].Anchor())
 	var ret = [1]gdclass.EditorInspector{gdclass.NewEditorInspector(gd.PointerWithOwnershipTransferredToGo(r_ret))}
+	return ret
+}
+func (self class) SetPropertyClipboard(value variant.Any) { //gd:EditorInspector.set_property_clipboard
+	r_args := struct{ value gdunsafe.Variant }{pointers.Get(gd.InternalVariant(value))}
+	(gdunsafe.Object{}).CallShaped[struct{}](methods.set_property_clipboard, gdunsafe.Shape(0|(gdunsafe.ShapeVariant<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(value)
+}
+func (self class) GetPropertyClipboard() variant.Any { //gd:EditorInspector.get_property_clipboard
+	r_args := struct{}{}
+	var r_ret = (gdunsafe.Object{}).CallShaped[gdunsafe.Variant](methods.get_property_clipboard, gdunsafe.Shape(gdunsafe.ShapeVariant), unsafe.Pointer(&r_args))
+	var ret = variant.Implementation(gd.WrapVariant(pointers.New[gd.Variant](r_ret)))
 	return ret
 }
 

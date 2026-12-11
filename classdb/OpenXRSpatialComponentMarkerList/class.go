@@ -133,7 +133,7 @@ func (self Instance) GetMarkerType(index int) MarkerType { //gd:OpenXRSpatialCom
 }
 
 /*
-Returns the marker ID for the marker at this 'index'. Only applicable for Aruco or April Tag markers.
+Returns the marker ID for the marker at this 'index'. Only applicable for ArUco or April Tag markers.
 */
 func (self Instance) GetMarkerId(index int) int { //gd:OpenXRSpatialComponentMarkerList.get_marker_id
 	return int(int(Advanced(self).GetMarkerId(int64(index))))
@@ -254,7 +254,7 @@ const (
 	MarkerTypeQrcode MarkerType = 1
 	// Marker based on a micro QR code.
 	MarkerTypeMicroQrcode MarkerType = 2
-	// Marker based on an Aruco code.
+	// Marker based on an ArUco code.
 	MarkerTypeAruco MarkerType = 3
 	// Marker based on an April Tag.
 	MarkerTypeAprilTag MarkerType = 4

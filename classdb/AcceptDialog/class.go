@@ -3,6 +3,8 @@
 /*
 The default use of [AcceptDialog] is to allow it to only be accepted or closed, with the same result. However, the [OnConfirmed] and [OnCanceled] signals allow to make the two actions different, and the [AddButton] method allows to add custom buttons and actions.
 
+Note: The dialog controls the size of its buttons, any manual size changes will be overridden. Use the theme's 'buttons_min_width' and theme's 'buttons_min_height' theme constants instead.
+
 Note: [AcceptDialog] is invisible by default. To make it visible, call one of the popup_* methods from [Window] on the node, such as [Window.PopupCenteredClamped].
 
 [AcceptDialog]: https://pkg.go.dev/graphics.gd/classdb/AcceptDialog

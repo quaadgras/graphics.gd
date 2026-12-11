@@ -165,7 +165,9 @@ type Any interface {
 }
 
 /*
-Starts the video playback from the beginning. If the video is paused, this will not unpause the video.
+Starts the video playback from the beginning, unless the video is already playing.
+
+Note: If the video is paused, this will not unpause the video.
 */
 func (self Instance) Play() { //gd:VideoStreamPlayer.play
 	Advanced(self).Play()
@@ -204,9 +206,11 @@ func (self Instance) GetStreamLength() Float.X { //gd:VideoStreamPlayer.get_stre
 }
 
 /*
-Returns the current frame as a [Texture2D].
+Returns the video playback texture.
 
-[Texture2D]: https://pkg.go.dev/graphics.gd/classdb/Texture2D
+The texture will be continually updated as the video plays, so call [Texture2D.GetImage] to get a still frame.
+
+[Texture2D.GetImage]: https://pkg.go.dev/graphics.gd/classdb/Texture2D#Instance.GetImage
 */
 func (self Instance) GetVideoTexture() Texture2D.Instance { //gd:VideoStreamPlayer.get_video_texture
 	return Texture2D.Instance(Advanced(self).GetVideoTexture())

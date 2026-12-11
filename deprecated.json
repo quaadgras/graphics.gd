@@ -1,4 +1,9 @@
 {
+	"AESContext": {
+		"methods": {
+			"get_iv_state": "Extracting the IV state is no longer supported"
+		}
+	},
 	"AStarGrid2D": {
 		"properties": {
 			"size": "Use [member region] instead."
@@ -209,9 +214,15 @@
 			"disable_overwrite_warning": "Use [member FileDialog.overwrite_warning_enabled] instead."
 		}
 	},
+	"EditorInterface": {
+		"methods": {
+			"get_editor_main_screen": "This method no longer returns the main screen. Only used for legacy main screen plugins.",
+			"set_main_screen_editor": "Use [method get_dock_by_name] with [method EditorDock.make_visible] instead."
+		}
+	},
 	"EditorPlugin": {
 		"methods": {
-			"add_control_to_bottom_panel": "Use [method add_dock] instead, with [member EditorDock.default_slot] set to [constant DOCK_SLOT_BOTTOM].",
+			"add_control_to_bottom_panel": "Use [method add_dock] instead, with [member EditorDock.default_slot] set to [constant EditorDock.DOCK_SLOT_BOTTOM].",
 			"add_control_to_dock": "Use [method add_dock] instead.",
 			"get_editor_interface": "[EditorInterface] is a global singleton and can be accessed directly by its name.",
 			"remove_control_from_bottom_panel": "Use [method remove_dock] instead.",
@@ -236,6 +247,11 @@
 			"hide_slider": "Use [member control_state] instead."
 		}
 	},
+	"FileDialog": {
+		"properties": {
+			"mode_overrides_title": "The title is automatically overridden when [member Window.title] is empty."
+		}
+	},
 	"GDScriptLanguageProtocol": {
 		"methods": {
 			"get_text_document": "[GDScriptTextDocument] is deprecated.",
@@ -249,8 +265,6 @@
 	"GDScriptTextDocument": {
 		"deprecated": "",
 		"methods": {
-			"codeLens": "Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.",
-			"colorPresentation": "Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.",
 			"completion": "Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.",
 			"declaration": "Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.",
 			"definition": "Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.",
@@ -260,7 +274,6 @@
 			"didSave": "Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.",
 			"documentLink": "Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.",
 			"documentSymbol": "Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.",
-			"foldingRange": "Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.",
 			"hover": "Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.",
 			"nativeSymbol": "Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.",
 			"prepareRename": "Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.",
@@ -295,6 +308,16 @@
 		"methods": {
 			"get_handle_binary_image": "Use [member handle_binary_image_mode] instead.",
 			"set_handle_binary_image": "Use [member handle_binary_image_mode] instead."
+		}
+	},
+	"Generic6DOFJoint3D": {
+		"properties": {
+			"angular_motor_x/force_limit": "Use [member angular_drive_x/torque_limit] instead, which applies in both spring and motor modes.",
+			"angular_motor_y/force_limit": "Use [member angular_drive_y/torque_limit] instead, which applies in both spring and motor modes.",
+			"angular_motor_z/force_limit": "Use [member angular_drive_z/torque_limit] instead, which applies in both spring and motor modes.",
+			"linear_motor_x/force_limit": "Use [member linear_drive_x/force_limit] instead, which applies in both spring and motor modes.",
+			"linear_motor_y/force_limit": "Use [member linear_drive_y/force_limit] instead, which applies in both spring and motor modes.",
+			"linear_motor_z/force_limit": "Use [member linear_drive_z/force_limit] instead, which applies in both spring and motor modes."
 		}
 	},
 	"GeometryInstance3D": {
@@ -414,6 +437,11 @@
 			"set_item_submenu": "Prefer using [method set_item_submenu_node] instead."
 		}
 	},
+	"ProjectSettings": {
+		"properties": {
+			"input_devices/pointing/android/enable_long_press_as_right_click": "Use [member InputEventScreenTouch.long_press] instead."
+		}
+	},
 	"RenderingDevice": {
 		"methods": {
 			"barrier": "Barriers are automatically inserted by RenderingDevice.",
@@ -495,6 +523,12 @@
 			"interpolation": "Use [member SkeletonModifier3D.influence] instead."
 		}
 	},
+	"SpinBox": {
+		"properties": {
+			"prefix": "Use [member format] instead.",
+			"suffix": "Use [member format] instead."
+		}
+	},
 	"SplitContainer": {
 		"methods": {
 			"get_drag_area_control": "Use the first element of [method get_drag_area_controls] instead."
@@ -553,7 +587,7 @@
 		}
 	},
 	"TileMap": {
-		"deprecated": "Use multiple [TileMapLayer] nodes instead. To convert a TileMap to a set of TileMapLayer nodes, open the TileMap bottom panel with the node selected, click the toolbox icon in the top-right corner and choose 'Extract TileMap layers as individual TileMapLayer nodes'.",
+		"deprecated": "Use multiple [TileMapLayer] nodes instead. To convert a TileMap to a set of TileMapLayer nodes, open the TileMap bottom panel with the node selected, click the toolbox icon in the toolbar and choose 'Extract TileMap layers as individual TileMapLayer nodes'.",
 		"methods": {
 			"force_update": "Use [method notify_runtime_tile_data_update] and/or [method update_internals] instead.",
 			"get_navigation_map": "Use [method get_layer_navigation_map] instead.",
@@ -598,6 +632,8 @@
 	},
 	"XRInterface": {
 		"methods": {
+			"get_projection_for_view": "Use get_camera_projections",
+			"get_transform_for_view": "Use get_camera_offsets",
 			"is_passthrough_enabled": "Check if [member environment_blend_mode] is [constant XRInterface.XR_ENV_BLEND_MODE_ALPHA_BLEND], instead.",
 			"is_passthrough_supported": "Check that [constant XRInterface.XR_ENV_BLEND_MODE_ALPHA_BLEND] is supported using [method get_supported_environment_blend_modes], instead.",
 			"start_passthrough": "Set the [member environment_blend_mode] to [constant XRInterface.XR_ENV_BLEND_MODE_ALPHA_BLEND], instead.",

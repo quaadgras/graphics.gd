@@ -267,7 +267,7 @@ func New() Instance {
 }
 
 /*
-The type of shape this shape represents. Valid values are "box", "capsule", "cylinder", "sphere", "hull", and "trimesh".
+The type of shape this shape represents. Valid values are "box", "capsule", "cylinder", "sphere", "convex", and "trimesh".
 */
 func (self Instance) ShapeType() string { //gd:GLTFPhysicsShape.shape_type
 	return string(class(self).GetShapeType().String())
@@ -337,7 +337,7 @@ func (self Instance) SetIsTrigger(value bool) Instance { //gd:GLTFPhysicsShape.i
 }
 
 /*
-The index of the shape's mesh in the glTF file. This is only used when the shape type is "hull" (convex hull) or "trimesh" (concave trimesh).
+The index of the shape's mesh in the glTF file. This is only used when the shape type is "convex" (convex hull) or "trimesh" (concave trimesh).
 */
 func (self Instance) MeshIndex() int { //gd:GLTFPhysicsShape.mesh_index
 	return int(int(class(self).GetMeshIndex()))
@@ -350,7 +350,7 @@ func (self Instance) SetMeshIndex(value int) Instance { //gd:GLTFPhysicsShape.me
 }
 
 /*
-The [ImporterMesh] resource of the shape. This is only used when the shape type is "hull" (convex hull) or "trimesh" (concave trimesh).
+The [ImporterMesh] resource of the shape. This is only used when the shape type is "convex" (convex hull) or "trimesh" (concave trimesh).
 
 [ImporterMesh]: https://pkg.go.dev/graphics.gd/classdb/ImporterMesh
 */

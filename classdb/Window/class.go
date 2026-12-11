@@ -28,6 +28,7 @@ import "graphics.gd/variant"
 import "graphics.gd/variant/Angle"
 import "graphics.gd/variant/Euler"
 import "graphics.gd/variant/Signal"
+import "graphics.gd/classdb/AudioStream"
 import "graphics.gd/classdb/DisplayServer"
 import "graphics.gd/classdb/Font"
 import "graphics.gd/classdb/InputEvent"
@@ -144,6 +145,8 @@ var methods struct {
 	set_hdr_output_requested         gdunsafe.Method `hash:"2586408642"`
 	is_hdr_output_requested          gdunsafe.Method `hash:"36873697"`
 	get_output_max_linear_value      gdunsafe.Method `hash:"1740695150"`
+	set_fullscreen_shortcut_enabled  gdunsafe.Method `hash:"2586408642"`
+	is_fullscreen_shortcut_enabled   gdunsafe.Method `hash:"36873697"`
 	is_maximize_allowed              gdunsafe.Method `hash:"36873697"`
 	request_attention                gdunsafe.Method `hash:"3218959716"`
 	set_taskbar_progress_value       gdunsafe.Method `hash:"373806689"`
@@ -167,6 +170,7 @@ var methods struct {
 	start_resize                     gdunsafe.Method `hash:"122288853"`
 	set_ime_active                   gdunsafe.Method `hash:"2586408642"`
 	set_ime_position                 gdunsafe.Method `hash:"1130785943"`
+	set_ime_rect                     gdunsafe.Method `hash:"1763793166"`
 	is_embedded                      gdunsafe.Method `hash:"36873697"`
 	get_contents_minimum_size        gdunsafe.Method `hash:"3341600327"`
 	set_force_native                 gdunsafe.Method `hash:"2586408642"`
@@ -202,30 +206,35 @@ var methods struct {
 	add_theme_font_size_override     gdunsafe.Method `hash:"2415702435"`
 	add_theme_color_override         gdunsafe.Method `hash:"4260178595"`
 	add_theme_constant_override      gdunsafe.Method `hash:"2415702435"`
+	add_theme_sound_override         gdunsafe.Method `hash:"3407455952"`
 	remove_theme_icon_override       gdunsafe.Method `hash:"3304788590"`
 	remove_theme_stylebox_override   gdunsafe.Method `hash:"3304788590"`
 	remove_theme_font_override       gdunsafe.Method `hash:"3304788590"`
 	remove_theme_font_size_override  gdunsafe.Method `hash:"3304788590"`
 	remove_theme_color_override      gdunsafe.Method `hash:"3304788590"`
 	remove_theme_constant_override   gdunsafe.Method `hash:"3304788590"`
+	remove_theme_sound_override      gdunsafe.Method `hash:"3304788590"`
 	get_theme_icon                   gdunsafe.Method `hash:"3163973443"`
 	get_theme_stylebox               gdunsafe.Method `hash:"604739069"`
 	get_theme_font                   gdunsafe.Method `hash:"2826986490"`
 	get_theme_font_size              gdunsafe.Method `hash:"1327056374"`
 	get_theme_color                  gdunsafe.Method `hash:"2798751242"`
 	get_theme_constant               gdunsafe.Method `hash:"1327056374"`
+	get_theme_sound                  gdunsafe.Method `hash:"1579966710"`
 	has_theme_icon_override          gdunsafe.Method `hash:"2619796661"`
 	has_theme_stylebox_override      gdunsafe.Method `hash:"2619796661"`
 	has_theme_font_override          gdunsafe.Method `hash:"2619796661"`
 	has_theme_font_size_override     gdunsafe.Method `hash:"2619796661"`
 	has_theme_color_override         gdunsafe.Method `hash:"2619796661"`
 	has_theme_constant_override      gdunsafe.Method `hash:"2619796661"`
+	has_theme_sound_override         gdunsafe.Method `hash:"2619796661"`
 	has_theme_icon                   gdunsafe.Method `hash:"866386512"`
 	has_theme_stylebox               gdunsafe.Method `hash:"866386512"`
 	has_theme_font                   gdunsafe.Method `hash:"866386512"`
 	has_theme_font_size              gdunsafe.Method `hash:"866386512"`
 	has_theme_color                  gdunsafe.Method `hash:"866386512"`
 	has_theme_constant               gdunsafe.Method `hash:"866386512"`
+	has_theme_sound                  gdunsafe.Method `hash:"866386512"`
 	get_theme_default_base_scale     gdunsafe.Method `hash:"1740695150"`
 	get_theme_default_font           gdunsafe.Method `hash:"3229501585"`
 	get_theme_default_font_size      gdunsafe.Method `hash:"3905245786"`
@@ -536,6 +545,20 @@ func (self Instance) SetImePosition(position Vector2i.XY) Instance { //gd:Window
 }
 
 /*
+Sets a rectangle which should not be obstructed by the [Input Method Editor] popup.
+
+Note: This method is implemented only on Windows.
+
+Returns 'self' to enable method chaining.
+
+[Input Method Editor]: https://en.wikipedia.org/wiki/Input_method
+*/
+func (self Instance) SetImeRect(rect Rect2i.PositionSize) Instance { //gd:Window.set_ime_rect
+	Advanced(self).SetImeRect(Rect2i.PositionSize(rect))
+	return self
+}
+
+/*
 Returns true if the window is currently embedded in another window.
 */
 func (self Instance) IsEmbedded() bool { //gd:Window.is_embedded
@@ -661,6 +684,18 @@ func (self Instance) AddThemeConstantOverride(name string, constant int) { //gd:
 }
 
 /*
+Creates a local override for a theme sound with the specified 'name'. Local overrides always take precedence when fetching theme items for the control. An override can be removed with [RemoveThemeSoundOverride].
+
+See also [GetThemeSound].
+
+[GetThemeSound]: https://pkg.go.dev/graphics.gd/classdb/Window#Instance.GetThemeSound
+[RemoveThemeSoundOverride]: https://pkg.go.dev/graphics.gd/classdb/Window#Instance.RemoveThemeSoundOverride
+*/
+func (self Instance) AddThemeSoundOverride(name string, sound AudioStream.Instance) { //gd:Window.add_theme_sound_override
+	Advanced(self).AddThemeSoundOverride(String.Name(String.From(name)), sound)
+}
+
+/*
 Removes a local override for a theme icon with the specified 'name' previously added by [AddThemeIconOverride] or via the Inspector dock.
 
 [AddThemeIconOverride]: https://pkg.go.dev/graphics.gd/classdb/Window#Instance.AddThemeIconOverride
@@ -715,6 +750,15 @@ Removes a local override for a theme constant with the specified 'name' previous
 */
 func (self Instance) RemoveThemeConstantOverride(name string) { //gd:Window.remove_theme_constant_override
 	Advanced(self).RemoveThemeConstantOverride(String.Name(String.From(name)))
+}
+
+/*
+Removes a local override for a theme sound with the specified 'name' previously added by [AddThemeSoundOverride] or via the Inspector dock.
+
+[AddThemeSoundOverride]: https://pkg.go.dev/graphics.gd/classdb/Window#Instance.AddThemeSoundOverride
+*/
+func (self Instance) RemoveThemeSoundOverride(name string) { //gd:Window.remove_theme_sound_override
+	Advanced(self).RemoveThemeSoundOverride(String.Name(String.From(name)))
 }
 
 /*
@@ -820,7 +864,7 @@ func (self MoreArgs) GetThemeFontSize(name string, theme_type string) int { //gd
 /*
 Returns a [Color.RGBA] from the first matching [Theme] in the tree if that [Theme] has a color item with the specified 'name' and 'theme_type'.
 
-See [Control.GetThemeColor] for more details.
+See [Control.GetThemeColor] for details.
 
 [Color.RGBA]: https://pkg.go.dev/graphics.gd/variant/Color#RGBA
 [Control.GetThemeColor]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeColor
@@ -833,7 +877,7 @@ func (self Instance) GetThemeColor(name string) Color.RGBA { //gd:Window.get_the
 /*
 Returns a [Color.RGBA] from the first matching [Theme] in the tree if that [Theme] has a color item with the specified 'name' and 'theme_type'.
 
-See [Control.GetThemeColor] for more details.
+See [Control.GetThemeColor] for details.
 
 [Color.RGBA]: https://pkg.go.dev/graphics.gd/variant/Color#RGBA
 [Control.GetThemeColor]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeColor
@@ -846,7 +890,7 @@ func (self MoreArgs) GetThemeColor(name string, theme_type string) Color.RGBA { 
 /*
 Returns a constant from the first matching [Theme] in the tree if that [Theme] has a constant item with the specified 'name' and 'theme_type'.
 
-See [Control.GetThemeColor] for more details.
+See [Control.GetThemeColor] for details.
 
 [Control.GetThemeColor]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeColor
 [Theme]: https://pkg.go.dev/graphics.gd/classdb/Theme
@@ -858,13 +902,37 @@ func (self Instance) GetThemeConstant(name string) int { //gd:Window.get_theme_c
 /*
 Returns a constant from the first matching [Theme] in the tree if that [Theme] has a constant item with the specified 'name' and 'theme_type'.
 
-See [Control.GetThemeColor] for more details.
+See [Control.GetThemeColor] for details.
 
 [Control.GetThemeColor]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeColor
 [Theme]: https://pkg.go.dev/graphics.gd/classdb/Theme
 */
 func (self MoreArgs) GetThemeConstant(name string, theme_type string) int { //gd:Window.get_theme_constant
 	return int(int(Advanced(self).GetThemeConstant(String.Name(String.From(name)), String.Name(String.From(theme_type)))))
+}
+
+/*
+Returns a sound from the first matching [Theme] in the tree if that [Theme] has a sound item with the specified 'name' and 'theme_type'.
+
+See [Control.GetThemeColor] for details.
+
+[Control.GetThemeColor]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeColor
+[Theme]: https://pkg.go.dev/graphics.gd/classdb/Theme
+*/
+func (self Instance) GetThemeSound(name string) AudioStream.Instance { //gd:Window.get_theme_sound
+	return AudioStream.Instance(Advanced(self).GetThemeSound(String.Name(String.From(name)), String.Name(String.From(""))))
+}
+
+/*
+Returns a sound from the first matching [Theme] in the tree if that [Theme] has a sound item with the specified 'name' and 'theme_type'.
+
+See [Control.GetThemeColor] for details.
+
+[Control.GetThemeColor]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeColor
+[Theme]: https://pkg.go.dev/graphics.gd/classdb/Theme
+*/
+func (self MoreArgs) GetThemeSound(name string, theme_type string) AudioStream.Instance { //gd:Window.get_theme_sound
+	return AudioStream.Instance(Advanced(self).GetThemeSound(String.Name(String.From(name)), String.Name(String.From(theme_type))))
 }
 
 /*
@@ -943,11 +1011,23 @@ func (self Instance) HasThemeConstantOverride(name string) bool { //gd:Window.ha
 }
 
 /*
+Returns true if there is a local override for a theme sound with the specified 'name' in this [Control] node.
+
+See [AddThemeSoundOverride].
+
+[AddThemeSoundOverride]: https://pkg.go.dev/graphics.gd/classdb/Window#Instance.AddThemeSoundOverride
+[Control]: https://pkg.go.dev/graphics.gd/classdb/Control
+*/
+func (self Instance) HasThemeSoundOverride(name string) bool { //gd:Window.has_theme_sound_override
+	return bool(Advanced(self).HasThemeSoundOverride(String.Name(String.From(name))))
+}
+
+/*
 Returns true if there is a matching [Theme] in the tree that has an icon item with the specified 'name' and 'theme_type'.
 
-See [Control.GetThemeColor] for details.
+See [Control.GetThemeIcon] for details.
 
-[Control.GetThemeColor]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeColor
+[Control.GetThemeIcon]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeIcon
 [Theme]: https://pkg.go.dev/graphics.gd/classdb/Theme
 */
 func (self Instance) HasThemeIcon(name string) bool { //gd:Window.has_theme_icon
@@ -957,9 +1037,9 @@ func (self Instance) HasThemeIcon(name string) bool { //gd:Window.has_theme_icon
 /*
 Returns true if there is a matching [Theme] in the tree that has an icon item with the specified 'name' and 'theme_type'.
 
-See [Control.GetThemeColor] for details.
+See [Control.GetThemeIcon] for details.
 
-[Control.GetThemeColor]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeColor
+[Control.GetThemeIcon]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeIcon
 [Theme]: https://pkg.go.dev/graphics.gd/classdb/Theme
 */
 func (self MoreArgs) HasThemeIcon(name string, theme_type string) bool { //gd:Window.has_theme_icon
@@ -969,9 +1049,9 @@ func (self MoreArgs) HasThemeIcon(name string, theme_type string) bool { //gd:Wi
 /*
 Returns true if there is a matching [Theme] in the tree that has a stylebox item with the specified 'name' and 'theme_type'.
 
-See [Control.GetThemeColor] for details.
+See [Control.GetThemeStylebox] for details.
 
-[Control.GetThemeColor]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeColor
+[Control.GetThemeStylebox]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeStylebox
 [Theme]: https://pkg.go.dev/graphics.gd/classdb/Theme
 */
 func (self Instance) HasThemeStylebox(name string) bool { //gd:Window.has_theme_stylebox
@@ -981,9 +1061,9 @@ func (self Instance) HasThemeStylebox(name string) bool { //gd:Window.has_theme_
 /*
 Returns true if there is a matching [Theme] in the tree that has a stylebox item with the specified 'name' and 'theme_type'.
 
-See [Control.GetThemeColor] for details.
+See [Control.GetThemeStylebox] for details.
 
-[Control.GetThemeColor]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeColor
+[Control.GetThemeStylebox]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeStylebox
 [Theme]: https://pkg.go.dev/graphics.gd/classdb/Theme
 */
 func (self MoreArgs) HasThemeStylebox(name string, theme_type string) bool { //gd:Window.has_theme_stylebox
@@ -993,9 +1073,9 @@ func (self MoreArgs) HasThemeStylebox(name string, theme_type string) bool { //g
 /*
 Returns true if there is a matching [Theme] in the tree that has a font item with the specified 'name' and 'theme_type'.
 
-See [Control.GetThemeColor] for details.
+See [Control.GetThemeFont] for details.
 
-[Control.GetThemeColor]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeColor
+[Control.GetThemeFont]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeFont
 [Theme]: https://pkg.go.dev/graphics.gd/classdb/Theme
 */
 func (self Instance) HasThemeFont(name string) bool { //gd:Window.has_theme_font
@@ -1005,9 +1085,9 @@ func (self Instance) HasThemeFont(name string) bool { //gd:Window.has_theme_font
 /*
 Returns true if there is a matching [Theme] in the tree that has a font item with the specified 'name' and 'theme_type'.
 
-See [Control.GetThemeColor] for details.
+See [Control.GetThemeFont] for details.
 
-[Control.GetThemeColor]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeColor
+[Control.GetThemeFont]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeFont
 [Theme]: https://pkg.go.dev/graphics.gd/classdb/Theme
 */
 func (self MoreArgs) HasThemeFont(name string, theme_type string) bool { //gd:Window.has_theme_font
@@ -1017,9 +1097,9 @@ func (self MoreArgs) HasThemeFont(name string, theme_type string) bool { //gd:Wi
 /*
 Returns true if there is a matching [Theme] in the tree that has a font size item with the specified 'name' and 'theme_type'.
 
-See [Control.GetThemeColor] for details.
+See [Control.GetThemeFontSize] for details.
 
-[Control.GetThemeColor]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeColor
+[Control.GetThemeFontSize]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeFontSize
 [Theme]: https://pkg.go.dev/graphics.gd/classdb/Theme
 */
 func (self Instance) HasThemeFontSize(name string) bool { //gd:Window.has_theme_font_size
@@ -1029,9 +1109,9 @@ func (self Instance) HasThemeFontSize(name string) bool { //gd:Window.has_theme_
 /*
 Returns true if there is a matching [Theme] in the tree that has a font size item with the specified 'name' and 'theme_type'.
 
-See [Control.GetThemeColor] for details.
+See [Control.GetThemeFontSize] for details.
 
-[Control.GetThemeColor]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeColor
+[Control.GetThemeFontSize]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeFontSize
 [Theme]: https://pkg.go.dev/graphics.gd/classdb/Theme
 */
 func (self MoreArgs) HasThemeFontSize(name string, theme_type string) bool { //gd:Window.has_theme_font_size
@@ -1084,6 +1164,30 @@ See [Control.GetThemeColor] for details.
 */
 func (self MoreArgs) HasThemeConstant(name string, theme_type string) bool { //gd:Window.has_theme_constant
 	return bool(Advanced(self).HasThemeConstant(String.Name(String.From(name)), String.Name(String.From(theme_type))))
+}
+
+/*
+Returns true if there is a matching [Theme] in the tree that has a sound item with the specified 'name' and 'theme_type'.
+
+See [Control.GetThemeSound] for details.
+
+[Control.GetThemeSound]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeSound
+[Theme]: https://pkg.go.dev/graphics.gd/classdb/Theme
+*/
+func (self Instance) HasThemeSound(name string) bool { //gd:Window.has_theme_sound
+	return bool(Advanced(self).HasThemeSound(String.Name(String.From(name)), String.Name(String.From(""))))
+}
+
+/*
+Returns true if there is a matching [Theme] in the tree that has a sound item with the specified 'name' and 'theme_type'.
+
+See [Control.GetThemeSound] for details.
+
+[Control.GetThemeSound]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeSound
+[Theme]: https://pkg.go.dev/graphics.gd/classdb/Theme
+*/
+func (self MoreArgs) HasThemeSound(name string, theme_type string) bool { //gd:Window.has_theme_sound
+	return bool(Advanced(self).HasThemeSound(String.Name(String.From(name)), String.Name(String.From(theme_type))))
 }
 
 /*
@@ -1501,7 +1605,7 @@ func (self Instance) SetMode(value Mode) Instance { //gd:Window.mode
 }
 
 /*
-The window's title. If the [Window] is native, title styles set in [Theme] will have no effect.
+The window's title. If the [Window] is native, title styles set in [Theme] will have no effect. If empty, some dialogs may use a default title.
 
 [Theme]: https://pkg.go.dev/graphics.gd/classdb/Theme
 [Window]: https://pkg.go.dev/graphics.gd/classdb/Window
@@ -1605,7 +1709,7 @@ Note: This property is ignored if [MousePassthrough] is set to true.
 
 Note: On Windows, the portion of a window that lies outside the region is not drawn, while on Linux (X11) and macOS it is.
 
-Note: This property is implemented on Linux (X11), macOS and Windows.
+Note: This property is implemented on Linux (X11/Wayland), macOS, and Windows.
 
 [MousePassthrough]: https://pkg.go.dev/graphics.gd/classdb/Window#Instance.MousePassthrough
 */
@@ -1892,7 +1996,7 @@ If true, the [Window]'s minimize button is disabled.
 
 Note: If both minimize and maximize buttons are disabled, buttons are fully hidden, and only close button is visible.
 
-Note: This property is implemented only on macOS and Windows.
+Note: This property is implemented on Linux (X11), macOS, and Windows.
 
 [Window]: https://pkg.go.dev/graphics.gd/classdb/Window
 */
@@ -1911,7 +2015,7 @@ If true, the [Window]'s maximize button is disabled.
 
 Note: If both minimize and maximize buttons are disabled, buttons are fully hidden, and only close button is visible.
 
-Note: This property is implemented only on macOS and Windows.
+Note: This property is implemented on Linux (X11), macOS, and Windows.
 
 [Window]: https://pkg.go.dev/graphics.gd/classdb/Window
 */
@@ -1922,6 +2026,21 @@ func (self Instance) MaximizeDisabled() bool { //gd:Window.maximize_disabled
 // SetMaximizeDisabled sets the property returned by [GetFlag]. Returns the instance, so that property settings can be chained.
 func (self Instance) SetMaximizeDisabled(value bool) Instance { //gd:Window.maximize_disabled
 	class(self).SetFlag(12, value)
+	return self
+}
+
+/*
+If true, allows the user to toggle fullscreen mode by pressing the shortcut defined in [ProjectSettings] "input/ui_toggle_fullscreen" (Alt + Enter by default). This is enabled on the main window according to the [ProjectSettings] "display/window/size/enable_toggle_fullscreen_shortcut" project setting.
+
+[ProjectSettings]: https://pkg.go.dev/graphics.gd/classdb/ProjectSettings
+*/
+func (self Instance) FullscreenShortcutEnabled() bool { //gd:Window.fullscreen_shortcut_enabled
+	return bool(class(self).IsFullscreenShortcutEnabled())
+}
+
+// SetFullscreenShortcutEnabled sets the property returned by [IsFullscreenShortcutEnabled]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetFullscreenShortcutEnabled(value bool) Instance { //gd:Window.fullscreen_shortcut_enabled
+	class(self).SetFullscreenShortcutEnabled(value)
 	return self
 }
 
@@ -2320,6 +2439,18 @@ func (self class) GetOutputMaxLinearValue() float64 { //gd:Window.get_output_max
 	var ret = r_ret
 	return ret
 }
+func (self class) SetFullscreenShortcutEnabled(enabled bool) { //gd:Window.set_fullscreen_shortcut_enabled
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fullscreen_shortcut_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) IsFullscreenShortcutEnabled() bool { //gd:Window.is_fullscreen_shortcut_enabled
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_fullscreen_shortcut_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
 func (self class) IsMaximizeAllowed() bool { //gd:Window.is_maximize_allowed
 	r_args := struct{}{}
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_maximize_allowed, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
@@ -2444,6 +2575,11 @@ func (self class) SetImeActive(active bool) { //gd:Window.set_ime_active
 func (self class) SetImePosition(position Vector2i.XY) { //gd:Window.set_ime_position
 	r_args := struct{ position Vector2i.XY }{position}
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ime_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) SetImeRect(rect Rect2i.PositionSize) { //gd:Window.set_ime_rect
+	r_args := struct{ rect Rect2i.PositionSize }{rect}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ime_rect, gdunsafe.Shape(0|(gdunsafe.ShapeRect2i<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEmbedded() bool { //gd:Window.is_embedded
@@ -2681,6 +2817,16 @@ func (self class) AddThemeConstantOverride(name String.Name, constant int64) { /
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
+func (self class) AddThemeSoundOverride(name String.Name, sound [1]gdclass.AudioStream) { //gd:Window.add_theme_sound_override
+	r_args := struct {
+		name  gdunsafe.StringName
+		sound gdunsafe.Object
+	}{pointers.Get(gd.InternalStringName(name)), gdreference.GetObject(gdclass.GetAudioStream(sound[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_theme_sound_override, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(name)
+	runtime.KeepAlive(sound[0].Anchor())
+}
 func (self class) RemoveThemeIconOverride(name String.Name) { //gd:Window.remove_theme_icon_override
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_theme_icon_override, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
@@ -2714,6 +2860,12 @@ func (self class) RemoveThemeColorOverride(name String.Name) { //gd:Window.remov
 func (self class) RemoveThemeConstantOverride(name String.Name) { //gd:Window.remove_theme_constant_override
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_theme_constant_override, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(name)
+}
+func (self class) RemoveThemeSoundOverride(name String.Name) { //gd:Window.remove_theme_sound_override
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_theme_sound_override, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
@@ -2789,6 +2941,18 @@ func (self class) GetThemeConstant(name String.Name, theme_type String.Name) int
 	var ret = r_ret
 	return ret
 }
+func (self class) GetThemeSound(name String.Name, theme_type String.Name) [1]gdclass.AudioStream { //gd:Window.get_theme_sound
+	r_args := struct {
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
+	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_theme_sound, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(name)
+	runtime.KeepAlive(theme_type)
+	var ret = [1]gdclass.AudioStream{gdclass.NewAudioStream(gd.PointerWithOwnershipTransferredToGo(r_ret))}
+	return ret
+}
 func (self class) HasThemeIconOverride(name String.Name) bool { //gd:Window.has_theme_icon_override
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_theme_icon_override, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
@@ -2832,6 +2996,14 @@ func (self class) HasThemeColorOverride(name String.Name) bool { //gd:Window.has
 func (self class) HasThemeConstantOverride(name String.Name) bool { //gd:Window.has_theme_constant_override
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_theme_constant_override, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(name)
+	var ret = r_ret
+	return ret
+}
+func (self class) HasThemeSoundOverride(name String.Name) bool { //gd:Window.has_theme_sound_override
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_theme_sound_override, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
@@ -2903,6 +3075,18 @@ func (self class) HasThemeConstant(name String.Name, theme_type String.Name) boo
 		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_theme_constant, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(name)
+	runtime.KeepAlive(theme_type)
+	var ret = r_ret
+	return ret
+}
+func (self class) HasThemeSound(name String.Name, theme_type String.Name) bool { //gd:Window.has_theme_sound
+	r_args := struct {
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
+	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_theme_sound, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(theme_type)
@@ -3127,6 +3311,8 @@ func (self class) NonclientWindowInput() Signal.Any {
 Emitted when files are dragged from the OS file manager and dropped in the game window. The argument is a list of file paths.
 
 Note: This signal only works with native windows, i.e. the main window and [Window]-derived nodes when [Viewport.GuiEmbedSubwindows] is disabled in the main viewport.
+
+Note: On the web platform, the files are dropped to a temporary folder and will be removed automatically after the signal is emitted. Process them immediately, or move them to a separate possibly persistent location (e.g. user://) to preserve them.
 
 [Viewport.GuiEmbedSubwindows]: https://pkg.go.dev/graphics.gd/classdb/Viewport#Instance.GuiEmbedSubwindows
 [Window]: https://pkg.go.dev/graphics.gd/classdb/Window
@@ -3519,7 +3705,7 @@ const (
 	//
 	// Note: This flag has no effect in embedded windows.
 	//
-	// Note: This flag is implemented on Linux (X11), macOS, Windows.
+	// Note: This flag is implemented on Linux (X11/Wayland), macOS, Windows.
 	FlagMousePassthrough Flags = 7
 	// Window style is overridden, forcing sharp corners.
 	//

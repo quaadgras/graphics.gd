@@ -51,9 +51,11 @@ import "graphics.gd/variant/Float"
 import "graphics.gd/variant/Object"
 import "graphics.gd/variant/Packed"
 import "graphics.gd/variant/Path"
+import "graphics.gd/variant/Projection"
 import "graphics.gd/variant/RID"
 import "graphics.gd/variant/RefCounted"
 import "graphics.gd/variant/String"
+import "graphics.gd/variant/Transform3D"
 
 var _ Object.ID
 
@@ -200,8 +202,19 @@ type Interface interface {
 	// [OnPreRender]: https://pkg.go.dev/graphics.gd/classdb/OpenXRExtensionWrapper#Interface
 	// [OpenXRAPIExtension.RegisterFrameInfoExtension]: https://pkg.go.dev/graphics.gd/classdb/OpenXRAPIExtension#Instance.RegisterFrameInfoExtension
 	SetViewLocateInfoAndGetNextPointer(next_pointer Engine.Pointer[OpenXR.Extension]) int
+	// Add additional data structures to XrSpatialContainerViewsLocateInfoEXT for the spatial container specified by 'spatial_container'.
+	//
+	// This will only be called if the extension previously registered itself with [OpenXRAPIExtension.RegisterFrameInfoExtension].
+	//
+	// Note: This virtual method will be called on the render thread. Additionally, the data it returns will be used shortly after this method is called, so it needs to remain valid until the next time [OnPreRender] runs.
+	//
+	// [OnPreRender]: https://pkg.go.dev/graphics.gd/classdb/OpenXRExtensionWrapper#Interface
+	// [OpenXRAPIExtension.RegisterFrameInfoExtension]: https://pkg.go.dev/graphics.gd/classdb/OpenXRAPIExtension#Instance.RegisterFrameInfoExtension
+	SetSpatialContainerViewsLocateInfoAndGetNextPointer(spatial_container RID.SpatialContainer, next_pointer Engine.Pointer[OpenXR.Extension]) int
 	// Add additional data structures to XrReferenceSpaceCreateInfo.
 	SetReferenceSpaceCreateInfoAndGetNextPointer(reference_space_type int, next_pointer Engine.Pointer[OpenXR.Extension]) int
+	// Add additional data structures when the spatial container is created.
+	SetSpatialContainerCreateInfoAndGetNextPointer(spatial_container RID.SpatialContainer, next_pointer Engine.Pointer[OpenXR.Extension]) int
 	// Called before [SetViewConfigurationAndGetNextPointer] to allow the extension to reserve data for the given number of views.
 	//
 	// [SetViewConfigurationAndGetNextPointer]: https://pkg.go.dev/graphics.gd/classdb/OpenXRExtensionWrapper#Interface
@@ -343,6 +356,10 @@ type Interface interface {
 	// [GetViewportCompositionLayerExtensionProperties]: https://pkg.go.dev/graphics.gd/classdb/OpenXRExtensionWrapper#Interface
 	// [OpenXRCompositionLayer]: https://pkg.go.dev/graphics.gd/classdb/OpenXRCompositionLayer
 	SetAndroidSurfaceSwapchainCreateInfoAndGetNextPointer(property_values Object.PropertyInfo, next_pointer Engine.Pointer[OpenXR.Extension]) int
+	// Returns an array of projections for each view rendered for the given camera, if this camera is handled by this extension. 'tracker_name' refers to the camera tracker for which we're retrieving this.
+	GetCameraProjections(tracker_name string, aspect Float.X, z_near Float.X, z_far Float.X) []Projection.XYZW
+	// Returns an array of offsets for each view rendered for the given camera, if this camera is handled by this extension. 'tracker_name' refers to the camera tracker for which we're retrieving this.
+	GetCameraOffsets(tracker_name string) []Transform3D.BasisOrigin
 }
 
 // Implementation implements [Interface] with empty methods.
@@ -383,7 +400,13 @@ func (self implementation) SetProjectionLayerAndGetNextPointer(next_pointer Engi
 func (self implementation) SetViewLocateInfoAndGetNextPointer(next_pointer Engine.Pointer[OpenXR.Extension]) (_ int) {
 	return
 }
+func (self implementation) SetSpatialContainerViewsLocateInfoAndGetNextPointer(spatial_container RID.SpatialContainer, next_pointer Engine.Pointer[OpenXR.Extension]) (_ int) {
+	return
+}
 func (self implementation) SetReferenceSpaceCreateInfoAndGetNextPointer(reference_space_type int, next_pointer Engine.Pointer[OpenXR.Extension]) (_ int) {
+	return
+}
+func (self implementation) SetSpatialContainerCreateInfoAndGetNextPointer(spatial_container RID.SpatialContainer, next_pointer Engine.Pointer[OpenXR.Extension]) (_ int) {
 	return
 }
 func (self implementation) PrepareViewConfiguration(view_count int) {
@@ -460,6 +483,12 @@ func (self implementation) GetViewportCompositionLayerExtensionPropertyDefaults(
 func (self implementation) OnViewportCompositionLayerDestroyed(layer Engine.Pointer[OpenXR.CompositionLayer]) {
 }
 func (self implementation) SetAndroidSurfaceSwapchainCreateInfoAndGetNextPointer(property_values Object.PropertyInfo, next_pointer Engine.Pointer[OpenXR.Extension]) (_ int) {
+	return
+}
+func (self implementation) GetCameraProjections(tracker_name string, aspect Float.X, z_near Float.X, z_far Float.X) (_ []Projection.XYZW) {
+	return
+}
+func (self implementation) GetCameraOffsets(tracker_name string) (_ []Transform3D.BasisOrigin) {
 	return
 }
 
@@ -646,6 +675,27 @@ func (Instance) _set_view_locate_info_and_get_next_pointer(impl func(ptr gdclass
 }
 
 /*
+Add additional data structures to XrSpatialContainerViewsLocateInfoEXT for the spatial container specified by 'spatial_container'.
+
+This will only be called if the extension previously registered itself with [OpenXRAPIExtension.RegisterFrameInfoExtension].
+
+Note: This virtual method will be called on the render thread. Additionally, the data it returns will be used shortly after this method is called, so it needs to remain valid until the next time [OnPreRender] runs.
+
+[OnPreRender]: https://pkg.go.dev/graphics.gd/classdb/OpenXRExtensionWrapper#Interface
+[OpenXRAPIExtension.RegisterFrameInfoExtension]: https://pkg.go.dev/graphics.gd/classdb/OpenXRAPIExtension#Instance.RegisterFrameInfoExtension
+*/
+func (Instance) _set_spatial_container_views_locate_info_and_get_next_pointer(impl func(ptr gdclass.Receiver, spatial_container RID.SpatialContainer, next_pointer Engine.Pointer[OpenXR.Extension]) int) (cb gd.ExtensionClassCallVirtualFunc) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var spatial_container = gd.UnsafeGet[RID.Any](p_args, 0)
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 1))
+		defer gdmemory.Barrier()
+		self := gdclass.ReceiverOf(class)
+		ret := impl(self, RID.SpatialContainer(spatial_container), next_pointer)
+		gd.UnsafeSet(p_back, int64(ret))
+	}
+}
+
+/*
 Add additional data structures to XrReferenceSpaceCreateInfo.
 */
 func (Instance) _set_reference_space_create_info_and_get_next_pointer(impl func(ptr gdclass.Receiver, reference_space_type int, next_pointer Engine.Pointer[OpenXR.Extension]) int) (cb gd.ExtensionClassCallVirtualFunc) {
@@ -655,6 +705,20 @@ func (Instance) _set_reference_space_create_info_and_get_next_pointer(impl func(
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, int(reference_space_type), next_pointer)
+		gd.UnsafeSet(p_back, int64(ret))
+	}
+}
+
+/*
+Add additional data structures when the spatial container is created.
+*/
+func (Instance) _set_spatial_container_create_info_and_get_next_pointer(impl func(ptr gdclass.Receiver, spatial_container RID.SpatialContainer, next_pointer Engine.Pointer[OpenXR.Extension]) int) (cb gd.ExtensionClassCallVirtualFunc) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var spatial_container = gd.UnsafeGet[RID.Any](p_args, 0)
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 1))
+		defer gdmemory.Barrier()
+		self := gdclass.ReceiverOf(class)
+		ret := impl(self, RID.SpatialContainer(spatial_container), next_pointer)
 		gd.UnsafeSet(p_back, int64(ret))
 	}
 }
@@ -1118,6 +1182,45 @@ func (Instance) _set_android_surface_swapchain_create_info_and_get_next_pointer(
 }
 
 /*
+Returns an array of projections for each view rendered for the given camera, if this camera is handled by this extension. 'tracker_name' refers to the camera tracker for which we're retrieving this.
+*/
+func (Instance) _get_camera_projections(impl func(ptr gdclass.Receiver, tracker_name string, aspect Float.X, z_near Float.X, z_far Float.X) []Projection.XYZW) (cb gd.ExtensionClassCallVirtualFunc) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var tracker_name = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
+		defer pointers.End(gd.InternalStringName(tracker_name))
+		var aspect = gd.UnsafeGet[float64](p_args, 1)
+		var z_near = gd.UnsafeGet[float64](p_args, 2)
+		var z_far = gd.UnsafeGet[float64](p_args, 3)
+		self := gdclass.ReceiverOf(class)
+		ret := impl(self, tracker_name.String(), Float.X(aspect), Float.X(z_near), Float.X(z_far))
+		ptr, ok := pointers.End(gd.InternalArray(gd.ArrayFromSlice[Array.Contains[Projection.XYZW]](ret)))
+
+		if !ok {
+			return
+		}
+		gd.UnsafeReplaceArray(p_back, ptr)
+	}
+}
+
+/*
+Returns an array of offsets for each view rendered for the given camera, if this camera is handled by this extension. 'tracker_name' refers to the camera tracker for which we're retrieving this.
+*/
+func (Instance) _get_camera_offsets(impl func(ptr gdclass.Receiver, tracker_name string) []Transform3D.BasisOrigin) (cb gd.ExtensionClassCallVirtualFunc) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var tracker_name = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
+		defer pointers.End(gd.InternalStringName(tracker_name))
+		self := gdclass.ReceiverOf(class)
+		ret := impl(self, tracker_name.String())
+		ptr, ok := pointers.End(gd.InternalArray(gd.ArrayFromSlice[Array.Contains[Transform3D.BasisOrigin]](ret)))
+
+		if !ok {
+			return
+		}
+		gd.UnsafeReplaceArray(p_back, ptr)
+	}
+}
+
+/*
 Registers the extension. This should happen at core module initialization level.
 
 Note: This cannot be called once OpenXR has been initialized.
@@ -1273,6 +1376,16 @@ func (class) _set_view_locate_info_and_get_next_pointer(impl func(ptr gdclass.Re
 		gd.UnsafeSet(p_back, ret)
 	}
 }
+func (class) _set_spatial_container_views_locate_info_and_get_next_pointer(impl func(ptr gdclass.Receiver, spatial_container RID.Any, next_pointer Engine.Pointer[OpenXR.Extension]) int64) (cb gd.ExtensionClassCallVirtualFunc) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var spatial_container = gd.UnsafeGet[RID.Any](p_args, 0)
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 1))
+		defer gdmemory.Barrier()
+		self := gdclass.ReceiverOf(class)
+		ret := impl(self, spatial_container, next_pointer)
+		gd.UnsafeSet(p_back, ret)
+	}
+}
 func (class) _set_reference_space_create_info_and_get_next_pointer(impl func(ptr gdclass.Receiver, reference_space_type int64, next_pointer Engine.Pointer[OpenXR.Extension]) int64) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var reference_space_type = gd.UnsafeGet[int64](p_args, 0)
@@ -1280,6 +1393,16 @@ func (class) _set_reference_space_create_info_and_get_next_pointer(impl func(ptr
 		defer gdmemory.Barrier()
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, reference_space_type, next_pointer)
+		gd.UnsafeSet(p_back, ret)
+	}
+}
+func (class) _set_spatial_container_create_info_and_get_next_pointer(impl func(ptr gdclass.Receiver, spatial_container RID.Any, next_pointer Engine.Pointer[OpenXR.Extension]) int64) (cb gd.ExtensionClassCallVirtualFunc) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var spatial_container = gd.UnsafeGet[RID.Any](p_args, 0)
+		var next_pointer = gdmemory.WrapPointer[OpenXR.Extension](gd.UnsafeGet[gdunsafe.Pointer](p_args, 1))
+		defer gdmemory.Barrier()
+		self := gdclass.ReceiverOf(class)
+		ret := impl(self, spatial_container, next_pointer)
 		gd.UnsafeSet(p_back, ret)
 	}
 }
@@ -1533,6 +1656,37 @@ func (class) _set_android_surface_swapchain_create_info_and_get_next_pointer(imp
 		gd.UnsafeSet(p_back, ret)
 	}
 }
+func (class) _get_camera_projections(impl func(ptr gdclass.Receiver, tracker_name String.Name, aspect float64, z_near float64, z_far float64) Array.Contains[Projection.XYZW]) (cb gd.ExtensionClassCallVirtualFunc) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var tracker_name = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
+		defer pointers.End(gd.InternalStringName(tracker_name))
+		var aspect = gd.UnsafeGet[float64](p_args, 1)
+		var z_near = gd.UnsafeGet[float64](p_args, 2)
+		var z_far = gd.UnsafeGet[float64](p_args, 3)
+		self := gdclass.ReceiverOf(class)
+		ret := impl(self, tracker_name, aspect, z_near, z_far)
+		ptr, ok := pointers.End(gd.InternalArray(ret))
+
+		if !ok {
+			return
+		}
+		gd.UnsafeReplaceArray(p_back, ptr)
+	}
+}
+func (class) _get_camera_offsets(impl func(ptr gdclass.Receiver, tracker_name String.Name) Array.Contains[Transform3D.BasisOrigin]) (cb gd.ExtensionClassCallVirtualFunc) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var tracker_name = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
+		defer pointers.End(gd.InternalStringName(tracker_name))
+		self := gdclass.ReceiverOf(class)
+		ret := impl(self, tracker_name)
+		ptr, ok := pointers.End(gd.InternalArray(ret))
+
+		if !ok {
+			return
+		}
+		gd.UnsafeReplaceArray(p_back, ptr)
+	}
+}
 
 func (self class) GetOpenxrApi() [1]gdclass.OpenXRAPIExtension { //gd:OpenXRExtensionWrapper.get_openxr_api
 	r_args := struct{}{}
@@ -1574,8 +1728,12 @@ func (self class) Virtual(name string) reflect.Value {
 		return reflect.ValueOf(self._set_projection_layer_and_get_next_pointer)
 	case "_set_view_locate_info_and_get_next_pointer":
 		return reflect.ValueOf(self._set_view_locate_info_and_get_next_pointer)
+	case "_set_spatial_container_views_locate_info_and_get_next_pointer":
+		return reflect.ValueOf(self._set_spatial_container_views_locate_info_and_get_next_pointer)
 	case "_set_reference_space_create_info_and_get_next_pointer":
 		return reflect.ValueOf(self._set_reference_space_create_info_and_get_next_pointer)
+	case "_set_spatial_container_create_info_and_get_next_pointer":
+		return reflect.ValueOf(self._set_spatial_container_create_info_and_get_next_pointer)
 	case "_prepare_view_configuration":
 		return reflect.ValueOf(self._prepare_view_configuration)
 	case "_set_view_configuration_and_get_next_pointer":
@@ -1642,6 +1800,10 @@ func (self class) Virtual(name string) reflect.Value {
 		return reflect.ValueOf(self._on_viewport_composition_layer_destroyed)
 	case "_set_android_surface_swapchain_create_info_and_get_next_pointer":
 		return reflect.ValueOf(self._set_android_surface_swapchain_create_info_and_get_next_pointer)
+	case "_get_camera_projections":
+		return reflect.ValueOf(self._get_camera_projections)
+	case "_get_camera_offsets":
+		return reflect.ValueOf(self._get_camera_offsets)
 	default:
 		return gd.VirtualByName(Object.Advanced(self.AsObject()), name)
 	}
@@ -1671,8 +1833,12 @@ func (self Instance) Virtual(name string) reflect.Value {
 		return reflect.ValueOf(self._set_projection_layer_and_get_next_pointer)
 	case "_set_view_locate_info_and_get_next_pointer":
 		return reflect.ValueOf(self._set_view_locate_info_and_get_next_pointer)
+	case "_set_spatial_container_views_locate_info_and_get_next_pointer":
+		return reflect.ValueOf(self._set_spatial_container_views_locate_info_and_get_next_pointer)
 	case "_set_reference_space_create_info_and_get_next_pointer":
 		return reflect.ValueOf(self._set_reference_space_create_info_and_get_next_pointer)
+	case "_set_spatial_container_create_info_and_get_next_pointer":
+		return reflect.ValueOf(self._set_spatial_container_create_info_and_get_next_pointer)
 	case "_prepare_view_configuration":
 		return reflect.ValueOf(self._prepare_view_configuration)
 	case "_set_view_configuration_and_get_next_pointer":
@@ -1739,6 +1905,10 @@ func (self Instance) Virtual(name string) reflect.Value {
 		return reflect.ValueOf(self._on_viewport_composition_layer_destroyed)
 	case "_set_android_surface_swapchain_create_info_and_get_next_pointer":
 		return reflect.ValueOf(self._set_android_surface_swapchain_create_info_and_get_next_pointer)
+	case "_get_camera_projections":
+		return reflect.ValueOf(self._get_camera_projections)
+	case "_get_camera_offsets":
+		return reflect.ValueOf(self._get_camera_offsets)
 	default:
 		return gd.VirtualByName(Object.Instance(self.AsObject()), name)
 	}

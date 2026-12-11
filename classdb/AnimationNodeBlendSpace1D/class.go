@@ -7,10 +7,27 @@ A resource used by [AnimationNodeBlendTree].
 
 You can set the extents of the axis with [MinSpace] and [MaxSpace].
 
+Optionally, signals can be used by setting an [AnimationNodeObserverBlendSpace] through [AnimationTree].
+
+	package main
+
+	import (
+		"graphics.gd/classdb/AnimationNodeObserverBlendSpace"
+		"graphics.gd/classdb/AnimationTree"
+		"graphics.gd/variant/Object"
+	)
+
+	func ExampleAnimationNodeBlendSpace1D(tree AnimationTree.Instance) {
+		var observer = Object.Get(tree, "parameters/BlendSpace/observer").(AnimationNodeObserverBlendSpace.Instance)
+		observer.OnClosestPointChanged(func(closest_point_name string) {})
+	}
+
 [AddBlendPoint]: https://pkg.go.dev/graphics.gd/classdb/AnimationNodeBlendSpace1D#Instance.AddBlendPoint
 [AnimationNodeBlendSpace1D]: https://pkg.go.dev/graphics.gd/classdb/AnimationNodeBlendSpace1D
 [AnimationNodeBlendTree]: https://pkg.go.dev/graphics.gd/classdb/AnimationNodeBlendTree
+[AnimationNodeObserverBlendSpace]: https://pkg.go.dev/graphics.gd/classdb/AnimationNodeObserverBlendSpace
 [AnimationRootNode]: https://pkg.go.dev/graphics.gd/classdb/AnimationRootNode
+[AnimationTree]: https://pkg.go.dev/graphics.gd/classdb/AnimationTree
 [MaxSpace]: https://pkg.go.dev/graphics.gd/classdb/AnimationNodeBlendSpace1D#Instance.MaxSpace
 [MinSpace]: https://pkg.go.dev/graphics.gd/classdb/AnimationNodeBlendSpace1D#Instance.MinSpace
 */

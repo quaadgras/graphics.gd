@@ -168,14 +168,24 @@ type Any interface {
 }
 
 type Interface interface {
-	// Receives unhandled [InputEvent]s. 'event_position' is the location in world space of the mouse pointer on the surface of the shape with index 'shape_idx' and 'normal' is the normal vector of the surface at that point. Connect to the [OnInputEvent] signal to easily pick up these events.
+	// Detects unhandled mouse and touch [InputEvent]s through 'event' when they happen while hovering over the object. Gesture events are not detected. 'camera' is the [Camera3D] that the event originated in (for cameras inside viewports other than the main one to be detected, the parent [Viewport.PhysicsObjectPicking] needs to be set to true). 'event_position' is the position hit by a raycast from the camera to the mouse, in global space. 'normal' is the normal vector of the surface at that point in world space. 'shape_idx' is the index of the detected shape from [PhysicsServer3D].
+	//
+	// See also [Node.UnhandledInput], [ShapeFindOwner], and [ShapeOwnerGetOwner].
+	//
+	// Note: [InputEventScreenDrag] events are triggered if the drag events started while hovering the object, or when the object is in the path of the drag event.
 	//
 	// Note: [InputEvent] requires [InputRayPickable] to be true and at least one [CollisionLayer] bit to be set.
 	//
+	// [Camera3D]: https://pkg.go.dev/graphics.gd/classdb/Camera3D
 	// [CollisionLayer]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject3D#Instance.CollisionLayer
 	// [InputEvent]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject3D#Interface
+	// [InputEventScreenDrag]: https://pkg.go.dev/graphics.gd/classdb/InputEventScreenDrag
 	// [InputRayPickable]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject3D#Instance.InputRayPickable
-	// [OnInputEvent]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject3D#Instance.OnInputEvent
+	// [Node.UnhandledInput]: https://pkg.go.dev/graphics.gd/classdb/Node#Instance.UnhandledInput
+	// [PhysicsServer3D]: https://pkg.go.dev/graphics.gd/classdb/PhysicsServer3D
+	// [ShapeFindOwner]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject3D#Instance.ShapeFindOwner
+	// [ShapeOwnerGetOwner]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject3D#Instance.ShapeOwnerGetOwner
+	// [Viewport.PhysicsObjectPicking]: https://pkg.go.dev/graphics.gd/classdb/Viewport#Instance.PhysicsObjectPicking
 	InputEvent(camera Camera3D.Instance, event InputEvent.Instance, event_position Vector3.XYZ, normal Vector3.XYZ, shape_idx int)
 	// Called when the mouse pointer enters any of this object's shapes. Requires [InputRayPickable] to be true and at least one [CollisionLayer] bit to be set. Note that moving between different shapes within a single [CollisionObject3D] won't cause this function to be called.
 	//
@@ -204,14 +214,24 @@ func (self implementation) MouseExit() {
 }
 
 /*
-Receives unhandled [InputEvent]s. 'event_position' is the location in world space of the mouse pointer on the surface of the shape with index 'shape_idx' and 'normal' is the normal vector of the surface at that point. Connect to the [OnInputEvent] signal to easily pick up these events.
+Detects unhandled mouse and touch [InputEvent]s through 'event' when they happen while hovering over the object. Gesture events are not detected. 'camera' is the [Camera3D] that the event originated in (for cameras inside viewports other than the main one to be detected, the parent [Viewport.PhysicsObjectPicking] needs to be set to true). 'event_position' is the position hit by a raycast from the camera to the mouse, in global space. 'normal' is the normal vector of the surface at that point in world space. 'shape_idx' is the index of the detected shape from [PhysicsServer3D].
+
+See also [Node.UnhandledInput], [ShapeFindOwner], and [ShapeOwnerGetOwner].
+
+Note: [InputEventScreenDrag] events are triggered if the drag events started while hovering the object, or when the object is in the path of the drag event.
 
 Note: [InputEvent] requires [InputRayPickable] to be true and at least one [CollisionLayer] bit to be set.
 
+[Camera3D]: https://pkg.go.dev/graphics.gd/classdb/Camera3D
 [CollisionLayer]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject3D#Instance.CollisionLayer
 [InputEvent]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject3D#Interface
+[InputEventScreenDrag]: https://pkg.go.dev/graphics.gd/classdb/InputEventScreenDrag
 [InputRayPickable]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject3D#Instance.InputRayPickable
-[OnInputEvent]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject3D#Instance.OnInputEvent
+[Node.UnhandledInput]: https://pkg.go.dev/graphics.gd/classdb/Node#Instance.UnhandledInput
+[PhysicsServer3D]: https://pkg.go.dev/graphics.gd/classdb/PhysicsServer3D
+[ShapeFindOwner]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject3D#Instance.ShapeFindOwner
+[ShapeOwnerGetOwner]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject3D#Instance.ShapeOwnerGetOwner
+[Viewport.PhysicsObjectPicking]: https://pkg.go.dev/graphics.gd/classdb/Viewport#Instance.PhysicsObjectPicking
 */
 func (Instance) _input_event(impl func(ptr gdclass.Receiver, camera Camera3D.Instance, event InputEvent.Instance, event_position Vector3.XYZ, normal Vector3.XYZ, shape_idx int)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
@@ -258,11 +278,12 @@ func (Instance) _mouse_exit(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionCla
 }
 
 /*
-Based on 'value', enables or disables the specified layer in the [CollisionLayer], given a 'layer_number' between 1 and 32.
+Based on 'value', enables or disables the specified layer in the [CollisionLayer], given a 'layer_number' between 1 and 32. This simplifies editing this [CollisionObject3D]'s collision layer compared to assigning the [CollisionLayer] property directly.
 
 Returns 'self' to enable method chaining.
 
 [CollisionLayer]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject3D#Instance.CollisionLayer
+[CollisionObject3D]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject3D
 */
 func (self Instance) SetCollisionLayerValue(layer_number int, value bool) Instance { //gd:CollisionObject3D.set_collision_layer_value
 	Advanced(self).SetCollisionLayerValue(int64(layer_number), value)
@@ -279,11 +300,12 @@ func (self Instance) GetCollisionLayerValue(layer_number int) bool { //gd:Collis
 }
 
 /*
-Based on 'value', enables or disables the specified layer in the [CollisionMask], given a 'layer_number' between 1 and 32.
+Based on 'value', enables or disables the specified layer in the [CollisionMask], given a 'layer_number' between 1 and 32. This simplifies editing this [CollisionObject3D]'s collision mask compared to assigning the [CollisionMask] property directly.
 
 Returns 'self' to enable method chaining.
 
 [CollisionMask]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject3D#Instance.CollisionMask
+[CollisionObject3D]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject3D
 */
 func (self Instance) SetCollisionMaskValue(layer_number int, value bool) Instance { //gd:CollisionObject3D.set_collision_mask_value
 	Advanced(self).SetCollisionMaskValue(int64(layer_number), value)
@@ -481,12 +503,13 @@ func (self Instance) SetDisableMode(value DisableMode) Instance { //gd:Collision
 }
 
 /*
-The physics layers this CollisionObject3D is in. Collision objects can exist in one or more of 32 different layers. See also [CollisionMask].
+The physics layers this CollisionObject3D is in. Collision objects can exist in one or more of 32 different layers. See also [CollisionMask]. For an easier way to change this value from a script, see [SetCollisionLayerValue].
 
 Note: Object A can detect a contact with object B only if object B is in any of the layers that object A scans. See [Collision layers and masks] in the documentation for more information.
 
 [Collision layers and masks]: https://docs.godotengine.org/tutorials/physics/physics_introduction.html#collision-layers-and-masks
 [CollisionMask]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject3D#Instance.CollisionMask
+[SetCollisionLayerValue]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject3D#Instance.SetCollisionLayerValue
 */
 func (self Instance) CollisionLayer() int { //gd:CollisionObject3D.collision_layer
 	return int(int(class(self).GetCollisionLayer()))
@@ -499,12 +522,13 @@ func (self Instance) SetCollisionLayer(value int) Instance { //gd:CollisionObjec
 }
 
 /*
-The physics layers this CollisionObject3D scans. Collision objects can scan one or more of 32 different layers. See also [CollisionLayer].
+The physics layers this CollisionObject3D scans. Collision objects can scan one or more of 32 different layers. See also [CollisionLayer]. For an easier way to change this value from a script, see [SetCollisionMaskValue].
 
 Note: Object A can detect a contact with object B only if object B is in any of the layers that object A scans. See [Collision layers and masks] in the documentation for more information.
 
 [Collision layers and masks]: https://docs.godotengine.org/tutorials/physics/physics_introduction.html#collision-layers-and-masks
 [CollisionLayer]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject3D#Instance.CollisionLayer
+[SetCollisionMaskValue]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject3D#Instance.SetCollisionMaskValue
 */
 func (self Instance) CollisionMask() int { //gd:CollisionObject3D.collision_mask
 	return int(int(class(self).GetCollisionMask()))
@@ -810,9 +834,11 @@ func (self class) ShapeFindOwner(shape_index int64) int64 { //gd:CollisionObject
 }
 
 /*
-Emitted when the object receives an unhandled [InputEvent]. 'event_position' is the location in world space of the mouse pointer on the surface of the shape with index 'shape_idx' and 'normal' is the normal vector of the surface at that point.
+Emitted when an unhandled input event occurs. Requires [InputRayPickable] to be true and at least one [CollisionLayer] bit to be set. See [InputEvent] for details.
 
-[InputEvent]: https://pkg.go.dev/graphics.gd/classdb/InputEvent
+[CollisionLayer]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject3D#Instance.CollisionLayer
+[InputEvent]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject3D#Interface
+[InputRayPickable]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject3D#Instance.InputRayPickable
 */
 func (self Instance) OnInputEvent(cb func(camera Node.Instance, event InputEvent.Instance, event_position Vector3.XYZ, normal Vector3.XYZ, shape_idx int), flags ...Signal.Flags) Instance {
 	var flags_together Signal.Flags

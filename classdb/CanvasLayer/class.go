@@ -182,7 +182,7 @@ func (self Instance) Hide() { //gd:CanvasLayer.hide
 }
 
 /*
-Returns the transform from the [CanvasLayer]s coordinate system to the [Viewport]s coordinate system.
+Returns the transform from the [CanvasLayer]'s coordinate system to the [Viewport]'s coordinate system.
 
 [CanvasLayer]: https://pkg.go.dev/graphics.gd/classdb/CanvasLayer
 [Viewport]: https://pkg.go.dev/graphics.gd/classdb/Viewport

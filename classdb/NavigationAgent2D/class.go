@@ -311,7 +311,7 @@ func (self Instance) GetCurrentNavigationResult() NavigationPathQueryResult2D.In
 }
 
 /*
-Returns this agent's current path from start to finish in global coordinates. The path only updates when the target position is changed or the agent requires a repath. The path array is not intended to be used in direct path movement as the agent has its own internal path logic that would get corrupted by changing the path array manually. Use the intended [GetNextPathPosition] once every physics frame to receive the next path point for the agents movement as this function also updates the internal path logic.
+Returns this agent's current path from start to finish in global coordinates. The path only updates when the target position is changed or the agent requires a repath. The path array is not intended to be used in direct path movement as the agent has its own internal path logic that would get corrupted by changing the path array manually. Use the intended [GetNextPathPosition] once every physics frame to receive the next path point for the agent's movement as this function also updates the internal path logic.
 
 [GetNextPathPosition]: https://pkg.go.dev/graphics.gd/classdb/NavigationAgent2D#Instance.GetNextPathPosition
 */
@@ -589,7 +589,7 @@ func (self Instance) SetSimplifyPath(value bool) Instance { //gd:NavigationAgent
 }
 
 /*
-The path simplification amount in worlds units.
+The path simplification amount in world units.
 */
 func (self Instance) SimplifyEpsilon() Float.X { //gd:NavigationAgent2D.simplify_epsilon
 	return Float.X(Float.X(class(self).GetSimplifyEpsilon()))
@@ -735,7 +735,7 @@ func (self Instance) SetMaxNeighbors(value int) Instance { //gd:NavigationAgent2
 }
 
 /*
-The minimal amount of time for which this agent's velocities, that are computed with the collision avoidance algorithm, are safe with respect to other agents. The larger the number, the sooner the agent will respond to other agents, but less freedom in choosing its velocities. A too high value will slow down agents movement considerably. Must be positive.
+The minimal amount of time for which this agent's velocities, that are computed with the collision avoidance algorithm, are safe with respect to other agents. The larger the number, the sooner the agent will respond to other agents, but less freedom in choosing its velocities. A too high value will slow down agent movement considerably. Must be positive.
 */
 func (self Instance) TimeHorizonAgents() Float.X { //gd:NavigationAgent2D.time_horizon_agents
 	return Float.X(Float.X(class(self).GetTimeHorizonAgents()))
@@ -748,7 +748,7 @@ func (self Instance) SetTimeHorizonAgents(value Float.X) Instance { //gd:Navigat
 }
 
 /*
-The minimal amount of time for which this agent's velocities, that are computed with the collision avoidance algorithm, are safe with respect to static avoidance obstacles. The larger the number, the sooner the agent will respond to static avoidance obstacles, but less freedom in choosing its velocities. A too high value will slow down agents movement considerably. Must be positive.
+The minimal amount of time for which this agent's velocities, that are computed with the collision avoidance algorithm, are safe with respect to static avoidance obstacles. The larger the number, the sooner the agent will respond to static avoidance obstacles, but less freedom in choosing its velocities. A too high value will slow down agent movement considerably. Must be positive.
 */
 func (self Instance) TimeHorizonObstacles() Float.X { //gd:NavigationAgent2D.time_horizon_obstacles
 	return Float.X(Float.X(class(self).GetTimeHorizonObstacles()))

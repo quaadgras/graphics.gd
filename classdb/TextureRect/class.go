@@ -3,7 +3,12 @@
 /*
 A control that displays a texture, for example an icon inside a GUI. The texture's placement can be controlled with the [StretchMode] property. It can scale, tile, or stay centered inside its bounding rectangle.
 
+By default, the minimum size of [TextureRect] is equal to the assigned [Texture]'s size. If you want it to be smaller, set [ExpandMode] to [ExpandIgnoreSize].
+
+[ExpandMode]: https://pkg.go.dev/graphics.gd/classdb/TextureRect#Instance.ExpandMode
 [StretchMode]: https://pkg.go.dev/graphics.gd/classdb/TextureRect#Instance.StretchMode
+[Texture]: https://pkg.go.dev/graphics.gd/classdb/TextureRect#Instance.Texture
+[TextureRect]: https://pkg.go.dev/graphics.gd/classdb/TextureRect
 */
 package TextureRect
 

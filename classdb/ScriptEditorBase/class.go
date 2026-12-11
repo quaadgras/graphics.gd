@@ -222,54 +222,6 @@ func (self class) NameChanged() Signal.Any {
 }
 
 /*
-Emitted after script validation.
-*/
-func (self Instance) OnEditedScriptChanged(cb func(), flags ...Signal.Flags) Instance {
-	var flags_together Signal.Flags
-	for _, flag := range flags {
-		flags_together |= flag
-	}
-	gd.ObjectConnect(self.AsObject()[0], gd.NewStringName("edited_script_changed"), gd.NewCallable(cb), int64(flags_together))
-	return self
-}
-
-func (self class) EditedScriptChanged() Signal.Any {
-	return Signal.Via(gd.WrapSignal(gd.NewSignalOf(self.AsObject(), gd.NewStringName(`edited_script_changed`))))
-}
-
-/*
-Emitted when the user request to search text in the file system.
-*/
-func (self Instance) OnSearchInFilesRequested(cb func(text string), flags ...Signal.Flags) Instance {
-	var flags_together Signal.Flags
-	for _, flag := range flags {
-		flags_together |= flag
-	}
-	gd.ObjectConnect(self.AsObject()[0], gd.NewStringName("search_in_files_requested"), gd.NewCallable(cb), int64(flags_together))
-	return self
-}
-
-func (self class) SearchInFilesRequested() Signal.Any {
-	return Signal.Via(gd.WrapSignal(gd.NewSignalOf(self.AsObject(), gd.NewStringName(`search_in_files_requested`))))
-}
-
-/*
-Emitted when the user contextual goto and the item is in the same script.
-*/
-func (self Instance) OnRequestSaveHistory(cb func(), flags ...Signal.Flags) Instance {
-	var flags_together Signal.Flags
-	for _, flag := range flags {
-		flags_together |= flag
-	}
-	gd.ObjectConnect(self.AsObject()[0], gd.NewStringName("request_save_history"), gd.NewCallable(cb), int64(flags_together))
-	return self
-}
-
-func (self class) RequestSaveHistory() Signal.Any {
-	return Signal.Via(gd.WrapSignal(gd.NewSignalOf(self.AsObject(), gd.NewStringName(`request_save_history`))))
-}
-
-/*
 Emitted when the user requests contextual help.
 */
 func (self Instance) OnRequestHelp(cb func(topic string), flags ...Signal.Flags) Instance {
@@ -320,7 +272,41 @@ func (self class) GoToHelp() Signal.Any {
 }
 
 /*
-Emitted when the user changes current script or moves caret by 10 or more columns within the same script.
+Emitted when the user requests to view a specific method of a script, similar to [OnRequestOpenScriptAtLine].
+
+[OnRequestOpenScriptAtLine]: https://pkg.go.dev/graphics.gd/classdb/ScriptEditorBase#Instance.OnRequestOpenScriptAtLine
+*/
+func (self Instance) OnGoToMethod(cb func(script Object.Instance, method string), flags ...Signal.Flags) Instance {
+	var flags_together Signal.Flags
+	for _, flag := range flags {
+		flags_together |= flag
+	}
+	gd.ObjectConnect(self.AsObject()[0], gd.NewStringName("go_to_method"), gd.NewCallable(cb), int64(flags_together))
+	return self
+}
+
+func (self class) GoToMethod() Signal.Any {
+	return Signal.Via(gd.WrapSignal(gd.NewSignalOf(self.AsObject(), gd.NewStringName(`go_to_method`))))
+}
+
+/*
+Emitted when the editor requests to save a new history navigation point.
+*/
+func (self Instance) OnRequestSaveHistory(cb func(), flags ...Signal.Flags) Instance {
+	var flags_together Signal.Flags
+	for _, flag := range flags {
+		flags_together |= flag
+	}
+	gd.ObjectConnect(self.AsObject()[0], gd.NewStringName("request_save_history"), gd.NewCallable(cb), int64(flags_together))
+	return self
+}
+
+func (self class) RequestSaveHistory() Signal.Any {
+	return Signal.Via(gd.WrapSignal(gd.NewSignalOf(self.AsObject(), gd.NewStringName(`request_save_history`))))
+}
+
+/*
+Emitted when the editor requests an update to its navigation point.
 */
 func (self Instance) OnRequestSavePreviousState(cb func(state map[any]any), flags ...Signal.Flags) Instance {
 	var flags_together Signal.Flags
@@ -333,6 +319,38 @@ func (self Instance) OnRequestSavePreviousState(cb func(state map[any]any), flag
 
 func (self class) RequestSavePreviousState() Signal.Any {
 	return Signal.Via(gd.WrapSignal(gd.NewSignalOf(self.AsObject(), gd.NewStringName(`request_save_previous_state`))))
+}
+
+/*
+Emitted after script validation.
+*/
+func (self Instance) OnEditedScriptChanged(cb func(), flags ...Signal.Flags) Instance {
+	var flags_together Signal.Flags
+	for _, flag := range flags {
+		flags_together |= flag
+	}
+	gd.ObjectConnect(self.AsObject()[0], gd.NewStringName("edited_script_changed"), gd.NewCallable(cb), int64(flags_together))
+	return self
+}
+
+func (self class) EditedScriptChanged() Signal.Any {
+	return Signal.Via(gd.WrapSignal(gd.NewSignalOf(self.AsObject(), gd.NewStringName(`edited_script_changed`))))
+}
+
+/*
+Emitted when the user request to search text in the file system.
+*/
+func (self Instance) OnSearchInFilesRequested(cb func(text string), flags ...Signal.Flags) Instance {
+	var flags_together Signal.Flags
+	for _, flag := range flags {
+		flags_together |= flag
+	}
+	gd.ObjectConnect(self.AsObject()[0], gd.NewStringName("search_in_files_requested"), gd.NewCallable(cb), int64(flags_together))
+	return self
+}
+
+func (self class) SearchInFilesRequested() Signal.Any {
+	return Signal.Via(gd.WrapSignal(gd.NewSignalOf(self.AsObject(), gd.NewStringName(`search_in_files_requested`))))
 }
 
 /*
@@ -349,24 +367,6 @@ func (self Instance) OnReplaceInFilesRequested(cb func(text string), flags ...Si
 
 func (self class) ReplaceInFilesRequested() Signal.Any {
 	return Signal.Via(gd.WrapSignal(gd.NewSignalOf(self.AsObject(), gd.NewStringName(`replace_in_files_requested`))))
-}
-
-/*
-Emitted when the user requests to view a specific method of a script, similar to [OnRequestOpenScriptAtLine].
-
-[OnRequestOpenScriptAtLine]: https://pkg.go.dev/graphics.gd/classdb/ScriptEditorBase#Instance.OnRequestOpenScriptAtLine
-*/
-func (self Instance) OnGoToMethod(cb func(script Object.Instance, method string), flags ...Signal.Flags) Instance {
-	var flags_together Signal.Flags
-	for _, flag := range flags {
-		flags_together |= flag
-	}
-	gd.ObjectConnect(self.AsObject()[0], gd.NewStringName("go_to_method"), gd.NewCallable(cb), int64(flags_together))
-	return self
-}
-
-func (self class) GoToMethod() Signal.Any {
-	return Signal.Via(gd.WrapSignal(gd.NewSignalOf(self.AsObject(), gd.NewStringName(`go_to_method`))))
 }
 
 func (o class) AsScriptEditorBase() Advanced                    { return Advanced(o) }

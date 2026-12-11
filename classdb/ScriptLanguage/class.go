@@ -182,9 +182,24 @@ func init() {
 type ScriptNameCasing int64 //gd:ScriptLanguage.ScriptNameCasing
 
 const (
-	ScriptNameCasingAuto       ScriptNameCasing = 0
+	// Used by [ProjectSettings] "editor/naming/script_name_casing" to set the default script name casing to the script language's preferred casing.
+	//
+	// [ProjectSettings]: https://pkg.go.dev/graphics.gd/classdb/ProjectSettings
+	ScriptNameCasingAuto ScriptNameCasing = 0
+	// Used by [ProjectSettings] "editor/naming/script_name_casing" to set the default script name casing to PascalCase.
+	//
+	// [ProjectSettings]: https://pkg.go.dev/graphics.gd/classdb/ProjectSettings
 	ScriptNameCasingPascalCase ScriptNameCasing = 1
-	ScriptNameCasingSnakeCase  ScriptNameCasing = 2
-	ScriptNameCasingKebabCase  ScriptNameCasing = 3
-	ScriptNameCasingCamelCase  ScriptNameCasing = 4
+	// Used by [ProjectSettings] "editor/naming/script_name_casing" to set the default script name casing to snake_case.
+	//
+	// [ProjectSettings]: https://pkg.go.dev/graphics.gd/classdb/ProjectSettings
+	ScriptNameCasingSnakeCase ScriptNameCasing = 2
+	// Used by [ProjectSettings] "editor/naming/script_name_casing" to set the default script name casing to kebab-case.
+	//
+	// [ProjectSettings]: https://pkg.go.dev/graphics.gd/classdb/ProjectSettings
+	ScriptNameCasingKebabCase ScriptNameCasing = 3
+	// Used by [ProjectSettings] "editor/naming/script_name_casing" to set the default script name casing to camelCase.
+	//
+	// [ProjectSettings]: https://pkg.go.dev/graphics.gd/classdb/ProjectSettings
+	ScriptNameCasingCamelCase ScriptNameCasing = 4
 )

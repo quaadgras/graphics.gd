@@ -30,6 +30,7 @@ import "graphics.gd/variant/Float"
 import "graphics.gd/variant/Object"
 import "graphics.gd/variant/Packed"
 import "graphics.gd/variant/Path"
+import "graphics.gd/variant/Projection"
 import "graphics.gd/variant/RID"
 import "graphics.gd/variant/Rect2"
 import "graphics.gd/variant/Rect2i"
@@ -166,6 +167,14 @@ type Interface interface {
 	// [Transform3D.BasisOrigin]: https://pkg.go.dev/graphics.gd/variant/Transform3D#BasisOrigin
 	// [XRCamera3D]: https://pkg.go.dev/graphics.gd/classdb/XRCamera3D
 	GetCameraTransform() Transform3D.BasisOrigin
+	// Gets an array of projection matrices for each view for tracker 'tracker_name'. 'tracker_name' must refer to an [XRPositionalTracker] used as a camera. Returns an empty array if this interface is not responsible for this tracker.
+	//
+	// [XRPositionalTracker]: https://pkg.go.dev/graphics.gd/classdb/XRPositionalTracker
+	GetCameraProjections(tracker_name string, aspect Float.X, z_near Float.X, z_far Float.X) []Projection.XYZW
+	// Gets an array of offset transforms for each view for tracker 'tracker_name'. 'tracker_name' must refer to an [XRPositionalTracker] used as a camera. Returns an empty array if this interface is not responsible for this tracker.
+	//
+	// [XRPositionalTracker]: https://pkg.go.dev/graphics.gd/classdb/XRPositionalTracker
+	GetCameraOffsets(tracker_name string) []Transform3D.BasisOrigin
 	// Returns a [Transform3D.BasisOrigin] for a given view.
 	//
 	// [Transform3D.BasisOrigin]: https://pkg.go.dev/graphics.gd/variant/Transform3D#BasisOrigin
@@ -263,6 +272,12 @@ func (self implementation) GetViewCount() (_ int) {
 	return
 }
 func (self implementation) GetCameraTransform() (_ Transform3D.BasisOrigin) {
+	return
+}
+func (self implementation) GetCameraProjections(tracker_name string, aspect Float.X, z_near Float.X, z_far Float.X) (_ []Projection.XYZW) {
+	return
+}
+func (self implementation) GetCameraOffsets(tracker_name string) (_ []Transform3D.BasisOrigin) {
 	return
 }
 func (self implementation) GetTransformForView(view int, cam_transform Transform3D.BasisOrigin) (_ Transform3D.BasisOrigin) {
@@ -480,6 +495,49 @@ func (Instance) _get_camera_transform(impl func(ptr gdclass.Receiver) Transform3
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, gd.Transposed(Transform3D.BasisOrigin(ret)))
+	}
+}
+
+/*
+Gets an array of projection matrices for each view for tracker 'tracker_name'. 'tracker_name' must refer to an [XRPositionalTracker] used as a camera. Returns an empty array if this interface is not responsible for this tracker.
+
+[XRPositionalTracker]: https://pkg.go.dev/graphics.gd/classdb/XRPositionalTracker
+*/
+func (Instance) _get_camera_projections(impl func(ptr gdclass.Receiver, tracker_name string, aspect Float.X, z_near Float.X, z_far Float.X) []Projection.XYZW) (cb gd.ExtensionClassCallVirtualFunc) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var tracker_name = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
+		defer pointers.End(gd.InternalStringName(tracker_name))
+		var aspect = gd.UnsafeGet[float64](p_args, 1)
+		var z_near = gd.UnsafeGet[float64](p_args, 2)
+		var z_far = gd.UnsafeGet[float64](p_args, 3)
+		self := gdclass.ReceiverOf(class)
+		ret := impl(self, tracker_name.String(), Float.X(aspect), Float.X(z_near), Float.X(z_far))
+		ptr, ok := pointers.End(gd.InternalArray(gd.ArrayFromSlice[Array.Contains[Projection.XYZW]](ret)))
+
+		if !ok {
+			return
+		}
+		gd.UnsafeReplaceArray(p_back, ptr)
+	}
+}
+
+/*
+Gets an array of offset transforms for each view for tracker 'tracker_name'. 'tracker_name' must refer to an [XRPositionalTracker] used as a camera. Returns an empty array if this interface is not responsible for this tracker.
+
+[XRPositionalTracker]: https://pkg.go.dev/graphics.gd/classdb/XRPositionalTracker
+*/
+func (Instance) _get_camera_offsets(impl func(ptr gdclass.Receiver, tracker_name string) []Transform3D.BasisOrigin) (cb gd.ExtensionClassCallVirtualFunc) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var tracker_name = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
+		defer pointers.End(gd.InternalStringName(tracker_name))
+		self := gdclass.ReceiverOf(class)
+		ret := impl(self, tracker_name.String())
+		ptr, ok := pointers.End(gd.InternalArray(gd.ArrayFromSlice[Array.Contains[Transform3D.BasisOrigin]](ret)))
+
+		if !ok {
+			return
+		}
+		gd.UnsafeReplaceArray(p_back, ptr)
 	}
 }
 
@@ -907,6 +965,37 @@ func (class) _get_camera_transform(impl func(ptr gdclass.Receiver) Transform3D.B
 		gd.UnsafeSet(p_back, gd.Transposed(ret))
 	}
 }
+func (class) _get_camera_projections(impl func(ptr gdclass.Receiver, tracker_name String.Name, aspect float64, z_near float64, z_far float64) Array.Contains[Projection.XYZW]) (cb gd.ExtensionClassCallVirtualFunc) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var tracker_name = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
+		defer pointers.End(gd.InternalStringName(tracker_name))
+		var aspect = gd.UnsafeGet[float64](p_args, 1)
+		var z_near = gd.UnsafeGet[float64](p_args, 2)
+		var z_far = gd.UnsafeGet[float64](p_args, 3)
+		self := gdclass.ReceiverOf(class)
+		ret := impl(self, tracker_name, aspect, z_near, z_far)
+		ptr, ok := pointers.End(gd.InternalArray(ret))
+
+		if !ok {
+			return
+		}
+		gd.UnsafeReplaceArray(p_back, ptr)
+	}
+}
+func (class) _get_camera_offsets(impl func(ptr gdclass.Receiver, tracker_name String.Name) Array.Contains[Transform3D.BasisOrigin]) (cb gd.ExtensionClassCallVirtualFunc) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var tracker_name = String.Name(String.Via(gd.WrapStringName(pointers.Pin(pointers.New[gd.StringName](gd.UnsafeGet[gdunsafe.StringName](p_args, 0))))))
+		defer pointers.End(gd.InternalStringName(tracker_name))
+		self := gdclass.ReceiverOf(class)
+		ret := impl(self, tracker_name)
+		ptr, ok := pointers.End(gd.InternalArray(ret))
+
+		if !ok {
+			return
+		}
+		gd.UnsafeReplaceArray(p_back, ptr)
+	}
+}
 func (class) _get_transform_for_view(impl func(ptr gdclass.Receiver, view int64, cam_transform Transform3D.BasisOrigin) Transform3D.BasisOrigin) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var view = gd.UnsafeGet[int64](p_args, 0)
@@ -1153,6 +1242,10 @@ func (self class) Virtual(name string) reflect.Value {
 		return reflect.ValueOf(self._get_view_count)
 	case "_get_camera_transform":
 		return reflect.ValueOf(self._get_camera_transform)
+	case "_get_camera_projections":
+		return reflect.ValueOf(self._get_camera_projections)
+	case "_get_camera_offsets":
+		return reflect.ValueOf(self._get_camera_offsets)
 	case "_get_transform_for_view":
 		return reflect.ValueOf(self._get_transform_for_view)
 	case "_get_projection_for_view":
@@ -1224,6 +1317,10 @@ func (self Instance) Virtual(name string) reflect.Value {
 		return reflect.ValueOf(self._get_view_count)
 	case "_get_camera_transform":
 		return reflect.ValueOf(self._get_camera_transform)
+	case "_get_camera_projections":
+		return reflect.ValueOf(self._get_camera_projections)
+	case "_get_camera_offsets":
+		return reflect.ValueOf(self._get_camera_offsets)
 	case "_get_transform_for_view":
 		return reflect.ValueOf(self._get_transform_for_view)
 	case "_get_projection_for_view":

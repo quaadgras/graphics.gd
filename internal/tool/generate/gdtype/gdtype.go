@@ -103,6 +103,9 @@ func (name Name) ConvertToSimple(val, simple string) string {
 		val = after
 		val = strings.TrimSuffix(val, ")")
 	}
+	if strings.HasPrefix(string(name), "Dictionary.Map[") {
+		return fmt.Sprintf("gd.DictionaryMapFromMap[%v](%v)", name, val)
+	}
 	if strings.HasPrefix(string(name), "Array.Contains[") {
 		return fmt.Sprintf("gd.ArrayFromSlice[%v](%v)", name, val)
 	}
@@ -159,6 +162,9 @@ func (name Name) ConvertToSimple(val, simple string) string {
 func (name Name) ConvertToGo(val string, simple string) string {
 	if strings.HasPrefix(string(name), "Engine.Pointer[") || name == "uintptr" {
 		return val
+	}
+	if strings.HasPrefix(string(name), "Dictionary.Map[") {
+		return fmt.Sprintf("gd.DictionaryAs[%s](%s.Any())", simple, val)
 	}
 	if strings.HasPrefix(string(name), "Array.Contains[") {
 		return fmt.Sprintf("gd.ArrayAs[%s](gd.InternalArray(%s))", simple, val)
@@ -252,6 +258,9 @@ func (name Name) loadFromRawPointerValue(val string, pin bool) string {
 	// convenience values are not freed underneath their holder by the main
 	// thread's per-frame pointers.Cycle. Pinned callback arguments pass
 	// through the helpers unchanged.
+	if strings.HasPrefix(string(name), "Dictionary.Map[") {
+		return fmt.Sprintf("Dictionary.Through(gd.WrapDictionary[%s](%s))", strings.TrimSuffix(strings.TrimPrefix(string(name), "Dictionary.Map["), "]"), newFunc("gd.Dictionary", val))
+	}
 	if strings.HasPrefix(string(name), "Array.Contains[") {
 		_, elem, _ := strings.Cut(string(name), "Array.Contains[")
 		elem = strings.TrimSuffix(elem, "]")
@@ -330,6 +339,9 @@ func (name Name) EndPointer(val string) string {
 	if name == "uintptr" {
 		return fmt.Sprintf("func(v uintptr)(uintptr,bool){return v,true}(%s)", val)
 	}
+	if strings.HasPrefix(string(name), "Dictionary.Map[") {
+		return fmt.Sprintf("pointers.End(gd.InternalDictionary(%v))", val)
+	}
 	if strings.HasPrefix(string(name), "Array.Contains[") {
 		return fmt.Sprintf("pointers.End(gd.InternalArray(%v))", val)
 	}
@@ -395,6 +407,9 @@ func (name Name) LoadOntoCallFrame(val string) string {
 	if name == "uintptr" {
 		return fmt.Sprintf("\tcallframe.Arg(frame, gd.PointerOf(%s))\n", val)
 	}
+	if strings.HasPrefix(string(name), "Dictionary.Map[") {
+		return fmt.Sprintf("\tcallframe.Arg(frame, pointers.Get(gd.InternalDictionary(%v)))\n", val)
+	}
 	if strings.HasPrefix(string(name), "Array.Contains[") {
 		return fmt.Sprintf("\tcallframe.Arg(frame, pointers.Get(gd.InternalArray(%v)))\n", val)
 	}
@@ -450,6 +465,9 @@ func (name Name) IsPointer() (string, bool) {
 	if t == "uintptr" {
 		return "gdunsafe.Pointer", true
 	}
+	if strings.HasPrefix(t, "Dictionary.Map[") {
+		return "gdunsafe.Dictionary", true
+	}
 	if strings.HasPrefix(t, "Array.Contains[") {
 		return "gdunsafe.Array", true
 	}
@@ -504,6 +522,9 @@ func (name Name) CallframeType() string {
 	}
 	if name == "uintptr" {
 		return "gdunsafe.Pointer"
+	}
+	if strings.HasPrefix(string(name), "Dictionary.Map[") {
+		return "gdunsafe.Dictionary"
 	}
 	if strings.HasPrefix(string(name), "Array.Contains[") {
 		return "gdunsafe.Array"
@@ -570,6 +591,9 @@ func (name Name) CallframeValue(val string) string {
 	}
 	if name == "uintptr" {
 		return fmt.Sprintf("gd.PointerOf(%s)", val)
+	}
+	if strings.HasPrefix(string(name), "Dictionary.Map[") {
+		return fmt.Sprintf("pointers.Get(gd.InternalDictionary(%v))", val)
 	}
 	if strings.HasPrefix(string(name), "Array.Contains[") {
 		return fmt.Sprintf("pointers.Get(gd.InternalArray(%v))", val)

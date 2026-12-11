@@ -15,6 +15,8 @@ Note: Most viewport, caret, and edit methods contain a caret_index argument for 
 
 Note: When holding down Alt, the vertical scroll wheel will scroll 5 times as fast as it would normally do. This also works in the Godot script editor.
 
+Note: Line and column numbers are [i]zero-based[/i], like elements of an array. For example, the first line of text can be retrieved by [code]get_line(0)[/code], the second line by [code]get_line(1)[/code], and so on.
+
 [CaretMultiple]: https://pkg.go.dev/graphics.gd/classdb/TextEdit#Instance.CaretMultiple
 [CodeEdit]: https://pkg.go.dev/graphics.gd/classdb/CodeEdit
 */
@@ -287,6 +289,8 @@ var methods struct {
 	is_caret_after_selection_origin                   gdunsafe.Method `hash:"1051549951"`
 	deselect                                          gdunsafe.Method `hash:"1025054187"`
 	delete_selection                                  gdunsafe.Method `hash:"1025054187"`
+	set_selection_handle_enabled                      gdunsafe.Method `hash:"2586408642"`
+	is_selection_handle_enabled                       gdunsafe.Method `hash:"36873697"`
 	set_line_wrapping_mode                            gdunsafe.Method `hash:"2525115309"`
 	get_line_wrapping_mode                            gdunsafe.Method `hash:"3562716114"`
 	set_autowrap_mode                                 gdunsafe.Method `hash:"3289138044"`
@@ -551,7 +555,7 @@ func (self Instance) SetTabSize(size int) Instance { //gd:TextEdit.set_tab_size
 }
 
 /*
-Returns the [TextEdit]'s' tab size.
+Returns the [TextEdit]'s tab size.
 
 [TextEdit]: https://pkg.go.dev/graphics.gd/classdb/TextEdit
 */
@@ -582,9 +586,10 @@ func (self Instance) IsOvertypeModeEnabled() bool { //gd:TextEdit.is_overtype_mo
 }
 
 /*
-Performs a full reset of [TextEdit], including undo history.
+Clears all text and related state. This clears the text content, selections, carets, and gutter line data. If [Editable] is false, clears the undo history, otherwise preserves it. Does not reset other values (such as [PlaceholderText], font, colors) to their defaults.
 
-[TextEdit]: https://pkg.go.dev/graphics.gd/classdb/TextEdit
+[Editable]: https://pkg.go.dev/graphics.gd/classdb/TextEdit#Instance.Editable
+[PlaceholderText]: https://pkg.go.dev/graphics.gd/classdb/TextEdit#Instance.PlaceholderText
 */
 func (self Instance) Clear() { //gd:TextEdit.clear
 	Advanced(self).Clear()
@@ -783,7 +788,7 @@ func (self MoreArgs) Backspace(caret_index int) { //gd:TextEdit.backspace
 }
 
 /*
-Cut's the current selection. Can be overridden with [Cut].
+Cuts the current selection. Can be overridden with [Cut].
 
 [Cut]: https://pkg.go.dev/graphics.gd/classdb/TextEdit#Interface
 */
@@ -792,7 +797,7 @@ func (self Instance) Cut() { //gd:TextEdit.cut
 }
 
 /*
-Cut's the current selection. Can be overridden with [Cut].
+Cuts the current selection. Can be overridden with [Cut].
 
 [Cut]: https://pkg.go.dev/graphics.gd/classdb/TextEdit#Interface
 */
@@ -1004,7 +1009,7 @@ func (self Instance) GetLocalMousePos() Vector2.XY { //gd:TextEdit.get_local_mou
 }
 
 /*
-Returns the word at 'position'.
+Returns the word at 'position' (in pixels).
 */
 func (self Instance) GetWordAtPos(position Vector2.XY) string { //gd:TextEdit.get_word_at_pos
 	return string(Advanced(self).GetWordAtPos(Vector2.XY(position)).String())
@@ -2602,6 +2607,19 @@ func (self Instance) SetTabInputMode(value bool) Instance { //gd:TextEdit.tab_in
 }
 
 /*
+If true, enables the handles used for text selection. These handles are only visible on touchscreen and can be dragged to adjust the selected text range.
+*/
+func (self Instance) SelectionHandleEnabled() bool { //gd:TextEdit.selection_handle_enabled
+	return bool(class(self).IsSelectionHandleEnabled())
+}
+
+// SetSelectionHandleEnabled sets the property returned by [IsSelectionHandleEnabled]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetSelectionHandleEnabled(value bool) Instance { //gd:TextEdit.selection_handle_enabled
+	class(self).SetSelectionHandleEnabled(value)
+	return self
+}
+
+/*
 If true, the native virtual keyboard is enabled on platforms that support it.
 */
 func (self Instance) VirtualKeyboardEnabled() bool { //gd:TextEdit.virtual_keyboard_enabled
@@ -4122,6 +4140,18 @@ func (self class) DeleteSelection(caret_index int64) { //gd:TextEdit.delete_sele
 	r_args := struct{ caret_index int64 }{caret_index}
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.delete_selection, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) SetSelectionHandleEnabled(enable bool) { //gd:TextEdit.set_selection_handle_enabled
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_selection_handle_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) IsSelectionHandleEnabled() bool { //gd:TextEdit.is_selection_handle_enabled
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_selection_handle_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
 }
 func (self class) SetLineWrappingMode(mode LineWrappingMode) { //gd:TextEdit.set_line_wrapping_mode
 	r_args := struct{ mode LineWrappingMode }{mode}

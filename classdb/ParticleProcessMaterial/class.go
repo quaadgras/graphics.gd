@@ -378,6 +378,21 @@ func (self Instance) SetParticleFlagInheritEmitterScale(value bool) Instance { /
 }
 
 /*
+If true, preserves the color given by manual emission. To use when using [GPUParticles3D.EmitParticle] or when working with subemitters.
+
+[GPUParticles3D.EmitParticle]: https://pkg.go.dev/graphics.gd/classdb/GPUParticles3D#Instance.EmitParticle
+*/
+func (self Instance) ParticleFlagPreserveColor() bool { //gd:ParticleProcessMaterial.particle_flag_preserve_color
+	return bool(class(self).GetParticleFlag(5))
+}
+
+// SetParticleFlagPreserveColor sets the property returned by [GetParticleFlag]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetParticleFlagPreserveColor(value bool) Instance { //gd:ParticleProcessMaterial.particle_flag_preserve_color
+	class(self).SetParticleFlag(5, value)
+	return self
+}
+
+/*
 The offset for the [EmissionShape], in local space.
 
 [EmissionShape]: https://pkg.go.dev/graphics.gd/classdb/ParticleProcessMaterial#Instance.EmissionShape
@@ -3071,11 +3086,24 @@ const (
 	//
 	// [ParticleFlagDisableZ]: https://pkg.go.dev/graphics.gd/classdb/#Instance.ParticleFlagDisableZ
 	// [SetParticleFlag]: https://pkg.go.dev/graphics.gd/classdb/#Instance.SetParticleFlag
-	ParticleFlagDisableZ            ParticleFlags = 2
-	ParticleFlagDampingAsFriction   ParticleFlags = 3
+	ParticleFlagDisableZ ParticleFlags = 2
+	// Use with [SetParticleFlag] to set [ParticleFlagDampingAsFriction].
+	//
+	// [ParticleFlagDampingAsFriction]: https://pkg.go.dev/graphics.gd/classdb/#Instance.ParticleFlagDampingAsFriction
+	// [SetParticleFlag]: https://pkg.go.dev/graphics.gd/classdb/#Instance.SetParticleFlag
+	ParticleFlagDampingAsFriction ParticleFlags = 3
+	// Use with [SetParticleFlag] to set [ParticleFlagInheritEmitterScale].
+	//
+	// [ParticleFlagInheritEmitterScale]: https://pkg.go.dev/graphics.gd/classdb/#Instance.ParticleFlagInheritEmitterScale
+	// [SetParticleFlag]: https://pkg.go.dev/graphics.gd/classdb/#Instance.SetParticleFlag
 	ParticleFlagInheritEmitterScale ParticleFlags = 4
+	// Use with [SetParticleFlag] to set [ParticleFlagPreserveColor].
+	//
+	// [ParticleFlagPreserveColor]: https://pkg.go.dev/graphics.gd/classdb/#Instance.ParticleFlagPreserveColor
+	// [SetParticleFlag]: https://pkg.go.dev/graphics.gd/classdb/#Instance.SetParticleFlag
+	ParticleFlagPreserveColor ParticleFlags = 5
 	// Represents the size of the [ParticleFlags] enum.
-	ParticleFlagMax ParticleFlags = 5
+	ParticleFlagMax ParticleFlags = 6
 )
 
 type EmissionShape int64 //gd:ParticleProcessMaterial.EmissionShape

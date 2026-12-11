@@ -122,8 +122,8 @@ var Callables = map[string][]string{
 	"UndoRedo.add_undo_method.callable":                                  {"void"},
 	"WorkerThreadPool.add_task.action":                                   {"void", "int"},
 	"WorkerThreadPool.add_group_task.action":                             {"void", "int"},
-	"EditorContextMenuPlugin.add_menu_shortcut.callback":                 {"void", "Array array"},
-	"EditorContextMenuPlugin.add_context_menu_item.callback":             {"void", "Array array"},
+	"EditorContextMenuPlugin.add_menu_shortcut.callback":                 {"void", "Variant data"}, // a Dictionary since Godot 4.8, an Array if the deprecated _popup_menu is implemented
+	"EditorContextMenuPlugin.add_context_menu_item.callback":             {"void", "Variant data"}, // a Dictionary since Godot 4.8, an Array if the deprecated _popup_menu is implemented
 	"EditorExportPlatform.export_project_files.save_cb": {"void",
 		"String file_path", "PackedByteArray file_data", "int file_index", "int file_count", "PackedStringArray encryption_include_filters",
 		"PackedStringArray encryption_exclude_filters", "PackedByteArray encryption_key",
@@ -173,4 +173,9 @@ var Callables = map[string][]string{
 	"OpenXRSpatialEntityExtension.discover_spatial_entities_with_component_data.user_callback": {},
 	"OpenXRSpatialMarkerTrackingCapability.start_entity_discovery.user_callback":               {},
 	"OpenXRSpatialPlaneTrackingCapability.start_entity_discovery.user_callback":                {},
+
+	// --- Godot 4.8 additions ---
+	"DisplayServer.send_toast_notification.callback":                      {"void", "int id", "enum::DisplayServer.NotificationStatus status"},
+	"OpenXRSpatialEntityExtension.create_spatial_context.failed_callback": {"void", "int result", "bool request_failed"},
+	"ScenePaint2DEditor.register_scene_provider.callback":                 {"Node2D"},
 }

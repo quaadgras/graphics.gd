@@ -42,6 +42,7 @@ import "graphics.gd/variant/AABB"
 import "graphics.gd/variant/Array"
 import "graphics.gd/variant/Basis"
 import "graphics.gd/variant/Callable"
+import "graphics.gd/variant/Color"
 import "graphics.gd/variant/Dictionary"
 import "graphics.gd/variant/Error"
 import "graphics.gd/variant/Float"
@@ -175,6 +176,10 @@ var methods struct {
 	get_bake_mesh_instance             gdunsafe.Method `hash:"937000113"`
 	clear_baked_meshes                 gdunsafe.Method `hash:"3218959716"`
 	make_baked_meshes                  gdunsafe.Method `hash:"3609286057"`
+	set_debug_show_octants             gdunsafe.Method `hash:"2586408642"`
+	get_debug_show_octants             gdunsafe.Method `hash:"36873697"`
+	set_debug_octant_color             gdunsafe.Method `hash:"2920490490"`
+	get_debug_octant_color             gdunsafe.Method `hash:"3444240500"`
 }
 
 func init() {
@@ -349,8 +354,11 @@ func (self Instance) LocalToMap(local_position Vector3.XYZ) Vector3i.XYZ { //gd:
 }
 
 /*
-Returns the position of a grid cell in the GridMap's local coordinate space. To convert the returned value into global coordinates, use [Node3D.ToGlobal]. See also [LocalToMap].
+Returns the position of a grid cell in the GridMap's local coordinate space. The returned position is centered according to the values of [CellCenterX], [CellCenterY], and [CellCenterZ]. To convert the returned value into global coordinates, use [Node3D.ToGlobal]. See also [LocalToMap].
 
+[CellCenterX]: https://pkg.go.dev/graphics.gd/classdb/GridMap#Instance.CellCenterX
+[CellCenterY]: https://pkg.go.dev/graphics.gd/classdb/GridMap#Instance.CellCenterY
+[CellCenterZ]: https://pkg.go.dev/graphics.gd/classdb/GridMap#Instance.CellCenterZ
 [LocalToMap]: https://pkg.go.dev/graphics.gd/classdb/GridMap#Instance.LocalToMap
 [Node3D.ToGlobal]: https://pkg.go.dev/graphics.gd/classdb/Node3D#Instance.ToGlobal
 */
@@ -742,6 +750,35 @@ func (self Instance) SetBakeNavigation(value bool) Instance { //gd:GridMap.bake_
 	return self
 }
 
+/*
+If true, shows debug visuals for octants.
+*/
+func (self Instance) DebugShowOctants() bool { //gd:GridMap.debug_show_octants
+	return bool(class(self).GetDebugShowOctants())
+}
+
+// SetDebugShowOctants sets the property returned by [GetDebugShowOctants]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetDebugShowOctants(value bool) Instance { //gd:GridMap.debug_show_octants
+	class(self).SetDebugShowOctants(value)
+	return self
+}
+
+/*
+The [Color.RGBA] used for rendering octant debug visuals when [DebugShowOctants] is enabled.
+
+[Color.RGBA]: https://pkg.go.dev/graphics.gd/variant/Color#RGBA
+[DebugShowOctants]: https://pkg.go.dev/graphics.gd/classdb/GridMap#Instance.DebugShowOctants
+*/
+func (self Instance) DebugOctantColor() Color.RGBA { //gd:GridMap.debug_octant_color
+	return Color.RGBA(class(self).GetDebugOctantColor())
+}
+
+// SetDebugOctantColor sets the property returned by [GetDebugOctantColor]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetDebugOctantColor(value Color.RGBA) Instance { //gd:GridMap.debug_octant_color
+	class(self).SetDebugOctantColor(Color.RGBA(value))
+	return self
+}
+
 func (self class) SetCollisionLayer(layer int64) { //gd:GridMap.set_collision_layer
 	r_args := struct{ layer int64 }{layer}
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
@@ -1104,6 +1141,30 @@ func (self class) MakeBakedMeshes(gen_lightmap_uv bool, lightmap_uv_texel_size f
 	}{gen_lightmap_uv, lightmap_uv_texel_size}
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.make_baked_meshes, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)|(gdunsafe.ShapeFloat<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) SetDebugShowOctants(enable bool) { //gd:GridMap.set_debug_show_octants
+	r_args := struct{ enable bool }{enable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_debug_show_octants, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) GetDebugShowOctants() bool { //gd:GridMap.get_debug_show_octants
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_debug_show_octants, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) SetDebugOctantColor(color Color.RGBA) { //gd:GridMap.set_debug_octant_color
+	r_args := struct{ color Color.RGBA }{color}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_debug_octant_color, gdunsafe.Shape(0|(gdunsafe.ShapeColor<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) GetDebugOctantColor() Color.RGBA { //gd:GridMap.get_debug_octant_color
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Color.RGBA](methods.get_debug_octant_color, gdunsafe.Shape(gdunsafe.ShapeColor), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
 }
 
 /*

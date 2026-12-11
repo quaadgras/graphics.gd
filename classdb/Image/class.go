@@ -130,7 +130,7 @@ var methods struct {
 	crop                   gdunsafe.Method `hash:"3937882851"`
 	flip_x                 gdunsafe.Method `hash:"3218959716"`
 	flip_y                 gdunsafe.Method `hash:"3218959716"`
-	generate_mipmaps       gdunsafe.Method `hash:"1633102583"`
+	generate_mipmaps       gdunsafe.Method `hash:"991832544"`
 	clear_mipmaps          gdunsafe.Method `hash:"3218959716"`
 	create                 gdunsafe.Method `hash:"986942177"`
 	create_empty           gdunsafe.Method `hash:"986942177"`
@@ -152,8 +152,8 @@ var methods struct {
 	detect_alpha           gdunsafe.Method `hash:"2030116505"`
 	is_invisible           gdunsafe.Method `hash:"36873697"`
 	detect_used_channels   gdunsafe.Method `hash:"2703139984"`
-	compress               gdunsafe.Method `hash:"2975424957"`
-	compress_from_channels gdunsafe.Method `hash:"4212890953"`
+	compress               gdunsafe.Method `hash:"3872125418"`
+	compress_from_channels gdunsafe.Method `hash:"2576825933"`
 	decompress             gdunsafe.Method `hash:"166280745"`
 	is_compressed          gdunsafe.Method `hash:"36873697"`
 	rotate_90              gdunsafe.Method `hash:"1901204267"`
@@ -356,12 +356,16 @@ Generates mipmaps for the image. Mipmaps are precalculated lower-resolution copi
 
 It is possible to check if the image has mipmaps by calling [HasMipmaps] or [GetMipmapCount]. Calling [GenerateMipmaps] on an image that already has mipmaps will replace existing mipmaps in the image.
 
+If 'preserve_alpha_test_coverage' is true it automatically adjusts alpha values to maintain consistent coverage when alpha testing is used. This is especially useful for hair, foliage, or other alpha-tested materials, as it prevents fading or popping artifacts across mipmap levels (LODs). This option is intended for color textures and clamps the alpha channel in the 0.0 - 1.0 range.
+
+The 'alpha_test_threshold' parameter is the alpha threshold used when preserving alpha test coverage across mipmap levels. The coverage is measured at mipmap 0 using the setting and the lower mipmaps are adjusted to match that coverage. Higher values preserve more detail, lower values create softer edges. Note that this threshold is independent from the Alpha Scissor Threshold set on the material and they both may need to be tuned for optimal results.
+
 [GenerateMipmaps]: https://pkg.go.dev/graphics.gd/classdb/Image#Instance.GenerateMipmaps
 [GetMipmapCount]: https://pkg.go.dev/graphics.gd/classdb/Image#Instance.GetMipmapCount
 [HasMipmaps]: https://pkg.go.dev/graphics.gd/classdb/Image#Instance.HasMipmaps
 */
 func (self Instance) GenerateMipmaps() error { //gd:Image.generate_mipmaps
-	return error(gd.ToError(Advanced(self).GenerateMipmaps(false)))
+	return error(gd.ToError(Advanced(self).GenerateMipmaps(false, false, float64(0.5))))
 }
 
 /*
@@ -369,12 +373,16 @@ Generates mipmaps for the image. Mipmaps are precalculated lower-resolution copi
 
 It is possible to check if the image has mipmaps by calling [HasMipmaps] or [GetMipmapCount]. Calling [GenerateMipmaps] on an image that already has mipmaps will replace existing mipmaps in the image.
 
+If 'preserve_alpha_test_coverage' is true it automatically adjusts alpha values to maintain consistent coverage when alpha testing is used. This is especially useful for hair, foliage, or other alpha-tested materials, as it prevents fading or popping artifacts across mipmap levels (LODs). This option is intended for color textures and clamps the alpha channel in the 0.0 - 1.0 range.
+
+The 'alpha_test_threshold' parameter is the alpha threshold used when preserving alpha test coverage across mipmap levels. The coverage is measured at mipmap 0 using the setting and the lower mipmaps are adjusted to match that coverage. Higher values preserve more detail, lower values create softer edges. Note that this threshold is independent from the Alpha Scissor Threshold set on the material and they both may need to be tuned for optimal results.
+
 [GenerateMipmaps]: https://pkg.go.dev/graphics.gd/classdb/Image#Instance.GenerateMipmaps
 [GetMipmapCount]: https://pkg.go.dev/graphics.gd/classdb/Image#Instance.GetMipmapCount
 [HasMipmaps]: https://pkg.go.dev/graphics.gd/classdb/Image#Instance.HasMipmaps
 */
-func (self MoreArgs) GenerateMipmaps(renormalize bool) error { //gd:Image.generate_mipmaps
-	return error(gd.ToError(Advanced(self).GenerateMipmaps(renormalize)))
+func (self MoreArgs) GenerateMipmaps(renormalize bool, preserve_alpha_test_coverage bool, alpha_test_threshold Float.X) error { //gd:Image.generate_mipmaps
+	return error(gd.ToError(Advanced(self).GenerateMipmaps(renormalize, preserve_alpha_test_coverage, float64(alpha_test_threshold))))
 }
 
 /*
@@ -640,7 +648,7 @@ Compresses the image with a VRAM-compressed format to use less memory. Can not d
 
 The 'source' parameter helps to pick the best compression method for DXT and ETC2 formats. It is ignored for ASTC compression.
 
-The 'astc_format' parameter is only taken into account when using ASTC compression; it is ignored for all other formats.
+The 'profile' lets the user pick whether the compression should prioritize quality or a smaller size. Only ASTC compression uses this currently.
 
 Note: [Compress] is only supported in editor builds. When run in an exported project, this method always returns [ErrUnavailable].
 
@@ -655,22 +663,22 @@ Compresses the image with a VRAM-compressed format to use less memory. Can not d
 
 The 'source' parameter helps to pick the best compression method for DXT and ETC2 formats. It is ignored for ASTC compression.
 
-The 'astc_format' parameter is only taken into account when using ASTC compression; it is ignored for all other formats.
+The 'profile' lets the user pick whether the compression should prioritize quality or a smaller size. Only ASTC compression uses this currently.
 
 Note: [Compress] is only supported in editor builds. When run in an exported project, this method always returns [ErrUnavailable].
 
 [Compress]: https://pkg.go.dev/graphics.gd/classdb/Image#Instance.Compress
 */
-func (self MoreArgs) Compress(mode CompressMode, source CompressSource, astc_format ASTCFormat) error { //gd:Image.compress
-	return error(gd.ToError(Advanced(self).Compress(mode, source, astc_format)))
+func (self MoreArgs) Compress(mode CompressMode, source CompressSource, profile CompressProfile) error { //gd:Image.compress
+	return error(gd.ToError(Advanced(self).Compress(mode, source, profile)))
 }
 
 /*
 Compresses the image with a VRAM-compressed format to use less memory. Can not directly access pixel data while the image is compressed. Returns error if the chosen compression mode is not available.
 
-This is an alternative to [Compress] that lets the user supply the channels used in order for the compressor to pick the best DXT and ETC2 formats. For other formats (non DXT or ETC2), this argument is ignored.
+This is an alternative to [Compress] that lets the user supply the channels used in order for the compressor to pick the best DXT, ETC2, and ASTC formats. For other formats (non DXT, ETC2, or ASTC), this argument is ignored.
 
-The 'astc_format' parameter is only taken into account when using ASTC compression; it is ignored for all other formats.
+The 'profile' lets the user pick whether the compression should prioritize quality or a smaller size. Only ASTC compression uses this currently.
 
 Note: [CompressFromChannels] is only supported in editor builds. When run in an exported project, this method always returns [ErrUnavailable].
 
@@ -684,17 +692,17 @@ func (self Instance) CompressFromChannels(mode CompressMode, channels UsedChanne
 /*
 Compresses the image with a VRAM-compressed format to use less memory. Can not directly access pixel data while the image is compressed. Returns error if the chosen compression mode is not available.
 
-This is an alternative to [Compress] that lets the user supply the channels used in order for the compressor to pick the best DXT and ETC2 formats. For other formats (non DXT or ETC2), this argument is ignored.
+This is an alternative to [Compress] that lets the user supply the channels used in order for the compressor to pick the best DXT, ETC2, and ASTC formats. For other formats (non DXT, ETC2, or ASTC), this argument is ignored.
 
-The 'astc_format' parameter is only taken into account when using ASTC compression; it is ignored for all other formats.
+The 'profile' lets the user pick whether the compression should prioritize quality or a smaller size. Only ASTC compression uses this currently.
 
 Note: [CompressFromChannels] is only supported in editor builds. When run in an exported project, this method always returns [ErrUnavailable].
 
 [Compress]: https://pkg.go.dev/graphics.gd/classdb/Image#Instance.Compress
 [CompressFromChannels]: https://pkg.go.dev/graphics.gd/classdb/Image#Instance.CompressFromChannels
 */
-func (self MoreArgs) CompressFromChannels(mode CompressMode, channels UsedChannels, astc_format ASTCFormat) error { //gd:Image.compress_from_channels
-	return error(gd.ToError(Advanced(self).CompressFromChannels(mode, channels, astc_format)))
+func (self MoreArgs) CompressFromChannels(mode CompressMode, channels UsedChannels, profile CompressProfile) error { //gd:Image.compress_from_channels
+	return error(gd.ToError(Advanced(self).CompressFromChannels(mode, channels, profile)))
 }
 
 /*
@@ -742,16 +750,16 @@ func (self Instance) PremultiplyAlpha() { //gd:Image.premultiply_alpha
 }
 
 /*
-Converts the raw data from nonlinear sRGB encoding to linear encoding using a lookup table. Only works on images with [FormatRgb8] or [FormatRgba8] formats.
+Converts the raw data from nonlinear sRGB encoding to linear encoding. Only works on images with [FormatRgb8], [FormatRgba8], [FormatRgbh], or [FormatRgbah] format.
 
-Note: The 8-bit formats required by this method are not suitable for storing linearly encoded values; a significant amount of color information will be lost in darker values. To maintain image quality, this method should not be used.
+Note: The 8-bit formats are not suitable for storing linearly encoded values; a significant amount of color information will be lost in darker values. Use this function on images that use a floating point format instead.
 */
 func (self Instance) SrgbToLinear() { //gd:Image.srgb_to_linear
 	Advanced(self).SrgbToLinear()
 }
 
 /*
-Converts the entire image from linear encoding to nonlinear sRGB encoding by using a lookup table. Only works on images with [FormatRgb8] or [FormatRgba8] formats.
+Converts the entire image from linear encoding to nonlinear sRGB encoding. Only works on images with [FormatRgb8], [FormatRgba8], [FormatRgbh], or [FormatRgbah] format.
 */
 func (self Instance) LinearToSrgb() { //gd:Image.linear_to_srgb
 	Advanced(self).LinearToSrgb()
@@ -814,6 +822,8 @@ func (self Instance) BlitRectMask(src Instance, mask Instance, src_rect Rect2i.P
 
 /*
 Alpha-blends 'src_rect' from 'src' image to this image at coordinates 'dst', clipped accordingly to both image bounds. This image and 'src' image must have the same format. 'src_rect' with non-positive size is treated as empty.
+
+Note: Simultaneously reading and writing to the same image reference may lead to unexpected results.
 */
 func (self Instance) BlendRect(src Instance, src_rect Rect2i.PositionSize, dst Vector2i.XY) { //gd:Image.blend_rect
 	Advanced(self).BlendRect(src, Rect2i.PositionSize(src_rect), Vector2i.XY(dst))
@@ -1212,9 +1222,13 @@ func (self class) FlipY() { //gd:Image.flip_y
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.flip_y, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
-func (self class) GenerateMipmaps(renormalize bool) Error.Code { //gd:Image.generate_mipmaps
-	r_args := struct{ renormalize bool }{renormalize}
-	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.generate_mipmaps, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+func (self class) GenerateMipmaps(renormalize bool, preserve_alpha_test_coverage bool, alpha_test_threshold float64) Error.Code { //gd:Image.generate_mipmaps
+	r_args := struct {
+		renormalize                  bool
+		preserve_alpha_test_coverage bool
+		alpha_test_threshold         float64
+	}{renormalize, preserve_alpha_test_coverage, alpha_test_threshold}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.generate_mipmaps, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeBool<<4)|(gdunsafe.ShapeBool<<8)|(gdunsafe.ShapeFloat<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
@@ -1397,23 +1411,23 @@ func (self class) DetectUsedChannels(source CompressSource) UsedChannels { //gd:
 	var ret = r_ret
 	return ret
 }
-func (self class) Compress(mode CompressMode, source CompressSource, astc_format ASTCFormat) Error.Code { //gd:Image.compress
+func (self class) Compress(mode CompressMode, source CompressSource, profile CompressProfile) Error.Code { //gd:Image.compress
 	r_args := struct {
-		mode        CompressMode
-		source      CompressSource
-		astc_format ASTCFormat
-	}{mode, source, astc_format}
+		mode    CompressMode
+		source  CompressSource
+		profile CompressProfile
+	}{mode, source, profile}
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.compress, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
 	return ret
 }
-func (self class) CompressFromChannels(mode CompressMode, channels UsedChannels, astc_format ASTCFormat) Error.Code { //gd:Image.compress_from_channels
+func (self class) CompressFromChannels(mode CompressMode, channels UsedChannels, profile CompressProfile) Error.Code { //gd:Image.compress_from_channels
 	r_args := struct {
-		mode        CompressMode
-		channels    UsedChannels
-		astc_format ASTCFormat
-	}{mode, channels, astc_format}
+		mode     CompressMode
+		channels UsedChannels
+		profile  CompressProfile
+	}{mode, channels, profile}
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.compress_from_channels, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Error.Code(r_ret)
@@ -1926,8 +1940,14 @@ const (
 	// [Color.RGBA]: https://pkg.go.dev/graphics.gd/variant/Color#RGBA
 	// [Image.GetPixel]: https://pkg.go.dev/graphics.gd/classdb/Image#Instance.GetPixel
 	FormatRgba16i Format = 46
+	// [Adaptive Scalable Texture Compression]. This implements the 6×6 (medium quality) mode.
+	//
+	// [Adaptive Scalable Texture Compression]: https://en.wikipedia.org/wiki/Adaptive_scalable_texture_compression
+	FormatAstc6x6 Format = 47
+	// Same format as [FormatAstc6x6], but with the hint to let the GPU know it is used for HDR.
+	FormatAstc6x6Hdr Format = 48
 	// Represents the size of the [Format] enum.
-	FormatMax Format = 47
+	FormatMax Format = 49
 )
 
 type Interpolation int64 //gd:Image.Interpolation
@@ -1945,7 +1965,7 @@ const (
 	//
 	// If the image does not have mipmaps, they will be generated and used internally, but no mipmaps will be generated on the resulting image.
 	//
-	// Note: If you intend to scale multiple copies of the original image, it's better to call [GenerateMipmaps]] on it in advance, to avoid wasting processing power in generating them again and again.
+	// Note: If you intend to scale multiple copies of the original image, it's better to call [GenerateMipmaps] on it in advance, to avoid wasting processing power in generating them again and again.
 	//
 	// On the other hand, if the image already has mipmaps, they will be used, and a new set will be generated for the resulting image.
 	//
@@ -2009,6 +2029,21 @@ const (
 	CompressSourceSrgb CompressSource = 1
 	// Source texture (before compression) is a normal texture (e.g. it can be compressed into two channels).
 	CompressSourceNormal CompressSource = 2
+)
+
+type CompressProfile int64 //gd:Image.CompressProfile
+
+const (
+	// Automatically adjusts the quality level based on the number of unique color channels present in the image. For ASTC, this corresponds to picking 8×8 when only one channel is detected (R, L), 6×6 when two channels are detected (RG, LA), and 4×4 in all other cases.
+	CompressProfileAutomatic CompressProfile = 0
+	// Prioritizes highest quality over compression. For ASTC, this corresponds to using a 4×4 block size.
+	CompressProfileMaxQuality CompressProfile = 1
+	// Prioritizes some compression over quality. For ASTC, this corresponds to using a 6×6 block size.
+	CompressProfileCompressed CompressProfile = 2
+	// Prioritizes highest compression over quality. For ASTC, this corresponds to using an 8×8 block size.
+	CompressProfileMaxCompression CompressProfile = 3
+	// Represents the size of the [CompressProfile] enum.
+	CompressProfileMax CompressProfile = 4
 )
 
 type ASTCFormat int64 //gd:Image.ASTCFormat

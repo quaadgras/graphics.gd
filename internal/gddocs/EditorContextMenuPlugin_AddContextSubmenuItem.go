@@ -1,5 +1,5 @@
 /*
-func _popup_menu(paths):
+func _get_menu_options(data):
 	var popup_menu = PopupMenu.new()
 	popup_menu.add_item("Blue")
 	popup_menu.add_item("White")

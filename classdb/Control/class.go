@@ -66,6 +66,7 @@ import "graphics.gd/variant/Angle"
 import "graphics.gd/variant/Euler"
 import "graphics.gd/variant/Signal"
 import "graphics.gd/classdb/AccessibilityServer"
+import "graphics.gd/classdb/AudioStream"
 import "graphics.gd/classdb/CanvasItem"
 import "graphics.gd/classdb/Font"
 import "graphics.gd/classdb/InputEvent"
@@ -213,6 +214,7 @@ var methods struct {
 	find_prev_valid_focus                gdunsafe.Method `hash:"2783021301"`
 	find_next_valid_focus                gdunsafe.Method `hash:"2783021301"`
 	find_valid_focus_neighbor            gdunsafe.Method `hash:"1543910170"`
+	play_theme_sound                     gdunsafe.Method `hash:"2210767741"`
 	set_h_size_flags                     gdunsafe.Method `hash:"394851643"`
 	get_h_size_flags                     gdunsafe.Method `hash:"3781367401"`
 	set_stretch_ratio                    gdunsafe.Method `hash:"373806689"`
@@ -247,30 +249,35 @@ var methods struct {
 	add_theme_font_size_override         gdunsafe.Method `hash:"2415702435"`
 	add_theme_color_override             gdunsafe.Method `hash:"4260178595"`
 	add_theme_constant_override          gdunsafe.Method `hash:"2415702435"`
+	add_theme_sound_override             gdunsafe.Method `hash:"3407455952"`
 	remove_theme_icon_override           gdunsafe.Method `hash:"3304788590"`
 	remove_theme_stylebox_override       gdunsafe.Method `hash:"3304788590"`
 	remove_theme_font_override           gdunsafe.Method `hash:"3304788590"`
 	remove_theme_font_size_override      gdunsafe.Method `hash:"3304788590"`
 	remove_theme_color_override          gdunsafe.Method `hash:"3304788590"`
 	remove_theme_constant_override       gdunsafe.Method `hash:"3304788590"`
+	remove_theme_sound_override          gdunsafe.Method `hash:"3304788590"`
 	get_theme_icon                       gdunsafe.Method `hash:"3163973443"`
 	get_theme_stylebox                   gdunsafe.Method `hash:"604739069"`
 	get_theme_font                       gdunsafe.Method `hash:"2826986490"`
 	get_theme_font_size                  gdunsafe.Method `hash:"1327056374"`
 	get_theme_color                      gdunsafe.Method `hash:"2798751242"`
 	get_theme_constant                   gdunsafe.Method `hash:"1327056374"`
+	get_theme_sound                      gdunsafe.Method `hash:"1579966710"`
 	has_theme_icon_override              gdunsafe.Method `hash:"2619796661"`
 	has_theme_stylebox_override          gdunsafe.Method `hash:"2619796661"`
 	has_theme_font_override              gdunsafe.Method `hash:"2619796661"`
 	has_theme_font_size_override         gdunsafe.Method `hash:"2619796661"`
 	has_theme_color_override             gdunsafe.Method `hash:"2619796661"`
 	has_theme_constant_override          gdunsafe.Method `hash:"2619796661"`
+	has_theme_sound_override             gdunsafe.Method `hash:"2619796661"`
 	has_theme_icon                       gdunsafe.Method `hash:"866386512"`
 	has_theme_stylebox                   gdunsafe.Method `hash:"866386512"`
 	has_theme_font                       gdunsafe.Method `hash:"866386512"`
 	has_theme_font_size                  gdunsafe.Method `hash:"866386512"`
 	has_theme_color                      gdunsafe.Method `hash:"866386512"`
 	has_theme_constant                   gdunsafe.Method `hash:"866386512"`
+	has_theme_sound                      gdunsafe.Method `hash:"866386512"`
 	get_theme_default_base_scale         gdunsafe.Method `hash:"1740695150"`
 	get_theme_default_font               gdunsafe.Method `hash:"3229501585"`
 	get_theme_default_font_size          gdunsafe.Method `hash:"3905245786"`
@@ -703,7 +710,7 @@ type Interface interface {
 	//
 	// - the control is obstructed by another control on top, that doesn't have [MouseFilter] set to [MouseFilterIgnore];
 	//
-	// - the control's parent has [MouseFilter] set to [MouseFilterStop] or has accepted the event;
+	// - a child of the control received the event and has [MouseFilter] set to [MouseFilterStop] or has accepted the event;
 	//
 	// - the control's parent has [ClipContents] enabled and the 'event''s position is outside the parent's rectangle;
 	//
@@ -1114,7 +1121,7 @@ If the 'event' inherits [InputEventMouse], this method will not be called when:
 
 - the control is obstructed by another control on top, that doesn't have [MouseFilter] set to [MouseFilterIgnore];
 
-- the control's parent has [MouseFilter] set to [MouseFilterStop] or has accepted the event;
+- a child of the control received the event and has [MouseFilter] set to [MouseFilterStop] or has accepted the event;
 
 - the control's parent has [ClipContents] enabled and the 'event”s position is outside the parent's rectangle;
 
@@ -1675,6 +1682,21 @@ func (self Instance) FindValidFocusNeighbor(side Rect2.Side) Instance { //gd:Con
 }
 
 /*
+Plays the sound from the 'stream' resource non-positionally in the bus specified by the [ProjectSettings] "audio/buses/gui_theme_bus" project setting. Typically, the 'stream' resource is obtained using [GetThemeSound].
+
+Note: This method should only be used to play UI-related sounds. It should not be used to play general game sounds, as it offers very limited control. Use the [AudioStreamPlayer], [AudioStreamPlayer2D], and [AudioStreamPlayer3D] nodes for general game audio instead.
+
+[AudioStreamPlayer]: https://pkg.go.dev/graphics.gd/classdb/AudioStreamPlayer
+[AudioStreamPlayer2D]: https://pkg.go.dev/graphics.gd/classdb/AudioStreamPlayer2D
+[AudioStreamPlayer3D]: https://pkg.go.dev/graphics.gd/classdb/AudioStreamPlayer3D
+[GetThemeSound]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeSound
+[ProjectSettings]: https://pkg.go.dev/graphics.gd/classdb/ProjectSettings
+*/
+func (self Instance) PlayThemeSound(stream AudioStream.Instance) { //gd:Control.play_theme_sound
+	Advanced(self).PlayThemeSound(stream)
+}
+
+/*
 Prevents *_theme_*_override methods from emitting [NotificationThemeChanged] until [EndBulkThemeOverride] is called.
 
 [EndBulkThemeOverride]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.EndBulkThemeOverride
@@ -1790,6 +1812,18 @@ func (self Instance) AddThemeConstantOverride(name string, constant int) { //gd:
 }
 
 /*
+Creates a local override for a theme sound with the specified 'name'. Local overrides always take precedence when fetching theme items for the control. An override can be removed with [RemoveThemeSoundOverride].
+
+See also [GetThemeSound].
+
+[GetThemeSound]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeSound
+[RemoveThemeSoundOverride]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.RemoveThemeSoundOverride
+*/
+func (self Instance) AddThemeSoundOverride(name string, audio AudioStream.Instance) { //gd:Control.add_theme_sound_override
+	Advanced(self).AddThemeSoundOverride(String.Name(String.From(name)), audio)
+}
+
+/*
 Removes a local override for a theme icon with the specified 'name' previously added by [AddThemeIconOverride] or via the Inspector dock.
 
 [AddThemeIconOverride]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.AddThemeIconOverride
@@ -1844,6 +1878,15 @@ Removes a local override for a theme constant with the specified 'name' previous
 */
 func (self Instance) RemoveThemeConstantOverride(name string) { //gd:Control.remove_theme_constant_override
 	Advanced(self).RemoveThemeConstantOverride(String.Name(String.From(name)))
+}
+
+/*
+Removes a local override for a theme sound with the specified 'name' previously added by [AddThemeSoundOverride] or via the Inspector dock.
+
+[AddThemeSoundOverride]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.AddThemeSoundOverride
+*/
+func (self Instance) RemoveThemeSoundOverride(name string) { //gd:Control.remove_theme_sound_override
+	Advanced(self).RemoveThemeSoundOverride(String.Name(String.From(name)))
 }
 
 /*
@@ -2013,6 +2056,30 @@ func (self MoreArgs) GetThemeConstant(name string, theme_type string) int { //gd
 }
 
 /*
+Returns a sound from the first matching [Theme] in the tree if that [Theme] has a sound item with the specified 'name' and 'theme_type'.
+
+See [GetThemeColor] for details.
+
+[GetThemeColor]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeColor
+[Theme]: https://pkg.go.dev/graphics.gd/classdb/Theme
+*/
+func (self Instance) GetThemeSound(name string) AudioStream.Instance { //gd:Control.get_theme_sound
+	return AudioStream.Instance(Advanced(self).GetThemeSound(String.Name(String.From(name)), String.Name(String.From(""))))
+}
+
+/*
+Returns a sound from the first matching [Theme] in the tree if that [Theme] has a sound item with the specified 'name' and 'theme_type'.
+
+See [GetThemeColor] for details.
+
+[GetThemeColor]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeColor
+[Theme]: https://pkg.go.dev/graphics.gd/classdb/Theme
+*/
+func (self MoreArgs) GetThemeSound(name string, theme_type string) AudioStream.Instance { //gd:Control.get_theme_sound
+	return AudioStream.Instance(Advanced(self).GetThemeSound(String.Name(String.From(name)), String.Name(String.From(theme_type))))
+}
+
+/*
 Returns true if there is a local override for a theme icon with the specified 'name' in this [Control] node.
 
 See [AddThemeIconOverride].
@@ -2085,6 +2152,18 @@ See [AddThemeConstantOverride].
 */
 func (self Instance) HasThemeConstantOverride(name string) bool { //gd:Control.has_theme_constant_override
 	return bool(Advanced(self).HasThemeConstantOverride(String.Name(String.From(name))))
+}
+
+/*
+Returns true if there is a local override for a theme sound with the specified 'name' in this [Control] node.
+
+See [AddThemeSoundOverride].
+
+[AddThemeSoundOverride]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.AddThemeSoundOverride
+[Control]: https://pkg.go.dev/graphics.gd/classdb/Control
+*/
+func (self Instance) HasThemeSoundOverride(name string) bool { //gd:Control.has_theme_sound_override
+	return bool(Advanced(self).HasThemeSoundOverride(String.Name(String.From(name))))
 }
 
 /*
@@ -2229,6 +2308,30 @@ See [GetThemeColor] for details.
 */
 func (self MoreArgs) HasThemeConstant(name string, theme_type string) bool { //gd:Control.has_theme_constant
 	return bool(Advanced(self).HasThemeConstant(String.Name(String.From(name)), String.Name(String.From(theme_type))))
+}
+
+/*
+Returns true if there is a matching [Theme] in the tree that has a sound item with the specified 'name' and 'theme_type'.
+
+See [GetThemeColor] for details.
+
+[GetThemeColor]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeColor
+[Theme]: https://pkg.go.dev/graphics.gd/classdb/Theme
+*/
+func (self Instance) HasThemeSound(name string) bool { //gd:Control.has_theme_sound
+	return bool(Advanced(self).HasThemeSound(String.Name(String.From(name)), String.Name(String.From(""))))
+}
+
+/*
+Returns true if there is a matching [Theme] in the tree that has a sound item with the specified 'name' and 'theme_type'.
+
+See [GetThemeColor] for details.
+
+[GetThemeColor]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetThemeColor
+[Theme]: https://pkg.go.dev/graphics.gd/classdb/Theme
+*/
+func (self MoreArgs) HasThemeSound(name string, theme_type string) bool { //gd:Control.has_theme_sound
+	return bool(Advanced(self).HasThemeSound(String.Name(String.From(name)), String.Name(String.From(theme_type))))
 }
 
 /*
@@ -2449,10 +2552,11 @@ func (self Instance) WarpMouse(position Vector2.XY) { //gd:Control.warp_mouse
 }
 
 /*
-Invalidates the maximum size cache in this node and in parent nodes up to top level. Intended to be used with [GetMaximumSize] when the return value is changed. Setting [CustomMaximumSize] directly calls this method automatically.
+Invalidates the maximum size cache in this node and in child nodes with [CanvasItem.TopLevel] set to false. Intended to be used with [GetMaximumSize] when the return value is changed. Setting [CustomMaximumSize] directly calls this method automatically.
 
 Note: Calling this method also calls [UpdateMinimumSize] since the combined minimum size may be affected by the maximum size change.
 
+[CanvasItem.TopLevel]: https://pkg.go.dev/graphics.gd/classdb/CanvasItem#Instance.TopLevel
 [CustomMaximumSize]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.CustomMaximumSize
 [GetMaximumSize]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetMaximumSize
 [UpdateMinimumSize]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.UpdateMinimumSize
@@ -2544,22 +2648,21 @@ func (self Instance) SetCustomMinimumSize(value Vector2.XY) Instance { //gd:Cont
 }
 
 /*
-The maximum size of this Control's bounding rectangle. If set to a value greater than or equal to (0, 0), the node's bounding rectangle will never exceed this size. A value below (0, 0) means there is no maximum size.
+The maximum size of the node's bounding rectangle. If set to a value greater than or equal to (0, 0), the node's bounding rectangle will never exceed this size. A value below (0, 0) means there is no maximum size. This value has priority over [CustomMinimumSize] if the two conflict.
 
-Note: The final effective maximum size may be subject to parent Container sizing and propagated maximum sizes. See also: [GetCombinedMaximumSize].
+Note: The final effective maximum size may be subject to the parent's maximum size (via [PropagateMaximumSize]), so it is recommended to use [GetCombinedMaximumSize] instead of [GetMaximumSize]. Likewise, use [GetBoundMinimumSize] instead of [GetCombinedMinimumSize] to account for the maximum size.
 
-Note: Not all [Control] subtypes handle a custom maximum size gracefully, which may lead to unexpected behavior if the control's contents exceed this size.
+Note: Not all [Control] subtypes handle this gracefully, and their contents may extend beyond the bounding rectangle. Set [ClipContents] to true to prevent child controls from rendering outside of this size, especially when this node is a [Container].
 
-Note: This value has priority over [CustomMinimumSize]. For example, if you set [CustomMaximumSize] to (100, 100) and [CustomMinimumSize] to (200, 200), the resulting size will be (100, 100).
-
-Note: It is recommended to use [GetBoundMinimumSize] instead of [GetCombinedMinimumSize] when using this property, as the former respects maximum size limits when calculating the minimum size, while the latter does not.
-
+[ClipContents]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.ClipContents
+[Container]: https://pkg.go.dev/graphics.gd/classdb/Container
 [Control]: https://pkg.go.dev/graphics.gd/classdb/Control
-[CustomMaximumSize]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.CustomMaximumSize
 [CustomMinimumSize]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.CustomMinimumSize
 [GetBoundMinimumSize]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetBoundMinimumSize
 [GetCombinedMaximumSize]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetCombinedMaximumSize
 [GetCombinedMinimumSize]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetCombinedMinimumSize
+[GetMaximumSize]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GetMaximumSize
+[PropagateMaximumSize]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.PropagateMaximumSize
 */
 func (self Instance) CustomMaximumSize() Vector2.XY { //gd:Control.custom_maximum_size
 	return Vector2.XY(class(self).GetCustomMaximumSize())
@@ -2702,7 +2805,7 @@ func (self Instance) SetOffsetBottom(value Float.X) Instance { //gd:Control.offs
 }
 
 /*
-Controls the direction on the horizontal axis in which the control should grow if its horizontal minimum size is changed to be greater than its current size, as the control always has to be at least the minimum size.
+Controls the direction on the horizontal axis in which the control should grow or shrink if its horizontal size is changed.
 */
 func (self Instance) GrowHorizontal() GrowDirection { //gd:Control.grow_horizontal
 	return GrowDirection(class(self).GetHGrowDirection())
@@ -2715,7 +2818,7 @@ func (self Instance) SetGrowHorizontal(value GrowDirection) Instance { //gd:Cont
 }
 
 /*
-Controls the direction on the vertical axis in which the control should grow if its vertical minimum size is changed to be greater than its current size, as the control always has to be at least the minimum size.
+Controls the direction on the vertical axis in which the control should grow or shrink if its vertical size is changed.
 */
 func (self Instance) GrowVertical() GrowDirection { //gd:Control.grow_vertical
 	return GrowDirection(class(self).GetVGrowDirection())
@@ -4026,6 +4129,12 @@ func (self class) FindValidFocusNeighbor(side Rect2.Side) [1]gdclass.Control { /
 	var ret = [1]gdclass.Control{gdclass.NewControl(gdreference.LetObject(r_ret))}
 	return ret
 }
+func (self class) PlayThemeSound(stream [1]gdclass.AudioStream) { //gd:Control.play_theme_sound
+	r_args := struct{ stream gdunsafe.Object }{gdreference.GetObject(gdclass.GetAudioStream(stream[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.play_theme_sound, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(stream[0].Anchor())
+}
 func (self class) SetHSizeFlags(flags SizeFlags) { //gd:Control.set_h_size_flags
 	r_args := struct{ flags SizeFlags }{flags}
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_h_size_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
@@ -4251,6 +4360,16 @@ func (self class) AddThemeConstantOverride(name String.Name, constant int64) { /
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
+func (self class) AddThemeSoundOverride(name String.Name, audio [1]gdclass.AudioStream) { //gd:Control.add_theme_sound_override
+	r_args := struct {
+		name  gdunsafe.StringName
+		audio gdunsafe.Object
+	}{pointers.Get(gd.InternalStringName(name)), gdreference.GetObject(gdclass.GetAudioStream(audio[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_theme_sound_override, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(name)
+	runtime.KeepAlive(audio[0].Anchor())
+}
 func (self class) RemoveThemeIconOverride(name String.Name) { //gd:Control.remove_theme_icon_override
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_theme_icon_override, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
@@ -4284,6 +4403,12 @@ func (self class) RemoveThemeColorOverride(name String.Name) { //gd:Control.remo
 func (self class) RemoveThemeConstantOverride(name String.Name) { //gd:Control.remove_theme_constant_override
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_theme_constant_override, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(name)
+}
+func (self class) RemoveThemeSoundOverride(name String.Name) { //gd:Control.remove_theme_sound_override
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_theme_sound_override, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 }
@@ -4359,6 +4484,18 @@ func (self class) GetThemeConstant(name String.Name, theme_type String.Name) int
 	var ret = r_ret
 	return ret
 }
+func (self class) GetThemeSound(name String.Name, theme_type String.Name) [1]gdclass.AudioStream { //gd:Control.get_theme_sound
+	r_args := struct {
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
+	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_theme_sound, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(name)
+	runtime.KeepAlive(theme_type)
+	var ret = [1]gdclass.AudioStream{gdclass.NewAudioStream(gd.PointerWithOwnershipTransferredToGo(r_ret))}
+	return ret
+}
 func (self class) HasThemeIconOverride(name String.Name) bool { //gd:Control.has_theme_icon_override
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_theme_icon_override, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
@@ -4402,6 +4539,14 @@ func (self class) HasThemeColorOverride(name String.Name) bool { //gd:Control.ha
 func (self class) HasThemeConstantOverride(name String.Name) bool { //gd:Control.has_theme_constant_override
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_theme_constant_override, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(name)
+	var ret = r_ret
+	return ret
+}
+func (self class) HasThemeSoundOverride(name String.Name) bool { //gd:Control.has_theme_sound_override
+	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_theme_sound_override, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	var ret = r_ret
@@ -4473,6 +4618,18 @@ func (self class) HasThemeConstant(name String.Name, theme_type String.Name) boo
 		theme_type gdunsafe.StringName
 	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_theme_constant, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(name)
+	runtime.KeepAlive(theme_type)
+	var ret = r_ret
+	return ret
+}
+func (self class) HasThemeSound(name String.Name, theme_type String.Name) bool { //gd:Control.has_theme_sound
+	r_args := struct {
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
+	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_theme_sound, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(theme_type)
@@ -5387,6 +5544,18 @@ const (
 	// [SizeFlagsHorizontal]: https://pkg.go.dev/graphics.gd/classdb/#Instance.SizeFlagsHorizontal
 	// [SizeFlagsVertical]: https://pkg.go.dev/graphics.gd/classdb/#Instance.SizeFlagsVertical
 	SizeShrinkEnd SizeFlags = 8
+	// Tells the parent [Container] to use the node's [CustomMaximumSize] when doing minimum size calculations. Use with [SizeFlagsHorizontal] and [SizeFlagsVertical].
+	//
+	// Note: Setting this flag does not necessarily mean the node will be resized to its maximum size, as the parent container may not have enough space to do so.
+	//
+	// Note: If this node is a child of a Container that enables the [SizeFlagsStretchRatio] property on its children for layout, nodes with this flag set will be given priority in stretching. If multiple nodes have this flag set, their relative stretch ratios will still be respected.
+	//
+	// [Container]: https://pkg.go.dev/graphics.gd/classdb/Container
+	// [CustomMaximumSize]: https://pkg.go.dev/graphics.gd/classdb/#Instance.CustomMaximumSize
+	// [SizeFlagsHorizontal]: https://pkg.go.dev/graphics.gd/classdb/#Instance.SizeFlagsHorizontal
+	// [SizeFlagsStretchRatio]: https://pkg.go.dev/graphics.gd/classdb/#Instance.SizeFlagsStretchRatio
+	// [SizeFlagsVertical]: https://pkg.go.dev/graphics.gd/classdb/#Instance.SizeFlagsVertical
+	SizeMaximize SizeFlags = 16
 )
 
 type MouseFilter int64 //gd:Control.MouseFilter
@@ -5423,11 +5592,11 @@ const (
 type GrowDirection int64 //gd:Control.GrowDirection
 
 const (
-	// The control will grow to the left or top to make up if its minimum size is changed to be greater than its current size on the respective axis.
+	// The control will grow/shrink to the left or top if its size is changed to be larger/smaller than its current size on the respective axis.
 	GrowDirectionBegin GrowDirection = 0
-	// The control will grow to the right or bottom to make up if its minimum size is changed to be greater than its current size on the respective axis.
+	// The control will grow/shrink to the right or bottom if its size is changed to be larger/smaller than its current size on the respective axis.
 	GrowDirectionEnd GrowDirection = 1
-	// The control will grow in both directions equally to make up if its minimum size is changed to be greater than its current size.
+	// The control will grow/shrink in both directions equally if its size is changed to be larger/smaller than its current size.
 	GrowDirectionBoth GrowDirection = 2
 )
 

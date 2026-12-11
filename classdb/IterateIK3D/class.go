@@ -7,6 +7,10 @@ Each bone chain (setting) has one effector, which is processed in order of the s
 
 Note: All the methods in this class take an index parameter. This parameter specifies which setting list entry to return if the IK has multiple entries (e.g. settings/<index>/target_node).
 
+Note: When [SetJointRotationAxis] or [SetJointLimitation] is set, the IK tip may not reach the target. This occurs because IK calculates the path through iterations, and in some cases, it may hit a limit during the process and fail to resolve. In some cases, this can be resolved by splitting the IK into several [SkeletonModifier3D]s and setting the iteration order manually.
+
+[SetJointLimitation]: https://pkg.go.dev/graphics.gd/classdb/IterateIK3D#Instance.SetJointLimitation
+[SetJointRotationAxis]: https://pkg.go.dev/graphics.gd/classdb/IterateIK3D#Instance.SetJointRotationAxis
 [SkeletonModifier3D]: https://pkg.go.dev/graphics.gd/classdb/SkeletonModifier3D
 */
 package IterateIK3D
@@ -135,6 +139,8 @@ var methods struct {
 	get_joint_limitation_right_axis_vector gdunsafe.Method `hash:"1592972041"`
 	set_joint_limitation_rotation_offset   gdunsafe.Method `hash:"4188936002"`
 	get_joint_limitation_rotation_offset   gdunsafe.Method `hash:"2722473700"`
+	set_joint_use_rest_for_limitation      gdunsafe.Method `hash:"1383440665"`
+	is_joint_using_rest_for_limitation     gdunsafe.Method `hash:"2522259332"`
 }
 
 func init() {
@@ -183,9 +189,14 @@ In here, the reference pose is the bone pose immediately before processing IK.
 
 Note: The rotation axis and the forward vector shouldn't be colinear to avoid unintended rotation since [ChainIK3D] does not factor in twisting forces.
 
+Note: Since [IterateIK3D] never modifies the twist, the twist is not fixed by [SetJointRotationAxis] even if [IsJointUsingRestForLimitation] is true.
+
 Returns 'self' to enable method chaining.
 
 [ChainIK3D]: https://pkg.go.dev/graphics.gd/classdb/ChainIK3D
+[IsJointUsingRestForLimitation]: https://pkg.go.dev/graphics.gd/classdb/IterateIK3D#Instance.IsJointUsingRestForLimitation
+[IterateIK3D]: https://pkg.go.dev/graphics.gd/classdb/IterateIK3D
+[SetJointRotationAxis]: https://pkg.go.dev/graphics.gd/classdb/IterateIK3D#Instance.SetJointRotationAxis
 */
 func (self Instance) SetJointRotationAxis(index int, joint int, axis SkeletonModifier3D.RotationAxis) Instance { //gd:IterateIK3D.set_joint_rotation_axis
 	Advanced(self).SetJointRotationAxis(int64(index), int64(joint), axis)
@@ -308,12 +319,39 @@ If the +X and +Y axes are not orthogonal, the +X axis is implicitly modified to 
 
 Also, if the length of [GetJointLimitationRightAxisVector] is zero, the space is created by rotating the reference pose using the shortest arc that rotates the +Y axis of the reference pose to match the bone direction.
 
-In here, the reference pose is the bone pose immediately before processing IK.
+In here, the reference pose is the bone rest or bone pose immediately before processing IK depending on the [IsJointUsingRestForLimitation].
 
 [GetJointLimitationRightAxisVector]: https://pkg.go.dev/graphics.gd/classdb/IterateIK3D#Instance.GetJointLimitationRightAxisVector
+[IsJointUsingRestForLimitation]: https://pkg.go.dev/graphics.gd/classdb/IterateIK3D#Instance.IsJointUsingRestForLimitation
 */
 func (self Instance) GetJointLimitationRotationOffset(index int, joint int) Quaternion.IJKX { //gd:IterateIK3D.get_joint_limitation_rotation_offset
 	return Quaternion.IJKX(Advanced(self).GetJointLimitationRotationOffset(int64(index), int64(joint)))
+}
+
+/*
+Sets whether the limitation and the rotation axis at 'joint' in the bone chain's joint list are applied based on the [Skeleton3D.GetBoneRest]. See also [SetJointRotationAxis].
+
+Note: The limitation is applied to the rotation computed by this modifier. If the reference pose is rotated around the same axis, the limitation behaves as if it also limits the rotation of the reference pose. A rotation that this modifier does not change, such as the twist, is not limited.
+
+Note: The rendered gizmo's limitation shape will only respect the reference pose when this option is false and the modifier is active.
+
+Returns 'self' to enable method chaining.
+
+[SetJointRotationAxis]: https://pkg.go.dev/graphics.gd/classdb/IterateIK3D#Instance.SetJointRotationAxis
+[Skeleton3D.GetBoneRest]: https://pkg.go.dev/graphics.gd/classdb/Skeleton3D#Instance.GetBoneRest
+*/
+func (self Instance) SetJointUseRestForLimitation(index int, joint int, enabled bool) Instance { //gd:IterateIK3D.set_joint_use_rest_for_limitation
+	Advanced(self).SetJointUseRestForLimitation(int64(index), int64(joint), enabled)
+	return self
+}
+
+/*
+Returns whether the limitation at 'joint' in the bone chain's joint list is applied based on the [Skeleton3D.GetBoneRest].
+
+[Skeleton3D.GetBoneRest]: https://pkg.go.dev/graphics.gd/classdb/Skeleton3D#Instance.GetBoneRest
+*/
+func (self Instance) IsJointUsingRestForLimitation(index int, joint int) bool { //gd:IterateIK3D.is_joint_using_rest_for_limitation
+	return bool(Advanced(self).IsJointUsingRestForLimitation(int64(index), int64(joint)))
 }
 
 // Advanced exposes a 1:1 low-level instance of the class, undocumented, for those who know what they are doing.
@@ -596,6 +634,25 @@ func (self class) GetJointLimitationRotationOffset(index int64, joint int64) Qua
 		joint int64
 	}{index, joint}
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Quaternion.IJKX](methods.get_joint_limitation_rotation_offset, gdunsafe.Shape(gdunsafe.ShapeQuaternion|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) SetJointUseRestForLimitation(index int64, joint int64, enabled bool) { //gd:IterateIK3D.set_joint_use_rest_for_limitation
+	r_args := struct {
+		index   int64
+		joint   int64
+		enabled bool
+	}{index, joint, enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_joint_use_rest_for_limitation, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) IsJointUsingRestForLimitation(index int64, joint int64) bool { //gd:IterateIK3D.is_joint_using_rest_for_limitation
+	r_args := struct {
+		index int64
+		joint int64
+	}{index, joint}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_joint_using_rest_for_limitation, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

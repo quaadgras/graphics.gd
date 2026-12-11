@@ -33,6 +33,7 @@ import "graphics.gd/variant/Float"
 import "graphics.gd/variant/Object"
 import "graphics.gd/variant/Packed"
 import "graphics.gd/variant/Path"
+import "graphics.gd/variant/Projection"
 import "graphics.gd/variant/RID"
 import "graphics.gd/variant/RefCounted"
 import "graphics.gd/variant/String"
@@ -123,6 +124,8 @@ var methods struct {
 	remove_tracker              gdunsafe.Method `hash:"684804553"`
 	get_trackers                gdunsafe.Method `hash:"3554694381"`
 	get_tracker                 gdunsafe.Method `hash:"147382240"`
+	get_camera_projections      gdunsafe.Method `hash:"2969235509"`
+	get_camera_offsets          gdunsafe.Method `hash:"689397652"`
 	get_primary_interface       gdunsafe.Method `hash:"2143545064"`
 	set_primary_interface       gdunsafe.Method `hash:"1898711491"`
 }
@@ -256,6 +259,28 @@ Returns the positional tracker with the given 'tracker_name'.
 */
 func GetTracker(tracker_name string) XRTracker.Instance { //gd:XRServer.get_tracker
 	return XRTracker.Instance(Advanced().GetTracker(String.Name(String.From(tracker_name))))
+}
+
+/*
+Gets an array of projection matrices for each view for tracker 'tracker_name'. 'tracker_name' must refer to an [XRPositionalTracker] used as a camera.
+
+Will check our primary interface first, then check each active interface. Returns empty if no interfaces manage this tracker.
+
+[XRPositionalTracker]: https://pkg.go.dev/graphics.gd/classdb/XRPositionalTracker
+*/
+func GetCameraProjections(tracker_name string, aspect Float.X, near Float.X, far Float.X) []Projection.XYZW { //gd:XRServer.get_camera_projections
+	return []Projection.XYZW(gd.ArrayAs[[]Projection.XYZW](gd.InternalArray(Advanced().GetCameraProjections(String.Name(String.From(tracker_name)), float64(aspect), float64(near), float64(far)))))
+}
+
+/*
+Gets an array of offset transforms for each view for tracker 'tracker_name'. 'tracker_name' must refer to an [XRPositionalTracker] used as a camera.
+
+Will check our primary interface first, then check each active interface. Returns empty if no interfaces manage this tracker.
+
+[XRPositionalTracker]: https://pkg.go.dev/graphics.gd/classdb/XRPositionalTracker
+*/
+func GetCameraOffsets(tracker_name string) []Transform3D.BasisOrigin { //gd:XRServer.get_camera_offsets
+	return []Transform3D.BasisOrigin(gd.ArrayAs[[]Transform3D.BasisOrigin](gd.InternalArray(Advanced().GetCameraOffsets(String.Name(String.From(tracker_name))))))
 }
 
 // Advanced exposes a 1:1 low-level instance of the class, undocumented, for those who know what they are doing.
@@ -477,6 +502,27 @@ func (self class) GetTracker(tracker_name String.Name) [1]gdclass.XRTracker { //
 	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Object](methods.get_tracker, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(tracker_name)
 	var ret = [1]gdclass.XRTracker{gdclass.NewXRTracker(gd.PointerWithOwnershipTransferredToGo(r_ret))}
+	return ret
+}
+func (self class) GetCameraProjections(tracker_name String.Name, aspect float64, near float64, far float64) Array.Contains[Projection.XYZW] { //gd:XRServer.get_camera_projections
+	once.Do(singleton)
+	r_args := struct {
+		tracker_name gdunsafe.StringName
+		aspect       float64
+		near         float64
+		far          float64
+	}{pointers.Get(gd.InternalStringName(tracker_name)), aspect, near, far}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Array](methods.get_camera_projections, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeFloat<<16)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(tracker_name)
+	var ret = Array.Through(gd.WrapArray[Projection.XYZW](pointers.New[gd.Array](r_ret)))
+	return ret
+}
+func (self class) GetCameraOffsets(tracker_name String.Name) Array.Contains[Transform3D.BasisOrigin] { //gd:XRServer.get_camera_offsets
+	once.Do(singleton)
+	r_args := struct{ tracker_name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(tracker_name))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Array](methods.get_camera_offsets, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(tracker_name)
+	var ret = Array.Through(gd.WrapArray[Transform3D.BasisOrigin](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetPrimaryInterface() [1]gdclass.XRInterface { //gd:XRServer.get_primary_interface

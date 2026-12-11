@@ -25,6 +25,9 @@ func (classDB ClassDB) defaultArgValue(class gdjson.Class, method gdjson.Method,
 		case "Dictionary":
 			val = "Dictionary.Nil"
 		default:
+			if _, _, ok := gdjson.TypedDictionary(arg.Type); ok {
+				return "nil"
+			}
 			val = *arg.DefaultValue
 			val = strings.TrimPrefix(val, "&")
 			if val == "null" || val == "[]" || val == "{}" || strings.HasSuffix(val, "()") || strings.HasSuffix(val, "[])") {
@@ -487,7 +490,7 @@ func (classDB ClassDB) simpleVirtualCall(w io.Writer, class gdjson.Class, method
 			// them via UnsafeReplace* so the pre-allocated value is destroyed
 			// rather than leaked (godotengine/godot#119440).
 			switch {
-			case resultExpert == "Dictionary.Any":
+			case resultExpert == "Dictionary.Any" || strings.HasPrefix(resultExpert, "Dictionary.Map["):
 				fmt.Fprintf(w, "\t\tgd.UnsafeReplaceDictionary(p_back, ptr)\n")
 			case resultExpert == "Array.Any" || strings.HasPrefix(resultExpert, "Array.Contains["):
 				fmt.Fprintf(w, "\t\tgd.UnsafeReplaceArray(p_back, ptr)\n")

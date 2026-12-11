@@ -66,6 +66,16 @@ func EngineTypeAsGoType(pkg, meta string, gdType string) string {
 	maybeInternal := func(name string) string {
 		return "gd." + name
 	}
+	if key, val, ok := gdjson.TypedDictionary(gdType); ok {
+		keyType := EngineTypeAsGoType(pkg, "", key)
+		switch key {
+		case "String", "StringName", "NodePath":
+			// the engine's strings are not comparable in Go, a Go string
+			// converts to the key's type.
+			keyType = "string"
+		}
+		return "Dictionary.Map[" + keyType + "," + EngineTypeAsGoType(pkg, "", val) + "]"
+	}
 	if after, ok := strings.CutPrefix(gdType, "typedarray::"); ok {
 		gdType = after
 		meta, rest, ok := strings.Cut(gdType, ":")

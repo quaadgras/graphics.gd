@@ -398,7 +398,7 @@ func (self MoreArgs) DrawLine(from Vector2.XY, to Vector2.XY, color Color.RGBA, 
 /*
 Draws a dashed line from a 2D point to another, with a given color and width. The 'from' and 'to' positions are defined in local space. See also [DrawLine], [DrawMultiline], and [DrawPolyline].
 
-If 'width' is negative, then a two-point primitives will be drawn instead of a four-point ones. This means that when the CanvasItem is scaled, the line parts will remain thin. If this behavior is not desired, then pass a positive 'width' like 1.0.
+If 'width' is negative, then two-point primitives will be drawn instead of four-point ones. This means that when the CanvasItem is scaled, the line parts will remain thin. If this behavior is not desired, then pass a positive 'width' like 1.0.
 
 'dash' is the length of each dash in pixels, with the gap between each dash being the same length. If 'aligned' is true, the length of the first and last dashes may be shortened or lengthened to allow the line to begin and end at the precise points defined by 'from' and 'to'. Both ends are always symmetrical when 'aligned' is true. If 'aligned' is false, all dashes will have the same length, but the line may appear incomplete at the end due to the dash length not dividing evenly into the line length. Only full dashes are drawn when 'aligned' is false.
 
@@ -417,7 +417,7 @@ func (self Instance) DrawDashedLine(from Vector2.XY, to Vector2.XY, color Color.
 /*
 Draws a dashed line from a 2D point to another, with a given color and width. The 'from' and 'to' positions are defined in local space. See also [DrawLine], [DrawMultiline], and [DrawPolyline].
 
-If 'width' is negative, then a two-point primitives will be drawn instead of a four-point ones. This means that when the CanvasItem is scaled, the line parts will remain thin. If this behavior is not desired, then pass a positive 'width' like 1.0.
+If 'width' is negative, then two-point primitives will be drawn instead of four-point ones. This means that when the CanvasItem is scaled, the line parts will remain thin. If this behavior is not desired, then pass a positive 'width' like 1.0.
 
 'dash' is the length of each dash in pixels, with the gap between each dash being the same length. If 'aligned' is true, the length of the first and last dashes may be shortened or lengthened to allow the line to begin and end at the precise points defined by 'from' and 'to'. Both ends are always symmetrical when 'aligned' is true. If 'aligned' is false, all dashes will have the same length, but the line may appear incomplete at the end due to the dash length not dividing evenly into the line length. Only full dashes are drawn when 'aligned' is false.
 
@@ -544,7 +544,7 @@ func (self MoreArgs) DrawArc(center Vector2.XY, radius Float.X, start_angle Angl
 /*
 Draws multiple disconnected lines with a uniform 'width' and 'color'. Each line is defined by two consecutive points from 'points' array in local space, i.e. i-th segment consists of points[2 * i], points[2 * i + 1] endpoints. When drawing large amounts of lines, this is faster than using individual [DrawLine] calls. To draw interconnected lines, use [DrawPolyline] instead.
 
-If 'width' is negative, then two-point primitives will be drawn instead of a four-point ones. This means that when the CanvasItem is scaled, the lines will remain thin. If this behavior is not desired, then pass a positive 'width' like 1.0.
+If 'width' is negative, then two-point primitives will be drawn instead of four-point ones. This means that when the CanvasItem is scaled, the lines will remain thin. If this behavior is not desired, then pass a positive 'width' like 1.0.
 
 Note: 'antialiased' is only effective if 'width' is greater than 0.0.
 
@@ -558,7 +558,7 @@ func (self Instance) DrawMultiline(points []Vector2.XY, color Color.RGBA) { //gd
 /*
 Draws multiple disconnected lines with a uniform 'width' and 'color'. Each line is defined by two consecutive points from 'points' array in local space, i.e. i-th segment consists of points[2 * i], points[2 * i + 1] endpoints. When drawing large amounts of lines, this is faster than using individual [DrawLine] calls. To draw interconnected lines, use [DrawPolyline] instead.
 
-If 'width' is negative, then two-point primitives will be drawn instead of a four-point ones. This means that when the CanvasItem is scaled, the lines will remain thin. If this behavior is not desired, then pass a positive 'width' like 1.0.
+If 'width' is negative, then two-point primitives will be drawn instead of four-point ones. This means that when the CanvasItem is scaled, the lines will remain thin. If this behavior is not desired, then pass a positive 'width' like 1.0.
 
 Note: 'antialiased' is only effective if 'width' is greater than 0.0.
 
@@ -572,7 +572,7 @@ func (self MoreArgs) DrawMultiline(points []Vector2.XY, color Color.RGBA, width 
 /*
 Draws multiple disconnected lines with a uniform 'width' and segment-by-segment coloring. Each segment is defined by two consecutive points from 'points' array in local space and a corresponding color from 'colors' array, i.e. i-th segment consists of points[2 * i], points[2 * i + 1] endpoints and has colors[i] color. When drawing large amounts of lines, this is faster than using individual [DrawLine] calls. To draw interconnected lines, use [DrawPolylineColors] instead.
 
-If 'width' is negative, then two-point primitives will be drawn instead of a four-point ones. This means that when the CanvasItem is scaled, the lines will remain thin. If this behavior is not desired, then pass a positive 'width' like 1.0.
+If 'width' is negative, then two-point primitives will be drawn instead of four-point ones. This means that when the CanvasItem is scaled, the lines will remain thin. If this behavior is not desired, then pass a positive 'width' like 1.0.
 
 Note: 'antialiased' is only effective if 'width' is greater than 0.0.
 
@@ -586,7 +586,7 @@ func (self Instance) DrawMultilineColors(points []Vector2.XY, colors []Color.RGB
 /*
 Draws multiple disconnected lines with a uniform 'width' and segment-by-segment coloring. Each segment is defined by two consecutive points from 'points' array in local space and a corresponding color from 'colors' array, i.e. i-th segment consists of points[2 * i], points[2 * i + 1] endpoints and has colors[i] color. When drawing large amounts of lines, this is faster than using individual [DrawLine] calls. To draw interconnected lines, use [DrawPolylineColors] instead.
 
-If 'width' is negative, then two-point primitives will be drawn instead of a four-point ones. This means that when the CanvasItem is scaled, the lines will remain thin. If this behavior is not desired, then pass a positive 'width' like 1.0.
+If 'width' is negative, then two-point primitives will be drawn instead of four-point ones. This means that when the CanvasItem is scaled, the lines will remain thin. If this behavior is not desired, then pass a positive 'width' like 1.0.
 
 Note: 'antialiased' is only effective if 'width' is greater than 0.0.
 
@@ -600,7 +600,7 @@ func (self MoreArgs) DrawMultilineColors(points []Vector2.XY, colors []Color.RGB
 /*
 Draws a rectangle. If 'filled' is true, the rectangle will be filled with the 'color' specified. If 'filled' is false, the rectangle will be drawn as a stroke with the 'color' and 'width' specified. The 'rect' is specified in local space. See also [DrawTextureRect].
 
-If 'width' is negative, then two-point primitives will be drawn instead of a four-point ones. This means that when the CanvasItem is scaled, the lines will remain thin. If this behavior is not desired, then pass a positive 'width' like 1.0.
+If 'width' is negative, then two-point primitives will be drawn instead of four-point ones. This means that when the CanvasItem is scaled, the lines will remain thin. If this behavior is not desired, then pass a positive 'width' like 1.0.
 
 If 'antialiased' is true, half transparent "feathers" will be attached to the boundary, making outlines smooth.
 
@@ -617,7 +617,7 @@ func (self Instance) DrawRect(rect Rect2.PositionSize, color Color.RGBA) { //gd:
 /*
 Draws a rectangle. If 'filled' is true, the rectangle will be filled with the 'color' specified. If 'filled' is false, the rectangle will be drawn as a stroke with the 'color' and 'width' specified. The 'rect' is specified in local space. See also [DrawTextureRect].
 
-If 'width' is negative, then two-point primitives will be drawn instead of a four-point ones. This means that when the CanvasItem is scaled, the lines will remain thin. If this behavior is not desired, then pass a positive 'width' like 1.0.
+If 'width' is negative, then two-point primitives will be drawn instead of four-point ones. This means that when the CanvasItem is scaled, the lines will remain thin. If this behavior is not desired, then pass a positive 'width' like 1.0.
 
 If 'antialiased' is true, half transparent "feathers" will be attached to the boundary, making outlines smooth.
 
@@ -636,7 +636,7 @@ Draws a circle, with 'position' defined in local space. See also [DrawEllipse], 
 
 If 'filled' is true, the circle will be filled with the 'color' specified. If 'filled' is false, the circle will be drawn as a stroke with the 'color' and 'width' specified.
 
-If 'width' is negative, then two-point primitives will be drawn instead of a four-point ones. This means that when the CanvasItem is scaled, the lines will remain thin. If this behavior is not desired, then pass a positive 'width' like 1.0.
+If 'width' is negative, then two-point primitives will be drawn instead of four-point ones. This means that when the CanvasItem is scaled, the lines will remain thin. If this behavior is not desired, then pass a positive 'width' like 1.0.
 
 If 'antialiased' is true, half transparent "feathers" will be attached to the boundary, making outlines smooth.
 
@@ -656,7 +656,7 @@ Draws a circle, with 'position' defined in local space. See also [DrawEllipse], 
 
 If 'filled' is true, the circle will be filled with the 'color' specified. If 'filled' is false, the circle will be drawn as a stroke with the 'color' and 'width' specified.
 
-If 'width' is negative, then two-point primitives will be drawn instead of a four-point ones. This means that when the CanvasItem is scaled, the lines will remain thin. If this behavior is not desired, then pass a positive 'width' like 1.0.
+If 'width' is negative, then two-point primitives will be drawn instead of four-point ones. This means that when the CanvasItem is scaled, the lines will remain thin. If this behavior is not desired, then pass a positive 'width' like 1.0.
 
 If 'antialiased' is true, half transparent "feathers" will be attached to the boundary, making outlines smooth.
 
@@ -976,14 +976,14 @@ func (self MoreArgs) DrawString(font Font.Instance, pos Vector2.XY, text string,
 }
 
 /*
-Breaks 'text' into lines and draws it using the specified 'font' at the 'pos' in local space (top-left corner). The text will have its color multiplied by 'modulate'. If 'width' is greater than or equal to 0, the text will be clipped if it exceeds the specified width. If 'oversampling' is greater than zero, it is used as font oversampling factor, otherwise viewport oversampling settings are used.
+Breaks 'text' into lines and draws it using the specified 'font' at the 'pos' in local space. pos.x indicates the left side of the column of text (including the full 'width' even if the text is narrower, and regardless of 'alignment'); pos.y indicates the vertical position of the baseline of the first line of text. The text will have its color multiplied by 'modulate'. If 'width' is greater than or equal to 0, the text will be clipped if it exceeds the specified width. If 'oversampling' is greater than zero, it is used as font oversampling factor, otherwise viewport oversampling settings are used.
 */
 func (self Instance) DrawMultilineString(font Font.Instance, pos Vector2.XY, text string) { //gd:CanvasItem.draw_multiline_string
 	Advanced(self).DrawMultilineString(font, Vector2.XY(pos), String.From(text), 0, float64(-1), int64(16), int64(-1), Color.RGBA(gd.Color{1, 1, 1, 1}), 3, 3, 0, 0, float64(0.0))
 }
 
 /*
-Breaks 'text' into lines and draws it using the specified 'font' at the 'pos' in local space (top-left corner). The text will have its color multiplied by 'modulate'. If 'width' is greater than or equal to 0, the text will be clipped if it exceeds the specified width. If 'oversampling' is greater than zero, it is used as font oversampling factor, otherwise viewport oversampling settings are used.
+Breaks 'text' into lines and draws it using the specified 'font' at the 'pos' in local space. pos.x indicates the left side of the column of text (including the full 'width' even if the text is narrower, and regardless of 'alignment'); pos.y indicates the vertical position of the baseline of the first line of text. The text will have its color multiplied by 'modulate'. If 'width' is greater than or equal to 0, the text will be clipped if it exceeds the specified width. If 'oversampling' is greater than zero, it is used as font oversampling factor, otherwise viewport oversampling settings are used.
 */
 func (self MoreArgs) DrawMultilineString(font Font.Instance, pos Vector2.XY, text string, alignment GUI.HorizontalAlignment, width Float.X, font_size int, max_lines int, modulate Color.RGBA, brk_flags TextServer.LineBreakFlag, justification_flags TextServer.JustificationFlag, direction TextServer.Direction, orientation TextServer.Orientation, oversampling Float.X) { //gd:CanvasItem.draw_multiline_string
 	Advanced(self).DrawMultilineString(font, Vector2.XY(pos), String.From(text), alignment, float64(width), int64(font_size), int64(max_lines), Color.RGBA(modulate), brk_flags, justification_flags, direction, orientation, float64(oversampling))
@@ -1157,7 +1157,7 @@ func (self Instance) GetGlobalTransform() Transform2D.OriginXY { //gd:CanvasItem
 }
 
 /*
-Returns the transform from the local coordinate system of this [CanvasItem] to the [Viewport]s coordinate system.
+Returns the transform from the local coordinate system of this [CanvasItem] to the [Viewport]'s coordinate system.
 
 [CanvasItem]: https://pkg.go.dev/graphics.gd/classdb/CanvasItem
 [Viewport]: https://pkg.go.dev/graphics.gd/classdb/Viewport
@@ -1372,11 +1372,12 @@ func (self Instance) MakeInputLocal(event InputEvent.Instance) InputEvent.Instan
 }
 
 /*
-Set/clear individual bits on the rendering visibility layer. This simplifies editing this [CanvasItem]'s visibility layer.
+Set/clear individual bits on the rendering visibility layer ('layer' is between 0 and 31). This simplifies editing this [CanvasItem]'s visibility layer compared to assigning the [VisibilityLayer] property directly.
 
 Returns 'self' to enable method chaining.
 
 [CanvasItem]: https://pkg.go.dev/graphics.gd/classdb/CanvasItem
+[VisibilityLayer]: https://pkg.go.dev/graphics.gd/classdb/CanvasItem#Instance.VisibilityLayer
 */
 func (self Instance) SetVisibilityLayerBit(layer int, enabled bool) Instance { //gd:CanvasItem.set_visibility_layer_bit
 	Advanced(self).SetVisibilityLayerBit(int64(layer), enabled)
@@ -1539,9 +1540,15 @@ func (self Instance) SetClipChildren(value ClipChildrenMode) Instance { //gd:Can
 }
 
 /*
-If enabled, oversampling for this [CanvasItem] is automatically adjusted with scale.
+If enabled, oversampling for this [CanvasItem] is automatically adjusted with scale. This makes fonts and [DPITexture] images automatically re-render to match the actual scale they are drawn at, for crisper visuals. This has a performance impact on the CPU every time the node's scale changes, so it is disabled by default.
+
+Note: For [Control] nodes with [Control.OffsetTransformEnabled] set to true, scale-based oversampling is only effective if [Control.OffsetTransformVisualOnly] is false. This ensures there is no performance overhead when using visual-only offset transforms (as often used in animations).
 
 [CanvasItem]: https://pkg.go.dev/graphics.gd/classdb/CanvasItem
+[Control]: https://pkg.go.dev/graphics.gd/classdb/Control
+[Control.OffsetTransformEnabled]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.OffsetTransformEnabled
+[Control.OffsetTransformVisualOnly]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.OffsetTransformVisualOnly
+[DPITexture]: https://pkg.go.dev/graphics.gd/classdb/DPITexture
 */
 func (self Instance) OversamplingWithScale() OversamplingWithScale { //gd:CanvasItem.oversampling_with_scale
 	return OversamplingWithScale(class(self).GetOversamplingWithScale())
@@ -1570,11 +1577,12 @@ func (self Instance) SetLightMask(value int) Instance { //gd:CanvasItem.light_ma
 }
 
 /*
-The rendering layer in which this [CanvasItem] is rendered by [Viewport] nodes. A [Viewport] will render a [CanvasItem] if it and all its parents share a layer with the [Viewport]'s canvas cull mask.
+The rendering layer in which this [CanvasItem] is rendered by [Viewport] nodes. A [Viewport] will render a [CanvasItem] if it and all its parents share a layer with the [Viewport]'s canvas cull mask. For an easier way to change this value from a script, see [SetVisibilityLayerBit].
 
 Note: A [CanvasItem] does not inherit its parents' visibility layers. This means that if a parent [CanvasItem] does not have all the same layers as its child, the child may not be visible even if both the parent and child have [Visible] set to true. For example, if a parent has layer 1 and a child has layer 2, the child will not be visible in a [Viewport] with the canvas cull mask set to layer 1 or 2 (see [Viewport.CanvasCullMask]). To ensure that both the parent and child are visible, the parent must have both layers 1 and 2, or the child must have [TopLevel] set to true.
 
 [CanvasItem]: https://pkg.go.dev/graphics.gd/classdb/CanvasItem
+[SetVisibilityLayerBit]: https://pkg.go.dev/graphics.gd/classdb/CanvasItem#Instance.SetVisibilityLayerBit
 [TopLevel]: https://pkg.go.dev/graphics.gd/classdb/CanvasItem#Instance.TopLevel
 [Viewport]: https://pkg.go.dev/graphics.gd/classdb/Viewport
 [Viewport.CanvasCullMask]: https://pkg.go.dev/graphics.gd/classdb/Viewport#Instance.CanvasCullMask
@@ -1593,7 +1601,7 @@ func (self Instance) SetVisibilityLayer(value int) Instance { //gd:CanvasItem.vi
 /*
 The order in which this node is drawn. A node with a higher Z index will display in front of others. Must be between [Renderingserver.CanvasItemZMin] and [Renderingserver.CanvasItemZMax] (inclusive).
 
-Note: The Z index does not affect the order in which [CanvasItem] nodes are processed or the way input events are handled. This is especially important to keep in mind for [Control] nodes.
+Note: The Z index does not affect the order in which [CanvasItem] nodes are processed, or the way input events are handled. This is especially important to keep in mind for [Control] nodes.
 
 [CanvasItem]: https://pkg.go.dev/graphics.gd/classdb/CanvasItem
 [Control]: https://pkg.go.dev/graphics.gd/classdb/Control
@@ -1632,7 +1640,10 @@ With Y-sorting enabled on a parent node ('A') but disabled on a child node ('B')
 
 Nodes sort relative to each other only if they are on the same [ZIndex].
 
+Note: Y-sorting does not affect the order in which [CanvasItem] nodes are processed, or the way input events are handled. This is especially important to keep in mind for [Control] nodes.
+
 [CanvasItem]: https://pkg.go.dev/graphics.gd/classdb/CanvasItem
+[Control]: https://pkg.go.dev/graphics.gd/classdb/Control
 [ZIndex]: https://pkg.go.dev/graphics.gd/classdb/CanvasItem#Instance.ZIndex
 */
 func (self Instance) YSortEnabled() bool { //gd:CanvasItem.y_sort_enabled

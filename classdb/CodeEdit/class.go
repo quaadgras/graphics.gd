@@ -5,6 +5,8 @@ CodeEdit is a specialized [TextEdit] designed for editing plain text code files.
 
 Note: Regardless of locale, [CodeEdit] will by default always use left-to-right text direction to correctly display source code.
 
+Note: Being a subclass of [TextEdit], line and column numbers are [i]zero-based[/i], like elements of an array. For example, the first line of text can be retrieved by [code]get_line(0)[/code], the second line by [code]get_line(1)[/code], and so on.
+
 [CodeEdit]: https://pkg.go.dev/graphics.gd/classdb/CodeEdit
 [TextEdit]: https://pkg.go.dev/graphics.gd/classdb/TextEdit
 */

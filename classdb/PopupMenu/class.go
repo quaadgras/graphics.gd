@@ -156,6 +156,7 @@ var methods struct {
 	set_item_icon_max_width                gdunsafe.Method `hash:"3937882851"`
 	set_item_icon_modulate                 gdunsafe.Method `hash:"2878471219"`
 	set_item_checked                       gdunsafe.Method `hash:"300928843"`
+	set_item_indeterminate                 gdunsafe.Method `hash:"300928843"`
 	set_item_id                            gdunsafe.Method `hash:"3937882851"`
 	set_item_accelerator                   gdunsafe.Method `hash:"2992817551"`
 	set_item_metadata                      gdunsafe.Method `hash:"2152698145"`
@@ -182,6 +183,7 @@ var methods struct {
 	get_item_icon_max_width                gdunsafe.Method `hash:"923996154"`
 	get_item_icon_modulate                 gdunsafe.Method `hash:"3457211756"`
 	is_item_checked                        gdunsafe.Method `hash:"1116898809"`
+	is_item_indeterminate                  gdunsafe.Method `hash:"1116898809"`
 	get_item_id                            gdunsafe.Method `hash:"923996154"`
 	get_item_index                         gdunsafe.Method `hash:"923996154"`
 	get_item_accelerator                   gdunsafe.Method `hash:"253789942"`
@@ -786,6 +788,18 @@ func (self Instance) SetItemChecked(index int, checked bool) Instance { //gd:Pop
 }
 
 /*
+Sets the indeterminate status of the item at the given 'index'. This only applies to checkable items and is represented visually by a horizontal line instead of a checkmark or radio button.
+
+Note: Indeterminate items just display a horizontal line, but don't have any built-in behavior and must be set as indeterminate manually.
+
+Returns 'self' to enable method chaining.
+*/
+func (self Instance) SetItemIndeterminate(index int, indeterminate bool) Instance { //gd:PopupMenu.set_item_indeterminate
+	Advanced(self).SetItemIndeterminate(int64(index), indeterminate)
+	return self
+}
+
+/*
 Sets the 'id' of the item at the given 'index'.
 
 The 'id' is used in [OnIdPressed] and [OnIdFocused] signals.
@@ -1040,6 +1054,19 @@ Returns true if the item at the given 'index' is checked.
 */
 func (self Instance) IsItemChecked(index int) bool { //gd:PopupMenu.is_item_checked
 	return bool(Advanced(self).IsItemChecked(int64(index)))
+}
+
+/*
+Returns true if the item at the given 'index' is in an indeterminate state. This only applies to checkable items and is represented visually by a horizontal line instead of a checkmark or radio button.
+
+See [SetItemIndeterminate] for more info on how to set an item as indeterminate.
+
+Note: Indeterminate items just display a horizontal line, but don't have any built-in behavior and must be set as indeterminate manually.
+
+[SetItemIndeterminate]: https://pkg.go.dev/graphics.gd/classdb/PopupMenu#Instance.SetItemIndeterminate
+*/
+func (self Instance) IsItemIndeterminate(index int) bool { //gd:PopupMenu.is_item_indeterminate
+	return bool(Advanced(self).IsItemIndeterminate(int64(index)))
 }
 
 /*
@@ -1759,6 +1786,14 @@ func (self class) SetItemChecked(index int64, checked bool) { //gd:PopupMenu.set
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_item_checked, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
+func (self class) SetItemIndeterminate(index int64, indeterminate bool) { //gd:PopupMenu.set_item_indeterminate
+	r_args := struct {
+		index         int64
+		indeterminate bool
+	}{index, indeterminate}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_item_indeterminate, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
 func (self class) SetItemId(index int64, id int64) { //gd:PopupMenu.set_item_id
 	r_args := struct {
 		index int64
@@ -1946,6 +1981,13 @@ func (self class) GetItemIconModulate(index int64) Color.RGBA { //gd:PopupMenu.g
 func (self class) IsItemChecked(index int64) bool { //gd:PopupMenu.is_item_checked
 	r_args := struct{ index int64 }{index}
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_item_checked, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) IsItemIndeterminate(index int64) bool { //gd:PopupMenu.is_item_indeterminate
+	r_args := struct{ index int64 }{index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_item_indeterminate, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

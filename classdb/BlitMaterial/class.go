@@ -233,4 +233,6 @@ const (
 	BlendModeMul BlendMode = 3
 	// No blending mode, direct color copy.
 	BlendModeDisabled BlendMode = 4
+	// Mix blending mode. Colors are assumed to be premultiplied by the alpha (opacity) value.
+	BlendModePremultipliedAlpha BlendMode = 5
 )

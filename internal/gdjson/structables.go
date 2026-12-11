@@ -1054,11 +1054,7 @@ var Structables = map[string]reflect.Type{
 	"AudioStreamWAV.set_tags.tags":                      reflect.TypeFor[map[string]any](),
 	"AudioStreamWAV.get_tags.":                          reflect.TypeFor[map[string]any](),
 	"DPITexture.create_from_string.color_map":           reflect.TypeFor[map[Color.RGBA]Color.RGBA](),
-	"DPITexture.set_color_map.color_map":                reflect.TypeFor[map[Color.RGBA]Color.RGBA](),
-	"DPITexture.get_color_map.":                         reflect.TypeFor[map[Color.RGBA]Color.RGBA](),
 	"GraphEdit.get_connection_list_from_node.":          reflect.TypeFor[Connection](),
-	"GraphEdit.set_type_names.type_names":               reflect.TypeFor[map[int]string](),
-	"GraphEdit.get_type_names.":                         reflect.TypeFor[map[int]string](),
 	"OpenXRExtensionWrapper._get_requested_extensions.": reflect.TypeFor[map[string]*bool](),
 	"OpenXRExtensionWrapper._set_viewport_composition_layer_and_get_next_pointer.property_values":            TypeFromString("Object", "PropertyInfo"),
 	"OpenXRExtensionWrapper._get_viewport_composition_layer_extension_properties.":                           TypeFromString("Object", "PropertyInfo"),
@@ -1111,4 +1107,8 @@ var Structables = map[string]reflect.Type{
 	"OpenXRSpatialContextPersistenceConfig.get_persistence_contexts.": reflect.TypeFor[[]RID.PersistenceContext](),
 	"WebRTCPeerConnectionExtension._create_data_channel.config":       reflect.TypeFor[map[string]any](),
 	"WebRTCPeerConnectionExtension._initialize.config":                reflect.TypeFor[map[string]any](),
+
+	// --- Godot 4.8 additions ---
+	"OpenXRSpatialContainerExtension.get_supported_bounds_modes.": reflect.TypeFor[[]int](), // OpenXRSpatialContainerState.BoundsMode values
+	"VisualShaderGroup.get_node_connections.":                     reflect.TypeFor[map[string]any](),
 }

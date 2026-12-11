@@ -23,6 +23,8 @@ var Addressables = map[string]string{
 	"OpenXRExtensionWrapper._set_swapchain_create_info_and_get_next_pointer.next_pointer":                 "Engine.Pointer[OpenXR.Extension]",
 	"OpenXRExtensionWrapper._set_hand_joint_locations_and_get_next_pointer.next_pointer":                  "Engine.Pointer[OpenXR.Extension]",
 	"OpenXRExtensionWrapper._set_projection_views_and_get_next_pointer.next_pointer":                      "Engine.Pointer[OpenXR.Extension]",
+	"OpenXRExtensionWrapper._set_spatial_container_create_info_and_get_next_pointer.next_pointer":         "Engine.Pointer[OpenXR.Extension]",
+	"OpenXRExtensionWrapper._set_spatial_container_views_locate_info_and_get_next_pointer.next_pointer":   "Engine.Pointer[OpenXR.Extension]",
 	"OpenXRExtensionWrapper._set_frame_wait_info_and_get_next_pointer.next_pointer":                       "Engine.Pointer[OpenXR.Extension]",
 	"OpenXRExtensionWrapper._set_frame_end_info_and_get_next_pointer.next_pointer":                        "Engine.Pointer[OpenXR.Extension]",
 	"OpenXRExtensionWrapper._set_view_locate_info_and_get_next_pointer.next_pointer":                      "Engine.Pointer[OpenXR.Extension]",

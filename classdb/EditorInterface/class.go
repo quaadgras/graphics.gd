@@ -41,6 +41,7 @@ import "graphics.gd/variant/Euler"
 import "graphics.gd/variant/Signal"
 import "graphics.gd/classdb/Control"
 import "graphics.gd/classdb/EditorCommandPalette"
+import "graphics.gd/classdb/EditorDock"
 import "graphics.gd/classdb/EditorFileSystem"
 import "graphics.gd/classdb/EditorInspector"
 import "graphics.gd/classdb/EditorPaths"
@@ -53,12 +54,12 @@ import "graphics.gd/classdb/FileSystemDock"
 import "graphics.gd/classdb/Mesh"
 import "graphics.gd/classdb/Node"
 import "graphics.gd/classdb/Resource"
+import "graphics.gd/classdb/ScenePaint2DEditor"
 import "graphics.gd/classdb/Script"
 import "graphics.gd/classdb/ScriptEditor"
 import "graphics.gd/classdb/SubViewport"
 import "graphics.gd/classdb/Texture2D"
 import "graphics.gd/classdb/Theme"
-import "graphics.gd/classdb/VBoxContainer"
 import "graphics.gd/classdb/Window"
 import "graphics.gd/variant/Array"
 import "graphics.gd/variant/Callable"
@@ -138,6 +139,7 @@ type Instance [1]gdclass.EditorInterface
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
+	is_exiting                       gdunsafe.Method `hash:"36873697"`
 	restart_editor                   gdunsafe.Method `hash:"3216645846"`
 	get_command_palette              gdunsafe.Method `hash:"2471163807"`
 	get_resource_filesystem          gdunsafe.Method `hash:"780151678"`
@@ -147,16 +149,18 @@ var methods struct {
 	get_editor_settings              gdunsafe.Method `hash:"4086932459"`
 	get_editor_toaster               gdunsafe.Method `hash:"3612675797"`
 	get_editor_undo_redo             gdunsafe.Method `hash:"3819628421"`
+	get_scene_paint_2d               gdunsafe.Method `hash:"4188778635"`
 	make_mesh_previews               gdunsafe.Method `hash:"878078554"`
 	set_plugin_enabled               gdunsafe.Method `hash:"2678287736"`
 	is_plugin_enabled                gdunsafe.Method `hash:"3927539163"`
 	get_editor_theme                 gdunsafe.Method `hash:"3846893731"`
 	get_base_control                 gdunsafe.Method `hash:"2783021301"`
-	get_editor_main_screen           gdunsafe.Method `hash:"1706218421"`
 	get_script_editor                gdunsafe.Method `hash:"90868003"`
 	get_editor_viewport_2d           gdunsafe.Method `hash:"3750751911"`
 	get_editor_viewport_3d           gdunsafe.Method `hash:"1970834490"`
+	get_editor_main_screen           gdunsafe.Method `hash:"1706218421"`
 	set_main_screen_editor           gdunsafe.Method `hash:"83702148"`
+	get_dock_by_name                 gdunsafe.Method `hash:"2597074523"`
 	set_distraction_free_mode        gdunsafe.Method `hash:"2586408642"`
 	is_distraction_free_mode_enabled gdunsafe.Method `hash:"36873697"`
 	is_multi_window_enabled          gdunsafe.Method `hash:"36873697"`
@@ -228,6 +232,13 @@ var once sync.Once
 
 func singleton() {
 	self[0] = gdclass.NewEditorInterface(gdreference.RawObject(gdunsafe.Singleton(sname)))
+}
+
+/*
+Returns true if the editor is currently exiting.
+*/
+func IsExiting() bool { //gd:EditorInterface.is_exiting
+	return bool(Advanced().IsExiting())
 }
 
 /*
@@ -319,6 +330,17 @@ func GetEditorUndoRedo() EditorUndoRedoManager.Instance { //gd:EditorInterface.g
 }
 
 /*
+Returns the editor's [ScenePaint2DEditor] instance.
+
+Warning: Removing and freeing this node will render a part of the editor useless and may cause a crash.
+
+[ScenePaint2DEditor]: https://pkg.go.dev/graphics.gd/classdb/ScenePaint2DEditor
+*/
+func GetScenePaint2d() ScenePaint2DEditor.Instance { //gd:EditorInterface.get_scene_paint_2d
+	return ScenePaint2DEditor.Instance(Advanced().GetScenePaint2d())
+}
+
+/*
 Returns mesh previews rendered at the given size as an slice of [Texture2D]s.
 
 [Texture2D]: https://pkg.go.dev/graphics.gd/classdb/Texture2D
@@ -362,22 +384,6 @@ func GetBaseControl() Control.Instance { //gd:EditorInterface.get_base_control
 }
 
 /*
-Returns the editor control responsible for main screen plugins and tools. Use it with plugins that implement [EditorPlugin.HasMainScreen].
-
-Note: This node is a [VBoxContainer], which means that if you add a [Control] child to it, you need to set the child's [Control.SizeFlagsVertical] to [Control.SizeExpandFill] to make it use the full available space.
-
-Warning: Removing and freeing this node will render a part of the editor useless and may cause a crash.
-
-[Control]: https://pkg.go.dev/graphics.gd/classdb/Control
-[Control.SizeFlagsVertical]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.SizeFlagsVertical
-[EditorPlugin.HasMainScreen]: https://pkg.go.dev/graphics.gd/classdb/EditorPlugin#Instance.HasMainScreen
-[VBoxContainer]: https://pkg.go.dev/graphics.gd/classdb/VBoxContainer
-*/
-func GetEditorMainScreen() VBoxContainer.Instance { //gd:EditorInterface.get_editor_main_screen
-	return VBoxContainer.Instance(Advanced().GetEditorMainScreen())
-}
-
-/*
 Returns the editor's [ScriptEditor] instance.
 
 Warning: Removing and freeing this node will render a part of the editor useless and may cause a crash.
@@ -409,10 +415,12 @@ func GetEditorViewport3d(idx int) SubViewport.Instance { //gd:EditorInterface.ge
 }
 
 /*
-Sets the editor's current main screen to the one specified in 'name'. 'name' must match the title of the tab in question exactly (e.g. 2D, 3D, Script, Game, or Asset Store for default tabs).
+Returns an [EditorDock] with the specified 'name'. 'name' must match the original (untranslated) title of the tab in question exactly (e.g., 2D, Scene, Audio). Returns null if the dock was not found.
+
+[EditorDock]: https://pkg.go.dev/graphics.gd/classdb/EditorDock
 */
-func SetMainScreenEditor(name string) { //gd:EditorInterface.set_main_screen_editor
-	Advanced().SetMainScreenEditor(String.From(name))
+func GetDockByName(name string) EditorDock.Instance { //gd:EditorInterface.get_dock_by_name
+	return EditorDock.Instance(Advanced().GetDockByName(String.From(name)))
 }
 
 /*
@@ -993,6 +1001,13 @@ func SetMovieMakerEnabled(value bool) { //gd:EditorInterface.movie_maker_enabled
 	class(self).SetMovieMakerEnabled(value)
 }
 
+func (self class) IsExiting() bool { //gd:EditorInterface.is_exiting
+	once.Do(singleton)
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_exiting, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	var ret = r_ret
+	return ret
+}
 func (self class) RestartEditor(save bool) { //gd:EditorInterface.restart_editor
 	once.Do(singleton)
 	r_args := struct{ save bool }{save}
@@ -1054,6 +1069,13 @@ func (self class) GetEditorUndoRedo() [1]gdclass.EditorUndoRedoManager { //gd:Ed
 	var ret = [1]gdclass.EditorUndoRedoManager{gdclass.NewEditorUndoRedoManager(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
 	return ret
 }
+func (self class) GetScenePaint2d() [1]gdclass.ScenePaint2DEditor { //gd:EditorInterface.get_scene_paint_2d
+	once.Do(singleton)
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Object](methods.get_scene_paint_2d, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
+	var ret = [1]gdclass.ScenePaint2DEditor{gdclass.NewScenePaint2DEditor(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
+	return ret
+}
 func (self class) MakeMeshPreviews(meshes Array.Contains[[1]gdclass.Mesh], preview_size int64) Array.Contains[[1]gdclass.Texture2D] { //gd:EditorInterface.make_mesh_previews
 	once.Do(singleton)
 	r_args := struct {
@@ -1096,13 +1118,6 @@ func (self class) GetBaseControl() [1]gdclass.Control { //gd:EditorInterface.get
 	var ret = [1]gdclass.Control{gdclass.NewControl(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
 	return ret
 }
-func (self class) GetEditorMainScreen() [1]gdclass.VBoxContainer { //gd:EditorInterface.get_editor_main_screen
-	once.Do(singleton)
-	r_args := struct{}{}
-	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Object](methods.get_editor_main_screen, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
-	var ret = [1]gdclass.VBoxContainer{gdclass.NewVBoxContainer(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
-	return ret
-}
 func (self class) GetScriptEditor() [1]gdclass.ScriptEditor { //gd:EditorInterface.get_script_editor
 	once.Do(singleton)
 	r_args := struct{}{}
@@ -1124,11 +1139,13 @@ func (self class) GetEditorViewport3d(idx int64) [1]gdclass.SubViewport { //gd:E
 	var ret = [1]gdclass.SubViewport{gdclass.NewSubViewport(gd.PointerLifetimeBoundTo(self.AsObject(), r_ret))}
 	return ret
 }
-func (self class) SetMainScreenEditor(name String.Readable) { //gd:EditorInterface.set_main_screen_editor
+func (self class) GetDockByName(name String.Readable) [1]gdclass.EditorDock { //gd:EditorInterface.get_dock_by_name
 	once.Do(singleton)
 	r_args := struct{ name gdunsafe.String }{pointers.Get(gd.InternalString(name))}
-	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_main_screen_editor, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Object](methods.get_dock_by_name, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
+	var ret = [1]gdclass.EditorDock{gdclass.NewEditorDock(gdreference.LetObject(r_ret))}
+	return ret
 }
 func (self class) SetDistractionFreeMode(enter bool) { //gd:EditorInterface.set_distraction_free_mode
 	once.Do(singleton)

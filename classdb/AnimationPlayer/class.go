@@ -151,6 +151,8 @@ var methods struct {
 	get_autoplay                        gdunsafe.Method `hash:"2002593661"`
 	set_movie_quit_on_finish_enabled    gdunsafe.Method `hash:"2586408642"`
 	is_movie_quit_on_finish_enabled     gdunsafe.Method `hash:"36873697"`
+	set_clear_cache_on_stop_enabled     gdunsafe.Method `hash:"2586408642"`
+	is_clear_cache_on_stop_enabled      gdunsafe.Method `hash:"36873697"`
 	get_current_animation_position      gdunsafe.Method `hash:"1740695150"`
 	get_current_animation_length        gdunsafe.Method `hash:"1740695150"`
 	set_section_with_markers            gdunsafe.Method `hash:"794792241"`
@@ -309,6 +311,8 @@ Plays the animation with key 'name' in reverse.
 
 This method is a shorthand for [Play] with custom_speed = -1.0 and from_end = true, so see its description for more information.
 
+Note: Continuous tracks, including value tracks with [Animation.UpdateContinuous], are simply interpolated on the reversed timeline, while value tracks with [Animation.UpdateDiscrete] apply a key only in the frame it is passed, so the value held between two keys can differ from forward playback.
+
 [Play]: https://pkg.go.dev/graphics.gd/classdb/AnimationPlayer#Instance.Play
 */
 func (self Instance) PlayBackwards() { //gd:AnimationPlayer.play_backwards
@@ -319,6 +323,8 @@ func (self Instance) PlayBackwards() { //gd:AnimationPlayer.play_backwards
 Plays the animation with key 'name' in reverse.
 
 This method is a shorthand for [Play] with custom_speed = -1.0 and from_end = true, so see its description for more information.
+
+Note: Continuous tracks, including value tracks with [Animation.UpdateContinuous], are simply interpolated on the reversed timeline, while value tracks with [Animation.UpdateDiscrete] apply a key only in the frame it is passed, so the value held between two keys can differ from forward playback.
 
 [Play]: https://pkg.go.dev/graphics.gd/classdb/AnimationPlayer#Instance.Play
 */
@@ -838,6 +844,19 @@ func (self Instance) SetMovieQuitOnFinish(value bool) Instance { //gd:AnimationP
 	return self
 }
 
+/*
+If true, the animation track cache is cleared when the animation is stopped or the playback queue becomes empty. If false, the track cache is preserved, which can improve performance when animations are frequently started and stopped.
+*/
+func (self Instance) ClearCacheOnStop() bool { //gd:AnimationPlayer.clear_cache_on_stop
+	return bool(class(self).IsClearCacheOnStopEnabled())
+}
+
+// SetClearCacheOnStop sets the property returned by [IsClearCacheOnStopEnabled]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetClearCacheOnStop(value bool) Instance { //gd:AnimationPlayer.clear_cache_on_stop
+	class(self).SetClearCacheOnStopEnabled(value)
+	return self
+}
+
 func (self class) AnimationSetNext(animation_from String.Name, animation_to String.Name) { //gd:AnimationPlayer.animation_set_next
 	r_args := struct {
 		animation_from gdunsafe.StringName
@@ -1133,6 +1152,18 @@ func (self class) SetMovieQuitOnFinishEnabled(enabled bool) { //gd:AnimationPlay
 func (self class) IsMovieQuitOnFinishEnabled() bool { //gd:AnimationPlayer.is_movie_quit_on_finish_enabled
 	r_args := struct{}{}
 	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_movie_quit_on_finish_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) SetClearCacheOnStopEnabled(enabled bool) { //gd:AnimationPlayer.set_clear_cache_on_stop_enabled
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_clear_cache_on_stop_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) IsClearCacheOnStopEnabled() bool { //gd:AnimationPlayer.is_clear_cache_on_stop_enabled
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_clear_cache_on_stop_enabled, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

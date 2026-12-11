@@ -9,21 +9,13 @@ Note: A [ViewportTexture] is always local to its scene (see [Resource.ResourceLo
 
 Note: Instantiating scenes containing a high-resolution [ViewportTexture] may cause noticeable stutter.
 
-Note: When using a [Viewport] with [Viewport.UseHdr2d] set to true, the returned texture will be an HDR image that uses linear encoding. This may look darker than normal when displayed directly on screen. To convert to nonlinear sRGB encoding, you can do the following:
-
-	package main
-
-	import "graphics.gd/classdb/Image"
-
-	func ExampleViewportTexture(img Image.Instance) {
-		img.Convert(Image.FormatRgba8)
-		img.LinearToSrgb()
-	}
+Note: When using a [Viewport] with [Viewport.UseHdr2d] set to true, the returned texture will be an HDR image that uses linear encoding. This may look darker than normal when displayed directly on screen. To convert to nonlinear sRGB encoding, use [Image.LinearToSrgb].
 
 Note: Some nodes such as [Decal], [Light3D], and [PointLight2D] do not support using [ViewportTexture] directly. To use texture data from a [ViewportTexture] in these nodes, you need to create an [ImageTexture] by calling [Texture2D.GetImage] on the [ViewportTexture] and passing the result to [ImageTexture.CreateFromImage]. This conversion is a slow operation, so it should not be performed every frame.
 
 [Control]: https://pkg.go.dev/graphics.gd/classdb/Control
 [Decal]: https://pkg.go.dev/graphics.gd/classdb/Decal
+[Image.LinearToSrgb]: https://pkg.go.dev/graphics.gd/classdb/Image#Instance.LinearToSrgb
 [ImageTexture]: https://pkg.go.dev/graphics.gd/classdb/ImageTexture
 [ImageTexture.CreateFromImage]: https://pkg.go.dev/graphics.gd/classdb/ImageTexture#Instance.CreateFromImage
 [Light3D]: https://pkg.go.dev/graphics.gd/classdb/Light3D

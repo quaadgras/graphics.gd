@@ -144,8 +144,10 @@ var methods struct {
 	get_bone_pose_position                    gdunsafe.Method `hash:"711720468"`
 	get_bone_pose_rotation                    gdunsafe.Method `hash:"476865136"`
 	get_bone_pose_scale                       gdunsafe.Method `hash:"711720468"`
-	reset_bone_pose                           gdunsafe.Method `hash:"1286410249"`
-	reset_bone_poses                          gdunsafe.Method `hash:"3218959716"`
+	set_bone_skin_scale                       gdunsafe.Method `hash:"1530502735"`
+	get_bone_skin_scale                       gdunsafe.Method `hash:"711720468"`
+	reset_bone_pose                           gdunsafe.Method `hash:"4023243586"`
+	reset_bone_poses                          gdunsafe.Method `hash:"107499316"`
 	is_bone_enabled                           gdunsafe.Method `hash:"1116898809"`
 	set_bone_enabled                          gdunsafe.Method `hash:"972357352"`
 	get_bone_global_pose                      gdunsafe.Method `hash:"1965739696"`
@@ -401,7 +403,7 @@ func (self Instance) SetBonePose(bone_idx int, pose Transform3D.BasisOrigin) Ins
 }
 
 /*
-Sets the pose position of the bone at 'bone_idx' to 'position'. 'position' is a [Vector3.XYZ] describing a position local to the [Skeleton3D] node.
+Sets the pose position of the bone at 'bone_idx' to 'position'. 'position' is a [Vector3.XYZ] describing a position in the local coordinate space of the bone's parent, or of the [Skeleton3D] node if the bone has no parent.
 
 Returns 'self' to enable method chaining.
 
@@ -436,7 +438,7 @@ func (self Instance) SetBonePoseScale(bone_idx int, scale Vector3.XYZ) Instance 
 }
 
 /*
-Returns the pose position of the bone at 'bone_idx'. The returned [Vector3.XYZ] is in the local coordinate space of the [Skeleton3D] node.
+Returns the pose position of the bone at 'bone_idx'. The returned [Vector3.XYZ] is in the local coordinate space of the bone's parent, or of the [Skeleton3D] node if the bone has no parent.
 
 [Skeleton3D]: https://pkg.go.dev/graphics.gd/classdb/Skeleton3D
 [Vector3.XYZ]: https://pkg.go.dev/graphics.gd/variant/Vector3#XYZ
@@ -462,17 +464,54 @@ func (self Instance) GetBonePoseScale(bone_idx int) Vector3.XYZ { //gd:Skeleton3
 }
 
 /*
+Sets the skin scale of the bone at 'bone_idx' to 'skin_scale'. This scale does not affect bone children. This is useful for modifying the visual thickness of a skin.
+
+Even if the skin is visually deformed, neither scaling nor repositioning of the bones occurs. This means that you may need to adjust the origin of the child bone to synchronize its joint position with the scaling by using [BoneSpaceAdjuster3D].
+
+Note: The skin scaling may corrupt the appearance of the gizmo for some SkeletonModifier classes, such as SpringBoneSimulator and IKModifier3D, which rely on bone lengths for skinning.
+
+Returns 'self' to enable method chaining.
+
+[BoneSpaceAdjuster3D]: https://pkg.go.dev/graphics.gd/classdb/BoneSpaceAdjuster3D
+*/
+func (self Instance) SetBoneSkinScale(bone_idx int, skin_scale Vector3.XYZ) Instance { //gd:Skeleton3D.set_bone_skin_scale
+	Advanced(self).SetBoneSkinScale(int64(bone_idx), Vector3.XYZ(skin_scale))
+	return self
+}
+
+/*
+Returns the skin scale of the bone at 'bone_idx'.
+*/
+func (self Instance) GetBoneSkinScale(bone_idx int) Vector3.XYZ { //gd:Skeleton3D.get_bone_skin_scale
+	return Vector3.XYZ(Advanced(self).GetBoneSkinScale(int64(bone_idx)))
+}
+
+/*
 Sets the bone pose to rest for 'bone_idx'.
 */
 func (self Instance) ResetBonePose(bone_idx int) { //gd:Skeleton3D.reset_bone_pose
-	Advanced(self).ResetBonePose(int64(bone_idx))
+	Advanced(self).ResetBonePose(int64(bone_idx), false)
+}
+
+/*
+Sets the bone pose to rest for 'bone_idx'.
+*/
+func (self MoreArgs) ResetBonePose(bone_idx int, reset_bone_skin_scale bool) { //gd:Skeleton3D.reset_bone_pose
+	Advanced(self).ResetBonePose(int64(bone_idx), reset_bone_skin_scale)
 }
 
 /*
 Sets all bone poses to rests.
 */
 func (self Instance) ResetBonePoses() { //gd:Skeleton3D.reset_bone_poses
-	Advanced(self).ResetBonePoses()
+	Advanced(self).ResetBonePoses(false)
+}
+
+/*
+Sets all bone poses to rests.
+*/
+func (self MoreArgs) ResetBonePoses(reset_bone_skin_scale bool) { //gd:Skeleton3D.reset_bone_poses
+	Advanced(self).ResetBonePoses(reset_bone_skin_scale)
 }
 
 /*
@@ -863,14 +902,32 @@ func (self class) GetBonePoseScale(bone_idx int64) Vector3.XYZ { //gd:Skeleton3D
 	var ret = r_ret
 	return ret
 }
-func (self class) ResetBonePose(bone_idx int64) { //gd:Skeleton3D.reset_bone_pose
-	r_args := struct{ bone_idx int64 }{bone_idx}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.reset_bone_pose, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+func (self class) SetBoneSkinScale(bone_idx int64, skin_scale Vector3.XYZ) { //gd:Skeleton3D.set_bone_skin_scale
+	r_args := struct {
+		bone_idx   int64
+		skin_scale Vector3.XYZ
+	}{bone_idx, skin_scale}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bone_skin_scale, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeVector3<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
-func (self class) ResetBonePoses() { //gd:Skeleton3D.reset_bone_poses
-	r_args := struct{}{}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.reset_bone_poses, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+func (self class) GetBoneSkinScale(bone_idx int64) Vector3.XYZ { //gd:Skeleton3D.get_bone_skin_scale
+	r_args := struct{ bone_idx int64 }{bone_idx}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3.XYZ](methods.get_bone_skin_scale, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) ResetBonePose(bone_idx int64, reset_bone_skin_scale bool) { //gd:Skeleton3D.reset_bone_pose
+	r_args := struct {
+		bone_idx              int64
+		reset_bone_skin_scale bool
+	}{bone_idx, reset_bone_skin_scale}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.reset_bone_pose, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) ResetBonePoses(reset_bone_skin_scale bool) { //gd:Skeleton3D.reset_bone_poses
+	r_args := struct{ reset_bone_skin_scale bool }{reset_bone_skin_scale}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.reset_bone_poses, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsBoneEnabled(bone_idx int64) bool { //gd:Skeleton3D.is_bone_enabled

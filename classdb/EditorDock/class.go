@@ -148,33 +148,35 @@ type Instance [1]gdclass.EditorDock
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	open                  gdunsafe.Method `hash:"3218959716"`
-	make_visible          gdunsafe.Method `hash:"3218959716"`
-	close                 gdunsafe.Method `hash:"3218959716"`
-	set_title             gdunsafe.Method `hash:"83702148"`
-	get_title             gdunsafe.Method `hash:"201670096"`
-	set_layout_key        gdunsafe.Method `hash:"83702148"`
-	get_layout_key        gdunsafe.Method `hash:"201670096"`
-	set_global            gdunsafe.Method `hash:"2586408642"`
-	is_global             gdunsafe.Method `hash:"36873697"`
-	set_transient         gdunsafe.Method `hash:"2586408642"`
-	is_transient          gdunsafe.Method `hash:"36873697"`
-	set_closable          gdunsafe.Method `hash:"2586408642"`
-	is_closable           gdunsafe.Method `hash:"36873697"`
-	set_icon_name         gdunsafe.Method `hash:"3304788590"`
-	get_icon_name         gdunsafe.Method `hash:"2002593661"`
-	set_dock_icon         gdunsafe.Method `hash:"4051416890"`
-	get_dock_icon         gdunsafe.Method `hash:"3635182373"`
-	set_force_show_icon   gdunsafe.Method `hash:"2586408642"`
-	get_force_show_icon   gdunsafe.Method `hash:"36873697"`
-	set_title_color       gdunsafe.Method `hash:"2920490490"`
-	get_title_color       gdunsafe.Method `hash:"3444240500"`
-	set_dock_shortcut     gdunsafe.Method `hash:"857163497"`
-	get_dock_shortcut     gdunsafe.Method `hash:"3415666916"`
-	set_default_slot      gdunsafe.Method `hash:"4142995464"`
-	get_default_slot      gdunsafe.Method `hash:"3298961740"`
-	set_available_layouts gdunsafe.Method `hash:"3440531249"`
-	get_available_layouts gdunsafe.Method `hash:"495015512"`
+	open                    gdunsafe.Method `hash:"3218959716"`
+	make_visible            gdunsafe.Method `hash:"3218959716"`
+	close                   gdunsafe.Method `hash:"3218959716"`
+	set_title               gdunsafe.Method `hash:"83702148"`
+	get_title               gdunsafe.Method `hash:"201670096"`
+	set_layout_key          gdunsafe.Method `hash:"83702148"`
+	get_layout_key          gdunsafe.Method `hash:"201670096"`
+	set_global              gdunsafe.Method `hash:"2586408642"`
+	is_global               gdunsafe.Method `hash:"36873697"`
+	set_transient           gdunsafe.Method `hash:"2586408642"`
+	is_transient            gdunsafe.Method `hash:"36873697"`
+	set_closable            gdunsafe.Method `hash:"2586408642"`
+	is_closable             gdunsafe.Method `hash:"36873697"`
+	set_allow_switch_screen gdunsafe.Method `hash:"2586408642"`
+	is_allow_switch_screen  gdunsafe.Method `hash:"36873697"`
+	set_icon_name           gdunsafe.Method `hash:"3304788590"`
+	get_icon_name           gdunsafe.Method `hash:"2002593661"`
+	set_dock_icon           gdunsafe.Method `hash:"4051416890"`
+	get_dock_icon           gdunsafe.Method `hash:"3635182373"`
+	set_force_show_icon     gdunsafe.Method `hash:"2586408642"`
+	get_force_show_icon     gdunsafe.Method `hash:"36873697"`
+	set_title_color         gdunsafe.Method `hash:"2920490490"`
+	get_title_color         gdunsafe.Method `hash:"3444240500"`
+	set_dock_shortcut       gdunsafe.Method `hash:"857163497"`
+	get_dock_shortcut       gdunsafe.Method `hash:"3415666916"`
+	set_default_slot        gdunsafe.Method `hash:"4142995464"`
+	get_default_slot        gdunsafe.Method `hash:"3298961740"`
+	set_available_layouts   gdunsafe.Method `hash:"3440531249"`
+	get_available_layouts   gdunsafe.Method `hash:"495015512"`
 }
 
 func init() {
@@ -198,16 +200,16 @@ type Any interface {
 }
 
 type Interface interface {
-	// Implement this method to handle the layout switching for this dock. 'layout' is one of the [DockLayout] constants.
+	// Implement this method to handle the layout/slot switching for this dock. 'layout' is one of the [DockLayout] constants, and 'slot' is one of the [DockSlot] ones.
 	//
 	//
 	//
-	// func _update_layout(layout):
+	// func _update_layout_and_slot(layout, slot):
 	//
 	// 	box_container.vertical = (layout == DOCK_LAYOUT_VERTICAL)
 	//
 	//
-	UpdateLayout(layout int)
+	UpdateLayoutAndSlot(layout int, slot int)
 	// Implement this method to handle saving this dock's layout. It's equivalent to [EditorPlugin.GetWindowLayout]. 'section' is a unique section based on [LayoutKey].
 	//
 	// [EditorPlugin.GetWindowLayout]: https://pkg.go.dev/graphics.gd/classdb/EditorPlugin#Instance.GetWindowLayout
@@ -218,6 +220,16 @@ type Interface interface {
 	// [EditorPlugin.SetWindowLayout]: https://pkg.go.dev/graphics.gd/classdb/EditorPlugin#Instance.SetWindowLayout
 	// [LayoutKey]: https://pkg.go.dev/graphics.gd/classdb/EditorDock#Instance.LayoutKey
 	LoadLayoutFromConfig(config ConfigFile.Instance, section string)
+	// Implement this method to handle the layout switching for this dock. 'layout' is one of the [DockLayout] constants.
+	//
+	//
+	//
+	// func _update_layout(layout):
+	//
+	// 	box_container.vertical = (layout == DOCK_LAYOUT_VERTICAL)
+	//
+	//
+	UpdateLayout(layout int)
 }
 
 // Implementation implements [Interface] with empty methods.
@@ -225,38 +237,24 @@ type Implementation = implementation
 
 type implementation struct{}
 
-func (self implementation) UpdateLayout(layout int) {
+func (self implementation) UpdateLayoutAndSlot(layout int, slot int) {
 }
 func (self implementation) SaveLayoutToConfig(config ConfigFile.Instance, section string) {
 }
 func (self implementation) LoadLayoutFromConfig(config ConfigFile.Instance, section string) {
 }
+func (self implementation) UpdateLayout(layout int) {
+}
 
 /*
-Implement this method to handle the layout switching for this dock. 'layout' is one of the [DockLayout] constants.
-
-	package main
-
-	import (
-		"graphics.gd/classdb/BoxContainer"
-		"graphics.gd/classdb/EditorDock"
-	)
-
-	type editorDockUpdateLayout struct {
-		EditorDock.Extension[editorDockUpdateLayout]
-
-		BoxContainer BoxContainer.Instance
-	}
-
-	func (n editorDockUpdateLayout) UpdateLayout(layout EditorDock.DockLayout) {
-		n.BoxContainer.SetVertical(layout == EditorDock.DockLayoutVertical)
-	}
+Implement this method to handle the layout/slot switching for this dock. 'layout' is one of the [DockLayout] constants, and 'slot' is one of the [DockSlot] ones.
 */
-func (Instance) _update_layout(impl func(ptr gdclass.Receiver, layout int)) (cb gd.ExtensionClassCallVirtualFunc) {
+func (Instance) _update_layout_and_slot(impl func(ptr gdclass.Receiver, layout int, slot int)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var layout = gd.UnsafeGet[int64](p_args, 0)
+		var slot = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
-		impl(self, int(layout))
+		impl(self, int(layout), int(slot))
 	}
 }
 
@@ -293,6 +291,34 @@ func (Instance) _load_layout_from_config(impl func(ptr gdclass.Receiver, config 
 		defer pointers.End(gd.InternalString(section))
 		self := gdclass.ReceiverOf(class)
 		impl(self, config, section.String())
+	}
+}
+
+/*
+Implement this method to handle the layout switching for this dock. 'layout' is one of the [DockLayout] constants.
+
+	package main
+
+	import (
+		"graphics.gd/classdb/BoxContainer"
+		"graphics.gd/classdb/EditorDock"
+	)
+
+	type editorDockUpdateLayout struct {
+		EditorDock.Extension[editorDockUpdateLayout]
+
+		BoxContainer BoxContainer.Instance
+	}
+
+	func (n editorDockUpdateLayout) UpdateLayout(layout EditorDock.DockLayout) {
+		n.BoxContainer.SetVertical(layout == EditorDock.DockLayoutVertical)
+	}
+*/
+func (Instance) _update_layout(impl func(ptr gdclass.Receiver, layout int)) (cb gd.ExtensionClassCallVirtualFunc) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var layout = gd.UnsafeGet[int64](p_args, 0)
+		self := gdclass.ReceiverOf(class)
+		impl(self, int(layout))
 	}
 }
 
@@ -439,6 +465,19 @@ func (self Instance) SetClosable(value bool) Instance { //gd:EditorDock.closable
 }
 
 /*
+If true and this dock is docked in the main screen, selecting a node in the scene tree can switch away from this dock. The selected node needs to be handled by another main screen dock (2D, 3D) for the switch to happen.
+*/
+func (self Instance) AllowSwitchScreen() bool { //gd:EditorDock.allow_switch_screen
+	return bool(class(self).IsAllowSwitchScreen())
+}
+
+// SetAllowSwitchScreen sets the property returned by [IsAllowSwitchScreen]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetAllowSwitchScreen(value bool) Instance { //gd:EditorDock.allow_switch_screen
+	class(self).SetAllowSwitchScreen(value)
+	return self
+}
+
+/*
 The icon for the dock, as a name from the EditorIcons theme type in the editor theme. You can find the list of available icons [here].
 
 [here]: https://godot-editor-icons.github.io/
@@ -538,11 +577,12 @@ func (self Instance) SetAvailableLayouts(value DockLayout) Instance { //gd:Edito
 	class(self).SetAvailableLayouts(value)
 	return self
 }
-func (class) _update_layout(impl func(ptr gdclass.Receiver, layout int64)) (cb gd.ExtensionClassCallVirtualFunc) {
+func (class) _update_layout_and_slot(impl func(ptr gdclass.Receiver, layout int64, slot int64)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var layout = gd.UnsafeGet[int64](p_args, 0)
+		var slot = gd.UnsafeGet[int64](p_args, 1)
 		self := gdclass.ReceiverOf(class)
-		impl(self, layout)
+		impl(self, layout, slot)
 	}
 }
 func (class) _save_layout_to_config(impl func(ptr gdclass.Receiver, config [1]gdclass.ConfigFile, section String.Readable)) (cb gd.ExtensionClassCallVirtualFunc) {
@@ -565,6 +605,13 @@ func (class) _load_layout_from_config(impl func(ptr gdclass.Receiver, config [1]
 		defer pointers.End(gd.InternalString(section))
 		self := gdclass.ReceiverOf(class)
 		impl(self, config, section)
+	}
+}
+func (class) _update_layout(impl func(ptr gdclass.Receiver, layout int64)) (cb gd.ExtensionClassCallVirtualFunc) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var layout = gd.UnsafeGet[int64](p_args, 0)
+		self := gdclass.ReceiverOf(class)
+		impl(self, layout)
 	}
 }
 
@@ -641,6 +688,18 @@ func (self class) SetClosable(closable bool) { //gd:EditorDock.set_closable
 func (self class) IsClosable() bool { //gd:EditorDock.is_closable
 	r_args := struct{}{}
 	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_closable, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) SetAllowSwitchScreen(allow bool) { //gd:EditorDock.set_allow_switch_screen
+	r_args := struct{ allow bool }{allow}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_allow_switch_screen, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) IsAllowSwitchScreen() bool { //gd:EditorDock.is_allow_switch_screen
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_allow_switch_screen, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -750,9 +809,9 @@ func (self class) Opened() Signal.Any {
 }
 
 /*
-Emitted when the dock is closed with the Close button in the context popup, before it's removed from its parent. See [Closable].
+Emitted when the dock is closed, before it's removed from its parent. The dock can be closed using Close button in the dock popup, using [Close], or as a result of a layout change.
 
-[Closable]: https://pkg.go.dev/graphics.gd/classdb/EditorDock#Instance.Closable
+[Close]: https://pkg.go.dev/graphics.gd/classdb/EditorDock#Instance.Close
 */
 func (self Instance) OnClosed(cb func(), flags ...Signal.Flags) Instance {
 	var flags_together Signal.Flags
@@ -794,12 +853,14 @@ func (o Instance) AsNode() Node.Instance                  { return *(*Node.Insta
 
 func (self class) Virtual(name string) reflect.Value {
 	switch name {
-	case "_update_layout":
-		return reflect.ValueOf(self._update_layout)
+	case "_update_layout_and_slot":
+		return reflect.ValueOf(self._update_layout_and_slot)
 	case "_save_layout_to_config":
 		return reflect.ValueOf(self._save_layout_to_config)
 	case "_load_layout_from_config":
 		return reflect.ValueOf(self._load_layout_from_config)
+	case "_update_layout":
+		return reflect.ValueOf(self._update_layout)
 	default:
 		return gd.VirtualByName(MarginContainer.Advanced(self.AsMarginContainer()), name)
 	}
@@ -807,12 +868,14 @@ func (self class) Virtual(name string) reflect.Value {
 
 func (self Instance) Virtual(name string) reflect.Value {
 	switch name {
-	case "_update_layout":
-		return reflect.ValueOf(self._update_layout)
+	case "_update_layout_and_slot":
+		return reflect.ValueOf(self._update_layout_and_slot)
 	case "_save_layout_to_config":
 		return reflect.ValueOf(self._save_layout_to_config)
 	case "_load_layout_from_config":
 		return reflect.ValueOf(self._load_layout_from_config)
+	case "_update_layout":
+		return reflect.ValueOf(self._update_layout)
 	default:
 		return gd.VirtualByName(MarginContainer.Instance(self.AsMarginContainer()), name)
 	}
@@ -830,7 +893,9 @@ const (
 	DockLayoutHorizontal DockLayout = 2
 	// Allows making the dock floating (opened as a separate window).
 	DockLayoutFloating DockLayout = 4
-	// Allows placing the dock in all available slots.
+	// Allows using the dock as main screen.
+	DockLayoutMainScreen DockLayout = 8
+	// Allows placing the dock in all available slots, except in main screen.
 	DockLayoutAll DockLayout = 7
 )
 
@@ -861,6 +926,8 @@ const (
 	DockSlotBottomL DockSlot = 9
 	// Dock slot at the bottom, below bottom panel, on the right side.
 	DockSlotBottomR DockSlot = 10
+	// The editor's main screen.
+	DockSlotMainScreen DockSlot = 11
 	// Represents the size of the [DockSlot] enum.
-	DockSlotMax DockSlot = 11
+	DockSlotMax DockSlot = 12
 )

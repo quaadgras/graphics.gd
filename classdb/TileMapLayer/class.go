@@ -1373,7 +1373,7 @@ func (self class) GetNavigationVisibilityMode() DebugVisibilityMode { //gd:TileM
 }
 
 /*
-Emitted when this [TileMapLayer]'s properties changes. This includes modified cells, properties, or changes made to its assigned [TileSet].
+Emitted when this [TileMapLayer]'s properties changes, including changes to its assigned [TileSet].
 
 Note: This signal may be emitted very often when batch-modifying a [TileMapLayer]. Avoid executing complex processing in a connected function, and consider delaying it to the end of the frame instead (i.e. calling [Object.CallDeferred]).
 

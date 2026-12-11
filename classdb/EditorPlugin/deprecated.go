@@ -87,9 +87,9 @@ Adds a control to the bottom panel (together with Output, Debug, Animation, etc.
 
 'shortcut' is a shortcut that, when activated, will toggle the bottom panel's visibility. The shortcut object is only set when this control is added to the bottom panel.
 
-Note See the default editor bottom panel shortcuts in the Editor Settings for inspiration. By convention, they all use Alt modifier.
+Note: See the default editor bottom panel shortcuts in the Editor Settings for inspiration. By convention, they all use the Alt modifier.
 
-Deprecated: Use [AddDock] instead, with [EditorDock.DefaultSlot] set to [DockSlotBottom].
+Deprecated: Use [AddDock] instead, with [EditorDock.DefaultSlot] set to [Editordock.DockSlotBottom].
 
 [AddDock]: https://pkg.go.dev/graphics.gd/classdb/EditorPlugin#Instance.AddDock
 [EditorDock.DefaultSlot]: https://pkg.go.dev/graphics.gd/classdb/EditorDock#Instance.DefaultSlot
@@ -105,9 +105,9 @@ Adds a control to the bottom panel (together with Output, Debug, Animation, etc.
 
 'shortcut' is a shortcut that, when activated, will toggle the bottom panel's visibility. The shortcut object is only set when this control is added to the bottom panel.
 
-Note See the default editor bottom panel shortcuts in the Editor Settings for inspiration. By convention, they all use Alt modifier.
+Note: See the default editor bottom panel shortcuts in the Editor Settings for inspiration. By convention, they all use the Alt modifier.
 
-Deprecated: Use [AddDock] instead, with [EditorDock.DefaultSlot] set to [DockSlotBottom].
+Deprecated: Use [AddDock] instead, with [EditorDock.DefaultSlot] set to [Editordock.DockSlotBottom].
 
 [AddDock]: https://pkg.go.dev/graphics.gd/classdb/EditorPlugin#Instance.AddDock
 [EditorDock.DefaultSlot]: https://pkg.go.dev/graphics.gd/classdb/EditorDock#Instance.DefaultSlot
@@ -180,7 +180,7 @@ func (self class) SetDockTabIcon(control [1]gdclass.Control, icon [1]gdclass.Tex
 	runtime.KeepAlive(icon[0].Anchor())
 }
 
-// Deprecated: Use [AddDock] instead, with [EditorDock.DefaultSlot] set to [DockSlotBottom].
+// Deprecated: Use [AddDock] instead, with [EditorDock.DefaultSlot] set to [Editordock.DockSlotBottom].
 //
 // [AddDock]: https://pkg.go.dev/graphics.gd/classdb/EditorPlugin#Instance.AddDock
 // [EditorDock.DefaultSlot]: https://pkg.go.dev/graphics.gd/classdb/EditorDock#Instance.DefaultSlot

@@ -10,7 +10,7 @@ import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
 
 /*
-If [Threaded] is enabled, returns true if the background thread has finished text processing, otherwise always return true.
+If [Threaded] is enabled, returns true if the background thread has finished text processing, otherwise always returns true.
 
 Deprecated: Use [IsFinished] instead.
 

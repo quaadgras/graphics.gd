@@ -429,7 +429,7 @@ func (self Instance) HasRedo() bool { //gd:UndoRedo.has_redo
 /*
 Gets the version. Every time a new action is committed, the [UndoRedo]'s version number is increased automatically.
 
-This is useful mostly to check if something changed from a saved version.
+This is useful mostly to check if something changed from a saved version. The initial version is 1.
 
 [UndoRedo]: https://pkg.go.dev/graphics.gd/classdb/UndoRedo
 */

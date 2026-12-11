@@ -110,29 +110,8 @@ func (self Instance) References(params map[string]any) []map[string]any { //gd:G
 /*
 Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 */
-func (self Instance) Foldingrange(params map[string]any) []map[string]any { //gd:GDScriptTextDocument.foldingRange
-	return []map[string]any(gd.ArrayAs[[]map[string]any](gd.InternalArray(Advanced(self).Foldingrange(gd.DictionaryFromMap(params)))))
-}
-
-/*
-Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
-*/
-func (self Instance) Codelens(params map[string]any) []map[string]any { //gd:GDScriptTextDocument.codeLens
-	return []map[string]any(gd.ArrayAs[[]map[string]any](gd.InternalArray(Advanced(self).Codelens(gd.DictionaryFromMap(params)))))
-}
-
-/*
-Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
-*/
 func (self Instance) Documentlink(params map[string]any) []map[string]any { //gd:GDScriptTextDocument.documentLink
 	return []map[string]any(gd.ArrayAs[[]map[string]any](gd.InternalArray(Advanced(self).Documentlink(gd.DictionaryFromMap(params)))))
-}
-
-/*
-Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
-*/
-func (self Instance) Colorpresentation(params map[string]any) []map[string]any { //gd:GDScriptTextDocument.colorPresentation
-	return []map[string]any(gd.ArrayAs[[]map[string]any](gd.InternalArray(Advanced(self).Colorpresentation(gd.DictionaryFromMap(params)))))
 }
 
 /*
@@ -284,39 +263,9 @@ func (self class) References(params Dictionary.Any) Array.Any { //gd:GDScriptTex
 }
 
 // Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
-func (self class) Foldingrange(params Dictionary.Any) Array.Any { //gd:GDScriptTextDocument.foldingRange
-	r_args := struct{ params gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
-	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.foldingRange, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeDictionary<<4)), unsafe.Pointer(&r_args))
-	runtime.KeepAlive(self[0].Anchor())
-	runtime.KeepAlive(params)
-	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
-	return ret
-}
-
-// Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
-func (self class) Codelens(params Dictionary.Any) Array.Any { //gd:GDScriptTextDocument.codeLens
-	r_args := struct{ params gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
-	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.codeLens, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeDictionary<<4)), unsafe.Pointer(&r_args))
-	runtime.KeepAlive(self[0].Anchor())
-	runtime.KeepAlive(params)
-	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
-	return ret
-}
-
-// Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 func (self class) Documentlink(params Dictionary.Any) Array.Any { //gd:GDScriptTextDocument.documentLink
 	r_args := struct{ params gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.documentLink, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeDictionary<<4)), unsafe.Pointer(&r_args))
-	runtime.KeepAlive(self[0].Anchor())
-	runtime.KeepAlive(params)
-	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
-	return ret
-}
-
-// Deprecated: Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
-func (self class) Colorpresentation(params Dictionary.Any) Array.Any { //gd:GDScriptTextDocument.colorPresentation
-	r_args := struct{ params gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(params))}
-	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.colorPresentation, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(params)
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))

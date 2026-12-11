@@ -913,12 +913,12 @@ func (self Instance) SetRightDisconnects(value bool) Instance { //gd:GraphEdit.r
 data structure of human-readable port type names.
 */
 func (self Instance) TypeNames() map[int]string { //gd:GraphEdit.type_names
-	return map[int]string(gd.DictionaryAs[map[int]string](class(self).GetTypeNames()))
+	return map[int]string(gd.DictionaryAs[map[int]string](class(self).GetTypeNames().Any()))
 }
 
 // SetTypeNames sets the property returned by [GetTypeNames]. Returns the instance, so that property settings can be chained.
 func (self Instance) SetTypeNames(value map[int]string) Instance { //gd:GraphEdit.type_names
-	class(self).SetTypeNames(gd.DictionaryFromMap(value))
+	class(self).SetTypeNames(gd.DictionaryMapFromMap[Dictionary.Map[int64, String.Readable]](value))
 	return self
 }
 
@@ -1675,17 +1675,17 @@ func (self class) IsRightDisconnectsEnabled() bool { //gd:GraphEdit.is_right_dis
 	var ret = r_ret
 	return ret
 }
-func (self class) SetTypeNames(type_names Dictionary.Any) { //gd:GraphEdit.set_type_names
+func (self class) SetTypeNames(type_names Dictionary.Map[int64, String.Readable]) { //gd:GraphEdit.set_type_names
 	r_args := struct{ type_names gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(type_names))}
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_type_names, gdunsafe.Shape(0|(gdunsafe.ShapeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(type_names)
 }
-func (self class) GetTypeNames() Dictionary.Any { //gd:GraphEdit.get_type_names
+func (self class) GetTypeNames() Dictionary.Map[int64, String.Readable] { //gd:GraphEdit.get_type_names
 	r_args := struct{}{}
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Dictionary](methods.get_type_names, gdunsafe.Shape(gdunsafe.ShapeDictionary), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
-	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
+	var ret = Dictionary.Through(gd.WrapDictionary[int64, String.Readable](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) GetMenuHbox() [1]gdclass.HBoxContainer { //gd:GraphEdit.get_menu_hbox
@@ -1884,7 +1884,7 @@ func (self class) DuplicateNodesRequest() Signal.Any {
 }
 
 /*
-Emitted when this [GraphEdit] captures a ui_graph_delete action (Delete by default).
+Emitted when this [GraphEdit] captures a ui_graph_delete action (Delete by default, or Backspace/Delete on macOS).
 
 'nodes' is an array of node names that should be removed. These usually include all selected nodes.
 

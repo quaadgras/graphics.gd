@@ -2,7 +2,7 @@
 func _init():
 	add_menu_shortcut(SHORTCUT, handle)
 
-func _popup_menu(paths):
+func _get_menu_options(paths):
 	add_context_menu_item_from_shortcut("File Custom options", SHORTCUT, ICON)
 */
 
@@ -15,6 +15,6 @@ import (
 var icon Texture2D.Instance
 
 func EditorContextMenuPlugin_AddContextMenuItemFromShortcut() {
-	editorContextMenuPlugin.AddMenuShortcut(shortcut, func(array []any) {})
+	editorContextMenuPlugin.AddMenuShortcut(shortcut, func(data any) {})
 	editorContextMenuPlugin.MoreArgs().AddContextMenuItemFromShortcut("File Custom options", shortcut, icon)
 }

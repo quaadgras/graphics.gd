@@ -5,7 +5,7 @@ A PacketPeer implementation representing a peer of an [ENetConnection].
 
 This class cannot be instantiated directly but can be retrieved during [ENetConnection.Service] or via [ENetConnection.GetPeers].
 
-Note: When exporting to Android, make sure to enable the INTERNET permission in the Android export preset before exporting the project or using one-click deploy. Otherwise, network communication of any kind will be blocked by Android.
+Note: When exporting to Android, make sure to enable the INTERNET permission in the Android export preset before exporting the project or using remote deploy. Otherwise, network communication of any kind will be blocked by Android.
 
 [ENetConnection]: https://pkg.go.dev/graphics.gd/classdb/ENetConnection
 [ENetConnection.GetPeers]: https://pkg.go.dev/graphics.gd/classdb/ENetConnection#Instance.GetPeers

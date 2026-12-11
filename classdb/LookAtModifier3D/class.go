@@ -145,6 +145,8 @@ var methods struct {
 	is_using_angle_limitation             gdunsafe.Method `hash:"36873697"`
 	set_symmetry_limitation               gdunsafe.Method `hash:"2586408642"`
 	is_limitation_symmetry                gdunsafe.Method `hash:"36873697"`
+	set_use_rest_for_limitation           gdunsafe.Method `hash:"2586408642"`
+	is_using_rest_for_limitation          gdunsafe.Method `hash:"36873697"`
 	set_primary_limit_angle               gdunsafe.Method `hash:"373806689"`
 	get_primary_limit_angle               gdunsafe.Method `hash:"1740695150"`
 	set_primary_damp_threshold            gdunsafe.Method `hash:"373806689"`
@@ -202,7 +204,7 @@ func (self Instance) GetInterpolationRemaining() Float.X { //gd:LookAtModifier3D
 }
 
 /*
-Returns true if time-based interpolation is running. If true, it is equivalent to [GetInterpolationRemaining] returning 0.0.
+Returns true if time-based interpolation is running. If false, it is equivalent to [GetInterpolationRemaining] returning 0.0.
 
 This is useful to determine whether a [LookAtModifier3D] can be removed safely.
 
@@ -331,8 +333,14 @@ func (self Instance) SetForwardAxis(value SkeletonModifier3D.BoneAxis) Instance 
 /*
 The axis of the first rotation. This [SkeletonModifier3D] works by compositing the rotation by Euler angles to prevent to rotate the [ForwardAxis].
 
+Note: Since [LookAtModifier3D] never modifies the twist when [UseSecondaryRotation] is false and [Relative] is true, the twist is not fixed even if [UseRestForLimitation] is true.
+
 [ForwardAxis]: https://pkg.go.dev/graphics.gd/classdb/LookAtModifier3D#Instance.ForwardAxis
+[LookAtModifier3D]: https://pkg.go.dev/graphics.gd/classdb/LookAtModifier3D
+[Relative]: https://pkg.go.dev/graphics.gd/classdb/LookAtModifier3D#Instance.Relative
 [SkeletonModifier3D]: https://pkg.go.dev/graphics.gd/classdb/SkeletonModifier3D
+[UseRestForLimitation]: https://pkg.go.dev/graphics.gd/classdb/LookAtModifier3D#Instance.UseRestForLimitation
+[UseSecondaryRotation]: https://pkg.go.dev/graphics.gd/classdb/LookAtModifier3D#Instance.UseSecondaryRotation
 */
 func (self Instance) PrimaryRotationAxis() Vector3.Axis { //gd:LookAtModifier3D.primary_rotation_axis
 	return Vector3.Axis(class(self).GetPrimaryRotationAxis())
@@ -360,10 +368,7 @@ func (self Instance) SetUseSecondaryRotation(value bool) Instance { //gd:LookAtM
 /*
 The relative option. If true, the rotation is applied relative to the pose. If false, the rotation is applied relative to the rest. It means to replace the current pose with the [LookAtModifier3D]'s result.
 
-Note: This option affects the base angle for [UseAngleLimitation]. Since the [LookAtModifier3D] relies strongly on Euler rotation, the axis that determines the limitation and the actual rotation are strongly tied together.
-
 [LookAtModifier3D]: https://pkg.go.dev/graphics.gd/classdb/LookAtModifier3D
-[UseAngleLimitation]: https://pkg.go.dev/graphics.gd/classdb/LookAtModifier3D#Instance.UseAngleLimitation
 */
 func (self Instance) Relative() bool { //gd:LookAtModifier3D.relative
 	return bool(class(self).IsRelative())
@@ -537,9 +542,28 @@ func (self Instance) SetUseAngleLimitation(value bool) Instance { //gd:LookAtMod
 }
 
 /*
+If true, the angle limitation and the rotation axes are applied based on the [Skeleton3D.GetBoneRest].
+
+If false, the angle limitation is applied based on the reference pose. In here, the reference pose is the bone pose immediately before processing this modifier.
+
+Note: The limitation is applied to the rotation computed by this modifier. If the reference pose is rotated around the same axis, the limitation behaves as if it also limits the rotation of the reference pose. A rotation that this modifier does not change, such as the twist, is not limited.
+
+[Skeleton3D.GetBoneRest]: https://pkg.go.dev/graphics.gd/classdb/Skeleton3D#Instance.GetBoneRest
+*/
+func (self Instance) UseRestForLimitation() bool { //gd:LookAtModifier3D.use_rest_for_limitation
+	return bool(class(self).IsUsingRestForLimitation())
+}
+
+// SetUseRestForLimitation sets the property returned by [IsUsingRestForLimitation]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetUseRestForLimitation(value bool) Instance { //gd:LookAtModifier3D.use_rest_for_limitation
+	class(self).SetUseRestForLimitation(value)
+	return self
+}
+
+/*
 If true, the limitations are spread from the bone symmetrically.
 
-If false, the limitation can be specified separately for each side of the bone rest.
+If false, the limitation can be specified separately for each side of the reference pose. In here, the reference pose is the bone pose immediately before processing this modifier.
 */
 func (self Instance) SymmetryLimitation() bool { //gd:LookAtModifier3D.symmetry_limitation
 	return bool(class(self).IsLimitationSymmetry())
@@ -949,6 +973,18 @@ func (self class) SetSymmetryLimitation(enabled bool) { //gd:LookAtModifier3D.se
 func (self class) IsLimitationSymmetry() bool { //gd:LookAtModifier3D.is_limitation_symmetry
 	r_args := struct{}{}
 	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_limitation_symmetry, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) SetUseRestForLimitation(enabled bool) { //gd:LookAtModifier3D.set_use_rest_for_limitation
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_rest_for_limitation, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) IsUsingRestForLimitation() bool { //gd:LookAtModifier3D.is_using_rest_for_limitation
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_using_rest_for_limitation, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -87,7 +87,7 @@ GD_STATIC_ASSERT(sizeof(gd_string) == sizeof(void *) && sizeof(gd_object) == siz
     X(variant_can_convert_strict, GDExtensionInterfaceVariantCanConvertStrict) \
     X(get_variant_from_type_constructor, GDExtensionInterfaceGetVariantFromTypeConstructor) \
     X(get_variant_to_type_constructor, GDExtensionInterfaceGetVariantToTypeConstructor) \
-    X(variant_get_ptr_internal_getter, GDExtensionInterfaceVariantGetPtrInternalGetter) \
+    X(variant_get_ptr_internal_getter, GDExtensionInterfaceGetVariantGetInternalPtrFunc) \
     X(variant_get_ptr_operator_evaluator, GDExtensionInterfaceVariantGetPtrOperatorEvaluator) \
     X(variant_get_ptr_builtin_method, GDExtensionInterfaceVariantGetPtrBuiltinMethod) \
     X(variant_get_ptr_constructor, GDExtensionInterfaceVariantGetPtrConstructor) \
@@ -169,12 +169,12 @@ GD_STATIC_ASSERT(sizeof(gd_string) == sizeof(void *) && sizeof(gd_object) == siz
     X(ref_get_object, GDExtensionInterfaceRefGetObject) \
     X(ref_set_object, GDExtensionInterfaceRefSetObject) \
     X(script_instance_create3, GDExtensionInterfaceScriptInstanceCreate3) \
-    X(placeholder_script_instance_create, GDExtensionInterfacePlaceholderScriptInstanceCreate) \
-    X(placeholder_script_instance_update, GDExtensionInterfacePlaceholderScriptInstanceUpdate) \
+    X(placeholder_script_instance_create, GDExtensionInterfacePlaceHolderScriptInstanceCreate) \
+    X(placeholder_script_instance_update, GDExtensionInterfacePlaceHolderScriptInstanceUpdate) \
     X(object_get_script_instance, GDExtensionInterfaceObjectGetScriptInstance) \
     X(object_set_script_instance, GDExtensionInterfaceObjectSetScriptInstance) \
     X(callable_custom_create2, GDExtensionInterfaceCallableCustomCreate2) \
-    X(callable_custom_get_userdata, GDExtensionInterfaceCallableCustomGetUserdata) \
+    X(callable_custom_get_userdata, GDExtensionInterfaceCallableCustomGetUserData) \
     X(classdb_construct_object3, GDExtensionInterfaceClassdbConstructObject3) \
     X(classdb_get_method_bind, GDExtensionInterfaceClassdbGetMethodBind) \
     X(classdb_register_extension_class6, GDExtensionInterfaceClassdbRegisterExtensionClass6) \
@@ -190,7 +190,7 @@ GD_STATIC_ASSERT(sizeof(gd_string) == sizeof(void *) && sizeof(gd_object) == siz
     X(get_library_path, GDExtensionInterfaceGetLibraryPath) \
     X(editor_add_plugin, GDExtensionInterfaceEditorAddPlugin) \
     X(editor_remove_plugin, GDExtensionInterfaceEditorRemovePlugin) \
-    X(editor_help_load_xml_from_utf8_chars_and_len, GDExtensionInterfaceEditorHelpLoadXmlFromUtf8CharsAndLen) \
+    X(editor_help_load_xml_from_utf8_chars_and_len, GDExtensionsInterfaceEditorHelpLoadXmlFromUtf8CharsAndLen) \
     X(editor_register_get_classes_used_callback, GDExtensionInterfaceEditorRegisterGetClassesUsedCallback) \
     X(register_main_loop_callbacks, GDExtensionInterfaceRegisterMainLoopCallbacks)
 

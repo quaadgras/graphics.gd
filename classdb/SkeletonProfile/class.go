@@ -461,7 +461,7 @@ func (self Instance) SetGroupSize(value int) Instance { //gd:SkeletonProfile.gro
 /*
 The amount of bones in retargeting section's [BoneMap] editor. For example, [SkeletonProfileHumanoid] has 56 bones.
 
-The size of elements in [BoneMap] updates when changing this property in it's assigned [SkeletonProfile].
+The size of elements in [BoneMap] updates when changing this property in its assigned [SkeletonProfile].
 
 [BoneMap]: https://pkg.go.dev/graphics.gd/classdb/BoneMap
 [SkeletonProfile]: https://pkg.go.dev/graphics.gd/classdb/SkeletonProfile

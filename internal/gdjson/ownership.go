@@ -343,6 +343,12 @@ var ClassMethodOwnership = map[string]map[string]map[string]OwnershipSemantics{
 		},
 	},
 	"EditorInterface": {
+		"get_scene_paint_2d": {
+			"return value": LifetimeBoundToClass, // src: ScenePaint2DEditor::get_singleton()
+		},
+		"get_dock_by_name": {
+			"return value": MustAssertInstanceID, // src: looked up in EditorDockManager, a dock can be removed
+		},
 		"get_command_palette": {
 			"return value": LifetimeBoundToClass,
 		},
@@ -669,6 +675,9 @@ var ClassMethodOwnership = map[string]map[string]map[string]OwnershipSemantics{
 		},
 		"remove_title_bar_control": {
 			"control": ReversesTheOwnership,
+		},
+		"get_title_bar_control": {
+			"return value": MustAssertInstanceID, // src: title_controls[index], a control that was added
 		},
 	},
 	"FoldableGroup": {
@@ -1612,6 +1621,58 @@ var ClassMethodOwnership = map[string]map[string]map[string]OwnershipSemantics{
 	"OpenXRExtensionWrapper": {
 		"_on_register_metadata": {
 			"interaction_profile_metadata": IsTemporaryReference,
+		},
+	},
+	"OpenXRFoveatedInsetViewport": {
+		"get_xr_origin3d": {
+			"return value": LifetimeBoundToClass, // src: internal child, made in the constructor
+		},
+		"get_xr_camera3d": {
+			"return value": LifetimeBoundToClass, // src: internal child of the origin, made in the constructor
+		},
+	},
+	"ScenePaint2DEditor": {
+		"register_scene_provider": {
+			"control": LifetimeBoundToClass, // src: kept as a key of custom_sources and bound to its gui_input
+		},
+		"unregister_scene_provider": {
+			"control": ReversesTheOwnership, // src: erased from custom_sources
+		},
+		"set_painted_scene": {
+			"scene": LifetimeBoundToClass, // src: kept as selected_scene
+		},
+		"get_painted_scene": {
+			"return value": MustAssertInstanceID, // src: the editor's own instance, replaced with the selection
+		},
+	},
+	"PhysicsIntersectPointResult2D": {
+		"get_collider": {
+			"return value": MustAssertInstanceID,
+		},
+	},
+	"PhysicsIntersectRayResult2D": {
+		"get_collider": {
+			"return value": MustAssertInstanceID,
+		},
+	},
+	"PhysicsIntersectShapeResult2D": {
+		"get_collider": {
+			"return value": MustAssertInstanceID,
+		},
+	},
+	"PhysicsIntersectPointResult3D": {
+		"get_collider": {
+			"return value": MustAssertInstanceID,
+		},
+	},
+	"PhysicsIntersectRayResult3D": {
+		"get_collider": {
+			"return value": MustAssertInstanceID,
+		},
+	},
+	"PhysicsIntersectShapeResult3D": {
+		"get_collider": {
+			"return value": MustAssertInstanceID,
 		},
 	},
 }

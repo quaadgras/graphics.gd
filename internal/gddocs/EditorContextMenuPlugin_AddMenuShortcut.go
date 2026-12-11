@@ -14,5 +14,5 @@ var editorContextMenuPlugin EditorContextMenuPlugin.Instance
 var shortcut Shortcut.Instance
 
 func EditorContextMenuPlugin_AddMenuShortcut() {
-	editorContextMenuPlugin.AddMenuShortcut(shortcut, func(array []any) {})
+	editorContextMenuPlugin.AddMenuShortcut(shortcut, func(data any) {})
 }

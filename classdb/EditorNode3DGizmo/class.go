@@ -130,6 +130,7 @@ var methods struct {
 	set_hidden              gdunsafe.Method `hash:"2586408642"`
 	is_subgizmo_selected    gdunsafe.Method `hash:"1116898809"`
 	get_subgizmo_selection  gdunsafe.Method `hash:"1930428628"`
+	is_selected             gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -642,6 +643,15 @@ func (self Instance) GetSubgizmoSelection() []int32 { //gd:EditorNode3DGizmo.get
 	return []int32(slices.Collect(Advanced(self).GetSubgizmoSelection().Values()))
 }
 
+/*
+Returns true if this gizmo is currently selected. Can be used to write custom visualization logic during [Redraw].
+
+[Redraw]: https://pkg.go.dev/graphics.gd/classdb/EditorNode3DGizmo#Interface
+*/
+func (self Instance) IsSelected() bool { //gd:EditorNode3DGizmo.is_selected
+	return bool(Advanced(self).IsSelected())
+}
+
 // Advanced exposes a 1:1 low-level instance of the class, undocumented, for those who know what they are doing.
 type Advanced = class
 type class [1]gdclass.EditorNode3DGizmo
@@ -918,6 +928,13 @@ func (self class) GetSubgizmoSelection() Packed.Array[int32] { //gd:EditorNode3D
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[int32]](methods.get_subgizmo_selection, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
+	return ret
+}
+func (self class) IsSelected() bool { //gd:EditorNode3DGizmo.is_selected
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_selected, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
 	return ret
 }
 func (o class) AsEditorNode3DGizmo() Advanced               { return Advanced(o) }

@@ -32,6 +32,7 @@ import "graphics.gd/classdb/Texture"
 import "graphics.gd/classdb/Texture2D"
 import "graphics.gd/variant/Array"
 import "graphics.gd/variant/Callable"
+import "graphics.gd/variant/Color"
 import "graphics.gd/variant/Dictionary"
 import "graphics.gd/variant/Error"
 import "graphics.gd/variant/Float"
@@ -329,53 +330,13 @@ If set, remaps texture colors according to [Color.RGBA]-[Color.RGBA] map.
 
 [Color.RGBA]: https://pkg.go.dev/graphics.gd/variant/Color#RGBA
 */
-func (self Instance) ColorMap() map[struct {
-	R float32
-	G float32
-	B float32
-	A float32
-}]struct {
-	R float32
-	G float32
-	B float32
-	A float32
-} { //gd:DPITexture.color_map
-	return map[struct {
-		R float32
-		G float32
-		B float32
-		A float32
-	}]struct {
-		R float32
-		G float32
-		B float32
-		A float32
-	}(gd.DictionaryAs[map[struct {
-		R float32
-		G float32
-		B float32
-		A float32
-	}]struct {
-		R float32
-		G float32
-		B float32
-		A float32
-	}](class(self).GetColorMap()))
+func (self Instance) ColorMap() map[Color.RGBA]Color.RGBA { //gd:DPITexture.color_map
+	return map[Color.RGBA]Color.RGBA(gd.DictionaryAs[map[Color.RGBA]Color.RGBA](class(self).GetColorMap().Any()))
 }
 
 // SetColorMap sets the property returned by [GetColorMap]. Returns the instance, so that property settings can be chained.
-func (self Instance) SetColorMap(value map[struct {
-	R float32
-	G float32
-	B float32
-	A float32
-}]struct {
-	R float32
-	G float32
-	B float32
-	A float32
-}) Instance { //gd:DPITexture.color_map
-	class(self).SetColorMap(gd.DictionaryFromMap(value))
+func (self Instance) SetColorMap(value map[Color.RGBA]Color.RGBA) Instance { //gd:DPITexture.color_map
+	class(self).SetColorMap(gd.DictionaryMapFromMap[Dictionary.Map[Color.RGBA, Color.RGBA]](value))
 	return self
 }
 
@@ -453,17 +414,17 @@ func (self class) GetSaturation() float64 { //gd:DPITexture.get_saturation
 	var ret = r_ret
 	return ret
 }
-func (self class) SetColorMap(color_map Dictionary.Any) { //gd:DPITexture.set_color_map
+func (self class) SetColorMap(color_map Dictionary.Map[Color.RGBA, Color.RGBA]) { //gd:DPITexture.set_color_map
 	r_args := struct{ color_map gdunsafe.Dictionary }{pointers.Get(gd.InternalDictionary(color_map))}
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_color_map, gdunsafe.Shape(0|(gdunsafe.ShapeDictionary<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(color_map)
 }
-func (self class) GetColorMap() Dictionary.Any { //gd:DPITexture.get_color_map
+func (self class) GetColorMap() Dictionary.Map[Color.RGBA, Color.RGBA] { //gd:DPITexture.get_color_map
 	r_args := struct{}{}
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Dictionary](methods.get_color_map, gdunsafe.Shape(gdunsafe.ShapeDictionary), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
-	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
+	var ret = Dictionary.Through(gd.WrapDictionary[Color.RGBA, Color.RGBA](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) SetSizeOverride(size Vector2i.XY) { //gd:DPITexture.set_size_override

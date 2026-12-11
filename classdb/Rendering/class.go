@@ -701,6 +701,8 @@ const (
 	TextureSliceCubemap TextureSliceType = 1
 	// 3-dimensional texture slice.
 	TextureSlice3d TextureSliceType = 2
+	// 2-dimensional texture array slice.
+	TextureSlice2dArray TextureSliceType = 3
 )
 
 type SamplerFilter int64 //gd:RenderingDevice.SamplerFilter
@@ -813,7 +815,7 @@ const (
 	//
 	// if rd.has_feature(RenderingDevice.SUPPORTS_RAYTRACING_PIPELINE):
 	//
-	//     storage_buffer = rd.storage_buffer_create(bytes.size(), bytes, RenderingDevice.BUFFER_CREATION_ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_BIT)
+	// 	storage_buffer = rd.storage_buffer_create(bytes.size(), bytes, RenderingDevice.BUFFER_CREATION_ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_BIT)
 	//
 	// [/gdscript]
 	//
@@ -1260,6 +1262,8 @@ const (
 	SupportsRaytracingPipeline Features = 12
 	// Support for high dynamic range (HDR) output.
 	SupportsHdrOutput Features = 13
+	// Support for rasterization rate maps. The current implementation targets Metal on Apple platforms. This allows for foveated rendering, which is used by the visionOS XR module.
+	SupportsRasterizationRateMap Features = 14
 )
 
 type Limit int64 //gd:RenderingDevice.Limit

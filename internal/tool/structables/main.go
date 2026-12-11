@@ -17,6 +17,14 @@ func main() {
 }
 
 func check(class gdjson.Class, method gdjson.Method, name string, gdtype string) {
+	if _, _, ok := gdjson.TypedDictionary(gdtype); ok {
+		// the specification's key and value types are enough, unless what is
+		// within a nested Array or Dictionary has to be looked up.
+		if !gdjson.Structured(gdtype) {
+			return
+		}
+		gdtype = "Dictionary"
+	}
 	if after, ok := strings.CutPrefix(gdtype, "typedarray::"); ok {
 		gdtype = after
 		check(class, method, name, gdtype)

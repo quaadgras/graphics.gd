@@ -529,8 +529,10 @@ const (
 	//
 	// [NavigationServer3D]: https://pkg.go.dev/graphics.gd/classdb/NavigationServer3D
 	Navigation3dObstacleCount Monitor = 58
+	// The amount of memory used by texture streaming (in bytes). This represents the current VRAM usage of streamed textures at their currently loaded mipmap levels.
+	RenderStreamingTextureMemUsed Monitor = 59
 	// Represents the size of the [Monitor] enum.
-	MonitorMax Monitor = 59
+	MonitorMax Monitor = 60
 )
 
 type MonitorType int64 //gd:Performance.MonitorType

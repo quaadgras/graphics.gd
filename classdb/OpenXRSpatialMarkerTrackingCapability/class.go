@@ -24,6 +24,7 @@ import "graphics.gd/variant/Signal"
 import "graphics.gd/classdb/OpenXRExtensionWrapper"
 import "graphics.gd/classdb/OpenXRFutureResult"
 import "graphics.gd/classdb/OpenXRSpatialComponentData"
+import "graphics.gd/classdb/OpenXRSpatialEntityExtension"
 import "graphics.gd/classdb/OpenXRStructureBase"
 import "graphics.gd/variant/Array"
 import "graphics.gd/variant/Callable"
@@ -101,12 +102,15 @@ type Instance [1]gdclass.OpenXRSpatialMarkerTrackingCapability
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	is_qrcode_supported       gdunsafe.Method `hash:"2240911060"`
-	is_micro_qrcode_supported gdunsafe.Method `hash:"2240911060"`
-	is_aruco_supported        gdunsafe.Method `hash:"2240911060"`
-	is_april_tag_supported    gdunsafe.Method `hash:"2240911060"`
-	start_entity_discovery    gdunsafe.Method `hash:"3452714169"`
-	do_entity_update          gdunsafe.Method `hash:"3138044275"`
+	is_qrcode_supported         gdunsafe.Method `hash:"2240911060"`
+	is_micro_qrcode_supported   gdunsafe.Method `hash:"2240911060"`
+	is_aruco_supported          gdunsafe.Method `hash:"2240911060"`
+	is_april_tag_supported      gdunsafe.Method `hash:"2240911060"`
+	start_entity_discovery      gdunsafe.Method `hash:"3452714169"`
+	do_entity_update            gdunsafe.Method `hash:"3138044275"`
+	get_built_in_tracking_state gdunsafe.Method `hash:"434811308"`
+	start_built_in_tracking     gdunsafe.Method `hash:"4090240782"`
+	stop_built_in_tracking      gdunsafe.Method `hash:"3216645846"`
 }
 
 func init() {
@@ -151,7 +155,7 @@ func (self Instance) IsMicroQrcodeSupported() bool { //gd:OpenXRSpatialMarkerTra
 }
 
 /*
-Returns true if Aruco marker tracking is supported by the current device.
+Returns true if ArUco marker tracking is supported by the current device.
 */
 func (self Instance) IsArucoSupported() bool { //gd:OpenXRSpatialMarkerTrackingCapability.is_aruco_supported
 	return bool(Advanced(self).IsArucoSupported())
@@ -242,6 +246,34 @@ If 'next_snapshot_query' is non-null, then pass this to the next parameter in [O
 */
 func (self MoreArgs) DoEntityUpdate(spatial_context RID.SpatialContext, component_data []OpenXRSpatialComponentData.Instance, next_snapshot_create OpenXRStructureBase.Instance, next_snapshot_query OpenXRStructureBase.Instance) { //gd:OpenXRSpatialMarkerTrackingCapability.do_entity_update
 	Advanced(self).DoEntityUpdate(RID.Any(spatial_context), gd.ArrayFromSlice[Array.Contains[[1]gdclass.OpenXRSpatialComponentData]](component_data), next_snapshot_create, next_snapshot_query)
+}
+
+/*
+Returns the state of the built-in tracking system.
+*/
+func (self Instance) GetBuiltInTrackingState() OpenXRSpatialEntityExtension.TrackingState { //gd:OpenXRSpatialMarkerTrackingCapability.get_built_in_tracking_state
+	return OpenXRSpatialEntityExtension.TrackingState(Advanced(self).GetBuiltInTrackingState())
+}
+
+/*
+Starts the built-in marker tracking logic for the specified marker types. This will fail if built-in tracking is already enabled.
+*/
+func (self Instance) StartBuiltInTracking(marker_types MarkerTypeFlags) bool { //gd:OpenXRSpatialMarkerTrackingCapability.start_built_in_tracking
+	return bool(Advanced(self).StartBuiltInTracking(marker_types))
+}
+
+/*
+Stops the built-in marker tracking logic.
+*/
+func (self Instance) StopBuiltInTracking() { //gd:OpenXRSpatialMarkerTrackingCapability.stop_built_in_tracking
+	Advanced(self).StopBuiltInTracking(true)
+}
+
+/*
+Stops the built-in marker tracking logic.
+*/
+func (self MoreArgs) StopBuiltInTracking(clear_trackers bool) { //gd:OpenXRSpatialMarkerTrackingCapability.stop_built_in_tracking
+	Advanced(self).StopBuiltInTracking(clear_trackers)
 }
 
 // Advanced exposes a 1:1 low-level instance of the class, undocumented, for those who know what they are doing.
@@ -344,6 +376,25 @@ func (self class) DoEntityUpdate(spatial_context RID.Any, component_data Array.C
 	runtime.KeepAlive(next_snapshot_create[0].Anchor())
 	runtime.KeepAlive(next_snapshot_query[0].Anchor())
 }
+func (self class) GetBuiltInTrackingState() OpenXRSpatialEntityExtension.TrackingState { //gd:OpenXRSpatialMarkerTrackingCapability.get_built_in_tracking_state
+	r_args := struct{}{}
+	var r_ret = gdcast.To[OpenXRSpatialEntityExtension.TrackingState](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_built_in_tracking_state, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) StartBuiltInTracking(marker_types MarkerTypeFlags) bool { //gd:OpenXRSpatialMarkerTrackingCapability.start_built_in_tracking
+	r_args := struct{ marker_types MarkerTypeFlags }{marker_types}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.start_built_in_tracking, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) StopBuiltInTracking(clear_trackers bool) { //gd:OpenXRSpatialMarkerTrackingCapability.stop_built_in_tracking
+	r_args := struct{ clear_trackers bool }{clear_trackers}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.stop_built_in_tracking, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
 func (o class) AsOpenXRSpatialMarkerTrackingCapability() Advanced         { return Advanced(o) }
 func (o Instance) AsOpenXRSpatialMarkerTrackingCapability() Instance      { return o }
 func (o *Extension[T]) AsOpenXRSpatialMarkerTrackingCapability() Instance { return o.Super() }
@@ -375,3 +426,16 @@ func init() {
 		return Instance{gdclass.NewOpenXRSpatialMarkerTrackingCapability(ptr)}
 	})
 }
+
+type MarkerTypeFlags int64 //gd:OpenXRSpatialMarkerTrackingCapability.MarkerTypeFlags
+
+const (
+	// QR Code.
+	MarkerQrCode MarkerTypeFlags = 1
+	// Micro QR Code.
+	MarkerMicroQrCode MarkerTypeFlags = 2
+	// ArUco marker.
+	MarkerAruco MarkerTypeFlags = 4
+	// April tag.
+	MarkerAprilTag MarkerTypeFlags = 8
+)

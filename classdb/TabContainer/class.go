@@ -122,6 +122,8 @@ var methods struct {
 	get_tab_control                  gdunsafe.Method `hash:"1065994134"`
 	set_tab_alignment                gdunsafe.Method `hash:"2413632353"`
 	get_tab_alignment                gdunsafe.Method `hash:"2178122193"`
+	set_tab_sizing                   gdunsafe.Method `hash:"3891044528"`
+	get_tab_sizing                   gdunsafe.Method `hash:"2145546792"`
 	set_tabs_position                gdunsafe.Method `hash:"256673370"`
 	get_tabs_position                gdunsafe.Method `hash:"919937023"`
 	set_clip_tabs                    gdunsafe.Method `hash:"2586408642"`
@@ -486,11 +488,27 @@ func (self Instance) SetTabAlignment(value TabBar.AlignmentMode) Instance { //gd
 }
 
 /*
+The sizing strategy used to determine tab widths.
+*/
+func (self Instance) TabSizing() TabBar.SizingMode { //gd:TabContainer.tab_sizing
+	return TabBar.SizingMode(class(self).GetTabSizing())
+}
+
+// SetTabSizing sets the property returned by [GetTabSizing]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetTabSizing(value TabBar.SizingMode) Instance { //gd:TabContainer.tab_sizing
+	class(self).SetTabSizing(value)
+	return self
+}
+
+/*
 The current tab index. When set, this index's [Control] node's visible property is set to true and all others are set to false.
 
 A value of -1 means that no tab is selected.
 
+Note: Setting this property before the [TabContainer] is in the scene tree will not switch the current tab, even if the index is within bounds (but the property will still be assigned). The actual switch will happen when the container enters the tree.
+
 [Control]: https://pkg.go.dev/graphics.gd/classdb/Control
+[TabContainer]: https://pkg.go.dev/graphics.gd/classdb/TabContainer
 */
 func (self Instance) CurrentTab() int { //gd:TabContainer.current_tab
 	return int(int(class(self).GetCurrentTab()))
@@ -701,6 +719,18 @@ func (self class) SetTabAlignment(alignment TabBar.AlignmentMode) { //gd:TabCont
 func (self class) GetTabAlignment() TabBar.AlignmentMode { //gd:TabContainer.get_tab_alignment
 	r_args := struct{}{}
 	var r_ret = gdcast.To[TabBar.AlignmentMode](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_tab_alignment, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) SetTabSizing(tab_sizing TabBar.SizingMode) { //gd:TabContainer.set_tab_sizing
+	r_args := struct{ tab_sizing TabBar.SizingMode }{tab_sizing}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tab_sizing, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) GetTabSizing() TabBar.SizingMode { //gd:TabContainer.get_tab_sizing
+	r_args := struct{}{}
+	var r_ret = gdcast.To[TabBar.SizingMode](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_tab_sizing, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

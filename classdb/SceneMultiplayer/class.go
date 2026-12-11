@@ -9,7 +9,7 @@ This implementation additionally provide [SceneTree] replication via the [Multip
 
 Note: The high-level multiplayer API protocol is an implementation detail and isn't meant to be used by non-Godot servers. It may change without notice.
 
-Note: When exporting to Android, make sure to enable the INTERNET permission in the Android export preset before exporting the project or using one-click deploy. Otherwise, network communication of any kind will be blocked by Android.
+Note: When exporting to Android, make sure to enable the INTERNET permission in the Android export preset before exporting the project or using remote deploy. Otherwise, network communication of any kind will be blocked by Android.
 
 [MultiplayerAPI]: https://pkg.go.dev/graphics.gd/classdb/MultiplayerAPI
 [MultiplayerAPI.Rpc]: https://pkg.go.dev/graphics.gd/classdb/MultiplayerAPI#Instance.Rpc

@@ -128,6 +128,8 @@ var methods struct {
 	is_passthrough_enabled                gdunsafe.Method `hash:"2240911060"`
 	start_passthrough                     gdunsafe.Method `hash:"2240911060"`
 	stop_passthrough                      gdunsafe.Method `hash:"3218959716"`
+	get_camera_projections                gdunsafe.Method `hash:"2969235509"`
+	get_camera_offsets                    gdunsafe.Method `hash:"689397652"`
 	get_transform_for_view                gdunsafe.Method `hash:"518934792"`
 	get_projection_for_view               gdunsafe.Method `hash:"3766090294"`
 	get_supported_environment_blend_modes gdunsafe.Method `hash:"2915620761"`
@@ -275,23 +277,21 @@ func (self Instance) GetCameraFeedId() int { //gd:XRInterface.get_camera_feed_id
 }
 
 /*
-Returns the transform for a view/eye.
+Gets an array of projection matrices for each view for tracker 'tracker_name'. 'tracker_name' must refer to an [XRPositionalTracker] used as a camera. Returns an empty array if this interface is not responsible for this tracker.
 
-'view' is the view/eye index.
-
-'cam_transform' is the transform that maps device coordinates to scene coordinates, typically the [Node3D.GlobalTransform] of the current XROrigin3D.
-
-[Node3D.GlobalTransform]: https://pkg.go.dev/graphics.gd/classdb/Node3D#Instance.GlobalTransform
+[XRPositionalTracker]: https://pkg.go.dev/graphics.gd/classdb/XRPositionalTracker
 */
-func (self Instance) GetTransformForView(view int, cam_transform Transform3D.BasisOrigin) Transform3D.BasisOrigin { //gd:XRInterface.get_transform_for_view
-	return Transform3D.BasisOrigin(Advanced(self).GetTransformForView(int64(view), Transform3D.BasisOrigin(cam_transform)))
+func (self Instance) GetCameraProjections(tracker_name string, aspect Float.X, near Float.X, far Float.X) []Projection.XYZW { //gd:XRInterface.get_camera_projections
+	return []Projection.XYZW(gd.ArrayAs[[]Projection.XYZW](gd.InternalArray(Advanced(self).GetCameraProjections(String.Name(String.From(tracker_name)), float64(aspect), float64(near), float64(far)))))
 }
 
 /*
-Returns the projection matrix for a view/eye.
+Gets an array of offset transforms for each view for tracker 'tracker_name'. 'tracker_name' must refer to an [XRPositionalTracker] used as a camera. Returns an empty array if this interface is not responsible for this tracker.
+
+[XRPositionalTracker]: https://pkg.go.dev/graphics.gd/classdb/XRPositionalTracker
 */
-func (self Instance) GetProjectionForView(view int, aspect Float.X, near Float.X, far Float.X) Projection.XYZW { //gd:XRInterface.get_projection_for_view
-	return Projection.XYZW(Advanced(self).GetProjectionForView(int64(view), float64(aspect), float64(near), float64(far)))
+func (self Instance) GetCameraOffsets(tracker_name string) []Transform3D.BasisOrigin { //gd:XRInterface.get_camera_offsets
+	return []Transform3D.BasisOrigin(gd.ArrayAs[[]Transform3D.BasisOrigin](gd.InternalArray(Advanced(self).GetCameraOffsets(String.Name(String.From(tracker_name))))))
 }
 
 /*
@@ -529,26 +529,25 @@ func (self class) GetCameraFeedId() int64 { //gd:XRInterface.get_camera_feed_id
 	var ret = r_ret
 	return ret
 }
-func (self class) GetTransformForView(view int64, cam_transform Transform3D.BasisOrigin) Transform3D.BasisOrigin { //gd:XRInterface.get_transform_for_view
+func (self class) GetCameraProjections(tracker_name String.Name, aspect float64, near float64, far float64) Array.Contains[Projection.XYZW] { //gd:XRInterface.get_camera_projections
 	r_args := struct {
-		view          int64
-		cam_transform Transform3D.BasisOrigin
-	}{view, gd.Transposed(cam_transform)}
-	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Transform3D.BasisOrigin](methods.get_transform_for_view, gdunsafe.Shape(gdunsafe.ShapeTransform3D|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeTransform3D<<8)), unsafe.Pointer(&r_args))
+		tracker_name gdunsafe.StringName
+		aspect       float64
+		near         float64
+		far          float64
+	}{pointers.Get(gd.InternalStringName(tracker_name)), aspect, near, far}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_camera_projections, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeFloat<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
-	var ret = gd.Transposed(r_ret)
+	runtime.KeepAlive(tracker_name)
+	var ret = Array.Through(gd.WrapArray[Projection.XYZW](pointers.New[gd.Array](r_ret)))
 	return ret
 }
-func (self class) GetProjectionForView(view int64, aspect float64, near float64, far float64) Projection.XYZW { //gd:XRInterface.get_projection_for_view
-	r_args := struct {
-		view   int64
-		aspect float64
-		near   float64
-		far    float64
-	}{view, aspect, near, far}
-	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Projection.XYZW](methods.get_projection_for_view, gdunsafe.Shape(gdunsafe.ShapeProjection|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeFloat<<16)), unsafe.Pointer(&r_args))
+func (self class) GetCameraOffsets(tracker_name String.Name) Array.Contains[Transform3D.BasisOrigin] { //gd:XRInterface.get_camera_offsets
+	r_args := struct{ tracker_name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(tracker_name))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Array](methods.get_camera_offsets, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
-	var ret = r_ret
+	runtime.KeepAlive(tracker_name)
+	var ret = Array.Through(gd.WrapArray[Transform3D.BasisOrigin](pointers.New[gd.Array](r_ret)))
 	return ret
 }
 func (self class) GetSupportedEnvironmentBlendModes() Array.Any { //gd:XRInterface.get_supported_environment_blend_modes
@@ -690,4 +689,6 @@ const (
 	XrVrsTextureFormatFragmentShadingRate VRSTextureFormat = 1
 	// The texture format is the same as expected by the Vulkan VK_EXT_fragment_density_map extension.
 	XrVrsTextureFormatFragmentDensityMap VRSTextureFormat = 2
+	// The texture contains a Metal rasterizationRateMap, used for foveated rendering on Apple platforms. It's not a real texture, but instead an opaque wrapper for an MTLRasterizationRateMap object.
+	XrVrsTextureFormatRasterizationRateMap VRSTextureFormat = 3
 )

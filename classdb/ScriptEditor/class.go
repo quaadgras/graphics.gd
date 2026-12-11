@@ -28,9 +28,10 @@ import "graphics.gd/variant/Signal"
 import "graphics.gd/classdb/CanvasItem"
 import "graphics.gd/classdb/Container"
 import "graphics.gd/classdb/Control"
+import "graphics.gd/classdb/EditorDock"
 import "graphics.gd/classdb/EditorSyntaxHighlighter"
+import "graphics.gd/classdb/MarginContainer"
 import "graphics.gd/classdb/Node"
-import "graphics.gd/classdb/PanelContainer"
 import "graphics.gd/classdb/Script"
 import "graphics.gd/classdb/ScriptEditorBase"
 import "graphics.gd/variant/Array"
@@ -493,17 +494,20 @@ func (self class) ScriptClose() Signal.Any {
 	return Signal.Via(gd.WrapSignal(gd.NewSignalOf(self.AsObject(), gd.NewStringName(`script_close`))))
 }
 
-func (o class) AsScriptEditor() Advanced         { return Advanced(o) }
-func (o Instance) AsScriptEditor() Instance      { return o }
-func (o *Extension[T]) AsScriptEditor() Instance { return o.Super() }
-func (o class) AsPanelContainer() PanelContainer.Advanced {
-	return *(*PanelContainer.Advanced)(ie.As(&o))
+func (o class) AsScriptEditor() Advanced                  { return Advanced(o) }
+func (o Instance) AsScriptEditor() Instance               { return o }
+func (o *Extension[T]) AsScriptEditor() Instance          { return o.Super() }
+func (o class) AsEditorDock() EditorDock.Advanced         { return *(*EditorDock.Advanced)(ie.As(&o)) }
+func (o *Extension[T]) AsEditorDock() EditorDock.Instance { return o.Super().AsEditorDock() }
+func (o Instance) AsEditorDock() EditorDock.Instance      { return *(*EditorDock.Instance)(ie.As(&o)) }
+func (o class) AsMarginContainer() MarginContainer.Advanced {
+	return *(*MarginContainer.Advanced)(ie.As(&o))
 }
-func (o *Extension[T]) AsPanelContainer() PanelContainer.Instance {
-	return o.Super().AsPanelContainer()
+func (o *Extension[T]) AsMarginContainer() MarginContainer.Instance {
+	return o.Super().AsMarginContainer()
 }
-func (o Instance) AsPanelContainer() PanelContainer.Instance {
-	return *(*PanelContainer.Instance)(ie.As(&o))
+func (o Instance) AsMarginContainer() MarginContainer.Instance {
+	return *(*MarginContainer.Instance)(ie.As(&o))
 }
 func (o class) AsContainer() Container.Advanced           { return *(*Container.Advanced)(ie.As(&o)) }
 func (o *Extension[T]) AsContainer() Container.Instance   { return o.Super().AsContainer() }
@@ -521,14 +525,14 @@ func (o Instance) AsNode() Node.Instance                  { return *(*Node.Insta
 func (self class) Virtual(name string) reflect.Value {
 	switch name {
 	default:
-		return gd.VirtualByName(PanelContainer.Advanced(self.AsPanelContainer()), name)
+		return gd.VirtualByName(EditorDock.Advanced(self.AsEditorDock()), name)
 	}
 }
 
 func (self Instance) Virtual(name string) reflect.Value {
 	switch name {
 	default:
-		return gd.VirtualByName(PanelContainer.Instance(self.AsPanelContainer()), name)
+		return gd.VirtualByName(EditorDock.Instance(self.AsEditorDock()), name)
 	}
 }
 func init() {

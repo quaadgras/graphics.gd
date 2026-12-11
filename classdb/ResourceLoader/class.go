@@ -126,6 +126,7 @@ var methods struct {
 	get_cached_ref                     gdunsafe.Method `hash:"1748875256"`
 	exists                             gdunsafe.Method `hash:"4185558881"`
 	get_resource_uid                   gdunsafe.Method `hash:"1597066294"`
+	get_resource_type                  gdunsafe.Method `hash:"1703090593"`
 	list_directory                     gdunsafe.Method `hash:"3538744774"`
 }
 
@@ -344,6 +345,13 @@ func GetResourceUid(path string) int { //gd:ResourceLoader.get_resource_uid
 }
 
 /*
+Returns the resource type associated with a given resource path.
+*/
+func GetResourceType(path string) string { //gd:ResourceLoader.get_resource_type
+	return string(Advanced().GetResourceType(String.From(path)).String())
+}
+
+/*
 Lists a directory, returning all resources and subdirectories contained within. The resource files have the original file names as visible in the editor before exporting. The directories have "/" appended.
 
 	// Prints ["extra_data/", "model.gltf", "model.tscn", "model_slime.png"]
@@ -499,6 +507,14 @@ func (self class) GetResourceUid(path String.Readable) int64 { //gd:ResourceLoad
 	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[int64](methods.get_resource_uid, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
 	var ret = r_ret
+	return ret
+}
+func (self class) GetResourceType(path String.Readable) String.Readable { //gd:ResourceLoader.get_resource_type
+	once.Do(singleton)
+	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[gdunsafe.String](methods.get_resource_type, gdunsafe.Shape(gdunsafe.ShapeString|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(path)
+	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
 func (self class) ListDirectory(directory_path String.Readable) Packed.Strings { //gd:ResourceLoader.list_directory

@@ -178,6 +178,7 @@ var methods struct {
 	find_item_index_with_tag     gdunsafe.Method `hash:"1260085030"`
 	find_item_index_with_submenu gdunsafe.Method `hash:"893635918"`
 	is_item_checked              gdunsafe.Method `hash:"3120086654"`
+	is_item_indeterminate        gdunsafe.Method `hash:"3120086654"`
 	is_item_checkable            gdunsafe.Method `hash:"3120086654"`
 	is_item_radio_checkable      gdunsafe.Method `hash:"3120086654"`
 	get_item_callback            gdunsafe.Method `hash:"1639989698"`
@@ -194,6 +195,7 @@ var methods struct {
 	get_item_icon                gdunsafe.Method `hash:"3391850701"`
 	get_item_indentation_level   gdunsafe.Method `hash:"1120910005"`
 	set_item_checked             gdunsafe.Method `hash:"2658558584"`
+	set_item_indeterminate       gdunsafe.Method `hash:"2658558584"`
 	set_item_checkable           gdunsafe.Method `hash:"2658558584"`
 	set_item_radio_checkable     gdunsafe.Method `hash:"2658558584"`
 	set_item_callback            gdunsafe.Method `hash:"2779810226"`
@@ -748,6 +750,17 @@ func IsItemChecked(rid RID.NativeMenu, idx int) bool { //gd:NativeMenu.is_item_c
 }
 
 /*
+Returns true if the item at index 'idx' is indeterminate.
+
+See [SetItemIndeterminate] for more info on how to set an item.
+
+Note: This method is implemented only on macOS.
+*/
+func IsItemIndeterminate(rid RID.NativeMenu, idx int) bool { //gd:NativeMenu.is_item_indeterminate
+	return bool(Advanced().IsItemIndeterminate(RID.Any(rid), int64(idx)))
+}
+
+/*
 Returns true if the item at index 'idx' is checkable in some way, i.e. if it has a checkbox or radio button.
 
 Note: This method is implemented on macOS and Windows.
@@ -895,6 +908,15 @@ Note: This method is implemented on macOS and Windows.
 */
 func SetItemChecked(rid RID.NativeMenu, idx int, checked bool) { //gd:NativeMenu.set_item_checked
 	Advanced().SetItemChecked(RID.Any(rid), int64(idx), checked)
+}
+
+/*
+Sets the indeterminate status of the item at index 'idx'.
+
+Note: This method is implemented only on macOS.
+*/
+func SetItemIndeterminate(rid RID.NativeMenu, idx int, indeterminate bool) { //gd:NativeMenu.set_item_indeterminate
+	Advanced().SetItemIndeterminate(RID.Any(rid), int64(idx), indeterminate)
 }
 
 /*
@@ -1475,6 +1497,16 @@ func (self class) IsItemChecked(rid RID.Any, idx int64) bool { //gd:NativeMenu.i
 	var ret = r_ret
 	return ret
 }
+func (self class) IsItemIndeterminate(rid RID.Any, idx int64) bool { //gd:NativeMenu.is_item_indeterminate
+	once.Do(singleton)
+	r_args := struct {
+		rid RID.Any
+		idx int64
+	}{rid, idx}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_item_indeterminate, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var ret = r_ret
+	return ret
+}
 func (self class) IsItemCheckable(rid RID.Any, idx int64) bool { //gd:NativeMenu.is_item_checkable
 	once.Do(singleton)
 	r_args := struct {
@@ -1633,6 +1665,15 @@ func (self class) SetItemChecked(rid RID.Any, idx int64, checked bool) { //gd:Na
 		checked bool
 	}{rid, idx, checked}
 	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_checked, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
+}
+func (self class) SetItemIndeterminate(rid RID.Any, idx int64, indeterminate bool) { //gd:NativeMenu.set_item_indeterminate
+	once.Do(singleton)
+	r_args := struct {
+		rid           RID.Any
+		idx           int64
+		indeterminate bool
+	}{rid, idx, indeterminate}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_item_indeterminate, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeBool<<12)), unsafe.Pointer(&r_args))
 }
 func (self class) SetItemCheckable(rid RID.Any, idx int64, checkable bool) { //gd:NativeMenu.set_item_checkable
 	once.Do(singleton)

@@ -5,7 +5,7 @@ A deformable 3D physics mesh. Used to create elastic or deformable objects such 
 
 Additionally, [SoftBody3D] is subject to wind forces defined in [Area3D] (see [Area3D.WindSourcePath], [Area3D.WindForceMagnitude], and [Area3D.WindAttenuationFactor]).
 
-Note: It's recommended to use Jolt Physics when using [SoftBody3D] instead of the default GodotPhysics3D, as Jolt Physics' soft body implementation is faster and more reliable. You can switch the physics engine using the [ProjectSettings] "physics/3d/physics_engine" project setting.
+Note: It's recommended to use Jolt Physics when using [SoftBody3D] instead of GodotPhysics3D, as Jolt Physics' soft body implementation is faster and more reliable. Jolt Physics is the default for projects created with Godot 4.6 or later. For projects created with older Godot versions, you can switch the physics engine using the [ProjectSettings] "physics/3d/physics_engine" project setting.
 
 [Area3D]: https://pkg.go.dev/graphics.gd/classdb/Area3D
 [Area3D.WindAttenuationFactor]: https://pkg.go.dev/graphics.gd/classdb/Area3D#Instance.WindAttenuationFactor
@@ -154,6 +154,7 @@ var methods struct {
 	apply_central_force             gdunsafe.Method `hash:"3460891852"`
 	set_point_pinned                gdunsafe.Method `hash:"528784402"`
 	is_point_pinned                 gdunsafe.Method `hash:"1116898809"`
+	get_point_count                 gdunsafe.Method `hash:"3905245786"`
 	set_ray_pickable                gdunsafe.Method `hash:"2586408642"`
 	is_ray_pickable                 gdunsafe.Method `hash:"36873697"`
 }
@@ -536,6 +537,13 @@ func (self Instance) SetRayPickable(value bool) Instance { //gd:SoftBody3D.ray_p
 }
 
 /*
+The number of vertices (points) on the soft body mesh.
+*/
+func (self Instance) PointCount() int { //gd:SoftBody3D.point_count
+	return int(int(class(self).GetPointCount()))
+}
+
+/*
 Defines the behavior in physics when [Node.ProcessMode] is set to [Node.ProcessModeDisabled].
 
 [Node.ProcessMode]: https://pkg.go.dev/graphics.gd/classdb/Node#Instance.ProcessMode
@@ -786,6 +794,13 @@ func (self class) SetPointPinned(point_index int64, pinned bool, attachment_path
 func (self class) IsPointPinned(point_index int64) bool { //gd:SoftBody3D.is_point_pinned
 	r_args := struct{ point_index int64 }{point_index}
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_point_pinned, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) GetPointCount() int64 { //gd:SoftBody3D.get_point_count
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_point_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

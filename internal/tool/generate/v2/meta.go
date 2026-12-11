@@ -83,6 +83,13 @@ func (classDB ClassDB) convertTypeSimple(class gdjson.Class, lookup, meta string
 		}
 		return distinction[2]
 	}
+	if key, val, ok := gdjson.TypedDictionary(gdType); ok {
+		if gdjson.Structured(gdType) {
+			// what is within a nested Array or Dictionary is looked up.
+			return classDB.convertTypeSimple(class, lookup, meta, "Dictionary")
+		}
+		return "map[" + classDB.convertTypeSimple(class, lookup, "", key) + "]" + classDB.convertTypeSimple(class, lookup, "", val)
+	}
 	if after, ok := strings.CutPrefix(gdType, "typedarray::"); ok {
 		gdType = after
 		meta, rest, ok := strings.Cut(gdType, ":")

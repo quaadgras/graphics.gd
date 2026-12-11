@@ -52,6 +52,7 @@ import "graphics.gd/variant/Float"
 import "graphics.gd/variant/Object"
 import "graphics.gd/variant/Packed"
 import "graphics.gd/variant/Path"
+import "graphics.gd/variant/Quaternion"
 import "graphics.gd/variant/RID"
 import "graphics.gd/variant/RefCounted"
 import "graphics.gd/variant/String"
@@ -294,6 +295,8 @@ var methods struct {
 	generic_6dof_joint_get_param                   gdunsafe.Method `hash:"467122058"`
 	generic_6dof_joint_set_flag                    gdunsafe.Method `hash:"3570926903"`
 	generic_6dof_joint_get_flag                    gdunsafe.Method `hash:"4158090196"`
+	generic_6dof_joint_set_angular_target_rotation gdunsafe.Method `hash:"514574805"`
+	generic_6dof_joint_get_angular_target_rotation gdunsafe.Method `hash:"3909263396"`
 	free_rid                                       gdunsafe.Method `hash:"2722037293"`
 	set_active                                     gdunsafe.Method `hash:"2586408642"`
 	get_process_info                               gdunsafe.Method `hash:"1332958745"`
@@ -892,7 +895,7 @@ func BodyClearShapes(body RID.Body3D) { //gd:PhysicsServer3D.body_clear_shapes
 }
 
 /*
-Assigns the area to a descendant of [Object], so it can exist in the node tree.
+Assigns the body to a descendant of [Object], so it can exist in the node tree.
 
 [Object]: https://pkg.go.dev/graphics.gd/variant/Object
 */
@@ -1677,6 +1680,24 @@ Returns the value of a generic 6DOF joint flag.
 */
 func Generic6dofJointGetFlag(joint RID.Joint3D, axis Vector3.Axis, flag G6DOFJointAxisFlag) bool { //gd:PhysicsServer3D.generic_6dof_joint_get_flag
 	return bool(Advanced().Generic6dofJointGetFlag(RID.Any(joint), axis, flag))
+}
+
+/*
+Sets the target angular orientation of a generic 6DOF joint as a body-space quaternion describing the desired orientation of body B relative to body A.
+
+Note: Only for Jolt backend. Other 3D physics backends may ignore this value.
+*/
+func Generic6dofJointSetAngularTargetRotation(joint RID.Joint3D, target_rotation Quaternion.IJKX) { //gd:PhysicsServer3D.generic_6dof_joint_set_angular_target_rotation
+	Advanced().Generic6dofJointSetAngularTargetRotation(RID.Any(joint), target_rotation)
+}
+
+/*
+Returns the target angular orientation of a generic 6DOF joint as a body-space quaternion describing the desired orientation of body B relative to body A.
+
+Note: Only for Jolt backend. Other 3D physics backends return the identity quaternion.
+*/
+func Generic6dofJointGetAngularTargetRotation(joint RID.Joint3D) Quaternion.IJKX { //gd:PhysicsServer3D.generic_6dof_joint_get_angular_target_rotation
+	return Quaternion.IJKX(Advanced().Generic6dofJointGetAngularTargetRotation(RID.Any(joint)))
 }
 
 /*
@@ -3973,6 +3994,31 @@ func (self class) Generic6dofJointGetFlag(joint RID.Any, axis Vector3.Axis, flag
 	var ret = r_ret
 	return ret
 }
+func (self class) Generic6dofJointSetAngularTargetRotation(joint RID.Any, target_rotation Quaternion.IJKX) { //gd:PhysicsServer3D.generic_6dof_joint_set_angular_target_rotation
+	once.Do(singleton)
+	r_args := struct {
+		joint           RID.Any
+		target_rotation Quaternion.IJKX
+	}{joint, target_rotation}
+	if gd.PhysicsServer3DThreadSafe.Load() {
+		gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.generic_6dof_joint_set_angular_target_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeQuaternion<<8)), unsafe.Pointer(&r_args))
+	} else {
+		gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.generic_6dof_joint_set_angular_target_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeQuaternion<<8)), unsafe.Pointer(&r_args))
+	}
+}
+func (self class) Generic6dofJointGetAngularTargetRotation(joint RID.Any) Quaternion.IJKX { //gd:PhysicsServer3D.generic_6dof_joint_get_angular_target_rotation
+	once.Do(singleton)
+	r_args := struct{ joint RID.Any }{joint}
+	var r_made Quaternion.IJKX
+	if gd.PhysicsServer3DThreadSafe.Load() {
+		r_made = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[Quaternion.IJKX](methods.generic_6dof_joint_get_angular_target_rotation, gdunsafe.Shape(gdunsafe.ShapeQuaternion|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
+	} else {
+		r_made = gdreference.GetObject(self.AsObject()[0]).CallShaped[Quaternion.IJKX](methods.generic_6dof_joint_get_angular_target_rotation, gdunsafe.Shape(gdunsafe.ShapeQuaternion|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
+	}
+	var r_ret = r_made
+	var ret = r_ret
+	return ret
+}
 func (self class) FreeRid(rid RID.Any) { //gd:PhysicsServer3D.free_rid
 	once.Do(singleton)
 	r_args := struct{ rid RID.Any }{rid}
@@ -4282,8 +4328,20 @@ const (
 	G6dofJointAngularSpringStiffness        G6DOFJointAxisParam = 19
 	G6dofJointAngularSpringDamping          G6DOFJointAxisParam = 20
 	G6dofJointAngularSpringEquilibriumPoint G6DOFJointAxisParam = 21
+	// The maximum force the joint can apply along this linear axis.
+	//
+	// Used by both the spring drive and the linear motor; supersedes [G6dofJointLinearMotorForceLimit] when set.
+	//
+	// Note: Only for Jolt backend. Other 3D physics backends may ignore this value.
+	G6dofJointLinearDriveForceLimit G6DOFJointAxisParam = 22
+	// The maximum torque the joint can apply around this angular axis.
+	//
+	// Used by both the spring drive and the angular motor; supersedes [G6dofJointAngularMotorForceLimit] when set.
+	//
+	// Note: Only for Jolt backend. Other 3D physics backends may ignore this value.
+	G6dofJointAngularDriveTorqueLimit G6DOFJointAxisParam = 23
 	// Represents the size of the [G6DOFJointAxisParam] enum.
-	G6dofJointMax G6DOFJointAxisParam = 22
+	G6dofJointMax G6DOFJointAxisParam = 24
 )
 
 type G6DOFJointAxisFlag int64 //gd:PhysicsServer3D.G6DOFJointAxisFlag
@@ -4295,7 +4353,9 @@ const (
 	G6dofJointFlagEnableAngularLimit  G6DOFJointAxisFlag = 1
 	G6dofJointFlagEnableAngularSpring G6DOFJointAxisFlag = 2
 	G6dofJointFlagEnableLinearSpring  G6DOFJointAxisFlag = 3
-	// If set, there is a rotational motor across these axes.
+	// If set, there is a rotational or angular motor across these axes.
+	G6dofJointFlagEnableAngularMotor G6DOFJointAxisFlag = 4
+	// If set, there is a rotational or angular motor across these axes.
 	G6dofJointFlagEnableMotor G6DOFJointAxisFlag = 4
 	// If set, there is a linear motor on this axis that targets a specific velocity.
 	G6dofJointFlagEnableLinearMotor G6DOFJointAxisFlag = 5
@@ -4359,7 +4419,7 @@ const (
 	AreaParamGravityVector AreaParameter = 2
 	// Constant to set/get whether the gravity vector of an area is a direction, or a center point.
 	AreaParamGravityIsPoint AreaParameter = 3
-	// Constant to set/get the distance at which the gravity strength is equal to the gravity controlled by [AreaParamGravity]. For example, on a planet 100 meters in radius with a surface gravity of 4.0 m/s², set the gravity to 4.0 and the unit distance to 100.0. The gravity will have falloff according to the inverse square law, so in the example, at 200 meters from the center the gravity will be 1.0 m/s² (twice the distance, 1/4th the gravity), at 50 meters it will be 16.0 m/s² (half the distance, 4x the gravity), and so on.
+	// Constant to set/get the distance at which the gravity strength is equal to the gravity controlled by [AreaParamGravity]. For example, on a planet 100 meters in radius with a surface gravity of 4.0 m/s², set the gravity to 4.0 and the unit distance to 100.0. The gravity will have falloff according to the inverse square law, so in the example, at 200 meters from the center the gravity will be 1.0 m/s² (twice the distance, 1/4th the gravity), at 50 meters it will be 16.0 m/s² (half the distance, 4× the gravity), and so on.
 	//
 	// The above is true only when the unit distance is a positive number. When this is set to 0.0, the gravity will be constant regardless of distance.
 	AreaParamGravityPointUnitDistance AreaParameter = 4

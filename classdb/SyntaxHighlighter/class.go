@@ -217,6 +217,8 @@ Example: Possible return value. This means columns 0 to 4 should be red, and col
 		},
 	}
 
+Example: Sample implementation. Colors the word Godot blue.
+
 [GetLineSyntaxHighlighting]: https://pkg.go.dev/graphics.gd/classdb/SyntaxHighlighter#Interface
 */
 func (self Instance) GetLineSyntaxHighlighting(line int) map[int]Entry { //gd:SyntaxHighlighter.get_line_syntax_highlighting

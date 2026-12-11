@@ -109,6 +109,7 @@ var methods struct {
 	set_default_texture_parameter gdunsafe.Method `hash:"3850209648"`
 	get_default_texture_parameter gdunsafe.Method `hash:"4213877425"`
 	get_shader_uniform_list       gdunsafe.Method `hash:"1230511656"`
+	set_include_path              gdunsafe.Method `hash:"83702148"`
 	inspect_native_shader_code    gdunsafe.Method `hash:"3218959716"`
 }
 
@@ -229,6 +230,16 @@ func (self MoreArgs) GetShaderUniformList(get_groups bool) []struct{} { //gd:Sha
 }
 
 /*
+Sets the include path for this shader. Used only if the shader does not have a resource path set, for example when created by code.
+
+Returns 'self' to enable method chaining.
+*/
+func (self Instance) SetIncludePath(path string) Instance { //gd:Shader.set_include_path
+	Advanced(self).SetIncludePath(String.From(path))
+	return self
+}
+
+/*
 Only available when running in the editor. Opens a popup that visualizes the generated shader code, including all variants and internal shader code. See also [Material.InspectNativeShaderCode].
 
 [Material.InspectNativeShaderCode]: https://pkg.go.dev/graphics.gd/classdb/Material#Instance.InspectNativeShaderCode
@@ -340,6 +351,12 @@ func (self class) GetShaderUniformList(get_groups bool) Array.Any { //gd:Shader.
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[variant.Any](pointers.New[gd.Array](r_ret)))
 	return ret
+}
+func (self class) SetIncludePath(path String.Readable) { //gd:Shader.set_include_path
+	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_include_path, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(path)
 }
 func (self class) InspectNativeShaderCode() { //gd:Shader.inspect_native_shader_code
 	r_args := struct{}{}

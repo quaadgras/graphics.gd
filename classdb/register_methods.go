@@ -27,7 +27,7 @@ import (
 
 var methods threadsafe.Handles[*methodImplementation, uintptr]
 
-func registerMethods(class gd.StringName, rtype reflect.Type, renames map[uintptr]string) {
+func registerMethods(class gd.StringName, super string, rtype reflect.Type, renames map[uintptr]string) {
 	classTypePtr := reflect.PointerTo(rtype)
 	var elligible []reflect.Method
 	for method := range classTypePtr.Methods() {
@@ -55,15 +55,20 @@ func registerMethods(class gd.StringName, rtype reflect.Type, renames map[uintpt
 		if !methodIsCallable(method) && reflect.New(rtype).Interface().(gdclass.Interface).Virtual("_"+String.ToSnakeCase(method.Name)).IsValid() {
 			continue
 		}
-		elligible = append(elligible, method)
-	}
-	var minfo = gdunsafe.NewMethodList(len(elligible))
-	for _, method := range elligible {
 		if name, ok := renames[method.Func.Pointer()]; ok {
 			method.Name = name
 		} else {
 			method.Name = String.ToSnakeCase(method.Name)
 		}
+		// the name is an ancestor's (Ready is a Node's signal 'ready'),
+		// which the engine refuses since Godot 4.8.
+		if inheritedMember(super, method.Name) {
+			continue
+		}
+		elligible = append(elligible, method)
+	}
+	var minfo = gdunsafe.NewMethodList(len(elligible))
+	for _, method := range elligible {
 		var offset = 0
 		var arguments = gdunsafe.NewPropertyList(method.Type.NumIn() - 1 - offset)
 		for i := 1 + offset; i < method.Type.NumIn(); i++ {

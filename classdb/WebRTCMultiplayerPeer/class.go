@@ -7,7 +7,7 @@ You can add each [WebRTCPeerConnection] via [AddPeer] or remove them via [Remove
 
 When creating the peer via [CreateClient] or [CreateServer] the [MultiplayerPeer.IsServerRelaySupported] method will return true enabling peer exchange and packet relaying when supported by the [MultiplayerAPI] implementation.
 
-Note: When exporting to Android, make sure to enable the INTERNET permission in the Android export preset before exporting the project or using one-click deploy. Otherwise, network communication of any kind will be blocked by Android.
+Note: When exporting to Android, make sure to enable the INTERNET permission in the Android export preset before exporting the project or using remote deploy. Otherwise, network communication of any kind will be blocked by Android.
 
 [AddPeer]: https://pkg.go.dev/graphics.gd/classdb/WebRTCMultiplayerPeer#Instance.AddPeer
 [CreateClient]: https://pkg.go.dev/graphics.gd/classdb/WebRTCMultiplayerPeer#Instance.CreateClient
@@ -219,7 +219,7 @@ func (self MoreArgs) CreateMesh(peer_id int, channels_config []MultiplayerPeer.T
 /*
 Add a new peer to the mesh with the given 'peer_id'. The [WebRTCPeerConnection] must be in state [Webrtcpeerconnection.StateNew].
 
-Three channels will be created for reliable, unreliable, and ordered transport. The value of 'unreliable_lifetime' will be passed to the "maxPacketLifetime" option when creating unreliable and ordered channels (see [WebRTCPeerConnection.CreateDataChannel]).
+Three channels will be created for reliable, unreliable, and ordered transport. The value of 'unreliable_lifetime' will be passed to the "maxPacketLifeTime" option when creating unreliable and ordered channels (see [WebRTCPeerConnection.CreateDataChannel]).
 
 [WebRTCPeerConnection]: https://pkg.go.dev/graphics.gd/classdb/WebRTCPeerConnection
 [WebRTCPeerConnection.CreateDataChannel]: https://pkg.go.dev/graphics.gd/classdb/WebRTCPeerConnection#Instance.CreateDataChannel
@@ -231,7 +231,7 @@ func (self Instance) AddPeer(peer WebRTCPeerConnection.Instance, peer_id int) er
 /*
 Add a new peer to the mesh with the given 'peer_id'. The [WebRTCPeerConnection] must be in state [Webrtcpeerconnection.StateNew].
 
-Three channels will be created for reliable, unreliable, and ordered transport. The value of 'unreliable_lifetime' will be passed to the "maxPacketLifetime" option when creating unreliable and ordered channels (see [WebRTCPeerConnection.CreateDataChannel]).
+Three channels will be created for reliable, unreliable, and ordered transport. The value of 'unreliable_lifetime' will be passed to the "maxPacketLifeTime" option when creating unreliable and ordered channels (see [WebRTCPeerConnection.CreateDataChannel]).
 
 [WebRTCPeerConnection]: https://pkg.go.dev/graphics.gd/classdb/WebRTCPeerConnection
 [WebRTCPeerConnection.CreateDataChannel]: https://pkg.go.dev/graphics.gd/classdb/WebRTCPeerConnection#Instance.CreateDataChannel

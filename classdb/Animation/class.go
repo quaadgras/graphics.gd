@@ -387,6 +387,10 @@ func (self Instance) BlendShapeTrackInsertKey(track_idx int, time Float.X, amoun
 
 /*
 Returns the interpolated position value at the given time (in seconds). The 'track_idx' must be the index of a 3D position track.
+
+Note: If 'backward' is true, the keys are retrieved on the reversed timeline. See also [ValueTrackInterpolate].
+
+[ValueTrackInterpolate]: https://pkg.go.dev/graphics.gd/classdb/Animation#Instance.ValueTrackInterpolate
 */
 func (self Instance) PositionTrackInterpolate(track_idx int, time_sec Float.X) Vector3.XYZ { //gd:Animation.position_track_interpolate
 	return Vector3.XYZ(Advanced(self).PositionTrackInterpolate(int64(track_idx), float64(time_sec), false))
@@ -394,6 +398,10 @@ func (self Instance) PositionTrackInterpolate(track_idx int, time_sec Float.X) V
 
 /*
 Returns the interpolated position value at the given time (in seconds). The 'track_idx' must be the index of a 3D position track.
+
+Note: If 'backward' is true, the keys are retrieved on the reversed timeline. See also [ValueTrackInterpolate].
+
+[ValueTrackInterpolate]: https://pkg.go.dev/graphics.gd/classdb/Animation#Instance.ValueTrackInterpolate
 */
 func (self MoreArgs) PositionTrackInterpolate(track_idx int, time_sec Float.X, backward bool) Vector3.XYZ { //gd:Animation.position_track_interpolate
 	return Vector3.XYZ(Advanced(self).PositionTrackInterpolate(int64(track_idx), float64(time_sec), backward))
@@ -401,6 +409,10 @@ func (self MoreArgs) PositionTrackInterpolate(track_idx int, time_sec Float.X, b
 
 /*
 Returns the interpolated rotation value at the given time (in seconds). The 'track_idx' must be the index of a 3D rotation track.
+
+Note: If 'backward' is true, the keys are retrieved on the reversed timeline. See also [ValueTrackInterpolate].
+
+[ValueTrackInterpolate]: https://pkg.go.dev/graphics.gd/classdb/Animation#Instance.ValueTrackInterpolate
 */
 func (self Instance) RotationTrackInterpolate(track_idx int, time_sec Float.X) Quaternion.IJKX { //gd:Animation.rotation_track_interpolate
 	return Quaternion.IJKX(Advanced(self).RotationTrackInterpolate(int64(track_idx), float64(time_sec), false))
@@ -408,6 +420,10 @@ func (self Instance) RotationTrackInterpolate(track_idx int, time_sec Float.X) Q
 
 /*
 Returns the interpolated rotation value at the given time (in seconds). The 'track_idx' must be the index of a 3D rotation track.
+
+Note: If 'backward' is true, the keys are retrieved on the reversed timeline. See also [ValueTrackInterpolate].
+
+[ValueTrackInterpolate]: https://pkg.go.dev/graphics.gd/classdb/Animation#Instance.ValueTrackInterpolate
 */
 func (self MoreArgs) RotationTrackInterpolate(track_idx int, time_sec Float.X, backward bool) Quaternion.IJKX { //gd:Animation.rotation_track_interpolate
 	return Quaternion.IJKX(Advanced(self).RotationTrackInterpolate(int64(track_idx), float64(time_sec), backward))
@@ -415,6 +431,10 @@ func (self MoreArgs) RotationTrackInterpolate(track_idx int, time_sec Float.X, b
 
 /*
 Returns the interpolated scale value at the given time (in seconds). The 'track_idx' must be the index of a 3D scale track.
+
+Note: If 'backward' is true, the keys are retrieved on the reversed timeline. See also [ValueTrackInterpolate].
+
+[ValueTrackInterpolate]: https://pkg.go.dev/graphics.gd/classdb/Animation#Instance.ValueTrackInterpolate
 */
 func (self Instance) ScaleTrackInterpolate(track_idx int, time_sec Float.X) Vector3.XYZ { //gd:Animation.scale_track_interpolate
 	return Vector3.XYZ(Advanced(self).ScaleTrackInterpolate(int64(track_idx), float64(time_sec), false))
@@ -422,6 +442,10 @@ func (self Instance) ScaleTrackInterpolate(track_idx int, time_sec Float.X) Vect
 
 /*
 Returns the interpolated scale value at the given time (in seconds). The 'track_idx' must be the index of a 3D scale track.
+
+Note: If 'backward' is true, the keys are retrieved on the reversed timeline. See also [ValueTrackInterpolate].
+
+[ValueTrackInterpolate]: https://pkg.go.dev/graphics.gd/classdb/Animation#Instance.ValueTrackInterpolate
 */
 func (self MoreArgs) ScaleTrackInterpolate(track_idx int, time_sec Float.X, backward bool) Vector3.XYZ { //gd:Animation.scale_track_interpolate
 	return Vector3.XYZ(Advanced(self).ScaleTrackInterpolate(int64(track_idx), float64(time_sec), backward))
@@ -429,6 +453,10 @@ func (self MoreArgs) ScaleTrackInterpolate(track_idx int, time_sec Float.X, back
 
 /*
 Returns the interpolated blend shape value at the given time (in seconds). The 'track_idx' must be the index of a blend shape track.
+
+Note: If 'backward' is true, the keys are retrieved on the reversed timeline. See also [ValueTrackInterpolate].
+
+[ValueTrackInterpolate]: https://pkg.go.dev/graphics.gd/classdb/Animation#Instance.ValueTrackInterpolate
 */
 func (self Instance) BlendShapeTrackInterpolate(track_idx int, time_sec Float.X) Float.X { //gd:Animation.blend_shape_track_interpolate
 	return Float.X(Float.X(Advanced(self).BlendShapeTrackInterpolate(int64(track_idx), float64(time_sec), false)))
@@ -436,6 +464,10 @@ func (self Instance) BlendShapeTrackInterpolate(track_idx int, time_sec Float.X)
 
 /*
 Returns the interpolated blend shape value at the given time (in seconds). The 'track_idx' must be the index of a blend shape track.
+
+Note: If 'backward' is true, the keys are retrieved on the reversed timeline. See also [ValueTrackInterpolate].
+
+[ValueTrackInterpolate]: https://pkg.go.dev/graphics.gd/classdb/Animation#Instance.ValueTrackInterpolate
 */
 func (self MoreArgs) BlendShapeTrackInterpolate(track_idx int, time_sec Float.X, backward bool) Float.X { //gd:Animation.blend_shape_track_interpolate
 	return Float.X(Float.X(Advanced(self).BlendShapeTrackInterpolate(int64(track_idx), float64(time_sec), backward)))
@@ -564,6 +596,8 @@ func (self Instance) TrackGetInterpolationType(track_idx int) InterpolationType 
 
 /*
 If true, the track at 'track_idx' wraps the interpolation loop.
+
+Note: If 'interpolation' is true, the animation interpolates between the last and first key of the track. If the last key is placed exactly at the end of the animation, it is ignored as being placed outside the looped animation range.
 */
 func (self Instance) TrackSetInterpolationLoopWrap(track_idx int, interpolation bool) { //gd:Animation.track_set_interpolation_loop_wrap
 	Advanced(self).TrackSetInterpolationLoopWrap(int64(track_idx), interpolation)
@@ -602,9 +636,11 @@ func (self Instance) ValueTrackGetUpdateMode(track_idx int) UpdateMode { //gd:An
 /*
 Returns the interpolated value at the given time (in seconds). The 'track_idx' must be the index of a value track.
 
-A 'backward' mainly affects the direction of key retrieval of the track with [UpdateDiscrete] converted by [Animationmixer.AnimationCallbackModeDiscreteForceContinuous] to match the result with [TrackFindKey].
+If 'backward' is true, the keys are retrieved on the reversed timeline, so the base key is the key after 'time_sec'. This changes the result only for [UpdateDiscrete] and [InterpolationNearest]; the other interpolation types give the same result as forward.
 
-[TrackFindKey]: https://pkg.go.dev/graphics.gd/classdb/Animation#Instance.TrackFindKey
+Note: [AnimationMixer] always passes false for continuous tracks with playback API.
+
+[AnimationMixer]: https://pkg.go.dev/graphics.gd/classdb/AnimationMixer
 */
 func (self Instance) ValueTrackInterpolate(track_idx int, time_sec Float.X) any { //gd:Animation.value_track_interpolate
 	return any(Advanced(self).ValueTrackInterpolate(int64(track_idx), float64(time_sec), false).Interface())
@@ -613,9 +649,11 @@ func (self Instance) ValueTrackInterpolate(track_idx int, time_sec Float.X) any 
 /*
 Returns the interpolated value at the given time (in seconds). The 'track_idx' must be the index of a value track.
 
-A 'backward' mainly affects the direction of key retrieval of the track with [UpdateDiscrete] converted by [Animationmixer.AnimationCallbackModeDiscreteForceContinuous] to match the result with [TrackFindKey].
+If 'backward' is true, the keys are retrieved on the reversed timeline, so the base key is the key after 'time_sec'. This changes the result only for [UpdateDiscrete] and [InterpolationNearest]; the other interpolation types give the same result as forward.
 
-[TrackFindKey]: https://pkg.go.dev/graphics.gd/classdb/Animation#Instance.TrackFindKey
+Note: [AnimationMixer] always passes false for continuous tracks with playback API.
+
+[AnimationMixer]: https://pkg.go.dev/graphics.gd/classdb/AnimationMixer
 */
 func (self MoreArgs) ValueTrackInterpolate(track_idx int, time_sec Float.X, backward bool) any { //gd:Animation.value_track_interpolate
 	return any(Advanced(self).ValueTrackInterpolate(int64(track_idx), float64(time_sec), backward).Interface())
@@ -1846,6 +1884,10 @@ const (
 	// Linear interpolation.
 	InterpolationLinear InterpolationType = 1
 	// Cubic interpolation. This looks smoother than linear interpolation, but is more expensive to interpolate. Stick to [InterpolationLinear] for complex 3D animations imported from external software, even if it requires using a higher animation framerate in return.
+	//
+	// Note: If the last and first keys have different values and are close to the ends of the track, a huge overshoot in interpolation may occur if [TrackSetInterpolationLoopWrap] is set to true.
+	//
+	// [TrackSetInterpolationLoopWrap]: https://pkg.go.dev/graphics.gd/classdb/#Instance.TrackSetInterpolationLoopWrap
 	InterpolationCubic InterpolationType = 2
 	// Linear interpolation with shortest path rotation.
 	//
@@ -1855,6 +1897,12 @@ const (
 	//
 	// Note: The result value is always normalized and may not match the key value.
 	InterpolationCubicAngle InterpolationType = 4
+	// Modified Akima interpolation. Like [InterpolationCubic], this produces a smooth curve through the keys, but it overshoots less and stays flat where three or more adjacent keys have the same value. It uses two keys on each side of the current segment, so it is slightly more expensive than cubic interpolation.
+	InterpolationMakima InterpolationType = 5
+	// Modified Akima interpolation with shortest path rotation.
+	//
+	// Note: The result value is always normalized and may not match the key value.
+	InterpolationMakimaAngle InterpolationType = 6
 )
 
 type UpdateMode int64 //gd:Animation.UpdateMode

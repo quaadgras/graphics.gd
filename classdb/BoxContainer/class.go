@@ -103,11 +103,13 @@ type Instance [1]gdclass.BoxContainer
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	add_spacer    gdunsafe.Method `hash:"1326660695"`
-	set_alignment gdunsafe.Method `hash:"2456745134"`
-	get_alignment gdunsafe.Method `hash:"1915476527"`
-	set_vertical  gdunsafe.Method `hash:"2586408642"`
-	is_vertical   gdunsafe.Method `hash:"36873697"`
+	add_spacer       gdunsafe.Method `hash:"1326660695"`
+	set_alignment    gdunsafe.Method `hash:"2456745134"`
+	get_alignment    gdunsafe.Method `hash:"1915476527"`
+	set_vertical     gdunsafe.Method `hash:"2586408642"`
+	is_vertical      gdunsafe.Method `hash:"36873697"`
+	set_reverse_sort gdunsafe.Method `hash:"2586408642"`
+	is_reverse_sort  gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -213,6 +215,21 @@ func (self Instance) SetVertical(value bool) Instance { //gd:BoxContainer.vertic
 	return self
 }
 
+/*
+If true, the [BoxContainer] will arrange its children in reverse order.
+
+[BoxContainer]: https://pkg.go.dev/graphics.gd/classdb/BoxContainer
+*/
+func (self Instance) ReverseSort() bool { //gd:BoxContainer.reverse_sort
+	return bool(class(self).IsReverseSort())
+}
+
+// SetReverseSort sets the property returned by [IsReverseSort]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetReverseSort(value bool) Instance { //gd:BoxContainer.reverse_sort
+	class(self).SetReverseSort(value)
+	return self
+}
+
 func (self class) AddSpacer(begin bool) [1]gdclass.Control { //gd:BoxContainer.add_spacer
 	r_args := struct{ begin bool }{begin}
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.add_spacer, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
@@ -240,6 +257,18 @@ func (self class) SetVertical(vertical bool) { //gd:BoxContainer.set_vertical
 func (self class) IsVertical() bool { //gd:BoxContainer.is_vertical
 	r_args := struct{}{}
 	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_vertical, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) SetReverseSort(reverse_sort bool) { //gd:BoxContainer.set_reverse_sort
+	r_args := struct{ reverse_sort bool }{reverse_sort}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_reverse_sort, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) IsReverseSort() bool { //gd:BoxContainer.is_reverse_sort
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_reverse_sort, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

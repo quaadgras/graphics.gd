@@ -243,7 +243,7 @@ func (self MoreArgs) IsActionReleased(action string, exact_match bool) bool { //
 }
 
 /*
-Returns a value between 0.0 and 1.0 depending on the given actions' state. Useful for getting the value of events of type [InputEventJoypadMotion].
+Returns a value between 0.0 and 1.0 depending on the given action's state. Useful for getting the value of events of type [InputEventJoypadMotion].
 
 If 'exact_match' is false, it ignores additional input modifiers for [InputEventKey] and [InputEventMouseButton] events, and the direction for [InputEventJoypadMotion] events.
 
@@ -256,7 +256,7 @@ func (self Instance) GetActionStrength(action string) Float.X { //gd:InputEvent.
 }
 
 /*
-Returns a value between 0.0 and 1.0 depending on the given actions' state. Useful for getting the value of events of type [InputEventJoypadMotion].
+Returns a value between 0.0 and 1.0 depending on the given action's state. Useful for getting the value of events of type [InputEventJoypadMotion].
 
 If 'exact_match' is false, it ignores additional input modifiers for [InputEventKey] and [InputEventMouseButton] events, and the direction for [InputEventJoypadMotion] events.
 

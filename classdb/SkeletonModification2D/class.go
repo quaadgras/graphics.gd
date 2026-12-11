@@ -147,7 +147,7 @@ type Interface interface {
 	SetupModification(modification_stack SkeletonModificationStack2D.Instance)
 	// Used for drawing editor-only modification gizmos. This function will only be called in the Godot editor and can be overridden to draw custom gizmos.
 	//
-	// Note: You will need to use the Skeleton2D from [SkeletonModificationStack2D.GetSkeleton] and it's draw functions, as the [SkeletonModification2D] resource cannot draw on its own.
+	// Note: You will need to use the Skeleton2D from [SkeletonModificationStack2D.GetSkeleton] and its draw functions, as the [SkeletonModification2D] resource cannot draw on its own.
 	//
 	// [SkeletonModification2D]: https://pkg.go.dev/graphics.gd/classdb/SkeletonModification2D
 	// [SkeletonModificationStack2D.GetSkeleton]: https://pkg.go.dev/graphics.gd/classdb/SkeletonModificationStack2D#Instance.GetSkeleton
@@ -193,7 +193,7 @@ func (Instance) _setup_modification(impl func(ptr gdclass.Receiver, modification
 /*
 Used for drawing editor-only modification gizmos. This function will only be called in the Godot editor and can be overridden to draw custom gizmos.
 
-Note: You will need to use the Skeleton2D from [SkeletonModificationStack2D.GetSkeleton] and it's draw functions, as the [SkeletonModification2D] resource cannot draw on its own.
+Note: You will need to use the Skeleton2D from [SkeletonModificationStack2D.GetSkeleton] and its draw functions, as the [SkeletonModification2D] resource cannot draw on its own.
 
 [SkeletonModification2D]: https://pkg.go.dev/graphics.gd/classdb/SkeletonModification2D
 [SkeletonModificationStack2D.GetSkeleton]: https://pkg.go.dev/graphics.gd/classdb/SkeletonModificationStack2D#Instance.GetSkeleton

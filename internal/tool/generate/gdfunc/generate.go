@@ -107,7 +107,7 @@ func anchored(classDB map[string]gdjson.Class, gdType string) bool {
 	if class, ok := classDB[gdType]; ok {
 		return !class.IsEnum
 	}
-	if strings.HasPrefix(gdType, "typedarray::") {
+	if strings.HasPrefix(gdType, "typedarray::") || strings.HasPrefix(gdType, "typeddictionary::") {
 		return true
 	}
 	switch gdType {
@@ -270,7 +270,7 @@ func Generate(w io.Writer, classDB map[string]gdjson.Class, pkg string, class gd
 				// destroyed rather than leaked (godotengine/godot#119440).
 				// Mirrors the v2 generator's simpleVirtualCall.
 				switch {
-				case result == "Dictionary.Any":
+				case result == "Dictionary.Any" || strings.HasPrefix(result, "Dictionary.Map["):
 					fmt.Fprintf(w, "\t\t%sUnsafeReplaceDictionary(p_back, ptr)\n", prefix)
 				case result == "Array.Any" || strings.HasPrefix(result, "Array.Contains["):
 					fmt.Fprintf(w, "\t\t%sUnsafeReplaceArray(p_back, ptr)\n", prefix)
@@ -526,6 +526,9 @@ func shapeOf(class gdjson.Class, method gdjson.Method) string {
 func sizeOf(name, meta, gdType string) string {
 	if strings.HasPrefix(gdType, "typedarray::") {
 		return "gdunsafe.ShapeArray"
+	}
+	if strings.HasPrefix(gdType, "typeddictionary::") {
+		return "gdunsafe.ShapeDictionary"
 	}
 	switch gdType {
 	case "int", "Int":

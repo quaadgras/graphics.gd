@@ -36,6 +36,7 @@ import "graphics.gd/variant/Float"
 import "graphics.gd/variant/Object"
 import "graphics.gd/variant/Packed"
 import "graphics.gd/variant/Path"
+import "graphics.gd/variant/Quaternion"
 import "graphics.gd/variant/RID"
 import "graphics.gd/variant/RefCounted"
 import "graphics.gd/variant/String"
@@ -104,18 +105,22 @@ type Instance [1]gdclass.Generic6DOFJoint3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_param_x gdunsafe.Method `hash:"2018184242"`
-	get_param_x gdunsafe.Method `hash:"2599835054"`
-	set_param_y gdunsafe.Method `hash:"2018184242"`
-	get_param_y gdunsafe.Method `hash:"2599835054"`
-	set_param_z gdunsafe.Method `hash:"2018184242"`
-	get_param_z gdunsafe.Method `hash:"2599835054"`
-	set_flag_x  gdunsafe.Method `hash:"2451594564"`
-	get_flag_x  gdunsafe.Method `hash:"2122427807"`
-	set_flag_y  gdunsafe.Method `hash:"2451594564"`
-	get_flag_y  gdunsafe.Method `hash:"2122427807"`
-	set_flag_z  gdunsafe.Method `hash:"2451594564"`
-	get_flag_z  gdunsafe.Method `hash:"2122427807"`
+	set_param_x                   gdunsafe.Method `hash:"2018184242"`
+	get_param_x                   gdunsafe.Method `hash:"2599835054"`
+	set_param_y                   gdunsafe.Method `hash:"2018184242"`
+	get_param_y                   gdunsafe.Method `hash:"2599835054"`
+	set_param_z                   gdunsafe.Method `hash:"2018184242"`
+	get_param_z                   gdunsafe.Method `hash:"2599835054"`
+	set_flag_x                    gdunsafe.Method `hash:"2451594564"`
+	get_flag_x                    gdunsafe.Method `hash:"2122427807"`
+	set_flag_y                    gdunsafe.Method `hash:"2451594564"`
+	get_flag_y                    gdunsafe.Method `hash:"2122427807"`
+	set_flag_z                    gdunsafe.Method `hash:"2451594564"`
+	get_flag_z                    gdunsafe.Method `hash:"2122427807"`
+	set_angular_target_rotation   gdunsafe.Method `hash:"1727505552"`
+	get_angular_target_rotation   gdunsafe.Method `hash:"1222331677"`
+	has_target_rotation           gdunsafe.Method `hash:"36873697"`
+	clear_angular_target_rotation gdunsafe.Method `hash:"3218959716"`
 }
 
 func init() {
@@ -179,6 +184,45 @@ func (self Instance) SetFlagZ(flag Flag, value bool) Instance { //gd:Generic6DOF
 }
 func (self Instance) GetFlagZ(flag Flag) bool { //gd:Generic6DOFJoint3D.get_flag_z
 	return bool(Advanced(self).GetFlagZ(flag))
+}
+
+/*
+Sets the target angular orientation as a body-space quaternion describing the desired orientation of body B relative to body A. Replaces any previously set target and supersedes [ParamAngularSpringEquilibriumPoint] until [ClearAngularTargetRotation] is called.
+
+Note: Only for Jolt backend. Other 3D physics backends may ignore this value.
+
+Returns 'self' to enable method chaining.
+
+[ClearAngularTargetRotation]: https://pkg.go.dev/graphics.gd/classdb/Generic6DOFJoint3D#Instance.ClearAngularTargetRotation
+*/
+func (self Instance) SetAngularTargetRotation(target_rotation Quaternion.IJKX) Instance { //gd:Generic6DOFJoint3D.set_angular_target_rotation
+	Advanced(self).SetAngularTargetRotation(target_rotation)
+	return self
+}
+
+/*
+Returns the joint's current angular target as a body-space quaternion. If no explicit target was set via [SetAngularTargetRotation], the value is derived from [ParamAngularSpringEquilibriumPoint] on backends that support it; other backends return the identity quaternion.
+
+[SetAngularTargetRotation]: https://pkg.go.dev/graphics.gd/classdb/Generic6DOFJoint3D#Instance.SetAngularTargetRotation
+*/
+func (self Instance) GetAngularTargetRotation() Quaternion.IJKX { //gd:Generic6DOFJoint3D.get_angular_target_rotation
+	return Quaternion.IJKX(Advanced(self).GetAngularTargetRotation())
+}
+
+/*
+Returns true if a quaternion angular target was explicitly set via [SetAngularTargetRotation] and has not been cleared. Returns false when the joint is driven by [ParamAngularSpringEquilibriumPoint] only.
+
+[SetAngularTargetRotation]: https://pkg.go.dev/graphics.gd/classdb/Generic6DOFJoint3D#Instance.SetAngularTargetRotation
+*/
+func (self Instance) HasTargetRotation() bool { //gd:Generic6DOFJoint3D.has_target_rotation
+	return bool(Advanced(self).HasTargetRotation())
+}
+
+/*
+Clears the quaternion angular target. After clearing, the joint is driven by [ParamAngularSpringEquilibriumPoint] on each axis as configured.
+*/
+func (self Instance) ClearAngularTargetRotation() { //gd:Generic6DOFJoint3D.clear_angular_target_rotation
+	Advanced(self).ClearAngularTargetRotation()
 }
 
 // Advanced exposes a 1:1 low-level instance of the class, undocumented, for those who know what they are doing.
@@ -313,6 +357,30 @@ func (self class) GetFlagZ(flag Flag) bool { //gd:Generic6DOFJoint3D.get_flag_z
 	var ret = r_ret
 	return ret
 }
+func (self class) SetAngularTargetRotation(target_rotation Quaternion.IJKX) { //gd:Generic6DOFJoint3D.set_angular_target_rotation
+	r_args := struct{ target_rotation Quaternion.IJKX }{target_rotation}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_angular_target_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeQuaternion<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) GetAngularTargetRotation() Quaternion.IJKX { //gd:Generic6DOFJoint3D.get_angular_target_rotation
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Quaternion.IJKX](methods.get_angular_target_rotation, gdunsafe.Shape(gdunsafe.ShapeQuaternion), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) HasTargetRotation() bool { //gd:Generic6DOFJoint3D.has_target_rotation
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_target_rotation, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) ClearAngularTargetRotation() { //gd:Generic6DOFJoint3D.clear_angular_target_rotation
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_angular_target_rotation, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
 func (o class) AsGeneric6DOFJoint3D() Advanced         { return Advanced(o) }
 func (o Instance) AsGeneric6DOFJoint3D() Instance      { return o }
 func (o *Extension[T]) AsGeneric6DOFJoint3D() Instance { return o.Super() }
@@ -384,8 +452,20 @@ const (
 	ParamAngularSpringStiffness        Param = 19
 	ParamAngularSpringDamping          Param = 20
 	ParamAngularSpringEquilibriumPoint Param = 21
+	// The maximum force the joint can apply along this linear axis.
+	//
+	// Used by both the spring drive and the linear motor; supersedes [ParamLinearMotorForceLimit] when set.
+	//
+	// Note: Only for Jolt backend. Other 3D physics backends may ignore this value.
+	ParamLinearDriveForceLimit Param = 22
+	// The maximum torque the joint can apply around this angular axis.
+	//
+	// Used by both the spring drive and the angular motor; supersedes [ParamAngularMotorForceLimit] when set.
+	//
+	// Note: Only for Jolt backend. Other 3D physics backends may ignore this value.
+	ParamAngularDriveTorqueLimit Param = 23
 	// Represents the size of the [Param] enum.
-	ParamMax Param = 22
+	ParamMax Param = 24
 )
 
 type Flag int64 //gd:Generic6DOFJoint3D.Flag
@@ -397,7 +477,9 @@ const (
 	FlagEnableAngularLimit  Flag = 1
 	FlagEnableLinearSpring  Flag = 3
 	FlagEnableAngularSpring Flag = 2
-	// If enabled, there is a rotational motor across these axes.
+	// If enabled, there is a rotational or angular motor across these axes.
+	FlagEnableAngularMotor Flag = 4
+	// If enabled, there is a rotational or angular motor across these axes.
 	FlagEnableMotor Flag = 4
 	// If enabled, there is a linear motor across these axes.
 	FlagEnableLinearMotor Flag = 5

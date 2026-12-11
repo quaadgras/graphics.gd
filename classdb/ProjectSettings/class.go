@@ -7,7 +7,7 @@ When naming a Project Settings property, use the full path to the setting includ
 
 Feature tags: Project settings can be overridden for specific platforms and configurations (debug, release, ...) using [feature tags].
 
-Overriding: Any project setting can be overridden by creating a file named override.cfg in the project's root directory. This file is in the same format as project.godot, and can also be written using [ConfigFile]. This can also be used in exported projects by placing this file in the same directory as the project binary. Overriding will still take the base project settings' [feature tags] in account. Therefore, make sure to also override the setting with the desired feature tags if you want them to override base project settings on all platforms and configurations.
+Overriding: Any project setting can be overridden by creating a file named override.cfg in the project's root directory. This file is in the same format as project.godot, and can also be written using [ConfigFile]. This can also be used in exported projects by placing this file in the same directory as the project binary. Overriding will still take the base project settings' [feature tags] in account. Therefore, make sure to also override the setting with the desired feature tags if you want them to override base project settings on all platforms and configurations. Note that this file is only read during runtime, such as in exported builds or when running in the editor. As such, it cannot be used to enable/disable editor-only plugins.
 
 [ConfigFile]: https://pkg.go.dev/graphics.gd/classdb/ConfigFile
 [ProjectSettings]: https://pkg.go.dev/graphics.gd/classdb/ProjectSettings

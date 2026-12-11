@@ -26,6 +26,12 @@ import "graphics.gd/variant"
 import "graphics.gd/variant/Angle"
 import "graphics.gd/variant/Euler"
 import "graphics.gd/variant/Signal"
+import "graphics.gd/classdb/PhysicsCastMotionResult2D"
+import "graphics.gd/classdb/PhysicsCollideShapeResult2D"
+import "graphics.gd/classdb/PhysicsGetRestInfoResult2D"
+import "graphics.gd/classdb/PhysicsIntersectPointResult2D"
+import "graphics.gd/classdb/PhysicsIntersectRayResult2D"
+import "graphics.gd/classdb/PhysicsIntersectShapeResult2D"
 import "graphics.gd/classdb/PhysicsPointQueryParameters2D"
 import "graphics.gd/classdb/PhysicsRayQueryParameters2D"
 import "graphics.gd/classdb/PhysicsShapeQueryParameters2D"
@@ -106,12 +112,18 @@ type Instance [1]gdclass.PhysicsDirectSpaceState2D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	intersect_point gdunsafe.Method `hash:"2118456068"`
-	intersect_ray   gdunsafe.Method `hash:"1590275562"`
-	intersect_shape gdunsafe.Method `hash:"2488867228"`
-	cast_motion     gdunsafe.Method `hash:"711275086"`
-	collide_shape   gdunsafe.Method `hash:"2488867228"`
-	get_rest_info   gdunsafe.Method `hash:"2803666496"`
+	intersect_ray        gdunsafe.Method `hash:"1590275562"`
+	intersect_point      gdunsafe.Method `hash:"2118456068"`
+	intersect_shape      gdunsafe.Method `hash:"2488867228"`
+	cast_motion          gdunsafe.Method `hash:"711275086"`
+	collide_shape        gdunsafe.Method `hash:"2488867228"`
+	get_rest_info        gdunsafe.Method `hash:"2803666496"`
+	intersect_ray_into   gdunsafe.Method `hash:"2480877099"`
+	intersect_point_into gdunsafe.Method `hash:"2338147429"`
+	intersect_shape_into gdunsafe.Method `hash:"1052395953"`
+	cast_motion_into     gdunsafe.Method `hash:"1136743640"`
+	collide_shape_into   gdunsafe.Method `hash:"2406737026"`
+	get_rest_info_into   gdunsafe.Method `hash:"328042613"`
 }
 
 func init() {
@@ -139,6 +151,31 @@ var Nil Instance
 type Any interface {
 	gd.IsClass
 	AsPhysicsDirectSpaceState2D() Instance
+}
+
+/*
+Intersects a ray in a given space. Ray position and other parameters are defined through [PhysicsRayQueryParameters2D]. The returned object is a dictionary with the following fields:
+
+collider: The colliding object.
+
+collider_id: The colliding object's ID.
+
+normal: The object's surface normal at the intersection point, or Vector2(0, 0) if the ray starts inside the shape and [PhysicsRayQueryParameters2D.HitFromInside] is true.
+
+position: The intersection point.
+
+rid: The intersecting object's [Resource.ID].
+
+shape: The shape index of the colliding shape.
+
+If the ray did not intersect anything, then an empty dictionary is returned instead.
+
+[PhysicsRayQueryParameters2D]: https://pkg.go.dev/graphics.gd/classdb/PhysicsRayQueryParameters2D
+[PhysicsRayQueryParameters2D.HitFromInside]: https://pkg.go.dev/graphics.gd/classdb/PhysicsRayQueryParameters2D#Instance.HitFromInside
+[Resource.ID]: https://pkg.go.dev/graphics.gd/variant/Resource#ID
+*/
+func (self Instance) IntersectRay(parameters PhysicsRayQueryParameters2D.Instance) PhysicsDirectSpaceState2D_Intersection { //gd:PhysicsDirectSpaceState2D.intersect_ray
+	return PhysicsDirectSpaceState2D_Intersection(gd.DictionaryAs[PhysicsDirectSpaceState2D_Intersection](Advanced(self).IntersectRay(parameters)))
 }
 
 /*
@@ -187,31 +224,6 @@ Note: [ConcavePolygonShape2D]s and [CollisionPolygon2D]s in Segments build mode 
 */
 func (self MoreArgs) IntersectPoint(parameters PhysicsPointQueryParameters2D.Instance, max_results int) []PhysicsDirectSpaceState2D_Overlap { //gd:PhysicsDirectSpaceState2D.intersect_point
 	return []PhysicsDirectSpaceState2D_Overlap(gd.ArrayAs[[]PhysicsDirectSpaceState2D_Overlap](gd.InternalArray(Advanced(self).IntersectPoint(parameters, int64(max_results)))))
-}
-
-/*
-Intersects a ray in a given space. Ray position and other parameters are defined through [PhysicsRayQueryParameters2D]. The returned object is a dictionary with the following fields:
-
-collider: The colliding object.
-
-collider_id: The colliding object's ID.
-
-normal: The object's surface normal at the intersection point, or Vector2(0, 0) if the ray starts inside the shape and [PhysicsRayQueryParameters2D.HitFromInside] is true.
-
-position: The intersection point.
-
-rid: The intersecting object's [Resource.ID].
-
-shape: The shape index of the colliding shape.
-
-If the ray did not intersect anything, then an empty dictionary is returned instead.
-
-[PhysicsRayQueryParameters2D]: https://pkg.go.dev/graphics.gd/classdb/PhysicsRayQueryParameters2D
-[PhysicsRayQueryParameters2D.HitFromInside]: https://pkg.go.dev/graphics.gd/classdb/PhysicsRayQueryParameters2D#Instance.HitFromInside
-[Resource.ID]: https://pkg.go.dev/graphics.gd/variant/Resource#ID
-*/
-func (self Instance) IntersectRay(parameters PhysicsRayQueryParameters2D.Instance) PhysicsDirectSpaceState2D_Intersection { //gd:PhysicsDirectSpaceState2D.intersect_ray
-	return PhysicsDirectSpaceState2D_Intersection(gd.DictionaryAs[PhysicsDirectSpaceState2D_Intersection](Advanced(self).IntersectRay(parameters)))
 }
 
 /*
@@ -319,6 +331,95 @@ func (self Instance) GetRestInfo(parameters PhysicsShapeQueryParameters2D.Instan
 	return PhysicsDirectSpaceState2D_RestInfo(gd.DictionaryAs[PhysicsDirectSpaceState2D_RestInfo](Advanced(self).GetRestInfo(parameters)))
 }
 
+/*
+Intersects a ray in a given space. Ray position and other parameters are defined through [PhysicsRayQueryParameters2D].
+
+If the ray hits a shape, this method returns true and writes the intersection information into the [PhysicsIntersectRayResult2D] object passed in 'result'. If nothing is hit, it returns false.
+
+[PhysicsIntersectRayResult2D]: https://pkg.go.dev/graphics.gd/classdb/PhysicsIntersectRayResult2D
+[PhysicsRayQueryParameters2D]: https://pkg.go.dev/graphics.gd/classdb/PhysicsRayQueryParameters2D
+*/
+func (self Instance) IntersectRayInto(parameters PhysicsRayQueryParameters2D.Instance, result PhysicsIntersectRayResult2D.Instance) bool { //gd:PhysicsDirectSpaceState2D.intersect_ray_into
+	return bool(Advanced(self).IntersectRayInto(parameters, result))
+}
+
+/*
+Checks whether a point is inside any solid shape. Position and other parameters are defined through [PhysicsPointQueryParameters2D].
+
+If one or more shapes overlap the point, this method returns true and writes the intersection data into the [PhysicsIntersectPointResult2D] object passed in 'result'. If no intersections are found, it returns false.
+
+The number of intersections can be limited using [PhysicsIntersectPointResult2D.MaxIntersections], to reduce the processing time.
+
+Note: [ConcavePolygonShape2D]s and [CollisionPolygon2D]s in Segments build mode are not solid shapes. Therefore, they will not be detected.
+
+[CollisionPolygon2D]: https://pkg.go.dev/graphics.gd/classdb/CollisionPolygon2D
+[ConcavePolygonShape2D]: https://pkg.go.dev/graphics.gd/classdb/ConcavePolygonShape2D
+[PhysicsIntersectPointResult2D]: https://pkg.go.dev/graphics.gd/classdb/PhysicsIntersectPointResult2D
+[PhysicsIntersectPointResult2D.MaxIntersections]: https://pkg.go.dev/graphics.gd/classdb/PhysicsIntersectPointResult2D#Instance.MaxIntersections
+[PhysicsPointQueryParameters2D]: https://pkg.go.dev/graphics.gd/classdb/PhysicsPointQueryParameters2D
+*/
+func (self Instance) IntersectPointInto(parameters PhysicsPointQueryParameters2D.Instance, result PhysicsIntersectPointResult2D.Instance) bool { //gd:PhysicsDirectSpaceState2D.intersect_point_into
+	return bool(Advanced(self).IntersectPointInto(parameters, result))
+}
+
+/*
+Checks the intersections of a shape, given through a [PhysicsShapeQueryParameters2D] object, against the space.
+
+If one or more shapes are found to intersect, this method returns true and writes the intersection data into the [PhysicsIntersectShapeResult2D] object passed in 'result'. If no shapes are found to intersect, it returns false.
+
+The number of intersections can be limited using [PhysicsIntersectShapeResult2D.MaxIntersections], to reduce the processing time.
+
+[PhysicsIntersectShapeResult2D]: https://pkg.go.dev/graphics.gd/classdb/PhysicsIntersectShapeResult2D
+[PhysicsIntersectShapeResult2D.MaxIntersections]: https://pkg.go.dev/graphics.gd/classdb/PhysicsIntersectShapeResult2D#Instance.MaxIntersections
+[PhysicsShapeQueryParameters2D]: https://pkg.go.dev/graphics.gd/classdb/PhysicsShapeQueryParameters2D
+*/
+func (self Instance) IntersectShapeInto(parameters PhysicsShapeQueryParameters2D.Instance, result PhysicsIntersectShapeResult2D.Instance) bool { //gd:PhysicsDirectSpaceState2D.intersect_shape_into
+	return bool(Advanced(self).IntersectShapeInto(parameters, result))
+}
+
+/*
+Checks how far a [Shape2D] can move without colliding. All the parameters for the query, including the shape and the motion, are supplied through a [PhysicsShapeQueryParameters2D] object.
+
+If the query is successful, this method returns true and writes the motion results into the [PhysicsCastMotionResult2D] object passed in 'result'. If no collision occurs, it returns false.
+
+Note: Any [Shape2D]s that the shape is already colliding with e.g. inside of, will be ignored. Use [CollideShapeInto] to determine the [Shape2D]s that the shape is already colliding with.
+
+[CollideShapeInto]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectSpaceState2D#Instance.CollideShapeInto
+[PhysicsCastMotionResult2D]: https://pkg.go.dev/graphics.gd/classdb/PhysicsCastMotionResult2D
+[PhysicsShapeQueryParameters2D]: https://pkg.go.dev/graphics.gd/classdb/PhysicsShapeQueryParameters2D
+[Shape2D]: https://pkg.go.dev/graphics.gd/classdb/Shape2D
+*/
+func (self Instance) CastMotionInto(parameters PhysicsShapeQueryParameters2D.Instance, result PhysicsCastMotionResult2D.Instance) bool { //gd:PhysicsDirectSpaceState2D.cast_motion_into
+	return bool(Advanced(self).CastMotionInto(parameters, result))
+}
+
+/*
+Checks the intersections of a shape, given through a [PhysicsShapeQueryParameters2D] object, against the space.
+
+If intersections are found, this method returns true and writes the collision points into the [PhysicsCollideShapeResult2D] object passed in 'result'. If no intersections are found, it returns false.
+
+The number of returned results can be limited using [PhysicsCollideShapeResult2D.MaxCollisions], to reduce the processing time.
+
+[PhysicsCollideShapeResult2D]: https://pkg.go.dev/graphics.gd/classdb/PhysicsCollideShapeResult2D
+[PhysicsCollideShapeResult2D.MaxCollisions]: https://pkg.go.dev/graphics.gd/classdb/PhysicsCollideShapeResult2D#Instance.MaxCollisions
+[PhysicsShapeQueryParameters2D]: https://pkg.go.dev/graphics.gd/classdb/PhysicsShapeQueryParameters2D
+*/
+func (self Instance) CollideShapeInto(parameters PhysicsShapeQueryParameters2D.Instance, result PhysicsCollideShapeResult2D.Instance) bool { //gd:PhysicsDirectSpaceState2D.collide_shape_into
+	return bool(Advanced(self).CollideShapeInto(parameters, result))
+}
+
+/*
+Checks the intersections of a shape, given through a [PhysicsShapeQueryParameters2D] object, against the space.
+
+If the shape collides with one or more shapes, this method returns true and writes the nearest collision information into the [PhysicsGetRestInfoResult2D] object passed in 'result'. If no collisions occur, it returns false.
+
+[PhysicsGetRestInfoResult2D]: https://pkg.go.dev/graphics.gd/classdb/PhysicsGetRestInfoResult2D
+[PhysicsShapeQueryParameters2D]: https://pkg.go.dev/graphics.gd/classdb/PhysicsShapeQueryParameters2D
+*/
+func (self Instance) GetRestInfoInto(parameters PhysicsShapeQueryParameters2D.Instance, result PhysicsGetRestInfoResult2D.Instance) bool { //gd:PhysicsDirectSpaceState2D.get_rest_info_into
+	return bool(Advanced(self).GetRestInfoInto(parameters, result))
+}
+
 // Advanced exposes a 1:1 low-level instance of the class, undocumented, for those who know what they are doing.
 type Advanced = class
 type class [1]gdclass.PhysicsDirectSpaceState2D
@@ -361,6 +462,14 @@ func New() Instance {
 	return casted
 }
 
+func (self class) IntersectRay(parameters [1]gdclass.PhysicsRayQueryParameters2D) Dictionary.Any { //gd:PhysicsDirectSpaceState2D.intersect_ray
+	r_args := struct{ parameters gdunsafe.Object }{gdreference.GetObject(gdclass.GetPhysicsRayQueryParameters2D(parameters[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Dictionary](methods.intersect_ray, gdunsafe.Shape(gdunsafe.ShapeDictionary|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(parameters[0].Anchor())
+	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
+	return ret
+}
 func (self class) IntersectPoint(parameters [1]gdclass.PhysicsPointQueryParameters2D, max_results int64) Array.Contains[Dictionary.Any] { //gd:PhysicsDirectSpaceState2D.intersect_point
 	r_args := struct {
 		parameters  gdunsafe.Object
@@ -370,14 +479,6 @@ func (self class) IntersectPoint(parameters [1]gdclass.PhysicsPointQueryParamete
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(parameters[0].Anchor())
 	var ret = Array.Through(gd.WrapArray[Dictionary.Any](pointers.New[gd.Array](r_ret)))
-	return ret
-}
-func (self class) IntersectRay(parameters [1]gdclass.PhysicsRayQueryParameters2D) Dictionary.Any { //gd:PhysicsDirectSpaceState2D.intersect_ray
-	r_args := struct{ parameters gdunsafe.Object }{gdreference.GetObject(gdclass.GetPhysicsRayQueryParameters2D(parameters[0])[0])}
-	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Dictionary](methods.intersect_ray, gdunsafe.Shape(gdunsafe.ShapeDictionary|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
-	runtime.KeepAlive(self[0].Anchor())
-	runtime.KeepAlive(parameters[0].Anchor())
-	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
 	return ret
 }
 func (self class) IntersectShape(parameters [1]gdclass.PhysicsShapeQueryParameters2D, max_results int64) Array.Contains[Dictionary.Any] { //gd:PhysicsDirectSpaceState2D.intersect_shape
@@ -416,6 +517,78 @@ func (self class) GetRestInfo(parameters [1]gdclass.PhysicsShapeQueryParameters2
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(parameters[0].Anchor())
 	var ret = Dictionary.Through(gd.WrapDictionary[variant.Any, variant.Any](pointers.New[gd.Dictionary](r_ret)))
+	return ret
+}
+func (self class) IntersectRayInto(parameters [1]gdclass.PhysicsRayQueryParameters2D, result [1]gdclass.PhysicsIntersectRayResult2D) bool { //gd:PhysicsDirectSpaceState2D.intersect_ray_into
+	r_args := struct {
+		parameters gdunsafe.Object
+		result     gdunsafe.Object
+	}{gdreference.GetObject(gdclass.GetPhysicsRayQueryParameters2D(parameters[0])[0]), gdreference.GetObject(gdclass.GetPhysicsIntersectRayResult2D(result[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.intersect_ray_into, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(parameters[0].Anchor())
+	runtime.KeepAlive(result[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) IntersectPointInto(parameters [1]gdclass.PhysicsPointQueryParameters2D, result [1]gdclass.PhysicsIntersectPointResult2D) bool { //gd:PhysicsDirectSpaceState2D.intersect_point_into
+	r_args := struct {
+		parameters gdunsafe.Object
+		result     gdunsafe.Object
+	}{gdreference.GetObject(gdclass.GetPhysicsPointQueryParameters2D(parameters[0])[0]), gdreference.GetObject(gdclass.GetPhysicsIntersectPointResult2D(result[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.intersect_point_into, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(parameters[0].Anchor())
+	runtime.KeepAlive(result[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) IntersectShapeInto(parameters [1]gdclass.PhysicsShapeQueryParameters2D, result [1]gdclass.PhysicsIntersectShapeResult2D) bool { //gd:PhysicsDirectSpaceState2D.intersect_shape_into
+	r_args := struct {
+		parameters gdunsafe.Object
+		result     gdunsafe.Object
+	}{gdreference.GetObject(gdclass.GetPhysicsShapeQueryParameters2D(parameters[0])[0]), gdreference.GetObject(gdclass.GetPhysicsIntersectShapeResult2D(result[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.intersect_shape_into, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(parameters[0].Anchor())
+	runtime.KeepAlive(result[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) CastMotionInto(parameters [1]gdclass.PhysicsShapeQueryParameters2D, result [1]gdclass.PhysicsCastMotionResult2D) bool { //gd:PhysicsDirectSpaceState2D.cast_motion_into
+	r_args := struct {
+		parameters gdunsafe.Object
+		result     gdunsafe.Object
+	}{gdreference.GetObject(gdclass.GetPhysicsShapeQueryParameters2D(parameters[0])[0]), gdreference.GetObject(gdclass.GetPhysicsCastMotionResult2D(result[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.cast_motion_into, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(parameters[0].Anchor())
+	runtime.KeepAlive(result[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) CollideShapeInto(parameters [1]gdclass.PhysicsShapeQueryParameters2D, result [1]gdclass.PhysicsCollideShapeResult2D) bool { //gd:PhysicsDirectSpaceState2D.collide_shape_into
+	r_args := struct {
+		parameters gdunsafe.Object
+		result     gdunsafe.Object
+	}{gdreference.GetObject(gdclass.GetPhysicsShapeQueryParameters2D(parameters[0])[0]), gdreference.GetObject(gdclass.GetPhysicsCollideShapeResult2D(result[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.collide_shape_into, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(parameters[0].Anchor())
+	runtime.KeepAlive(result[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) GetRestInfoInto(parameters [1]gdclass.PhysicsShapeQueryParameters2D, result [1]gdclass.PhysicsGetRestInfoResult2D) bool { //gd:PhysicsDirectSpaceState2D.get_rest_info_into
+	r_args := struct {
+		parameters gdunsafe.Object
+		result     gdunsafe.Object
+	}{gdreference.GetObject(gdclass.GetPhysicsShapeQueryParameters2D(parameters[0])[0]), gdreference.GetObject(gdclass.GetPhysicsGetRestInfoResult2D(result[0])[0])}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_rest_info_into, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeObject<<8)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(parameters[0].Anchor())
+	runtime.KeepAlive(result[0].Anchor())
+	var ret = r_ret
 	return ret
 }
 func (o class) AsPhysicsDirectSpaceState2D() Advanced         { return Advanced(o) }

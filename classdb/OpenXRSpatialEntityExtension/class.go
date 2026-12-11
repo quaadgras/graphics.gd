@@ -108,7 +108,7 @@ var sname gdunsafe.StringName
 var methods struct {
 	supports_capability                           gdunsafe.Method `hash:"1940837202"`
 	supports_component_type                       gdunsafe.Method `hash:"26842779"`
-	create_spatial_context                        gdunsafe.Method `hash:"1874506473"`
+	create_spatial_context                        gdunsafe.Method `hash:"1586751596"`
 	get_spatial_context_ready                     gdunsafe.Method `hash:"4155700596"`
 	free_spatial_context                          gdunsafe.Method `hash:"2722037293"`
 	get_spatial_context_handle                    gdunsafe.Method `hash:"2198884583"`
@@ -180,14 +180,18 @@ Creates a new spatial context that handles entities for the provided capability 
 
 'next' is an optional parameter that can contain additional information for creating our spatial context.
 
-Note: This is an asynchronous method and returns an [OpenXRFutureResult] object with which to track the status, discarding this object will not cancel the creation process. On success 'user_callback' will be called if specified. The result data for this function is the [Resource.ID] for our spatial context.
+Note: This is an asynchronous method and returns an [OpenXRFutureResult] object with which to track the status, discarding this object will not cancel the creation process.
+
+On success 'user_callback' will be called if specified. The result data for this function is the [Resource.ID] for our spatial context - the argument will be the OpenXR result code (as an integer).
+
+On failure 'failed_callback' will be called if specified. The OpenXR result code will be supplied as an integer - the arguments will be the OpenXR result code (as an integer) and a boolean indicating whether requesting the result failed, or the execution failed.
 
 [OpenXRFutureResult]: https://pkg.go.dev/graphics.gd/classdb/OpenXRFutureResult
 [OpenXRSpatialCapabilityConfigurationBaseHeader]: https://pkg.go.dev/graphics.gd/classdb/OpenXRSpatialCapabilityConfigurationBaseHeader
 [Resource.ID]: https://pkg.go.dev/graphics.gd/variant/Resource#ID
 */
 func (self Instance) CreateSpatialContext(capability_configurations []OpenXRSpatialCapabilityConfigurationBaseHeader.Instance) OpenXRFutureResult.Instance { //gd:OpenXRSpatialEntityExtension.create_spatial_context
-	return OpenXRFutureResult.Instance(Advanced(self).CreateSpatialContext(gd.ArrayFromSlice[Array.Contains[[1]gdclass.OpenXRSpatialCapabilityConfigurationBaseHeader]](capability_configurations), [1]OpenXRStructureBase.Instance{}[0], Callable.New(Callable.Nil)))
+	return OpenXRFutureResult.Instance(Advanced(self).CreateSpatialContext(gd.ArrayFromSlice[Array.Contains[[1]gdclass.OpenXRSpatialCapabilityConfigurationBaseHeader]](capability_configurations), [1]OpenXRStructureBase.Instance{}[0], Callable.New(Callable.Nil), Callable.New(Callable.Nil)))
 }
 
 /*
@@ -195,14 +199,18 @@ Creates a new spatial context that handles entities for the provided capability 
 
 'next' is an optional parameter that can contain additional information for creating our spatial context.
 
-Note: This is an asynchronous method and returns an [OpenXRFutureResult] object with which to track the status, discarding this object will not cancel the creation process. On success 'user_callback' will be called if specified. The result data for this function is the [Resource.ID] for our spatial context.
+Note: This is an asynchronous method and returns an [OpenXRFutureResult] object with which to track the status, discarding this object will not cancel the creation process.
+
+On success 'user_callback' will be called if specified. The result data for this function is the [Resource.ID] for our spatial context - the argument will be the OpenXR result code (as an integer).
+
+On failure 'failed_callback' will be called if specified. The OpenXR result code will be supplied as an integer - the arguments will be the OpenXR result code (as an integer) and a boolean indicating whether requesting the result failed, or the execution failed.
 
 [OpenXRFutureResult]: https://pkg.go.dev/graphics.gd/classdb/OpenXRFutureResult
 [OpenXRSpatialCapabilityConfigurationBaseHeader]: https://pkg.go.dev/graphics.gd/classdb/OpenXRSpatialCapabilityConfigurationBaseHeader
 [Resource.ID]: https://pkg.go.dev/graphics.gd/variant/Resource#ID
 */
-func (self MoreArgs) CreateSpatialContext(capability_configurations []OpenXRSpatialCapabilityConfigurationBaseHeader.Instance, next OpenXRStructureBase.Instance, user_callback func()) OpenXRFutureResult.Instance { //gd:OpenXRSpatialEntityExtension.create_spatial_context
-	return OpenXRFutureResult.Instance(Advanced(self).CreateSpatialContext(gd.ArrayFromSlice[Array.Contains[[1]gdclass.OpenXRSpatialCapabilityConfigurationBaseHeader]](capability_configurations), next, Callable.New(user_callback)))
+func (self MoreArgs) CreateSpatialContext(capability_configurations []OpenXRSpatialCapabilityConfigurationBaseHeader.Instance, next OpenXRStructureBase.Instance, user_callback func(), failed_callback func(result int, request_failed bool)) OpenXRFutureResult.Instance { //gd:OpenXRSpatialEntityExtension.create_spatial_context
+	return OpenXRFutureResult.Instance(Advanced(self).CreateSpatialContext(gd.ArrayFromSlice[Array.Contains[[1]gdclass.OpenXRSpatialCapabilityConfigurationBaseHeader]](capability_configurations), next, Callable.New(user_callback), Callable.New(failed_callback)))
 }
 
 /*
@@ -496,17 +504,19 @@ func (self class) SupportsComponentType(capability Capability, component_type Co
 	var ret = r_ret
 	return ret
 }
-func (self class) CreateSpatialContext(capability_configurations Array.Contains[[1]gdclass.OpenXRSpatialCapabilityConfigurationBaseHeader], next [1]gdclass.OpenXRStructureBase, user_callback Callable.Function) [1]gdclass.OpenXRFutureResult { //gd:OpenXRSpatialEntityExtension.create_spatial_context
+func (self class) CreateSpatialContext(capability_configurations Array.Contains[[1]gdclass.OpenXRSpatialCapabilityConfigurationBaseHeader], next [1]gdclass.OpenXRStructureBase, user_callback Callable.Function, failed_callback Callable.Function) [1]gdclass.OpenXRFutureResult { //gd:OpenXRSpatialEntityExtension.create_spatial_context
 	r_args := struct {
 		capability_configurations gdunsafe.Array
 		next                      gdunsafe.Object
 		user_callback             gdunsafe.Callable
-	}{pointers.Get(gd.InternalArray(capability_configurations)), gdreference.GetObject(gdclass.GetOpenXRStructureBase(next[0])[0]), pointers.Get(gd.InternalCallable(user_callback))}
-	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.create_spatial_context, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeArray<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeCallable<<12)), unsafe.Pointer(&r_args))
+		failed_callback           gdunsafe.Callable
+	}{pointers.Get(gd.InternalArray(capability_configurations)), gdreference.GetObject(gdclass.GetOpenXRStructureBase(next[0])[0]), pointers.Get(gd.InternalCallable(user_callback)), pointers.Get(gd.InternalCallable(failed_callback))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.create_spatial_context, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeArray<<4)|(gdunsafe.ShapeObject<<8)|(gdunsafe.ShapeCallable<<12)|(gdunsafe.ShapeCallable<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(capability_configurations)
 	runtime.KeepAlive(next[0].Anchor())
 	runtime.KeepAlive(user_callback)
+	runtime.KeepAlive(failed_callback)
 	var ret = [1]gdclass.OpenXRFutureResult{gdclass.NewOpenXRFutureResult(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
@@ -779,7 +789,7 @@ const (
 	CapabilityMarkerTrackingQrCode Capability = 1000743000
 	// Micro QR code based marker tracking capability.
 	CapabilityMarkerTrackingMicroQrCode Capability = 1000743001
-	// Aruco marker based marker tracking capability.
+	// ArUco marker based marker tracking capability.
 	CapabilityMarkerTrackingArucoMarker Capability = 1000743002
 	// April tag based marker tracking capability.
 	CapabilityMarkerTrackingAprilTag Capability = 1000743003
@@ -812,4 +822,21 @@ const (
 	ComponentTypeAnchor ComponentType = 1000762000
 	// Component that provides the persisted UUID for a spatial entity. The corresponding list structure is XrSpatialComponentPersistenceListEXT; the corresponding data structure is [code]XrSpatialPersistenceDataEXT[/code] (Added by the [code]XR_EXT_spatial_persistence[/code] extension).XrSpatialComponentPersistenceListEXT; the corresponding data structure is XrSpatialPersistenceDataEXT (Added by the XR_EXT_spatial_persistence extension).
 	ComponentTypePersistence ComponentType = 1000763000
+)
+
+type TrackingState int64 //gd:OpenXRSpatialEntityExtension.TrackingState
+
+const (
+	// A capability supplied when creating the spatial context for tracking is unsupported.
+	TrackingUnsupportedCapability TrackingState = -3
+	// A permission required by the tracking logic is missing.
+	TrackingNoPermission TrackingState = -2
+	// Setup of the tracking logic failed, consult the logs for more details.
+	TrackingSetupFailed TrackingState = -1
+	// Tracking is currently not active.
+	TrackingNotActive TrackingState = 0
+	// Tracking is being set up.
+	TrackingSettingUp TrackingState = 1
+	// Tracking is enabled and running.
+	TrackingEnabled TrackingState = 2
 )

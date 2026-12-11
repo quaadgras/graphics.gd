@@ -3,6 +3,8 @@
 /*
 By changing various properties of this object, such as the point position, you can configure the parameters for [PhysicsDirectSpaceState3D.IntersectPoint].
 
+Note: For optimal performance results, it is recommended to create this object in advance, store it, and reuse it for every subsequent query.
+
 [PhysicsDirectSpaceState3D.IntersectPoint]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectSpaceState3D#Instance.IntersectPoint
 */
 package PhysicsPointQueryParameters3D

@@ -178,29 +178,29 @@ type Interface interface {
 	//
 	// [EditorInterface.GetEditorScale]: https://pkg.go.dev/graphics.gd/classdb/EditorInterface#GetEditorScale
 	GetLogo() Texture2D.Instance
-	// Returns true if one-click deploy options are changed and editor interface should be updated.
+	// Returns true if remote deploy options are changed and editor interface should be updated.
 	PollExport() bool
-	// Returns the number of devices (or other options) available in the one-click deploy menu.
+	// Returns the number of devices (or other options) available in the remote deploy menu.
 	GetOptionsCount() int
-	// Returns tooltip of the one-click deploy menu button.
+	// Returns tooltip of the remote deploy menu button.
 	GetOptionsTooltip() string
-	// Returns the item icon for the specified 'device' in the one-click deploy menu. The icon should be 16×16 pixels, adjusted for the current editor scale (see [EditorInterface.GetEditorScale]).
+	// Returns the item icon for the specified 'device' in the remote deploy menu. The icon should be 16×16 pixels, adjusted for the current editor scale (see [EditorInterface.GetEditorScale]).
 	//
 	// [EditorInterface.GetEditorScale]: https://pkg.go.dev/graphics.gd/classdb/EditorInterface#GetEditorScale
 	GetOptionIcon(device int) Texture2D.Instance
-	// Returns one-click deploy menu item label for the specified 'device'.
+	// Returns remote deploy menu item label for the specified 'device'.
 	GetOptionLabel(device int) string
-	// Returns one-click deploy menu item tooltip for the specified 'device'.
+	// Returns remote deploy menu item tooltip for the specified 'device'.
 	GetOptionTooltip(device int) string
-	// Returns device architecture for one-click deploy.
+	// Returns device architecture for remote deploy.
 	GetDeviceArchitecture(device int) string
 	// Called by the editor before platform is unregistered.
 	Cleanup()
-	// This method is called when 'device' one-click deploy menu option is selected.
+	// This method is called when 'device' remote deploy menu option is selected.
 	//
 	// Implementation should export project to a temporary location, upload and run it on the specific 'device', or perform another action associated with the menu item.
 	Run(preset EditorExportPreset.Instance, device int, debug_flags EditorExportPlatform.DebugFlags) error
-	// Returns the icon of the one-click deploy menu button. The icon should be 16×16 pixels, adjusted for the current editor scale (see [EditorInterface.GetEditorScale]).
+	// Returns the icon of the remote deploy menu button. The icon should be 16×16 pixels, adjusted for the current editor scale (see [EditorInterface.GetEditorScale]).
 	//
 	// [EditorInterface.GetEditorScale]: https://pkg.go.dev/graphics.gd/classdb/EditorInterface#GetEditorScale
 	GetRunIcon() Texture2D.Instance
@@ -518,7 +518,7 @@ func (Instance) _get_logo(impl func(ptr gdclass.Receiver) Texture2D.Instance) (c
 }
 
 /*
-Returns true if one-click deploy options are changed and editor interface should be updated.
+Returns true if remote deploy options are changed and editor interface should be updated.
 */
 func (Instance) _poll_export(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
@@ -529,7 +529,7 @@ func (Instance) _poll_export(impl func(ptr gdclass.Receiver) bool) (cb gd.Extens
 }
 
 /*
-Returns the number of devices (or other options) available in the one-click deploy menu.
+Returns the number of devices (or other options) available in the remote deploy menu.
 */
 func (Instance) _get_options_count(impl func(ptr gdclass.Receiver) int) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
@@ -540,7 +540,7 @@ func (Instance) _get_options_count(impl func(ptr gdclass.Receiver) int) (cb gd.E
 }
 
 /*
-Returns tooltip of the one-click deploy menu button.
+Returns tooltip of the remote deploy menu button.
 */
 func (Instance) _get_options_tooltip(impl func(ptr gdclass.Receiver) string) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
@@ -556,7 +556,7 @@ func (Instance) _get_options_tooltip(impl func(ptr gdclass.Receiver) string) (cb
 }
 
 /*
-Returns the item icon for the specified 'device' in the one-click deploy menu. The icon should be 16×16 pixels, adjusted for the current editor scale (see [EditorInterface.GetEditorScale]).
+Returns the item icon for the specified 'device' in the remote deploy menu. The icon should be 16×16 pixels, adjusted for the current editor scale (see [EditorInterface.GetEditorScale]).
 
 [EditorInterface.GetEditorScale]: https://pkg.go.dev/graphics.gd/classdb/EditorInterface#GetEditorScale
 */
@@ -570,7 +570,7 @@ func (Instance) _get_option_icon(impl func(ptr gdclass.Receiver, device int) Tex
 }
 
 /*
-Returns one-click deploy menu item label for the specified 'device'.
+Returns remote deploy menu item label for the specified 'device'.
 */
 func (Instance) _get_option_label(impl func(ptr gdclass.Receiver, device int) string) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
@@ -587,7 +587,7 @@ func (Instance) _get_option_label(impl func(ptr gdclass.Receiver, device int) st
 }
 
 /*
-Returns one-click deploy menu item tooltip for the specified 'device'.
+Returns remote deploy menu item tooltip for the specified 'device'.
 */
 func (Instance) _get_option_tooltip(impl func(ptr gdclass.Receiver, device int) string) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
@@ -604,7 +604,7 @@ func (Instance) _get_option_tooltip(impl func(ptr gdclass.Receiver, device int) 
 }
 
 /*
-Returns device architecture for one-click deploy.
+Returns device architecture for remote deploy.
 */
 func (Instance) _get_device_architecture(impl func(ptr gdclass.Receiver, device int) string) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
@@ -631,7 +631,7 @@ func (Instance) _cleanup(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassC
 }
 
 /*
-This method is called when 'device' one-click deploy menu option is selected.
+This method is called when 'device' remote deploy menu option is selected.
 
 Implementation should export project to a temporary location, upload and run it on the specific 'device', or perform another action associated with the menu item.
 */
@@ -654,7 +654,7 @@ func (Instance) _run(impl func(ptr gdclass.Receiver, preset EditorExportPreset.I
 }
 
 /*
-Returns the icon of the one-click deploy menu button. The icon should be 16×16 pixels, adjusted for the current editor scale (see [EditorInterface.GetEditorScale]).
+Returns the icon of the remote deploy menu button. The icon should be 16×16 pixels, adjusted for the current editor scale (see [EditorInterface.GetEditorScale]).
 
 [EditorInterface.GetEditorScale]: https://pkg.go.dev/graphics.gd/classdb/EditorInterface#GetEditorScale
 */

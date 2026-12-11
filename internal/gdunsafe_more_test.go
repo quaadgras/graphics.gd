@@ -564,11 +564,13 @@ func TestUnsafeMore(t *testing.T) {
 	})
 
 	t.Run("ClassMembers", func(t *testing.T) {
-		name := gdunsafe.RegisterClass("GdunsafeMembersTest", &unsafeClass{name: gdunsafe.Class(intern("GdunsafeMembersTest"))})
-		defer name.Unregister()
-		// The engine takes a class's members on its main thread, which the
-		// tests are not on.
+		// The engine takes a class and its members on one thread (since Godot
+		// 4.8, which keeps the thread that a class was registered on), its
+		// main thread, which the tests are not on.
+		var name gdunsafe.Class
+		defer func() { ring.Threads.Run(func() { name.Unregister() }) }()
 		ring.Threads.Run(func() {
+			name = gdunsafe.RegisterClass("GdunsafeMembersTest", &unsafeClass{name: gdunsafe.Class(intern("GdunsafeMembersTest"))})
 			name.RegisterConstant(gdunsafe.StringName{}, intern("ANSWER"), 42, false)
 			arguments := gdunsafe.NewPropertyList(1)
 			arguments.Push(gdunsafe.Property{Type: variant.TypeInt, Name: intern("amount"), ClassName: intern(""), HintString: gdunsafe.UTF8.Decode("")})

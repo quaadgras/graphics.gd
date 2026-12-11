@@ -392,7 +392,7 @@ func (self Instance) SetScrollDeadzone(value int) Instance { //gd:ScrollContaine
 /*
 The way which scroll hints (indicators that show that the content can still be scrolled in a certain direction) will be shown.
 
-Note: Hints won't be shown if the content can be scrolled both vertically and horizontally.
+Note: Modes with perpendicular hints won't be shown if the content can be scrolled both vertically and horizontally.
 */
 func (self Instance) ScrollHintMode() ScrollHintMode { //gd:ScrollContainer.scroll_hint_mode
 	return ScrollHintMode(class(self).GetScrollHintMode())
@@ -688,4 +688,16 @@ const (
 	ScrollHintModeTopAndLeft ScrollHintMode = 2
 	// Scroll hints will be shown at the bottom (if horizontal), or the right (if horizontal).
 	ScrollHintModeBottomAndRight ScrollHintMode = 3
+	// Scroll hints will be shown at the top and bottom.
+	ScrollHintModeTopAndBottom ScrollHintMode = 4
+	// Scroll hints will be shown on the left and right.
+	ScrollHintModeLeftAndRight ScrollHintMode = 5
+	// Scroll hint will be shown at the top.
+	ScrollHintModeTop ScrollHintMode = 6
+	// Scroll hint will be shown at the bottom.
+	ScrollHintModeBottom ScrollHintMode = 7
+	// Scroll hint will be shown on the left.
+	ScrollHintModeLeft ScrollHintMode = 8
+	// Scroll hint will be shown on the right.
+	ScrollHintModeRight ScrollHintMode = 9
 )

@@ -37,6 +37,7 @@ import "graphics.gd/variant/Path"
 import "graphics.gd/variant/RID"
 import "graphics.gd/variant/RefCounted"
 import "graphics.gd/variant/String"
+import "graphics.gd/variant/Vector2"
 
 var _ Object.ID
 
@@ -106,8 +107,10 @@ var methods struct {
 	get_session_state                    gdunsafe.Method `hash:"896364779"`
 	is_user_presence_supported           gdunsafe.Method `hash:"36873697"`
 	is_user_present                      gdunsafe.Method `hash:"36873697"`
+	get_active_view_configuration        gdunsafe.Method `hash:"3905272016"`
 	get_display_refresh_rate             gdunsafe.Method `hash:"1740695150"`
 	set_display_refresh_rate             gdunsafe.Method `hash:"373806689"`
+	get_recommended_target_size          gdunsafe.Method `hash:"3341600327"`
 	get_render_target_size_multiplier    gdunsafe.Method `hash:"1740695150"`
 	set_render_target_size_multiplier    gdunsafe.Method `hash:"373806689"`
 	is_foveation_supported               gdunsafe.Method `hash:"36873697"`
@@ -182,6 +185,26 @@ Returns true if system has detected the presence of a user in the XR experience.
 */
 func (self Instance) IsUserPresent() bool { //gd:OpenXRInterface.is_user_present
 	return bool(Advanced(self).IsUserPresent())
+}
+
+/*
+Gets the active view configuration.
+
+Note: This will only return a valid value after OpenXR is initialized.
+*/
+func (self Instance) GetActiveViewConfiguration() ViewConfiguration { //gd:OpenXRInterface.get_active_view_configuration
+	return ViewConfiguration(Advanced(self).GetActiveViewConfiguration())
+}
+
+/*
+Returns the recommended render target size from the OpenXR runtime.
+
+This may not match the current render target size returned by [XRInterface.GetRenderTargetSize].
+
+[XRInterface.GetRenderTargetSize]: https://pkg.go.dev/graphics.gd/classdb/XRInterface#Instance.GetRenderTargetSize
+*/
+func (self Instance) GetRecommendedTargetSize() Vector2.XY { //gd:OpenXRInterface.get_recommended_target_size
+	return Vector2.XY(Advanced(self).GetRecommendedTargetSize())
 }
 
 /*
@@ -454,6 +477,13 @@ func (self class) IsUserPresent() bool { //gd:OpenXRInterface.is_user_present
 	var ret = r_ret
 	return ret
 }
+func (self class) GetActiveViewConfiguration() ViewConfiguration { //gd:OpenXRInterface.get_active_view_configuration
+	r_args := struct{}{}
+	var r_ret = gdcast.To[ViewConfiguration](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_active_view_configuration, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
 func (self class) GetDisplayRefreshRate() float64 { //gd:OpenXRInterface.get_display_refresh_rate
 	r_args := struct{}{}
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_display_refresh_rate, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
@@ -465,6 +495,13 @@ func (self class) SetDisplayRefreshRate(refresh_rate float64) { //gd:OpenXRInter
 	r_args := struct{ refresh_rate float64 }{refresh_rate}
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_display_refresh_rate, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) GetRecommendedTargetSize() Vector2.XY { //gd:OpenXRInterface.get_recommended_target_size
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector2.XY](methods.get_recommended_target_size, gdunsafe.Shape(gdunsafe.ShapeVector2), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
 }
 func (self class) GetRenderTargetSizeMultiplier() float64 { //gd:OpenXRInterface.get_render_target_size_multiplier
 	r_args := struct{}{}
@@ -885,6 +922,21 @@ const (
 	//
 	// [OnInstanceExiting]: https://pkg.go.dev/graphics.gd/classdb/#Instance.OnInstanceExiting
 	SessionStateExiting SessionState = 8
+)
+
+type ViewConfiguration int64 //gd:OpenXRInterface.ViewConfiguration
+
+const (
+	// Our XR output configuration is monoscopic.
+	ViewConfigurationMono ViewConfiguration = 0
+	// Our XR output configuration is stereoscopic.
+	ViewConfigurationStereo ViewConfiguration = 1
+	// Our XR output configuration is stereoscopic with an additional foveated inset render.
+	ViewConfigurationStereoWithInset ViewConfiguration = 2
+	// Our XR output configuration has not yet been determined.
+	ViewConfigurationUnset ViewConfiguration = 254
+	// Our XR output configuration is unknown.
+	ViewConfigurationUnknown ViewConfiguration = 255
 )
 
 type Hand int64 //gd:OpenXRInterface.Hand

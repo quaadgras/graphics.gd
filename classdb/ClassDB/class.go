@@ -133,6 +133,7 @@ var methods struct {
 	class_get_integer_constant_enum  gdunsafe.Method `hash:"2457504236"`
 	is_class_enum_bitfield           gdunsafe.Method `hash:"3860701026"`
 	is_class_enabled                 gdunsafe.Method `hash:"2619796661"`
+	is_class_exposed                 gdunsafe.Method `hash:"2619796661"`
 }
 
 func init() {
@@ -372,6 +373,17 @@ Returns whether this 'class' is enabled or not.
 */
 func IsClassEnabled(class_ string) bool { //gd:ClassDB.is_class_enabled
 	return bool(Advanced().IsClassEnabled(String.Name(String.From(class_))))
+}
+
+/*
+Returns whether this 'class' is exposed or not.
+
+Godot uses internal and platform specific classes at run time. [ClassDB] is able to work with those and lists them like any other class. This method can be used to filter them out if your use-case requires it.
+
+[ClassDB]: https://pkg.go.dev/graphics.gd/classdb/ClassDB
+*/
+func IsClassExposed(class_ string) bool { //gd:ClassDB.is_class_exposed
+	return bool(Advanced().IsClassExposed(String.Name(String.From(class_))))
 }
 
 // Advanced exposes a 1:1 low-level instance of the class, undocumented, for those who know what they are doing.
@@ -744,6 +756,14 @@ func (self class) IsClassEnabled(class_ String.Name) bool { //gd:ClassDB.is_clas
 	var ret = r_ret
 	return ret
 }
+func (self class) IsClassExposed(class_ String.Name) bool { //gd:ClassDB.is_class_exposed
+	once.Do(singleton)
+	r_args := struct{ class_ gdunsafe.StringName }{pointers.Get(gd.InternalStringName(class_))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_class_exposed, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(class_)
+	var ret = r_ret
+	return ret
+}
 
 func (self class) Virtual(name string) reflect.Value {
 	switch name {
@@ -1070,8 +1090,10 @@ const (
 	PropertyHintInputName PropertyHint = 43
 	// Like [PropertyHintFile], but the property is stored as a raw path, not UID. That means the reference will be broken if you move the file. Consider using [PropertyHintFile] when possible.
 	PropertyHintFilePath PropertyHint = 44
+	// Hints that a string or string property is the name of an audio bus. This allows the selection of predefined bus names registered with the audio server.
+	PropertyHintAudioBus PropertyHint = 45
 	// Represents the size of the [PropertyHint] enum.
-	PropertyHintMax PropertyHint = 45
+	PropertyHintMax PropertyHint = 46
 )
 
 type PropertyUsageFlags int64 //gd:PropertyUsageFlags

@@ -21,7 +21,7 @@ Not Relative + Not Additive:
 
 - Extract reference pose absolutely and the apply bone's pose is replaced with it.
 
-Note: Relative option is available only in the case [BoneConstraint3D.GetReferenceType] is [Boneconstraint3d.ReferenceTypeBone]. See also [BoneConstraint3D.ReferenceType].
+Note: The relative and global options are only available when [BoneConstraint3D.GetReferenceType] is [Boneconstraint3d.ReferenceTypeBone]. See also [BoneConstraint3D.ReferenceType].
 
 Note: If there is a rotation greater than 180 degrees with constrained axes, flipping may occur.
 
@@ -146,6 +146,8 @@ var methods struct {
 	get_reference_range_min      gdunsafe.Method `hash:"2339986948"`
 	set_reference_range_max      gdunsafe.Method `hash:"1602489585"`
 	get_reference_range_max      gdunsafe.Method `hash:"2339986948"`
+	set_global                   gdunsafe.Method `hash:"300928843"`
+	is_global                    gdunsafe.Method `hash:"1116898809"`
 	set_relative                 gdunsafe.Method `hash:"300928843"`
 	is_relative                  gdunsafe.Method `hash:"1116898809"`
 	set_additive                 gdunsafe.Method `hash:"300928843"`
@@ -309,11 +311,34 @@ func (self Instance) GetReferenceRangeMax(index int) Float.X { //gd:ConvertTrans
 }
 
 /*
+Sets the global option in the setting at 'index' to 'enabled'.
+
+If 'enabled' is true, the global pose of the reference bone is used as the remapping source.
+
+If 'enabled' is false, the local pose of the reference bone is used as the remapping source.
+
+Note: If the parent of the reference bone has a non-uniform scale, the reference bone is sheared as seen from global space. Since the local pose cannot bring in the shear, the scale may not be applied as intended.
+
+Returns 'self' to enable method chaining.
+*/
+func (self Instance) SetGlobal(index int, enabled bool) Instance { //gd:ConvertTransformModifier3D.set_global
+	Advanced(self).SetGlobal(int64(index), enabled)
+	return self
+}
+
+/*
+Returns true if the global option is enabled in the setting at 'index'.
+*/
+func (self Instance) IsGlobal(index int) bool { //gd:ConvertTransformModifier3D.is_global
+	return bool(Advanced(self).IsGlobal(int64(index)))
+}
+
+/*
 Sets relative option in the setting at 'index' to 'enabled'.
 
-If sets 'enabled' to true, the extracted and applying transform is relative to the rest.
+If 'enabled' is true, the extracted and applying transform is relative to the rest.
 
-If sets 'enabled' to false, the extracted transform is absolute.
+If 'enabled' is false, the extracted transform is absolute.
 
 Returns 'self' to enable method chaining.
 */
@@ -332,9 +357,9 @@ func (self Instance) IsRelative(index int) bool { //gd:ConvertTransformModifier3
 /*
 Sets additive option in the setting at 'index' to 'enabled'. This mainly affects the process of applying transform to the [BoneConstraint3D.SetApplyBone].
 
-If sets 'enabled' to true, the processed transform is added to the pose of the current apply bone.
+If 'enabled' is true, the processed transform is added to the pose of the current apply bone.
 
-If sets 'enabled' to false, the pose of the current apply bone is replaced with the processed transform. However, if set [SetRelative] to true, the transform is relative to rest.
+If 'enabled' is false, the pose of the current apply bone is replaced with the processed transform. However, if set [SetRelative] to true, the transform is relative to rest.
 
 Returns 'self' to enable method chaining.
 
@@ -511,6 +536,21 @@ func (self class) SetReferenceRangeMax(index int64, range_max float64) { //gd:Co
 func (self class) GetReferenceRangeMax(index int64) float64 { //gd:ConvertTransformModifier3D.get_reference_range_max
 	r_args := struct{ index int64 }{index}
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_reference_range_max, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) SetGlobal(index int64, enabled bool) { //gd:ConvertTransformModifier3D.set_global
+	r_args := struct {
+		index   int64
+		enabled bool
+	}{index, enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_global, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) IsGlobal(index int64) bool { //gd:ConvertTransformModifier3D.is_global
+	r_args := struct{ index int64 }{index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_global, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

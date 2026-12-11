@@ -217,7 +217,7 @@ Valid 'options' are:
 		// Only one of maxRetransmits and maxPacketLifeTime can be specified, not both. They make the channel unreliable (but also better at real time).
 		MaxRetransmits:    1,                    // Specify the maximum number of attempt the peer will make to retransmits packets if they are not acknowledged.
 		MaxPacketLifeTime: 100,                  // Specify the maximum amount of time before giving up retransmitions of unacknowledged packets (in milliseconds).
-		Ordered:           true,                 // When in unreliable mode (i.e. either "maxRetransmits" or "maxPacketLifetime" is set), "ordered" (true by default) specify if packet ordering is to be enforced.
+		Ordered:           true,                 // When in unreliable mode (i.e. either "maxRetransmits" or "maxPacketLifeTime" is set), "ordered" (true by default) specify if packet ordering is to be enforced.
 		Protocol:          "my-custom-protocol", // A custom sub-protocol string for this channel.
 	}
 
@@ -244,7 +244,7 @@ Valid 'options' are:
 		// Only one of maxRetransmits and maxPacketLifeTime can be specified, not both. They make the channel unreliable (but also better at real time).
 		MaxRetransmits:    1,                    // Specify the maximum number of attempt the peer will make to retransmits packets if they are not acknowledged.
 		MaxPacketLifeTime: 100,                  // Specify the maximum amount of time before giving up retransmitions of unacknowledged packets (in milliseconds).
-		Ordered:           true,                 // When in unreliable mode (i.e. either "maxRetransmits" or "maxPacketLifetime" is set), "ordered" (true by default) specify if packet ordering is to be enforced.
+		Ordered:           true,                 // When in unreliable mode (i.e. either "maxRetransmits" or "maxPacketLifeTime" is set), "ordered" (true by default) specify if packet ordering is to be enforced.
 		Protocol:          "my-custom-protocol", // A custom sub-protocol string for this channel.
 	}
 

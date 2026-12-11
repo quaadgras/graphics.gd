@@ -114,10 +114,7 @@ var methods struct {
 	rename                       gdunsafe.Method `hash:"1333564645"`
 	prepareRename                gdunsafe.Method `hash:"3762224011"`
 	references                   gdunsafe.Method `hash:"3877611628"`
-	foldingRange                 gdunsafe.Method `hash:"3877611628"`
-	codeLens                     gdunsafe.Method `hash:"3877611628"`
 	documentLink                 gdunsafe.Method `hash:"3877611628"`
-	colorPresentation            gdunsafe.Method `hash:"3877611628"`
 	hover                        gdunsafe.Method `hash:"3762224011"`
 	definition                   gdunsafe.Method `hash:"3877611628"`
 	declaration                  gdunsafe.Method `hash:"3762224011"`

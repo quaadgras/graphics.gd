@@ -673,10 +673,6 @@ func (self Instance) SetQuitOnGoBack(value bool) Instance { //gd:SceneTree.quit_
 
 /*
 If true, collision shapes will be visible when running the game from the editor for debugging purposes.
-
-Note: This property is not designed to be changed at run-time. Changing the value of [DebugCollisionsHint] while the project is running will not have the desired effect.
-
-[DebugCollisionsHint]: https://pkg.go.dev/graphics.gd/classdb/SceneTree#Instance.DebugCollisionsHint
 */
 func (self Instance) DebugCollisionsHint() bool { //gd:SceneTree.debug_collisions_hint
 	return bool(class(self).IsDebuggingCollisionsHint())

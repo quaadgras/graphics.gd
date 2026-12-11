@@ -6,3188 +6,10050 @@ package gdclass
 // EditorClasses is the set of engine classes that only exist when the editor is running,
 // they are registered by the engine at the editor initialization level.
 var EditorClasses = map[string]bool{
-	"EditorCommandPalette": true,
-	"EditorContextMenuPlugin": true,
-	"EditorDebuggerPlugin": true,
-	"EditorDebuggerSession": true,
-	"EditorDock": true,
-	"EditorExportPlatform": true,
-	"EditorExportPlatformAndroid": true,
-	"EditorExportPlatformAppleEmbedded": true,
-	"EditorExportPlatformExtension": true,
-	"EditorExportPlatformIOS": true,
-	"EditorExportPlatformLinuxBSD": true,
-	"EditorExportPlatformMacOS": true,
-	"EditorExportPlatformPC": true,
-	"EditorExportPlatformVisionOS": true,
-	"EditorExportPlatformWeb": true,
-	"EditorExportPlatformWindows": true,
-	"EditorExportPlugin": true,
-	"EditorExportPreset": true,
-	"EditorFeatureProfile": true,
-	"EditorFileDialog": true,
-	"EditorFileSystem": true,
-	"EditorFileSystemDirectory": true,
+	"EditorCommandPalette":                     true,
+	"EditorContextMenuPlugin":                  true,
+	"EditorDebuggerPlugin":                     true,
+	"EditorDebuggerSession":                    true,
+	"EditorDock":                               true,
+	"EditorExportPlatform":                     true,
+	"EditorExportPlatformAndroid":              true,
+	"EditorExportPlatformAppleEmbedded":        true,
+	"EditorExportPlatformExtension":            true,
+	"EditorExportPlatformIOS":                  true,
+	"EditorExportPlatformLinuxBSD":             true,
+	"EditorExportPlatformMacOS":                true,
+	"EditorExportPlatformPC":                   true,
+	"EditorExportPlatformVisionOS":             true,
+	"EditorExportPlatformWeb":                  true,
+	"EditorExportPlatformWindows":              true,
+	"EditorExportPlugin":                       true,
+	"EditorExportPreset":                       true,
+	"EditorFeatureProfile":                     true,
+	"EditorFileDialog":                         true,
+	"EditorFileSystem":                         true,
+	"EditorFileSystemDirectory":                true,
 	"EditorFileSystemImportFormatSupportQuery": true,
-	"EditorImportPlugin": true,
-	"EditorInspector": true,
-	"EditorInspectorPlugin": true,
-	"EditorInterface": true,
-	"EditorNode3DGizmo": true,
-	"EditorNode3DGizmoPlugin": true,
-	"EditorPaths": true,
-	"EditorPlugin": true,
-	"EditorProperty": true,
-	"EditorResourceConversionPlugin": true,
-	"EditorResourcePicker": true,
-	"EditorResourcePreview": true,
-	"EditorResourcePreviewGenerator": true,
-	"EditorResourceTooltipPlugin": true,
-	"EditorSceneFormatImporter": true,
-	"EditorSceneFormatImporterBlend": true,
-	"EditorSceneFormatImporterFBX2GLTF": true,
-	"EditorSceneFormatImporterGLTF": true,
-	"EditorSceneFormatImporterUFBX": true,
-	"EditorScenePostImport": true,
-	"EditorScenePostImportPlugin": true,
-	"EditorScript": true,
-	"EditorScriptPicker": true,
-	"EditorSelection": true,
-	"EditorSettings": true,
-	"EditorSpinSlider": true,
-	"EditorSyntaxHighlighter": true,
-	"EditorToaster": true,
-	"EditorTranslationParserPlugin": true,
-	"EditorUndoRedoManager": true,
-	"EditorVCSInterface": true,
-	"FileSystemDock": true,
-	"GDScriptLanguageProtocol": true,
-	"GDScriptSyntaxHighlighter": true,
-	"GDScriptTextDocument": true,
-	"GDScriptWorkspace": true,
-	"GridMapEditorPlugin": true,
-	"OpenXRBindingModifierEditor": true,
-	"OpenXRInteractionProfileEditor": true,
-	"OpenXRInteractionProfileEditorBase": true,
-	"ResourceImporterBMFont": true,
-	"ResourceImporterBitMap": true,
-	"ResourceImporterCSVTranslation": true,
-	"ResourceImporterDynamicFont": true,
-	"ResourceImporterImage": true,
-	"ResourceImporterImageFont": true,
-	"ResourceImporterLayeredTexture": true,
-	"ResourceImporterMP3": true,
-	"ResourceImporterOBJ": true,
-	"ResourceImporterOggVorbis": true,
-	"ResourceImporterSVG": true,
-	"ResourceImporterScene": true,
-	"ResourceImporterShaderFile": true,
-	"ResourceImporterTexture": true,
-	"ResourceImporterTextureAtlas": true,
-	"ResourceImporterWAV": true,
-	"ScriptCreateDialog": true,
-	"ScriptEditor": true,
-	"ScriptEditorBase": true,
+	"EditorImportPlugin":                       true,
+	"EditorInspector":                          true,
+	"EditorInspectorPlugin":                    true,
+	"EditorInterface":                          true,
+	"EditorNode3DGizmo":                        true,
+	"EditorNode3DGizmoPlugin":                  true,
+	"EditorPaths":                              true,
+	"EditorPlugin":                             true,
+	"EditorProperty":                           true,
+	"EditorResourceConversionPlugin":           true,
+	"EditorResourcePicker":                     true,
+	"EditorResourcePreview":                    true,
+	"EditorResourcePreviewGenerator":           true,
+	"EditorResourceTooltipPlugin":              true,
+	"EditorSceneFormatImporter":                true,
+	"EditorSceneFormatImporterBlend":           true,
+	"EditorSceneFormatImporterFBX2GLTF":        true,
+	"EditorSceneFormatImporterGLTF":            true,
+	"EditorSceneFormatImporterUFBX":            true,
+	"EditorScenePostImport":                    true,
+	"EditorScenePostImportPlugin":              true,
+	"EditorScript":                             true,
+	"EditorScriptPicker":                       true,
+	"EditorSelection":                          true,
+	"EditorSettings":                           true,
+	"EditorSpinSlider":                         true,
+	"EditorSyntaxHighlighter":                  true,
+	"EditorToaster":                            true,
+	"EditorTranslationParserPlugin":            true,
+	"EditorUndoRedoManager":                    true,
+	"EditorVCSInterface":                       true,
+	"FileSystemDock":                           true,
+	"GDScriptLanguageProtocol":                 true,
+	"GDScriptSyntaxHighlighter":                true,
+	"GDScriptTextDocument":                     true,
+	"GDScriptWorkspace":                        true,
+	"GridMapEditorPlugin":                      true,
+	"OpenXRBindingModifierEditor":              true,
+	"OpenXRInteractionProfileEditor":           true,
+	"OpenXRInteractionProfileEditorBase":       true,
+	"ResourceImporterBMFont":                   true,
+	"ResourceImporterBitMap":                   true,
+	"ResourceImporterCSVTranslation":           true,
+	"ResourceImporterDynamicFont":              true,
+	"ResourceImporterImage":                    true,
+	"ResourceImporterImageFont":                true,
+	"ResourceImporterLayeredTexture":           true,
+	"ResourceImporterMP3":                      true,
+	"ResourceImporterOBJ":                      true,
+	"ResourceImporterOggVorbis":                true,
+	"ResourceImporterSVG":                      true,
+	"ResourceImporterScene":                    true,
+	"ResourceImporterShaderFile":               true,
+	"ResourceImporterStreamedTexture":          true,
+	"ResourceImporterTexture":                  true,
+	"ResourceImporterTextureAtlas":             true,
+	"ResourceImporterWAV":                      true,
+	"ScenePaint2DEditor":                       true,
+	"ScriptCreateDialog":                       true,
+	"ScriptEditor":                             true,
+	"ScriptEditorBase":                         true,
 }
-type AESContext struct{ _AESContext struct{}; object }
-func NewAESContext(obj Object) AESContext { return AESContext{object: object(obj)} }
+
+type AESContext struct {
+	_AESContext struct{}
+	object
+}
+
+func NewAESContext(obj Object) AESContext    { return AESContext{object: object(obj)} }
 func GetAESContext(obj AESContext) [1]Object { return obj.AsObject() }
-type AStar2D struct{ _AStar2D struct{}; object }
-func NewAStar2D(obj Object) AStar2D { return AStar2D{object: object(obj)} }
+
+type AStar2D struct {
+	_AStar2D struct{}
+	object
+}
+
+func NewAStar2D(obj Object) AStar2D    { return AStar2D{object: object(obj)} }
 func GetAStar2D(obj AStar2D) [1]Object { return obj.AsObject() }
-type AStar3D struct{ _AStar3D struct{}; object }
-func NewAStar3D(obj Object) AStar3D { return AStar3D{object: object(obj)} }
+
+type AStar3D struct {
+	_AStar3D struct{}
+	object
+}
+
+func NewAStar3D(obj Object) AStar3D    { return AStar3D{object: object(obj)} }
 func GetAStar3D(obj AStar3D) [1]Object { return obj.AsObject() }
-type AStarGrid2D struct{ _AStarGrid2D struct{}; object }
-func NewAStarGrid2D(obj Object) AStarGrid2D { return AStarGrid2D{object: object(obj)} }
+
+type AStarGrid2D struct {
+	_AStarGrid2D struct{}
+	object
+}
+
+func NewAStarGrid2D(obj Object) AStarGrid2D    { return AStarGrid2D{object: object(obj)} }
 func GetAStarGrid2D(obj AStarGrid2D) [1]Object { return obj.AsObject() }
-type AcceptDialog struct{ _AcceptDialog struct{}; object }
-func NewAcceptDialog(obj Object) AcceptDialog { return AcceptDialog{object: object(obj)} }
+
+type AcceptDialog struct {
+	_AcceptDialog struct{}
+	object
+}
+
+func NewAcceptDialog(obj Object) AcceptDialog    { return AcceptDialog{object: object(obj)} }
 func GetAcceptDialog(obj AcceptDialog) [1]Object { return obj.AsObject() }
-type AccessibilityServer struct{ _AccessibilityServer struct{}; object }
-func NewAccessibilityServer(obj Object) AccessibilityServer { return AccessibilityServer{object: object(obj)} }
+
+type AccessibilityServer struct {
+	_AccessibilityServer struct{}
+	object
+}
+
+func NewAccessibilityServer(obj Object) AccessibilityServer {
+	return AccessibilityServer{object: object(obj)}
+}
 func GetAccessibilityServer(obj AccessibilityServer) [1]Object { return obj.AsObject() }
-type AimModifier3D struct{ _AimModifier3D struct{}; object }
-func NewAimModifier3D(obj Object) AimModifier3D { return AimModifier3D{object: object(obj)} }
+
+type AimModifier3D struct {
+	_AimModifier3D struct{}
+	object
+}
+
+func NewAimModifier3D(obj Object) AimModifier3D    { return AimModifier3D{object: object(obj)} }
 func GetAimModifier3D(obj AimModifier3D) [1]Object { return obj.AsObject() }
-type AnimatableBody2D struct{ _AnimatableBody2D struct{}; object }
-func NewAnimatableBody2D(obj Object) AnimatableBody2D { return AnimatableBody2D{object: object(obj)} }
+
+type AnimatableBody2D struct {
+	_AnimatableBody2D struct{}
+	object
+}
+
+func NewAnimatableBody2D(obj Object) AnimatableBody2D    { return AnimatableBody2D{object: object(obj)} }
 func GetAnimatableBody2D(obj AnimatableBody2D) [1]Object { return obj.AsObject() }
-type AnimatableBody3D struct{ _AnimatableBody3D struct{}; object }
-func NewAnimatableBody3D(obj Object) AnimatableBody3D { return AnimatableBody3D{object: object(obj)} }
+
+type AnimatableBody3D struct {
+	_AnimatableBody3D struct{}
+	object
+}
+
+func NewAnimatableBody3D(obj Object) AnimatableBody3D    { return AnimatableBody3D{object: object(obj)} }
 func GetAnimatableBody3D(obj AnimatableBody3D) [1]Object { return obj.AsObject() }
-type AnimatedSprite2D struct{ _AnimatedSprite2D struct{}; object }
-func NewAnimatedSprite2D(obj Object) AnimatedSprite2D { return AnimatedSprite2D{object: object(obj)} }
+
+type AnimatedSprite2D struct {
+	_AnimatedSprite2D struct{}
+	object
+}
+
+func NewAnimatedSprite2D(obj Object) AnimatedSprite2D    { return AnimatedSprite2D{object: object(obj)} }
 func GetAnimatedSprite2D(obj AnimatedSprite2D) [1]Object { return obj.AsObject() }
-type AnimatedSprite3D struct{ _AnimatedSprite3D struct{}; object }
-func NewAnimatedSprite3D(obj Object) AnimatedSprite3D { return AnimatedSprite3D{object: object(obj)} }
+
+type AnimatedSprite3D struct {
+	_AnimatedSprite3D struct{}
+	object
+}
+
+func NewAnimatedSprite3D(obj Object) AnimatedSprite3D    { return AnimatedSprite3D{object: object(obj)} }
 func GetAnimatedSprite3D(obj AnimatedSprite3D) [1]Object { return obj.AsObject() }
-type AnimatedTexture struct{ _AnimatedTexture struct{}; object }
-func NewAnimatedTexture(obj Object) AnimatedTexture { return AnimatedTexture{object: object(obj)} }
+
+type AnimatedTexture struct {
+	_AnimatedTexture struct{}
+	object
+}
+
+func NewAnimatedTexture(obj Object) AnimatedTexture    { return AnimatedTexture{object: object(obj)} }
 func GetAnimatedTexture(obj AnimatedTexture) [1]Object { return obj.AsObject() }
-type Animation struct{ _Animation struct{}; object }
-func NewAnimation(obj Object) Animation { return Animation{object: object(obj)} }
+
+type Animation struct {
+	_Animation struct{}
+	object
+}
+
+func NewAnimation(obj Object) Animation    { return Animation{object: object(obj)} }
 func GetAnimation(obj Animation) [1]Object { return obj.AsObject() }
-type AnimationLibrary struct{ _AnimationLibrary struct{}; object }
-func NewAnimationLibrary(obj Object) AnimationLibrary { return AnimationLibrary{object: object(obj)} }
+
+type AnimationLibrary struct {
+	_AnimationLibrary struct{}
+	object
+}
+
+func NewAnimationLibrary(obj Object) AnimationLibrary    { return AnimationLibrary{object: object(obj)} }
 func GetAnimationLibrary(obj AnimationLibrary) [1]Object { return obj.AsObject() }
-type AnimationMixer struct{ _AnimationMixer struct{}; object }
-func NewAnimationMixer(obj Object) AnimationMixer { return AnimationMixer{object: object(obj)} }
+
+type AnimationMixer struct {
+	_AnimationMixer struct{}
+	object
+}
+
+func NewAnimationMixer(obj Object) AnimationMixer    { return AnimationMixer{object: object(obj)} }
 func GetAnimationMixer(obj AnimationMixer) [1]Object { return obj.AsObject() }
-type AnimationNode struct{ _AnimationNode struct{}; object }
-func NewAnimationNode(obj Object) AnimationNode { return AnimationNode{object: object(obj)} }
+
+type AnimationNode struct {
+	_AnimationNode struct{}
+	object
+}
+
+func NewAnimationNode(obj Object) AnimationNode    { return AnimationNode{object: object(obj)} }
 func GetAnimationNode(obj AnimationNode) [1]Object { return obj.AsObject() }
-type AnimationNodeAdd2 struct{ _AnimationNodeAdd2 struct{}; object }
-func NewAnimationNodeAdd2(obj Object) AnimationNodeAdd2 { return AnimationNodeAdd2{object: object(obj)} }
+
+type AnimationNodeAdd2 struct {
+	_AnimationNodeAdd2 struct{}
+	object
+}
+
+func NewAnimationNodeAdd2(obj Object) AnimationNodeAdd2 {
+	return AnimationNodeAdd2{object: object(obj)}
+}
 func GetAnimationNodeAdd2(obj AnimationNodeAdd2) [1]Object { return obj.AsObject() }
-type AnimationNodeAdd3 struct{ _AnimationNodeAdd3 struct{}; object }
-func NewAnimationNodeAdd3(obj Object) AnimationNodeAdd3 { return AnimationNodeAdd3{object: object(obj)} }
+
+type AnimationNodeAdd3 struct {
+	_AnimationNodeAdd3 struct{}
+	object
+}
+
+func NewAnimationNodeAdd3(obj Object) AnimationNodeAdd3 {
+	return AnimationNodeAdd3{object: object(obj)}
+}
 func GetAnimationNodeAdd3(obj AnimationNodeAdd3) [1]Object { return obj.AsObject() }
-type AnimationNodeAnimation struct{ _AnimationNodeAnimation struct{}; object }
-func NewAnimationNodeAnimation(obj Object) AnimationNodeAnimation { return AnimationNodeAnimation{object: object(obj)} }
+
+type AnimationNodeAnimation struct {
+	_AnimationNodeAnimation struct{}
+	object
+}
+
+func NewAnimationNodeAnimation(obj Object) AnimationNodeAnimation {
+	return AnimationNodeAnimation{object: object(obj)}
+}
 func GetAnimationNodeAnimation(obj AnimationNodeAnimation) [1]Object { return obj.AsObject() }
-type AnimationNodeBlend2 struct{ _AnimationNodeBlend2 struct{}; object }
-func NewAnimationNodeBlend2(obj Object) AnimationNodeBlend2 { return AnimationNodeBlend2{object: object(obj)} }
+
+type AnimationNodeBlend2 struct {
+	_AnimationNodeBlend2 struct{}
+	object
+}
+
+func NewAnimationNodeBlend2(obj Object) AnimationNodeBlend2 {
+	return AnimationNodeBlend2{object: object(obj)}
+}
 func GetAnimationNodeBlend2(obj AnimationNodeBlend2) [1]Object { return obj.AsObject() }
-type AnimationNodeBlend3 struct{ _AnimationNodeBlend3 struct{}; object }
-func NewAnimationNodeBlend3(obj Object) AnimationNodeBlend3 { return AnimationNodeBlend3{object: object(obj)} }
+
+type AnimationNodeBlend3 struct {
+	_AnimationNodeBlend3 struct{}
+	object
+}
+
+func NewAnimationNodeBlend3(obj Object) AnimationNodeBlend3 {
+	return AnimationNodeBlend3{object: object(obj)}
+}
 func GetAnimationNodeBlend3(obj AnimationNodeBlend3) [1]Object { return obj.AsObject() }
-type AnimationNodeBlendSpace1D struct{ _AnimationNodeBlendSpace1D struct{}; object }
-func NewAnimationNodeBlendSpace1D(obj Object) AnimationNodeBlendSpace1D { return AnimationNodeBlendSpace1D{object: object(obj)} }
+
+type AnimationNodeBlendSpace1D struct {
+	_AnimationNodeBlendSpace1D struct{}
+	object
+}
+
+func NewAnimationNodeBlendSpace1D(obj Object) AnimationNodeBlendSpace1D {
+	return AnimationNodeBlendSpace1D{object: object(obj)}
+}
 func GetAnimationNodeBlendSpace1D(obj AnimationNodeBlendSpace1D) [1]Object { return obj.AsObject() }
-type AnimationNodeBlendSpace2D struct{ _AnimationNodeBlendSpace2D struct{}; object }
-func NewAnimationNodeBlendSpace2D(obj Object) AnimationNodeBlendSpace2D { return AnimationNodeBlendSpace2D{object: object(obj)} }
+
+type AnimationNodeBlendSpace2D struct {
+	_AnimationNodeBlendSpace2D struct{}
+	object
+}
+
+func NewAnimationNodeBlendSpace2D(obj Object) AnimationNodeBlendSpace2D {
+	return AnimationNodeBlendSpace2D{object: object(obj)}
+}
 func GetAnimationNodeBlendSpace2D(obj AnimationNodeBlendSpace2D) [1]Object { return obj.AsObject() }
-type AnimationNodeBlendTree struct{ _AnimationNodeBlendTree struct{}; object }
-func NewAnimationNodeBlendTree(obj Object) AnimationNodeBlendTree { return AnimationNodeBlendTree{object: object(obj)} }
+
+type AnimationNodeBlendTree struct {
+	_AnimationNodeBlendTree struct{}
+	object
+}
+
+func NewAnimationNodeBlendTree(obj Object) AnimationNodeBlendTree {
+	return AnimationNodeBlendTree{object: object(obj)}
+}
 func GetAnimationNodeBlendTree(obj AnimationNodeBlendTree) [1]Object { return obj.AsObject() }
-type AnimationNodeExtension struct{ _AnimationNodeExtension struct{}; object }
-func NewAnimationNodeExtension(obj Object) AnimationNodeExtension { return AnimationNodeExtension{object: object(obj)} }
+
+type AnimationNodeExtension struct {
+	_AnimationNodeExtension struct{}
+	object
+}
+
+func NewAnimationNodeExtension(obj Object) AnimationNodeExtension {
+	return AnimationNodeExtension{object: object(obj)}
+}
 func GetAnimationNodeExtension(obj AnimationNodeExtension) [1]Object { return obj.AsObject() }
-type AnimationNodeOneShot struct{ _AnimationNodeOneShot struct{}; object }
-func NewAnimationNodeOneShot(obj Object) AnimationNodeOneShot { return AnimationNodeOneShot{object: object(obj)} }
+
+type AnimationNodeObserver struct {
+	_AnimationNodeObserver struct{}
+	object
+}
+
+func NewAnimationNodeObserver(obj Object) AnimationNodeObserver {
+	return AnimationNodeObserver{object: object(obj)}
+}
+func GetAnimationNodeObserver(obj AnimationNodeObserver) [1]Object { return obj.AsObject() }
+
+type AnimationNodeObserverBlendSpace struct {
+	_AnimationNodeObserverBlendSpace struct{}
+	object
+}
+
+func NewAnimationNodeObserverBlendSpace(obj Object) AnimationNodeObserverBlendSpace {
+	return AnimationNodeObserverBlendSpace{object: object(obj)}
+}
+func GetAnimationNodeObserverBlendSpace(obj AnimationNodeObserverBlendSpace) [1]Object {
+	return obj.AsObject()
+}
+
+type AnimationNodeObserverOneShot struct {
+	_AnimationNodeObserverOneShot struct{}
+	object
+}
+
+func NewAnimationNodeObserverOneShot(obj Object) AnimationNodeObserverOneShot {
+	return AnimationNodeObserverOneShot{object: object(obj)}
+}
+func GetAnimationNodeObserverOneShot(obj AnimationNodeObserverOneShot) [1]Object {
+	return obj.AsObject()
+}
+
+type AnimationNodeObserverTransition struct {
+	_AnimationNodeObserverTransition struct{}
+	object
+}
+
+func NewAnimationNodeObserverTransition(obj Object) AnimationNodeObserverTransition {
+	return AnimationNodeObserverTransition{object: object(obj)}
+}
+func GetAnimationNodeObserverTransition(obj AnimationNodeObserverTransition) [1]Object {
+	return obj.AsObject()
+}
+
+type AnimationNodeOneShot struct {
+	_AnimationNodeOneShot struct{}
+	object
+}
+
+func NewAnimationNodeOneShot(obj Object) AnimationNodeOneShot {
+	return AnimationNodeOneShot{object: object(obj)}
+}
 func GetAnimationNodeOneShot(obj AnimationNodeOneShot) [1]Object { return obj.AsObject() }
-type AnimationNodeOutput struct{ _AnimationNodeOutput struct{}; object }
-func NewAnimationNodeOutput(obj Object) AnimationNodeOutput { return AnimationNodeOutput{object: object(obj)} }
+
+type AnimationNodeOutput struct {
+	_AnimationNodeOutput struct{}
+	object
+}
+
+func NewAnimationNodeOutput(obj Object) AnimationNodeOutput {
+	return AnimationNodeOutput{object: object(obj)}
+}
 func GetAnimationNodeOutput(obj AnimationNodeOutput) [1]Object { return obj.AsObject() }
-type AnimationNodeStateMachine struct{ _AnimationNodeStateMachine struct{}; object }
-func NewAnimationNodeStateMachine(obj Object) AnimationNodeStateMachine { return AnimationNodeStateMachine{object: object(obj)} }
+
+type AnimationNodeStateMachine struct {
+	_AnimationNodeStateMachine struct{}
+	object
+}
+
+func NewAnimationNodeStateMachine(obj Object) AnimationNodeStateMachine {
+	return AnimationNodeStateMachine{object: object(obj)}
+}
 func GetAnimationNodeStateMachine(obj AnimationNodeStateMachine) [1]Object { return obj.AsObject() }
-type AnimationNodeStateMachinePlayback struct{ _AnimationNodeStateMachinePlayback struct{}; object }
-func NewAnimationNodeStateMachinePlayback(obj Object) AnimationNodeStateMachinePlayback { return AnimationNodeStateMachinePlayback{object: object(obj)} }
-func GetAnimationNodeStateMachinePlayback(obj AnimationNodeStateMachinePlayback) [1]Object { return obj.AsObject() }
-type AnimationNodeStateMachineTransition struct{ _AnimationNodeStateMachineTransition struct{}; object }
-func NewAnimationNodeStateMachineTransition(obj Object) AnimationNodeStateMachineTransition { return AnimationNodeStateMachineTransition{object: object(obj)} }
-func GetAnimationNodeStateMachineTransition(obj AnimationNodeStateMachineTransition) [1]Object { return obj.AsObject() }
-type AnimationNodeSub2 struct{ _AnimationNodeSub2 struct{}; object }
-func NewAnimationNodeSub2(obj Object) AnimationNodeSub2 { return AnimationNodeSub2{object: object(obj)} }
+
+type AnimationNodeStateMachinePlayback struct {
+	_AnimationNodeStateMachinePlayback struct{}
+	object
+}
+
+func NewAnimationNodeStateMachinePlayback(obj Object) AnimationNodeStateMachinePlayback {
+	return AnimationNodeStateMachinePlayback{object: object(obj)}
+}
+func GetAnimationNodeStateMachinePlayback(obj AnimationNodeStateMachinePlayback) [1]Object {
+	return obj.AsObject()
+}
+
+type AnimationNodeStateMachineTransition struct {
+	_AnimationNodeStateMachineTransition struct{}
+	object
+}
+
+func NewAnimationNodeStateMachineTransition(obj Object) AnimationNodeStateMachineTransition {
+	return AnimationNodeStateMachineTransition{object: object(obj)}
+}
+func GetAnimationNodeStateMachineTransition(obj AnimationNodeStateMachineTransition) [1]Object {
+	return obj.AsObject()
+}
+
+type AnimationNodeSub2 struct {
+	_AnimationNodeSub2 struct{}
+	object
+}
+
+func NewAnimationNodeSub2(obj Object) AnimationNodeSub2 {
+	return AnimationNodeSub2{object: object(obj)}
+}
 func GetAnimationNodeSub2(obj AnimationNodeSub2) [1]Object { return obj.AsObject() }
-type AnimationNodeSync struct{ _AnimationNodeSync struct{}; object }
-func NewAnimationNodeSync(obj Object) AnimationNodeSync { return AnimationNodeSync{object: object(obj)} }
+
+type AnimationNodeSync struct {
+	_AnimationNodeSync struct{}
+	object
+}
+
+func NewAnimationNodeSync(obj Object) AnimationNodeSync {
+	return AnimationNodeSync{object: object(obj)}
+}
 func GetAnimationNodeSync(obj AnimationNodeSync) [1]Object { return obj.AsObject() }
-type AnimationNodeTimeScale struct{ _AnimationNodeTimeScale struct{}; object }
-func NewAnimationNodeTimeScale(obj Object) AnimationNodeTimeScale { return AnimationNodeTimeScale{object: object(obj)} }
+
+type AnimationNodeTimeScale struct {
+	_AnimationNodeTimeScale struct{}
+	object
+}
+
+func NewAnimationNodeTimeScale(obj Object) AnimationNodeTimeScale {
+	return AnimationNodeTimeScale{object: object(obj)}
+}
 func GetAnimationNodeTimeScale(obj AnimationNodeTimeScale) [1]Object { return obj.AsObject() }
-type AnimationNodeTimeSeek struct{ _AnimationNodeTimeSeek struct{}; object }
-func NewAnimationNodeTimeSeek(obj Object) AnimationNodeTimeSeek { return AnimationNodeTimeSeek{object: object(obj)} }
+
+type AnimationNodeTimeSeek struct {
+	_AnimationNodeTimeSeek struct{}
+	object
+}
+
+func NewAnimationNodeTimeSeek(obj Object) AnimationNodeTimeSeek {
+	return AnimationNodeTimeSeek{object: object(obj)}
+}
 func GetAnimationNodeTimeSeek(obj AnimationNodeTimeSeek) [1]Object { return obj.AsObject() }
-type AnimationNodeTransition struct{ _AnimationNodeTransition struct{}; object }
-func NewAnimationNodeTransition(obj Object) AnimationNodeTransition { return AnimationNodeTransition{object: object(obj)} }
+
+type AnimationNodeTransition struct {
+	_AnimationNodeTransition struct{}
+	object
+}
+
+func NewAnimationNodeTransition(obj Object) AnimationNodeTransition {
+	return AnimationNodeTransition{object: object(obj)}
+}
 func GetAnimationNodeTransition(obj AnimationNodeTransition) [1]Object { return obj.AsObject() }
-type AnimationPlayer struct{ _AnimationPlayer struct{}; object }
-func NewAnimationPlayer(obj Object) AnimationPlayer { return AnimationPlayer{object: object(obj)} }
+
+type AnimationPlayer struct {
+	_AnimationPlayer struct{}
+	object
+}
+
+func NewAnimationPlayer(obj Object) AnimationPlayer    { return AnimationPlayer{object: object(obj)} }
 func GetAnimationPlayer(obj AnimationPlayer) [1]Object { return obj.AsObject() }
-type AnimationRootNode struct{ _AnimationRootNode struct{}; object }
-func NewAnimationRootNode(obj Object) AnimationRootNode { return AnimationRootNode{object: object(obj)} }
+
+type AnimationRootNode struct {
+	_AnimationRootNode struct{}
+	object
+}
+
+func NewAnimationRootNode(obj Object) AnimationRootNode {
+	return AnimationRootNode{object: object(obj)}
+}
 func GetAnimationRootNode(obj AnimationRootNode) [1]Object { return obj.AsObject() }
-type AnimationTree struct{ _AnimationTree struct{}; object }
-func NewAnimationTree(obj Object) AnimationTree { return AnimationTree{object: object(obj)} }
+
+type AnimationTree struct {
+	_AnimationTree struct{}
+	object
+}
+
+func NewAnimationTree(obj Object) AnimationTree    { return AnimationTree{object: object(obj)} }
 func GetAnimationTree(obj AnimationTree) [1]Object { return obj.AsObject() }
-type Area2D struct{ _Area2D struct{}; object }
-func NewArea2D(obj Object) Area2D { return Area2D{object: object(obj)} }
+
+type Area2D struct {
+	_Area2D struct{}
+	object
+}
+
+func NewArea2D(obj Object) Area2D    { return Area2D{object: object(obj)} }
 func GetArea2D(obj Area2D) [1]Object { return obj.AsObject() }
-type Area3D struct{ _Area3D struct{}; object }
-func NewArea3D(obj Object) Area3D { return Area3D{object: object(obj)} }
+
+type Area3D struct {
+	_Area3D struct{}
+	object
+}
+
+func NewArea3D(obj Object) Area3D    { return Area3D{object: object(obj)} }
 func GetArea3D(obj Area3D) [1]Object { return obj.AsObject() }
-type AreaLight3D struct{ _AreaLight3D struct{}; object }
-func NewAreaLight3D(obj Object) AreaLight3D { return AreaLight3D{object: object(obj)} }
+
+type AreaLight3D struct {
+	_AreaLight3D struct{}
+	object
+}
+
+func NewAreaLight3D(obj Object) AreaLight3D    { return AreaLight3D{object: object(obj)} }
 func GetAreaLight3D(obj AreaLight3D) [1]Object { return obj.AsObject() }
-type ArrayMesh struct{ _ArrayMesh struct{}; object }
-func NewArrayMesh(obj Object) ArrayMesh { return ArrayMesh{object: object(obj)} }
+
+type ArrayMesh struct {
+	_ArrayMesh struct{}
+	object
+}
+
+func NewArrayMesh(obj Object) ArrayMesh    { return ArrayMesh{object: object(obj)} }
 func GetArrayMesh(obj ArrayMesh) [1]Object { return obj.AsObject() }
-type ArrayOccluder3D struct{ _ArrayOccluder3D struct{}; object }
-func NewArrayOccluder3D(obj Object) ArrayOccluder3D { return ArrayOccluder3D{object: object(obj)} }
+
+type ArrayOccluder3D struct {
+	_ArrayOccluder3D struct{}
+	object
+}
+
+func NewArrayOccluder3D(obj Object) ArrayOccluder3D    { return ArrayOccluder3D{object: object(obj)} }
 func GetArrayOccluder3D(obj ArrayOccluder3D) [1]Object { return obj.AsObject() }
-type AspectRatioContainer struct{ _AspectRatioContainer struct{}; object }
-func NewAspectRatioContainer(obj Object) AspectRatioContainer { return AspectRatioContainer{object: object(obj)} }
+
+type AspectRatioContainer struct {
+	_AspectRatioContainer struct{}
+	object
+}
+
+func NewAspectRatioContainer(obj Object) AspectRatioContainer {
+	return AspectRatioContainer{object: object(obj)}
+}
 func GetAspectRatioContainer(obj AspectRatioContainer) [1]Object { return obj.AsObject() }
-type AtlasTexture struct{ _AtlasTexture struct{}; object }
-func NewAtlasTexture(obj Object) AtlasTexture { return AtlasTexture{object: object(obj)} }
+
+type AtlasTexture struct {
+	_AtlasTexture struct{}
+	object
+}
+
+func NewAtlasTexture(obj Object) AtlasTexture    { return AtlasTexture{object: object(obj)} }
 func GetAtlasTexture(obj AtlasTexture) [1]Object { return obj.AsObject() }
-type AudioBusLayout struct{ _AudioBusLayout struct{}; object }
-func NewAudioBusLayout(obj Object) AudioBusLayout { return AudioBusLayout{object: object(obj)} }
+
+type AudioBusLayout struct {
+	_AudioBusLayout struct{}
+	object
+}
+
+func NewAudioBusLayout(obj Object) AudioBusLayout    { return AudioBusLayout{object: object(obj)} }
 func GetAudioBusLayout(obj AudioBusLayout) [1]Object { return obj.AsObject() }
-type AudioEffect struct{ _AudioEffect struct{}; object }
-func NewAudioEffect(obj Object) AudioEffect { return AudioEffect{object: object(obj)} }
+
+type AudioEffect struct {
+	_AudioEffect struct{}
+	object
+}
+
+func NewAudioEffect(obj Object) AudioEffect    { return AudioEffect{object: object(obj)} }
 func GetAudioEffect(obj AudioEffect) [1]Object { return obj.AsObject() }
-type AudioEffectAmplify struct{ _AudioEffectAmplify struct{}; object }
-func NewAudioEffectAmplify(obj Object) AudioEffectAmplify { return AudioEffectAmplify{object: object(obj)} }
+
+type AudioEffectAmplify struct {
+	_AudioEffectAmplify struct{}
+	object
+}
+
+func NewAudioEffectAmplify(obj Object) AudioEffectAmplify {
+	return AudioEffectAmplify{object: object(obj)}
+}
 func GetAudioEffectAmplify(obj AudioEffectAmplify) [1]Object { return obj.AsObject() }
-type AudioEffectBandLimitFilter struct{ _AudioEffectBandLimitFilter struct{}; object }
-func NewAudioEffectBandLimitFilter(obj Object) AudioEffectBandLimitFilter { return AudioEffectBandLimitFilter{object: object(obj)} }
+
+type AudioEffectBandLimitFilter struct {
+	_AudioEffectBandLimitFilter struct{}
+	object
+}
+
+func NewAudioEffectBandLimitFilter(obj Object) AudioEffectBandLimitFilter {
+	return AudioEffectBandLimitFilter{object: object(obj)}
+}
 func GetAudioEffectBandLimitFilter(obj AudioEffectBandLimitFilter) [1]Object { return obj.AsObject() }
-type AudioEffectBandPassFilter struct{ _AudioEffectBandPassFilter struct{}; object }
-func NewAudioEffectBandPassFilter(obj Object) AudioEffectBandPassFilter { return AudioEffectBandPassFilter{object: object(obj)} }
+
+type AudioEffectBandPassFilter struct {
+	_AudioEffectBandPassFilter struct{}
+	object
+}
+
+func NewAudioEffectBandPassFilter(obj Object) AudioEffectBandPassFilter {
+	return AudioEffectBandPassFilter{object: object(obj)}
+}
 func GetAudioEffectBandPassFilter(obj AudioEffectBandPassFilter) [1]Object { return obj.AsObject() }
-type AudioEffectCapture struct{ _AudioEffectCapture struct{}; object }
-func NewAudioEffectCapture(obj Object) AudioEffectCapture { return AudioEffectCapture{object: object(obj)} }
+
+type AudioEffectCapture struct {
+	_AudioEffectCapture struct{}
+	object
+}
+
+func NewAudioEffectCapture(obj Object) AudioEffectCapture {
+	return AudioEffectCapture{object: object(obj)}
+}
 func GetAudioEffectCapture(obj AudioEffectCapture) [1]Object { return obj.AsObject() }
-type AudioEffectChorus struct{ _AudioEffectChorus struct{}; object }
-func NewAudioEffectChorus(obj Object) AudioEffectChorus { return AudioEffectChorus{object: object(obj)} }
+
+type AudioEffectChorus struct {
+	_AudioEffectChorus struct{}
+	object
+}
+
+func NewAudioEffectChorus(obj Object) AudioEffectChorus {
+	return AudioEffectChorus{object: object(obj)}
+}
 func GetAudioEffectChorus(obj AudioEffectChorus) [1]Object { return obj.AsObject() }
-type AudioEffectCompressor struct{ _AudioEffectCompressor struct{}; object }
-func NewAudioEffectCompressor(obj Object) AudioEffectCompressor { return AudioEffectCompressor{object: object(obj)} }
+
+type AudioEffectCompressor struct {
+	_AudioEffectCompressor struct{}
+	object
+}
+
+func NewAudioEffectCompressor(obj Object) AudioEffectCompressor {
+	return AudioEffectCompressor{object: object(obj)}
+}
 func GetAudioEffectCompressor(obj AudioEffectCompressor) [1]Object { return obj.AsObject() }
-type AudioEffectDelay struct{ _AudioEffectDelay struct{}; object }
-func NewAudioEffectDelay(obj Object) AudioEffectDelay { return AudioEffectDelay{object: object(obj)} }
+
+type AudioEffectDelay struct {
+	_AudioEffectDelay struct{}
+	object
+}
+
+func NewAudioEffectDelay(obj Object) AudioEffectDelay    { return AudioEffectDelay{object: object(obj)} }
 func GetAudioEffectDelay(obj AudioEffectDelay) [1]Object { return obj.AsObject() }
-type AudioEffectDistortion struct{ _AudioEffectDistortion struct{}; object }
-func NewAudioEffectDistortion(obj Object) AudioEffectDistortion { return AudioEffectDistortion{object: object(obj)} }
+
+type AudioEffectDistortion struct {
+	_AudioEffectDistortion struct{}
+	object
+}
+
+func NewAudioEffectDistortion(obj Object) AudioEffectDistortion {
+	return AudioEffectDistortion{object: object(obj)}
+}
 func GetAudioEffectDistortion(obj AudioEffectDistortion) [1]Object { return obj.AsObject() }
-type AudioEffectEQ struct{ _AudioEffectEQ struct{}; object }
-func NewAudioEffectEQ(obj Object) AudioEffectEQ { return AudioEffectEQ{object: object(obj)} }
+
+type AudioEffectEQ struct {
+	_AudioEffectEQ struct{}
+	object
+}
+
+func NewAudioEffectEQ(obj Object) AudioEffectEQ    { return AudioEffectEQ{object: object(obj)} }
 func GetAudioEffectEQ(obj AudioEffectEQ) [1]Object { return obj.AsObject() }
-type AudioEffectEQ10 struct{ _AudioEffectEQ10 struct{}; object }
-func NewAudioEffectEQ10(obj Object) AudioEffectEQ10 { return AudioEffectEQ10{object: object(obj)} }
+
+type AudioEffectEQ10 struct {
+	_AudioEffectEQ10 struct{}
+	object
+}
+
+func NewAudioEffectEQ10(obj Object) AudioEffectEQ10    { return AudioEffectEQ10{object: object(obj)} }
 func GetAudioEffectEQ10(obj AudioEffectEQ10) [1]Object { return obj.AsObject() }
-type AudioEffectEQ21 struct{ _AudioEffectEQ21 struct{}; object }
-func NewAudioEffectEQ21(obj Object) AudioEffectEQ21 { return AudioEffectEQ21{object: object(obj)} }
+
+type AudioEffectEQ21 struct {
+	_AudioEffectEQ21 struct{}
+	object
+}
+
+func NewAudioEffectEQ21(obj Object) AudioEffectEQ21    { return AudioEffectEQ21{object: object(obj)} }
 func GetAudioEffectEQ21(obj AudioEffectEQ21) [1]Object { return obj.AsObject() }
-type AudioEffectEQ6 struct{ _AudioEffectEQ6 struct{}; object }
-func NewAudioEffectEQ6(obj Object) AudioEffectEQ6 { return AudioEffectEQ6{object: object(obj)} }
+
+type AudioEffectEQ6 struct {
+	_AudioEffectEQ6 struct{}
+	object
+}
+
+func NewAudioEffectEQ6(obj Object) AudioEffectEQ6    { return AudioEffectEQ6{object: object(obj)} }
 func GetAudioEffectEQ6(obj AudioEffectEQ6) [1]Object { return obj.AsObject() }
-type AudioEffectFilter struct{ _AudioEffectFilter struct{}; object }
-func NewAudioEffectFilter(obj Object) AudioEffectFilter { return AudioEffectFilter{object: object(obj)} }
+
+type AudioEffectFilter struct {
+	_AudioEffectFilter struct{}
+	object
+}
+
+func NewAudioEffectFilter(obj Object) AudioEffectFilter {
+	return AudioEffectFilter{object: object(obj)}
+}
 func GetAudioEffectFilter(obj AudioEffectFilter) [1]Object { return obj.AsObject() }
-type AudioEffectHardLimiter struct{ _AudioEffectHardLimiter struct{}; object }
-func NewAudioEffectHardLimiter(obj Object) AudioEffectHardLimiter { return AudioEffectHardLimiter{object: object(obj)} }
+
+type AudioEffectHardLimiter struct {
+	_AudioEffectHardLimiter struct{}
+	object
+}
+
+func NewAudioEffectHardLimiter(obj Object) AudioEffectHardLimiter {
+	return AudioEffectHardLimiter{object: object(obj)}
+}
 func GetAudioEffectHardLimiter(obj AudioEffectHardLimiter) [1]Object { return obj.AsObject() }
-type AudioEffectHighPassFilter struct{ _AudioEffectHighPassFilter struct{}; object }
-func NewAudioEffectHighPassFilter(obj Object) AudioEffectHighPassFilter { return AudioEffectHighPassFilter{object: object(obj)} }
+
+type AudioEffectHighPassFilter struct {
+	_AudioEffectHighPassFilter struct{}
+	object
+}
+
+func NewAudioEffectHighPassFilter(obj Object) AudioEffectHighPassFilter {
+	return AudioEffectHighPassFilter{object: object(obj)}
+}
 func GetAudioEffectHighPassFilter(obj AudioEffectHighPassFilter) [1]Object { return obj.AsObject() }
-type AudioEffectHighShelfFilter struct{ _AudioEffectHighShelfFilter struct{}; object }
-func NewAudioEffectHighShelfFilter(obj Object) AudioEffectHighShelfFilter { return AudioEffectHighShelfFilter{object: object(obj)} }
+
+type AudioEffectHighShelfFilter struct {
+	_AudioEffectHighShelfFilter struct{}
+	object
+}
+
+func NewAudioEffectHighShelfFilter(obj Object) AudioEffectHighShelfFilter {
+	return AudioEffectHighShelfFilter{object: object(obj)}
+}
 func GetAudioEffectHighShelfFilter(obj AudioEffectHighShelfFilter) [1]Object { return obj.AsObject() }
-type AudioEffectInstance struct{ _AudioEffectInstance struct{}; object }
-func NewAudioEffectInstance(obj Object) AudioEffectInstance { return AudioEffectInstance{object: object(obj)} }
+
+type AudioEffectInstance struct {
+	_AudioEffectInstance struct{}
+	object
+}
+
+func NewAudioEffectInstance(obj Object) AudioEffectInstance {
+	return AudioEffectInstance{object: object(obj)}
+}
 func GetAudioEffectInstance(obj AudioEffectInstance) [1]Object { return obj.AsObject() }
-type AudioEffectLimiter struct{ _AudioEffectLimiter struct{}; object }
-func NewAudioEffectLimiter(obj Object) AudioEffectLimiter { return AudioEffectLimiter{object: object(obj)} }
+
+type AudioEffectLimiter struct {
+	_AudioEffectLimiter struct{}
+	object
+}
+
+func NewAudioEffectLimiter(obj Object) AudioEffectLimiter {
+	return AudioEffectLimiter{object: object(obj)}
+}
 func GetAudioEffectLimiter(obj AudioEffectLimiter) [1]Object { return obj.AsObject() }
-type AudioEffectLowPassFilter struct{ _AudioEffectLowPassFilter struct{}; object }
-func NewAudioEffectLowPassFilter(obj Object) AudioEffectLowPassFilter { return AudioEffectLowPassFilter{object: object(obj)} }
+
+type AudioEffectLowPassFilter struct {
+	_AudioEffectLowPassFilter struct{}
+	object
+}
+
+func NewAudioEffectLowPassFilter(obj Object) AudioEffectLowPassFilter {
+	return AudioEffectLowPassFilter{object: object(obj)}
+}
 func GetAudioEffectLowPassFilter(obj AudioEffectLowPassFilter) [1]Object { return obj.AsObject() }
-type AudioEffectLowShelfFilter struct{ _AudioEffectLowShelfFilter struct{}; object }
-func NewAudioEffectLowShelfFilter(obj Object) AudioEffectLowShelfFilter { return AudioEffectLowShelfFilter{object: object(obj)} }
+
+type AudioEffectLowShelfFilter struct {
+	_AudioEffectLowShelfFilter struct{}
+	object
+}
+
+func NewAudioEffectLowShelfFilter(obj Object) AudioEffectLowShelfFilter {
+	return AudioEffectLowShelfFilter{object: object(obj)}
+}
 func GetAudioEffectLowShelfFilter(obj AudioEffectLowShelfFilter) [1]Object { return obj.AsObject() }
-type AudioEffectNotchFilter struct{ _AudioEffectNotchFilter struct{}; object }
-func NewAudioEffectNotchFilter(obj Object) AudioEffectNotchFilter { return AudioEffectNotchFilter{object: object(obj)} }
+
+type AudioEffectNotchFilter struct {
+	_AudioEffectNotchFilter struct{}
+	object
+}
+
+func NewAudioEffectNotchFilter(obj Object) AudioEffectNotchFilter {
+	return AudioEffectNotchFilter{object: object(obj)}
+}
 func GetAudioEffectNotchFilter(obj AudioEffectNotchFilter) [1]Object { return obj.AsObject() }
-type AudioEffectPanner struct{ _AudioEffectPanner struct{}; object }
-func NewAudioEffectPanner(obj Object) AudioEffectPanner { return AudioEffectPanner{object: object(obj)} }
+
+type AudioEffectPanner struct {
+	_AudioEffectPanner struct{}
+	object
+}
+
+func NewAudioEffectPanner(obj Object) AudioEffectPanner {
+	return AudioEffectPanner{object: object(obj)}
+}
 func GetAudioEffectPanner(obj AudioEffectPanner) [1]Object { return obj.AsObject() }
-type AudioEffectPhaser struct{ _AudioEffectPhaser struct{}; object }
-func NewAudioEffectPhaser(obj Object) AudioEffectPhaser { return AudioEffectPhaser{object: object(obj)} }
+
+type AudioEffectPhaser struct {
+	_AudioEffectPhaser struct{}
+	object
+}
+
+func NewAudioEffectPhaser(obj Object) AudioEffectPhaser {
+	return AudioEffectPhaser{object: object(obj)}
+}
 func GetAudioEffectPhaser(obj AudioEffectPhaser) [1]Object { return obj.AsObject() }
-type AudioEffectPitchShift struct{ _AudioEffectPitchShift struct{}; object }
-func NewAudioEffectPitchShift(obj Object) AudioEffectPitchShift { return AudioEffectPitchShift{object: object(obj)} }
+
+type AudioEffectPitchShift struct {
+	_AudioEffectPitchShift struct{}
+	object
+}
+
+func NewAudioEffectPitchShift(obj Object) AudioEffectPitchShift {
+	return AudioEffectPitchShift{object: object(obj)}
+}
 func GetAudioEffectPitchShift(obj AudioEffectPitchShift) [1]Object { return obj.AsObject() }
-type AudioEffectRecord struct{ _AudioEffectRecord struct{}; object }
-func NewAudioEffectRecord(obj Object) AudioEffectRecord { return AudioEffectRecord{object: object(obj)} }
+
+type AudioEffectRecord struct {
+	_AudioEffectRecord struct{}
+	object
+}
+
+func NewAudioEffectRecord(obj Object) AudioEffectRecord {
+	return AudioEffectRecord{object: object(obj)}
+}
 func GetAudioEffectRecord(obj AudioEffectRecord) [1]Object { return obj.AsObject() }
-type AudioEffectReverb struct{ _AudioEffectReverb struct{}; object }
-func NewAudioEffectReverb(obj Object) AudioEffectReverb { return AudioEffectReverb{object: object(obj)} }
+
+type AudioEffectReverb struct {
+	_AudioEffectReverb struct{}
+	object
+}
+
+func NewAudioEffectReverb(obj Object) AudioEffectReverb {
+	return AudioEffectReverb{object: object(obj)}
+}
 func GetAudioEffectReverb(obj AudioEffectReverb) [1]Object { return obj.AsObject() }
-type AudioEffectSpectrumAnalyzer struct{ _AudioEffectSpectrumAnalyzer struct{}; object }
-func NewAudioEffectSpectrumAnalyzer(obj Object) AudioEffectSpectrumAnalyzer { return AudioEffectSpectrumAnalyzer{object: object(obj)} }
+
+type AudioEffectSpectrumAnalyzer struct {
+	_AudioEffectSpectrumAnalyzer struct{}
+	object
+}
+
+func NewAudioEffectSpectrumAnalyzer(obj Object) AudioEffectSpectrumAnalyzer {
+	return AudioEffectSpectrumAnalyzer{object: object(obj)}
+}
 func GetAudioEffectSpectrumAnalyzer(obj AudioEffectSpectrumAnalyzer) [1]Object { return obj.AsObject() }
-type AudioEffectSpectrumAnalyzerInstance struct{ _AudioEffectSpectrumAnalyzerInstance struct{}; object }
-func NewAudioEffectSpectrumAnalyzerInstance(obj Object) AudioEffectSpectrumAnalyzerInstance { return AudioEffectSpectrumAnalyzerInstance{object: object(obj)} }
-func GetAudioEffectSpectrumAnalyzerInstance(obj AudioEffectSpectrumAnalyzerInstance) [1]Object { return obj.AsObject() }
-type AudioEffectStereoEnhance struct{ _AudioEffectStereoEnhance struct{}; object }
-func NewAudioEffectStereoEnhance(obj Object) AudioEffectStereoEnhance { return AudioEffectStereoEnhance{object: object(obj)} }
+
+type AudioEffectSpectrumAnalyzerInstance struct {
+	_AudioEffectSpectrumAnalyzerInstance struct{}
+	object
+}
+
+func NewAudioEffectSpectrumAnalyzerInstance(obj Object) AudioEffectSpectrumAnalyzerInstance {
+	return AudioEffectSpectrumAnalyzerInstance{object: object(obj)}
+}
+func GetAudioEffectSpectrumAnalyzerInstance(obj AudioEffectSpectrumAnalyzerInstance) [1]Object {
+	return obj.AsObject()
+}
+
+type AudioEffectStereoEnhance struct {
+	_AudioEffectStereoEnhance struct{}
+	object
+}
+
+func NewAudioEffectStereoEnhance(obj Object) AudioEffectStereoEnhance {
+	return AudioEffectStereoEnhance{object: object(obj)}
+}
 func GetAudioEffectStereoEnhance(obj AudioEffectStereoEnhance) [1]Object { return obj.AsObject() }
-type AudioListener2D struct{ _AudioListener2D struct{}; object }
-func NewAudioListener2D(obj Object) AudioListener2D { return AudioListener2D{object: object(obj)} }
+
+type AudioListener2D struct {
+	_AudioListener2D struct{}
+	object
+}
+
+func NewAudioListener2D(obj Object) AudioListener2D    { return AudioListener2D{object: object(obj)} }
 func GetAudioListener2D(obj AudioListener2D) [1]Object { return obj.AsObject() }
-type AudioListener3D struct{ _AudioListener3D struct{}; object }
-func NewAudioListener3D(obj Object) AudioListener3D { return AudioListener3D{object: object(obj)} }
+
+type AudioListener3D struct {
+	_AudioListener3D struct{}
+	object
+}
+
+func NewAudioListener3D(obj Object) AudioListener3D    { return AudioListener3D{object: object(obj)} }
 func GetAudioListener3D(obj AudioListener3D) [1]Object { return obj.AsObject() }
-type AudioSample struct{ _AudioSample struct{}; object }
-func NewAudioSample(obj Object) AudioSample { return AudioSample{object: object(obj)} }
+
+type AudioSample struct {
+	_AudioSample struct{}
+	object
+}
+
+func NewAudioSample(obj Object) AudioSample    { return AudioSample{object: object(obj)} }
 func GetAudioSample(obj AudioSample) [1]Object { return obj.AsObject() }
-type AudioSamplePlayback struct{ _AudioSamplePlayback struct{}; object }
-func NewAudioSamplePlayback(obj Object) AudioSamplePlayback { return AudioSamplePlayback{object: object(obj)} }
+
+type AudioSamplePlayback struct {
+	_AudioSamplePlayback struct{}
+	object
+}
+
+func NewAudioSamplePlayback(obj Object) AudioSamplePlayback {
+	return AudioSamplePlayback{object: object(obj)}
+}
 func GetAudioSamplePlayback(obj AudioSamplePlayback) [1]Object { return obj.AsObject() }
-type AudioServer struct{ _AudioServer struct{}; object }
-func NewAudioServer(obj Object) AudioServer { return AudioServer{object: object(obj)} }
+
+type AudioServer struct {
+	_AudioServer struct{}
+	object
+}
+
+func NewAudioServer(obj Object) AudioServer    { return AudioServer{object: object(obj)} }
 func GetAudioServer(obj AudioServer) [1]Object { return obj.AsObject() }
-type AudioStream struct{ _AudioStream struct{}; object }
-func NewAudioStream(obj Object) AudioStream { return AudioStream{object: object(obj)} }
+
+type AudioStream struct {
+	_AudioStream struct{}
+	object
+}
+
+func NewAudioStream(obj Object) AudioStream    { return AudioStream{object: object(obj)} }
 func GetAudioStream(obj AudioStream) [1]Object { return obj.AsObject() }
-type AudioStreamGenerator struct{ _AudioStreamGenerator struct{}; object }
-func NewAudioStreamGenerator(obj Object) AudioStreamGenerator { return AudioStreamGenerator{object: object(obj)} }
+
+type AudioStreamGenerator struct {
+	_AudioStreamGenerator struct{}
+	object
+}
+
+func NewAudioStreamGenerator(obj Object) AudioStreamGenerator {
+	return AudioStreamGenerator{object: object(obj)}
+}
 func GetAudioStreamGenerator(obj AudioStreamGenerator) [1]Object { return obj.AsObject() }
-type AudioStreamGeneratorPlayback struct{ _AudioStreamGeneratorPlayback struct{}; object }
-func NewAudioStreamGeneratorPlayback(obj Object) AudioStreamGeneratorPlayback { return AudioStreamGeneratorPlayback{object: object(obj)} }
-func GetAudioStreamGeneratorPlayback(obj AudioStreamGeneratorPlayback) [1]Object { return obj.AsObject() }
-type AudioStreamInteractive struct{ _AudioStreamInteractive struct{}; object }
-func NewAudioStreamInteractive(obj Object) AudioStreamInteractive { return AudioStreamInteractive{object: object(obj)} }
+
+type AudioStreamGeneratorPlayback struct {
+	_AudioStreamGeneratorPlayback struct{}
+	object
+}
+
+func NewAudioStreamGeneratorPlayback(obj Object) AudioStreamGeneratorPlayback {
+	return AudioStreamGeneratorPlayback{object: object(obj)}
+}
+func GetAudioStreamGeneratorPlayback(obj AudioStreamGeneratorPlayback) [1]Object {
+	return obj.AsObject()
+}
+
+type AudioStreamInteractive struct {
+	_AudioStreamInteractive struct{}
+	object
+}
+
+func NewAudioStreamInteractive(obj Object) AudioStreamInteractive {
+	return AudioStreamInteractive{object: object(obj)}
+}
 func GetAudioStreamInteractive(obj AudioStreamInteractive) [1]Object { return obj.AsObject() }
-type AudioStreamMP3 struct{ _AudioStreamMP3 struct{}; object }
-func NewAudioStreamMP3(obj Object) AudioStreamMP3 { return AudioStreamMP3{object: object(obj)} }
+
+type AudioStreamMP3 struct {
+	_AudioStreamMP3 struct{}
+	object
+}
+
+func NewAudioStreamMP3(obj Object) AudioStreamMP3    { return AudioStreamMP3{object: object(obj)} }
 func GetAudioStreamMP3(obj AudioStreamMP3) [1]Object { return obj.AsObject() }
-type AudioStreamMicrophone struct{ _AudioStreamMicrophone struct{}; object }
-func NewAudioStreamMicrophone(obj Object) AudioStreamMicrophone { return AudioStreamMicrophone{object: object(obj)} }
+
+type AudioStreamMicrophone struct {
+	_AudioStreamMicrophone struct{}
+	object
+}
+
+func NewAudioStreamMicrophone(obj Object) AudioStreamMicrophone {
+	return AudioStreamMicrophone{object: object(obj)}
+}
 func GetAudioStreamMicrophone(obj AudioStreamMicrophone) [1]Object { return obj.AsObject() }
-type AudioStreamOggVorbis struct{ _AudioStreamOggVorbis struct{}; object }
-func NewAudioStreamOggVorbis(obj Object) AudioStreamOggVorbis { return AudioStreamOggVorbis{object: object(obj)} }
+
+type AudioStreamOggVorbis struct {
+	_AudioStreamOggVorbis struct{}
+	object
+}
+
+func NewAudioStreamOggVorbis(obj Object) AudioStreamOggVorbis {
+	return AudioStreamOggVorbis{object: object(obj)}
+}
 func GetAudioStreamOggVorbis(obj AudioStreamOggVorbis) [1]Object { return obj.AsObject() }
-type AudioStreamPlayback struct{ _AudioStreamPlayback struct{}; object }
-func NewAudioStreamPlayback(obj Object) AudioStreamPlayback { return AudioStreamPlayback{object: object(obj)} }
+
+type AudioStreamPlayback struct {
+	_AudioStreamPlayback struct{}
+	object
+}
+
+func NewAudioStreamPlayback(obj Object) AudioStreamPlayback {
+	return AudioStreamPlayback{object: object(obj)}
+}
 func GetAudioStreamPlayback(obj AudioStreamPlayback) [1]Object { return obj.AsObject() }
-type AudioStreamPlaybackInteractive struct{ _AudioStreamPlaybackInteractive struct{}; object }
-func NewAudioStreamPlaybackInteractive(obj Object) AudioStreamPlaybackInteractive { return AudioStreamPlaybackInteractive{object: object(obj)} }
-func GetAudioStreamPlaybackInteractive(obj AudioStreamPlaybackInteractive) [1]Object { return obj.AsObject() }
-type AudioStreamPlaybackOggVorbis struct{ _AudioStreamPlaybackOggVorbis struct{}; object }
-func NewAudioStreamPlaybackOggVorbis(obj Object) AudioStreamPlaybackOggVorbis { return AudioStreamPlaybackOggVorbis{object: object(obj)} }
-func GetAudioStreamPlaybackOggVorbis(obj AudioStreamPlaybackOggVorbis) [1]Object { return obj.AsObject() }
-type AudioStreamPlaybackPlaylist struct{ _AudioStreamPlaybackPlaylist struct{}; object }
-func NewAudioStreamPlaybackPlaylist(obj Object) AudioStreamPlaybackPlaylist { return AudioStreamPlaybackPlaylist{object: object(obj)} }
+
+type AudioStreamPlaybackInteractive struct {
+	_AudioStreamPlaybackInteractive struct{}
+	object
+}
+
+func NewAudioStreamPlaybackInteractive(obj Object) AudioStreamPlaybackInteractive {
+	return AudioStreamPlaybackInteractive{object: object(obj)}
+}
+func GetAudioStreamPlaybackInteractive(obj AudioStreamPlaybackInteractive) [1]Object {
+	return obj.AsObject()
+}
+
+type AudioStreamPlaybackOggVorbis struct {
+	_AudioStreamPlaybackOggVorbis struct{}
+	object
+}
+
+func NewAudioStreamPlaybackOggVorbis(obj Object) AudioStreamPlaybackOggVorbis {
+	return AudioStreamPlaybackOggVorbis{object: object(obj)}
+}
+func GetAudioStreamPlaybackOggVorbis(obj AudioStreamPlaybackOggVorbis) [1]Object {
+	return obj.AsObject()
+}
+
+type AudioStreamPlaybackPlaylist struct {
+	_AudioStreamPlaybackPlaylist struct{}
+	object
+}
+
+func NewAudioStreamPlaybackPlaylist(obj Object) AudioStreamPlaybackPlaylist {
+	return AudioStreamPlaybackPlaylist{object: object(obj)}
+}
 func GetAudioStreamPlaybackPlaylist(obj AudioStreamPlaybackPlaylist) [1]Object { return obj.AsObject() }
-type AudioStreamPlaybackPolyphonic struct{ _AudioStreamPlaybackPolyphonic struct{}; object }
-func NewAudioStreamPlaybackPolyphonic(obj Object) AudioStreamPlaybackPolyphonic { return AudioStreamPlaybackPolyphonic{object: object(obj)} }
-func GetAudioStreamPlaybackPolyphonic(obj AudioStreamPlaybackPolyphonic) [1]Object { return obj.AsObject() }
-type AudioStreamPlaybackResampled struct{ _AudioStreamPlaybackResampled struct{}; object }
-func NewAudioStreamPlaybackResampled(obj Object) AudioStreamPlaybackResampled { return AudioStreamPlaybackResampled{object: object(obj)} }
-func GetAudioStreamPlaybackResampled(obj AudioStreamPlaybackResampled) [1]Object { return obj.AsObject() }
-type AudioStreamPlaybackSynchronized struct{ _AudioStreamPlaybackSynchronized struct{}; object }
-func NewAudioStreamPlaybackSynchronized(obj Object) AudioStreamPlaybackSynchronized { return AudioStreamPlaybackSynchronized{object: object(obj)} }
-func GetAudioStreamPlaybackSynchronized(obj AudioStreamPlaybackSynchronized) [1]Object { return obj.AsObject() }
-type AudioStreamPlayer struct{ _AudioStreamPlayer struct{}; object }
-func NewAudioStreamPlayer(obj Object) AudioStreamPlayer { return AudioStreamPlayer{object: object(obj)} }
+
+type AudioStreamPlaybackPolyphonic struct {
+	_AudioStreamPlaybackPolyphonic struct{}
+	object
+}
+
+func NewAudioStreamPlaybackPolyphonic(obj Object) AudioStreamPlaybackPolyphonic {
+	return AudioStreamPlaybackPolyphonic{object: object(obj)}
+}
+func GetAudioStreamPlaybackPolyphonic(obj AudioStreamPlaybackPolyphonic) [1]Object {
+	return obj.AsObject()
+}
+
+type AudioStreamPlaybackResampled struct {
+	_AudioStreamPlaybackResampled struct{}
+	object
+}
+
+func NewAudioStreamPlaybackResampled(obj Object) AudioStreamPlaybackResampled {
+	return AudioStreamPlaybackResampled{object: object(obj)}
+}
+func GetAudioStreamPlaybackResampled(obj AudioStreamPlaybackResampled) [1]Object {
+	return obj.AsObject()
+}
+
+type AudioStreamPlaybackSynchronized struct {
+	_AudioStreamPlaybackSynchronized struct{}
+	object
+}
+
+func NewAudioStreamPlaybackSynchronized(obj Object) AudioStreamPlaybackSynchronized {
+	return AudioStreamPlaybackSynchronized{object: object(obj)}
+}
+func GetAudioStreamPlaybackSynchronized(obj AudioStreamPlaybackSynchronized) [1]Object {
+	return obj.AsObject()
+}
+
+type AudioStreamPlayer struct {
+	_AudioStreamPlayer struct{}
+	object
+}
+
+func NewAudioStreamPlayer(obj Object) AudioStreamPlayer {
+	return AudioStreamPlayer{object: object(obj)}
+}
 func GetAudioStreamPlayer(obj AudioStreamPlayer) [1]Object { return obj.AsObject() }
-type AudioStreamPlayer2D struct{ _AudioStreamPlayer2D struct{}; object }
-func NewAudioStreamPlayer2D(obj Object) AudioStreamPlayer2D { return AudioStreamPlayer2D{object: object(obj)} }
+
+type AudioStreamPlayer2D struct {
+	_AudioStreamPlayer2D struct{}
+	object
+}
+
+func NewAudioStreamPlayer2D(obj Object) AudioStreamPlayer2D {
+	return AudioStreamPlayer2D{object: object(obj)}
+}
 func GetAudioStreamPlayer2D(obj AudioStreamPlayer2D) [1]Object { return obj.AsObject() }
-type AudioStreamPlayer3D struct{ _AudioStreamPlayer3D struct{}; object }
-func NewAudioStreamPlayer3D(obj Object) AudioStreamPlayer3D { return AudioStreamPlayer3D{object: object(obj)} }
+
+type AudioStreamPlayer3D struct {
+	_AudioStreamPlayer3D struct{}
+	object
+}
+
+func NewAudioStreamPlayer3D(obj Object) AudioStreamPlayer3D {
+	return AudioStreamPlayer3D{object: object(obj)}
+}
 func GetAudioStreamPlayer3D(obj AudioStreamPlayer3D) [1]Object { return obj.AsObject() }
-type AudioStreamPlaylist struct{ _AudioStreamPlaylist struct{}; object }
-func NewAudioStreamPlaylist(obj Object) AudioStreamPlaylist { return AudioStreamPlaylist{object: object(obj)} }
+
+type AudioStreamPlaylist struct {
+	_AudioStreamPlaylist struct{}
+	object
+}
+
+func NewAudioStreamPlaylist(obj Object) AudioStreamPlaylist {
+	return AudioStreamPlaylist{object: object(obj)}
+}
 func GetAudioStreamPlaylist(obj AudioStreamPlaylist) [1]Object { return obj.AsObject() }
-type AudioStreamPolyphonic struct{ _AudioStreamPolyphonic struct{}; object }
-func NewAudioStreamPolyphonic(obj Object) AudioStreamPolyphonic { return AudioStreamPolyphonic{object: object(obj)} }
+
+type AudioStreamPolyphonic struct {
+	_AudioStreamPolyphonic struct{}
+	object
+}
+
+func NewAudioStreamPolyphonic(obj Object) AudioStreamPolyphonic {
+	return AudioStreamPolyphonic{object: object(obj)}
+}
 func GetAudioStreamPolyphonic(obj AudioStreamPolyphonic) [1]Object { return obj.AsObject() }
-type AudioStreamRandomizer struct{ _AudioStreamRandomizer struct{}; object }
-func NewAudioStreamRandomizer(obj Object) AudioStreamRandomizer { return AudioStreamRandomizer{object: object(obj)} }
+
+type AudioStreamRandomizer struct {
+	_AudioStreamRandomizer struct{}
+	object
+}
+
+func NewAudioStreamRandomizer(obj Object) AudioStreamRandomizer {
+	return AudioStreamRandomizer{object: object(obj)}
+}
 func GetAudioStreamRandomizer(obj AudioStreamRandomizer) [1]Object { return obj.AsObject() }
-type AudioStreamSynchronized struct{ _AudioStreamSynchronized struct{}; object }
-func NewAudioStreamSynchronized(obj Object) AudioStreamSynchronized { return AudioStreamSynchronized{object: object(obj)} }
+
+type AudioStreamSynchronized struct {
+	_AudioStreamSynchronized struct{}
+	object
+}
+
+func NewAudioStreamSynchronized(obj Object) AudioStreamSynchronized {
+	return AudioStreamSynchronized{object: object(obj)}
+}
 func GetAudioStreamSynchronized(obj AudioStreamSynchronized) [1]Object { return obj.AsObject() }
-type AudioStreamWAV struct{ _AudioStreamWAV struct{}; object }
-func NewAudioStreamWAV(obj Object) AudioStreamWAV { return AudioStreamWAV{object: object(obj)} }
+
+type AudioStreamWAV struct {
+	_AudioStreamWAV struct{}
+	object
+}
+
+func NewAudioStreamWAV(obj Object) AudioStreamWAV    { return AudioStreamWAV{object: object(obj)} }
 func GetAudioStreamWAV(obj AudioStreamWAV) [1]Object { return obj.AsObject() }
-type AwaitTweener struct{ _AwaitTweener struct{}; object }
-func NewAwaitTweener(obj Object) AwaitTweener { return AwaitTweener{object: object(obj)} }
+
+type AwaitTweener struct {
+	_AwaitTweener struct{}
+	object
+}
+
+func NewAwaitTweener(obj Object) AwaitTweener    { return AwaitTweener{object: object(obj)} }
 func GetAwaitTweener(obj AwaitTweener) [1]Object { return obj.AsObject() }
-type BackBufferCopy struct{ _BackBufferCopy struct{}; object }
-func NewBackBufferCopy(obj Object) BackBufferCopy { return BackBufferCopy{object: object(obj)} }
+
+type BackBufferCopy struct {
+	_BackBufferCopy struct{}
+	object
+}
+
+func NewBackBufferCopy(obj Object) BackBufferCopy    { return BackBufferCopy{object: object(obj)} }
 func GetBackBufferCopy(obj BackBufferCopy) [1]Object { return obj.AsObject() }
-type BaseButton struct{ _BaseButton struct{}; object }
-func NewBaseButton(obj Object) BaseButton { return BaseButton{object: object(obj)} }
+
+type BaseButton struct {
+	_BaseButton struct{}
+	object
+}
+
+func NewBaseButton(obj Object) BaseButton    { return BaseButton{object: object(obj)} }
 func GetBaseButton(obj BaseButton) [1]Object { return obj.AsObject() }
-type BaseMaterial3D struct{ _BaseMaterial3D struct{}; object }
-func NewBaseMaterial3D(obj Object) BaseMaterial3D { return BaseMaterial3D{object: object(obj)} }
+
+type BaseMaterial3D struct {
+	_BaseMaterial3D struct{}
+	object
+}
+
+func NewBaseMaterial3D(obj Object) BaseMaterial3D    { return BaseMaterial3D{object: object(obj)} }
 func GetBaseMaterial3D(obj BaseMaterial3D) [1]Object { return obj.AsObject() }
-type BitMap struct{ _BitMap struct{}; object }
-func NewBitMap(obj Object) BitMap { return BitMap{object: object(obj)} }
+
+type BitMap struct {
+	_BitMap struct{}
+	object
+}
+
+func NewBitMap(obj Object) BitMap    { return BitMap{object: object(obj)} }
 func GetBitMap(obj BitMap) [1]Object { return obj.AsObject() }
-type BlitMaterial struct{ _BlitMaterial struct{}; object }
-func NewBlitMaterial(obj Object) BlitMaterial { return BlitMaterial{object: object(obj)} }
+
+type BlitMaterial struct {
+	_BlitMaterial struct{}
+	object
+}
+
+func NewBlitMaterial(obj Object) BlitMaterial    { return BlitMaterial{object: object(obj)} }
 func GetBlitMaterial(obj BlitMaterial) [1]Object { return obj.AsObject() }
-type Bone2D struct{ _Bone2D struct{}; object }
-func NewBone2D(obj Object) Bone2D { return Bone2D{object: object(obj)} }
+
+type Bone2D struct {
+	_Bone2D struct{}
+	object
+}
+
+func NewBone2D(obj Object) Bone2D    { return Bone2D{object: object(obj)} }
 func GetBone2D(obj Bone2D) [1]Object { return obj.AsObject() }
-type BoneAttachment3D struct{ _BoneAttachment3D struct{}; object }
-func NewBoneAttachment3D(obj Object) BoneAttachment3D { return BoneAttachment3D{object: object(obj)} }
+
+type BoneAttachment3D struct {
+	_BoneAttachment3D struct{}
+	object
+}
+
+func NewBoneAttachment3D(obj Object) BoneAttachment3D    { return BoneAttachment3D{object: object(obj)} }
 func GetBoneAttachment3D(obj BoneAttachment3D) [1]Object { return obj.AsObject() }
-type BoneConstraint3D struct{ _BoneConstraint3D struct{}; object }
-func NewBoneConstraint3D(obj Object) BoneConstraint3D { return BoneConstraint3D{object: object(obj)} }
+
+type BoneConstraint3D struct {
+	_BoneConstraint3D struct{}
+	object
+}
+
+func NewBoneConstraint3D(obj Object) BoneConstraint3D    { return BoneConstraint3D{object: object(obj)} }
 func GetBoneConstraint3D(obj BoneConstraint3D) [1]Object { return obj.AsObject() }
-type BoneMap struct{ _BoneMap struct{}; object }
-func NewBoneMap(obj Object) BoneMap { return BoneMap{object: object(obj)} }
+
+type BoneMap struct {
+	_BoneMap struct{}
+	object
+}
+
+func NewBoneMap(obj Object) BoneMap    { return BoneMap{object: object(obj)} }
 func GetBoneMap(obj BoneMap) [1]Object { return obj.AsObject() }
-type BoneTwistDisperser3D struct{ _BoneTwistDisperser3D struct{}; object }
-func NewBoneTwistDisperser3D(obj Object) BoneTwistDisperser3D { return BoneTwistDisperser3D{object: object(obj)} }
+
+type BoneSpaceAdjuster3D struct {
+	_BoneSpaceAdjuster3D struct{}
+	object
+}
+
+func NewBoneSpaceAdjuster3D(obj Object) BoneSpaceAdjuster3D {
+	return BoneSpaceAdjuster3D{object: object(obj)}
+}
+func GetBoneSpaceAdjuster3D(obj BoneSpaceAdjuster3D) [1]Object { return obj.AsObject() }
+
+type BoneTwistDisperser3D struct {
+	_BoneTwistDisperser3D struct{}
+	object
+}
+
+func NewBoneTwistDisperser3D(obj Object) BoneTwistDisperser3D {
+	return BoneTwistDisperser3D{object: object(obj)}
+}
 func GetBoneTwistDisperser3D(obj BoneTwistDisperser3D) [1]Object { return obj.AsObject() }
-type BoxContainer struct{ _BoxContainer struct{}; object }
-func NewBoxContainer(obj Object) BoxContainer { return BoxContainer{object: object(obj)} }
+
+type BoxContainer struct {
+	_BoxContainer struct{}
+	object
+}
+
+func NewBoxContainer(obj Object) BoxContainer    { return BoxContainer{object: object(obj)} }
 func GetBoxContainer(obj BoxContainer) [1]Object { return obj.AsObject() }
-type BoxMesh struct{ _BoxMesh struct{}; object }
-func NewBoxMesh(obj Object) BoxMesh { return BoxMesh{object: object(obj)} }
+
+type BoxMesh struct {
+	_BoxMesh struct{}
+	object
+}
+
+func NewBoxMesh(obj Object) BoxMesh    { return BoxMesh{object: object(obj)} }
 func GetBoxMesh(obj BoxMesh) [1]Object { return obj.AsObject() }
-type BoxOccluder3D struct{ _BoxOccluder3D struct{}; object }
-func NewBoxOccluder3D(obj Object) BoxOccluder3D { return BoxOccluder3D{object: object(obj)} }
+
+type BoxOccluder3D struct {
+	_BoxOccluder3D struct{}
+	object
+}
+
+func NewBoxOccluder3D(obj Object) BoxOccluder3D    { return BoxOccluder3D{object: object(obj)} }
 func GetBoxOccluder3D(obj BoxOccluder3D) [1]Object { return obj.AsObject() }
-type BoxShape3D struct{ _BoxShape3D struct{}; object }
-func NewBoxShape3D(obj Object) BoxShape3D { return BoxShape3D{object: object(obj)} }
+
+type BoxShape3D struct {
+	_BoxShape3D struct{}
+	object
+}
+
+func NewBoxShape3D(obj Object) BoxShape3D    { return BoxShape3D{object: object(obj)} }
 func GetBoxShape3D(obj BoxShape3D) [1]Object { return obj.AsObject() }
-type Button struct{ _Button struct{}; object }
-func NewButton(obj Object) Button { return Button{object: object(obj)} }
+
+type Button struct {
+	_Button struct{}
+	object
+}
+
+func NewButton(obj Object) Button    { return Button{object: object(obj)} }
 func GetButton(obj Button) [1]Object { return obj.AsObject() }
-type ButtonGroup struct{ _ButtonGroup struct{}; object }
-func NewButtonGroup(obj Object) ButtonGroup { return ButtonGroup{object: object(obj)} }
+
+type ButtonGroup struct {
+	_ButtonGroup struct{}
+	object
+}
+
+func NewButtonGroup(obj Object) ButtonGroup    { return ButtonGroup{object: object(obj)} }
 func GetButtonGroup(obj ButtonGroup) [1]Object { return obj.AsObject() }
-type CCDIK3D struct{ _CCDIK3D struct{}; object }
-func NewCCDIK3D(obj Object) CCDIK3D { return CCDIK3D{object: object(obj)} }
+
+type CCDIK3D struct {
+	_CCDIK3D struct{}
+	object
+}
+
+func NewCCDIK3D(obj Object) CCDIK3D    { return CCDIK3D{object: object(obj)} }
 func GetCCDIK3D(obj CCDIK3D) [1]Object { return obj.AsObject() }
-type CPUParticles2D struct{ _CPUParticles2D struct{}; object }
-func NewCPUParticles2D(obj Object) CPUParticles2D { return CPUParticles2D{object: object(obj)} }
+
+type CPUParticles2D struct {
+	_CPUParticles2D struct{}
+	object
+}
+
+func NewCPUParticles2D(obj Object) CPUParticles2D    { return CPUParticles2D{object: object(obj)} }
 func GetCPUParticles2D(obj CPUParticles2D) [1]Object { return obj.AsObject() }
-type CPUParticles3D struct{ _CPUParticles3D struct{}; object }
-func NewCPUParticles3D(obj Object) CPUParticles3D { return CPUParticles3D{object: object(obj)} }
+
+type CPUParticles3D struct {
+	_CPUParticles3D struct{}
+	object
+}
+
+func NewCPUParticles3D(obj Object) CPUParticles3D    { return CPUParticles3D{object: object(obj)} }
 func GetCPUParticles3D(obj CPUParticles3D) [1]Object { return obj.AsObject() }
-type CSGBox3D struct{ _CSGBox3D struct{}; object }
-func NewCSGBox3D(obj Object) CSGBox3D { return CSGBox3D{object: object(obj)} }
+
+type CSGBox3D struct {
+	_CSGBox3D struct{}
+	object
+}
+
+func NewCSGBox3D(obj Object) CSGBox3D    { return CSGBox3D{object: object(obj)} }
 func GetCSGBox3D(obj CSGBox3D) [1]Object { return obj.AsObject() }
-type CSGCombiner3D struct{ _CSGCombiner3D struct{}; object }
-func NewCSGCombiner3D(obj Object) CSGCombiner3D { return CSGCombiner3D{object: object(obj)} }
+
+type CSGCombiner3D struct {
+	_CSGCombiner3D struct{}
+	object
+}
+
+func NewCSGCombiner3D(obj Object) CSGCombiner3D    { return CSGCombiner3D{object: object(obj)} }
 func GetCSGCombiner3D(obj CSGCombiner3D) [1]Object { return obj.AsObject() }
-type CSGCylinder3D struct{ _CSGCylinder3D struct{}; object }
-func NewCSGCylinder3D(obj Object) CSGCylinder3D { return CSGCylinder3D{object: object(obj)} }
+
+type CSGCylinder3D struct {
+	_CSGCylinder3D struct{}
+	object
+}
+
+func NewCSGCylinder3D(obj Object) CSGCylinder3D    { return CSGCylinder3D{object: object(obj)} }
 func GetCSGCylinder3D(obj CSGCylinder3D) [1]Object { return obj.AsObject() }
-type CSGMesh3D struct{ _CSGMesh3D struct{}; object }
-func NewCSGMesh3D(obj Object) CSGMesh3D { return CSGMesh3D{object: object(obj)} }
+
+type CSGMesh3D struct {
+	_CSGMesh3D struct{}
+	object
+}
+
+func NewCSGMesh3D(obj Object) CSGMesh3D    { return CSGMesh3D{object: object(obj)} }
 func GetCSGMesh3D(obj CSGMesh3D) [1]Object { return obj.AsObject() }
-type CSGPolygon3D struct{ _CSGPolygon3D struct{}; object }
-func NewCSGPolygon3D(obj Object) CSGPolygon3D { return CSGPolygon3D{object: object(obj)} }
+
+type CSGPolygon3D struct {
+	_CSGPolygon3D struct{}
+	object
+}
+
+func NewCSGPolygon3D(obj Object) CSGPolygon3D    { return CSGPolygon3D{object: object(obj)} }
 func GetCSGPolygon3D(obj CSGPolygon3D) [1]Object { return obj.AsObject() }
-type CSGPrimitive3D struct{ _CSGPrimitive3D struct{}; object }
-func NewCSGPrimitive3D(obj Object) CSGPrimitive3D { return CSGPrimitive3D{object: object(obj)} }
+
+type CSGPrimitive3D struct {
+	_CSGPrimitive3D struct{}
+	object
+}
+
+func NewCSGPrimitive3D(obj Object) CSGPrimitive3D    { return CSGPrimitive3D{object: object(obj)} }
 func GetCSGPrimitive3D(obj CSGPrimitive3D) [1]Object { return obj.AsObject() }
-type CSGShape3D struct{ _CSGShape3D struct{}; object }
-func NewCSGShape3D(obj Object) CSGShape3D { return CSGShape3D{object: object(obj)} }
+
+type CSGShape3D struct {
+	_CSGShape3D struct{}
+	object
+}
+
+func NewCSGShape3D(obj Object) CSGShape3D    { return CSGShape3D{object: object(obj)} }
 func GetCSGShape3D(obj CSGShape3D) [1]Object { return obj.AsObject() }
-type CSGSphere3D struct{ _CSGSphere3D struct{}; object }
-func NewCSGSphere3D(obj Object) CSGSphere3D { return CSGSphere3D{object: object(obj)} }
+
+type CSGSphere3D struct {
+	_CSGSphere3D struct{}
+	object
+}
+
+func NewCSGSphere3D(obj Object) CSGSphere3D    { return CSGSphere3D{object: object(obj)} }
 func GetCSGSphere3D(obj CSGSphere3D) [1]Object { return obj.AsObject() }
-type CSGTorus3D struct{ _CSGTorus3D struct{}; object }
-func NewCSGTorus3D(obj Object) CSGTorus3D { return CSGTorus3D{object: object(obj)} }
+
+type CSGTorus3D struct {
+	_CSGTorus3D struct{}
+	object
+}
+
+func NewCSGTorus3D(obj Object) CSGTorus3D    { return CSGTorus3D{object: object(obj)} }
 func GetCSGTorus3D(obj CSGTorus3D) [1]Object { return obj.AsObject() }
-type CallbackTweener struct{ _CallbackTweener struct{}; object }
-func NewCallbackTweener(obj Object) CallbackTweener { return CallbackTweener{object: object(obj)} }
+
+type CallbackTweener struct {
+	_CallbackTweener struct{}
+	object
+}
+
+func NewCallbackTweener(obj Object) CallbackTweener    { return CallbackTweener{object: object(obj)} }
 func GetCallbackTweener(obj CallbackTweener) [1]Object { return obj.AsObject() }
-type Camera2D struct{ _Camera2D struct{}; object }
-func NewCamera2D(obj Object) Camera2D { return Camera2D{object: object(obj)} }
+
+type Camera2D struct {
+	_Camera2D struct{}
+	object
+}
+
+func NewCamera2D(obj Object) Camera2D    { return Camera2D{object: object(obj)} }
 func GetCamera2D(obj Camera2D) [1]Object { return obj.AsObject() }
-type Camera3D struct{ _Camera3D struct{}; object }
-func NewCamera3D(obj Object) Camera3D { return Camera3D{object: object(obj)} }
+
+type Camera3D struct {
+	_Camera3D struct{}
+	object
+}
+
+func NewCamera3D(obj Object) Camera3D    { return Camera3D{object: object(obj)} }
 func GetCamera3D(obj Camera3D) [1]Object { return obj.AsObject() }
-type CameraAttributes struct{ _CameraAttributes struct{}; object }
-func NewCameraAttributes(obj Object) CameraAttributes { return CameraAttributes{object: object(obj)} }
+
+type CameraAttributes struct {
+	_CameraAttributes struct{}
+	object
+}
+
+func NewCameraAttributes(obj Object) CameraAttributes    { return CameraAttributes{object: object(obj)} }
 func GetCameraAttributes(obj CameraAttributes) [1]Object { return obj.AsObject() }
-type CameraAttributesPhysical struct{ _CameraAttributesPhysical struct{}; object }
-func NewCameraAttributesPhysical(obj Object) CameraAttributesPhysical { return CameraAttributesPhysical{object: object(obj)} }
+
+type CameraAttributesPhysical struct {
+	_CameraAttributesPhysical struct{}
+	object
+}
+
+func NewCameraAttributesPhysical(obj Object) CameraAttributesPhysical {
+	return CameraAttributesPhysical{object: object(obj)}
+}
 func GetCameraAttributesPhysical(obj CameraAttributesPhysical) [1]Object { return obj.AsObject() }
-type CameraAttributesPractical struct{ _CameraAttributesPractical struct{}; object }
-func NewCameraAttributesPractical(obj Object) CameraAttributesPractical { return CameraAttributesPractical{object: object(obj)} }
+
+type CameraAttributesPractical struct {
+	_CameraAttributesPractical struct{}
+	object
+}
+
+func NewCameraAttributesPractical(obj Object) CameraAttributesPractical {
+	return CameraAttributesPractical{object: object(obj)}
+}
 func GetCameraAttributesPractical(obj CameraAttributesPractical) [1]Object { return obj.AsObject() }
-type CameraFeed struct{ _CameraFeed struct{}; object }
-func NewCameraFeed(obj Object) CameraFeed { return CameraFeed{object: object(obj)} }
+
+type CameraFeed struct {
+	_CameraFeed struct{}
+	object
+}
+
+func NewCameraFeed(obj Object) CameraFeed    { return CameraFeed{object: object(obj)} }
 func GetCameraFeed(obj CameraFeed) [1]Object { return obj.AsObject() }
-type CameraServer struct{ _CameraServer struct{}; object }
-func NewCameraServer(obj Object) CameraServer { return CameraServer{object: object(obj)} }
+
+type CameraServer struct {
+	_CameraServer struct{}
+	object
+}
+
+func NewCameraServer(obj Object) CameraServer    { return CameraServer{object: object(obj)} }
 func GetCameraServer(obj CameraServer) [1]Object { return obj.AsObject() }
-type CameraTexture struct{ _CameraTexture struct{}; object }
-func NewCameraTexture(obj Object) CameraTexture { return CameraTexture{object: object(obj)} }
+
+type CameraTexture struct {
+	_CameraTexture struct{}
+	object
+}
+
+func NewCameraTexture(obj Object) CameraTexture    { return CameraTexture{object: object(obj)} }
 func GetCameraTexture(obj CameraTexture) [1]Object { return obj.AsObject() }
-type CanvasGroup struct{ _CanvasGroup struct{}; object }
-func NewCanvasGroup(obj Object) CanvasGroup { return CanvasGroup{object: object(obj)} }
+
+type CanvasGroup struct {
+	_CanvasGroup struct{}
+	object
+}
+
+func NewCanvasGroup(obj Object) CanvasGroup    { return CanvasGroup{object: object(obj)} }
 func GetCanvasGroup(obj CanvasGroup) [1]Object { return obj.AsObject() }
-type CanvasItem struct{ _CanvasItem struct{}; object }
-func NewCanvasItem(obj Object) CanvasItem { return CanvasItem{object: object(obj)} }
+
+type CanvasItem struct {
+	_CanvasItem struct{}
+	object
+}
+
+func NewCanvasItem(obj Object) CanvasItem    { return CanvasItem{object: object(obj)} }
 func GetCanvasItem(obj CanvasItem) [1]Object { return obj.AsObject() }
-type CanvasItemMaterial struct{ _CanvasItemMaterial struct{}; object }
-func NewCanvasItemMaterial(obj Object) CanvasItemMaterial { return CanvasItemMaterial{object: object(obj)} }
+
+type CanvasItemMaterial struct {
+	_CanvasItemMaterial struct{}
+	object
+}
+
+func NewCanvasItemMaterial(obj Object) CanvasItemMaterial {
+	return CanvasItemMaterial{object: object(obj)}
+}
 func GetCanvasItemMaterial(obj CanvasItemMaterial) [1]Object { return obj.AsObject() }
-type CanvasLayer struct{ _CanvasLayer struct{}; object }
-func NewCanvasLayer(obj Object) CanvasLayer { return CanvasLayer{object: object(obj)} }
+
+type CanvasLayer struct {
+	_CanvasLayer struct{}
+	object
+}
+
+func NewCanvasLayer(obj Object) CanvasLayer    { return CanvasLayer{object: object(obj)} }
 func GetCanvasLayer(obj CanvasLayer) [1]Object { return obj.AsObject() }
-type CanvasModulate struct{ _CanvasModulate struct{}; object }
-func NewCanvasModulate(obj Object) CanvasModulate { return CanvasModulate{object: object(obj)} }
+
+type CanvasModulate struct {
+	_CanvasModulate struct{}
+	object
+}
+
+func NewCanvasModulate(obj Object) CanvasModulate    { return CanvasModulate{object: object(obj)} }
 func GetCanvasModulate(obj CanvasModulate) [1]Object { return obj.AsObject() }
-type CanvasTexture struct{ _CanvasTexture struct{}; object }
-func NewCanvasTexture(obj Object) CanvasTexture { return CanvasTexture{object: object(obj)} }
+
+type CanvasTexture struct {
+	_CanvasTexture struct{}
+	object
+}
+
+func NewCanvasTexture(obj Object) CanvasTexture    { return CanvasTexture{object: object(obj)} }
 func GetCanvasTexture(obj CanvasTexture) [1]Object { return obj.AsObject() }
-type CapsuleMesh struct{ _CapsuleMesh struct{}; object }
-func NewCapsuleMesh(obj Object) CapsuleMesh { return CapsuleMesh{object: object(obj)} }
+
+type CapsuleMesh struct {
+	_CapsuleMesh struct{}
+	object
+}
+
+func NewCapsuleMesh(obj Object) CapsuleMesh    { return CapsuleMesh{object: object(obj)} }
 func GetCapsuleMesh(obj CapsuleMesh) [1]Object { return obj.AsObject() }
-type CapsuleShape2D struct{ _CapsuleShape2D struct{}; object }
-func NewCapsuleShape2D(obj Object) CapsuleShape2D { return CapsuleShape2D{object: object(obj)} }
+
+type CapsuleShape2D struct {
+	_CapsuleShape2D struct{}
+	object
+}
+
+func NewCapsuleShape2D(obj Object) CapsuleShape2D    { return CapsuleShape2D{object: object(obj)} }
 func GetCapsuleShape2D(obj CapsuleShape2D) [1]Object { return obj.AsObject() }
-type CapsuleShape3D struct{ _CapsuleShape3D struct{}; object }
-func NewCapsuleShape3D(obj Object) CapsuleShape3D { return CapsuleShape3D{object: object(obj)} }
+
+type CapsuleShape3D struct {
+	_CapsuleShape3D struct{}
+	object
+}
+
+func NewCapsuleShape3D(obj Object) CapsuleShape3D    { return CapsuleShape3D{object: object(obj)} }
 func GetCapsuleShape3D(obj CapsuleShape3D) [1]Object { return obj.AsObject() }
-type CenterContainer struct{ _CenterContainer struct{}; object }
-func NewCenterContainer(obj Object) CenterContainer { return CenterContainer{object: object(obj)} }
+
+type CenterContainer struct {
+	_CenterContainer struct{}
+	object
+}
+
+func NewCenterContainer(obj Object) CenterContainer    { return CenterContainer{object: object(obj)} }
 func GetCenterContainer(obj CenterContainer) [1]Object { return obj.AsObject() }
-type ChainIK3D struct{ _ChainIK3D struct{}; object }
-func NewChainIK3D(obj Object) ChainIK3D { return ChainIK3D{object: object(obj)} }
+
+type ChainIK3D struct {
+	_ChainIK3D struct{}
+	object
+}
+
+func NewChainIK3D(obj Object) ChainIK3D    { return ChainIK3D{object: object(obj)} }
 func GetChainIK3D(obj ChainIK3D) [1]Object { return obj.AsObject() }
-type CharFXTransform struct{ _CharFXTransform struct{}; object }
-func NewCharFXTransform(obj Object) CharFXTransform { return CharFXTransform{object: object(obj)} }
+
+type CharFXTransform struct {
+	_CharFXTransform struct{}
+	object
+}
+
+func NewCharFXTransform(obj Object) CharFXTransform    { return CharFXTransform{object: object(obj)} }
 func GetCharFXTransform(obj CharFXTransform) [1]Object { return obj.AsObject() }
-type CharacterBody2D struct{ _CharacterBody2D struct{}; object }
-func NewCharacterBody2D(obj Object) CharacterBody2D { return CharacterBody2D{object: object(obj)} }
+
+type CharacterBody2D struct {
+	_CharacterBody2D struct{}
+	object
+}
+
+func NewCharacterBody2D(obj Object) CharacterBody2D    { return CharacterBody2D{object: object(obj)} }
 func GetCharacterBody2D(obj CharacterBody2D) [1]Object { return obj.AsObject() }
-type CharacterBody3D struct{ _CharacterBody3D struct{}; object }
-func NewCharacterBody3D(obj Object) CharacterBody3D { return CharacterBody3D{object: object(obj)} }
+
+type CharacterBody3D struct {
+	_CharacterBody3D struct{}
+	object
+}
+
+func NewCharacterBody3D(obj Object) CharacterBody3D    { return CharacterBody3D{object: object(obj)} }
 func GetCharacterBody3D(obj CharacterBody3D) [1]Object { return obj.AsObject() }
-type CheckBox struct{ _CheckBox struct{}; object }
-func NewCheckBox(obj Object) CheckBox { return CheckBox{object: object(obj)} }
+
+type CheckBox struct {
+	_CheckBox struct{}
+	object
+}
+
+func NewCheckBox(obj Object) CheckBox    { return CheckBox{object: object(obj)} }
 func GetCheckBox(obj CheckBox) [1]Object { return obj.AsObject() }
-type CheckButton struct{ _CheckButton struct{}; object }
-func NewCheckButton(obj Object) CheckButton { return CheckButton{object: object(obj)} }
+
+type CheckButton struct {
+	_CheckButton struct{}
+	object
+}
+
+func NewCheckButton(obj Object) CheckButton    { return CheckButton{object: object(obj)} }
 func GetCheckButton(obj CheckButton) [1]Object { return obj.AsObject() }
-type CircleShape2D struct{ _CircleShape2D struct{}; object }
-func NewCircleShape2D(obj Object) CircleShape2D { return CircleShape2D{object: object(obj)} }
+
+type CircleShape2D struct {
+	_CircleShape2D struct{}
+	object
+}
+
+func NewCircleShape2D(obj Object) CircleShape2D    { return CircleShape2D{object: object(obj)} }
 func GetCircleShape2D(obj CircleShape2D) [1]Object { return obj.AsObject() }
-type ClassDB struct{ _ClassDB struct{}; object }
-func NewClassDB(obj Object) ClassDB { return ClassDB{object: object(obj)} }
+
+type ClassDB struct {
+	_ClassDB struct{}
+	object
+}
+
+func NewClassDB(obj Object) ClassDB    { return ClassDB{object: object(obj)} }
 func GetClassDB(obj ClassDB) [1]Object { return obj.AsObject() }
-type CodeEdit struct{ _CodeEdit struct{}; object }
-func NewCodeEdit(obj Object) CodeEdit { return CodeEdit{object: object(obj)} }
+
+type CodeEdit struct {
+	_CodeEdit struct{}
+	object
+}
+
+func NewCodeEdit(obj Object) CodeEdit    { return CodeEdit{object: object(obj)} }
 func GetCodeEdit(obj CodeEdit) [1]Object { return obj.AsObject() }
-type CodeHighlighter struct{ _CodeHighlighter struct{}; object }
-func NewCodeHighlighter(obj Object) CodeHighlighter { return CodeHighlighter{object: object(obj)} }
+
+type CodeHighlighter struct {
+	_CodeHighlighter struct{}
+	object
+}
+
+func NewCodeHighlighter(obj Object) CodeHighlighter    { return CodeHighlighter{object: object(obj)} }
 func GetCodeHighlighter(obj CodeHighlighter) [1]Object { return obj.AsObject() }
-type CollisionObject2D struct{ _CollisionObject2D struct{}; object }
-func NewCollisionObject2D(obj Object) CollisionObject2D { return CollisionObject2D{object: object(obj)} }
+
+type CollisionObject2D struct {
+	_CollisionObject2D struct{}
+	object
+}
+
+func NewCollisionObject2D(obj Object) CollisionObject2D {
+	return CollisionObject2D{object: object(obj)}
+}
 func GetCollisionObject2D(obj CollisionObject2D) [1]Object { return obj.AsObject() }
-type CollisionObject3D struct{ _CollisionObject3D struct{}; object }
-func NewCollisionObject3D(obj Object) CollisionObject3D { return CollisionObject3D{object: object(obj)} }
+
+type CollisionObject3D struct {
+	_CollisionObject3D struct{}
+	object
+}
+
+func NewCollisionObject3D(obj Object) CollisionObject3D {
+	return CollisionObject3D{object: object(obj)}
+}
 func GetCollisionObject3D(obj CollisionObject3D) [1]Object { return obj.AsObject() }
-type CollisionPolygon2D struct{ _CollisionPolygon2D struct{}; object }
-func NewCollisionPolygon2D(obj Object) CollisionPolygon2D { return CollisionPolygon2D{object: object(obj)} }
+
+type CollisionPolygon2D struct {
+	_CollisionPolygon2D struct{}
+	object
+}
+
+func NewCollisionPolygon2D(obj Object) CollisionPolygon2D {
+	return CollisionPolygon2D{object: object(obj)}
+}
 func GetCollisionPolygon2D(obj CollisionPolygon2D) [1]Object { return obj.AsObject() }
-type CollisionPolygon3D struct{ _CollisionPolygon3D struct{}; object }
-func NewCollisionPolygon3D(obj Object) CollisionPolygon3D { return CollisionPolygon3D{object: object(obj)} }
+
+type CollisionPolygon3D struct {
+	_CollisionPolygon3D struct{}
+	object
+}
+
+func NewCollisionPolygon3D(obj Object) CollisionPolygon3D {
+	return CollisionPolygon3D{object: object(obj)}
+}
 func GetCollisionPolygon3D(obj CollisionPolygon3D) [1]Object { return obj.AsObject() }
-type CollisionShape2D struct{ _CollisionShape2D struct{}; object }
-func NewCollisionShape2D(obj Object) CollisionShape2D { return CollisionShape2D{object: object(obj)} }
+
+type CollisionShape2D struct {
+	_CollisionShape2D struct{}
+	object
+}
+
+func NewCollisionShape2D(obj Object) CollisionShape2D    { return CollisionShape2D{object: object(obj)} }
 func GetCollisionShape2D(obj CollisionShape2D) [1]Object { return obj.AsObject() }
-type CollisionShape3D struct{ _CollisionShape3D struct{}; object }
-func NewCollisionShape3D(obj Object) CollisionShape3D { return CollisionShape3D{object: object(obj)} }
+
+type CollisionShape3D struct {
+	_CollisionShape3D struct{}
+	object
+}
+
+func NewCollisionShape3D(obj Object) CollisionShape3D    { return CollisionShape3D{object: object(obj)} }
 func GetCollisionShape3D(obj CollisionShape3D) [1]Object { return obj.AsObject() }
-type ColorPalette struct{ _ColorPalette struct{}; object }
-func NewColorPalette(obj Object) ColorPalette { return ColorPalette{object: object(obj)} }
+
+type ColorPalette struct {
+	_ColorPalette struct{}
+	object
+}
+
+func NewColorPalette(obj Object) ColorPalette    { return ColorPalette{object: object(obj)} }
 func GetColorPalette(obj ColorPalette) [1]Object { return obj.AsObject() }
-type ColorPicker struct{ _ColorPicker struct{}; object }
-func NewColorPicker(obj Object) ColorPicker { return ColorPicker{object: object(obj)} }
+
+type ColorPicker struct {
+	_ColorPicker struct{}
+	object
+}
+
+func NewColorPicker(obj Object) ColorPicker    { return ColorPicker{object: object(obj)} }
 func GetColorPicker(obj ColorPicker) [1]Object { return obj.AsObject() }
-type ColorPickerButton struct{ _ColorPickerButton struct{}; object }
-func NewColorPickerButton(obj Object) ColorPickerButton { return ColorPickerButton{object: object(obj)} }
+
+type ColorPickerButton struct {
+	_ColorPickerButton struct{}
+	object
+}
+
+func NewColorPickerButton(obj Object) ColorPickerButton {
+	return ColorPickerButton{object: object(obj)}
+}
 func GetColorPickerButton(obj ColorPickerButton) [1]Object { return obj.AsObject() }
-type ColorRect struct{ _ColorRect struct{}; object }
-func NewColorRect(obj Object) ColorRect { return ColorRect{object: object(obj)} }
+
+type ColorRect struct {
+	_ColorRect struct{}
+	object
+}
+
+func NewColorRect(obj Object) ColorRect    { return ColorRect{object: object(obj)} }
 func GetColorRect(obj ColorRect) [1]Object { return obj.AsObject() }
-type Compositor struct{ _Compositor struct{}; object }
-func NewCompositor(obj Object) Compositor { return Compositor{object: object(obj)} }
+
+type Compositor struct {
+	_Compositor struct{}
+	object
+}
+
+func NewCompositor(obj Object) Compositor    { return Compositor{object: object(obj)} }
 func GetCompositor(obj Compositor) [1]Object { return obj.AsObject() }
-type CompositorEffect struct{ _CompositorEffect struct{}; object }
-func NewCompositorEffect(obj Object) CompositorEffect { return CompositorEffect{object: object(obj)} }
+
+type CompositorEffect struct {
+	_CompositorEffect struct{}
+	object
+}
+
+func NewCompositorEffect(obj Object) CompositorEffect    { return CompositorEffect{object: object(obj)} }
 func GetCompositorEffect(obj CompositorEffect) [1]Object { return obj.AsObject() }
-type CompressedCubemap struct{ _CompressedCubemap struct{}; object }
-func NewCompressedCubemap(obj Object) CompressedCubemap { return CompressedCubemap{object: object(obj)} }
+
+type CompressedCubemap struct {
+	_CompressedCubemap struct{}
+	object
+}
+
+func NewCompressedCubemap(obj Object) CompressedCubemap {
+	return CompressedCubemap{object: object(obj)}
+}
 func GetCompressedCubemap(obj CompressedCubemap) [1]Object { return obj.AsObject() }
-type CompressedCubemapArray struct{ _CompressedCubemapArray struct{}; object }
-func NewCompressedCubemapArray(obj Object) CompressedCubemapArray { return CompressedCubemapArray{object: object(obj)} }
+
+type CompressedCubemapArray struct {
+	_CompressedCubemapArray struct{}
+	object
+}
+
+func NewCompressedCubemapArray(obj Object) CompressedCubemapArray {
+	return CompressedCubemapArray{object: object(obj)}
+}
 func GetCompressedCubemapArray(obj CompressedCubemapArray) [1]Object { return obj.AsObject() }
-type CompressedTexture2D struct{ _CompressedTexture2D struct{}; object }
-func NewCompressedTexture2D(obj Object) CompressedTexture2D { return CompressedTexture2D{object: object(obj)} }
+
+type CompressedTexture2D struct {
+	_CompressedTexture2D struct{}
+	object
+}
+
+func NewCompressedTexture2D(obj Object) CompressedTexture2D {
+	return CompressedTexture2D{object: object(obj)}
+}
 func GetCompressedTexture2D(obj CompressedTexture2D) [1]Object { return obj.AsObject() }
-type CompressedTexture2DArray struct{ _CompressedTexture2DArray struct{}; object }
-func NewCompressedTexture2DArray(obj Object) CompressedTexture2DArray { return CompressedTexture2DArray{object: object(obj)} }
+
+type CompressedTexture2DArray struct {
+	_CompressedTexture2DArray struct{}
+	object
+}
+
+func NewCompressedTexture2DArray(obj Object) CompressedTexture2DArray {
+	return CompressedTexture2DArray{object: object(obj)}
+}
 func GetCompressedTexture2DArray(obj CompressedTexture2DArray) [1]Object { return obj.AsObject() }
-type CompressedTexture3D struct{ _CompressedTexture3D struct{}; object }
-func NewCompressedTexture3D(obj Object) CompressedTexture3D { return CompressedTexture3D{object: object(obj)} }
+
+type CompressedTexture3D struct {
+	_CompressedTexture3D struct{}
+	object
+}
+
+func NewCompressedTexture3D(obj Object) CompressedTexture3D {
+	return CompressedTexture3D{object: object(obj)}
+}
 func GetCompressedTexture3D(obj CompressedTexture3D) [1]Object { return obj.AsObject() }
-type CompressedTextureLayered struct{ _CompressedTextureLayered struct{}; object }
-func NewCompressedTextureLayered(obj Object) CompressedTextureLayered { return CompressedTextureLayered{object: object(obj)} }
+
+type CompressedTextureLayered struct {
+	_CompressedTextureLayered struct{}
+	object
+}
+
+func NewCompressedTextureLayered(obj Object) CompressedTextureLayered {
+	return CompressedTextureLayered{object: object(obj)}
+}
 func GetCompressedTextureLayered(obj CompressedTextureLayered) [1]Object { return obj.AsObject() }
-type ConcavePolygonShape2D struct{ _ConcavePolygonShape2D struct{}; object }
-func NewConcavePolygonShape2D(obj Object) ConcavePolygonShape2D { return ConcavePolygonShape2D{object: object(obj)} }
+
+type ConcavePolygonShape2D struct {
+	_ConcavePolygonShape2D struct{}
+	object
+}
+
+func NewConcavePolygonShape2D(obj Object) ConcavePolygonShape2D {
+	return ConcavePolygonShape2D{object: object(obj)}
+}
 func GetConcavePolygonShape2D(obj ConcavePolygonShape2D) [1]Object { return obj.AsObject() }
-type ConcavePolygonShape3D struct{ _ConcavePolygonShape3D struct{}; object }
-func NewConcavePolygonShape3D(obj Object) ConcavePolygonShape3D { return ConcavePolygonShape3D{object: object(obj)} }
+
+type ConcavePolygonShape3D struct {
+	_ConcavePolygonShape3D struct{}
+	object
+}
+
+func NewConcavePolygonShape3D(obj Object) ConcavePolygonShape3D {
+	return ConcavePolygonShape3D{object: object(obj)}
+}
 func GetConcavePolygonShape3D(obj ConcavePolygonShape3D) [1]Object { return obj.AsObject() }
-type ConeTwistJoint3D struct{ _ConeTwistJoint3D struct{}; object }
-func NewConeTwistJoint3D(obj Object) ConeTwistJoint3D { return ConeTwistJoint3D{object: object(obj)} }
+
+type ConeTwistJoint3D struct {
+	_ConeTwistJoint3D struct{}
+	object
+}
+
+func NewConeTwistJoint3D(obj Object) ConeTwistJoint3D    { return ConeTwistJoint3D{object: object(obj)} }
 func GetConeTwistJoint3D(obj ConeTwistJoint3D) [1]Object { return obj.AsObject() }
-type ConfigFile struct{ _ConfigFile struct{}; object }
-func NewConfigFile(obj Object) ConfigFile { return ConfigFile{object: object(obj)} }
+
+type ConfigFile struct {
+	_ConfigFile struct{}
+	object
+}
+
+func NewConfigFile(obj Object) ConfigFile    { return ConfigFile{object: object(obj)} }
 func GetConfigFile(obj ConfigFile) [1]Object { return obj.AsObject() }
-type ConfirmationDialog struct{ _ConfirmationDialog struct{}; object }
-func NewConfirmationDialog(obj Object) ConfirmationDialog { return ConfirmationDialog{object: object(obj)} }
+
+type ConfirmationDialog struct {
+	_ConfirmationDialog struct{}
+	object
+}
+
+func NewConfirmationDialog(obj Object) ConfirmationDialog {
+	return ConfirmationDialog{object: object(obj)}
+}
 func GetConfirmationDialog(obj ConfirmationDialog) [1]Object { return obj.AsObject() }
-type Container struct{ _Container struct{}; object }
-func NewContainer(obj Object) Container { return Container{object: object(obj)} }
+
+type Container struct {
+	_Container struct{}
+	object
+}
+
+func NewContainer(obj Object) Container    { return Container{object: object(obj)} }
 func GetContainer(obj Container) [1]Object { return obj.AsObject() }
-type Control struct{ _Control struct{}; object }
-func NewControl(obj Object) Control { return Control{object: object(obj)} }
+
+type Control struct {
+	_Control struct{}
+	object
+}
+
+func NewControl(obj Object) Control    { return Control{object: object(obj)} }
 func GetControl(obj Control) [1]Object { return obj.AsObject() }
-type ConvertTransformModifier3D struct{ _ConvertTransformModifier3D struct{}; object }
-func NewConvertTransformModifier3D(obj Object) ConvertTransformModifier3D { return ConvertTransformModifier3D{object: object(obj)} }
+
+type ConvertTransformModifier3D struct {
+	_ConvertTransformModifier3D struct{}
+	object
+}
+
+func NewConvertTransformModifier3D(obj Object) ConvertTransformModifier3D {
+	return ConvertTransformModifier3D{object: object(obj)}
+}
 func GetConvertTransformModifier3D(obj ConvertTransformModifier3D) [1]Object { return obj.AsObject() }
-type ConvexPolygonShape2D struct{ _ConvexPolygonShape2D struct{}; object }
-func NewConvexPolygonShape2D(obj Object) ConvexPolygonShape2D { return ConvexPolygonShape2D{object: object(obj)} }
+
+type ConvexPolygonShape2D struct {
+	_ConvexPolygonShape2D struct{}
+	object
+}
+
+func NewConvexPolygonShape2D(obj Object) ConvexPolygonShape2D {
+	return ConvexPolygonShape2D{object: object(obj)}
+}
 func GetConvexPolygonShape2D(obj ConvexPolygonShape2D) [1]Object { return obj.AsObject() }
-type ConvexPolygonShape3D struct{ _ConvexPolygonShape3D struct{}; object }
-func NewConvexPolygonShape3D(obj Object) ConvexPolygonShape3D { return ConvexPolygonShape3D{object: object(obj)} }
+
+type ConvexPolygonShape3D struct {
+	_ConvexPolygonShape3D struct{}
+	object
+}
+
+func NewConvexPolygonShape3D(obj Object) ConvexPolygonShape3D {
+	return ConvexPolygonShape3D{object: object(obj)}
+}
 func GetConvexPolygonShape3D(obj ConvexPolygonShape3D) [1]Object { return obj.AsObject() }
-type CopyTransformModifier3D struct{ _CopyTransformModifier3D struct{}; object }
-func NewCopyTransformModifier3D(obj Object) CopyTransformModifier3D { return CopyTransformModifier3D{object: object(obj)} }
+
+type CopyTransformModifier3D struct {
+	_CopyTransformModifier3D struct{}
+	object
+}
+
+func NewCopyTransformModifier3D(obj Object) CopyTransformModifier3D {
+	return CopyTransformModifier3D{object: object(obj)}
+}
 func GetCopyTransformModifier3D(obj CopyTransformModifier3D) [1]Object { return obj.AsObject() }
-type Crypto struct{ _Crypto struct{}; object }
-func NewCrypto(obj Object) Crypto { return Crypto{object: object(obj)} }
+
+type Crypto struct {
+	_Crypto struct{}
+	object
+}
+
+func NewCrypto(obj Object) Crypto    { return Crypto{object: object(obj)} }
 func GetCrypto(obj Crypto) [1]Object { return obj.AsObject() }
-type CryptoKey struct{ _CryptoKey struct{}; object }
-func NewCryptoKey(obj Object) CryptoKey { return CryptoKey{object: object(obj)} }
+
+type CryptoKey struct {
+	_CryptoKey struct{}
+	object
+}
+
+func NewCryptoKey(obj Object) CryptoKey    { return CryptoKey{object: object(obj)} }
 func GetCryptoKey(obj CryptoKey) [1]Object { return obj.AsObject() }
-type Cubemap struct{ _Cubemap struct{}; object }
-func NewCubemap(obj Object) Cubemap { return Cubemap{object: object(obj)} }
+
+type Cubemap struct {
+	_Cubemap struct{}
+	object
+}
+
+func NewCubemap(obj Object) Cubemap    { return Cubemap{object: object(obj)} }
 func GetCubemap(obj Cubemap) [1]Object { return obj.AsObject() }
-type CubemapArray struct{ _CubemapArray struct{}; object }
-func NewCubemapArray(obj Object) CubemapArray { return CubemapArray{object: object(obj)} }
+
+type CubemapArray struct {
+	_CubemapArray struct{}
+	object
+}
+
+func NewCubemapArray(obj Object) CubemapArray    { return CubemapArray{object: object(obj)} }
 func GetCubemapArray(obj CubemapArray) [1]Object { return obj.AsObject() }
-type Curve struct{ _Curve struct{}; object }
-func NewCurve(obj Object) Curve { return Curve{object: object(obj)} }
+
+type Curve struct {
+	_Curve struct{}
+	object
+}
+
+func NewCurve(obj Object) Curve    { return Curve{object: object(obj)} }
 func GetCurve(obj Curve) [1]Object { return obj.AsObject() }
-type Curve2D struct{ _Curve2D struct{}; object }
-func NewCurve2D(obj Object) Curve2D { return Curve2D{object: object(obj)} }
+
+type Curve2D struct {
+	_Curve2D struct{}
+	object
+}
+
+func NewCurve2D(obj Object) Curve2D    { return Curve2D{object: object(obj)} }
 func GetCurve2D(obj Curve2D) [1]Object { return obj.AsObject() }
-type Curve3D struct{ _Curve3D struct{}; object }
-func NewCurve3D(obj Object) Curve3D { return Curve3D{object: object(obj)} }
+
+type Curve3D struct {
+	_Curve3D struct{}
+	object
+}
+
+func NewCurve3D(obj Object) Curve3D    { return Curve3D{object: object(obj)} }
 func GetCurve3D(obj Curve3D) [1]Object { return obj.AsObject() }
-type CurveTexture struct{ _CurveTexture struct{}; object }
-func NewCurveTexture(obj Object) CurveTexture { return CurveTexture{object: object(obj)} }
+
+type CurveTexture struct {
+	_CurveTexture struct{}
+	object
+}
+
+func NewCurveTexture(obj Object) CurveTexture    { return CurveTexture{object: object(obj)} }
 func GetCurveTexture(obj CurveTexture) [1]Object { return obj.AsObject() }
-type CurveXYZTexture struct{ _CurveXYZTexture struct{}; object }
-func NewCurveXYZTexture(obj Object) CurveXYZTexture { return CurveXYZTexture{object: object(obj)} }
+
+type CurveXYZTexture struct {
+	_CurveXYZTexture struct{}
+	object
+}
+
+func NewCurveXYZTexture(obj Object) CurveXYZTexture    { return CurveXYZTexture{object: object(obj)} }
 func GetCurveXYZTexture(obj CurveXYZTexture) [1]Object { return obj.AsObject() }
-type CylinderMesh struct{ _CylinderMesh struct{}; object }
-func NewCylinderMesh(obj Object) CylinderMesh { return CylinderMesh{object: object(obj)} }
+
+type CylinderMesh struct {
+	_CylinderMesh struct{}
+	object
+}
+
+func NewCylinderMesh(obj Object) CylinderMesh    { return CylinderMesh{object: object(obj)} }
 func GetCylinderMesh(obj CylinderMesh) [1]Object { return obj.AsObject() }
-type CylinderShape3D struct{ _CylinderShape3D struct{}; object }
-func NewCylinderShape3D(obj Object) CylinderShape3D { return CylinderShape3D{object: object(obj)} }
+
+type CylinderShape3D struct {
+	_CylinderShape3D struct{}
+	object
+}
+
+func NewCylinderShape3D(obj Object) CylinderShape3D    { return CylinderShape3D{object: object(obj)} }
 func GetCylinderShape3D(obj CylinderShape3D) [1]Object { return obj.AsObject() }
-type DPITexture struct{ _DPITexture struct{}; object }
-func NewDPITexture(obj Object) DPITexture { return DPITexture{object: object(obj)} }
+
+type DPITexture struct {
+	_DPITexture struct{}
+	object
+}
+
+func NewDPITexture(obj Object) DPITexture    { return DPITexture{object: object(obj)} }
 func GetDPITexture(obj DPITexture) [1]Object { return obj.AsObject() }
-type DTLSServer struct{ _DTLSServer struct{}; object }
-func NewDTLSServer(obj Object) DTLSServer { return DTLSServer{object: object(obj)} }
+
+type DTLSServer struct {
+	_DTLSServer struct{}
+	object
+}
+
+func NewDTLSServer(obj Object) DTLSServer    { return DTLSServer{object: object(obj)} }
 func GetDTLSServer(obj DTLSServer) [1]Object { return obj.AsObject() }
-type DampedSpringJoint2D struct{ _DampedSpringJoint2D struct{}; object }
-func NewDampedSpringJoint2D(obj Object) DampedSpringJoint2D { return DampedSpringJoint2D{object: object(obj)} }
+
+type DampedSpringJoint2D struct {
+	_DampedSpringJoint2D struct{}
+	object
+}
+
+func NewDampedSpringJoint2D(obj Object) DampedSpringJoint2D {
+	return DampedSpringJoint2D{object: object(obj)}
+}
 func GetDampedSpringJoint2D(obj DampedSpringJoint2D) [1]Object { return obj.AsObject() }
-type Decal struct{ _Decal struct{}; object }
-func NewDecal(obj Object) Decal { return Decal{object: object(obj)} }
+
+type Decal struct {
+	_Decal struct{}
+	object
+}
+
+func NewDecal(obj Object) Decal    { return Decal{object: object(obj)} }
 func GetDecal(obj Decal) [1]Object { return obj.AsObject() }
-type DirAccess struct{ _DirAccess struct{}; object }
-func NewDirAccess(obj Object) DirAccess { return DirAccess{object: object(obj)} }
+
+type DirAccess struct {
+	_DirAccess struct{}
+	object
+}
+
+func NewDirAccess(obj Object) DirAccess    { return DirAccess{object: object(obj)} }
 func GetDirAccess(obj DirAccess) [1]Object { return obj.AsObject() }
-type DirectionalLight2D struct{ _DirectionalLight2D struct{}; object }
-func NewDirectionalLight2D(obj Object) DirectionalLight2D { return DirectionalLight2D{object: object(obj)} }
+
+type DirectionalLight2D struct {
+	_DirectionalLight2D struct{}
+	object
+}
+
+func NewDirectionalLight2D(obj Object) DirectionalLight2D {
+	return DirectionalLight2D{object: object(obj)}
+}
 func GetDirectionalLight2D(obj DirectionalLight2D) [1]Object { return obj.AsObject() }
-type DirectionalLight3D struct{ _DirectionalLight3D struct{}; object }
-func NewDirectionalLight3D(obj Object) DirectionalLight3D { return DirectionalLight3D{object: object(obj)} }
+
+type DirectionalLight3D struct {
+	_DirectionalLight3D struct{}
+	object
+}
+
+func NewDirectionalLight3D(obj Object) DirectionalLight3D {
+	return DirectionalLight3D{object: object(obj)}
+}
 func GetDirectionalLight3D(obj DirectionalLight3D) [1]Object { return obj.AsObject() }
-type DisplayServer struct{ _DisplayServer struct{}; object }
-func NewDisplayServer(obj Object) DisplayServer { return DisplayServer{object: object(obj)} }
+
+type DisplayServer struct {
+	_DisplayServer struct{}
+	object
+}
+
+func NewDisplayServer(obj Object) DisplayServer    { return DisplayServer{object: object(obj)} }
 func GetDisplayServer(obj DisplayServer) [1]Object { return obj.AsObject() }
-type DrawableTexture2D struct{ _DrawableTexture2D struct{}; object }
-func NewDrawableTexture2D(obj Object) DrawableTexture2D { return DrawableTexture2D{object: object(obj)} }
+
+type DrawableTexture2D struct {
+	_DrawableTexture2D struct{}
+	object
+}
+
+func NewDrawableTexture2D(obj Object) DrawableTexture2D {
+	return DrawableTexture2D{object: object(obj)}
+}
 func GetDrawableTexture2D(obj DrawableTexture2D) [1]Object { return obj.AsObject() }
-type ENetConnection struct{ _ENetConnection struct{}; object }
-func NewENetConnection(obj Object) ENetConnection { return ENetConnection{object: object(obj)} }
+
+type ENetConnection struct {
+	_ENetConnection struct{}
+	object
+}
+
+func NewENetConnection(obj Object) ENetConnection    { return ENetConnection{object: object(obj)} }
 func GetENetConnection(obj ENetConnection) [1]Object { return obj.AsObject() }
-type ENetMultiplayerPeer struct{ _ENetMultiplayerPeer struct{}; object }
-func NewENetMultiplayerPeer(obj Object) ENetMultiplayerPeer { return ENetMultiplayerPeer{object: object(obj)} }
+
+type ENetMultiplayerPeer struct {
+	_ENetMultiplayerPeer struct{}
+	object
+}
+
+func NewENetMultiplayerPeer(obj Object) ENetMultiplayerPeer {
+	return ENetMultiplayerPeer{object: object(obj)}
+}
 func GetENetMultiplayerPeer(obj ENetMultiplayerPeer) [1]Object { return obj.AsObject() }
-type ENetPacketPeer struct{ _ENetPacketPeer struct{}; object }
-func NewENetPacketPeer(obj Object) ENetPacketPeer { return ENetPacketPeer{object: object(obj)} }
+
+type ENetPacketPeer struct {
+	_ENetPacketPeer struct{}
+	object
+}
+
+func NewENetPacketPeer(obj Object) ENetPacketPeer    { return ENetPacketPeer{object: object(obj)} }
 func GetENetPacketPeer(obj ENetPacketPeer) [1]Object { return obj.AsObject() }
-type EditorCommandPalette struct{ _EditorCommandPalette struct{}; object }
-func NewEditorCommandPalette(obj Object) EditorCommandPalette { return EditorCommandPalette{object: object(obj)} }
+
+type EditorCommandPalette struct {
+	_EditorCommandPalette struct{}
+	object
+}
+
+func NewEditorCommandPalette(obj Object) EditorCommandPalette {
+	return EditorCommandPalette{object: object(obj)}
+}
 func GetEditorCommandPalette(obj EditorCommandPalette) [1]Object { return obj.AsObject() }
-type EditorContextMenuPlugin struct{ _EditorContextMenuPlugin struct{}; object }
-func NewEditorContextMenuPlugin(obj Object) EditorContextMenuPlugin { return EditorContextMenuPlugin{object: object(obj)} }
+
+type EditorContextMenuPlugin struct {
+	_EditorContextMenuPlugin struct{}
+	object
+}
+
+func NewEditorContextMenuPlugin(obj Object) EditorContextMenuPlugin {
+	return EditorContextMenuPlugin{object: object(obj)}
+}
 func GetEditorContextMenuPlugin(obj EditorContextMenuPlugin) [1]Object { return obj.AsObject() }
-type EditorDebuggerPlugin struct{ _EditorDebuggerPlugin struct{}; object }
-func NewEditorDebuggerPlugin(obj Object) EditorDebuggerPlugin { return EditorDebuggerPlugin{object: object(obj)} }
+
+type EditorDebuggerPlugin struct {
+	_EditorDebuggerPlugin struct{}
+	object
+}
+
+func NewEditorDebuggerPlugin(obj Object) EditorDebuggerPlugin {
+	return EditorDebuggerPlugin{object: object(obj)}
+}
 func GetEditorDebuggerPlugin(obj EditorDebuggerPlugin) [1]Object { return obj.AsObject() }
-type EditorDebuggerSession struct{ _EditorDebuggerSession struct{}; object }
-func NewEditorDebuggerSession(obj Object) EditorDebuggerSession { return EditorDebuggerSession{object: object(obj)} }
+
+type EditorDebuggerSession struct {
+	_EditorDebuggerSession struct{}
+	object
+}
+
+func NewEditorDebuggerSession(obj Object) EditorDebuggerSession {
+	return EditorDebuggerSession{object: object(obj)}
+}
 func GetEditorDebuggerSession(obj EditorDebuggerSession) [1]Object { return obj.AsObject() }
-type EditorDock struct{ _EditorDock struct{}; object }
-func NewEditorDock(obj Object) EditorDock { return EditorDock{object: object(obj)} }
+
+type EditorDock struct {
+	_EditorDock struct{}
+	object
+}
+
+func NewEditorDock(obj Object) EditorDock    { return EditorDock{object: object(obj)} }
 func GetEditorDock(obj EditorDock) [1]Object { return obj.AsObject() }
-type EditorExportPlatform struct{ _EditorExportPlatform struct{}; object }
-func NewEditorExportPlatform(obj Object) EditorExportPlatform { return EditorExportPlatform{object: object(obj)} }
+
+type EditorExportPlatform struct {
+	_EditorExportPlatform struct{}
+	object
+}
+
+func NewEditorExportPlatform(obj Object) EditorExportPlatform {
+	return EditorExportPlatform{object: object(obj)}
+}
 func GetEditorExportPlatform(obj EditorExportPlatform) [1]Object { return obj.AsObject() }
-type EditorExportPlatformAndroid struct{ _EditorExportPlatformAndroid struct{}; object }
-func NewEditorExportPlatformAndroid(obj Object) EditorExportPlatformAndroid { return EditorExportPlatformAndroid{object: object(obj)} }
+
+type EditorExportPlatformAndroid struct {
+	_EditorExportPlatformAndroid struct{}
+	object
+}
+
+func NewEditorExportPlatformAndroid(obj Object) EditorExportPlatformAndroid {
+	return EditorExportPlatformAndroid{object: object(obj)}
+}
 func GetEditorExportPlatformAndroid(obj EditorExportPlatformAndroid) [1]Object { return obj.AsObject() }
-type EditorExportPlatformAppleEmbedded struct{ _EditorExportPlatformAppleEmbedded struct{}; object }
-func NewEditorExportPlatformAppleEmbedded(obj Object) EditorExportPlatformAppleEmbedded { return EditorExportPlatformAppleEmbedded{object: object(obj)} }
-func GetEditorExportPlatformAppleEmbedded(obj EditorExportPlatformAppleEmbedded) [1]Object { return obj.AsObject() }
-type EditorExportPlatformExtension struct{ _EditorExportPlatformExtension struct{}; object }
-func NewEditorExportPlatformExtension(obj Object) EditorExportPlatformExtension { return EditorExportPlatformExtension{object: object(obj)} }
-func GetEditorExportPlatformExtension(obj EditorExportPlatformExtension) [1]Object { return obj.AsObject() }
-type EditorExportPlatformIOS struct{ _EditorExportPlatformIOS struct{}; object }
-func NewEditorExportPlatformIOS(obj Object) EditorExportPlatformIOS { return EditorExportPlatformIOS{object: object(obj)} }
+
+type EditorExportPlatformAppleEmbedded struct {
+	_EditorExportPlatformAppleEmbedded struct{}
+	object
+}
+
+func NewEditorExportPlatformAppleEmbedded(obj Object) EditorExportPlatformAppleEmbedded {
+	return EditorExportPlatformAppleEmbedded{object: object(obj)}
+}
+func GetEditorExportPlatformAppleEmbedded(obj EditorExportPlatformAppleEmbedded) [1]Object {
+	return obj.AsObject()
+}
+
+type EditorExportPlatformExtension struct {
+	_EditorExportPlatformExtension struct{}
+	object
+}
+
+func NewEditorExportPlatformExtension(obj Object) EditorExportPlatformExtension {
+	return EditorExportPlatformExtension{object: object(obj)}
+}
+func GetEditorExportPlatformExtension(obj EditorExportPlatformExtension) [1]Object {
+	return obj.AsObject()
+}
+
+type EditorExportPlatformIOS struct {
+	_EditorExportPlatformIOS struct{}
+	object
+}
+
+func NewEditorExportPlatformIOS(obj Object) EditorExportPlatformIOS {
+	return EditorExportPlatformIOS{object: object(obj)}
+}
 func GetEditorExportPlatformIOS(obj EditorExportPlatformIOS) [1]Object { return obj.AsObject() }
-type EditorExportPlatformLinuxBSD struct{ _EditorExportPlatformLinuxBSD struct{}; object }
-func NewEditorExportPlatformLinuxBSD(obj Object) EditorExportPlatformLinuxBSD { return EditorExportPlatformLinuxBSD{object: object(obj)} }
-func GetEditorExportPlatformLinuxBSD(obj EditorExportPlatformLinuxBSD) [1]Object { return obj.AsObject() }
-type EditorExportPlatformMacOS struct{ _EditorExportPlatformMacOS struct{}; object }
-func NewEditorExportPlatformMacOS(obj Object) EditorExportPlatformMacOS { return EditorExportPlatformMacOS{object: object(obj)} }
+
+type EditorExportPlatformLinuxBSD struct {
+	_EditorExportPlatformLinuxBSD struct{}
+	object
+}
+
+func NewEditorExportPlatformLinuxBSD(obj Object) EditorExportPlatformLinuxBSD {
+	return EditorExportPlatformLinuxBSD{object: object(obj)}
+}
+func GetEditorExportPlatformLinuxBSD(obj EditorExportPlatformLinuxBSD) [1]Object {
+	return obj.AsObject()
+}
+
+type EditorExportPlatformMacOS struct {
+	_EditorExportPlatformMacOS struct{}
+	object
+}
+
+func NewEditorExportPlatformMacOS(obj Object) EditorExportPlatformMacOS {
+	return EditorExportPlatformMacOS{object: object(obj)}
+}
 func GetEditorExportPlatformMacOS(obj EditorExportPlatformMacOS) [1]Object { return obj.AsObject() }
-type EditorExportPlatformPC struct{ _EditorExportPlatformPC struct{}; object }
-func NewEditorExportPlatformPC(obj Object) EditorExportPlatformPC { return EditorExportPlatformPC{object: object(obj)} }
+
+type EditorExportPlatformPC struct {
+	_EditorExportPlatformPC struct{}
+	object
+}
+
+func NewEditorExportPlatformPC(obj Object) EditorExportPlatformPC {
+	return EditorExportPlatformPC{object: object(obj)}
+}
 func GetEditorExportPlatformPC(obj EditorExportPlatformPC) [1]Object { return obj.AsObject() }
-type EditorExportPlatformVisionOS struct{ _EditorExportPlatformVisionOS struct{}; object }
-func NewEditorExportPlatformVisionOS(obj Object) EditorExportPlatformVisionOS { return EditorExportPlatformVisionOS{object: object(obj)} }
-func GetEditorExportPlatformVisionOS(obj EditorExportPlatformVisionOS) [1]Object { return obj.AsObject() }
-type EditorExportPlatformWeb struct{ _EditorExportPlatformWeb struct{}; object }
-func NewEditorExportPlatformWeb(obj Object) EditorExportPlatformWeb { return EditorExportPlatformWeb{object: object(obj)} }
+
+type EditorExportPlatformVisionOS struct {
+	_EditorExportPlatformVisionOS struct{}
+	object
+}
+
+func NewEditorExportPlatformVisionOS(obj Object) EditorExportPlatformVisionOS {
+	return EditorExportPlatformVisionOS{object: object(obj)}
+}
+func GetEditorExportPlatformVisionOS(obj EditorExportPlatformVisionOS) [1]Object {
+	return obj.AsObject()
+}
+
+type EditorExportPlatformWeb struct {
+	_EditorExportPlatformWeb struct{}
+	object
+}
+
+func NewEditorExportPlatformWeb(obj Object) EditorExportPlatformWeb {
+	return EditorExportPlatformWeb{object: object(obj)}
+}
 func GetEditorExportPlatformWeb(obj EditorExportPlatformWeb) [1]Object { return obj.AsObject() }
-type EditorExportPlatformWindows struct{ _EditorExportPlatformWindows struct{}; object }
-func NewEditorExportPlatformWindows(obj Object) EditorExportPlatformWindows { return EditorExportPlatformWindows{object: object(obj)} }
+
+type EditorExportPlatformWindows struct {
+	_EditorExportPlatformWindows struct{}
+	object
+}
+
+func NewEditorExportPlatformWindows(obj Object) EditorExportPlatformWindows {
+	return EditorExportPlatformWindows{object: object(obj)}
+}
 func GetEditorExportPlatformWindows(obj EditorExportPlatformWindows) [1]Object { return obj.AsObject() }
-type EditorExportPlugin struct{ _EditorExportPlugin struct{}; object }
-func NewEditorExportPlugin(obj Object) EditorExportPlugin { return EditorExportPlugin{object: object(obj)} }
+
+type EditorExportPlugin struct {
+	_EditorExportPlugin struct{}
+	object
+}
+
+func NewEditorExportPlugin(obj Object) EditorExportPlugin {
+	return EditorExportPlugin{object: object(obj)}
+}
 func GetEditorExportPlugin(obj EditorExportPlugin) [1]Object { return obj.AsObject() }
-type EditorExportPreset struct{ _EditorExportPreset struct{}; object }
-func NewEditorExportPreset(obj Object) EditorExportPreset { return EditorExportPreset{object: object(obj)} }
+
+type EditorExportPreset struct {
+	_EditorExportPreset struct{}
+	object
+}
+
+func NewEditorExportPreset(obj Object) EditorExportPreset {
+	return EditorExportPreset{object: object(obj)}
+}
 func GetEditorExportPreset(obj EditorExportPreset) [1]Object { return obj.AsObject() }
-type EditorFeatureProfile struct{ _EditorFeatureProfile struct{}; object }
-func NewEditorFeatureProfile(obj Object) EditorFeatureProfile { return EditorFeatureProfile{object: object(obj)} }
+
+type EditorFeatureProfile struct {
+	_EditorFeatureProfile struct{}
+	object
+}
+
+func NewEditorFeatureProfile(obj Object) EditorFeatureProfile {
+	return EditorFeatureProfile{object: object(obj)}
+}
 func GetEditorFeatureProfile(obj EditorFeatureProfile) [1]Object { return obj.AsObject() }
-type EditorFileDialog struct{ _EditorFileDialog struct{}; object }
-func NewEditorFileDialog(obj Object) EditorFileDialog { return EditorFileDialog{object: object(obj)} }
+
+type EditorFileDialog struct {
+	_EditorFileDialog struct{}
+	object
+}
+
+func NewEditorFileDialog(obj Object) EditorFileDialog    { return EditorFileDialog{object: object(obj)} }
 func GetEditorFileDialog(obj EditorFileDialog) [1]Object { return obj.AsObject() }
-type EditorFileSystem struct{ _EditorFileSystem struct{}; object }
-func NewEditorFileSystem(obj Object) EditorFileSystem { return EditorFileSystem{object: object(obj)} }
+
+type EditorFileSystem struct {
+	_EditorFileSystem struct{}
+	object
+}
+
+func NewEditorFileSystem(obj Object) EditorFileSystem    { return EditorFileSystem{object: object(obj)} }
 func GetEditorFileSystem(obj EditorFileSystem) [1]Object { return obj.AsObject() }
-type EditorFileSystemDirectory struct{ _EditorFileSystemDirectory struct{}; object }
-func NewEditorFileSystemDirectory(obj Object) EditorFileSystemDirectory { return EditorFileSystemDirectory{object: object(obj)} }
+
+type EditorFileSystemDirectory struct {
+	_EditorFileSystemDirectory struct{}
+	object
+}
+
+func NewEditorFileSystemDirectory(obj Object) EditorFileSystemDirectory {
+	return EditorFileSystemDirectory{object: object(obj)}
+}
 func GetEditorFileSystemDirectory(obj EditorFileSystemDirectory) [1]Object { return obj.AsObject() }
-type EditorFileSystemImportFormatSupportQuery struct{ _EditorFileSystemImportFormatSupportQuery struct{}; object }
-func NewEditorFileSystemImportFormatSupportQuery(obj Object) EditorFileSystemImportFormatSupportQuery { return EditorFileSystemImportFormatSupportQuery{object: object(obj)} }
-func GetEditorFileSystemImportFormatSupportQuery(obj EditorFileSystemImportFormatSupportQuery) [1]Object { return obj.AsObject() }
-type EditorImportPlugin struct{ _EditorImportPlugin struct{}; object }
-func NewEditorImportPlugin(obj Object) EditorImportPlugin { return EditorImportPlugin{object: object(obj)} }
+
+type EditorFileSystemImportFormatSupportQuery struct {
+	_EditorFileSystemImportFormatSupportQuery struct{}
+	object
+}
+
+func NewEditorFileSystemImportFormatSupportQuery(obj Object) EditorFileSystemImportFormatSupportQuery {
+	return EditorFileSystemImportFormatSupportQuery{object: object(obj)}
+}
+func GetEditorFileSystemImportFormatSupportQuery(obj EditorFileSystemImportFormatSupportQuery) [1]Object {
+	return obj.AsObject()
+}
+
+type EditorImportPlugin struct {
+	_EditorImportPlugin struct{}
+	object
+}
+
+func NewEditorImportPlugin(obj Object) EditorImportPlugin {
+	return EditorImportPlugin{object: object(obj)}
+}
 func GetEditorImportPlugin(obj EditorImportPlugin) [1]Object { return obj.AsObject() }
-type EditorInspector struct{ _EditorInspector struct{}; object }
-func NewEditorInspector(obj Object) EditorInspector { return EditorInspector{object: object(obj)} }
+
+type EditorInspector struct {
+	_EditorInspector struct{}
+	object
+}
+
+func NewEditorInspector(obj Object) EditorInspector    { return EditorInspector{object: object(obj)} }
 func GetEditorInspector(obj EditorInspector) [1]Object { return obj.AsObject() }
-type EditorInspectorPlugin struct{ _EditorInspectorPlugin struct{}; object }
-func NewEditorInspectorPlugin(obj Object) EditorInspectorPlugin { return EditorInspectorPlugin{object: object(obj)} }
+
+type EditorInspectorPlugin struct {
+	_EditorInspectorPlugin struct{}
+	object
+}
+
+func NewEditorInspectorPlugin(obj Object) EditorInspectorPlugin {
+	return EditorInspectorPlugin{object: object(obj)}
+}
 func GetEditorInspectorPlugin(obj EditorInspectorPlugin) [1]Object { return obj.AsObject() }
-type EditorInterface struct{ _EditorInterface struct{}; object }
-func NewEditorInterface(obj Object) EditorInterface { return EditorInterface{object: object(obj)} }
+
+type EditorInterface struct {
+	_EditorInterface struct{}
+	object
+}
+
+func NewEditorInterface(obj Object) EditorInterface    { return EditorInterface{object: object(obj)} }
 func GetEditorInterface(obj EditorInterface) [1]Object { return obj.AsObject() }
-type EditorNode3DGizmo struct{ _EditorNode3DGizmo struct{}; object }
-func NewEditorNode3DGizmo(obj Object) EditorNode3DGizmo { return EditorNode3DGizmo{object: object(obj)} }
+
+type EditorNode3DGizmo struct {
+	_EditorNode3DGizmo struct{}
+	object
+}
+
+func NewEditorNode3DGizmo(obj Object) EditorNode3DGizmo {
+	return EditorNode3DGizmo{object: object(obj)}
+}
 func GetEditorNode3DGizmo(obj EditorNode3DGizmo) [1]Object { return obj.AsObject() }
-type EditorNode3DGizmoPlugin struct{ _EditorNode3DGizmoPlugin struct{}; object }
-func NewEditorNode3DGizmoPlugin(obj Object) EditorNode3DGizmoPlugin { return EditorNode3DGizmoPlugin{object: object(obj)} }
+
+type EditorNode3DGizmoPlugin struct {
+	_EditorNode3DGizmoPlugin struct{}
+	object
+}
+
+func NewEditorNode3DGizmoPlugin(obj Object) EditorNode3DGizmoPlugin {
+	return EditorNode3DGizmoPlugin{object: object(obj)}
+}
 func GetEditorNode3DGizmoPlugin(obj EditorNode3DGizmoPlugin) [1]Object { return obj.AsObject() }
-type EditorPaths struct{ _EditorPaths struct{}; object }
-func NewEditorPaths(obj Object) EditorPaths { return EditorPaths{object: object(obj)} }
+
+type EditorPaths struct {
+	_EditorPaths struct{}
+	object
+}
+
+func NewEditorPaths(obj Object) EditorPaths    { return EditorPaths{object: object(obj)} }
 func GetEditorPaths(obj EditorPaths) [1]Object { return obj.AsObject() }
-type EditorPlugin struct{ _EditorPlugin struct{}; object }
-func NewEditorPlugin(obj Object) EditorPlugin { return EditorPlugin{object: object(obj)} }
+
+type EditorPlugin struct {
+	_EditorPlugin struct{}
+	object
+}
+
+func NewEditorPlugin(obj Object) EditorPlugin    { return EditorPlugin{object: object(obj)} }
 func GetEditorPlugin(obj EditorPlugin) [1]Object { return obj.AsObject() }
-type EditorProperty struct{ _EditorProperty struct{}; object }
-func NewEditorProperty(obj Object) EditorProperty { return EditorProperty{object: object(obj)} }
+
+type EditorProperty struct {
+	_EditorProperty struct{}
+	object
+}
+
+func NewEditorProperty(obj Object) EditorProperty    { return EditorProperty{object: object(obj)} }
 func GetEditorProperty(obj EditorProperty) [1]Object { return obj.AsObject() }
-type EditorResourceConversionPlugin struct{ _EditorResourceConversionPlugin struct{}; object }
-func NewEditorResourceConversionPlugin(obj Object) EditorResourceConversionPlugin { return EditorResourceConversionPlugin{object: object(obj)} }
-func GetEditorResourceConversionPlugin(obj EditorResourceConversionPlugin) [1]Object { return obj.AsObject() }
-type EditorResourcePicker struct{ _EditorResourcePicker struct{}; object }
-func NewEditorResourcePicker(obj Object) EditorResourcePicker { return EditorResourcePicker{object: object(obj)} }
+
+type EditorResourceConversionPlugin struct {
+	_EditorResourceConversionPlugin struct{}
+	object
+}
+
+func NewEditorResourceConversionPlugin(obj Object) EditorResourceConversionPlugin {
+	return EditorResourceConversionPlugin{object: object(obj)}
+}
+func GetEditorResourceConversionPlugin(obj EditorResourceConversionPlugin) [1]Object {
+	return obj.AsObject()
+}
+
+type EditorResourcePicker struct {
+	_EditorResourcePicker struct{}
+	object
+}
+
+func NewEditorResourcePicker(obj Object) EditorResourcePicker {
+	return EditorResourcePicker{object: object(obj)}
+}
 func GetEditorResourcePicker(obj EditorResourcePicker) [1]Object { return obj.AsObject() }
-type EditorResourcePreview struct{ _EditorResourcePreview struct{}; object }
-func NewEditorResourcePreview(obj Object) EditorResourcePreview { return EditorResourcePreview{object: object(obj)} }
+
+type EditorResourcePreview struct {
+	_EditorResourcePreview struct{}
+	object
+}
+
+func NewEditorResourcePreview(obj Object) EditorResourcePreview {
+	return EditorResourcePreview{object: object(obj)}
+}
 func GetEditorResourcePreview(obj EditorResourcePreview) [1]Object { return obj.AsObject() }
-type EditorResourcePreviewGenerator struct{ _EditorResourcePreviewGenerator struct{}; object }
-func NewEditorResourcePreviewGenerator(obj Object) EditorResourcePreviewGenerator { return EditorResourcePreviewGenerator{object: object(obj)} }
-func GetEditorResourcePreviewGenerator(obj EditorResourcePreviewGenerator) [1]Object { return obj.AsObject() }
-type EditorResourceTooltipPlugin struct{ _EditorResourceTooltipPlugin struct{}; object }
-func NewEditorResourceTooltipPlugin(obj Object) EditorResourceTooltipPlugin { return EditorResourceTooltipPlugin{object: object(obj)} }
+
+type EditorResourcePreviewGenerator struct {
+	_EditorResourcePreviewGenerator struct{}
+	object
+}
+
+func NewEditorResourcePreviewGenerator(obj Object) EditorResourcePreviewGenerator {
+	return EditorResourcePreviewGenerator{object: object(obj)}
+}
+func GetEditorResourcePreviewGenerator(obj EditorResourcePreviewGenerator) [1]Object {
+	return obj.AsObject()
+}
+
+type EditorResourceTooltipPlugin struct {
+	_EditorResourceTooltipPlugin struct{}
+	object
+}
+
+func NewEditorResourceTooltipPlugin(obj Object) EditorResourceTooltipPlugin {
+	return EditorResourceTooltipPlugin{object: object(obj)}
+}
 func GetEditorResourceTooltipPlugin(obj EditorResourceTooltipPlugin) [1]Object { return obj.AsObject() }
-type EditorSceneFormatImporter struct{ _EditorSceneFormatImporter struct{}; object }
-func NewEditorSceneFormatImporter(obj Object) EditorSceneFormatImporter { return EditorSceneFormatImporter{object: object(obj)} }
+
+type EditorSceneFormatImporter struct {
+	_EditorSceneFormatImporter struct{}
+	object
+}
+
+func NewEditorSceneFormatImporter(obj Object) EditorSceneFormatImporter {
+	return EditorSceneFormatImporter{object: object(obj)}
+}
 func GetEditorSceneFormatImporter(obj EditorSceneFormatImporter) [1]Object { return obj.AsObject() }
-type EditorSceneFormatImporterBlend struct{ _EditorSceneFormatImporterBlend struct{}; object }
-func NewEditorSceneFormatImporterBlend(obj Object) EditorSceneFormatImporterBlend { return EditorSceneFormatImporterBlend{object: object(obj)} }
-func GetEditorSceneFormatImporterBlend(obj EditorSceneFormatImporterBlend) [1]Object { return obj.AsObject() }
-type EditorSceneFormatImporterFBX2GLTF struct{ _EditorSceneFormatImporterFBX2GLTF struct{}; object }
-func NewEditorSceneFormatImporterFBX2GLTF(obj Object) EditorSceneFormatImporterFBX2GLTF { return EditorSceneFormatImporterFBX2GLTF{object: object(obj)} }
-func GetEditorSceneFormatImporterFBX2GLTF(obj EditorSceneFormatImporterFBX2GLTF) [1]Object { return obj.AsObject() }
-type EditorSceneFormatImporterGLTF struct{ _EditorSceneFormatImporterGLTF struct{}; object }
-func NewEditorSceneFormatImporterGLTF(obj Object) EditorSceneFormatImporterGLTF { return EditorSceneFormatImporterGLTF{object: object(obj)} }
-func GetEditorSceneFormatImporterGLTF(obj EditorSceneFormatImporterGLTF) [1]Object { return obj.AsObject() }
-type EditorSceneFormatImporterUFBX struct{ _EditorSceneFormatImporterUFBX struct{}; object }
-func NewEditorSceneFormatImporterUFBX(obj Object) EditorSceneFormatImporterUFBX { return EditorSceneFormatImporterUFBX{object: object(obj)} }
-func GetEditorSceneFormatImporterUFBX(obj EditorSceneFormatImporterUFBX) [1]Object { return obj.AsObject() }
-type EditorScenePostImport struct{ _EditorScenePostImport struct{}; object }
-func NewEditorScenePostImport(obj Object) EditorScenePostImport { return EditorScenePostImport{object: object(obj)} }
+
+type EditorSceneFormatImporterBlend struct {
+	_EditorSceneFormatImporterBlend struct{}
+	object
+}
+
+func NewEditorSceneFormatImporterBlend(obj Object) EditorSceneFormatImporterBlend {
+	return EditorSceneFormatImporterBlend{object: object(obj)}
+}
+func GetEditorSceneFormatImporterBlend(obj EditorSceneFormatImporterBlend) [1]Object {
+	return obj.AsObject()
+}
+
+type EditorSceneFormatImporterFBX2GLTF struct {
+	_EditorSceneFormatImporterFBX2GLTF struct{}
+	object
+}
+
+func NewEditorSceneFormatImporterFBX2GLTF(obj Object) EditorSceneFormatImporterFBX2GLTF {
+	return EditorSceneFormatImporterFBX2GLTF{object: object(obj)}
+}
+func GetEditorSceneFormatImporterFBX2GLTF(obj EditorSceneFormatImporterFBX2GLTF) [1]Object {
+	return obj.AsObject()
+}
+
+type EditorSceneFormatImporterGLTF struct {
+	_EditorSceneFormatImporterGLTF struct{}
+	object
+}
+
+func NewEditorSceneFormatImporterGLTF(obj Object) EditorSceneFormatImporterGLTF {
+	return EditorSceneFormatImporterGLTF{object: object(obj)}
+}
+func GetEditorSceneFormatImporterGLTF(obj EditorSceneFormatImporterGLTF) [1]Object {
+	return obj.AsObject()
+}
+
+type EditorSceneFormatImporterUFBX struct {
+	_EditorSceneFormatImporterUFBX struct{}
+	object
+}
+
+func NewEditorSceneFormatImporterUFBX(obj Object) EditorSceneFormatImporterUFBX {
+	return EditorSceneFormatImporterUFBX{object: object(obj)}
+}
+func GetEditorSceneFormatImporterUFBX(obj EditorSceneFormatImporterUFBX) [1]Object {
+	return obj.AsObject()
+}
+
+type EditorScenePostImport struct {
+	_EditorScenePostImport struct{}
+	object
+}
+
+func NewEditorScenePostImport(obj Object) EditorScenePostImport {
+	return EditorScenePostImport{object: object(obj)}
+}
 func GetEditorScenePostImport(obj EditorScenePostImport) [1]Object { return obj.AsObject() }
-type EditorScenePostImportPlugin struct{ _EditorScenePostImportPlugin struct{}; object }
-func NewEditorScenePostImportPlugin(obj Object) EditorScenePostImportPlugin { return EditorScenePostImportPlugin{object: object(obj)} }
+
+type EditorScenePostImportPlugin struct {
+	_EditorScenePostImportPlugin struct{}
+	object
+}
+
+func NewEditorScenePostImportPlugin(obj Object) EditorScenePostImportPlugin {
+	return EditorScenePostImportPlugin{object: object(obj)}
+}
 func GetEditorScenePostImportPlugin(obj EditorScenePostImportPlugin) [1]Object { return obj.AsObject() }
-type EditorScript struct{ _EditorScript struct{}; object }
-func NewEditorScript(obj Object) EditorScript { return EditorScript{object: object(obj)} }
+
+type EditorScript struct {
+	_EditorScript struct{}
+	object
+}
+
+func NewEditorScript(obj Object) EditorScript    { return EditorScript{object: object(obj)} }
 func GetEditorScript(obj EditorScript) [1]Object { return obj.AsObject() }
-type EditorScriptPicker struct{ _EditorScriptPicker struct{}; object }
-func NewEditorScriptPicker(obj Object) EditorScriptPicker { return EditorScriptPicker{object: object(obj)} }
+
+type EditorScriptPicker struct {
+	_EditorScriptPicker struct{}
+	object
+}
+
+func NewEditorScriptPicker(obj Object) EditorScriptPicker {
+	return EditorScriptPicker{object: object(obj)}
+}
 func GetEditorScriptPicker(obj EditorScriptPicker) [1]Object { return obj.AsObject() }
-type EditorSelection struct{ _EditorSelection struct{}; object }
-func NewEditorSelection(obj Object) EditorSelection { return EditorSelection{object: object(obj)} }
+
+type EditorSelection struct {
+	_EditorSelection struct{}
+	object
+}
+
+func NewEditorSelection(obj Object) EditorSelection    { return EditorSelection{object: object(obj)} }
 func GetEditorSelection(obj EditorSelection) [1]Object { return obj.AsObject() }
-type EditorSettings struct{ _EditorSettings struct{}; object }
-func NewEditorSettings(obj Object) EditorSettings { return EditorSettings{object: object(obj)} }
+
+type EditorSettings struct {
+	_EditorSettings struct{}
+	object
+}
+
+func NewEditorSettings(obj Object) EditorSettings    { return EditorSettings{object: object(obj)} }
 func GetEditorSettings(obj EditorSettings) [1]Object { return obj.AsObject() }
-type EditorSpinSlider struct{ _EditorSpinSlider struct{}; object }
-func NewEditorSpinSlider(obj Object) EditorSpinSlider { return EditorSpinSlider{object: object(obj)} }
+
+type EditorSpinSlider struct {
+	_EditorSpinSlider struct{}
+	object
+}
+
+func NewEditorSpinSlider(obj Object) EditorSpinSlider    { return EditorSpinSlider{object: object(obj)} }
 func GetEditorSpinSlider(obj EditorSpinSlider) [1]Object { return obj.AsObject() }
-type EditorSyntaxHighlighter struct{ _EditorSyntaxHighlighter struct{}; object }
-func NewEditorSyntaxHighlighter(obj Object) EditorSyntaxHighlighter { return EditorSyntaxHighlighter{object: object(obj)} }
+
+type EditorSyntaxHighlighter struct {
+	_EditorSyntaxHighlighter struct{}
+	object
+}
+
+func NewEditorSyntaxHighlighter(obj Object) EditorSyntaxHighlighter {
+	return EditorSyntaxHighlighter{object: object(obj)}
+}
 func GetEditorSyntaxHighlighter(obj EditorSyntaxHighlighter) [1]Object { return obj.AsObject() }
-type EditorToaster struct{ _EditorToaster struct{}; object }
-func NewEditorToaster(obj Object) EditorToaster { return EditorToaster{object: object(obj)} }
+
+type EditorToaster struct {
+	_EditorToaster struct{}
+	object
+}
+
+func NewEditorToaster(obj Object) EditorToaster    { return EditorToaster{object: object(obj)} }
 func GetEditorToaster(obj EditorToaster) [1]Object { return obj.AsObject() }
-type EditorTranslationParserPlugin struct{ _EditorTranslationParserPlugin struct{}; object }
-func NewEditorTranslationParserPlugin(obj Object) EditorTranslationParserPlugin { return EditorTranslationParserPlugin{object: object(obj)} }
-func GetEditorTranslationParserPlugin(obj EditorTranslationParserPlugin) [1]Object { return obj.AsObject() }
-type EditorUndoRedoManager struct{ _EditorUndoRedoManager struct{}; object }
-func NewEditorUndoRedoManager(obj Object) EditorUndoRedoManager { return EditorUndoRedoManager{object: object(obj)} }
+
+type EditorTranslationParserPlugin struct {
+	_EditorTranslationParserPlugin struct{}
+	object
+}
+
+func NewEditorTranslationParserPlugin(obj Object) EditorTranslationParserPlugin {
+	return EditorTranslationParserPlugin{object: object(obj)}
+}
+func GetEditorTranslationParserPlugin(obj EditorTranslationParserPlugin) [1]Object {
+	return obj.AsObject()
+}
+
+type EditorUndoRedoManager struct {
+	_EditorUndoRedoManager struct{}
+	object
+}
+
+func NewEditorUndoRedoManager(obj Object) EditorUndoRedoManager {
+	return EditorUndoRedoManager{object: object(obj)}
+}
 func GetEditorUndoRedoManager(obj EditorUndoRedoManager) [1]Object { return obj.AsObject() }
-type EditorVCSInterface struct{ _EditorVCSInterface struct{}; object }
-func NewEditorVCSInterface(obj Object) EditorVCSInterface { return EditorVCSInterface{object: object(obj)} }
+
+type EditorVCSInterface struct {
+	_EditorVCSInterface struct{}
+	object
+}
+
+func NewEditorVCSInterface(obj Object) EditorVCSInterface {
+	return EditorVCSInterface{object: object(obj)}
+}
 func GetEditorVCSInterface(obj EditorVCSInterface) [1]Object { return obj.AsObject() }
-type EncodedObjectAsID struct{ _EncodedObjectAsID struct{}; object }
-func NewEncodedObjectAsID(obj Object) EncodedObjectAsID { return EncodedObjectAsID{object: object(obj)} }
+
+type EncodedObjectAsID struct {
+	_EncodedObjectAsID struct{}
+	object
+}
+
+func NewEncodedObjectAsID(obj Object) EncodedObjectAsID {
+	return EncodedObjectAsID{object: object(obj)}
+}
 func GetEncodedObjectAsID(obj EncodedObjectAsID) [1]Object { return obj.AsObject() }
-type Engine struct{ _Engine struct{}; object }
-func NewEngine(obj Object) Engine { return Engine{object: object(obj)} }
+
+type Engine struct {
+	_Engine struct{}
+	object
+}
+
+func NewEngine(obj Object) Engine    { return Engine{object: object(obj)} }
 func GetEngine(obj Engine) [1]Object { return obj.AsObject() }
-type EngineDebugger struct{ _EngineDebugger struct{}; object }
-func NewEngineDebugger(obj Object) EngineDebugger { return EngineDebugger{object: object(obj)} }
+
+type EngineDebugger struct {
+	_EngineDebugger struct{}
+	object
+}
+
+func NewEngineDebugger(obj Object) EngineDebugger    { return EngineDebugger{object: object(obj)} }
 func GetEngineDebugger(obj EngineDebugger) [1]Object { return obj.AsObject() }
-type EngineProfiler struct{ _EngineProfiler struct{}; object }
-func NewEngineProfiler(obj Object) EngineProfiler { return EngineProfiler{object: object(obj)} }
+
+type EngineProfiler struct {
+	_EngineProfiler struct{}
+	object
+}
+
+func NewEngineProfiler(obj Object) EngineProfiler    { return EngineProfiler{object: object(obj)} }
 func GetEngineProfiler(obj EngineProfiler) [1]Object { return obj.AsObject() }
-type Environment struct{ _Environment struct{}; object }
-func NewEnvironment(obj Object) Environment { return Environment{object: object(obj)} }
+
+type Environment struct {
+	_Environment struct{}
+	object
+}
+
+func NewEnvironment(obj Object) Environment    { return Environment{object: object(obj)} }
 func GetEnvironment(obj Environment) [1]Object { return obj.AsObject() }
-type Expression struct{ _Expression struct{}; object }
-func NewExpression(obj Object) Expression { return Expression{object: object(obj)} }
+
+type Expression struct {
+	_Expression struct{}
+	object
+}
+
+func NewExpression(obj Object) Expression    { return Expression{object: object(obj)} }
 func GetExpression(obj Expression) [1]Object { return obj.AsObject() }
-type ExternalTexture struct{ _ExternalTexture struct{}; object }
-func NewExternalTexture(obj Object) ExternalTexture { return ExternalTexture{object: object(obj)} }
+
+type ExternalTexture struct {
+	_ExternalTexture struct{}
+	object
+}
+
+func NewExternalTexture(obj Object) ExternalTexture    { return ExternalTexture{object: object(obj)} }
 func GetExternalTexture(obj ExternalTexture) [1]Object { return obj.AsObject() }
-type FABRIK3D struct{ _FABRIK3D struct{}; object }
-func NewFABRIK3D(obj Object) FABRIK3D { return FABRIK3D{object: object(obj)} }
+
+type FABRIK3D struct {
+	_FABRIK3D struct{}
+	object
+}
+
+func NewFABRIK3D(obj Object) FABRIK3D    { return FABRIK3D{object: object(obj)} }
 func GetFABRIK3D(obj FABRIK3D) [1]Object { return obj.AsObject() }
-type FBXDocument struct{ _FBXDocument struct{}; object }
-func NewFBXDocument(obj Object) FBXDocument { return FBXDocument{object: object(obj)} }
+
+type FBXDocument struct {
+	_FBXDocument struct{}
+	object
+}
+
+func NewFBXDocument(obj Object) FBXDocument    { return FBXDocument{object: object(obj)} }
 func GetFBXDocument(obj FBXDocument) [1]Object { return obj.AsObject() }
-type FBXState struct{ _FBXState struct{}; object }
-func NewFBXState(obj Object) FBXState { return FBXState{object: object(obj)} }
+
+type FBXState struct {
+	_FBXState struct{}
+	object
+}
+
+func NewFBXState(obj Object) FBXState    { return FBXState{object: object(obj)} }
 func GetFBXState(obj FBXState) [1]Object { return obj.AsObject() }
-type FastNoiseLite struct{ _FastNoiseLite struct{}; object }
-func NewFastNoiseLite(obj Object) FastNoiseLite { return FastNoiseLite{object: object(obj)} }
+
+type FastNoiseLite struct {
+	_FastNoiseLite struct{}
+	object
+}
+
+func NewFastNoiseLite(obj Object) FastNoiseLite    { return FastNoiseLite{object: object(obj)} }
 func GetFastNoiseLite(obj FastNoiseLite) [1]Object { return obj.AsObject() }
-type FileAccess struct{ _FileAccess struct{}; object }
-func NewFileAccess(obj Object) FileAccess { return FileAccess{object: object(obj)} }
+
+type FileAccess struct {
+	_FileAccess struct{}
+	object
+}
+
+func NewFileAccess(obj Object) FileAccess    { return FileAccess{object: object(obj)} }
 func GetFileAccess(obj FileAccess) [1]Object { return obj.AsObject() }
-type FileDialog struct{ _FileDialog struct{}; object }
-func NewFileDialog(obj Object) FileDialog { return FileDialog{object: object(obj)} }
+
+type FileDialog struct {
+	_FileDialog struct{}
+	object
+}
+
+func NewFileDialog(obj Object) FileDialog    { return FileDialog{object: object(obj)} }
 func GetFileDialog(obj FileDialog) [1]Object { return obj.AsObject() }
-type FileSystemDock struct{ _FileSystemDock struct{}; object }
-func NewFileSystemDock(obj Object) FileSystemDock { return FileSystemDock{object: object(obj)} }
+
+type FileSystemDock struct {
+	_FileSystemDock struct{}
+	object
+}
+
+func NewFileSystemDock(obj Object) FileSystemDock    { return FileSystemDock{object: object(obj)} }
 func GetFileSystemDock(obj FileSystemDock) [1]Object { return obj.AsObject() }
-type FlowContainer struct{ _FlowContainer struct{}; object }
-func NewFlowContainer(obj Object) FlowContainer { return FlowContainer{object: object(obj)} }
+
+type FlowContainer struct {
+	_FlowContainer struct{}
+	object
+}
+
+func NewFlowContainer(obj Object) FlowContainer    { return FlowContainer{object: object(obj)} }
 func GetFlowContainer(obj FlowContainer) [1]Object { return obj.AsObject() }
-type FogMaterial struct{ _FogMaterial struct{}; object }
-func NewFogMaterial(obj Object) FogMaterial { return FogMaterial{object: object(obj)} }
+
+type FogMaterial struct {
+	_FogMaterial struct{}
+	object
+}
+
+func NewFogMaterial(obj Object) FogMaterial    { return FogMaterial{object: object(obj)} }
 func GetFogMaterial(obj FogMaterial) [1]Object { return obj.AsObject() }
-type FogVolume struct{ _FogVolume struct{}; object }
-func NewFogVolume(obj Object) FogVolume { return FogVolume{object: object(obj)} }
+
+type FogVolume struct {
+	_FogVolume struct{}
+	object
+}
+
+func NewFogVolume(obj Object) FogVolume    { return FogVolume{object: object(obj)} }
 func GetFogVolume(obj FogVolume) [1]Object { return obj.AsObject() }
-type FoldableContainer struct{ _FoldableContainer struct{}; object }
-func NewFoldableContainer(obj Object) FoldableContainer { return FoldableContainer{object: object(obj)} }
+
+type FoldableContainer struct {
+	_FoldableContainer struct{}
+	object
+}
+
+func NewFoldableContainer(obj Object) FoldableContainer {
+	return FoldableContainer{object: object(obj)}
+}
 func GetFoldableContainer(obj FoldableContainer) [1]Object { return obj.AsObject() }
-type FoldableGroup struct{ _FoldableGroup struct{}; object }
-func NewFoldableGroup(obj Object) FoldableGroup { return FoldableGroup{object: object(obj)} }
+
+type FoldableGroup struct {
+	_FoldableGroup struct{}
+	object
+}
+
+func NewFoldableGroup(obj Object) FoldableGroup    { return FoldableGroup{object: object(obj)} }
 func GetFoldableGroup(obj FoldableGroup) [1]Object { return obj.AsObject() }
-type Font struct{ _Font struct{}; object }
-func NewFont(obj Object) Font { return Font{object: object(obj)} }
+
+type Font struct {
+	_Font struct{}
+	object
+}
+
+func NewFont(obj Object) Font    { return Font{object: object(obj)} }
 func GetFont(obj Font) [1]Object { return obj.AsObject() }
-type FontFile struct{ _FontFile struct{}; object }
-func NewFontFile(obj Object) FontFile { return FontFile{object: object(obj)} }
+
+type FontFile struct {
+	_FontFile struct{}
+	object
+}
+
+func NewFontFile(obj Object) FontFile    { return FontFile{object: object(obj)} }
 func GetFontFile(obj FontFile) [1]Object { return obj.AsObject() }
-type FontVariation struct{ _FontVariation struct{}; object }
-func NewFontVariation(obj Object) FontVariation { return FontVariation{object: object(obj)} }
+
+type FontVariation struct {
+	_FontVariation struct{}
+	object
+}
+
+func NewFontVariation(obj Object) FontVariation    { return FontVariation{object: object(obj)} }
 func GetFontVariation(obj FontVariation) [1]Object { return obj.AsObject() }
-type FramebufferCacheRD struct{ _FramebufferCacheRD struct{}; object }
-func NewFramebufferCacheRD(obj Object) FramebufferCacheRD { return FramebufferCacheRD{object: object(obj)} }
+
+type FramebufferCacheRD struct {
+	_FramebufferCacheRD struct{}
+	object
+}
+
+func NewFramebufferCacheRD(obj Object) FramebufferCacheRD {
+	return FramebufferCacheRD{object: object(obj)}
+}
 func GetFramebufferCacheRD(obj FramebufferCacheRD) [1]Object { return obj.AsObject() }
-type GDExtension struct{ _GDExtension struct{}; object }
-func NewGDExtension(obj Object) GDExtension { return GDExtension{object: object(obj)} }
+
+type FuzzySearch struct {
+	_FuzzySearch struct{}
+	object
+}
+
+func NewFuzzySearch(obj Object) FuzzySearch    { return FuzzySearch{object: object(obj)} }
+func GetFuzzySearch(obj FuzzySearch) [1]Object { return obj.AsObject() }
+
+type FuzzySearchMatch struct {
+	_FuzzySearchMatch struct{}
+	object
+}
+
+func NewFuzzySearchMatch(obj Object) FuzzySearchMatch    { return FuzzySearchMatch{object: object(obj)} }
+func GetFuzzySearchMatch(obj FuzzySearchMatch) [1]Object { return obj.AsObject() }
+
+type GDExtension struct {
+	_GDExtension struct{}
+	object
+}
+
+func NewGDExtension(obj Object) GDExtension    { return GDExtension{object: object(obj)} }
 func GetGDExtension(obj GDExtension) [1]Object { return obj.AsObject() }
-type GDExtensionManager struct{ _GDExtensionManager struct{}; object }
-func NewGDExtensionManager(obj Object) GDExtensionManager { return GDExtensionManager{object: object(obj)} }
+
+type GDExtensionManager struct {
+	_GDExtensionManager struct{}
+	object
+}
+
+func NewGDExtensionManager(obj Object) GDExtensionManager {
+	return GDExtensionManager{object: object(obj)}
+}
 func GetGDExtensionManager(obj GDExtensionManager) [1]Object { return obj.AsObject() }
-type GDScript struct{ _GDScript struct{}; object }
-func NewGDScript(obj Object) GDScript { return GDScript{object: object(obj)} }
+
+type GDScript struct {
+	_GDScript struct{}
+	object
+}
+
+func NewGDScript(obj Object) GDScript    { return GDScript{object: object(obj)} }
 func GetGDScript(obj GDScript) [1]Object { return obj.AsObject() }
-type GDScriptLanguageProtocol struct{ _GDScriptLanguageProtocol struct{}; object }
-func NewGDScriptLanguageProtocol(obj Object) GDScriptLanguageProtocol { return GDScriptLanguageProtocol{object: object(obj)} }
+
+type GDScriptLanguageProtocol struct {
+	_GDScriptLanguageProtocol struct{}
+	object
+}
+
+func NewGDScriptLanguageProtocol(obj Object) GDScriptLanguageProtocol {
+	return GDScriptLanguageProtocol{object: object(obj)}
+}
 func GetGDScriptLanguageProtocol(obj GDScriptLanguageProtocol) [1]Object { return obj.AsObject() }
-type GDScriptSyntaxHighlighter struct{ _GDScriptSyntaxHighlighter struct{}; object }
-func NewGDScriptSyntaxHighlighter(obj Object) GDScriptSyntaxHighlighter { return GDScriptSyntaxHighlighter{object: object(obj)} }
+
+type GDScriptSyntaxHighlighter struct {
+	_GDScriptSyntaxHighlighter struct{}
+	object
+}
+
+func NewGDScriptSyntaxHighlighter(obj Object) GDScriptSyntaxHighlighter {
+	return GDScriptSyntaxHighlighter{object: object(obj)}
+}
 func GetGDScriptSyntaxHighlighter(obj GDScriptSyntaxHighlighter) [1]Object { return obj.AsObject() }
-type GDScriptTextDocument struct{ _GDScriptTextDocument struct{}; object }
-func NewGDScriptTextDocument(obj Object) GDScriptTextDocument { return GDScriptTextDocument{object: object(obj)} }
+
+type GDScriptTextDocument struct {
+	_GDScriptTextDocument struct{}
+	object
+}
+
+func NewGDScriptTextDocument(obj Object) GDScriptTextDocument {
+	return GDScriptTextDocument{object: object(obj)}
+}
 func GetGDScriptTextDocument(obj GDScriptTextDocument) [1]Object { return obj.AsObject() }
-type GDScriptWorkspace struct{ _GDScriptWorkspace struct{}; object }
-func NewGDScriptWorkspace(obj Object) GDScriptWorkspace { return GDScriptWorkspace{object: object(obj)} }
+
+type GDScriptWorkspace struct {
+	_GDScriptWorkspace struct{}
+	object
+}
+
+func NewGDScriptWorkspace(obj Object) GDScriptWorkspace {
+	return GDScriptWorkspace{object: object(obj)}
+}
 func GetGDScriptWorkspace(obj GDScriptWorkspace) [1]Object { return obj.AsObject() }
-type GLTFAccessor struct{ _GLTFAccessor struct{}; object }
-func NewGLTFAccessor(obj Object) GLTFAccessor { return GLTFAccessor{object: object(obj)} }
+
+type GLTFAccessor struct {
+	_GLTFAccessor struct{}
+	object
+}
+
+func NewGLTFAccessor(obj Object) GLTFAccessor    { return GLTFAccessor{object: object(obj)} }
 func GetGLTFAccessor(obj GLTFAccessor) [1]Object { return obj.AsObject() }
-type GLTFAnimation struct{ _GLTFAnimation struct{}; object }
-func NewGLTFAnimation(obj Object) GLTFAnimation { return GLTFAnimation{object: object(obj)} }
+
+type GLTFAnimation struct {
+	_GLTFAnimation struct{}
+	object
+}
+
+func NewGLTFAnimation(obj Object) GLTFAnimation    { return GLTFAnimation{object: object(obj)} }
 func GetGLTFAnimation(obj GLTFAnimation) [1]Object { return obj.AsObject() }
-type GLTFBufferView struct{ _GLTFBufferView struct{}; object }
-func NewGLTFBufferView(obj Object) GLTFBufferView { return GLTFBufferView{object: object(obj)} }
+
+type GLTFBufferView struct {
+	_GLTFBufferView struct{}
+	object
+}
+
+func NewGLTFBufferView(obj Object) GLTFBufferView    { return GLTFBufferView{object: object(obj)} }
 func GetGLTFBufferView(obj GLTFBufferView) [1]Object { return obj.AsObject() }
-type GLTFCamera struct{ _GLTFCamera struct{}; object }
-func NewGLTFCamera(obj Object) GLTFCamera { return GLTFCamera{object: object(obj)} }
+
+type GLTFCamera struct {
+	_GLTFCamera struct{}
+	object
+}
+
+func NewGLTFCamera(obj Object) GLTFCamera    { return GLTFCamera{object: object(obj)} }
 func GetGLTFCamera(obj GLTFCamera) [1]Object { return obj.AsObject() }
-type GLTFDocument struct{ _GLTFDocument struct{}; object }
-func NewGLTFDocument(obj Object) GLTFDocument { return GLTFDocument{object: object(obj)} }
+
+type GLTFDocument struct {
+	_GLTFDocument struct{}
+	object
+}
+
+func NewGLTFDocument(obj Object) GLTFDocument    { return GLTFDocument{object: object(obj)} }
 func GetGLTFDocument(obj GLTFDocument) [1]Object { return obj.AsObject() }
-type GLTFDocumentExtension struct{ _GLTFDocumentExtension struct{}; object }
-func NewGLTFDocumentExtension(obj Object) GLTFDocumentExtension { return GLTFDocumentExtension{object: object(obj)} }
+
+type GLTFDocumentExtension struct {
+	_GLTFDocumentExtension struct{}
+	object
+}
+
+func NewGLTFDocumentExtension(obj Object) GLTFDocumentExtension {
+	return GLTFDocumentExtension{object: object(obj)}
+}
 func GetGLTFDocumentExtension(obj GLTFDocumentExtension) [1]Object { return obj.AsObject() }
-type GLTFDocumentExtensionConvertImporterMesh struct{ _GLTFDocumentExtensionConvertImporterMesh struct{}; object }
-func NewGLTFDocumentExtensionConvertImporterMesh(obj Object) GLTFDocumentExtensionConvertImporterMesh { return GLTFDocumentExtensionConvertImporterMesh{object: object(obj)} }
-func GetGLTFDocumentExtensionConvertImporterMesh(obj GLTFDocumentExtensionConvertImporterMesh) [1]Object { return obj.AsObject() }
-type GLTFLight struct{ _GLTFLight struct{}; object }
-func NewGLTFLight(obj Object) GLTFLight { return GLTFLight{object: object(obj)} }
+
+type GLTFDocumentExtensionConvertImporterMesh struct {
+	_GLTFDocumentExtensionConvertImporterMesh struct{}
+	object
+}
+
+func NewGLTFDocumentExtensionConvertImporterMesh(obj Object) GLTFDocumentExtensionConvertImporterMesh {
+	return GLTFDocumentExtensionConvertImporterMesh{object: object(obj)}
+}
+func GetGLTFDocumentExtensionConvertImporterMesh(obj GLTFDocumentExtensionConvertImporterMesh) [1]Object {
+	return obj.AsObject()
+}
+
+type GLTFLight struct {
+	_GLTFLight struct{}
+	object
+}
+
+func NewGLTFLight(obj Object) GLTFLight    { return GLTFLight{object: object(obj)} }
 func GetGLTFLight(obj GLTFLight) [1]Object { return obj.AsObject() }
-type GLTFMesh struct{ _GLTFMesh struct{}; object }
-func NewGLTFMesh(obj Object) GLTFMesh { return GLTFMesh{object: object(obj)} }
+
+type GLTFMesh struct {
+	_GLTFMesh struct{}
+	object
+}
+
+func NewGLTFMesh(obj Object) GLTFMesh    { return GLTFMesh{object: object(obj)} }
 func GetGLTFMesh(obj GLTFMesh) [1]Object { return obj.AsObject() }
-type GLTFNode struct{ _GLTFNode struct{}; object }
-func NewGLTFNode(obj Object) GLTFNode { return GLTFNode{object: object(obj)} }
+
+type GLTFNode struct {
+	_GLTFNode struct{}
+	object
+}
+
+func NewGLTFNode(obj Object) GLTFNode    { return GLTFNode{object: object(obj)} }
 func GetGLTFNode(obj GLTFNode) [1]Object { return obj.AsObject() }
-type GLTFObjectModelProperty struct{ _GLTFObjectModelProperty struct{}; object }
-func NewGLTFObjectModelProperty(obj Object) GLTFObjectModelProperty { return GLTFObjectModelProperty{object: object(obj)} }
+
+type GLTFObjectModelProperty struct {
+	_GLTFObjectModelProperty struct{}
+	object
+}
+
+func NewGLTFObjectModelProperty(obj Object) GLTFObjectModelProperty {
+	return GLTFObjectModelProperty{object: object(obj)}
+}
 func GetGLTFObjectModelProperty(obj GLTFObjectModelProperty) [1]Object { return obj.AsObject() }
-type GLTFPhysicsBody struct{ _GLTFPhysicsBody struct{}; object }
-func NewGLTFPhysicsBody(obj Object) GLTFPhysicsBody { return GLTFPhysicsBody{object: object(obj)} }
+
+type GLTFPhysicsBody struct {
+	_GLTFPhysicsBody struct{}
+	object
+}
+
+func NewGLTFPhysicsBody(obj Object) GLTFPhysicsBody    { return GLTFPhysicsBody{object: object(obj)} }
 func GetGLTFPhysicsBody(obj GLTFPhysicsBody) [1]Object { return obj.AsObject() }
-type GLTFPhysicsShape struct{ _GLTFPhysicsShape struct{}; object }
-func NewGLTFPhysicsShape(obj Object) GLTFPhysicsShape { return GLTFPhysicsShape{object: object(obj)} }
+
+type GLTFPhysicsShape struct {
+	_GLTFPhysicsShape struct{}
+	object
+}
+
+func NewGLTFPhysicsShape(obj Object) GLTFPhysicsShape    { return GLTFPhysicsShape{object: object(obj)} }
 func GetGLTFPhysicsShape(obj GLTFPhysicsShape) [1]Object { return obj.AsObject() }
-type GLTFSkeleton struct{ _GLTFSkeleton struct{}; object }
-func NewGLTFSkeleton(obj Object) GLTFSkeleton { return GLTFSkeleton{object: object(obj)} }
+
+type GLTFSkeleton struct {
+	_GLTFSkeleton struct{}
+	object
+}
+
+func NewGLTFSkeleton(obj Object) GLTFSkeleton    { return GLTFSkeleton{object: object(obj)} }
 func GetGLTFSkeleton(obj GLTFSkeleton) [1]Object { return obj.AsObject() }
-type GLTFSkin struct{ _GLTFSkin struct{}; object }
-func NewGLTFSkin(obj Object) GLTFSkin { return GLTFSkin{object: object(obj)} }
+
+type GLTFSkin struct {
+	_GLTFSkin struct{}
+	object
+}
+
+func NewGLTFSkin(obj Object) GLTFSkin    { return GLTFSkin{object: object(obj)} }
 func GetGLTFSkin(obj GLTFSkin) [1]Object { return obj.AsObject() }
-type GLTFSpecGloss struct{ _GLTFSpecGloss struct{}; object }
-func NewGLTFSpecGloss(obj Object) GLTFSpecGloss { return GLTFSpecGloss{object: object(obj)} }
+
+type GLTFSpecGloss struct {
+	_GLTFSpecGloss struct{}
+	object
+}
+
+func NewGLTFSpecGloss(obj Object) GLTFSpecGloss    { return GLTFSpecGloss{object: object(obj)} }
 func GetGLTFSpecGloss(obj GLTFSpecGloss) [1]Object { return obj.AsObject() }
-type GLTFState struct{ _GLTFState struct{}; object }
-func NewGLTFState(obj Object) GLTFState { return GLTFState{object: object(obj)} }
+
+type GLTFState struct {
+	_GLTFState struct{}
+	object
+}
+
+func NewGLTFState(obj Object) GLTFState    { return GLTFState{object: object(obj)} }
 func GetGLTFState(obj GLTFState) [1]Object { return obj.AsObject() }
-type GLTFTexture struct{ _GLTFTexture struct{}; object }
-func NewGLTFTexture(obj Object) GLTFTexture { return GLTFTexture{object: object(obj)} }
+
+type GLTFTexture struct {
+	_GLTFTexture struct{}
+	object
+}
+
+func NewGLTFTexture(obj Object) GLTFTexture    { return GLTFTexture{object: object(obj)} }
 func GetGLTFTexture(obj GLTFTexture) [1]Object { return obj.AsObject() }
-type GLTFTextureSampler struct{ _GLTFTextureSampler struct{}; object }
-func NewGLTFTextureSampler(obj Object) GLTFTextureSampler { return GLTFTextureSampler{object: object(obj)} }
+
+type GLTFTextureSampler struct {
+	_GLTFTextureSampler struct{}
+	object
+}
+
+func NewGLTFTextureSampler(obj Object) GLTFTextureSampler {
+	return GLTFTextureSampler{object: object(obj)}
+}
 func GetGLTFTextureSampler(obj GLTFTextureSampler) [1]Object { return obj.AsObject() }
-type GPUParticles2D struct{ _GPUParticles2D struct{}; object }
-func NewGPUParticles2D(obj Object) GPUParticles2D { return GPUParticles2D{object: object(obj)} }
+
+type GPUParticles2D struct {
+	_GPUParticles2D struct{}
+	object
+}
+
+func NewGPUParticles2D(obj Object) GPUParticles2D    { return GPUParticles2D{object: object(obj)} }
 func GetGPUParticles2D(obj GPUParticles2D) [1]Object { return obj.AsObject() }
-type GPUParticles3D struct{ _GPUParticles3D struct{}; object }
-func NewGPUParticles3D(obj Object) GPUParticles3D { return GPUParticles3D{object: object(obj)} }
+
+type GPUParticles3D struct {
+	_GPUParticles3D struct{}
+	object
+}
+
+func NewGPUParticles3D(obj Object) GPUParticles3D    { return GPUParticles3D{object: object(obj)} }
 func GetGPUParticles3D(obj GPUParticles3D) [1]Object { return obj.AsObject() }
-type GPUParticlesAttractor3D struct{ _GPUParticlesAttractor3D struct{}; object }
-func NewGPUParticlesAttractor3D(obj Object) GPUParticlesAttractor3D { return GPUParticlesAttractor3D{object: object(obj)} }
+
+type GPUParticlesAttractor3D struct {
+	_GPUParticlesAttractor3D struct{}
+	object
+}
+
+func NewGPUParticlesAttractor3D(obj Object) GPUParticlesAttractor3D {
+	return GPUParticlesAttractor3D{object: object(obj)}
+}
 func GetGPUParticlesAttractor3D(obj GPUParticlesAttractor3D) [1]Object { return obj.AsObject() }
-type GPUParticlesAttractorBox3D struct{ _GPUParticlesAttractorBox3D struct{}; object }
-func NewGPUParticlesAttractorBox3D(obj Object) GPUParticlesAttractorBox3D { return GPUParticlesAttractorBox3D{object: object(obj)} }
+
+type GPUParticlesAttractorBox3D struct {
+	_GPUParticlesAttractorBox3D struct{}
+	object
+}
+
+func NewGPUParticlesAttractorBox3D(obj Object) GPUParticlesAttractorBox3D {
+	return GPUParticlesAttractorBox3D{object: object(obj)}
+}
 func GetGPUParticlesAttractorBox3D(obj GPUParticlesAttractorBox3D) [1]Object { return obj.AsObject() }
-type GPUParticlesAttractorSphere3D struct{ _GPUParticlesAttractorSphere3D struct{}; object }
-func NewGPUParticlesAttractorSphere3D(obj Object) GPUParticlesAttractorSphere3D { return GPUParticlesAttractorSphere3D{object: object(obj)} }
-func GetGPUParticlesAttractorSphere3D(obj GPUParticlesAttractorSphere3D) [1]Object { return obj.AsObject() }
-type GPUParticlesAttractorVectorField3D struct{ _GPUParticlesAttractorVectorField3D struct{}; object }
-func NewGPUParticlesAttractorVectorField3D(obj Object) GPUParticlesAttractorVectorField3D { return GPUParticlesAttractorVectorField3D{object: object(obj)} }
-func GetGPUParticlesAttractorVectorField3D(obj GPUParticlesAttractorVectorField3D) [1]Object { return obj.AsObject() }
-type GPUParticlesCollision3D struct{ _GPUParticlesCollision3D struct{}; object }
-func NewGPUParticlesCollision3D(obj Object) GPUParticlesCollision3D { return GPUParticlesCollision3D{object: object(obj)} }
+
+type GPUParticlesAttractorSphere3D struct {
+	_GPUParticlesAttractorSphere3D struct{}
+	object
+}
+
+func NewGPUParticlesAttractorSphere3D(obj Object) GPUParticlesAttractorSphere3D {
+	return GPUParticlesAttractorSphere3D{object: object(obj)}
+}
+func GetGPUParticlesAttractorSphere3D(obj GPUParticlesAttractorSphere3D) [1]Object {
+	return obj.AsObject()
+}
+
+type GPUParticlesAttractorVectorField3D struct {
+	_GPUParticlesAttractorVectorField3D struct{}
+	object
+}
+
+func NewGPUParticlesAttractorVectorField3D(obj Object) GPUParticlesAttractorVectorField3D {
+	return GPUParticlesAttractorVectorField3D{object: object(obj)}
+}
+func GetGPUParticlesAttractorVectorField3D(obj GPUParticlesAttractorVectorField3D) [1]Object {
+	return obj.AsObject()
+}
+
+type GPUParticlesCollision3D struct {
+	_GPUParticlesCollision3D struct{}
+	object
+}
+
+func NewGPUParticlesCollision3D(obj Object) GPUParticlesCollision3D {
+	return GPUParticlesCollision3D{object: object(obj)}
+}
 func GetGPUParticlesCollision3D(obj GPUParticlesCollision3D) [1]Object { return obj.AsObject() }
-type GPUParticlesCollisionBox3D struct{ _GPUParticlesCollisionBox3D struct{}; object }
-func NewGPUParticlesCollisionBox3D(obj Object) GPUParticlesCollisionBox3D { return GPUParticlesCollisionBox3D{object: object(obj)} }
+
+type GPUParticlesCollisionBox3D struct {
+	_GPUParticlesCollisionBox3D struct{}
+	object
+}
+
+func NewGPUParticlesCollisionBox3D(obj Object) GPUParticlesCollisionBox3D {
+	return GPUParticlesCollisionBox3D{object: object(obj)}
+}
 func GetGPUParticlesCollisionBox3D(obj GPUParticlesCollisionBox3D) [1]Object { return obj.AsObject() }
-type GPUParticlesCollisionHeightField3D struct{ _GPUParticlesCollisionHeightField3D struct{}; object }
-func NewGPUParticlesCollisionHeightField3D(obj Object) GPUParticlesCollisionHeightField3D { return GPUParticlesCollisionHeightField3D{object: object(obj)} }
-func GetGPUParticlesCollisionHeightField3D(obj GPUParticlesCollisionHeightField3D) [1]Object { return obj.AsObject() }
-type GPUParticlesCollisionSDF3D struct{ _GPUParticlesCollisionSDF3D struct{}; object }
-func NewGPUParticlesCollisionSDF3D(obj Object) GPUParticlesCollisionSDF3D { return GPUParticlesCollisionSDF3D{object: object(obj)} }
+
+type GPUParticlesCollisionHeightField3D struct {
+	_GPUParticlesCollisionHeightField3D struct{}
+	object
+}
+
+func NewGPUParticlesCollisionHeightField3D(obj Object) GPUParticlesCollisionHeightField3D {
+	return GPUParticlesCollisionHeightField3D{object: object(obj)}
+}
+func GetGPUParticlesCollisionHeightField3D(obj GPUParticlesCollisionHeightField3D) [1]Object {
+	return obj.AsObject()
+}
+
+type GPUParticlesCollisionSDF3D struct {
+	_GPUParticlesCollisionSDF3D struct{}
+	object
+}
+
+func NewGPUParticlesCollisionSDF3D(obj Object) GPUParticlesCollisionSDF3D {
+	return GPUParticlesCollisionSDF3D{object: object(obj)}
+}
 func GetGPUParticlesCollisionSDF3D(obj GPUParticlesCollisionSDF3D) [1]Object { return obj.AsObject() }
-type GPUParticlesCollisionSphere3D struct{ _GPUParticlesCollisionSphere3D struct{}; object }
-func NewGPUParticlesCollisionSphere3D(obj Object) GPUParticlesCollisionSphere3D { return GPUParticlesCollisionSphere3D{object: object(obj)} }
-func GetGPUParticlesCollisionSphere3D(obj GPUParticlesCollisionSphere3D) [1]Object { return obj.AsObject() }
-type Generic6DOFJoint3D struct{ _Generic6DOFJoint3D struct{}; object }
-func NewGeneric6DOFJoint3D(obj Object) Generic6DOFJoint3D { return Generic6DOFJoint3D{object: object(obj)} }
+
+type GPUParticlesCollisionSphere3D struct {
+	_GPUParticlesCollisionSphere3D struct{}
+	object
+}
+
+func NewGPUParticlesCollisionSphere3D(obj Object) GPUParticlesCollisionSphere3D {
+	return GPUParticlesCollisionSphere3D{object: object(obj)}
+}
+func GetGPUParticlesCollisionSphere3D(obj GPUParticlesCollisionSphere3D) [1]Object {
+	return obj.AsObject()
+}
+
+type Generic6DOFJoint3D struct {
+	_Generic6DOFJoint3D struct{}
+	object
+}
+
+func NewGeneric6DOFJoint3D(obj Object) Generic6DOFJoint3D {
+	return Generic6DOFJoint3D{object: object(obj)}
+}
 func GetGeneric6DOFJoint3D(obj Generic6DOFJoint3D) [1]Object { return obj.AsObject() }
-type Geometry2D struct{ _Geometry2D struct{}; object }
-func NewGeometry2D(obj Object) Geometry2D { return Geometry2D{object: object(obj)} }
+
+type Geometry2D struct {
+	_Geometry2D struct{}
+	object
+}
+
+func NewGeometry2D(obj Object) Geometry2D    { return Geometry2D{object: object(obj)} }
 func GetGeometry2D(obj Geometry2D) [1]Object { return obj.AsObject() }
-type Geometry3D struct{ _Geometry3D struct{}; object }
-func NewGeometry3D(obj Object) Geometry3D { return Geometry3D{object: object(obj)} }
+
+type Geometry3D struct {
+	_Geometry3D struct{}
+	object
+}
+
+func NewGeometry3D(obj Object) Geometry3D    { return Geometry3D{object: object(obj)} }
 func GetGeometry3D(obj Geometry3D) [1]Object { return obj.AsObject() }
-type GeometryInstance3D struct{ _GeometryInstance3D struct{}; object }
-func NewGeometryInstance3D(obj Object) GeometryInstance3D { return GeometryInstance3D{object: object(obj)} }
+
+type GeometryInstance3D struct {
+	_GeometryInstance3D struct{}
+	object
+}
+
+func NewGeometryInstance3D(obj Object) GeometryInstance3D {
+	return GeometryInstance3D{object: object(obj)}
+}
 func GetGeometryInstance3D(obj GeometryInstance3D) [1]Object { return obj.AsObject() }
-type Startup struct{ _Startup struct{}; object }
-func NewStartup(obj Object) Startup { return Startup{object: object(obj)} }
+
+type Startup struct {
+	_Startup struct{}
+	object
+}
+
+func NewStartup(obj Object) Startup    { return Startup{object: object(obj)} }
 func GetStartup(obj Startup) [1]Object { return obj.AsObject() }
-type Gradient struct{ _Gradient struct{}; object }
-func NewGradient(obj Object) Gradient { return Gradient{object: object(obj)} }
+
+type Gradient struct {
+	_Gradient struct{}
+	object
+}
+
+func NewGradient(obj Object) Gradient    { return Gradient{object: object(obj)} }
 func GetGradient(obj Gradient) [1]Object { return obj.AsObject() }
-type GradientTexture1D struct{ _GradientTexture1D struct{}; object }
-func NewGradientTexture1D(obj Object) GradientTexture1D { return GradientTexture1D{object: object(obj)} }
+
+type GradientTexture1D struct {
+	_GradientTexture1D struct{}
+	object
+}
+
+func NewGradientTexture1D(obj Object) GradientTexture1D {
+	return GradientTexture1D{object: object(obj)}
+}
 func GetGradientTexture1D(obj GradientTexture1D) [1]Object { return obj.AsObject() }
-type GradientTexture2D struct{ _GradientTexture2D struct{}; object }
-func NewGradientTexture2D(obj Object) GradientTexture2D { return GradientTexture2D{object: object(obj)} }
+
+type GradientTexture2D struct {
+	_GradientTexture2D struct{}
+	object
+}
+
+func NewGradientTexture2D(obj Object) GradientTexture2D {
+	return GradientTexture2D{object: object(obj)}
+}
 func GetGradientTexture2D(obj GradientTexture2D) [1]Object { return obj.AsObject() }
-type GraphEdit struct{ _GraphEdit struct{}; object }
-func NewGraphEdit(obj Object) GraphEdit { return GraphEdit{object: object(obj)} }
+
+type GraphEdit struct {
+	_GraphEdit struct{}
+	object
+}
+
+func NewGraphEdit(obj Object) GraphEdit    { return GraphEdit{object: object(obj)} }
 func GetGraphEdit(obj GraphEdit) [1]Object { return obj.AsObject() }
-type GraphElement struct{ _GraphElement struct{}; object }
-func NewGraphElement(obj Object) GraphElement { return GraphElement{object: object(obj)} }
+
+type GraphElement struct {
+	_GraphElement struct{}
+	object
+}
+
+func NewGraphElement(obj Object) GraphElement    { return GraphElement{object: object(obj)} }
 func GetGraphElement(obj GraphElement) [1]Object { return obj.AsObject() }
-type GraphFrame struct{ _GraphFrame struct{}; object }
-func NewGraphFrame(obj Object) GraphFrame { return GraphFrame{object: object(obj)} }
+
+type GraphFrame struct {
+	_GraphFrame struct{}
+	object
+}
+
+func NewGraphFrame(obj Object) GraphFrame    { return GraphFrame{object: object(obj)} }
 func GetGraphFrame(obj GraphFrame) [1]Object { return obj.AsObject() }
-type GraphNode struct{ _GraphNode struct{}; object }
-func NewGraphNode(obj Object) GraphNode { return GraphNode{object: object(obj)} }
+
+type GraphNode struct {
+	_GraphNode struct{}
+	object
+}
+
+func NewGraphNode(obj Object) GraphNode    { return GraphNode{object: object(obj)} }
 func GetGraphNode(obj GraphNode) [1]Object { return obj.AsObject() }
-type GridContainer struct{ _GridContainer struct{}; object }
-func NewGridContainer(obj Object) GridContainer { return GridContainer{object: object(obj)} }
+
+type GridContainer struct {
+	_GridContainer struct{}
+	object
+}
+
+func NewGridContainer(obj Object) GridContainer    { return GridContainer{object: object(obj)} }
 func GetGridContainer(obj GridContainer) [1]Object { return obj.AsObject() }
-type GridMap struct{ _GridMap struct{}; object }
-func NewGridMap(obj Object) GridMap { return GridMap{object: object(obj)} }
+
+type GridMap struct {
+	_GridMap struct{}
+	object
+}
+
+func NewGridMap(obj Object) GridMap    { return GridMap{object: object(obj)} }
 func GetGridMap(obj GridMap) [1]Object { return obj.AsObject() }
-type GridMapEditorPlugin struct{ _GridMapEditorPlugin struct{}; object }
-func NewGridMapEditorPlugin(obj Object) GridMapEditorPlugin { return GridMapEditorPlugin{object: object(obj)} }
+
+type GridMapEditorPlugin struct {
+	_GridMapEditorPlugin struct{}
+	object
+}
+
+func NewGridMapEditorPlugin(obj Object) GridMapEditorPlugin {
+	return GridMapEditorPlugin{object: object(obj)}
+}
 func GetGridMapEditorPlugin(obj GridMapEditorPlugin) [1]Object { return obj.AsObject() }
-type GrooveJoint2D struct{ _GrooveJoint2D struct{}; object }
-func NewGrooveJoint2D(obj Object) GrooveJoint2D { return GrooveJoint2D{object: object(obj)} }
+
+type GrooveJoint2D struct {
+	_GrooveJoint2D struct{}
+	object
+}
+
+func NewGrooveJoint2D(obj Object) GrooveJoint2D    { return GrooveJoint2D{object: object(obj)} }
 func GetGrooveJoint2D(obj GrooveJoint2D) [1]Object { return obj.AsObject() }
-type HBoxContainer struct{ _HBoxContainer struct{}; object }
-func NewHBoxContainer(obj Object) HBoxContainer { return HBoxContainer{object: object(obj)} }
+
+type HBoxContainer struct {
+	_HBoxContainer struct{}
+	object
+}
+
+func NewHBoxContainer(obj Object) HBoxContainer    { return HBoxContainer{object: object(obj)} }
 func GetHBoxContainer(obj HBoxContainer) [1]Object { return obj.AsObject() }
-type HFlowContainer struct{ _HFlowContainer struct{}; object }
-func NewHFlowContainer(obj Object) HFlowContainer { return HFlowContainer{object: object(obj)} }
+
+type HFlowContainer struct {
+	_HFlowContainer struct{}
+	object
+}
+
+func NewHFlowContainer(obj Object) HFlowContainer    { return HFlowContainer{object: object(obj)} }
 func GetHFlowContainer(obj HFlowContainer) [1]Object { return obj.AsObject() }
-type HMACContext struct{ _HMACContext struct{}; object }
-func NewHMACContext(obj Object) HMACContext { return HMACContext{object: object(obj)} }
+
+type HMACContext struct {
+	_HMACContext struct{}
+	object
+}
+
+func NewHMACContext(obj Object) HMACContext    { return HMACContext{object: object(obj)} }
 func GetHMACContext(obj HMACContext) [1]Object { return obj.AsObject() }
-type HScrollBar struct{ _HScrollBar struct{}; object }
-func NewHScrollBar(obj Object) HScrollBar { return HScrollBar{object: object(obj)} }
+
+type HScrollBar struct {
+	_HScrollBar struct{}
+	object
+}
+
+func NewHScrollBar(obj Object) HScrollBar    { return HScrollBar{object: object(obj)} }
 func GetHScrollBar(obj HScrollBar) [1]Object { return obj.AsObject() }
-type HSeparator struct{ _HSeparator struct{}; object }
-func NewHSeparator(obj Object) HSeparator { return HSeparator{object: object(obj)} }
+
+type HSeparator struct {
+	_HSeparator struct{}
+	object
+}
+
+func NewHSeparator(obj Object) HSeparator    { return HSeparator{object: object(obj)} }
 func GetHSeparator(obj HSeparator) [1]Object { return obj.AsObject() }
-type HSlider struct{ _HSlider struct{}; object }
-func NewHSlider(obj Object) HSlider { return HSlider{object: object(obj)} }
+
+type HSlider struct {
+	_HSlider struct{}
+	object
+}
+
+func NewHSlider(obj Object) HSlider    { return HSlider{object: object(obj)} }
 func GetHSlider(obj HSlider) [1]Object { return obj.AsObject() }
-type HSplitContainer struct{ _HSplitContainer struct{}; object }
-func NewHSplitContainer(obj Object) HSplitContainer { return HSplitContainer{object: object(obj)} }
+
+type HSplitContainer struct {
+	_HSplitContainer struct{}
+	object
+}
+
+func NewHSplitContainer(obj Object) HSplitContainer    { return HSplitContainer{object: object(obj)} }
 func GetHSplitContainer(obj HSplitContainer) [1]Object { return obj.AsObject() }
-type HTTPClient struct{ _HTTPClient struct{}; object }
-func NewHTTPClient(obj Object) HTTPClient { return HTTPClient{object: object(obj)} }
+
+type HTTPClient struct {
+	_HTTPClient struct{}
+	object
+}
+
+func NewHTTPClient(obj Object) HTTPClient    { return HTTPClient{object: object(obj)} }
 func GetHTTPClient(obj HTTPClient) [1]Object { return obj.AsObject() }
-type HTTPRequest struct{ _HTTPRequest struct{}; object }
-func NewHTTPRequest(obj Object) HTTPRequest { return HTTPRequest{object: object(obj)} }
+
+type HTTPRequest struct {
+	_HTTPRequest struct{}
+	object
+}
+
+func NewHTTPRequest(obj Object) HTTPRequest    { return HTTPRequest{object: object(obj)} }
 func GetHTTPRequest(obj HTTPRequest) [1]Object { return obj.AsObject() }
-type HashingContext struct{ _HashingContext struct{}; object }
-func NewHashingContext(obj Object) HashingContext { return HashingContext{object: object(obj)} }
+
+type HashingContext struct {
+	_HashingContext struct{}
+	object
+}
+
+func NewHashingContext(obj Object) HashingContext    { return HashingContext{object: object(obj)} }
 func GetHashingContext(obj HashingContext) [1]Object { return obj.AsObject() }
-type HeightMapShape3D struct{ _HeightMapShape3D struct{}; object }
-func NewHeightMapShape3D(obj Object) HeightMapShape3D { return HeightMapShape3D{object: object(obj)} }
+
+type HeightMapShape3D struct {
+	_HeightMapShape3D struct{}
+	object
+}
+
+func NewHeightMapShape3D(obj Object) HeightMapShape3D    { return HeightMapShape3D{object: object(obj)} }
 func GetHeightMapShape3D(obj HeightMapShape3D) [1]Object { return obj.AsObject() }
-type HingeJoint3D struct{ _HingeJoint3D struct{}; object }
-func NewHingeJoint3D(obj Object) HingeJoint3D { return HingeJoint3D{object: object(obj)} }
+
+type HingeJoint3D struct {
+	_HingeJoint3D struct{}
+	object
+}
+
+func NewHingeJoint3D(obj Object) HingeJoint3D    { return HingeJoint3D{object: object(obj)} }
 func GetHingeJoint3D(obj HingeJoint3D) [1]Object { return obj.AsObject() }
-type IKModifier3D struct{ _IKModifier3D struct{}; object }
-func NewIKModifier3D(obj Object) IKModifier3D { return IKModifier3D{object: object(obj)} }
+
+type IKModifier3D struct {
+	_IKModifier3D struct{}
+	object
+}
+
+func NewIKModifier3D(obj Object) IKModifier3D    { return IKModifier3D{object: object(obj)} }
 func GetIKModifier3D(obj IKModifier3D) [1]Object { return obj.AsObject() }
-type IP struct{ _IP struct{}; object }
-func NewIP(obj Object) IP { return IP{object: object(obj)} }
+
+type IP struct {
+	_IP struct{}
+	object
+}
+
+func NewIP(obj Object) IP    { return IP{object: object(obj)} }
 func GetIP(obj IP) [1]Object { return obj.AsObject() }
-type Image struct{ _Image struct{}; object }
-func NewImage(obj Object) Image { return Image{object: object(obj)} }
+
+type Image struct {
+	_Image struct{}
+	object
+}
+
+func NewImage(obj Object) Image    { return Image{object: object(obj)} }
 func GetImage(obj Image) [1]Object { return obj.AsObject() }
-type ImageFormatLoader struct{ _ImageFormatLoader struct{}; object }
-func NewImageFormatLoader(obj Object) ImageFormatLoader { return ImageFormatLoader{object: object(obj)} }
+
+type ImageFormatLoader struct {
+	_ImageFormatLoader struct{}
+	object
+}
+
+func NewImageFormatLoader(obj Object) ImageFormatLoader {
+	return ImageFormatLoader{object: object(obj)}
+}
 func GetImageFormatLoader(obj ImageFormatLoader) [1]Object { return obj.AsObject() }
-type ImageFormatLoaderExtension struct{ _ImageFormatLoaderExtension struct{}; object }
-func NewImageFormatLoaderExtension(obj Object) ImageFormatLoaderExtension { return ImageFormatLoaderExtension{object: object(obj)} }
+
+type ImageFormatLoaderExtension struct {
+	_ImageFormatLoaderExtension struct{}
+	object
+}
+
+func NewImageFormatLoaderExtension(obj Object) ImageFormatLoaderExtension {
+	return ImageFormatLoaderExtension{object: object(obj)}
+}
 func GetImageFormatLoaderExtension(obj ImageFormatLoaderExtension) [1]Object { return obj.AsObject() }
-type ImageTexture struct{ _ImageTexture struct{}; object }
-func NewImageTexture(obj Object) ImageTexture { return ImageTexture{object: object(obj)} }
+
+type ImageTexture struct {
+	_ImageTexture struct{}
+	object
+}
+
+func NewImageTexture(obj Object) ImageTexture    { return ImageTexture{object: object(obj)} }
 func GetImageTexture(obj ImageTexture) [1]Object { return obj.AsObject() }
-type ImageTexture3D struct{ _ImageTexture3D struct{}; object }
-func NewImageTexture3D(obj Object) ImageTexture3D { return ImageTexture3D{object: object(obj)} }
+
+type ImageTexture3D struct {
+	_ImageTexture3D struct{}
+	object
+}
+
+func NewImageTexture3D(obj Object) ImageTexture3D    { return ImageTexture3D{object: object(obj)} }
 func GetImageTexture3D(obj ImageTexture3D) [1]Object { return obj.AsObject() }
-type ImageTextureLayered struct{ _ImageTextureLayered struct{}; object }
-func NewImageTextureLayered(obj Object) ImageTextureLayered { return ImageTextureLayered{object: object(obj)} }
+
+type ImageTextureLayered struct {
+	_ImageTextureLayered struct{}
+	object
+}
+
+func NewImageTextureLayered(obj Object) ImageTextureLayered {
+	return ImageTextureLayered{object: object(obj)}
+}
 func GetImageTextureLayered(obj ImageTextureLayered) [1]Object { return obj.AsObject() }
-type ImmediateMesh struct{ _ImmediateMesh struct{}; object }
-func NewImmediateMesh(obj Object) ImmediateMesh { return ImmediateMesh{object: object(obj)} }
+
+type ImmediateMesh struct {
+	_ImmediateMesh struct{}
+	object
+}
+
+func NewImmediateMesh(obj Object) ImmediateMesh    { return ImmediateMesh{object: object(obj)} }
 func GetImmediateMesh(obj ImmediateMesh) [1]Object { return obj.AsObject() }
-type ImporterMesh struct{ _ImporterMesh struct{}; object }
-func NewImporterMesh(obj Object) ImporterMesh { return ImporterMesh{object: object(obj)} }
+
+type ImporterMesh struct {
+	_ImporterMesh struct{}
+	object
+}
+
+func NewImporterMesh(obj Object) ImporterMesh    { return ImporterMesh{object: object(obj)} }
 func GetImporterMesh(obj ImporterMesh) [1]Object { return obj.AsObject() }
-type ImporterMeshInstance3D struct{ _ImporterMeshInstance3D struct{}; object }
-func NewImporterMeshInstance3D(obj Object) ImporterMeshInstance3D { return ImporterMeshInstance3D{object: object(obj)} }
+
+type ImporterMeshInstance3D struct {
+	_ImporterMeshInstance3D struct{}
+	object
+}
+
+func NewImporterMeshInstance3D(obj Object) ImporterMeshInstance3D {
+	return ImporterMeshInstance3D{object: object(obj)}
+}
 func GetImporterMeshInstance3D(obj ImporterMeshInstance3D) [1]Object { return obj.AsObject() }
-type Input struct{ _Input struct{}; object }
-func NewInput(obj Object) Input { return Input{object: object(obj)} }
+
+type Input struct {
+	_Input struct{}
+	object
+}
+
+func NewInput(obj Object) Input    { return Input{object: object(obj)} }
 func GetInput(obj Input) [1]Object { return obj.AsObject() }
-type InputEvent struct{ _InputEvent struct{}; object }
-func NewInputEvent(obj Object) InputEvent { return InputEvent{object: object(obj)} }
+
+type InputEvent struct {
+	_InputEvent struct{}
+	object
+}
+
+func NewInputEvent(obj Object) InputEvent    { return InputEvent{object: object(obj)} }
 func GetInputEvent(obj InputEvent) [1]Object { return obj.AsObject() }
-type InputEventAction struct{ _InputEventAction struct{}; object }
-func NewInputEventAction(obj Object) InputEventAction { return InputEventAction{object: object(obj)} }
+
+type InputEventAction struct {
+	_InputEventAction struct{}
+	object
+}
+
+func NewInputEventAction(obj Object) InputEventAction    { return InputEventAction{object: object(obj)} }
 func GetInputEventAction(obj InputEventAction) [1]Object { return obj.AsObject() }
-type InputEventFromWindow struct{ _InputEventFromWindow struct{}; object }
-func NewInputEventFromWindow(obj Object) InputEventFromWindow { return InputEventFromWindow{object: object(obj)} }
+
+type InputEventFromWindow struct {
+	_InputEventFromWindow struct{}
+	object
+}
+
+func NewInputEventFromWindow(obj Object) InputEventFromWindow {
+	return InputEventFromWindow{object: object(obj)}
+}
 func GetInputEventFromWindow(obj InputEventFromWindow) [1]Object { return obj.AsObject() }
-type InputEventGesture struct{ _InputEventGesture struct{}; object }
-func NewInputEventGesture(obj Object) InputEventGesture { return InputEventGesture{object: object(obj)} }
+
+type InputEventGesture struct {
+	_InputEventGesture struct{}
+	object
+}
+
+func NewInputEventGesture(obj Object) InputEventGesture {
+	return InputEventGesture{object: object(obj)}
+}
 func GetInputEventGesture(obj InputEventGesture) [1]Object { return obj.AsObject() }
-type InputEventJoypadButton struct{ _InputEventJoypadButton struct{}; object }
-func NewInputEventJoypadButton(obj Object) InputEventJoypadButton { return InputEventJoypadButton{object: object(obj)} }
+
+type InputEventJoypadButton struct {
+	_InputEventJoypadButton struct{}
+	object
+}
+
+func NewInputEventJoypadButton(obj Object) InputEventJoypadButton {
+	return InputEventJoypadButton{object: object(obj)}
+}
 func GetInputEventJoypadButton(obj InputEventJoypadButton) [1]Object { return obj.AsObject() }
-type InputEventJoypadMotion struct{ _InputEventJoypadMotion struct{}; object }
-func NewInputEventJoypadMotion(obj Object) InputEventJoypadMotion { return InputEventJoypadMotion{object: object(obj)} }
+
+type InputEventJoypadMotion struct {
+	_InputEventJoypadMotion struct{}
+	object
+}
+
+func NewInputEventJoypadMotion(obj Object) InputEventJoypadMotion {
+	return InputEventJoypadMotion{object: object(obj)}
+}
 func GetInputEventJoypadMotion(obj InputEventJoypadMotion) [1]Object { return obj.AsObject() }
-type InputEventKey struct{ _InputEventKey struct{}; object }
-func NewInputEventKey(obj Object) InputEventKey { return InputEventKey{object: object(obj)} }
+
+type InputEventKey struct {
+	_InputEventKey struct{}
+	object
+}
+
+func NewInputEventKey(obj Object) InputEventKey    { return InputEventKey{object: object(obj)} }
 func GetInputEventKey(obj InputEventKey) [1]Object { return obj.AsObject() }
-type InputEventMIDI struct{ _InputEventMIDI struct{}; object }
-func NewInputEventMIDI(obj Object) InputEventMIDI { return InputEventMIDI{object: object(obj)} }
+
+type InputEventMIDI struct {
+	_InputEventMIDI struct{}
+	object
+}
+
+func NewInputEventMIDI(obj Object) InputEventMIDI    { return InputEventMIDI{object: object(obj)} }
 func GetInputEventMIDI(obj InputEventMIDI) [1]Object { return obj.AsObject() }
-type InputEventMagnifyGesture struct{ _InputEventMagnifyGesture struct{}; object }
-func NewInputEventMagnifyGesture(obj Object) InputEventMagnifyGesture { return InputEventMagnifyGesture{object: object(obj)} }
+
+type InputEventMagnifyGesture struct {
+	_InputEventMagnifyGesture struct{}
+	object
+}
+
+func NewInputEventMagnifyGesture(obj Object) InputEventMagnifyGesture {
+	return InputEventMagnifyGesture{object: object(obj)}
+}
 func GetInputEventMagnifyGesture(obj InputEventMagnifyGesture) [1]Object { return obj.AsObject() }
-type InputEventMouse struct{ _InputEventMouse struct{}; object }
-func NewInputEventMouse(obj Object) InputEventMouse { return InputEventMouse{object: object(obj)} }
+
+type InputEventMouse struct {
+	_InputEventMouse struct{}
+	object
+}
+
+func NewInputEventMouse(obj Object) InputEventMouse    { return InputEventMouse{object: object(obj)} }
 func GetInputEventMouse(obj InputEventMouse) [1]Object { return obj.AsObject() }
-type InputEventMouseButton struct{ _InputEventMouseButton struct{}; object }
-func NewInputEventMouseButton(obj Object) InputEventMouseButton { return InputEventMouseButton{object: object(obj)} }
+
+type InputEventMouseButton struct {
+	_InputEventMouseButton struct{}
+	object
+}
+
+func NewInputEventMouseButton(obj Object) InputEventMouseButton {
+	return InputEventMouseButton{object: object(obj)}
+}
 func GetInputEventMouseButton(obj InputEventMouseButton) [1]Object { return obj.AsObject() }
-type InputEventMouseMotion struct{ _InputEventMouseMotion struct{}; object }
-func NewInputEventMouseMotion(obj Object) InputEventMouseMotion { return InputEventMouseMotion{object: object(obj)} }
+
+type InputEventMouseMotion struct {
+	_InputEventMouseMotion struct{}
+	object
+}
+
+func NewInputEventMouseMotion(obj Object) InputEventMouseMotion {
+	return InputEventMouseMotion{object: object(obj)}
+}
 func GetInputEventMouseMotion(obj InputEventMouseMotion) [1]Object { return obj.AsObject() }
-type InputEventPanGesture struct{ _InputEventPanGesture struct{}; object }
-func NewInputEventPanGesture(obj Object) InputEventPanGesture { return InputEventPanGesture{object: object(obj)} }
+
+type InputEventPanGesture struct {
+	_InputEventPanGesture struct{}
+	object
+}
+
+func NewInputEventPanGesture(obj Object) InputEventPanGesture {
+	return InputEventPanGesture{object: object(obj)}
+}
 func GetInputEventPanGesture(obj InputEventPanGesture) [1]Object { return obj.AsObject() }
-type InputEventScreenDrag struct{ _InputEventScreenDrag struct{}; object }
-func NewInputEventScreenDrag(obj Object) InputEventScreenDrag { return InputEventScreenDrag{object: object(obj)} }
+
+type InputEventScreenDrag struct {
+	_InputEventScreenDrag struct{}
+	object
+}
+
+func NewInputEventScreenDrag(obj Object) InputEventScreenDrag {
+	return InputEventScreenDrag{object: object(obj)}
+}
 func GetInputEventScreenDrag(obj InputEventScreenDrag) [1]Object { return obj.AsObject() }
-type InputEventScreenTouch struct{ _InputEventScreenTouch struct{}; object }
-func NewInputEventScreenTouch(obj Object) InputEventScreenTouch { return InputEventScreenTouch{object: object(obj)} }
+
+type InputEventScreenTouch struct {
+	_InputEventScreenTouch struct{}
+	object
+}
+
+func NewInputEventScreenTouch(obj Object) InputEventScreenTouch {
+	return InputEventScreenTouch{object: object(obj)}
+}
 func GetInputEventScreenTouch(obj InputEventScreenTouch) [1]Object { return obj.AsObject() }
-type InputEventShortcut struct{ _InputEventShortcut struct{}; object }
-func NewInputEventShortcut(obj Object) InputEventShortcut { return InputEventShortcut{object: object(obj)} }
+
+type InputEventShortcut struct {
+	_InputEventShortcut struct{}
+	object
+}
+
+func NewInputEventShortcut(obj Object) InputEventShortcut {
+	return InputEventShortcut{object: object(obj)}
+}
 func GetInputEventShortcut(obj InputEventShortcut) [1]Object { return obj.AsObject() }
-type InputEventWithModifiers struct{ _InputEventWithModifiers struct{}; object }
-func NewInputEventWithModifiers(obj Object) InputEventWithModifiers { return InputEventWithModifiers{object: object(obj)} }
+
+type InputEventWithModifiers struct {
+	_InputEventWithModifiers struct{}
+	object
+}
+
+func NewInputEventWithModifiers(obj Object) InputEventWithModifiers {
+	return InputEventWithModifiers{object: object(obj)}
+}
 func GetInputEventWithModifiers(obj InputEventWithModifiers) [1]Object { return obj.AsObject() }
-type InputMap struct{ _InputMap struct{}; object }
-func NewInputMap(obj Object) InputMap { return InputMap{object: object(obj)} }
+
+type InputMap struct {
+	_InputMap struct{}
+	object
+}
+
+func NewInputMap(obj Object) InputMap    { return InputMap{object: object(obj)} }
 func GetInputMap(obj InputMap) [1]Object { return obj.AsObject() }
-type InstancePlaceholder struct{ _InstancePlaceholder struct{}; object }
-func NewInstancePlaceholder(obj Object) InstancePlaceholder { return InstancePlaceholder{object: object(obj)} }
+
+type InstancePlaceholder struct {
+	_InstancePlaceholder struct{}
+	object
+}
+
+func NewInstancePlaceholder(obj Object) InstancePlaceholder {
+	return InstancePlaceholder{object: object(obj)}
+}
 func GetInstancePlaceholder(obj InstancePlaceholder) [1]Object { return obj.AsObject() }
-type IntervalTweener struct{ _IntervalTweener struct{}; object }
-func NewIntervalTweener(obj Object) IntervalTweener { return IntervalTweener{object: object(obj)} }
+
+type IntervalTweener struct {
+	_IntervalTweener struct{}
+	object
+}
+
+func NewIntervalTweener(obj Object) IntervalTweener    { return IntervalTweener{object: object(obj)} }
 func GetIntervalTweener(obj IntervalTweener) [1]Object { return obj.AsObject() }
-type ItemList struct{ _ItemList struct{}; object }
-func NewItemList(obj Object) ItemList { return ItemList{object: object(obj)} }
+
+type ItemList struct {
+	_ItemList struct{}
+	object
+}
+
+func NewItemList(obj Object) ItemList    { return ItemList{object: object(obj)} }
 func GetItemList(obj ItemList) [1]Object { return obj.AsObject() }
-type IterateIK3D struct{ _IterateIK3D struct{}; object }
-func NewIterateIK3D(obj Object) IterateIK3D { return IterateIK3D{object: object(obj)} }
+
+type IterateIK3D struct {
+	_IterateIK3D struct{}
+	object
+}
+
+func NewIterateIK3D(obj Object) IterateIK3D    { return IterateIK3D{object: object(obj)} }
 func GetIterateIK3D(obj IterateIK3D) [1]Object { return obj.AsObject() }
-type JNISingleton struct{ _JNISingleton struct{}; object }
-func NewJNISingleton(obj Object) JNISingleton { return JNISingleton{object: object(obj)} }
+
+type JNISingleton struct {
+	_JNISingleton struct{}
+	object
+}
+
+func NewJNISingleton(obj Object) JNISingleton    { return JNISingleton{object: object(obj)} }
 func GetJNISingleton(obj JNISingleton) [1]Object { return obj.AsObject() }
-type JSON struct{ _JSON struct{}; object }
-func NewJSON(obj Object) JSON { return JSON{object: object(obj)} }
+
+type JSON struct {
+	_JSON struct{}
+	object
+}
+
+func NewJSON(obj Object) JSON    { return JSON{object: object(obj)} }
 func GetJSON(obj JSON) [1]Object { return obj.AsObject() }
-type JSONRPC struct{ _JSONRPC struct{}; object }
-func NewJSONRPC(obj Object) JSONRPC { return JSONRPC{object: object(obj)} }
+
+type JSONRPC struct {
+	_JSONRPC struct{}
+	object
+}
+
+func NewJSONRPC(obj Object) JSONRPC    { return JSONRPC{object: object(obj)} }
 func GetJSONRPC(obj JSONRPC) [1]Object { return obj.AsObject() }
-type JacobianIK3D struct{ _JacobianIK3D struct{}; object }
-func NewJacobianIK3D(obj Object) JacobianIK3D { return JacobianIK3D{object: object(obj)} }
+
+type JacobianIK3D struct {
+	_JacobianIK3D struct{}
+	object
+}
+
+func NewJacobianIK3D(obj Object) JacobianIK3D    { return JacobianIK3D{object: object(obj)} }
 func GetJacobianIK3D(obj JacobianIK3D) [1]Object { return obj.AsObject() }
-type JavaClass struct{ _JavaClass struct{}; object }
-func NewJavaClass(obj Object) JavaClass { return JavaClass{object: object(obj)} }
+
+type JavaClass struct {
+	_JavaClass struct{}
+	object
+}
+
+func NewJavaClass(obj Object) JavaClass    { return JavaClass{object: object(obj)} }
 func GetJavaClass(obj JavaClass) [1]Object { return obj.AsObject() }
-type JavaClassWrapper struct{ _JavaClassWrapper struct{}; object }
-func NewJavaClassWrapper(obj Object) JavaClassWrapper { return JavaClassWrapper{object: object(obj)} }
+
+type JavaClassWrapper struct {
+	_JavaClassWrapper struct{}
+	object
+}
+
+func NewJavaClassWrapper(obj Object) JavaClassWrapper    { return JavaClassWrapper{object: object(obj)} }
 func GetJavaClassWrapper(obj JavaClassWrapper) [1]Object { return obj.AsObject() }
-type JavaObject struct{ _JavaObject struct{}; object }
-func NewJavaObject(obj Object) JavaObject { return JavaObject{object: object(obj)} }
+
+type JavaObject struct {
+	_JavaObject struct{}
+	object
+}
+
+func NewJavaObject(obj Object) JavaObject    { return JavaObject{object: object(obj)} }
 func GetJavaObject(obj JavaObject) [1]Object { return obj.AsObject() }
-type JavaScriptBridge struct{ _JavaScriptBridge struct{}; object }
-func NewJavaScriptBridge(obj Object) JavaScriptBridge { return JavaScriptBridge{object: object(obj)} }
+
+type JavaScriptBridge struct {
+	_JavaScriptBridge struct{}
+	object
+}
+
+func NewJavaScriptBridge(obj Object) JavaScriptBridge    { return JavaScriptBridge{object: object(obj)} }
 func GetJavaScriptBridge(obj JavaScriptBridge) [1]Object { return obj.AsObject() }
-type JavaScriptObject struct{ _JavaScriptObject struct{}; object }
-func NewJavaScriptObject(obj Object) JavaScriptObject { return JavaScriptObject{object: object(obj)} }
+
+type JavaScriptObject struct {
+	_JavaScriptObject struct{}
+	object
+}
+
+func NewJavaScriptObject(obj Object) JavaScriptObject    { return JavaScriptObject{object: object(obj)} }
 func GetJavaScriptObject(obj JavaScriptObject) [1]Object { return obj.AsObject() }
-type Joint2D struct{ _Joint2D struct{}; object }
-func NewJoint2D(obj Object) Joint2D { return Joint2D{object: object(obj)} }
+
+type Joint2D struct {
+	_Joint2D struct{}
+	object
+}
+
+func NewJoint2D(obj Object) Joint2D    { return Joint2D{object: object(obj)} }
 func GetJoint2D(obj Joint2D) [1]Object { return obj.AsObject() }
-type Joint3D struct{ _Joint3D struct{}; object }
-func NewJoint3D(obj Object) Joint3D { return Joint3D{object: object(obj)} }
+
+type Joint3D struct {
+	_Joint3D struct{}
+	object
+}
+
+func NewJoint3D(obj Object) Joint3D    { return Joint3D{object: object(obj)} }
 func GetJoint3D(obj Joint3D) [1]Object { return obj.AsObject() }
-type JointLimitation3D struct{ _JointLimitation3D struct{}; object }
-func NewJointLimitation3D(obj Object) JointLimitation3D { return JointLimitation3D{object: object(obj)} }
+
+type JointLimitation3D struct {
+	_JointLimitation3D struct{}
+	object
+}
+
+func NewJointLimitation3D(obj Object) JointLimitation3D {
+	return JointLimitation3D{object: object(obj)}
+}
 func GetJointLimitation3D(obj JointLimitation3D) [1]Object { return obj.AsObject() }
-type JointLimitationCone3D struct{ _JointLimitationCone3D struct{}; object }
-func NewJointLimitationCone3D(obj Object) JointLimitationCone3D { return JointLimitationCone3D{object: object(obj)} }
+
+type JointLimitationCone3D struct {
+	_JointLimitationCone3D struct{}
+	object
+}
+
+func NewJointLimitationCone3D(obj Object) JointLimitationCone3D {
+	return JointLimitationCone3D{object: object(obj)}
+}
 func GetJointLimitationCone3D(obj JointLimitationCone3D) [1]Object { return obj.AsObject() }
-type KinematicCollision2D struct{ _KinematicCollision2D struct{}; object }
-func NewKinematicCollision2D(obj Object) KinematicCollision2D { return KinematicCollision2D{object: object(obj)} }
+
+type KinematicCollision2D struct {
+	_KinematicCollision2D struct{}
+	object
+}
+
+func NewKinematicCollision2D(obj Object) KinematicCollision2D {
+	return KinematicCollision2D{object: object(obj)}
+}
 func GetKinematicCollision2D(obj KinematicCollision2D) [1]Object { return obj.AsObject() }
-type KinematicCollision3D struct{ _KinematicCollision3D struct{}; object }
-func NewKinematicCollision3D(obj Object) KinematicCollision3D { return KinematicCollision3D{object: object(obj)} }
+
+type KinematicCollision3D struct {
+	_KinematicCollision3D struct{}
+	object
+}
+
+func NewKinematicCollision3D(obj Object) KinematicCollision3D {
+	return KinematicCollision3D{object: object(obj)}
+}
 func GetKinematicCollision3D(obj KinematicCollision3D) [1]Object { return obj.AsObject() }
-type Label struct{ _Label struct{}; object }
-func NewLabel(obj Object) Label { return Label{object: object(obj)} }
+
+type Label struct {
+	_Label struct{}
+	object
+}
+
+func NewLabel(obj Object) Label    { return Label{object: object(obj)} }
 func GetLabel(obj Label) [1]Object { return obj.AsObject() }
-type Label3D struct{ _Label3D struct{}; object }
-func NewLabel3D(obj Object) Label3D { return Label3D{object: object(obj)} }
+
+type Label3D struct {
+	_Label3D struct{}
+	object
+}
+
+func NewLabel3D(obj Object) Label3D    { return Label3D{object: object(obj)} }
 func GetLabel3D(obj Label3D) [1]Object { return obj.AsObject() }
-type LabelSettings struct{ _LabelSettings struct{}; object }
-func NewLabelSettings(obj Object) LabelSettings { return LabelSettings{object: object(obj)} }
+
+type LabelSettings struct {
+	_LabelSettings struct{}
+	object
+}
+
+func NewLabelSettings(obj Object) LabelSettings    { return LabelSettings{object: object(obj)} }
 func GetLabelSettings(obj LabelSettings) [1]Object { return obj.AsObject() }
-type Light2D struct{ _Light2D struct{}; object }
-func NewLight2D(obj Object) Light2D { return Light2D{object: object(obj)} }
+
+type Light2D struct {
+	_Light2D struct{}
+	object
+}
+
+func NewLight2D(obj Object) Light2D    { return Light2D{object: object(obj)} }
 func GetLight2D(obj Light2D) [1]Object { return obj.AsObject() }
-type Light3D struct{ _Light3D struct{}; object }
-func NewLight3D(obj Object) Light3D { return Light3D{object: object(obj)} }
+
+type Light3D struct {
+	_Light3D struct{}
+	object
+}
+
+func NewLight3D(obj Object) Light3D    { return Light3D{object: object(obj)} }
 func GetLight3D(obj Light3D) [1]Object { return obj.AsObject() }
-type LightOccluder2D struct{ _LightOccluder2D struct{}; object }
-func NewLightOccluder2D(obj Object) LightOccluder2D { return LightOccluder2D{object: object(obj)} }
+
+type LightOccluder2D struct {
+	_LightOccluder2D struct{}
+	object
+}
+
+func NewLightOccluder2D(obj Object) LightOccluder2D    { return LightOccluder2D{object: object(obj)} }
 func GetLightOccluder2D(obj LightOccluder2D) [1]Object { return obj.AsObject() }
-type LightmapGI struct{ _LightmapGI struct{}; object }
-func NewLightmapGI(obj Object) LightmapGI { return LightmapGI{object: object(obj)} }
+
+type LightmapGI struct {
+	_LightmapGI struct{}
+	object
+}
+
+func NewLightmapGI(obj Object) LightmapGI    { return LightmapGI{object: object(obj)} }
 func GetLightmapGI(obj LightmapGI) [1]Object { return obj.AsObject() }
-type LightmapGIData struct{ _LightmapGIData struct{}; object }
-func NewLightmapGIData(obj Object) LightmapGIData { return LightmapGIData{object: object(obj)} }
+
+type LightmapGIData struct {
+	_LightmapGIData struct{}
+	object
+}
+
+func NewLightmapGIData(obj Object) LightmapGIData    { return LightmapGIData{object: object(obj)} }
 func GetLightmapGIData(obj LightmapGIData) [1]Object { return obj.AsObject() }
-type LightmapProbe struct{ _LightmapProbe struct{}; object }
-func NewLightmapProbe(obj Object) LightmapProbe { return LightmapProbe{object: object(obj)} }
+
+type LightmapProbe struct {
+	_LightmapProbe struct{}
+	object
+}
+
+func NewLightmapProbe(obj Object) LightmapProbe    { return LightmapProbe{object: object(obj)} }
 func GetLightmapProbe(obj LightmapProbe) [1]Object { return obj.AsObject() }
-type Lightmapper struct{ _Lightmapper struct{}; object }
-func NewLightmapper(obj Object) Lightmapper { return Lightmapper{object: object(obj)} }
+
+type Lightmapper struct {
+	_Lightmapper struct{}
+	object
+}
+
+func NewLightmapper(obj Object) Lightmapper    { return Lightmapper{object: object(obj)} }
 func GetLightmapper(obj Lightmapper) [1]Object { return obj.AsObject() }
-type LightmapperRD struct{ _LightmapperRD struct{}; object }
-func NewLightmapperRD(obj Object) LightmapperRD { return LightmapperRD{object: object(obj)} }
+
+type LightmapperRD struct {
+	_LightmapperRD struct{}
+	object
+}
+
+func NewLightmapperRD(obj Object) LightmapperRD    { return LightmapperRD{object: object(obj)} }
 func GetLightmapperRD(obj LightmapperRD) [1]Object { return obj.AsObject() }
-type LimitAngularVelocityModifier3D struct{ _LimitAngularVelocityModifier3D struct{}; object }
-func NewLimitAngularVelocityModifier3D(obj Object) LimitAngularVelocityModifier3D { return LimitAngularVelocityModifier3D{object: object(obj)} }
-func GetLimitAngularVelocityModifier3D(obj LimitAngularVelocityModifier3D) [1]Object { return obj.AsObject() }
-type Line2D struct{ _Line2D struct{}; object }
-func NewLine2D(obj Object) Line2D { return Line2D{object: object(obj)} }
+
+type LimitAngularVelocityModifier3D struct {
+	_LimitAngularVelocityModifier3D struct{}
+	object
+}
+
+func NewLimitAngularVelocityModifier3D(obj Object) LimitAngularVelocityModifier3D {
+	return LimitAngularVelocityModifier3D{object: object(obj)}
+}
+func GetLimitAngularVelocityModifier3D(obj LimitAngularVelocityModifier3D) [1]Object {
+	return obj.AsObject()
+}
+
+type Line2D struct {
+	_Line2D struct{}
+	object
+}
+
+func NewLine2D(obj Object) Line2D    { return Line2D{object: object(obj)} }
 func GetLine2D(obj Line2D) [1]Object { return obj.AsObject() }
-type LineEdit struct{ _LineEdit struct{}; object }
-func NewLineEdit(obj Object) LineEdit { return LineEdit{object: object(obj)} }
+
+type LineBase3D struct {
+	_LineBase3D struct{}
+	object
+}
+
+func NewLineBase3D(obj Object) LineBase3D    { return LineBase3D{object: object(obj)} }
+func GetLineBase3D(obj LineBase3D) [1]Object { return obj.AsObject() }
+
+type LineEdit struct {
+	_LineEdit struct{}
+	object
+}
+
+func NewLineEdit(obj Object) LineEdit    { return LineEdit{object: object(obj)} }
 func GetLineEdit(obj LineEdit) [1]Object { return obj.AsObject() }
-type LinkButton struct{ _LinkButton struct{}; object }
-func NewLinkButton(obj Object) LinkButton { return LinkButton{object: object(obj)} }
+
+type LinkButton struct {
+	_LinkButton struct{}
+	object
+}
+
+func NewLinkButton(obj Object) LinkButton    { return LinkButton{object: object(obj)} }
 func GetLinkButton(obj LinkButton) [1]Object { return obj.AsObject() }
-type Logger struct{ _Logger struct{}; object }
-func NewLogger(obj Object) Logger { return Logger{object: object(obj)} }
+
+type Logger struct {
+	_Logger struct{}
+	object
+}
+
+func NewLogger(obj Object) Logger    { return Logger{object: object(obj)} }
 func GetLogger(obj Logger) [1]Object { return obj.AsObject() }
-type LookAtModifier3D struct{ _LookAtModifier3D struct{}; object }
-func NewLookAtModifier3D(obj Object) LookAtModifier3D { return LookAtModifier3D{object: object(obj)} }
+
+type LookAtModifier3D struct {
+	_LookAtModifier3D struct{}
+	object
+}
+
+func NewLookAtModifier3D(obj Object) LookAtModifier3D    { return LookAtModifier3D{object: object(obj)} }
 func GetLookAtModifier3D(obj LookAtModifier3D) [1]Object { return obj.AsObject() }
-type MainLoop struct{ _MainLoop struct{}; object }
-func NewMainLoop(obj Object) MainLoop { return MainLoop{object: object(obj)} }
+
+type MainLoop struct {
+	_MainLoop struct{}
+	object
+}
+
+func NewMainLoop(obj Object) MainLoop    { return MainLoop{object: object(obj)} }
 func GetMainLoop(obj MainLoop) [1]Object { return obj.AsObject() }
-type MarginContainer struct{ _MarginContainer struct{}; object }
-func NewMarginContainer(obj Object) MarginContainer { return MarginContainer{object: object(obj)} }
+
+type MarginContainer struct {
+	_MarginContainer struct{}
+	object
+}
+
+func NewMarginContainer(obj Object) MarginContainer    { return MarginContainer{object: object(obj)} }
 func GetMarginContainer(obj MarginContainer) [1]Object { return obj.AsObject() }
-type Marker2D struct{ _Marker2D struct{}; object }
-func NewMarker2D(obj Object) Marker2D { return Marker2D{object: object(obj)} }
+
+type Marker2D struct {
+	_Marker2D struct{}
+	object
+}
+
+func NewMarker2D(obj Object) Marker2D    { return Marker2D{object: object(obj)} }
 func GetMarker2D(obj Marker2D) [1]Object { return obj.AsObject() }
-type Marker3D struct{ _Marker3D struct{}; object }
-func NewMarker3D(obj Object) Marker3D { return Marker3D{object: object(obj)} }
+
+type Marker3D struct {
+	_Marker3D struct{}
+	object
+}
+
+func NewMarker3D(obj Object) Marker3D    { return Marker3D{object: object(obj)} }
 func GetMarker3D(obj Marker3D) [1]Object { return obj.AsObject() }
-type Marshalls struct{ _Marshalls struct{}; object }
-func NewMarshalls(obj Object) Marshalls { return Marshalls{object: object(obj)} }
+
+type Marshalls struct {
+	_Marshalls struct{}
+	object
+}
+
+func NewMarshalls(obj Object) Marshalls    { return Marshalls{object: object(obj)} }
 func GetMarshalls(obj Marshalls) [1]Object { return obj.AsObject() }
-type Material struct{ _Material struct{}; object }
-func NewMaterial(obj Object) Material { return Material{object: object(obj)} }
+
+type Material struct {
+	_Material struct{}
+	object
+}
+
+func NewMaterial(obj Object) Material    { return Material{object: object(obj)} }
 func GetMaterial(obj Material) [1]Object { return obj.AsObject() }
-type MenuBar struct{ _MenuBar struct{}; object }
-func NewMenuBar(obj Object) MenuBar { return MenuBar{object: object(obj)} }
+
+type MenuBar struct {
+	_MenuBar struct{}
+	object
+}
+
+func NewMenuBar(obj Object) MenuBar    { return MenuBar{object: object(obj)} }
 func GetMenuBar(obj MenuBar) [1]Object { return obj.AsObject() }
-type MenuButton struct{ _MenuButton struct{}; object }
-func NewMenuButton(obj Object) MenuButton { return MenuButton{object: object(obj)} }
+
+type MenuButton struct {
+	_MenuButton struct{}
+	object
+}
+
+func NewMenuButton(obj Object) MenuButton    { return MenuButton{object: object(obj)} }
 func GetMenuButton(obj MenuButton) [1]Object { return obj.AsObject() }
-type Mesh struct{ _Mesh struct{}; object }
-func NewMesh(obj Object) Mesh { return Mesh{object: object(obj)} }
+
+type Mesh struct {
+	_Mesh struct{}
+	object
+}
+
+func NewMesh(obj Object) Mesh    { return Mesh{object: object(obj)} }
 func GetMesh(obj Mesh) [1]Object { return obj.AsObject() }
-type MeshConvexDecompositionSettings struct{ _MeshConvexDecompositionSettings struct{}; object }
-func NewMeshConvexDecompositionSettings(obj Object) MeshConvexDecompositionSettings { return MeshConvexDecompositionSettings{object: object(obj)} }
-func GetMeshConvexDecompositionSettings(obj MeshConvexDecompositionSettings) [1]Object { return obj.AsObject() }
-type MeshDataTool struct{ _MeshDataTool struct{}; object }
-func NewMeshDataTool(obj Object) MeshDataTool { return MeshDataTool{object: object(obj)} }
+
+type MeshConvexDecompositionSettings struct {
+	_MeshConvexDecompositionSettings struct{}
+	object
+}
+
+func NewMeshConvexDecompositionSettings(obj Object) MeshConvexDecompositionSettings {
+	return MeshConvexDecompositionSettings{object: object(obj)}
+}
+func GetMeshConvexDecompositionSettings(obj MeshConvexDecompositionSettings) [1]Object {
+	return obj.AsObject()
+}
+
+type MeshDataTool struct {
+	_MeshDataTool struct{}
+	object
+}
+
+func NewMeshDataTool(obj Object) MeshDataTool    { return MeshDataTool{object: object(obj)} }
 func GetMeshDataTool(obj MeshDataTool) [1]Object { return obj.AsObject() }
-type MeshInstance2D struct{ _MeshInstance2D struct{}; object }
-func NewMeshInstance2D(obj Object) MeshInstance2D { return MeshInstance2D{object: object(obj)} }
+
+type MeshInstance2D struct {
+	_MeshInstance2D struct{}
+	object
+}
+
+func NewMeshInstance2D(obj Object) MeshInstance2D    { return MeshInstance2D{object: object(obj)} }
 func GetMeshInstance2D(obj MeshInstance2D) [1]Object { return obj.AsObject() }
-type MeshInstance3D struct{ _MeshInstance3D struct{}; object }
-func NewMeshInstance3D(obj Object) MeshInstance3D { return MeshInstance3D{object: object(obj)} }
+
+type MeshInstance3D struct {
+	_MeshInstance3D struct{}
+	object
+}
+
+func NewMeshInstance3D(obj Object) MeshInstance3D    { return MeshInstance3D{object: object(obj)} }
 func GetMeshInstance3D(obj MeshInstance3D) [1]Object { return obj.AsObject() }
-type MeshLibrary struct{ _MeshLibrary struct{}; object }
-func NewMeshLibrary(obj Object) MeshLibrary { return MeshLibrary{object: object(obj)} }
+
+type MeshLibrary struct {
+	_MeshLibrary struct{}
+	object
+}
+
+func NewMeshLibrary(obj Object) MeshLibrary    { return MeshLibrary{object: object(obj)} }
 func GetMeshLibrary(obj MeshLibrary) [1]Object { return obj.AsObject() }
-type MeshTexture struct{ _MeshTexture struct{}; object }
-func NewMeshTexture(obj Object) MeshTexture { return MeshTexture{object: object(obj)} }
+
+type MeshTexture struct {
+	_MeshTexture struct{}
+	object
+}
+
+func NewMeshTexture(obj Object) MeshTexture    { return MeshTexture{object: object(obj)} }
 func GetMeshTexture(obj MeshTexture) [1]Object { return obj.AsObject() }
-type MethodTweener struct{ _MethodTweener struct{}; object }
-func NewMethodTweener(obj Object) MethodTweener { return MethodTweener{object: object(obj)} }
+
+type MethodTweener struct {
+	_MethodTweener struct{}
+	object
+}
+
+func NewMethodTweener(obj Object) MethodTweener    { return MethodTweener{object: object(obj)} }
 func GetMethodTweener(obj MethodTweener) [1]Object { return obj.AsObject() }
-type MissingNode struct{ _MissingNode struct{}; object }
-func NewMissingNode(obj Object) MissingNode { return MissingNode{object: object(obj)} }
+
+type MissingNode struct {
+	_MissingNode struct{}
+	object
+}
+
+func NewMissingNode(obj Object) MissingNode    { return MissingNode{object: object(obj)} }
 func GetMissingNode(obj MissingNode) [1]Object { return obj.AsObject() }
-type MissingResource struct{ _MissingResource struct{}; object }
-func NewMissingResource(obj Object) MissingResource { return MissingResource{object: object(obj)} }
+
+type MissingResource struct {
+	_MissingResource struct{}
+	object
+}
+
+func NewMissingResource(obj Object) MissingResource    { return MissingResource{object: object(obj)} }
 func GetMissingResource(obj MissingResource) [1]Object { return obj.AsObject() }
-type MobileVRInterface struct{ _MobileVRInterface struct{}; object }
-func NewMobileVRInterface(obj Object) MobileVRInterface { return MobileVRInterface{object: object(obj)} }
+
+type MobileVRInterface struct {
+	_MobileVRInterface struct{}
+	object
+}
+
+func NewMobileVRInterface(obj Object) MobileVRInterface {
+	return MobileVRInterface{object: object(obj)}
+}
 func GetMobileVRInterface(obj MobileVRInterface) [1]Object { return obj.AsObject() }
-type ModifierBoneTarget3D struct{ _ModifierBoneTarget3D struct{}; object }
-func NewModifierBoneTarget3D(obj Object) ModifierBoneTarget3D { return ModifierBoneTarget3D{object: object(obj)} }
+
+type ModifierBoneTarget3D struct {
+	_ModifierBoneTarget3D struct{}
+	object
+}
+
+func NewModifierBoneTarget3D(obj Object) ModifierBoneTarget3D {
+	return ModifierBoneTarget3D{object: object(obj)}
+}
 func GetModifierBoneTarget3D(obj ModifierBoneTarget3D) [1]Object { return obj.AsObject() }
-type MovieWriter struct{ _MovieWriter struct{}; object }
-func NewMovieWriter(obj Object) MovieWriter { return MovieWriter{object: object(obj)} }
+
+type MovieWriter struct {
+	_MovieWriter struct{}
+	object
+}
+
+func NewMovieWriter(obj Object) MovieWriter    { return MovieWriter{object: object(obj)} }
 func GetMovieWriter(obj MovieWriter) [1]Object { return obj.AsObject() }
-type MultiMesh struct{ _MultiMesh struct{}; object }
-func NewMultiMesh(obj Object) MultiMesh { return MultiMesh{object: object(obj)} }
+
+type MultiMesh struct {
+	_MultiMesh struct{}
+	object
+}
+
+func NewMultiMesh(obj Object) MultiMesh    { return MultiMesh{object: object(obj)} }
 func GetMultiMesh(obj MultiMesh) [1]Object { return obj.AsObject() }
-type MultiMeshInstance2D struct{ _MultiMeshInstance2D struct{}; object }
-func NewMultiMeshInstance2D(obj Object) MultiMeshInstance2D { return MultiMeshInstance2D{object: object(obj)} }
+
+type MultiMeshInstance2D struct {
+	_MultiMeshInstance2D struct{}
+	object
+}
+
+func NewMultiMeshInstance2D(obj Object) MultiMeshInstance2D {
+	return MultiMeshInstance2D{object: object(obj)}
+}
 func GetMultiMeshInstance2D(obj MultiMeshInstance2D) [1]Object { return obj.AsObject() }
-type MultiMeshInstance3D struct{ _MultiMeshInstance3D struct{}; object }
-func NewMultiMeshInstance3D(obj Object) MultiMeshInstance3D { return MultiMeshInstance3D{object: object(obj)} }
+
+type MultiMeshInstance3D struct {
+	_MultiMeshInstance3D struct{}
+	object
+}
+
+func NewMultiMeshInstance3D(obj Object) MultiMeshInstance3D {
+	return MultiMeshInstance3D{object: object(obj)}
+}
 func GetMultiMeshInstance3D(obj MultiMeshInstance3D) [1]Object { return obj.AsObject() }
-type MultiplayerAPI struct{ _MultiplayerAPI struct{}; object }
-func NewMultiplayerAPI(obj Object) MultiplayerAPI { return MultiplayerAPI{object: object(obj)} }
+
+type MultiplayerAPI struct {
+	_MultiplayerAPI struct{}
+	object
+}
+
+func NewMultiplayerAPI(obj Object) MultiplayerAPI    { return MultiplayerAPI{object: object(obj)} }
 func GetMultiplayerAPI(obj MultiplayerAPI) [1]Object { return obj.AsObject() }
-type MultiplayerAPIExtension struct{ _MultiplayerAPIExtension struct{}; object }
-func NewMultiplayerAPIExtension(obj Object) MultiplayerAPIExtension { return MultiplayerAPIExtension{object: object(obj)} }
+
+type MultiplayerAPIExtension struct {
+	_MultiplayerAPIExtension struct{}
+	object
+}
+
+func NewMultiplayerAPIExtension(obj Object) MultiplayerAPIExtension {
+	return MultiplayerAPIExtension{object: object(obj)}
+}
 func GetMultiplayerAPIExtension(obj MultiplayerAPIExtension) [1]Object { return obj.AsObject() }
-type MultiplayerPeer struct{ _MultiplayerPeer struct{}; object }
-func NewMultiplayerPeer(obj Object) MultiplayerPeer { return MultiplayerPeer{object: object(obj)} }
+
+type MultiplayerPeer struct {
+	_MultiplayerPeer struct{}
+	object
+}
+
+func NewMultiplayerPeer(obj Object) MultiplayerPeer    { return MultiplayerPeer{object: object(obj)} }
 func GetMultiplayerPeer(obj MultiplayerPeer) [1]Object { return obj.AsObject() }
-type MultiplayerPeerExtension struct{ _MultiplayerPeerExtension struct{}; object }
-func NewMultiplayerPeerExtension(obj Object) MultiplayerPeerExtension { return MultiplayerPeerExtension{object: object(obj)} }
+
+type MultiplayerPeerExtension struct {
+	_MultiplayerPeerExtension struct{}
+	object
+}
+
+func NewMultiplayerPeerExtension(obj Object) MultiplayerPeerExtension {
+	return MultiplayerPeerExtension{object: object(obj)}
+}
 func GetMultiplayerPeerExtension(obj MultiplayerPeerExtension) [1]Object { return obj.AsObject() }
-type MultiplayerSpawner struct{ _MultiplayerSpawner struct{}; object }
-func NewMultiplayerSpawner(obj Object) MultiplayerSpawner { return MultiplayerSpawner{object: object(obj)} }
+
+type MultiplayerSpawner struct {
+	_MultiplayerSpawner struct{}
+	object
+}
+
+func NewMultiplayerSpawner(obj Object) MultiplayerSpawner {
+	return MultiplayerSpawner{object: object(obj)}
+}
 func GetMultiplayerSpawner(obj MultiplayerSpawner) [1]Object { return obj.AsObject() }
-type MultiplayerSynchronizer struct{ _MultiplayerSynchronizer struct{}; object }
-func NewMultiplayerSynchronizer(obj Object) MultiplayerSynchronizer { return MultiplayerSynchronizer{object: object(obj)} }
+
+type MultiplayerSynchronizer struct {
+	_MultiplayerSynchronizer struct{}
+	object
+}
+
+func NewMultiplayerSynchronizer(obj Object) MultiplayerSynchronizer {
+	return MultiplayerSynchronizer{object: object(obj)}
+}
 func GetMultiplayerSynchronizer(obj MultiplayerSynchronizer) [1]Object { return obj.AsObject() }
-type Mutex struct{ _Mutex struct{}; object }
-func NewMutex(obj Object) Mutex { return Mutex{object: object(obj)} }
+
+type Mutex struct {
+	_Mutex struct{}
+	object
+}
+
+func NewMutex(obj Object) Mutex    { return Mutex{object: object(obj)} }
 func GetMutex(obj Mutex) [1]Object { return obj.AsObject() }
-type NativeMenu struct{ _NativeMenu struct{}; object }
-func NewNativeMenu(obj Object) NativeMenu { return NativeMenu{object: object(obj)} }
+
+type NativeMenu struct {
+	_NativeMenu struct{}
+	object
+}
+
+func NewNativeMenu(obj Object) NativeMenu    { return NativeMenu{object: object(obj)} }
 func GetNativeMenu(obj NativeMenu) [1]Object { return obj.AsObject() }
-type NavigationAgent2D struct{ _NavigationAgent2D struct{}; object }
-func NewNavigationAgent2D(obj Object) NavigationAgent2D { return NavigationAgent2D{object: object(obj)} }
+
+type NavigationAgent2D struct {
+	_NavigationAgent2D struct{}
+	object
+}
+
+func NewNavigationAgent2D(obj Object) NavigationAgent2D {
+	return NavigationAgent2D{object: object(obj)}
+}
 func GetNavigationAgent2D(obj NavigationAgent2D) [1]Object { return obj.AsObject() }
-type NavigationAgent3D struct{ _NavigationAgent3D struct{}; object }
-func NewNavigationAgent3D(obj Object) NavigationAgent3D { return NavigationAgent3D{object: object(obj)} }
+
+type NavigationAgent3D struct {
+	_NavigationAgent3D struct{}
+	object
+}
+
+func NewNavigationAgent3D(obj Object) NavigationAgent3D {
+	return NavigationAgent3D{object: object(obj)}
+}
 func GetNavigationAgent3D(obj NavigationAgent3D) [1]Object { return obj.AsObject() }
-type NavigationLink2D struct{ _NavigationLink2D struct{}; object }
-func NewNavigationLink2D(obj Object) NavigationLink2D { return NavigationLink2D{object: object(obj)} }
+
+type NavigationLink2D struct {
+	_NavigationLink2D struct{}
+	object
+}
+
+func NewNavigationLink2D(obj Object) NavigationLink2D    { return NavigationLink2D{object: object(obj)} }
 func GetNavigationLink2D(obj NavigationLink2D) [1]Object { return obj.AsObject() }
-type NavigationLink3D struct{ _NavigationLink3D struct{}; object }
-func NewNavigationLink3D(obj Object) NavigationLink3D { return NavigationLink3D{object: object(obj)} }
+
+type NavigationLink3D struct {
+	_NavigationLink3D struct{}
+	object
+}
+
+func NewNavigationLink3D(obj Object) NavigationLink3D    { return NavigationLink3D{object: object(obj)} }
 func GetNavigationLink3D(obj NavigationLink3D) [1]Object { return obj.AsObject() }
-type NavigationMesh struct{ _NavigationMesh struct{}; object }
-func NewNavigationMesh(obj Object) NavigationMesh { return NavigationMesh{object: object(obj)} }
+
+type NavigationMesh struct {
+	_NavigationMesh struct{}
+	object
+}
+
+func NewNavigationMesh(obj Object) NavigationMesh    { return NavigationMesh{object: object(obj)} }
 func GetNavigationMesh(obj NavigationMesh) [1]Object { return obj.AsObject() }
-type NavigationMeshGenerator struct{ _NavigationMeshGenerator struct{}; object }
-func NewNavigationMeshGenerator(obj Object) NavigationMeshGenerator { return NavigationMeshGenerator{object: object(obj)} }
+
+type NavigationMeshGenerator struct {
+	_NavigationMeshGenerator struct{}
+	object
+}
+
+func NewNavigationMeshGenerator(obj Object) NavigationMeshGenerator {
+	return NavigationMeshGenerator{object: object(obj)}
+}
 func GetNavigationMeshGenerator(obj NavigationMeshGenerator) [1]Object { return obj.AsObject() }
-type NavigationMeshSourceGeometryData2D struct{ _NavigationMeshSourceGeometryData2D struct{}; object }
-func NewNavigationMeshSourceGeometryData2D(obj Object) NavigationMeshSourceGeometryData2D { return NavigationMeshSourceGeometryData2D{object: object(obj)} }
-func GetNavigationMeshSourceGeometryData2D(obj NavigationMeshSourceGeometryData2D) [1]Object { return obj.AsObject() }
-type NavigationMeshSourceGeometryData3D struct{ _NavigationMeshSourceGeometryData3D struct{}; object }
-func NewNavigationMeshSourceGeometryData3D(obj Object) NavigationMeshSourceGeometryData3D { return NavigationMeshSourceGeometryData3D{object: object(obj)} }
-func GetNavigationMeshSourceGeometryData3D(obj NavigationMeshSourceGeometryData3D) [1]Object { return obj.AsObject() }
-type NavigationObstacle2D struct{ _NavigationObstacle2D struct{}; object }
-func NewNavigationObstacle2D(obj Object) NavigationObstacle2D { return NavigationObstacle2D{object: object(obj)} }
+
+type NavigationMeshSourceGeometryData2D struct {
+	_NavigationMeshSourceGeometryData2D struct{}
+	object
+}
+
+func NewNavigationMeshSourceGeometryData2D(obj Object) NavigationMeshSourceGeometryData2D {
+	return NavigationMeshSourceGeometryData2D{object: object(obj)}
+}
+func GetNavigationMeshSourceGeometryData2D(obj NavigationMeshSourceGeometryData2D) [1]Object {
+	return obj.AsObject()
+}
+
+type NavigationMeshSourceGeometryData3D struct {
+	_NavigationMeshSourceGeometryData3D struct{}
+	object
+}
+
+func NewNavigationMeshSourceGeometryData3D(obj Object) NavigationMeshSourceGeometryData3D {
+	return NavigationMeshSourceGeometryData3D{object: object(obj)}
+}
+func GetNavigationMeshSourceGeometryData3D(obj NavigationMeshSourceGeometryData3D) [1]Object {
+	return obj.AsObject()
+}
+
+type NavigationObstacle2D struct {
+	_NavigationObstacle2D struct{}
+	object
+}
+
+func NewNavigationObstacle2D(obj Object) NavigationObstacle2D {
+	return NavigationObstacle2D{object: object(obj)}
+}
 func GetNavigationObstacle2D(obj NavigationObstacle2D) [1]Object { return obj.AsObject() }
-type NavigationObstacle3D struct{ _NavigationObstacle3D struct{}; object }
-func NewNavigationObstacle3D(obj Object) NavigationObstacle3D { return NavigationObstacle3D{object: object(obj)} }
+
+type NavigationObstacle3D struct {
+	_NavigationObstacle3D struct{}
+	object
+}
+
+func NewNavigationObstacle3D(obj Object) NavigationObstacle3D {
+	return NavigationObstacle3D{object: object(obj)}
+}
 func GetNavigationObstacle3D(obj NavigationObstacle3D) [1]Object { return obj.AsObject() }
-type NavigationPathQueryParameters2D struct{ _NavigationPathQueryParameters2D struct{}; object }
-func NewNavigationPathQueryParameters2D(obj Object) NavigationPathQueryParameters2D { return NavigationPathQueryParameters2D{object: object(obj)} }
-func GetNavigationPathQueryParameters2D(obj NavigationPathQueryParameters2D) [1]Object { return obj.AsObject() }
-type NavigationPathQueryParameters3D struct{ _NavigationPathQueryParameters3D struct{}; object }
-func NewNavigationPathQueryParameters3D(obj Object) NavigationPathQueryParameters3D { return NavigationPathQueryParameters3D{object: object(obj)} }
-func GetNavigationPathQueryParameters3D(obj NavigationPathQueryParameters3D) [1]Object { return obj.AsObject() }
-type NavigationPathQueryResult2D struct{ _NavigationPathQueryResult2D struct{}; object }
-func NewNavigationPathQueryResult2D(obj Object) NavigationPathQueryResult2D { return NavigationPathQueryResult2D{object: object(obj)} }
+
+type NavigationPathQueryParameters2D struct {
+	_NavigationPathQueryParameters2D struct{}
+	object
+}
+
+func NewNavigationPathQueryParameters2D(obj Object) NavigationPathQueryParameters2D {
+	return NavigationPathQueryParameters2D{object: object(obj)}
+}
+func GetNavigationPathQueryParameters2D(obj NavigationPathQueryParameters2D) [1]Object {
+	return obj.AsObject()
+}
+
+type NavigationPathQueryParameters3D struct {
+	_NavigationPathQueryParameters3D struct{}
+	object
+}
+
+func NewNavigationPathQueryParameters3D(obj Object) NavigationPathQueryParameters3D {
+	return NavigationPathQueryParameters3D{object: object(obj)}
+}
+func GetNavigationPathQueryParameters3D(obj NavigationPathQueryParameters3D) [1]Object {
+	return obj.AsObject()
+}
+
+type NavigationPathQueryResult2D struct {
+	_NavigationPathQueryResult2D struct{}
+	object
+}
+
+func NewNavigationPathQueryResult2D(obj Object) NavigationPathQueryResult2D {
+	return NavigationPathQueryResult2D{object: object(obj)}
+}
 func GetNavigationPathQueryResult2D(obj NavigationPathQueryResult2D) [1]Object { return obj.AsObject() }
-type NavigationPathQueryResult3D struct{ _NavigationPathQueryResult3D struct{}; object }
-func NewNavigationPathQueryResult3D(obj Object) NavigationPathQueryResult3D { return NavigationPathQueryResult3D{object: object(obj)} }
+
+type NavigationPathQueryResult3D struct {
+	_NavigationPathQueryResult3D struct{}
+	object
+}
+
+func NewNavigationPathQueryResult3D(obj Object) NavigationPathQueryResult3D {
+	return NavigationPathQueryResult3D{object: object(obj)}
+}
 func GetNavigationPathQueryResult3D(obj NavigationPathQueryResult3D) [1]Object { return obj.AsObject() }
-type NavigationPolygon struct{ _NavigationPolygon struct{}; object }
-func NewNavigationPolygon(obj Object) NavigationPolygon { return NavigationPolygon{object: object(obj)} }
+
+type NavigationPolygon struct {
+	_NavigationPolygon struct{}
+	object
+}
+
+func NewNavigationPolygon(obj Object) NavigationPolygon {
+	return NavigationPolygon{object: object(obj)}
+}
 func GetNavigationPolygon(obj NavigationPolygon) [1]Object { return obj.AsObject() }
-type NavigationRegion2D struct{ _NavigationRegion2D struct{}; object }
-func NewNavigationRegion2D(obj Object) NavigationRegion2D { return NavigationRegion2D{object: object(obj)} }
+
+type NavigationRegion2D struct {
+	_NavigationRegion2D struct{}
+	object
+}
+
+func NewNavigationRegion2D(obj Object) NavigationRegion2D {
+	return NavigationRegion2D{object: object(obj)}
+}
 func GetNavigationRegion2D(obj NavigationRegion2D) [1]Object { return obj.AsObject() }
-type NavigationRegion3D struct{ _NavigationRegion3D struct{}; object }
-func NewNavigationRegion3D(obj Object) NavigationRegion3D { return NavigationRegion3D{object: object(obj)} }
+
+type NavigationRegion3D struct {
+	_NavigationRegion3D struct{}
+	object
+}
+
+func NewNavigationRegion3D(obj Object) NavigationRegion3D {
+	return NavigationRegion3D{object: object(obj)}
+}
 func GetNavigationRegion3D(obj NavigationRegion3D) [1]Object { return obj.AsObject() }
-type NavigationServer2D struct{ _NavigationServer2D struct{}; object }
-func NewNavigationServer2D(obj Object) NavigationServer2D { return NavigationServer2D{object: object(obj)} }
+
+type NavigationServer2D struct {
+	_NavigationServer2D struct{}
+	object
+}
+
+func NewNavigationServer2D(obj Object) NavigationServer2D {
+	return NavigationServer2D{object: object(obj)}
+}
 func GetNavigationServer2D(obj NavigationServer2D) [1]Object { return obj.AsObject() }
-type NavigationServer2DManager struct{ _NavigationServer2DManager struct{}; object }
-func NewNavigationServer2DManager(obj Object) NavigationServer2DManager { return NavigationServer2DManager{object: object(obj)} }
+
+type NavigationServer2DManager struct {
+	_NavigationServer2DManager struct{}
+	object
+}
+
+func NewNavigationServer2DManager(obj Object) NavigationServer2DManager {
+	return NavigationServer2DManager{object: object(obj)}
+}
 func GetNavigationServer2DManager(obj NavigationServer2DManager) [1]Object { return obj.AsObject() }
-type NavigationServer3D struct{ _NavigationServer3D struct{}; object }
-func NewNavigationServer3D(obj Object) NavigationServer3D { return NavigationServer3D{object: object(obj)} }
+
+type NavigationServer3D struct {
+	_NavigationServer3D struct{}
+	object
+}
+
+func NewNavigationServer3D(obj Object) NavigationServer3D {
+	return NavigationServer3D{object: object(obj)}
+}
 func GetNavigationServer3D(obj NavigationServer3D) [1]Object { return obj.AsObject() }
-type NavigationServer3DManager struct{ _NavigationServer3DManager struct{}; object }
-func NewNavigationServer3DManager(obj Object) NavigationServer3DManager { return NavigationServer3DManager{object: object(obj)} }
+
+type NavigationServer3DManager struct {
+	_NavigationServer3DManager struct{}
+	object
+}
+
+func NewNavigationServer3DManager(obj Object) NavigationServer3DManager {
+	return NavigationServer3DManager{object: object(obj)}
+}
 func GetNavigationServer3DManager(obj NavigationServer3DManager) [1]Object { return obj.AsObject() }
-type NinePatchRect struct{ _NinePatchRect struct{}; object }
-func NewNinePatchRect(obj Object) NinePatchRect { return NinePatchRect{object: object(obj)} }
+
+type NinePatchRect struct {
+	_NinePatchRect struct{}
+	object
+}
+
+func NewNinePatchRect(obj Object) NinePatchRect    { return NinePatchRect{object: object(obj)} }
 func GetNinePatchRect(obj NinePatchRect) [1]Object { return obj.AsObject() }
-type Node struct{ _Node struct{}; object }
-func NewNode(obj Object) Node { return Node{object: object(obj)} }
+
+type Node struct {
+	_Node struct{}
+	object
+}
+
+func NewNode(obj Object) Node    { return Node{object: object(obj)} }
 func GetNode(obj Node) [1]Object { return obj.AsObject() }
-type Node2D struct{ _Node2D struct{}; object }
-func NewNode2D(obj Object) Node2D { return Node2D{object: object(obj)} }
+
+type Node2D struct {
+	_Node2D struct{}
+	object
+}
+
+func NewNode2D(obj Object) Node2D    { return Node2D{object: object(obj)} }
 func GetNode2D(obj Node2D) [1]Object { return obj.AsObject() }
-type Node3D struct{ _Node3D struct{}; object }
-func NewNode3D(obj Object) Node3D { return Node3D{object: object(obj)} }
+
+type Node3D struct {
+	_Node3D struct{}
+	object
+}
+
+func NewNode3D(obj Object) Node3D    { return Node3D{object: object(obj)} }
 func GetNode3D(obj Node3D) [1]Object { return obj.AsObject() }
-type Node3DGizmo struct{ _Node3DGizmo struct{}; object }
-func NewNode3DGizmo(obj Object) Node3DGizmo { return Node3DGizmo{object: object(obj)} }
+
+type Node3DGizmo struct {
+	_Node3DGizmo struct{}
+	object
+}
+
+func NewNode3DGizmo(obj Object) Node3DGizmo    { return Node3DGizmo{object: object(obj)} }
 func GetNode3DGizmo(obj Node3DGizmo) [1]Object { return obj.AsObject() }
-type Noise struct{ _Noise struct{}; object }
-func NewNoise(obj Object) Noise { return Noise{object: object(obj)} }
+
+type Noise struct {
+	_Noise struct{}
+	object
+}
+
+func NewNoise(obj Object) Noise    { return Noise{object: object(obj)} }
 func GetNoise(obj Noise) [1]Object { return obj.AsObject() }
-type NoiseTexture2D struct{ _NoiseTexture2D struct{}; object }
-func NewNoiseTexture2D(obj Object) NoiseTexture2D { return NoiseTexture2D{object: object(obj)} }
+
+type NoiseTexture2D struct {
+	_NoiseTexture2D struct{}
+	object
+}
+
+func NewNoiseTexture2D(obj Object) NoiseTexture2D    { return NoiseTexture2D{object: object(obj)} }
 func GetNoiseTexture2D(obj NoiseTexture2D) [1]Object { return obj.AsObject() }
-type NoiseTexture3D struct{ _NoiseTexture3D struct{}; object }
-func NewNoiseTexture3D(obj Object) NoiseTexture3D { return NoiseTexture3D{object: object(obj)} }
+
+type NoiseTexture3D struct {
+	_NoiseTexture3D struct{}
+	object
+}
+
+func NewNoiseTexture3D(obj Object) NoiseTexture3D    { return NoiseTexture3D{object: object(obj)} }
 func GetNoiseTexture3D(obj NoiseTexture3D) [1]Object { return obj.AsObject() }
-type ORMMaterial3D struct{ _ORMMaterial3D struct{}; object }
-func NewORMMaterial3D(obj Object) ORMMaterial3D { return ORMMaterial3D{object: object(obj)} }
+
+type ORMMaterial3D struct {
+	_ORMMaterial3D struct{}
+	object
+}
+
+func NewORMMaterial3D(obj Object) ORMMaterial3D    { return ORMMaterial3D{object: object(obj)} }
 func GetORMMaterial3D(obj ORMMaterial3D) [1]Object { return obj.AsObject() }
-type OS struct{ _OS struct{}; object }
-func NewOS(obj Object) OS { return OS{object: object(obj)} }
+
+type OS struct {
+	_OS struct{}
+	object
+}
+
+func NewOS(obj Object) OS    { return OS{object: object(obj)} }
 func GetOS(obj OS) [1]Object { return obj.AsObject() }
-type Occluder3D struct{ _Occluder3D struct{}; object }
-func NewOccluder3D(obj Object) Occluder3D { return Occluder3D{object: object(obj)} }
+
+type Occluder3D struct {
+	_Occluder3D struct{}
+	object
+}
+
+func NewOccluder3D(obj Object) Occluder3D    { return Occluder3D{object: object(obj)} }
 func GetOccluder3D(obj Occluder3D) [1]Object { return obj.AsObject() }
-type OccluderInstance3D struct{ _OccluderInstance3D struct{}; object }
-func NewOccluderInstance3D(obj Object) OccluderInstance3D { return OccluderInstance3D{object: object(obj)} }
+
+type OccluderInstance3D struct {
+	_OccluderInstance3D struct{}
+	object
+}
+
+func NewOccluderInstance3D(obj Object) OccluderInstance3D {
+	return OccluderInstance3D{object: object(obj)}
+}
 func GetOccluderInstance3D(obj OccluderInstance3D) [1]Object { return obj.AsObject() }
-type OccluderPolygon2D struct{ _OccluderPolygon2D struct{}; object }
-func NewOccluderPolygon2D(obj Object) OccluderPolygon2D { return OccluderPolygon2D{object: object(obj)} }
+
+type OccluderPolygon2D struct {
+	_OccluderPolygon2D struct{}
+	object
+}
+
+func NewOccluderPolygon2D(obj Object) OccluderPolygon2D {
+	return OccluderPolygon2D{object: object(obj)}
+}
 func GetOccluderPolygon2D(obj OccluderPolygon2D) [1]Object { return obj.AsObject() }
-type OfflineMultiplayerPeer struct{ _OfflineMultiplayerPeer struct{}; object }
-func NewOfflineMultiplayerPeer(obj Object) OfflineMultiplayerPeer { return OfflineMultiplayerPeer{object: object(obj)} }
+
+type OfflineMultiplayerPeer struct {
+	_OfflineMultiplayerPeer struct{}
+	object
+}
+
+func NewOfflineMultiplayerPeer(obj Object) OfflineMultiplayerPeer {
+	return OfflineMultiplayerPeer{object: object(obj)}
+}
 func GetOfflineMultiplayerPeer(obj OfflineMultiplayerPeer) [1]Object { return obj.AsObject() }
-type OggPacketSequence struct{ _OggPacketSequence struct{}; object }
-func NewOggPacketSequence(obj Object) OggPacketSequence { return OggPacketSequence{object: object(obj)} }
+
+type OggPacketSequence struct {
+	_OggPacketSequence struct{}
+	object
+}
+
+func NewOggPacketSequence(obj Object) OggPacketSequence {
+	return OggPacketSequence{object: object(obj)}
+}
 func GetOggPacketSequence(obj OggPacketSequence) [1]Object { return obj.AsObject() }
-type OggPacketSequencePlayback struct{ _OggPacketSequencePlayback struct{}; object }
-func NewOggPacketSequencePlayback(obj Object) OggPacketSequencePlayback { return OggPacketSequencePlayback{object: object(obj)} }
+
+type OggPacketSequencePlayback struct {
+	_OggPacketSequencePlayback struct{}
+	object
+}
+
+func NewOggPacketSequencePlayback(obj Object) OggPacketSequencePlayback {
+	return OggPacketSequencePlayback{object: object(obj)}
+}
 func GetOggPacketSequencePlayback(obj OggPacketSequencePlayback) [1]Object { return obj.AsObject() }
-type OmniLight3D struct{ _OmniLight3D struct{}; object }
-func NewOmniLight3D(obj Object) OmniLight3D { return OmniLight3D{object: object(obj)} }
+
+type OmniLight3D struct {
+	_OmniLight3D struct{}
+	object
+}
+
+func NewOmniLight3D(obj Object) OmniLight3D    { return OmniLight3D{object: object(obj)} }
 func GetOmniLight3D(obj OmniLight3D) [1]Object { return obj.AsObject() }
-type OpenXRAPIExtension struct{ _OpenXRAPIExtension struct{}; object }
-func NewOpenXRAPIExtension(obj Object) OpenXRAPIExtension { return OpenXRAPIExtension{object: object(obj)} }
+
+type OpenXRAPIExtension struct {
+	_OpenXRAPIExtension struct{}
+	object
+}
+
+func NewOpenXRAPIExtension(obj Object) OpenXRAPIExtension {
+	return OpenXRAPIExtension{object: object(obj)}
+}
 func GetOpenXRAPIExtension(obj OpenXRAPIExtension) [1]Object { return obj.AsObject() }
-type OpenXRAction struct{ _OpenXRAction struct{}; object }
-func NewOpenXRAction(obj Object) OpenXRAction { return OpenXRAction{object: object(obj)} }
+
+type OpenXRAction struct {
+	_OpenXRAction struct{}
+	object
+}
+
+func NewOpenXRAction(obj Object) OpenXRAction    { return OpenXRAction{object: object(obj)} }
 func GetOpenXRAction(obj OpenXRAction) [1]Object { return obj.AsObject() }
-type OpenXRActionBindingModifier struct{ _OpenXRActionBindingModifier struct{}; object }
-func NewOpenXRActionBindingModifier(obj Object) OpenXRActionBindingModifier { return OpenXRActionBindingModifier{object: object(obj)} }
+
+type OpenXRActionBindingModifier struct {
+	_OpenXRActionBindingModifier struct{}
+	object
+}
+
+func NewOpenXRActionBindingModifier(obj Object) OpenXRActionBindingModifier {
+	return OpenXRActionBindingModifier{object: object(obj)}
+}
 func GetOpenXRActionBindingModifier(obj OpenXRActionBindingModifier) [1]Object { return obj.AsObject() }
-type OpenXRActionMap struct{ _OpenXRActionMap struct{}; object }
-func NewOpenXRActionMap(obj Object) OpenXRActionMap { return OpenXRActionMap{object: object(obj)} }
+
+type OpenXRActionMap struct {
+	_OpenXRActionMap struct{}
+	object
+}
+
+func NewOpenXRActionMap(obj Object) OpenXRActionMap    { return OpenXRActionMap{object: object(obj)} }
 func GetOpenXRActionMap(obj OpenXRActionMap) [1]Object { return obj.AsObject() }
-type OpenXRActionSet struct{ _OpenXRActionSet struct{}; object }
-func NewOpenXRActionSet(obj Object) OpenXRActionSet { return OpenXRActionSet{object: object(obj)} }
+
+type OpenXRActionSet struct {
+	_OpenXRActionSet struct{}
+	object
+}
+
+func NewOpenXRActionSet(obj Object) OpenXRActionSet    { return OpenXRActionSet{object: object(obj)} }
 func GetOpenXRActionSet(obj OpenXRActionSet) [1]Object { return obj.AsObject() }
-type OpenXRAnalogThresholdModifier struct{ _OpenXRAnalogThresholdModifier struct{}; object }
-func NewOpenXRAnalogThresholdModifier(obj Object) OpenXRAnalogThresholdModifier { return OpenXRAnalogThresholdModifier{object: object(obj)} }
-func GetOpenXRAnalogThresholdModifier(obj OpenXRAnalogThresholdModifier) [1]Object { return obj.AsObject() }
-type OpenXRAnchorTracker struct{ _OpenXRAnchorTracker struct{}; object }
-func NewOpenXRAnchorTracker(obj Object) OpenXRAnchorTracker { return OpenXRAnchorTracker{object: object(obj)} }
+
+type OpenXRAnalogThresholdModifier struct {
+	_OpenXRAnalogThresholdModifier struct{}
+	object
+}
+
+func NewOpenXRAnalogThresholdModifier(obj Object) OpenXRAnalogThresholdModifier {
+	return OpenXRAnalogThresholdModifier{object: object(obj)}
+}
+func GetOpenXRAnalogThresholdModifier(obj OpenXRAnalogThresholdModifier) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRAnchorTracker struct {
+	_OpenXRAnchorTracker struct{}
+	object
+}
+
+func NewOpenXRAnchorTracker(obj Object) OpenXRAnchorTracker {
+	return OpenXRAnchorTracker{object: object(obj)}
+}
 func GetOpenXRAnchorTracker(obj OpenXRAnchorTracker) [1]Object { return obj.AsObject() }
-type OpenXRAndroidThreadSettingsExtension struct{ _OpenXRAndroidThreadSettingsExtension struct{}; object }
-func NewOpenXRAndroidThreadSettingsExtension(obj Object) OpenXRAndroidThreadSettingsExtension { return OpenXRAndroidThreadSettingsExtension{object: object(obj)} }
-func GetOpenXRAndroidThreadSettingsExtension(obj OpenXRAndroidThreadSettingsExtension) [1]Object { return obj.AsObject() }
-type OpenXRBindingModifier struct{ _OpenXRBindingModifier struct{}; object }
-func NewOpenXRBindingModifier(obj Object) OpenXRBindingModifier { return OpenXRBindingModifier{object: object(obj)} }
+
+type OpenXRAndroidThreadSettingsExtension struct {
+	_OpenXRAndroidThreadSettingsExtension struct{}
+	object
+}
+
+func NewOpenXRAndroidThreadSettingsExtension(obj Object) OpenXRAndroidThreadSettingsExtension {
+	return OpenXRAndroidThreadSettingsExtension{object: object(obj)}
+}
+func GetOpenXRAndroidThreadSettingsExtension(obj OpenXRAndroidThreadSettingsExtension) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRBindingModifier struct {
+	_OpenXRBindingModifier struct{}
+	object
+}
+
+func NewOpenXRBindingModifier(obj Object) OpenXRBindingModifier {
+	return OpenXRBindingModifier{object: object(obj)}
+}
 func GetOpenXRBindingModifier(obj OpenXRBindingModifier) [1]Object { return obj.AsObject() }
-type OpenXRBindingModifierEditor struct{ _OpenXRBindingModifierEditor struct{}; object }
-func NewOpenXRBindingModifierEditor(obj Object) OpenXRBindingModifierEditor { return OpenXRBindingModifierEditor{object: object(obj)} }
+
+type OpenXRBindingModifierEditor struct {
+	_OpenXRBindingModifierEditor struct{}
+	object
+}
+
+func NewOpenXRBindingModifierEditor(obj Object) OpenXRBindingModifierEditor {
+	return OpenXRBindingModifierEditor{object: object(obj)}
+}
 func GetOpenXRBindingModifierEditor(obj OpenXRBindingModifierEditor) [1]Object { return obj.AsObject() }
-type OpenXRCompositionLayer struct{ _OpenXRCompositionLayer struct{}; object }
-func NewOpenXRCompositionLayer(obj Object) OpenXRCompositionLayer { return OpenXRCompositionLayer{object: object(obj)} }
+
+type OpenXRCompositionLayer struct {
+	_OpenXRCompositionLayer struct{}
+	object
+}
+
+func NewOpenXRCompositionLayer(obj Object) OpenXRCompositionLayer {
+	return OpenXRCompositionLayer{object: object(obj)}
+}
 func GetOpenXRCompositionLayer(obj OpenXRCompositionLayer) [1]Object { return obj.AsObject() }
-type OpenXRCompositionLayerCylinder struct{ _OpenXRCompositionLayerCylinder struct{}; object }
-func NewOpenXRCompositionLayerCylinder(obj Object) OpenXRCompositionLayerCylinder { return OpenXRCompositionLayerCylinder{object: object(obj)} }
-func GetOpenXRCompositionLayerCylinder(obj OpenXRCompositionLayerCylinder) [1]Object { return obj.AsObject() }
-type OpenXRCompositionLayerEquirect struct{ _OpenXRCompositionLayerEquirect struct{}; object }
-func NewOpenXRCompositionLayerEquirect(obj Object) OpenXRCompositionLayerEquirect { return OpenXRCompositionLayerEquirect{object: object(obj)} }
-func GetOpenXRCompositionLayerEquirect(obj OpenXRCompositionLayerEquirect) [1]Object { return obj.AsObject() }
-type OpenXRCompositionLayerQuad struct{ _OpenXRCompositionLayerQuad struct{}; object }
-func NewOpenXRCompositionLayerQuad(obj Object) OpenXRCompositionLayerQuad { return OpenXRCompositionLayerQuad{object: object(obj)} }
+
+type OpenXRCompositionLayerCylinder struct {
+	_OpenXRCompositionLayerCylinder struct{}
+	object
+}
+
+func NewOpenXRCompositionLayerCylinder(obj Object) OpenXRCompositionLayerCylinder {
+	return OpenXRCompositionLayerCylinder{object: object(obj)}
+}
+func GetOpenXRCompositionLayerCylinder(obj OpenXRCompositionLayerCylinder) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRCompositionLayerEquirect struct {
+	_OpenXRCompositionLayerEquirect struct{}
+	object
+}
+
+func NewOpenXRCompositionLayerEquirect(obj Object) OpenXRCompositionLayerEquirect {
+	return OpenXRCompositionLayerEquirect{object: object(obj)}
+}
+func GetOpenXRCompositionLayerEquirect(obj OpenXRCompositionLayerEquirect) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRCompositionLayerQuad struct {
+	_OpenXRCompositionLayerQuad struct{}
+	object
+}
+
+func NewOpenXRCompositionLayerQuad(obj Object) OpenXRCompositionLayerQuad {
+	return OpenXRCompositionLayerQuad{object: object(obj)}
+}
 func GetOpenXRCompositionLayerQuad(obj OpenXRCompositionLayerQuad) [1]Object { return obj.AsObject() }
-type OpenXRDpadBindingModifier struct{ _OpenXRDpadBindingModifier struct{}; object }
-func NewOpenXRDpadBindingModifier(obj Object) OpenXRDpadBindingModifier { return OpenXRDpadBindingModifier{object: object(obj)} }
+
+type OpenXRDpadBindingModifier struct {
+	_OpenXRDpadBindingModifier struct{}
+	object
+}
+
+func NewOpenXRDpadBindingModifier(obj Object) OpenXRDpadBindingModifier {
+	return OpenXRDpadBindingModifier{object: object(obj)}
+}
 func GetOpenXRDpadBindingModifier(obj OpenXRDpadBindingModifier) [1]Object { return obj.AsObject() }
-type OpenXRExtensionWrapper struct{ _OpenXRExtensionWrapper struct{}; object }
-func NewOpenXRExtensionWrapper(obj Object) OpenXRExtensionWrapper { return OpenXRExtensionWrapper{object: object(obj)} }
+
+type OpenXRExtensionWrapper struct {
+	_OpenXRExtensionWrapper struct{}
+	object
+}
+
+func NewOpenXRExtensionWrapper(obj Object) OpenXRExtensionWrapper {
+	return OpenXRExtensionWrapper{object: object(obj)}
+}
 func GetOpenXRExtensionWrapper(obj OpenXRExtensionWrapper) [1]Object { return obj.AsObject() }
-type OpenXRExtensionWrapperExtension struct{ _OpenXRExtensionWrapperExtension struct{}; object }
-func NewOpenXRExtensionWrapperExtension(obj Object) OpenXRExtensionWrapperExtension { return OpenXRExtensionWrapperExtension{object: object(obj)} }
-func GetOpenXRExtensionWrapperExtension(obj OpenXRExtensionWrapperExtension) [1]Object { return obj.AsObject() }
-type OpenXRFrameSynthesisExtension struct{ _OpenXRFrameSynthesisExtension struct{}; object }
-func NewOpenXRFrameSynthesisExtension(obj Object) OpenXRFrameSynthesisExtension { return OpenXRFrameSynthesisExtension{object: object(obj)} }
-func GetOpenXRFrameSynthesisExtension(obj OpenXRFrameSynthesisExtension) [1]Object { return obj.AsObject() }
-type OpenXRFutureExtension struct{ _OpenXRFutureExtension struct{}; object }
-func NewOpenXRFutureExtension(obj Object) OpenXRFutureExtension { return OpenXRFutureExtension{object: object(obj)} }
+
+type OpenXRExtensionWrapperExtension struct {
+	_OpenXRExtensionWrapperExtension struct{}
+	object
+}
+
+func NewOpenXRExtensionWrapperExtension(obj Object) OpenXRExtensionWrapperExtension {
+	return OpenXRExtensionWrapperExtension{object: object(obj)}
+}
+func GetOpenXRExtensionWrapperExtension(obj OpenXRExtensionWrapperExtension) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRFoveatedInsetViewport struct {
+	_OpenXRFoveatedInsetViewport struct{}
+	object
+}
+
+func NewOpenXRFoveatedInsetViewport(obj Object) OpenXRFoveatedInsetViewport {
+	return OpenXRFoveatedInsetViewport{object: object(obj)}
+}
+func GetOpenXRFoveatedInsetViewport(obj OpenXRFoveatedInsetViewport) [1]Object { return obj.AsObject() }
+
+type OpenXRFrameSynthesisExtension struct {
+	_OpenXRFrameSynthesisExtension struct{}
+	object
+}
+
+func NewOpenXRFrameSynthesisExtension(obj Object) OpenXRFrameSynthesisExtension {
+	return OpenXRFrameSynthesisExtension{object: object(obj)}
+}
+func GetOpenXRFrameSynthesisExtension(obj OpenXRFrameSynthesisExtension) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRFutureExtension struct {
+	_OpenXRFutureExtension struct{}
+	object
+}
+
+func NewOpenXRFutureExtension(obj Object) OpenXRFutureExtension {
+	return OpenXRFutureExtension{object: object(obj)}
+}
 func GetOpenXRFutureExtension(obj OpenXRFutureExtension) [1]Object { return obj.AsObject() }
-type OpenXRFutureResult struct{ _OpenXRFutureResult struct{}; object }
-func NewOpenXRFutureResult(obj Object) OpenXRFutureResult { return OpenXRFutureResult{object: object(obj)} }
+
+type OpenXRFutureResult struct {
+	_OpenXRFutureResult struct{}
+	object
+}
+
+func NewOpenXRFutureResult(obj Object) OpenXRFutureResult {
+	return OpenXRFutureResult{object: object(obj)}
+}
 func GetOpenXRFutureResult(obj OpenXRFutureResult) [1]Object { return obj.AsObject() }
-type OpenXRHand struct{ _OpenXRHand struct{}; object }
-func NewOpenXRHand(obj Object) OpenXRHand { return OpenXRHand{object: object(obj)} }
+
+type OpenXRHand struct {
+	_OpenXRHand struct{}
+	object
+}
+
+func NewOpenXRHand(obj Object) OpenXRHand    { return OpenXRHand{object: object(obj)} }
 func GetOpenXRHand(obj OpenXRHand) [1]Object { return obj.AsObject() }
-type OpenXRHapticBase struct{ _OpenXRHapticBase struct{}; object }
-func NewOpenXRHapticBase(obj Object) OpenXRHapticBase { return OpenXRHapticBase{object: object(obj)} }
+
+type OpenXRHapticBase struct {
+	_OpenXRHapticBase struct{}
+	object
+}
+
+func NewOpenXRHapticBase(obj Object) OpenXRHapticBase    { return OpenXRHapticBase{object: object(obj)} }
 func GetOpenXRHapticBase(obj OpenXRHapticBase) [1]Object { return obj.AsObject() }
-type OpenXRHapticVibration struct{ _OpenXRHapticVibration struct{}; object }
-func NewOpenXRHapticVibration(obj Object) OpenXRHapticVibration { return OpenXRHapticVibration{object: object(obj)} }
+
+type OpenXRHapticVibration struct {
+	_OpenXRHapticVibration struct{}
+	object
+}
+
+func NewOpenXRHapticVibration(obj Object) OpenXRHapticVibration {
+	return OpenXRHapticVibration{object: object(obj)}
+}
 func GetOpenXRHapticVibration(obj OpenXRHapticVibration) [1]Object { return obj.AsObject() }
-type OpenXRIPBinding struct{ _OpenXRIPBinding struct{}; object }
-func NewOpenXRIPBinding(obj Object) OpenXRIPBinding { return OpenXRIPBinding{object: object(obj)} }
+
+type OpenXRIPBinding struct {
+	_OpenXRIPBinding struct{}
+	object
+}
+
+func NewOpenXRIPBinding(obj Object) OpenXRIPBinding    { return OpenXRIPBinding{object: object(obj)} }
 func GetOpenXRIPBinding(obj OpenXRIPBinding) [1]Object { return obj.AsObject() }
-type OpenXRIPBindingModifier struct{ _OpenXRIPBindingModifier struct{}; object }
-func NewOpenXRIPBindingModifier(obj Object) OpenXRIPBindingModifier { return OpenXRIPBindingModifier{object: object(obj)} }
+
+type OpenXRIPBindingModifier struct {
+	_OpenXRIPBindingModifier struct{}
+	object
+}
+
+func NewOpenXRIPBindingModifier(obj Object) OpenXRIPBindingModifier {
+	return OpenXRIPBindingModifier{object: object(obj)}
+}
 func GetOpenXRIPBindingModifier(obj OpenXRIPBindingModifier) [1]Object { return obj.AsObject() }
-type OpenXRInteractionProfile struct{ _OpenXRInteractionProfile struct{}; object }
-func NewOpenXRInteractionProfile(obj Object) OpenXRInteractionProfile { return OpenXRInteractionProfile{object: object(obj)} }
+
+type OpenXRInteractionProfile struct {
+	_OpenXRInteractionProfile struct{}
+	object
+}
+
+func NewOpenXRInteractionProfile(obj Object) OpenXRInteractionProfile {
+	return OpenXRInteractionProfile{object: object(obj)}
+}
 func GetOpenXRInteractionProfile(obj OpenXRInteractionProfile) [1]Object { return obj.AsObject() }
-type OpenXRInteractionProfileEditor struct{ _OpenXRInteractionProfileEditor struct{}; object }
-func NewOpenXRInteractionProfileEditor(obj Object) OpenXRInteractionProfileEditor { return OpenXRInteractionProfileEditor{object: object(obj)} }
-func GetOpenXRInteractionProfileEditor(obj OpenXRInteractionProfileEditor) [1]Object { return obj.AsObject() }
-type OpenXRInteractionProfileEditorBase struct{ _OpenXRInteractionProfileEditorBase struct{}; object }
-func NewOpenXRInteractionProfileEditorBase(obj Object) OpenXRInteractionProfileEditorBase { return OpenXRInteractionProfileEditorBase{object: object(obj)} }
-func GetOpenXRInteractionProfileEditorBase(obj OpenXRInteractionProfileEditorBase) [1]Object { return obj.AsObject() }
-type OpenXRInteractionProfileMetadata struct{ _OpenXRInteractionProfileMetadata struct{}; object }
-func NewOpenXRInteractionProfileMetadata(obj Object) OpenXRInteractionProfileMetadata { return OpenXRInteractionProfileMetadata{object: object(obj)} }
-func GetOpenXRInteractionProfileMetadata(obj OpenXRInteractionProfileMetadata) [1]Object { return obj.AsObject() }
-type OpenXRInterface struct{ _OpenXRInterface struct{}; object }
-func NewOpenXRInterface(obj Object) OpenXRInterface { return OpenXRInterface{object: object(obj)} }
+
+type OpenXRInteractionProfileEditor struct {
+	_OpenXRInteractionProfileEditor struct{}
+	object
+}
+
+func NewOpenXRInteractionProfileEditor(obj Object) OpenXRInteractionProfileEditor {
+	return OpenXRInteractionProfileEditor{object: object(obj)}
+}
+func GetOpenXRInteractionProfileEditor(obj OpenXRInteractionProfileEditor) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRInteractionProfileEditorBase struct {
+	_OpenXRInteractionProfileEditorBase struct{}
+	object
+}
+
+func NewOpenXRInteractionProfileEditorBase(obj Object) OpenXRInteractionProfileEditorBase {
+	return OpenXRInteractionProfileEditorBase{object: object(obj)}
+}
+func GetOpenXRInteractionProfileEditorBase(obj OpenXRInteractionProfileEditorBase) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRInteractionProfileMetadata struct {
+	_OpenXRInteractionProfileMetadata struct{}
+	object
+}
+
+func NewOpenXRInteractionProfileMetadata(obj Object) OpenXRInteractionProfileMetadata {
+	return OpenXRInteractionProfileMetadata{object: object(obj)}
+}
+func GetOpenXRInteractionProfileMetadata(obj OpenXRInteractionProfileMetadata) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRInterface struct {
+	_OpenXRInterface struct{}
+	object
+}
+
+func NewOpenXRInterface(obj Object) OpenXRInterface    { return OpenXRInterface{object: object(obj)} }
 func GetOpenXRInterface(obj OpenXRInterface) [1]Object { return obj.AsObject() }
-type OpenXRMarkerTracker struct{ _OpenXRMarkerTracker struct{}; object }
-func NewOpenXRMarkerTracker(obj Object) OpenXRMarkerTracker { return OpenXRMarkerTracker{object: object(obj)} }
+
+type OpenXRMarkerTracker struct {
+	_OpenXRMarkerTracker struct{}
+	object
+}
+
+func NewOpenXRMarkerTracker(obj Object) OpenXRMarkerTracker {
+	return OpenXRMarkerTracker{object: object(obj)}
+}
 func GetOpenXRMarkerTracker(obj OpenXRMarkerTracker) [1]Object { return obj.AsObject() }
-type OpenXRPlaneTracker struct{ _OpenXRPlaneTracker struct{}; object }
-func NewOpenXRPlaneTracker(obj Object) OpenXRPlaneTracker { return OpenXRPlaneTracker{object: object(obj)} }
+
+type OpenXRPlaneTracker struct {
+	_OpenXRPlaneTracker struct{}
+	object
+}
+
+func NewOpenXRPlaneTracker(obj Object) OpenXRPlaneTracker {
+	return OpenXRPlaneTracker{object: object(obj)}
+}
 func GetOpenXRPlaneTracker(obj OpenXRPlaneTracker) [1]Object { return obj.AsObject() }
-type OpenXRRenderModel struct{ _OpenXRRenderModel struct{}; object }
-func NewOpenXRRenderModel(obj Object) OpenXRRenderModel { return OpenXRRenderModel{object: object(obj)} }
+
+type OpenXRRenderModel struct {
+	_OpenXRRenderModel struct{}
+	object
+}
+
+func NewOpenXRRenderModel(obj Object) OpenXRRenderModel {
+	return OpenXRRenderModel{object: object(obj)}
+}
 func GetOpenXRRenderModel(obj OpenXRRenderModel) [1]Object { return obj.AsObject() }
-type OpenXRRenderModelExtension struct{ _OpenXRRenderModelExtension struct{}; object }
-func NewOpenXRRenderModelExtension(obj Object) OpenXRRenderModelExtension { return OpenXRRenderModelExtension{object: object(obj)} }
+
+type OpenXRRenderModelExtension struct {
+	_OpenXRRenderModelExtension struct{}
+	object
+}
+
+func NewOpenXRRenderModelExtension(obj Object) OpenXRRenderModelExtension {
+	return OpenXRRenderModelExtension{object: object(obj)}
+}
 func GetOpenXRRenderModelExtension(obj OpenXRRenderModelExtension) [1]Object { return obj.AsObject() }
-type OpenXRRenderModelManager struct{ _OpenXRRenderModelManager struct{}; object }
-func NewOpenXRRenderModelManager(obj Object) OpenXRRenderModelManager { return OpenXRRenderModelManager{object: object(obj)} }
+
+type OpenXRRenderModelManager struct {
+	_OpenXRRenderModelManager struct{}
+	object
+}
+
+func NewOpenXRRenderModelManager(obj Object) OpenXRRenderModelManager {
+	return OpenXRRenderModelManager{object: object(obj)}
+}
 func GetOpenXRRenderModelManager(obj OpenXRRenderModelManager) [1]Object { return obj.AsObject() }
-type OpenXRSpatialAnchorCapability struct{ _OpenXRSpatialAnchorCapability struct{}; object }
-func NewOpenXRSpatialAnchorCapability(obj Object) OpenXRSpatialAnchorCapability { return OpenXRSpatialAnchorCapability{object: object(obj)} }
-func GetOpenXRSpatialAnchorCapability(obj OpenXRSpatialAnchorCapability) [1]Object { return obj.AsObject() }
-type OpenXRSpatialCapabilityConfigurationAnchor struct{ _OpenXRSpatialCapabilityConfigurationAnchor struct{}; object }
-func NewOpenXRSpatialCapabilityConfigurationAnchor(obj Object) OpenXRSpatialCapabilityConfigurationAnchor { return OpenXRSpatialCapabilityConfigurationAnchor{object: object(obj)} }
-func GetOpenXRSpatialCapabilityConfigurationAnchor(obj OpenXRSpatialCapabilityConfigurationAnchor) [1]Object { return obj.AsObject() }
-type OpenXRSpatialCapabilityConfigurationAprilTag struct{ _OpenXRSpatialCapabilityConfigurationAprilTag struct{}; object }
-func NewOpenXRSpatialCapabilityConfigurationAprilTag(obj Object) OpenXRSpatialCapabilityConfigurationAprilTag { return OpenXRSpatialCapabilityConfigurationAprilTag{object: object(obj)} }
-func GetOpenXRSpatialCapabilityConfigurationAprilTag(obj OpenXRSpatialCapabilityConfigurationAprilTag) [1]Object { return obj.AsObject() }
-type OpenXRSpatialCapabilityConfigurationAruco struct{ _OpenXRSpatialCapabilityConfigurationAruco struct{}; object }
-func NewOpenXRSpatialCapabilityConfigurationAruco(obj Object) OpenXRSpatialCapabilityConfigurationAruco { return OpenXRSpatialCapabilityConfigurationAruco{object: object(obj)} }
-func GetOpenXRSpatialCapabilityConfigurationAruco(obj OpenXRSpatialCapabilityConfigurationAruco) [1]Object { return obj.AsObject() }
-type OpenXRSpatialCapabilityConfigurationBaseHeader struct{ _OpenXRSpatialCapabilityConfigurationBaseHeader struct{}; object }
-func NewOpenXRSpatialCapabilityConfigurationBaseHeader(obj Object) OpenXRSpatialCapabilityConfigurationBaseHeader { return OpenXRSpatialCapabilityConfigurationBaseHeader{object: object(obj)} }
-func GetOpenXRSpatialCapabilityConfigurationBaseHeader(obj OpenXRSpatialCapabilityConfigurationBaseHeader) [1]Object { return obj.AsObject() }
-type OpenXRSpatialCapabilityConfigurationMicroQrCode struct{ _OpenXRSpatialCapabilityConfigurationMicroQrCode struct{}; object }
-func NewOpenXRSpatialCapabilityConfigurationMicroQrCode(obj Object) OpenXRSpatialCapabilityConfigurationMicroQrCode { return OpenXRSpatialCapabilityConfigurationMicroQrCode{object: object(obj)} }
-func GetOpenXRSpatialCapabilityConfigurationMicroQrCode(obj OpenXRSpatialCapabilityConfigurationMicroQrCode) [1]Object { return obj.AsObject() }
-type OpenXRSpatialCapabilityConfigurationPlaneTracking struct{ _OpenXRSpatialCapabilityConfigurationPlaneTracking struct{}; object }
-func NewOpenXRSpatialCapabilityConfigurationPlaneTracking(obj Object) OpenXRSpatialCapabilityConfigurationPlaneTracking { return OpenXRSpatialCapabilityConfigurationPlaneTracking{object: object(obj)} }
-func GetOpenXRSpatialCapabilityConfigurationPlaneTracking(obj OpenXRSpatialCapabilityConfigurationPlaneTracking) [1]Object { return obj.AsObject() }
-type OpenXRSpatialCapabilityConfigurationQrCode struct{ _OpenXRSpatialCapabilityConfigurationQrCode struct{}; object }
-func NewOpenXRSpatialCapabilityConfigurationQrCode(obj Object) OpenXRSpatialCapabilityConfigurationQrCode { return OpenXRSpatialCapabilityConfigurationQrCode{object: object(obj)} }
-func GetOpenXRSpatialCapabilityConfigurationQrCode(obj OpenXRSpatialCapabilityConfigurationQrCode) [1]Object { return obj.AsObject() }
-type OpenXRSpatialComponentAnchorList struct{ _OpenXRSpatialComponentAnchorList struct{}; object }
-func NewOpenXRSpatialComponentAnchorList(obj Object) OpenXRSpatialComponentAnchorList { return OpenXRSpatialComponentAnchorList{object: object(obj)} }
-func GetOpenXRSpatialComponentAnchorList(obj OpenXRSpatialComponentAnchorList) [1]Object { return obj.AsObject() }
-type OpenXRSpatialComponentBounded2DList struct{ _OpenXRSpatialComponentBounded2DList struct{}; object }
-func NewOpenXRSpatialComponentBounded2DList(obj Object) OpenXRSpatialComponentBounded2DList { return OpenXRSpatialComponentBounded2DList{object: object(obj)} }
-func GetOpenXRSpatialComponentBounded2DList(obj OpenXRSpatialComponentBounded2DList) [1]Object { return obj.AsObject() }
-type OpenXRSpatialComponentBounded3DList struct{ _OpenXRSpatialComponentBounded3DList struct{}; object }
-func NewOpenXRSpatialComponentBounded3DList(obj Object) OpenXRSpatialComponentBounded3DList { return OpenXRSpatialComponentBounded3DList{object: object(obj)} }
-func GetOpenXRSpatialComponentBounded3DList(obj OpenXRSpatialComponentBounded3DList) [1]Object { return obj.AsObject() }
-type OpenXRSpatialComponentData struct{ _OpenXRSpatialComponentData struct{}; object }
-func NewOpenXRSpatialComponentData(obj Object) OpenXRSpatialComponentData { return OpenXRSpatialComponentData{object: object(obj)} }
+
+type OpenXRSpatialAnchorCapability struct {
+	_OpenXRSpatialAnchorCapability struct{}
+	object
+}
+
+func NewOpenXRSpatialAnchorCapability(obj Object) OpenXRSpatialAnchorCapability {
+	return OpenXRSpatialAnchorCapability{object: object(obj)}
+}
+func GetOpenXRSpatialAnchorCapability(obj OpenXRSpatialAnchorCapability) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRSpatialCapabilityConfigurationAnchor struct {
+	_OpenXRSpatialCapabilityConfigurationAnchor struct{}
+	object
+}
+
+func NewOpenXRSpatialCapabilityConfigurationAnchor(obj Object) OpenXRSpatialCapabilityConfigurationAnchor {
+	return OpenXRSpatialCapabilityConfigurationAnchor{object: object(obj)}
+}
+func GetOpenXRSpatialCapabilityConfigurationAnchor(obj OpenXRSpatialCapabilityConfigurationAnchor) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRSpatialCapabilityConfigurationAprilTag struct {
+	_OpenXRSpatialCapabilityConfigurationAprilTag struct{}
+	object
+}
+
+func NewOpenXRSpatialCapabilityConfigurationAprilTag(obj Object) OpenXRSpatialCapabilityConfigurationAprilTag {
+	return OpenXRSpatialCapabilityConfigurationAprilTag{object: object(obj)}
+}
+func GetOpenXRSpatialCapabilityConfigurationAprilTag(obj OpenXRSpatialCapabilityConfigurationAprilTag) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRSpatialCapabilityConfigurationAruco struct {
+	_OpenXRSpatialCapabilityConfigurationAruco struct{}
+	object
+}
+
+func NewOpenXRSpatialCapabilityConfigurationAruco(obj Object) OpenXRSpatialCapabilityConfigurationAruco {
+	return OpenXRSpatialCapabilityConfigurationAruco{object: object(obj)}
+}
+func GetOpenXRSpatialCapabilityConfigurationAruco(obj OpenXRSpatialCapabilityConfigurationAruco) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRSpatialCapabilityConfigurationBaseHeader struct {
+	_OpenXRSpatialCapabilityConfigurationBaseHeader struct{}
+	object
+}
+
+func NewOpenXRSpatialCapabilityConfigurationBaseHeader(obj Object) OpenXRSpatialCapabilityConfigurationBaseHeader {
+	return OpenXRSpatialCapabilityConfigurationBaseHeader{object: object(obj)}
+}
+func GetOpenXRSpatialCapabilityConfigurationBaseHeader(obj OpenXRSpatialCapabilityConfigurationBaseHeader) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRSpatialCapabilityConfigurationMicroQrCode struct {
+	_OpenXRSpatialCapabilityConfigurationMicroQrCode struct{}
+	object
+}
+
+func NewOpenXRSpatialCapabilityConfigurationMicroQrCode(obj Object) OpenXRSpatialCapabilityConfigurationMicroQrCode {
+	return OpenXRSpatialCapabilityConfigurationMicroQrCode{object: object(obj)}
+}
+func GetOpenXRSpatialCapabilityConfigurationMicroQrCode(obj OpenXRSpatialCapabilityConfigurationMicroQrCode) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRSpatialCapabilityConfigurationPlaneTracking struct {
+	_OpenXRSpatialCapabilityConfigurationPlaneTracking struct{}
+	object
+}
+
+func NewOpenXRSpatialCapabilityConfigurationPlaneTracking(obj Object) OpenXRSpatialCapabilityConfigurationPlaneTracking {
+	return OpenXRSpatialCapabilityConfigurationPlaneTracking{object: object(obj)}
+}
+func GetOpenXRSpatialCapabilityConfigurationPlaneTracking(obj OpenXRSpatialCapabilityConfigurationPlaneTracking) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRSpatialCapabilityConfigurationQrCode struct {
+	_OpenXRSpatialCapabilityConfigurationQrCode struct{}
+	object
+}
+
+func NewOpenXRSpatialCapabilityConfigurationQrCode(obj Object) OpenXRSpatialCapabilityConfigurationQrCode {
+	return OpenXRSpatialCapabilityConfigurationQrCode{object: object(obj)}
+}
+func GetOpenXRSpatialCapabilityConfigurationQrCode(obj OpenXRSpatialCapabilityConfigurationQrCode) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRSpatialComponentAnchorList struct {
+	_OpenXRSpatialComponentAnchorList struct{}
+	object
+}
+
+func NewOpenXRSpatialComponentAnchorList(obj Object) OpenXRSpatialComponentAnchorList {
+	return OpenXRSpatialComponentAnchorList{object: object(obj)}
+}
+func GetOpenXRSpatialComponentAnchorList(obj OpenXRSpatialComponentAnchorList) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRSpatialComponentBounded2DList struct {
+	_OpenXRSpatialComponentBounded2DList struct{}
+	object
+}
+
+func NewOpenXRSpatialComponentBounded2DList(obj Object) OpenXRSpatialComponentBounded2DList {
+	return OpenXRSpatialComponentBounded2DList{object: object(obj)}
+}
+func GetOpenXRSpatialComponentBounded2DList(obj OpenXRSpatialComponentBounded2DList) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRSpatialComponentBounded3DList struct {
+	_OpenXRSpatialComponentBounded3DList struct{}
+	object
+}
+
+func NewOpenXRSpatialComponentBounded3DList(obj Object) OpenXRSpatialComponentBounded3DList {
+	return OpenXRSpatialComponentBounded3DList{object: object(obj)}
+}
+func GetOpenXRSpatialComponentBounded3DList(obj OpenXRSpatialComponentBounded3DList) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRSpatialComponentData struct {
+	_OpenXRSpatialComponentData struct{}
+	object
+}
+
+func NewOpenXRSpatialComponentData(obj Object) OpenXRSpatialComponentData {
+	return OpenXRSpatialComponentData{object: object(obj)}
+}
 func GetOpenXRSpatialComponentData(obj OpenXRSpatialComponentData) [1]Object { return obj.AsObject() }
-type OpenXRSpatialComponentMarkerList struct{ _OpenXRSpatialComponentMarkerList struct{}; object }
-func NewOpenXRSpatialComponentMarkerList(obj Object) OpenXRSpatialComponentMarkerList { return OpenXRSpatialComponentMarkerList{object: object(obj)} }
-func GetOpenXRSpatialComponentMarkerList(obj OpenXRSpatialComponentMarkerList) [1]Object { return obj.AsObject() }
-type OpenXRSpatialComponentMesh2DList struct{ _OpenXRSpatialComponentMesh2DList struct{}; object }
-func NewOpenXRSpatialComponentMesh2DList(obj Object) OpenXRSpatialComponentMesh2DList { return OpenXRSpatialComponentMesh2DList{object: object(obj)} }
-func GetOpenXRSpatialComponentMesh2DList(obj OpenXRSpatialComponentMesh2DList) [1]Object { return obj.AsObject() }
-type OpenXRSpatialComponentMesh3DList struct{ _OpenXRSpatialComponentMesh3DList struct{}; object }
-func NewOpenXRSpatialComponentMesh3DList(obj Object) OpenXRSpatialComponentMesh3DList { return OpenXRSpatialComponentMesh3DList{object: object(obj)} }
-func GetOpenXRSpatialComponentMesh3DList(obj OpenXRSpatialComponentMesh3DList) [1]Object { return obj.AsObject() }
-type OpenXRSpatialComponentParentList struct{ _OpenXRSpatialComponentParentList struct{}; object }
-func NewOpenXRSpatialComponentParentList(obj Object) OpenXRSpatialComponentParentList { return OpenXRSpatialComponentParentList{object: object(obj)} }
-func GetOpenXRSpatialComponentParentList(obj OpenXRSpatialComponentParentList) [1]Object { return obj.AsObject() }
-type OpenXRSpatialComponentPersistenceList struct{ _OpenXRSpatialComponentPersistenceList struct{}; object }
-func NewOpenXRSpatialComponentPersistenceList(obj Object) OpenXRSpatialComponentPersistenceList { return OpenXRSpatialComponentPersistenceList{object: object(obj)} }
-func GetOpenXRSpatialComponentPersistenceList(obj OpenXRSpatialComponentPersistenceList) [1]Object { return obj.AsObject() }
-type OpenXRSpatialComponentPlaneAlignmentList struct{ _OpenXRSpatialComponentPlaneAlignmentList struct{}; object }
-func NewOpenXRSpatialComponentPlaneAlignmentList(obj Object) OpenXRSpatialComponentPlaneAlignmentList { return OpenXRSpatialComponentPlaneAlignmentList{object: object(obj)} }
-func GetOpenXRSpatialComponentPlaneAlignmentList(obj OpenXRSpatialComponentPlaneAlignmentList) [1]Object { return obj.AsObject() }
-type OpenXRSpatialComponentPlaneSemanticLabelList struct{ _OpenXRSpatialComponentPlaneSemanticLabelList struct{}; object }
-func NewOpenXRSpatialComponentPlaneSemanticLabelList(obj Object) OpenXRSpatialComponentPlaneSemanticLabelList { return OpenXRSpatialComponentPlaneSemanticLabelList{object: object(obj)} }
-func GetOpenXRSpatialComponentPlaneSemanticLabelList(obj OpenXRSpatialComponentPlaneSemanticLabelList) [1]Object { return obj.AsObject() }
-type OpenXRSpatialComponentPolygon2DList struct{ _OpenXRSpatialComponentPolygon2DList struct{}; object }
-func NewOpenXRSpatialComponentPolygon2DList(obj Object) OpenXRSpatialComponentPolygon2DList { return OpenXRSpatialComponentPolygon2DList{object: object(obj)} }
-func GetOpenXRSpatialComponentPolygon2DList(obj OpenXRSpatialComponentPolygon2DList) [1]Object { return obj.AsObject() }
-type OpenXRSpatialContextPersistenceConfig struct{ _OpenXRSpatialContextPersistenceConfig struct{}; object }
-func NewOpenXRSpatialContextPersistenceConfig(obj Object) OpenXRSpatialContextPersistenceConfig { return OpenXRSpatialContextPersistenceConfig{object: object(obj)} }
-func GetOpenXRSpatialContextPersistenceConfig(obj OpenXRSpatialContextPersistenceConfig) [1]Object { return obj.AsObject() }
-type OpenXRSpatialEntityExtension struct{ _OpenXRSpatialEntityExtension struct{}; object }
-func NewOpenXRSpatialEntityExtension(obj Object) OpenXRSpatialEntityExtension { return OpenXRSpatialEntityExtension{object: object(obj)} }
-func GetOpenXRSpatialEntityExtension(obj OpenXRSpatialEntityExtension) [1]Object { return obj.AsObject() }
-type OpenXRSpatialEntityTracker struct{ _OpenXRSpatialEntityTracker struct{}; object }
-func NewOpenXRSpatialEntityTracker(obj Object) OpenXRSpatialEntityTracker { return OpenXRSpatialEntityTracker{object: object(obj)} }
+
+type OpenXRSpatialComponentMarkerList struct {
+	_OpenXRSpatialComponentMarkerList struct{}
+	object
+}
+
+func NewOpenXRSpatialComponentMarkerList(obj Object) OpenXRSpatialComponentMarkerList {
+	return OpenXRSpatialComponentMarkerList{object: object(obj)}
+}
+func GetOpenXRSpatialComponentMarkerList(obj OpenXRSpatialComponentMarkerList) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRSpatialComponentMesh2DList struct {
+	_OpenXRSpatialComponentMesh2DList struct{}
+	object
+}
+
+func NewOpenXRSpatialComponentMesh2DList(obj Object) OpenXRSpatialComponentMesh2DList {
+	return OpenXRSpatialComponentMesh2DList{object: object(obj)}
+}
+func GetOpenXRSpatialComponentMesh2DList(obj OpenXRSpatialComponentMesh2DList) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRSpatialComponentMesh3DList struct {
+	_OpenXRSpatialComponentMesh3DList struct{}
+	object
+}
+
+func NewOpenXRSpatialComponentMesh3DList(obj Object) OpenXRSpatialComponentMesh3DList {
+	return OpenXRSpatialComponentMesh3DList{object: object(obj)}
+}
+func GetOpenXRSpatialComponentMesh3DList(obj OpenXRSpatialComponentMesh3DList) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRSpatialComponentParentList struct {
+	_OpenXRSpatialComponentParentList struct{}
+	object
+}
+
+func NewOpenXRSpatialComponentParentList(obj Object) OpenXRSpatialComponentParentList {
+	return OpenXRSpatialComponentParentList{object: object(obj)}
+}
+func GetOpenXRSpatialComponentParentList(obj OpenXRSpatialComponentParentList) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRSpatialComponentPersistenceList struct {
+	_OpenXRSpatialComponentPersistenceList struct{}
+	object
+}
+
+func NewOpenXRSpatialComponentPersistenceList(obj Object) OpenXRSpatialComponentPersistenceList {
+	return OpenXRSpatialComponentPersistenceList{object: object(obj)}
+}
+func GetOpenXRSpatialComponentPersistenceList(obj OpenXRSpatialComponentPersistenceList) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRSpatialComponentPlaneAlignmentList struct {
+	_OpenXRSpatialComponentPlaneAlignmentList struct{}
+	object
+}
+
+func NewOpenXRSpatialComponentPlaneAlignmentList(obj Object) OpenXRSpatialComponentPlaneAlignmentList {
+	return OpenXRSpatialComponentPlaneAlignmentList{object: object(obj)}
+}
+func GetOpenXRSpatialComponentPlaneAlignmentList(obj OpenXRSpatialComponentPlaneAlignmentList) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRSpatialComponentPlaneSemanticLabelList struct {
+	_OpenXRSpatialComponentPlaneSemanticLabelList struct{}
+	object
+}
+
+func NewOpenXRSpatialComponentPlaneSemanticLabelList(obj Object) OpenXRSpatialComponentPlaneSemanticLabelList {
+	return OpenXRSpatialComponentPlaneSemanticLabelList{object: object(obj)}
+}
+func GetOpenXRSpatialComponentPlaneSemanticLabelList(obj OpenXRSpatialComponentPlaneSemanticLabelList) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRSpatialComponentPolygon2DList struct {
+	_OpenXRSpatialComponentPolygon2DList struct{}
+	object
+}
+
+func NewOpenXRSpatialComponentPolygon2DList(obj Object) OpenXRSpatialComponentPolygon2DList {
+	return OpenXRSpatialComponentPolygon2DList{object: object(obj)}
+}
+func GetOpenXRSpatialComponentPolygon2DList(obj OpenXRSpatialComponentPolygon2DList) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRSpatialContainerExtension struct {
+	_OpenXRSpatialContainerExtension struct{}
+	object
+}
+
+func NewOpenXRSpatialContainerExtension(obj Object) OpenXRSpatialContainerExtension {
+	return OpenXRSpatialContainerExtension{object: object(obj)}
+}
+func GetOpenXRSpatialContainerExtension(obj OpenXRSpatialContainerExtension) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRSpatialContainerSelfRenderingExtension struct {
+	_OpenXRSpatialContainerSelfRenderingExtension struct{}
+	object
+}
+
+func NewOpenXRSpatialContainerSelfRenderingExtension(obj Object) OpenXRSpatialContainerSelfRenderingExtension {
+	return OpenXRSpatialContainerSelfRenderingExtension{object: object(obj)}
+}
+func GetOpenXRSpatialContainerSelfRenderingExtension(obj OpenXRSpatialContainerSelfRenderingExtension) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRSpatialContainerState struct {
+	_OpenXRSpatialContainerState struct{}
+	object
+}
+
+func NewOpenXRSpatialContainerState(obj Object) OpenXRSpatialContainerState {
+	return OpenXRSpatialContainerState{object: object(obj)}
+}
+func GetOpenXRSpatialContainerState(obj OpenXRSpatialContainerState) [1]Object { return obj.AsObject() }
+
+type OpenXRSpatialContextPersistenceConfig struct {
+	_OpenXRSpatialContextPersistenceConfig struct{}
+	object
+}
+
+func NewOpenXRSpatialContextPersistenceConfig(obj Object) OpenXRSpatialContextPersistenceConfig {
+	return OpenXRSpatialContextPersistenceConfig{object: object(obj)}
+}
+func GetOpenXRSpatialContextPersistenceConfig(obj OpenXRSpatialContextPersistenceConfig) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRSpatialEntityExtension struct {
+	_OpenXRSpatialEntityExtension struct{}
+	object
+}
+
+func NewOpenXRSpatialEntityExtension(obj Object) OpenXRSpatialEntityExtension {
+	return OpenXRSpatialEntityExtension{object: object(obj)}
+}
+func GetOpenXRSpatialEntityExtension(obj OpenXRSpatialEntityExtension) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRSpatialEntityTracker struct {
+	_OpenXRSpatialEntityTracker struct{}
+	object
+}
+
+func NewOpenXRSpatialEntityTracker(obj Object) OpenXRSpatialEntityTracker {
+	return OpenXRSpatialEntityTracker{object: object(obj)}
+}
 func GetOpenXRSpatialEntityTracker(obj OpenXRSpatialEntityTracker) [1]Object { return obj.AsObject() }
-type OpenXRSpatialMarkerTrackingCapability struct{ _OpenXRSpatialMarkerTrackingCapability struct{}; object }
-func NewOpenXRSpatialMarkerTrackingCapability(obj Object) OpenXRSpatialMarkerTrackingCapability { return OpenXRSpatialMarkerTrackingCapability{object: object(obj)} }
-func GetOpenXRSpatialMarkerTrackingCapability(obj OpenXRSpatialMarkerTrackingCapability) [1]Object { return obj.AsObject() }
-type OpenXRSpatialPlaneTrackingCapability struct{ _OpenXRSpatialPlaneTrackingCapability struct{}; object }
-func NewOpenXRSpatialPlaneTrackingCapability(obj Object) OpenXRSpatialPlaneTrackingCapability { return OpenXRSpatialPlaneTrackingCapability{object: object(obj)} }
-func GetOpenXRSpatialPlaneTrackingCapability(obj OpenXRSpatialPlaneTrackingCapability) [1]Object { return obj.AsObject() }
-type OpenXRSpatialQueryResultData struct{ _OpenXRSpatialQueryResultData struct{}; object }
-func NewOpenXRSpatialQueryResultData(obj Object) OpenXRSpatialQueryResultData { return OpenXRSpatialQueryResultData{object: object(obj)} }
-func GetOpenXRSpatialQueryResultData(obj OpenXRSpatialQueryResultData) [1]Object { return obj.AsObject() }
-type OpenXRStructureBase struct{ _OpenXRStructureBase struct{}; object }
-func NewOpenXRStructureBase(obj Object) OpenXRStructureBase { return OpenXRStructureBase{object: object(obj)} }
+
+type OpenXRSpatialMarkerTrackingCapability struct {
+	_OpenXRSpatialMarkerTrackingCapability struct{}
+	object
+}
+
+func NewOpenXRSpatialMarkerTrackingCapability(obj Object) OpenXRSpatialMarkerTrackingCapability {
+	return OpenXRSpatialMarkerTrackingCapability{object: object(obj)}
+}
+func GetOpenXRSpatialMarkerTrackingCapability(obj OpenXRSpatialMarkerTrackingCapability) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRSpatialPlaneTrackingCapability struct {
+	_OpenXRSpatialPlaneTrackingCapability struct{}
+	object
+}
+
+func NewOpenXRSpatialPlaneTrackingCapability(obj Object) OpenXRSpatialPlaneTrackingCapability {
+	return OpenXRSpatialPlaneTrackingCapability{object: object(obj)}
+}
+func GetOpenXRSpatialPlaneTrackingCapability(obj OpenXRSpatialPlaneTrackingCapability) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRSpatialQueryResultData struct {
+	_OpenXRSpatialQueryResultData struct{}
+	object
+}
+
+func NewOpenXRSpatialQueryResultData(obj Object) OpenXRSpatialQueryResultData {
+	return OpenXRSpatialQueryResultData{object: object(obj)}
+}
+func GetOpenXRSpatialQueryResultData(obj OpenXRSpatialQueryResultData) [1]Object {
+	return obj.AsObject()
+}
+
+type OpenXRStructureBase struct {
+	_OpenXRStructureBase struct{}
+	object
+}
+
+func NewOpenXRStructureBase(obj Object) OpenXRStructureBase {
+	return OpenXRStructureBase{object: object(obj)}
+}
 func GetOpenXRStructureBase(obj OpenXRStructureBase) [1]Object { return obj.AsObject() }
-type OpenXRVisibilityMask struct{ _OpenXRVisibilityMask struct{}; object }
-func NewOpenXRVisibilityMask(obj Object) OpenXRVisibilityMask { return OpenXRVisibilityMask{object: object(obj)} }
+
+type OpenXRVisibilityMask struct {
+	_OpenXRVisibilityMask struct{}
+	object
+}
+
+func NewOpenXRVisibilityMask(obj Object) OpenXRVisibilityMask {
+	return OpenXRVisibilityMask{object: object(obj)}
+}
 func GetOpenXRVisibilityMask(obj OpenXRVisibilityMask) [1]Object { return obj.AsObject() }
-type OptimizedTranslation struct{ _OptimizedTranslation struct{}; object }
-func NewOptimizedTranslation(obj Object) OptimizedTranslation { return OptimizedTranslation{object: object(obj)} }
+
+type OptimizedTranslation struct {
+	_OptimizedTranslation struct{}
+	object
+}
+
+func NewOptimizedTranslation(obj Object) OptimizedTranslation {
+	return OptimizedTranslation{object: object(obj)}
+}
 func GetOptimizedTranslation(obj OptimizedTranslation) [1]Object { return obj.AsObject() }
-type OptionButton struct{ _OptionButton struct{}; object }
-func NewOptionButton(obj Object) OptionButton { return OptionButton{object: object(obj)} }
+
+type OptionButton struct {
+	_OptionButton struct{}
+	object
+}
+
+func NewOptionButton(obj Object) OptionButton    { return OptionButton{object: object(obj)} }
 func GetOptionButton(obj OptionButton) [1]Object { return obj.AsObject() }
-type PCKPacker struct{ _PCKPacker struct{}; object }
-func NewPCKPacker(obj Object) PCKPacker { return PCKPacker{object: object(obj)} }
+
+type PCKPacker struct {
+	_PCKPacker struct{}
+	object
+}
+
+func NewPCKPacker(obj Object) PCKPacker    { return PCKPacker{object: object(obj)} }
 func GetPCKPacker(obj PCKPacker) [1]Object { return obj.AsObject() }
-type PackedDataContainer struct{ _PackedDataContainer struct{}; object }
-func NewPackedDataContainer(obj Object) PackedDataContainer { return PackedDataContainer{object: object(obj)} }
+
+type PackedDataContainer struct {
+	_PackedDataContainer struct{}
+	object
+}
+
+func NewPackedDataContainer(obj Object) PackedDataContainer {
+	return PackedDataContainer{object: object(obj)}
+}
 func GetPackedDataContainer(obj PackedDataContainer) [1]Object { return obj.AsObject() }
-type PackedDataContainerRef struct{ _PackedDataContainerRef struct{}; object }
-func NewPackedDataContainerRef(obj Object) PackedDataContainerRef { return PackedDataContainerRef{object: object(obj)} }
+
+type PackedDataContainerRef struct {
+	_PackedDataContainerRef struct{}
+	object
+}
+
+func NewPackedDataContainerRef(obj Object) PackedDataContainerRef {
+	return PackedDataContainerRef{object: object(obj)}
+}
 func GetPackedDataContainerRef(obj PackedDataContainerRef) [1]Object { return obj.AsObject() }
-type PackedScene struct{ _PackedScene struct{}; object }
-func NewPackedScene(obj Object) PackedScene { return PackedScene{object: object(obj)} }
+
+type PackedScene struct {
+	_PackedScene struct{}
+	object
+}
+
+func NewPackedScene(obj Object) PackedScene    { return PackedScene{object: object(obj)} }
 func GetPackedScene(obj PackedScene) [1]Object { return obj.AsObject() }
-type PacketPeer struct{ _PacketPeer struct{}; object }
-func NewPacketPeer(obj Object) PacketPeer { return PacketPeer{object: object(obj)} }
+
+type PacketPeer struct {
+	_PacketPeer struct{}
+	object
+}
+
+func NewPacketPeer(obj Object) PacketPeer    { return PacketPeer{object: object(obj)} }
 func GetPacketPeer(obj PacketPeer) [1]Object { return obj.AsObject() }
-type PacketPeerDTLS struct{ _PacketPeerDTLS struct{}; object }
-func NewPacketPeerDTLS(obj Object) PacketPeerDTLS { return PacketPeerDTLS{object: object(obj)} }
+
+type PacketPeerDTLS struct {
+	_PacketPeerDTLS struct{}
+	object
+}
+
+func NewPacketPeerDTLS(obj Object) PacketPeerDTLS    { return PacketPeerDTLS{object: object(obj)} }
 func GetPacketPeerDTLS(obj PacketPeerDTLS) [1]Object { return obj.AsObject() }
-type PacketPeerExtension struct{ _PacketPeerExtension struct{}; object }
-func NewPacketPeerExtension(obj Object) PacketPeerExtension { return PacketPeerExtension{object: object(obj)} }
+
+type PacketPeerExtension struct {
+	_PacketPeerExtension struct{}
+	object
+}
+
+func NewPacketPeerExtension(obj Object) PacketPeerExtension {
+	return PacketPeerExtension{object: object(obj)}
+}
 func GetPacketPeerExtension(obj PacketPeerExtension) [1]Object { return obj.AsObject() }
-type PacketPeerStream struct{ _PacketPeerStream struct{}; object }
-func NewPacketPeerStream(obj Object) PacketPeerStream { return PacketPeerStream{object: object(obj)} }
+
+type PacketPeerStream struct {
+	_PacketPeerStream struct{}
+	object
+}
+
+func NewPacketPeerStream(obj Object) PacketPeerStream    { return PacketPeerStream{object: object(obj)} }
 func GetPacketPeerStream(obj PacketPeerStream) [1]Object { return obj.AsObject() }
-type PacketPeerUDP struct{ _PacketPeerUDP struct{}; object }
-func NewPacketPeerUDP(obj Object) PacketPeerUDP { return PacketPeerUDP{object: object(obj)} }
+
+type PacketPeerUDP struct {
+	_PacketPeerUDP struct{}
+	object
+}
+
+func NewPacketPeerUDP(obj Object) PacketPeerUDP    { return PacketPeerUDP{object: object(obj)} }
 func GetPacketPeerUDP(obj PacketPeerUDP) [1]Object { return obj.AsObject() }
-type Panel struct{ _Panel struct{}; object }
-func NewPanel(obj Object) Panel { return Panel{object: object(obj)} }
+
+type Panel struct {
+	_Panel struct{}
+	object
+}
+
+func NewPanel(obj Object) Panel    { return Panel{object: object(obj)} }
 func GetPanel(obj Panel) [1]Object { return obj.AsObject() }
-type PanelContainer struct{ _PanelContainer struct{}; object }
-func NewPanelContainer(obj Object) PanelContainer { return PanelContainer{object: object(obj)} }
+
+type PanelContainer struct {
+	_PanelContainer struct{}
+	object
+}
+
+func NewPanelContainer(obj Object) PanelContainer    { return PanelContainer{object: object(obj)} }
 func GetPanelContainer(obj PanelContainer) [1]Object { return obj.AsObject() }
-type PanoramaSkyMaterial struct{ _PanoramaSkyMaterial struct{}; object }
-func NewPanoramaSkyMaterial(obj Object) PanoramaSkyMaterial { return PanoramaSkyMaterial{object: object(obj)} }
+
+type PanoramaSkyMaterial struct {
+	_PanoramaSkyMaterial struct{}
+	object
+}
+
+func NewPanoramaSkyMaterial(obj Object) PanoramaSkyMaterial {
+	return PanoramaSkyMaterial{object: object(obj)}
+}
 func GetPanoramaSkyMaterial(obj PanoramaSkyMaterial) [1]Object { return obj.AsObject() }
-type Parallax2D struct{ _Parallax2D struct{}; object }
-func NewParallax2D(obj Object) Parallax2D { return Parallax2D{object: object(obj)} }
+
+type Parallax2D struct {
+	_Parallax2D struct{}
+	object
+}
+
+func NewParallax2D(obj Object) Parallax2D    { return Parallax2D{object: object(obj)} }
 func GetParallax2D(obj Parallax2D) [1]Object { return obj.AsObject() }
-type ParallaxBackground struct{ _ParallaxBackground struct{}; object }
-func NewParallaxBackground(obj Object) ParallaxBackground { return ParallaxBackground{object: object(obj)} }
+
+type ParallaxBackground struct {
+	_ParallaxBackground struct{}
+	object
+}
+
+func NewParallaxBackground(obj Object) ParallaxBackground {
+	return ParallaxBackground{object: object(obj)}
+}
 func GetParallaxBackground(obj ParallaxBackground) [1]Object { return obj.AsObject() }
-type ParallaxLayer struct{ _ParallaxLayer struct{}; object }
-func NewParallaxLayer(obj Object) ParallaxLayer { return ParallaxLayer{object: object(obj)} }
+
+type ParallaxLayer struct {
+	_ParallaxLayer struct{}
+	object
+}
+
+func NewParallaxLayer(obj Object) ParallaxLayer    { return ParallaxLayer{object: object(obj)} }
 func GetParallaxLayer(obj ParallaxLayer) [1]Object { return obj.AsObject() }
-type ParticleProcessMaterial struct{ _ParticleProcessMaterial struct{}; object }
-func NewParticleProcessMaterial(obj Object) ParticleProcessMaterial { return ParticleProcessMaterial{object: object(obj)} }
+
+type ParticleProcessMaterial struct {
+	_ParticleProcessMaterial struct{}
+	object
+}
+
+func NewParticleProcessMaterial(obj Object) ParticleProcessMaterial {
+	return ParticleProcessMaterial{object: object(obj)}
+}
 func GetParticleProcessMaterial(obj ParticleProcessMaterial) [1]Object { return obj.AsObject() }
-type Path2D struct{ _Path2D struct{}; object }
-func NewPath2D(obj Object) Path2D { return Path2D{object: object(obj)} }
+
+type Path2D struct {
+	_Path2D struct{}
+	object
+}
+
+func NewPath2D(obj Object) Path2D    { return Path2D{object: object(obj)} }
 func GetPath2D(obj Path2D) [1]Object { return obj.AsObject() }
-type Path3D struct{ _Path3D struct{}; object }
-func NewPath3D(obj Object) Path3D { return Path3D{object: object(obj)} }
+
+type Path3D struct {
+	_Path3D struct{}
+	object
+}
+
+func NewPath3D(obj Object) Path3D    { return Path3D{object: object(obj)} }
 func GetPath3D(obj Path3D) [1]Object { return obj.AsObject() }
-type PathFollow2D struct{ _PathFollow2D struct{}; object }
-func NewPathFollow2D(obj Object) PathFollow2D { return PathFollow2D{object: object(obj)} }
+
+type PathFollow2D struct {
+	_PathFollow2D struct{}
+	object
+}
+
+func NewPathFollow2D(obj Object) PathFollow2D    { return PathFollow2D{object: object(obj)} }
 func GetPathFollow2D(obj PathFollow2D) [1]Object { return obj.AsObject() }
-type PathFollow3D struct{ _PathFollow3D struct{}; object }
-func NewPathFollow3D(obj Object) PathFollow3D { return PathFollow3D{object: object(obj)} }
+
+type PathFollow3D struct {
+	_PathFollow3D struct{}
+	object
+}
+
+func NewPathFollow3D(obj Object) PathFollow3D    { return PathFollow3D{object: object(obj)} }
 func GetPathFollow3D(obj PathFollow3D) [1]Object { return obj.AsObject() }
-type Performance struct{ _Performance struct{}; object }
-func NewPerformance(obj Object) Performance { return Performance{object: object(obj)} }
+
+type Performance struct {
+	_Performance struct{}
+	object
+}
+
+func NewPerformance(obj Object) Performance    { return Performance{object: object(obj)} }
 func GetPerformance(obj Performance) [1]Object { return obj.AsObject() }
-type PhysicalBone2D struct{ _PhysicalBone2D struct{}; object }
-func NewPhysicalBone2D(obj Object) PhysicalBone2D { return PhysicalBone2D{object: object(obj)} }
+
+type PhysicalBone2D struct {
+	_PhysicalBone2D struct{}
+	object
+}
+
+func NewPhysicalBone2D(obj Object) PhysicalBone2D    { return PhysicalBone2D{object: object(obj)} }
 func GetPhysicalBone2D(obj PhysicalBone2D) [1]Object { return obj.AsObject() }
-type PhysicalBone3D struct{ _PhysicalBone3D struct{}; object }
-func NewPhysicalBone3D(obj Object) PhysicalBone3D { return PhysicalBone3D{object: object(obj)} }
+
+type PhysicalBone3D struct {
+	_PhysicalBone3D struct{}
+	object
+}
+
+func NewPhysicalBone3D(obj Object) PhysicalBone3D    { return PhysicalBone3D{object: object(obj)} }
 func GetPhysicalBone3D(obj PhysicalBone3D) [1]Object { return obj.AsObject() }
-type PhysicalBoneSimulator3D struct{ _PhysicalBoneSimulator3D struct{}; object }
-func NewPhysicalBoneSimulator3D(obj Object) PhysicalBoneSimulator3D { return PhysicalBoneSimulator3D{object: object(obj)} }
+
+type PhysicalBoneSimulator3D struct {
+	_PhysicalBoneSimulator3D struct{}
+	object
+}
+
+func NewPhysicalBoneSimulator3D(obj Object) PhysicalBoneSimulator3D {
+	return PhysicalBoneSimulator3D{object: object(obj)}
+}
 func GetPhysicalBoneSimulator3D(obj PhysicalBoneSimulator3D) [1]Object { return obj.AsObject() }
-type PhysicalSkyMaterial struct{ _PhysicalSkyMaterial struct{}; object }
-func NewPhysicalSkyMaterial(obj Object) PhysicalSkyMaterial { return PhysicalSkyMaterial{object: object(obj)} }
+
+type PhysicalSkyMaterial struct {
+	_PhysicalSkyMaterial struct{}
+	object
+}
+
+func NewPhysicalSkyMaterial(obj Object) PhysicalSkyMaterial {
+	return PhysicalSkyMaterial{object: object(obj)}
+}
 func GetPhysicalSkyMaterial(obj PhysicalSkyMaterial) [1]Object { return obj.AsObject() }
-type PhysicsBody2D struct{ _PhysicsBody2D struct{}; object }
-func NewPhysicsBody2D(obj Object) PhysicsBody2D { return PhysicsBody2D{object: object(obj)} }
+
+type PhysicsBody2D struct {
+	_PhysicsBody2D struct{}
+	object
+}
+
+func NewPhysicsBody2D(obj Object) PhysicsBody2D    { return PhysicsBody2D{object: object(obj)} }
 func GetPhysicsBody2D(obj PhysicsBody2D) [1]Object { return obj.AsObject() }
-type PhysicsBody3D struct{ _PhysicsBody3D struct{}; object }
-func NewPhysicsBody3D(obj Object) PhysicsBody3D { return PhysicsBody3D{object: object(obj)} }
+
+type PhysicsBody3D struct {
+	_PhysicsBody3D struct{}
+	object
+}
+
+func NewPhysicsBody3D(obj Object) PhysicsBody3D    { return PhysicsBody3D{object: object(obj)} }
 func GetPhysicsBody3D(obj PhysicsBody3D) [1]Object { return obj.AsObject() }
-type PhysicsDirectBodyState2D struct{ _PhysicsDirectBodyState2D struct{}; object }
-func NewPhysicsDirectBodyState2D(obj Object) PhysicsDirectBodyState2D { return PhysicsDirectBodyState2D{object: object(obj)} }
+
+type PhysicsCastMotionResult2D struct {
+	_PhysicsCastMotionResult2D struct{}
+	object
+}
+
+func NewPhysicsCastMotionResult2D(obj Object) PhysicsCastMotionResult2D {
+	return PhysicsCastMotionResult2D{object: object(obj)}
+}
+func GetPhysicsCastMotionResult2D(obj PhysicsCastMotionResult2D) [1]Object { return obj.AsObject() }
+
+type PhysicsCastMotionResult3D struct {
+	_PhysicsCastMotionResult3D struct{}
+	object
+}
+
+func NewPhysicsCastMotionResult3D(obj Object) PhysicsCastMotionResult3D {
+	return PhysicsCastMotionResult3D{object: object(obj)}
+}
+func GetPhysicsCastMotionResult3D(obj PhysicsCastMotionResult3D) [1]Object { return obj.AsObject() }
+
+type PhysicsCollideShapeResult2D struct {
+	_PhysicsCollideShapeResult2D struct{}
+	object
+}
+
+func NewPhysicsCollideShapeResult2D(obj Object) PhysicsCollideShapeResult2D {
+	return PhysicsCollideShapeResult2D{object: object(obj)}
+}
+func GetPhysicsCollideShapeResult2D(obj PhysicsCollideShapeResult2D) [1]Object { return obj.AsObject() }
+
+type PhysicsCollideShapeResult3D struct {
+	_PhysicsCollideShapeResult3D struct{}
+	object
+}
+
+func NewPhysicsCollideShapeResult3D(obj Object) PhysicsCollideShapeResult3D {
+	return PhysicsCollideShapeResult3D{object: object(obj)}
+}
+func GetPhysicsCollideShapeResult3D(obj PhysicsCollideShapeResult3D) [1]Object { return obj.AsObject() }
+
+type PhysicsDirectBodyState2D struct {
+	_PhysicsDirectBodyState2D struct{}
+	object
+}
+
+func NewPhysicsDirectBodyState2D(obj Object) PhysicsDirectBodyState2D {
+	return PhysicsDirectBodyState2D{object: object(obj)}
+}
 func GetPhysicsDirectBodyState2D(obj PhysicsDirectBodyState2D) [1]Object { return obj.AsObject() }
-type PhysicsDirectBodyState2DExtension struct{ _PhysicsDirectBodyState2DExtension struct{}; object }
-func NewPhysicsDirectBodyState2DExtension(obj Object) PhysicsDirectBodyState2DExtension { return PhysicsDirectBodyState2DExtension{object: object(obj)} }
-func GetPhysicsDirectBodyState2DExtension(obj PhysicsDirectBodyState2DExtension) [1]Object { return obj.AsObject() }
-type PhysicsDirectBodyState3D struct{ _PhysicsDirectBodyState3D struct{}; object }
-func NewPhysicsDirectBodyState3D(obj Object) PhysicsDirectBodyState3D { return PhysicsDirectBodyState3D{object: object(obj)} }
+
+type PhysicsDirectBodyState2DExtension struct {
+	_PhysicsDirectBodyState2DExtension struct{}
+	object
+}
+
+func NewPhysicsDirectBodyState2DExtension(obj Object) PhysicsDirectBodyState2DExtension {
+	return PhysicsDirectBodyState2DExtension{object: object(obj)}
+}
+func GetPhysicsDirectBodyState2DExtension(obj PhysicsDirectBodyState2DExtension) [1]Object {
+	return obj.AsObject()
+}
+
+type PhysicsDirectBodyState3D struct {
+	_PhysicsDirectBodyState3D struct{}
+	object
+}
+
+func NewPhysicsDirectBodyState3D(obj Object) PhysicsDirectBodyState3D {
+	return PhysicsDirectBodyState3D{object: object(obj)}
+}
 func GetPhysicsDirectBodyState3D(obj PhysicsDirectBodyState3D) [1]Object { return obj.AsObject() }
-type PhysicsDirectBodyState3DExtension struct{ _PhysicsDirectBodyState3DExtension struct{}; object }
-func NewPhysicsDirectBodyState3DExtension(obj Object) PhysicsDirectBodyState3DExtension { return PhysicsDirectBodyState3DExtension{object: object(obj)} }
-func GetPhysicsDirectBodyState3DExtension(obj PhysicsDirectBodyState3DExtension) [1]Object { return obj.AsObject() }
-type PhysicsDirectSpaceState2D struct{ _PhysicsDirectSpaceState2D struct{}; object }
-func NewPhysicsDirectSpaceState2D(obj Object) PhysicsDirectSpaceState2D { return PhysicsDirectSpaceState2D{object: object(obj)} }
+
+type PhysicsDirectBodyState3DExtension struct {
+	_PhysicsDirectBodyState3DExtension struct{}
+	object
+}
+
+func NewPhysicsDirectBodyState3DExtension(obj Object) PhysicsDirectBodyState3DExtension {
+	return PhysicsDirectBodyState3DExtension{object: object(obj)}
+}
+func GetPhysicsDirectBodyState3DExtension(obj PhysicsDirectBodyState3DExtension) [1]Object {
+	return obj.AsObject()
+}
+
+type PhysicsDirectSpaceState2D struct {
+	_PhysicsDirectSpaceState2D struct{}
+	object
+}
+
+func NewPhysicsDirectSpaceState2D(obj Object) PhysicsDirectSpaceState2D {
+	return PhysicsDirectSpaceState2D{object: object(obj)}
+}
 func GetPhysicsDirectSpaceState2D(obj PhysicsDirectSpaceState2D) [1]Object { return obj.AsObject() }
-type PhysicsDirectSpaceState2DExtension struct{ _PhysicsDirectSpaceState2DExtension struct{}; object }
-func NewPhysicsDirectSpaceState2DExtension(obj Object) PhysicsDirectSpaceState2DExtension { return PhysicsDirectSpaceState2DExtension{object: object(obj)} }
-func GetPhysicsDirectSpaceState2DExtension(obj PhysicsDirectSpaceState2DExtension) [1]Object { return obj.AsObject() }
-type PhysicsDirectSpaceState3D struct{ _PhysicsDirectSpaceState3D struct{}; object }
-func NewPhysicsDirectSpaceState3D(obj Object) PhysicsDirectSpaceState3D { return PhysicsDirectSpaceState3D{object: object(obj)} }
+
+type PhysicsDirectSpaceState2DExtension struct {
+	_PhysicsDirectSpaceState2DExtension struct{}
+	object
+}
+
+func NewPhysicsDirectSpaceState2DExtension(obj Object) PhysicsDirectSpaceState2DExtension {
+	return PhysicsDirectSpaceState2DExtension{object: object(obj)}
+}
+func GetPhysicsDirectSpaceState2DExtension(obj PhysicsDirectSpaceState2DExtension) [1]Object {
+	return obj.AsObject()
+}
+
+type PhysicsDirectSpaceState3D struct {
+	_PhysicsDirectSpaceState3D struct{}
+	object
+}
+
+func NewPhysicsDirectSpaceState3D(obj Object) PhysicsDirectSpaceState3D {
+	return PhysicsDirectSpaceState3D{object: object(obj)}
+}
 func GetPhysicsDirectSpaceState3D(obj PhysicsDirectSpaceState3D) [1]Object { return obj.AsObject() }
-type PhysicsDirectSpaceState3DExtension struct{ _PhysicsDirectSpaceState3DExtension struct{}; object }
-func NewPhysicsDirectSpaceState3DExtension(obj Object) PhysicsDirectSpaceState3DExtension { return PhysicsDirectSpaceState3DExtension{object: object(obj)} }
-func GetPhysicsDirectSpaceState3DExtension(obj PhysicsDirectSpaceState3DExtension) [1]Object { return obj.AsObject() }
-type PhysicsMaterial struct{ _PhysicsMaterial struct{}; object }
-func NewPhysicsMaterial(obj Object) PhysicsMaterial { return PhysicsMaterial{object: object(obj)} }
+
+type PhysicsDirectSpaceState3DExtension struct {
+	_PhysicsDirectSpaceState3DExtension struct{}
+	object
+}
+
+func NewPhysicsDirectSpaceState3DExtension(obj Object) PhysicsDirectSpaceState3DExtension {
+	return PhysicsDirectSpaceState3DExtension{object: object(obj)}
+}
+func GetPhysicsDirectSpaceState3DExtension(obj PhysicsDirectSpaceState3DExtension) [1]Object {
+	return obj.AsObject()
+}
+
+type PhysicsGetRestInfoResult2D struct {
+	_PhysicsGetRestInfoResult2D struct{}
+	object
+}
+
+func NewPhysicsGetRestInfoResult2D(obj Object) PhysicsGetRestInfoResult2D {
+	return PhysicsGetRestInfoResult2D{object: object(obj)}
+}
+func GetPhysicsGetRestInfoResult2D(obj PhysicsGetRestInfoResult2D) [1]Object { return obj.AsObject() }
+
+type PhysicsGetRestInfoResult3D struct {
+	_PhysicsGetRestInfoResult3D struct{}
+	object
+}
+
+func NewPhysicsGetRestInfoResult3D(obj Object) PhysicsGetRestInfoResult3D {
+	return PhysicsGetRestInfoResult3D{object: object(obj)}
+}
+func GetPhysicsGetRestInfoResult3D(obj PhysicsGetRestInfoResult3D) [1]Object { return obj.AsObject() }
+
+type PhysicsIntersectPointResult2D struct {
+	_PhysicsIntersectPointResult2D struct{}
+	object
+}
+
+func NewPhysicsIntersectPointResult2D(obj Object) PhysicsIntersectPointResult2D {
+	return PhysicsIntersectPointResult2D{object: object(obj)}
+}
+func GetPhysicsIntersectPointResult2D(obj PhysicsIntersectPointResult2D) [1]Object {
+	return obj.AsObject()
+}
+
+type PhysicsIntersectPointResult3D struct {
+	_PhysicsIntersectPointResult3D struct{}
+	object
+}
+
+func NewPhysicsIntersectPointResult3D(obj Object) PhysicsIntersectPointResult3D {
+	return PhysicsIntersectPointResult3D{object: object(obj)}
+}
+func GetPhysicsIntersectPointResult3D(obj PhysicsIntersectPointResult3D) [1]Object {
+	return obj.AsObject()
+}
+
+type PhysicsIntersectRayResult2D struct {
+	_PhysicsIntersectRayResult2D struct{}
+	object
+}
+
+func NewPhysicsIntersectRayResult2D(obj Object) PhysicsIntersectRayResult2D {
+	return PhysicsIntersectRayResult2D{object: object(obj)}
+}
+func GetPhysicsIntersectRayResult2D(obj PhysicsIntersectRayResult2D) [1]Object { return obj.AsObject() }
+
+type PhysicsIntersectRayResult3D struct {
+	_PhysicsIntersectRayResult3D struct{}
+	object
+}
+
+func NewPhysicsIntersectRayResult3D(obj Object) PhysicsIntersectRayResult3D {
+	return PhysicsIntersectRayResult3D{object: object(obj)}
+}
+func GetPhysicsIntersectRayResult3D(obj PhysicsIntersectRayResult3D) [1]Object { return obj.AsObject() }
+
+type PhysicsIntersectShapeResult2D struct {
+	_PhysicsIntersectShapeResult2D struct{}
+	object
+}
+
+func NewPhysicsIntersectShapeResult2D(obj Object) PhysicsIntersectShapeResult2D {
+	return PhysicsIntersectShapeResult2D{object: object(obj)}
+}
+func GetPhysicsIntersectShapeResult2D(obj PhysicsIntersectShapeResult2D) [1]Object {
+	return obj.AsObject()
+}
+
+type PhysicsIntersectShapeResult3D struct {
+	_PhysicsIntersectShapeResult3D struct{}
+	object
+}
+
+func NewPhysicsIntersectShapeResult3D(obj Object) PhysicsIntersectShapeResult3D {
+	return PhysicsIntersectShapeResult3D{object: object(obj)}
+}
+func GetPhysicsIntersectShapeResult3D(obj PhysicsIntersectShapeResult3D) [1]Object {
+	return obj.AsObject()
+}
+
+type PhysicsMaterial struct {
+	_PhysicsMaterial struct{}
+	object
+}
+
+func NewPhysicsMaterial(obj Object) PhysicsMaterial    { return PhysicsMaterial{object: object(obj)} }
 func GetPhysicsMaterial(obj PhysicsMaterial) [1]Object { return obj.AsObject() }
-type PhysicsPointQueryParameters2D struct{ _PhysicsPointQueryParameters2D struct{}; object }
-func NewPhysicsPointQueryParameters2D(obj Object) PhysicsPointQueryParameters2D { return PhysicsPointQueryParameters2D{object: object(obj)} }
-func GetPhysicsPointQueryParameters2D(obj PhysicsPointQueryParameters2D) [1]Object { return obj.AsObject() }
-type PhysicsPointQueryParameters3D struct{ _PhysicsPointQueryParameters3D struct{}; object }
-func NewPhysicsPointQueryParameters3D(obj Object) PhysicsPointQueryParameters3D { return PhysicsPointQueryParameters3D{object: object(obj)} }
-func GetPhysicsPointQueryParameters3D(obj PhysicsPointQueryParameters3D) [1]Object { return obj.AsObject() }
-type PhysicsRayQueryParameters2D struct{ _PhysicsRayQueryParameters2D struct{}; object }
-func NewPhysicsRayQueryParameters2D(obj Object) PhysicsRayQueryParameters2D { return PhysicsRayQueryParameters2D{object: object(obj)} }
+
+type PhysicsPointQueryParameters2D struct {
+	_PhysicsPointQueryParameters2D struct{}
+	object
+}
+
+func NewPhysicsPointQueryParameters2D(obj Object) PhysicsPointQueryParameters2D {
+	return PhysicsPointQueryParameters2D{object: object(obj)}
+}
+func GetPhysicsPointQueryParameters2D(obj PhysicsPointQueryParameters2D) [1]Object {
+	return obj.AsObject()
+}
+
+type PhysicsPointQueryParameters3D struct {
+	_PhysicsPointQueryParameters3D struct{}
+	object
+}
+
+func NewPhysicsPointQueryParameters3D(obj Object) PhysicsPointQueryParameters3D {
+	return PhysicsPointQueryParameters3D{object: object(obj)}
+}
+func GetPhysicsPointQueryParameters3D(obj PhysicsPointQueryParameters3D) [1]Object {
+	return obj.AsObject()
+}
+
+type PhysicsRayQueryParameters2D struct {
+	_PhysicsRayQueryParameters2D struct{}
+	object
+}
+
+func NewPhysicsRayQueryParameters2D(obj Object) PhysicsRayQueryParameters2D {
+	return PhysicsRayQueryParameters2D{object: object(obj)}
+}
 func GetPhysicsRayQueryParameters2D(obj PhysicsRayQueryParameters2D) [1]Object { return obj.AsObject() }
-type PhysicsRayQueryParameters3D struct{ _PhysicsRayQueryParameters3D struct{}; object }
-func NewPhysicsRayQueryParameters3D(obj Object) PhysicsRayQueryParameters3D { return PhysicsRayQueryParameters3D{object: object(obj)} }
+
+type PhysicsRayQueryParameters3D struct {
+	_PhysicsRayQueryParameters3D struct{}
+	object
+}
+
+func NewPhysicsRayQueryParameters3D(obj Object) PhysicsRayQueryParameters3D {
+	return PhysicsRayQueryParameters3D{object: object(obj)}
+}
 func GetPhysicsRayQueryParameters3D(obj PhysicsRayQueryParameters3D) [1]Object { return obj.AsObject() }
-type PhysicsServer2D struct{ _PhysicsServer2D struct{}; object }
-func NewPhysicsServer2D(obj Object) PhysicsServer2D { return PhysicsServer2D{object: object(obj)} }
+
+type PhysicsServer2D struct {
+	_PhysicsServer2D struct{}
+	object
+}
+
+func NewPhysicsServer2D(obj Object) PhysicsServer2D    { return PhysicsServer2D{object: object(obj)} }
 func GetPhysicsServer2D(obj PhysicsServer2D) [1]Object { return obj.AsObject() }
-type PhysicsServer2DExtension struct{ _PhysicsServer2DExtension struct{}; object }
-func NewPhysicsServer2DExtension(obj Object) PhysicsServer2DExtension { return PhysicsServer2DExtension{object: object(obj)} }
+
+type PhysicsServer2DExtension struct {
+	_PhysicsServer2DExtension struct{}
+	object
+}
+
+func NewPhysicsServer2DExtension(obj Object) PhysicsServer2DExtension {
+	return PhysicsServer2DExtension{object: object(obj)}
+}
 func GetPhysicsServer2DExtension(obj PhysicsServer2DExtension) [1]Object { return obj.AsObject() }
-type PhysicsServer2DManager struct{ _PhysicsServer2DManager struct{}; object }
-func NewPhysicsServer2DManager(obj Object) PhysicsServer2DManager { return PhysicsServer2DManager{object: object(obj)} }
+
+type PhysicsServer2DManager struct {
+	_PhysicsServer2DManager struct{}
+	object
+}
+
+func NewPhysicsServer2DManager(obj Object) PhysicsServer2DManager {
+	return PhysicsServer2DManager{object: object(obj)}
+}
 func GetPhysicsServer2DManager(obj PhysicsServer2DManager) [1]Object { return obj.AsObject() }
-type PhysicsServer3D struct{ _PhysicsServer3D struct{}; object }
-func NewPhysicsServer3D(obj Object) PhysicsServer3D { return PhysicsServer3D{object: object(obj)} }
+
+type PhysicsServer3D struct {
+	_PhysicsServer3D struct{}
+	object
+}
+
+func NewPhysicsServer3D(obj Object) PhysicsServer3D    { return PhysicsServer3D{object: object(obj)} }
 func GetPhysicsServer3D(obj PhysicsServer3D) [1]Object { return obj.AsObject() }
-type PhysicsServer3DExtension struct{ _PhysicsServer3DExtension struct{}; object }
-func NewPhysicsServer3DExtension(obj Object) PhysicsServer3DExtension { return PhysicsServer3DExtension{object: object(obj)} }
+
+type PhysicsServer3DExtension struct {
+	_PhysicsServer3DExtension struct{}
+	object
+}
+
+func NewPhysicsServer3DExtension(obj Object) PhysicsServer3DExtension {
+	return PhysicsServer3DExtension{object: object(obj)}
+}
 func GetPhysicsServer3DExtension(obj PhysicsServer3DExtension) [1]Object { return obj.AsObject() }
-type PhysicsServer3DManager struct{ _PhysicsServer3DManager struct{}; object }
-func NewPhysicsServer3DManager(obj Object) PhysicsServer3DManager { return PhysicsServer3DManager{object: object(obj)} }
+
+type PhysicsServer3DManager struct {
+	_PhysicsServer3DManager struct{}
+	object
+}
+
+func NewPhysicsServer3DManager(obj Object) PhysicsServer3DManager {
+	return PhysicsServer3DManager{object: object(obj)}
+}
 func GetPhysicsServer3DManager(obj PhysicsServer3DManager) [1]Object { return obj.AsObject() }
-type PhysicsServer3DRenderingServerHandler struct{ _PhysicsServer3DRenderingServerHandler struct{}; object }
-func NewPhysicsServer3DRenderingServerHandler(obj Object) PhysicsServer3DRenderingServerHandler { return PhysicsServer3DRenderingServerHandler{object: object(obj)} }
-func GetPhysicsServer3DRenderingServerHandler(obj PhysicsServer3DRenderingServerHandler) [1]Object { return obj.AsObject() }
-type PhysicsShapeQueryParameters2D struct{ _PhysicsShapeQueryParameters2D struct{}; object }
-func NewPhysicsShapeQueryParameters2D(obj Object) PhysicsShapeQueryParameters2D { return PhysicsShapeQueryParameters2D{object: object(obj)} }
-func GetPhysicsShapeQueryParameters2D(obj PhysicsShapeQueryParameters2D) [1]Object { return obj.AsObject() }
-type PhysicsShapeQueryParameters3D struct{ _PhysicsShapeQueryParameters3D struct{}; object }
-func NewPhysicsShapeQueryParameters3D(obj Object) PhysicsShapeQueryParameters3D { return PhysicsShapeQueryParameters3D{object: object(obj)} }
-func GetPhysicsShapeQueryParameters3D(obj PhysicsShapeQueryParameters3D) [1]Object { return obj.AsObject() }
-type PhysicsTestMotionParameters2D struct{ _PhysicsTestMotionParameters2D struct{}; object }
-func NewPhysicsTestMotionParameters2D(obj Object) PhysicsTestMotionParameters2D { return PhysicsTestMotionParameters2D{object: object(obj)} }
-func GetPhysicsTestMotionParameters2D(obj PhysicsTestMotionParameters2D) [1]Object { return obj.AsObject() }
-type PhysicsTestMotionParameters3D struct{ _PhysicsTestMotionParameters3D struct{}; object }
-func NewPhysicsTestMotionParameters3D(obj Object) PhysicsTestMotionParameters3D { return PhysicsTestMotionParameters3D{object: object(obj)} }
-func GetPhysicsTestMotionParameters3D(obj PhysicsTestMotionParameters3D) [1]Object { return obj.AsObject() }
-type PhysicsTestMotionResult2D struct{ _PhysicsTestMotionResult2D struct{}; object }
-func NewPhysicsTestMotionResult2D(obj Object) PhysicsTestMotionResult2D { return PhysicsTestMotionResult2D{object: object(obj)} }
+
+type PhysicsServer3DRenderingServerHandler struct {
+	_PhysicsServer3DRenderingServerHandler struct{}
+	object
+}
+
+func NewPhysicsServer3DRenderingServerHandler(obj Object) PhysicsServer3DRenderingServerHandler {
+	return PhysicsServer3DRenderingServerHandler{object: object(obj)}
+}
+func GetPhysicsServer3DRenderingServerHandler(obj PhysicsServer3DRenderingServerHandler) [1]Object {
+	return obj.AsObject()
+}
+
+type PhysicsShapeQueryParameters2D struct {
+	_PhysicsShapeQueryParameters2D struct{}
+	object
+}
+
+func NewPhysicsShapeQueryParameters2D(obj Object) PhysicsShapeQueryParameters2D {
+	return PhysicsShapeQueryParameters2D{object: object(obj)}
+}
+func GetPhysicsShapeQueryParameters2D(obj PhysicsShapeQueryParameters2D) [1]Object {
+	return obj.AsObject()
+}
+
+type PhysicsShapeQueryParameters3D struct {
+	_PhysicsShapeQueryParameters3D struct{}
+	object
+}
+
+func NewPhysicsShapeQueryParameters3D(obj Object) PhysicsShapeQueryParameters3D {
+	return PhysicsShapeQueryParameters3D{object: object(obj)}
+}
+func GetPhysicsShapeQueryParameters3D(obj PhysicsShapeQueryParameters3D) [1]Object {
+	return obj.AsObject()
+}
+
+type PhysicsTestMotionParameters2D struct {
+	_PhysicsTestMotionParameters2D struct{}
+	object
+}
+
+func NewPhysicsTestMotionParameters2D(obj Object) PhysicsTestMotionParameters2D {
+	return PhysicsTestMotionParameters2D{object: object(obj)}
+}
+func GetPhysicsTestMotionParameters2D(obj PhysicsTestMotionParameters2D) [1]Object {
+	return obj.AsObject()
+}
+
+type PhysicsTestMotionParameters3D struct {
+	_PhysicsTestMotionParameters3D struct{}
+	object
+}
+
+func NewPhysicsTestMotionParameters3D(obj Object) PhysicsTestMotionParameters3D {
+	return PhysicsTestMotionParameters3D{object: object(obj)}
+}
+func GetPhysicsTestMotionParameters3D(obj PhysicsTestMotionParameters3D) [1]Object {
+	return obj.AsObject()
+}
+
+type PhysicsTestMotionResult2D struct {
+	_PhysicsTestMotionResult2D struct{}
+	object
+}
+
+func NewPhysicsTestMotionResult2D(obj Object) PhysicsTestMotionResult2D {
+	return PhysicsTestMotionResult2D{object: object(obj)}
+}
 func GetPhysicsTestMotionResult2D(obj PhysicsTestMotionResult2D) [1]Object { return obj.AsObject() }
-type PhysicsTestMotionResult3D struct{ _PhysicsTestMotionResult3D struct{}; object }
-func NewPhysicsTestMotionResult3D(obj Object) PhysicsTestMotionResult3D { return PhysicsTestMotionResult3D{object: object(obj)} }
+
+type PhysicsTestMotionResult3D struct {
+	_PhysicsTestMotionResult3D struct{}
+	object
+}
+
+func NewPhysicsTestMotionResult3D(obj Object) PhysicsTestMotionResult3D {
+	return PhysicsTestMotionResult3D{object: object(obj)}
+}
 func GetPhysicsTestMotionResult3D(obj PhysicsTestMotionResult3D) [1]Object { return obj.AsObject() }
-type PinJoint2D struct{ _PinJoint2D struct{}; object }
-func NewPinJoint2D(obj Object) PinJoint2D { return PinJoint2D{object: object(obj)} }
+
+type PinJoint2D struct {
+	_PinJoint2D struct{}
+	object
+}
+
+func NewPinJoint2D(obj Object) PinJoint2D    { return PinJoint2D{object: object(obj)} }
 func GetPinJoint2D(obj PinJoint2D) [1]Object { return obj.AsObject() }
-type PinJoint3D struct{ _PinJoint3D struct{}; object }
-func NewPinJoint3D(obj Object) PinJoint3D { return PinJoint3D{object: object(obj)} }
+
+type PinJoint3D struct {
+	_PinJoint3D struct{}
+	object
+}
+
+func NewPinJoint3D(obj Object) PinJoint3D    { return PinJoint3D{object: object(obj)} }
 func GetPinJoint3D(obj PinJoint3D) [1]Object { return obj.AsObject() }
-type PlaceholderCubemap struct{ _PlaceholderCubemap struct{}; object }
-func NewPlaceholderCubemap(obj Object) PlaceholderCubemap { return PlaceholderCubemap{object: object(obj)} }
+
+type PlaceholderCubemap struct {
+	_PlaceholderCubemap struct{}
+	object
+}
+
+func NewPlaceholderCubemap(obj Object) PlaceholderCubemap {
+	return PlaceholderCubemap{object: object(obj)}
+}
 func GetPlaceholderCubemap(obj PlaceholderCubemap) [1]Object { return obj.AsObject() }
-type PlaceholderCubemapArray struct{ _PlaceholderCubemapArray struct{}; object }
-func NewPlaceholderCubemapArray(obj Object) PlaceholderCubemapArray { return PlaceholderCubemapArray{object: object(obj)} }
+
+type PlaceholderCubemapArray struct {
+	_PlaceholderCubemapArray struct{}
+	object
+}
+
+func NewPlaceholderCubemapArray(obj Object) PlaceholderCubemapArray {
+	return PlaceholderCubemapArray{object: object(obj)}
+}
 func GetPlaceholderCubemapArray(obj PlaceholderCubemapArray) [1]Object { return obj.AsObject() }
-type PlaceholderMaterial struct{ _PlaceholderMaterial struct{}; object }
-func NewPlaceholderMaterial(obj Object) PlaceholderMaterial { return PlaceholderMaterial{object: object(obj)} }
+
+type PlaceholderMaterial struct {
+	_PlaceholderMaterial struct{}
+	object
+}
+
+func NewPlaceholderMaterial(obj Object) PlaceholderMaterial {
+	return PlaceholderMaterial{object: object(obj)}
+}
 func GetPlaceholderMaterial(obj PlaceholderMaterial) [1]Object { return obj.AsObject() }
-type PlaceholderMesh struct{ _PlaceholderMesh struct{}; object }
-func NewPlaceholderMesh(obj Object) PlaceholderMesh { return PlaceholderMesh{object: object(obj)} }
+
+type PlaceholderMesh struct {
+	_PlaceholderMesh struct{}
+	object
+}
+
+func NewPlaceholderMesh(obj Object) PlaceholderMesh    { return PlaceholderMesh{object: object(obj)} }
 func GetPlaceholderMesh(obj PlaceholderMesh) [1]Object { return obj.AsObject() }
-type PlaceholderTexture2D struct{ _PlaceholderTexture2D struct{}; object }
-func NewPlaceholderTexture2D(obj Object) PlaceholderTexture2D { return PlaceholderTexture2D{object: object(obj)} }
+
+type PlaceholderTexture2D struct {
+	_PlaceholderTexture2D struct{}
+	object
+}
+
+func NewPlaceholderTexture2D(obj Object) PlaceholderTexture2D {
+	return PlaceholderTexture2D{object: object(obj)}
+}
 func GetPlaceholderTexture2D(obj PlaceholderTexture2D) [1]Object { return obj.AsObject() }
-type PlaceholderTexture2DArray struct{ _PlaceholderTexture2DArray struct{}; object }
-func NewPlaceholderTexture2DArray(obj Object) PlaceholderTexture2DArray { return PlaceholderTexture2DArray{object: object(obj)} }
+
+type PlaceholderTexture2DArray struct {
+	_PlaceholderTexture2DArray struct{}
+	object
+}
+
+func NewPlaceholderTexture2DArray(obj Object) PlaceholderTexture2DArray {
+	return PlaceholderTexture2DArray{object: object(obj)}
+}
 func GetPlaceholderTexture2DArray(obj PlaceholderTexture2DArray) [1]Object { return obj.AsObject() }
-type PlaceholderTexture3D struct{ _PlaceholderTexture3D struct{}; object }
-func NewPlaceholderTexture3D(obj Object) PlaceholderTexture3D { return PlaceholderTexture3D{object: object(obj)} }
+
+type PlaceholderTexture3D struct {
+	_PlaceholderTexture3D struct{}
+	object
+}
+
+func NewPlaceholderTexture3D(obj Object) PlaceholderTexture3D {
+	return PlaceholderTexture3D{object: object(obj)}
+}
 func GetPlaceholderTexture3D(obj PlaceholderTexture3D) [1]Object { return obj.AsObject() }
-type PlaceholderTextureLayered struct{ _PlaceholderTextureLayered struct{}; object }
-func NewPlaceholderTextureLayered(obj Object) PlaceholderTextureLayered { return PlaceholderTextureLayered{object: object(obj)} }
+
+type PlaceholderTextureLayered struct {
+	_PlaceholderTextureLayered struct{}
+	object
+}
+
+func NewPlaceholderTextureLayered(obj Object) PlaceholderTextureLayered {
+	return PlaceholderTextureLayered{object: object(obj)}
+}
 func GetPlaceholderTextureLayered(obj PlaceholderTextureLayered) [1]Object { return obj.AsObject() }
-type PlaneMesh struct{ _PlaneMesh struct{}; object }
-func NewPlaneMesh(obj Object) PlaneMesh { return PlaneMesh{object: object(obj)} }
+
+type PlaneMesh struct {
+	_PlaneMesh struct{}
+	object
+}
+
+func NewPlaneMesh(obj Object) PlaneMesh    { return PlaneMesh{object: object(obj)} }
 func GetPlaneMesh(obj PlaneMesh) [1]Object { return obj.AsObject() }
-type PointLight2D struct{ _PointLight2D struct{}; object }
-func NewPointLight2D(obj Object) PointLight2D { return PointLight2D{object: object(obj)} }
+
+type PointLight2D struct {
+	_PointLight2D struct{}
+	object
+}
+
+func NewPointLight2D(obj Object) PointLight2D    { return PointLight2D{object: object(obj)} }
 func GetPointLight2D(obj PointLight2D) [1]Object { return obj.AsObject() }
-type PointMesh struct{ _PointMesh struct{}; object }
-func NewPointMesh(obj Object) PointMesh { return PointMesh{object: object(obj)} }
+
+type PointMesh struct {
+	_PointMesh struct{}
+	object
+}
+
+func NewPointMesh(obj Object) PointMesh    { return PointMesh{object: object(obj)} }
 func GetPointMesh(obj PointMesh) [1]Object { return obj.AsObject() }
-type Polygon2D struct{ _Polygon2D struct{}; object }
-func NewPolygon2D(obj Object) Polygon2D { return Polygon2D{object: object(obj)} }
+
+type Polygon2D struct {
+	_Polygon2D struct{}
+	object
+}
+
+func NewPolygon2D(obj Object) Polygon2D    { return Polygon2D{object: object(obj)} }
 func GetPolygon2D(obj Polygon2D) [1]Object { return obj.AsObject() }
-type PolygonOccluder3D struct{ _PolygonOccluder3D struct{}; object }
-func NewPolygonOccluder3D(obj Object) PolygonOccluder3D { return PolygonOccluder3D{object: object(obj)} }
+
+type PolygonOccluder3D struct {
+	_PolygonOccluder3D struct{}
+	object
+}
+
+func NewPolygonOccluder3D(obj Object) PolygonOccluder3D {
+	return PolygonOccluder3D{object: object(obj)}
+}
 func GetPolygonOccluder3D(obj PolygonOccluder3D) [1]Object { return obj.AsObject() }
-type PolygonPathFinder struct{ _PolygonPathFinder struct{}; object }
-func NewPolygonPathFinder(obj Object) PolygonPathFinder { return PolygonPathFinder{object: object(obj)} }
+
+type PolygonPathFinder struct {
+	_PolygonPathFinder struct{}
+	object
+}
+
+func NewPolygonPathFinder(obj Object) PolygonPathFinder {
+	return PolygonPathFinder{object: object(obj)}
+}
 func GetPolygonPathFinder(obj PolygonPathFinder) [1]Object { return obj.AsObject() }
-type Popup struct{ _Popup struct{}; object }
-func NewPopup(obj Object) Popup { return Popup{object: object(obj)} }
+
+type Popup struct {
+	_Popup struct{}
+	object
+}
+
+func NewPopup(obj Object) Popup    { return Popup{object: object(obj)} }
 func GetPopup(obj Popup) [1]Object { return obj.AsObject() }
-type PopupMenu struct{ _PopupMenu struct{}; object }
-func NewPopupMenu(obj Object) PopupMenu { return PopupMenu{object: object(obj)} }
+
+type PopupMenu struct {
+	_PopupMenu struct{}
+	object
+}
+
+func NewPopupMenu(obj Object) PopupMenu    { return PopupMenu{object: object(obj)} }
 func GetPopupMenu(obj PopupMenu) [1]Object { return obj.AsObject() }
-type PopupPanel struct{ _PopupPanel struct{}; object }
-func NewPopupPanel(obj Object) PopupPanel { return PopupPanel{object: object(obj)} }
+
+type PopupPanel struct {
+	_PopupPanel struct{}
+	object
+}
+
+func NewPopupPanel(obj Object) PopupPanel    { return PopupPanel{object: object(obj)} }
 func GetPopupPanel(obj PopupPanel) [1]Object { return obj.AsObject() }
-type PortableCompressedTexture2D struct{ _PortableCompressedTexture2D struct{}; object }
-func NewPortableCompressedTexture2D(obj Object) PortableCompressedTexture2D { return PortableCompressedTexture2D{object: object(obj)} }
+
+type PortableCompressedTexture2D struct {
+	_PortableCompressedTexture2D struct{}
+	object
+}
+
+func NewPortableCompressedTexture2D(obj Object) PortableCompressedTexture2D {
+	return PortableCompressedTexture2D{object: object(obj)}
+}
 func GetPortableCompressedTexture2D(obj PortableCompressedTexture2D) [1]Object { return obj.AsObject() }
-type PrimitiveMesh struct{ _PrimitiveMesh struct{}; object }
-func NewPrimitiveMesh(obj Object) PrimitiveMesh { return PrimitiveMesh{object: object(obj)} }
+
+type PrimitiveMesh struct {
+	_PrimitiveMesh struct{}
+	object
+}
+
+func NewPrimitiveMesh(obj Object) PrimitiveMesh    { return PrimitiveMesh{object: object(obj)} }
 func GetPrimitiveMesh(obj PrimitiveMesh) [1]Object { return obj.AsObject() }
-type PrismMesh struct{ _PrismMesh struct{}; object }
-func NewPrismMesh(obj Object) PrismMesh { return PrismMesh{object: object(obj)} }
+
+type PrismMesh struct {
+	_PrismMesh struct{}
+	object
+}
+
+func NewPrismMesh(obj Object) PrismMesh    { return PrismMesh{object: object(obj)} }
 func GetPrismMesh(obj PrismMesh) [1]Object { return obj.AsObject() }
-type ProceduralSkyMaterial struct{ _ProceduralSkyMaterial struct{}; object }
-func NewProceduralSkyMaterial(obj Object) ProceduralSkyMaterial { return ProceduralSkyMaterial{object: object(obj)} }
+
+type ProceduralSkyMaterial struct {
+	_ProceduralSkyMaterial struct{}
+	object
+}
+
+func NewProceduralSkyMaterial(obj Object) ProceduralSkyMaterial {
+	return ProceduralSkyMaterial{object: object(obj)}
+}
 func GetProceduralSkyMaterial(obj ProceduralSkyMaterial) [1]Object { return obj.AsObject() }
-type ProgressBar struct{ _ProgressBar struct{}; object }
-func NewProgressBar(obj Object) ProgressBar { return ProgressBar{object: object(obj)} }
+
+type ProgressBar struct {
+	_ProgressBar struct{}
+	object
+}
+
+func NewProgressBar(obj Object) ProgressBar    { return ProgressBar{object: object(obj)} }
 func GetProgressBar(obj ProgressBar) [1]Object { return obj.AsObject() }
-type ProjectSettings struct{ _ProjectSettings struct{}; object }
-func NewProjectSettings(obj Object) ProjectSettings { return ProjectSettings{object: object(obj)} }
+
+type ProjectSettings struct {
+	_ProjectSettings struct{}
+	object
+}
+
+func NewProjectSettings(obj Object) ProjectSettings    { return ProjectSettings{object: object(obj)} }
 func GetProjectSettings(obj ProjectSettings) [1]Object { return obj.AsObject() }
-type PropertyTweener struct{ _PropertyTweener struct{}; object }
-func NewPropertyTweener(obj Object) PropertyTweener { return PropertyTweener{object: object(obj)} }
+
+type PropertyTweener struct {
+	_PropertyTweener struct{}
+	object
+}
+
+func NewPropertyTweener(obj Object) PropertyTweener    { return PropertyTweener{object: object(obj)} }
 func GetPropertyTweener(obj PropertyTweener) [1]Object { return obj.AsObject() }
-type QuadMesh struct{ _QuadMesh struct{}; object }
-func NewQuadMesh(obj Object) QuadMesh { return QuadMesh{object: object(obj)} }
+
+type QuadMesh struct {
+	_QuadMesh struct{}
+	object
+}
+
+func NewQuadMesh(obj Object) QuadMesh    { return QuadMesh{object: object(obj)} }
 func GetQuadMesh(obj QuadMesh) [1]Object { return obj.AsObject() }
-type QuadOccluder3D struct{ _QuadOccluder3D struct{}; object }
-func NewQuadOccluder3D(obj Object) QuadOccluder3D { return QuadOccluder3D{object: object(obj)} }
+
+type QuadOccluder3D struct {
+	_QuadOccluder3D struct{}
+	object
+}
+
+func NewQuadOccluder3D(obj Object) QuadOccluder3D    { return QuadOccluder3D{object: object(obj)} }
 func GetQuadOccluder3D(obj QuadOccluder3D) [1]Object { return obj.AsObject() }
-type RDAccelerationStructureGeometry struct{ _RDAccelerationStructureGeometry struct{}; object }
-func NewRDAccelerationStructureGeometry(obj Object) RDAccelerationStructureGeometry { return RDAccelerationStructureGeometry{object: object(obj)} }
-func GetRDAccelerationStructureGeometry(obj RDAccelerationStructureGeometry) [1]Object { return obj.AsObject() }
-type RDAccelerationStructureInstance struct{ _RDAccelerationStructureInstance struct{}; object }
-func NewRDAccelerationStructureInstance(obj Object) RDAccelerationStructureInstance { return RDAccelerationStructureInstance{object: object(obj)} }
-func GetRDAccelerationStructureInstance(obj RDAccelerationStructureInstance) [1]Object { return obj.AsObject() }
-type RDAttachmentFormat struct{ _RDAttachmentFormat struct{}; object }
-func NewRDAttachmentFormat(obj Object) RDAttachmentFormat { return RDAttachmentFormat{object: object(obj)} }
+
+type RDAccelerationStructureGeometry struct {
+	_RDAccelerationStructureGeometry struct{}
+	object
+}
+
+func NewRDAccelerationStructureGeometry(obj Object) RDAccelerationStructureGeometry {
+	return RDAccelerationStructureGeometry{object: object(obj)}
+}
+func GetRDAccelerationStructureGeometry(obj RDAccelerationStructureGeometry) [1]Object {
+	return obj.AsObject()
+}
+
+type RDAccelerationStructureInstance struct {
+	_RDAccelerationStructureInstance struct{}
+	object
+}
+
+func NewRDAccelerationStructureInstance(obj Object) RDAccelerationStructureInstance {
+	return RDAccelerationStructureInstance{object: object(obj)}
+}
+func GetRDAccelerationStructureInstance(obj RDAccelerationStructureInstance) [1]Object {
+	return obj.AsObject()
+}
+
+type RDAttachmentFormat struct {
+	_RDAttachmentFormat struct{}
+	object
+}
+
+func NewRDAttachmentFormat(obj Object) RDAttachmentFormat {
+	return RDAttachmentFormat{object: object(obj)}
+}
 func GetRDAttachmentFormat(obj RDAttachmentFormat) [1]Object { return obj.AsObject() }
-type RDFramebufferPass struct{ _RDFramebufferPass struct{}; object }
-func NewRDFramebufferPass(obj Object) RDFramebufferPass { return RDFramebufferPass{object: object(obj)} }
+
+type RDFramebufferPass struct {
+	_RDFramebufferPass struct{}
+	object
+}
+
+func NewRDFramebufferPass(obj Object) RDFramebufferPass {
+	return RDFramebufferPass{object: object(obj)}
+}
 func GetRDFramebufferPass(obj RDFramebufferPass) [1]Object { return obj.AsObject() }
-type RDHitGroup struct{ _RDHitGroup struct{}; object }
-func NewRDHitGroup(obj Object) RDHitGroup { return RDHitGroup{object: object(obj)} }
+
+type RDHitGroup struct {
+	_RDHitGroup struct{}
+	object
+}
+
+func NewRDHitGroup(obj Object) RDHitGroup    { return RDHitGroup{object: object(obj)} }
 func GetRDHitGroup(obj RDHitGroup) [1]Object { return obj.AsObject() }
-type RDPipelineColorBlendState struct{ _RDPipelineColorBlendState struct{}; object }
-func NewRDPipelineColorBlendState(obj Object) RDPipelineColorBlendState { return RDPipelineColorBlendState{object: object(obj)} }
+
+type RDPipelineColorBlendState struct {
+	_RDPipelineColorBlendState struct{}
+	object
+}
+
+func NewRDPipelineColorBlendState(obj Object) RDPipelineColorBlendState {
+	return RDPipelineColorBlendState{object: object(obj)}
+}
 func GetRDPipelineColorBlendState(obj RDPipelineColorBlendState) [1]Object { return obj.AsObject() }
-type RDPipelineColorBlendStateAttachment struct{ _RDPipelineColorBlendStateAttachment struct{}; object }
-func NewRDPipelineColorBlendStateAttachment(obj Object) RDPipelineColorBlendStateAttachment { return RDPipelineColorBlendStateAttachment{object: object(obj)} }
-func GetRDPipelineColorBlendStateAttachment(obj RDPipelineColorBlendStateAttachment) [1]Object { return obj.AsObject() }
-type RDPipelineDepthStencilState struct{ _RDPipelineDepthStencilState struct{}; object }
-func NewRDPipelineDepthStencilState(obj Object) RDPipelineDepthStencilState { return RDPipelineDepthStencilState{object: object(obj)} }
+
+type RDPipelineColorBlendStateAttachment struct {
+	_RDPipelineColorBlendStateAttachment struct{}
+	object
+}
+
+func NewRDPipelineColorBlendStateAttachment(obj Object) RDPipelineColorBlendStateAttachment {
+	return RDPipelineColorBlendStateAttachment{object: object(obj)}
+}
+func GetRDPipelineColorBlendStateAttachment(obj RDPipelineColorBlendStateAttachment) [1]Object {
+	return obj.AsObject()
+}
+
+type RDPipelineDepthStencilState struct {
+	_RDPipelineDepthStencilState struct{}
+	object
+}
+
+func NewRDPipelineDepthStencilState(obj Object) RDPipelineDepthStencilState {
+	return RDPipelineDepthStencilState{object: object(obj)}
+}
 func GetRDPipelineDepthStencilState(obj RDPipelineDepthStencilState) [1]Object { return obj.AsObject() }
-type RDPipelineMultisampleState struct{ _RDPipelineMultisampleState struct{}; object }
-func NewRDPipelineMultisampleState(obj Object) RDPipelineMultisampleState { return RDPipelineMultisampleState{object: object(obj)} }
+
+type RDPipelineMultisampleState struct {
+	_RDPipelineMultisampleState struct{}
+	object
+}
+
+func NewRDPipelineMultisampleState(obj Object) RDPipelineMultisampleState {
+	return RDPipelineMultisampleState{object: object(obj)}
+}
 func GetRDPipelineMultisampleState(obj RDPipelineMultisampleState) [1]Object { return obj.AsObject() }
-type RDPipelineRasterizationState struct{ _RDPipelineRasterizationState struct{}; object }
-func NewRDPipelineRasterizationState(obj Object) RDPipelineRasterizationState { return RDPipelineRasterizationState{object: object(obj)} }
-func GetRDPipelineRasterizationState(obj RDPipelineRasterizationState) [1]Object { return obj.AsObject() }
-type RDPipelineShader struct{ _RDPipelineShader struct{}; object }
-func NewRDPipelineShader(obj Object) RDPipelineShader { return RDPipelineShader{object: object(obj)} }
+
+type RDPipelineRasterizationState struct {
+	_RDPipelineRasterizationState struct{}
+	object
+}
+
+func NewRDPipelineRasterizationState(obj Object) RDPipelineRasterizationState {
+	return RDPipelineRasterizationState{object: object(obj)}
+}
+func GetRDPipelineRasterizationState(obj RDPipelineRasterizationState) [1]Object {
+	return obj.AsObject()
+}
+
+type RDPipelineShader struct {
+	_RDPipelineShader struct{}
+	object
+}
+
+func NewRDPipelineShader(obj Object) RDPipelineShader    { return RDPipelineShader{object: object(obj)} }
 func GetRDPipelineShader(obj RDPipelineShader) [1]Object { return obj.AsObject() }
-type RDPipelineSpecializationConstant struct{ _RDPipelineSpecializationConstant struct{}; object }
-func NewRDPipelineSpecializationConstant(obj Object) RDPipelineSpecializationConstant { return RDPipelineSpecializationConstant{object: object(obj)} }
-func GetRDPipelineSpecializationConstant(obj RDPipelineSpecializationConstant) [1]Object { return obj.AsObject() }
-type RDSamplerState struct{ _RDSamplerState struct{}; object }
-func NewRDSamplerState(obj Object) RDSamplerState { return RDSamplerState{object: object(obj)} }
+
+type RDPipelineSpecializationConstant struct {
+	_RDPipelineSpecializationConstant struct{}
+	object
+}
+
+func NewRDPipelineSpecializationConstant(obj Object) RDPipelineSpecializationConstant {
+	return RDPipelineSpecializationConstant{object: object(obj)}
+}
+func GetRDPipelineSpecializationConstant(obj RDPipelineSpecializationConstant) [1]Object {
+	return obj.AsObject()
+}
+
+type RDSamplerState struct {
+	_RDSamplerState struct{}
+	object
+}
+
+func NewRDSamplerState(obj Object) RDSamplerState    { return RDSamplerState{object: object(obj)} }
 func GetRDSamplerState(obj RDSamplerState) [1]Object { return obj.AsObject() }
-type RDShaderFile struct{ _RDShaderFile struct{}; object }
-func NewRDShaderFile(obj Object) RDShaderFile { return RDShaderFile{object: object(obj)} }
+
+type RDShaderFile struct {
+	_RDShaderFile struct{}
+	object
+}
+
+func NewRDShaderFile(obj Object) RDShaderFile    { return RDShaderFile{object: object(obj)} }
 func GetRDShaderFile(obj RDShaderFile) [1]Object { return obj.AsObject() }
-type RDShaderSPIRV struct{ _RDShaderSPIRV struct{}; object }
-func NewRDShaderSPIRV(obj Object) RDShaderSPIRV { return RDShaderSPIRV{object: object(obj)} }
+
+type RDShaderSPIRV struct {
+	_RDShaderSPIRV struct{}
+	object
+}
+
+func NewRDShaderSPIRV(obj Object) RDShaderSPIRV    { return RDShaderSPIRV{object: object(obj)} }
 func GetRDShaderSPIRV(obj RDShaderSPIRV) [1]Object { return obj.AsObject() }
-type RDShaderSource struct{ _RDShaderSource struct{}; object }
-func NewRDShaderSource(obj Object) RDShaderSource { return RDShaderSource{object: object(obj)} }
+
+type RDShaderSource struct {
+	_RDShaderSource struct{}
+	object
+}
+
+func NewRDShaderSource(obj Object) RDShaderSource    { return RDShaderSource{object: object(obj)} }
 func GetRDShaderSource(obj RDShaderSource) [1]Object { return obj.AsObject() }
-type RDTextureFormat struct{ _RDTextureFormat struct{}; object }
-func NewRDTextureFormat(obj Object) RDTextureFormat { return RDTextureFormat{object: object(obj)} }
+
+type RDTextureFormat struct {
+	_RDTextureFormat struct{}
+	object
+}
+
+func NewRDTextureFormat(obj Object) RDTextureFormat    { return RDTextureFormat{object: object(obj)} }
 func GetRDTextureFormat(obj RDTextureFormat) [1]Object { return obj.AsObject() }
-type RDTextureView struct{ _RDTextureView struct{}; object }
-func NewRDTextureView(obj Object) RDTextureView { return RDTextureView{object: object(obj)} }
+
+type RDTextureView struct {
+	_RDTextureView struct{}
+	object
+}
+
+func NewRDTextureView(obj Object) RDTextureView    { return RDTextureView{object: object(obj)} }
 func GetRDTextureView(obj RDTextureView) [1]Object { return obj.AsObject() }
-type RDUniform struct{ _RDUniform struct{}; object }
-func NewRDUniform(obj Object) RDUniform { return RDUniform{object: object(obj)} }
+
+type RDUniform struct {
+	_RDUniform struct{}
+	object
+}
+
+func NewRDUniform(obj Object) RDUniform    { return RDUniform{object: object(obj)} }
 func GetRDUniform(obj RDUniform) [1]Object { return obj.AsObject() }
-type RDVertexAttribute struct{ _RDVertexAttribute struct{}; object }
-func NewRDVertexAttribute(obj Object) RDVertexAttribute { return RDVertexAttribute{object: object(obj)} }
+
+type RDVertexAttribute struct {
+	_RDVertexAttribute struct{}
+	object
+}
+
+func NewRDVertexAttribute(obj Object) RDVertexAttribute {
+	return RDVertexAttribute{object: object(obj)}
+}
 func GetRDVertexAttribute(obj RDVertexAttribute) [1]Object { return obj.AsObject() }
-type RandomNumberGenerator struct{ _RandomNumberGenerator struct{}; object }
-func NewRandomNumberGenerator(obj Object) RandomNumberGenerator { return RandomNumberGenerator{object: object(obj)} }
+
+type RandomNumberGenerator struct {
+	_RandomNumberGenerator struct{}
+	object
+}
+
+func NewRandomNumberGenerator(obj Object) RandomNumberGenerator {
+	return RandomNumberGenerator{object: object(obj)}
+}
 func GetRandomNumberGenerator(obj RandomNumberGenerator) [1]Object { return obj.AsObject() }
-type Range struct{ _Range struct{}; object }
-func NewRange(obj Object) Range { return Range{object: object(obj)} }
+
+type Range struct {
+	_Range struct{}
+	object
+}
+
+func NewRange(obj Object) Range    { return Range{object: object(obj)} }
 func GetRange(obj Range) [1]Object { return obj.AsObject() }
-type RayCast2D struct{ _RayCast2D struct{}; object }
-func NewRayCast2D(obj Object) RayCast2D { return RayCast2D{object: object(obj)} }
+
+type RayCast2D struct {
+	_RayCast2D struct{}
+	object
+}
+
+func NewRayCast2D(obj Object) RayCast2D    { return RayCast2D{object: object(obj)} }
 func GetRayCast2D(obj RayCast2D) [1]Object { return obj.AsObject() }
-type RayCast3D struct{ _RayCast3D struct{}; object }
-func NewRayCast3D(obj Object) RayCast3D { return RayCast3D{object: object(obj)} }
+
+type RayCast3D struct {
+	_RayCast3D struct{}
+	object
+}
+
+func NewRayCast3D(obj Object) RayCast3D    { return RayCast3D{object: object(obj)} }
 func GetRayCast3D(obj RayCast3D) [1]Object { return obj.AsObject() }
-type RectangleShape2D struct{ _RectangleShape2D struct{}; object }
-func NewRectangleShape2D(obj Object) RectangleShape2D { return RectangleShape2D{object: object(obj)} }
+
+type RectangleShape2D struct {
+	_RectangleShape2D struct{}
+	object
+}
+
+func NewRectangleShape2D(obj Object) RectangleShape2D    { return RectangleShape2D{object: object(obj)} }
 func GetRectangleShape2D(obj RectangleShape2D) [1]Object { return obj.AsObject() }
-type ReferenceRect struct{ _ReferenceRect struct{}; object }
-func NewReferenceRect(obj Object) ReferenceRect { return ReferenceRect{object: object(obj)} }
+
+type ReferenceRect struct {
+	_ReferenceRect struct{}
+	object
+}
+
+func NewReferenceRect(obj Object) ReferenceRect    { return ReferenceRect{object: object(obj)} }
 func GetReferenceRect(obj ReferenceRect) [1]Object { return obj.AsObject() }
-type ReflectionProbe struct{ _ReflectionProbe struct{}; object }
-func NewReflectionProbe(obj Object) ReflectionProbe { return ReflectionProbe{object: object(obj)} }
+
+type ReflectionProbe struct {
+	_ReflectionProbe struct{}
+	object
+}
+
+func NewReflectionProbe(obj Object) ReflectionProbe    { return ReflectionProbe{object: object(obj)} }
 func GetReflectionProbe(obj ReflectionProbe) [1]Object { return obj.AsObject() }
-type RegEx struct{ _RegEx struct{}; object }
-func NewRegEx(obj Object) RegEx { return RegEx{object: object(obj)} }
+
+type RegEx struct {
+	_RegEx struct{}
+	object
+}
+
+func NewRegEx(obj Object) RegEx    { return RegEx{object: object(obj)} }
 func GetRegEx(obj RegEx) [1]Object { return obj.AsObject() }
-type RegExMatch struct{ _RegExMatch struct{}; object }
-func NewRegExMatch(obj Object) RegExMatch { return RegExMatch{object: object(obj)} }
+
+type RegExMatch struct {
+	_RegExMatch struct{}
+	object
+}
+
+func NewRegExMatch(obj Object) RegExMatch    { return RegExMatch{object: object(obj)} }
 func GetRegExMatch(obj RegExMatch) [1]Object { return obj.AsObject() }
-type RemoteTransform2D struct{ _RemoteTransform2D struct{}; object }
-func NewRemoteTransform2D(obj Object) RemoteTransform2D { return RemoteTransform2D{object: object(obj)} }
+
+type RemoteTransform2D struct {
+	_RemoteTransform2D struct{}
+	object
+}
+
+func NewRemoteTransform2D(obj Object) RemoteTransform2D {
+	return RemoteTransform2D{object: object(obj)}
+}
 func GetRemoteTransform2D(obj RemoteTransform2D) [1]Object { return obj.AsObject() }
-type RemoteTransform3D struct{ _RemoteTransform3D struct{}; object }
-func NewRemoteTransform3D(obj Object) RemoteTransform3D { return RemoteTransform3D{object: object(obj)} }
+
+type RemoteTransform3D struct {
+	_RemoteTransform3D struct{}
+	object
+}
+
+func NewRemoteTransform3D(obj Object) RemoteTransform3D {
+	return RemoteTransform3D{object: object(obj)}
+}
 func GetRemoteTransform3D(obj RemoteTransform3D) [1]Object { return obj.AsObject() }
-type RenderData struct{ _RenderData struct{}; object }
-func NewRenderData(obj Object) RenderData { return RenderData{object: object(obj)} }
+
+type RenderData struct {
+	_RenderData struct{}
+	object
+}
+
+func NewRenderData(obj Object) RenderData    { return RenderData{object: object(obj)} }
 func GetRenderData(obj RenderData) [1]Object { return obj.AsObject() }
-type RenderDataExtension struct{ _RenderDataExtension struct{}; object }
-func NewRenderDataExtension(obj Object) RenderDataExtension { return RenderDataExtension{object: object(obj)} }
+
+type RenderDataExtension struct {
+	_RenderDataExtension struct{}
+	object
+}
+
+func NewRenderDataExtension(obj Object) RenderDataExtension {
+	return RenderDataExtension{object: object(obj)}
+}
 func GetRenderDataExtension(obj RenderDataExtension) [1]Object { return obj.AsObject() }
-type RenderDataRD struct{ _RenderDataRD struct{}; object }
-func NewRenderDataRD(obj Object) RenderDataRD { return RenderDataRD{object: object(obj)} }
+
+type RenderDataRD struct {
+	_RenderDataRD struct{}
+	object
+}
+
+func NewRenderDataRD(obj Object) RenderDataRD    { return RenderDataRD{object: object(obj)} }
 func GetRenderDataRD(obj RenderDataRD) [1]Object { return obj.AsObject() }
-type RenderSceneBuffers struct{ _RenderSceneBuffers struct{}; object }
-func NewRenderSceneBuffers(obj Object) RenderSceneBuffers { return RenderSceneBuffers{object: object(obj)} }
+
+type RenderSceneBuffers struct {
+	_RenderSceneBuffers struct{}
+	object
+}
+
+func NewRenderSceneBuffers(obj Object) RenderSceneBuffers {
+	return RenderSceneBuffers{object: object(obj)}
+}
 func GetRenderSceneBuffers(obj RenderSceneBuffers) [1]Object { return obj.AsObject() }
-type RenderSceneBuffersConfiguration struct{ _RenderSceneBuffersConfiguration struct{}; object }
-func NewRenderSceneBuffersConfiguration(obj Object) RenderSceneBuffersConfiguration { return RenderSceneBuffersConfiguration{object: object(obj)} }
-func GetRenderSceneBuffersConfiguration(obj RenderSceneBuffersConfiguration) [1]Object { return obj.AsObject() }
-type RenderSceneBuffersExtension struct{ _RenderSceneBuffersExtension struct{}; object }
-func NewRenderSceneBuffersExtension(obj Object) RenderSceneBuffersExtension { return RenderSceneBuffersExtension{object: object(obj)} }
+
+type RenderSceneBuffersConfiguration struct {
+	_RenderSceneBuffersConfiguration struct{}
+	object
+}
+
+func NewRenderSceneBuffersConfiguration(obj Object) RenderSceneBuffersConfiguration {
+	return RenderSceneBuffersConfiguration{object: object(obj)}
+}
+func GetRenderSceneBuffersConfiguration(obj RenderSceneBuffersConfiguration) [1]Object {
+	return obj.AsObject()
+}
+
+type RenderSceneBuffersExtension struct {
+	_RenderSceneBuffersExtension struct{}
+	object
+}
+
+func NewRenderSceneBuffersExtension(obj Object) RenderSceneBuffersExtension {
+	return RenderSceneBuffersExtension{object: object(obj)}
+}
 func GetRenderSceneBuffersExtension(obj RenderSceneBuffersExtension) [1]Object { return obj.AsObject() }
-type RenderSceneBuffersRD struct{ _RenderSceneBuffersRD struct{}; object }
-func NewRenderSceneBuffersRD(obj Object) RenderSceneBuffersRD { return RenderSceneBuffersRD{object: object(obj)} }
+
+type RenderSceneBuffersRD struct {
+	_RenderSceneBuffersRD struct{}
+	object
+}
+
+func NewRenderSceneBuffersRD(obj Object) RenderSceneBuffersRD {
+	return RenderSceneBuffersRD{object: object(obj)}
+}
 func GetRenderSceneBuffersRD(obj RenderSceneBuffersRD) [1]Object { return obj.AsObject() }
-type RenderSceneData struct{ _RenderSceneData struct{}; object }
-func NewRenderSceneData(obj Object) RenderSceneData { return RenderSceneData{object: object(obj)} }
+
+type RenderSceneData struct {
+	_RenderSceneData struct{}
+	object
+}
+
+func NewRenderSceneData(obj Object) RenderSceneData    { return RenderSceneData{object: object(obj)} }
 func GetRenderSceneData(obj RenderSceneData) [1]Object { return obj.AsObject() }
-type RenderSceneDataExtension struct{ _RenderSceneDataExtension struct{}; object }
-func NewRenderSceneDataExtension(obj Object) RenderSceneDataExtension { return RenderSceneDataExtension{object: object(obj)} }
+
+type RenderSceneDataExtension struct {
+	_RenderSceneDataExtension struct{}
+	object
+}
+
+func NewRenderSceneDataExtension(obj Object) RenderSceneDataExtension {
+	return RenderSceneDataExtension{object: object(obj)}
+}
 func GetRenderSceneDataExtension(obj RenderSceneDataExtension) [1]Object { return obj.AsObject() }
-type RenderSceneDataRD struct{ _RenderSceneDataRD struct{}; object }
-func NewRenderSceneDataRD(obj Object) RenderSceneDataRD { return RenderSceneDataRD{object: object(obj)} }
+
+type RenderSceneDataRD struct {
+	_RenderSceneDataRD struct{}
+	object
+}
+
+func NewRenderSceneDataRD(obj Object) RenderSceneDataRD {
+	return RenderSceneDataRD{object: object(obj)}
+}
 func GetRenderSceneDataRD(obj RenderSceneDataRD) [1]Object { return obj.AsObject() }
-type RenderingDevice struct{ _RenderingDevice struct{}; object }
-func NewRenderingDevice(obj Object) RenderingDevice { return RenderingDevice{object: object(obj)} }
+
+type RenderingDevice struct {
+	_RenderingDevice struct{}
+	object
+}
+
+func NewRenderingDevice(obj Object) RenderingDevice    { return RenderingDevice{object: object(obj)} }
 func GetRenderingDevice(obj RenderingDevice) [1]Object { return obj.AsObject() }
-type RenderingServer struct{ _RenderingServer struct{}; object }
-func NewRenderingServer(obj Object) RenderingServer { return RenderingServer{object: object(obj)} }
+
+type RenderingServer struct {
+	_RenderingServer struct{}
+	object
+}
+
+func NewRenderingServer(obj Object) RenderingServer    { return RenderingServer{object: object(obj)} }
 func GetRenderingServer(obj RenderingServer) [1]Object { return obj.AsObject() }
-type Resource struct{ _Resource struct{}; object }
-func NewResource(obj Object) Resource { return Resource{object: object(obj)} }
+
+type Resource struct {
+	_Resource struct{}
+	object
+}
+
+func NewResource(obj Object) Resource    { return Resource{object: object(obj)} }
 func GetResource(obj Resource) [1]Object { return obj.AsObject() }
-type ResourceFormatLoader struct{ _ResourceFormatLoader struct{}; object }
-func NewResourceFormatLoader(obj Object) ResourceFormatLoader { return ResourceFormatLoader{object: object(obj)} }
+
+type ResourceFormatLoader struct {
+	_ResourceFormatLoader struct{}
+	object
+}
+
+func NewResourceFormatLoader(obj Object) ResourceFormatLoader {
+	return ResourceFormatLoader{object: object(obj)}
+}
 func GetResourceFormatLoader(obj ResourceFormatLoader) [1]Object { return obj.AsObject() }
-type ResourceFormatSaver struct{ _ResourceFormatSaver struct{}; object }
-func NewResourceFormatSaver(obj Object) ResourceFormatSaver { return ResourceFormatSaver{object: object(obj)} }
+
+type ResourceFormatSaver struct {
+	_ResourceFormatSaver struct{}
+	object
+}
+
+func NewResourceFormatSaver(obj Object) ResourceFormatSaver {
+	return ResourceFormatSaver{object: object(obj)}
+}
 func GetResourceFormatSaver(obj ResourceFormatSaver) [1]Object { return obj.AsObject() }
-type ResourceImporter struct{ _ResourceImporter struct{}; object }
-func NewResourceImporter(obj Object) ResourceImporter { return ResourceImporter{object: object(obj)} }
+
+type ResourceImporter struct {
+	_ResourceImporter struct{}
+	object
+}
+
+func NewResourceImporter(obj Object) ResourceImporter    { return ResourceImporter{object: object(obj)} }
 func GetResourceImporter(obj ResourceImporter) [1]Object { return obj.AsObject() }
-type ResourceImporterBMFont struct{ _ResourceImporterBMFont struct{}; object }
-func NewResourceImporterBMFont(obj Object) ResourceImporterBMFont { return ResourceImporterBMFont{object: object(obj)} }
+
+type ResourceImporterBMFont struct {
+	_ResourceImporterBMFont struct{}
+	object
+}
+
+func NewResourceImporterBMFont(obj Object) ResourceImporterBMFont {
+	return ResourceImporterBMFont{object: object(obj)}
+}
 func GetResourceImporterBMFont(obj ResourceImporterBMFont) [1]Object { return obj.AsObject() }
-type ResourceImporterBitMap struct{ _ResourceImporterBitMap struct{}; object }
-func NewResourceImporterBitMap(obj Object) ResourceImporterBitMap { return ResourceImporterBitMap{object: object(obj)} }
+
+type ResourceImporterBitMap struct {
+	_ResourceImporterBitMap struct{}
+	object
+}
+
+func NewResourceImporterBitMap(obj Object) ResourceImporterBitMap {
+	return ResourceImporterBitMap{object: object(obj)}
+}
 func GetResourceImporterBitMap(obj ResourceImporterBitMap) [1]Object { return obj.AsObject() }
-type ResourceImporterCSVTranslation struct{ _ResourceImporterCSVTranslation struct{}; object }
-func NewResourceImporterCSVTranslation(obj Object) ResourceImporterCSVTranslation { return ResourceImporterCSVTranslation{object: object(obj)} }
-func GetResourceImporterCSVTranslation(obj ResourceImporterCSVTranslation) [1]Object { return obj.AsObject() }
-type ResourceImporterDynamicFont struct{ _ResourceImporterDynamicFont struct{}; object }
-func NewResourceImporterDynamicFont(obj Object) ResourceImporterDynamicFont { return ResourceImporterDynamicFont{object: object(obj)} }
+
+type ResourceImporterCSVTranslation struct {
+	_ResourceImporterCSVTranslation struct{}
+	object
+}
+
+func NewResourceImporterCSVTranslation(obj Object) ResourceImporterCSVTranslation {
+	return ResourceImporterCSVTranslation{object: object(obj)}
+}
+func GetResourceImporterCSVTranslation(obj ResourceImporterCSVTranslation) [1]Object {
+	return obj.AsObject()
+}
+
+type ResourceImporterDynamicFont struct {
+	_ResourceImporterDynamicFont struct{}
+	object
+}
+
+func NewResourceImporterDynamicFont(obj Object) ResourceImporterDynamicFont {
+	return ResourceImporterDynamicFont{object: object(obj)}
+}
 func GetResourceImporterDynamicFont(obj ResourceImporterDynamicFont) [1]Object { return obj.AsObject() }
-type ResourceImporterImage struct{ _ResourceImporterImage struct{}; object }
-func NewResourceImporterImage(obj Object) ResourceImporterImage { return ResourceImporterImage{object: object(obj)} }
+
+type ResourceImporterImage struct {
+	_ResourceImporterImage struct{}
+	object
+}
+
+func NewResourceImporterImage(obj Object) ResourceImporterImage {
+	return ResourceImporterImage{object: object(obj)}
+}
 func GetResourceImporterImage(obj ResourceImporterImage) [1]Object { return obj.AsObject() }
-type ResourceImporterImageFont struct{ _ResourceImporterImageFont struct{}; object }
-func NewResourceImporterImageFont(obj Object) ResourceImporterImageFont { return ResourceImporterImageFont{object: object(obj)} }
+
+type ResourceImporterImageFont struct {
+	_ResourceImporterImageFont struct{}
+	object
+}
+
+func NewResourceImporterImageFont(obj Object) ResourceImporterImageFont {
+	return ResourceImporterImageFont{object: object(obj)}
+}
 func GetResourceImporterImageFont(obj ResourceImporterImageFont) [1]Object { return obj.AsObject() }
-type ResourceImporterLayeredTexture struct{ _ResourceImporterLayeredTexture struct{}; object }
-func NewResourceImporterLayeredTexture(obj Object) ResourceImporterLayeredTexture { return ResourceImporterLayeredTexture{object: object(obj)} }
-func GetResourceImporterLayeredTexture(obj ResourceImporterLayeredTexture) [1]Object { return obj.AsObject() }
-type ResourceImporterMP3 struct{ _ResourceImporterMP3 struct{}; object }
-func NewResourceImporterMP3(obj Object) ResourceImporterMP3 { return ResourceImporterMP3{object: object(obj)} }
+
+type ResourceImporterLayeredTexture struct {
+	_ResourceImporterLayeredTexture struct{}
+	object
+}
+
+func NewResourceImporterLayeredTexture(obj Object) ResourceImporterLayeredTexture {
+	return ResourceImporterLayeredTexture{object: object(obj)}
+}
+func GetResourceImporterLayeredTexture(obj ResourceImporterLayeredTexture) [1]Object {
+	return obj.AsObject()
+}
+
+type ResourceImporterMP3 struct {
+	_ResourceImporterMP3 struct{}
+	object
+}
+
+func NewResourceImporterMP3(obj Object) ResourceImporterMP3 {
+	return ResourceImporterMP3{object: object(obj)}
+}
 func GetResourceImporterMP3(obj ResourceImporterMP3) [1]Object { return obj.AsObject() }
-type ResourceImporterOBJ struct{ _ResourceImporterOBJ struct{}; object }
-func NewResourceImporterOBJ(obj Object) ResourceImporterOBJ { return ResourceImporterOBJ{object: object(obj)} }
+
+type ResourceImporterOBJ struct {
+	_ResourceImporterOBJ struct{}
+	object
+}
+
+func NewResourceImporterOBJ(obj Object) ResourceImporterOBJ {
+	return ResourceImporterOBJ{object: object(obj)}
+}
 func GetResourceImporterOBJ(obj ResourceImporterOBJ) [1]Object { return obj.AsObject() }
-type ResourceImporterOggVorbis struct{ _ResourceImporterOggVorbis struct{}; object }
-func NewResourceImporterOggVorbis(obj Object) ResourceImporterOggVorbis { return ResourceImporterOggVorbis{object: object(obj)} }
+
+type ResourceImporterOggVorbis struct {
+	_ResourceImporterOggVorbis struct{}
+	object
+}
+
+func NewResourceImporterOggVorbis(obj Object) ResourceImporterOggVorbis {
+	return ResourceImporterOggVorbis{object: object(obj)}
+}
 func GetResourceImporterOggVorbis(obj ResourceImporterOggVorbis) [1]Object { return obj.AsObject() }
-type ResourceImporterSVG struct{ _ResourceImporterSVG struct{}; object }
-func NewResourceImporterSVG(obj Object) ResourceImporterSVG { return ResourceImporterSVG{object: object(obj)} }
+
+type ResourceImporterSVG struct {
+	_ResourceImporterSVG struct{}
+	object
+}
+
+func NewResourceImporterSVG(obj Object) ResourceImporterSVG {
+	return ResourceImporterSVG{object: object(obj)}
+}
 func GetResourceImporterSVG(obj ResourceImporterSVG) [1]Object { return obj.AsObject() }
-type ResourceImporterScene struct{ _ResourceImporterScene struct{}; object }
-func NewResourceImporterScene(obj Object) ResourceImporterScene { return ResourceImporterScene{object: object(obj)} }
+
+type ResourceImporterScene struct {
+	_ResourceImporterScene struct{}
+	object
+}
+
+func NewResourceImporterScene(obj Object) ResourceImporterScene {
+	return ResourceImporterScene{object: object(obj)}
+}
 func GetResourceImporterScene(obj ResourceImporterScene) [1]Object { return obj.AsObject() }
-type ResourceImporterShaderFile struct{ _ResourceImporterShaderFile struct{}; object }
-func NewResourceImporterShaderFile(obj Object) ResourceImporterShaderFile { return ResourceImporterShaderFile{object: object(obj)} }
+
+type ResourceImporterShaderFile struct {
+	_ResourceImporterShaderFile struct{}
+	object
+}
+
+func NewResourceImporterShaderFile(obj Object) ResourceImporterShaderFile {
+	return ResourceImporterShaderFile{object: object(obj)}
+}
 func GetResourceImporterShaderFile(obj ResourceImporterShaderFile) [1]Object { return obj.AsObject() }
-type ResourceImporterTexture struct{ _ResourceImporterTexture struct{}; object }
-func NewResourceImporterTexture(obj Object) ResourceImporterTexture { return ResourceImporterTexture{object: object(obj)} }
+
+type ResourceImporterStreamedTexture struct {
+	_ResourceImporterStreamedTexture struct{}
+	object
+}
+
+func NewResourceImporterStreamedTexture(obj Object) ResourceImporterStreamedTexture {
+	return ResourceImporterStreamedTexture{object: object(obj)}
+}
+func GetResourceImporterStreamedTexture(obj ResourceImporterStreamedTexture) [1]Object {
+	return obj.AsObject()
+}
+
+type ResourceImporterTexture struct {
+	_ResourceImporterTexture struct{}
+	object
+}
+
+func NewResourceImporterTexture(obj Object) ResourceImporterTexture {
+	return ResourceImporterTexture{object: object(obj)}
+}
 func GetResourceImporterTexture(obj ResourceImporterTexture) [1]Object { return obj.AsObject() }
-type ResourceImporterTextureAtlas struct{ _ResourceImporterTextureAtlas struct{}; object }
-func NewResourceImporterTextureAtlas(obj Object) ResourceImporterTextureAtlas { return ResourceImporterTextureAtlas{object: object(obj)} }
-func GetResourceImporterTextureAtlas(obj ResourceImporterTextureAtlas) [1]Object { return obj.AsObject() }
-type ResourceImporterWAV struct{ _ResourceImporterWAV struct{}; object }
-func NewResourceImporterWAV(obj Object) ResourceImporterWAV { return ResourceImporterWAV{object: object(obj)} }
+
+type ResourceImporterTextureAtlas struct {
+	_ResourceImporterTextureAtlas struct{}
+	object
+}
+
+func NewResourceImporterTextureAtlas(obj Object) ResourceImporterTextureAtlas {
+	return ResourceImporterTextureAtlas{object: object(obj)}
+}
+func GetResourceImporterTextureAtlas(obj ResourceImporterTextureAtlas) [1]Object {
+	return obj.AsObject()
+}
+
+type ResourceImporterWAV struct {
+	_ResourceImporterWAV struct{}
+	object
+}
+
+func NewResourceImporterWAV(obj Object) ResourceImporterWAV {
+	return ResourceImporterWAV{object: object(obj)}
+}
 func GetResourceImporterWAV(obj ResourceImporterWAV) [1]Object { return obj.AsObject() }
-type ResourceLoader struct{ _ResourceLoader struct{}; object }
-func NewResourceLoader(obj Object) ResourceLoader { return ResourceLoader{object: object(obj)} }
+
+type ResourceLoader struct {
+	_ResourceLoader struct{}
+	object
+}
+
+func NewResourceLoader(obj Object) ResourceLoader    { return ResourceLoader{object: object(obj)} }
 func GetResourceLoader(obj ResourceLoader) [1]Object { return obj.AsObject() }
-type ResourcePreloader struct{ _ResourcePreloader struct{}; object }
-func NewResourcePreloader(obj Object) ResourcePreloader { return ResourcePreloader{object: object(obj)} }
+
+type ResourcePreloader struct {
+	_ResourcePreloader struct{}
+	object
+}
+
+func NewResourcePreloader(obj Object) ResourcePreloader {
+	return ResourcePreloader{object: object(obj)}
+}
 func GetResourcePreloader(obj ResourcePreloader) [1]Object { return obj.AsObject() }
-type ResourceSaver struct{ _ResourceSaver struct{}; object }
-func NewResourceSaver(obj Object) ResourceSaver { return ResourceSaver{object: object(obj)} }
+
+type ResourceSaver struct {
+	_ResourceSaver struct{}
+	object
+}
+
+func NewResourceSaver(obj Object) ResourceSaver    { return ResourceSaver{object: object(obj)} }
 func GetResourceSaver(obj ResourceSaver) [1]Object { return obj.AsObject() }
-type ResourceUID struct{ _ResourceUID struct{}; object }
-func NewResourceUID(obj Object) ResourceUID { return ResourceUID{object: object(obj)} }
+
+type ResourceUID struct {
+	_ResourceUID struct{}
+	object
+}
+
+func NewResourceUID(obj Object) ResourceUID    { return ResourceUID{object: object(obj)} }
 func GetResourceUID(obj ResourceUID) [1]Object { return obj.AsObject() }
-type RetargetModifier3D struct{ _RetargetModifier3D struct{}; object }
-func NewRetargetModifier3D(obj Object) RetargetModifier3D { return RetargetModifier3D{object: object(obj)} }
+
+type RetargetModifier3D struct {
+	_RetargetModifier3D struct{}
+	object
+}
+
+func NewRetargetModifier3D(obj Object) RetargetModifier3D {
+	return RetargetModifier3D{object: object(obj)}
+}
 func GetRetargetModifier3D(obj RetargetModifier3D) [1]Object { return obj.AsObject() }
-type RibbonTrailMesh struct{ _RibbonTrailMesh struct{}; object }
-func NewRibbonTrailMesh(obj Object) RibbonTrailMesh { return RibbonTrailMesh{object: object(obj)} }
+
+type RibbonTrailMesh struct {
+	_RibbonTrailMesh struct{}
+	object
+}
+
+func NewRibbonTrailMesh(obj Object) RibbonTrailMesh    { return RibbonTrailMesh{object: object(obj)} }
 func GetRibbonTrailMesh(obj RibbonTrailMesh) [1]Object { return obj.AsObject() }
-type RichTextEffect struct{ _RichTextEffect struct{}; object }
-func NewRichTextEffect(obj Object) RichTextEffect { return RichTextEffect{object: object(obj)} }
+
+type RichTextEffect struct {
+	_RichTextEffect struct{}
+	object
+}
+
+func NewRichTextEffect(obj Object) RichTextEffect    { return RichTextEffect{object: object(obj)} }
 func GetRichTextEffect(obj RichTextEffect) [1]Object { return obj.AsObject() }
-type RichTextLabel struct{ _RichTextLabel struct{}; object }
-func NewRichTextLabel(obj Object) RichTextLabel { return RichTextLabel{object: object(obj)} }
+
+type RichTextLabel struct {
+	_RichTextLabel struct{}
+	object
+}
+
+func NewRichTextLabel(obj Object) RichTextLabel    { return RichTextLabel{object: object(obj)} }
 func GetRichTextLabel(obj RichTextLabel) [1]Object { return obj.AsObject() }
-type RigidBody2D struct{ _RigidBody2D struct{}; object }
-func NewRigidBody2D(obj Object) RigidBody2D { return RigidBody2D{object: object(obj)} }
+
+type RigidBody2D struct {
+	_RigidBody2D struct{}
+	object
+}
+
+func NewRigidBody2D(obj Object) RigidBody2D    { return RigidBody2D{object: object(obj)} }
 func GetRigidBody2D(obj RigidBody2D) [1]Object { return obj.AsObject() }
-type RigidBody3D struct{ _RigidBody3D struct{}; object }
-func NewRigidBody3D(obj Object) RigidBody3D { return RigidBody3D{object: object(obj)} }
+
+type RigidBody3D struct {
+	_RigidBody3D struct{}
+	object
+}
+
+func NewRigidBody3D(obj Object) RigidBody3D    { return RigidBody3D{object: object(obj)} }
 func GetRigidBody3D(obj RigidBody3D) [1]Object { return obj.AsObject() }
-type RootMotionView struct{ _RootMotionView struct{}; object }
-func NewRootMotionView(obj Object) RootMotionView { return RootMotionView{object: object(obj)} }
+
+type RootMotionView struct {
+	_RootMotionView struct{}
+	object
+}
+
+func NewRootMotionView(obj Object) RootMotionView    { return RootMotionView{object: object(obj)} }
 func GetRootMotionView(obj RootMotionView) [1]Object { return obj.AsObject() }
-type SceneMultiplayer struct{ _SceneMultiplayer struct{}; object }
-func NewSceneMultiplayer(obj Object) SceneMultiplayer { return SceneMultiplayer{object: object(obj)} }
+
+type SceneMultiplayer struct {
+	_SceneMultiplayer struct{}
+	object
+}
+
+func NewSceneMultiplayer(obj Object) SceneMultiplayer    { return SceneMultiplayer{object: object(obj)} }
 func GetSceneMultiplayer(obj SceneMultiplayer) [1]Object { return obj.AsObject() }
-type SceneReplicationConfig struct{ _SceneReplicationConfig struct{}; object }
-func NewSceneReplicationConfig(obj Object) SceneReplicationConfig { return SceneReplicationConfig{object: object(obj)} }
+
+type ScenePaint2DEditor struct {
+	_ScenePaint2DEditor struct{}
+	object
+}
+
+func NewScenePaint2DEditor(obj Object) ScenePaint2DEditor {
+	return ScenePaint2DEditor{object: object(obj)}
+}
+func GetScenePaint2DEditor(obj ScenePaint2DEditor) [1]Object { return obj.AsObject() }
+
+type SceneReplicationConfig struct {
+	_SceneReplicationConfig struct{}
+	object
+}
+
+func NewSceneReplicationConfig(obj Object) SceneReplicationConfig {
+	return SceneReplicationConfig{object: object(obj)}
+}
 func GetSceneReplicationConfig(obj SceneReplicationConfig) [1]Object { return obj.AsObject() }
-type SceneState struct{ _SceneState struct{}; object }
-func NewSceneState(obj Object) SceneState { return SceneState{object: object(obj)} }
+
+type SceneState struct {
+	_SceneState struct{}
+	object
+}
+
+func NewSceneState(obj Object) SceneState    { return SceneState{object: object(obj)} }
 func GetSceneState(obj SceneState) [1]Object { return obj.AsObject() }
-type SceneTree struct{ _SceneTree struct{}; object }
-func NewSceneTree(obj Object) SceneTree { return SceneTree{object: object(obj)} }
+
+type SceneTree struct {
+	_SceneTree struct{}
+	object
+}
+
+func NewSceneTree(obj Object) SceneTree    { return SceneTree{object: object(obj)} }
 func GetSceneTree(obj SceneTree) [1]Object { return obj.AsObject() }
-type SceneTreeTimer struct{ _SceneTreeTimer struct{}; object }
-func NewSceneTreeTimer(obj Object) SceneTreeTimer { return SceneTreeTimer{object: object(obj)} }
+
+type SceneTreeTimer struct {
+	_SceneTreeTimer struct{}
+	object
+}
+
+func NewSceneTreeTimer(obj Object) SceneTreeTimer    { return SceneTreeTimer{object: object(obj)} }
 func GetSceneTreeTimer(obj SceneTreeTimer) [1]Object { return obj.AsObject() }
-type Script struct{ _Script struct{}; object }
-func NewScript(obj Object) Script { return Script{object: object(obj)} }
+
+type Script struct {
+	_Script struct{}
+	object
+}
+
+func NewScript(obj Object) Script    { return Script{object: object(obj)} }
 func GetScript(obj Script) [1]Object { return obj.AsObject() }
-type ScriptBacktrace struct{ _ScriptBacktrace struct{}; object }
-func NewScriptBacktrace(obj Object) ScriptBacktrace { return ScriptBacktrace{object: object(obj)} }
+
+type ScriptBacktrace struct {
+	_ScriptBacktrace struct{}
+	object
+}
+
+func NewScriptBacktrace(obj Object) ScriptBacktrace    { return ScriptBacktrace{object: object(obj)} }
 func GetScriptBacktrace(obj ScriptBacktrace) [1]Object { return obj.AsObject() }
-type ScriptCreateDialog struct{ _ScriptCreateDialog struct{}; object }
-func NewScriptCreateDialog(obj Object) ScriptCreateDialog { return ScriptCreateDialog{object: object(obj)} }
+
+type ScriptCreateDialog struct {
+	_ScriptCreateDialog struct{}
+	object
+}
+
+func NewScriptCreateDialog(obj Object) ScriptCreateDialog {
+	return ScriptCreateDialog{object: object(obj)}
+}
 func GetScriptCreateDialog(obj ScriptCreateDialog) [1]Object { return obj.AsObject() }
-type ScriptEditor struct{ _ScriptEditor struct{}; object }
-func NewScriptEditor(obj Object) ScriptEditor { return ScriptEditor{object: object(obj)} }
+
+type ScriptEditor struct {
+	_ScriptEditor struct{}
+	object
+}
+
+func NewScriptEditor(obj Object) ScriptEditor    { return ScriptEditor{object: object(obj)} }
 func GetScriptEditor(obj ScriptEditor) [1]Object { return obj.AsObject() }
-type ScriptEditorBase struct{ _ScriptEditorBase struct{}; object }
-func NewScriptEditorBase(obj Object) ScriptEditorBase { return ScriptEditorBase{object: object(obj)} }
+
+type ScriptEditorBase struct {
+	_ScriptEditorBase struct{}
+	object
+}
+
+func NewScriptEditorBase(obj Object) ScriptEditorBase    { return ScriptEditorBase{object: object(obj)} }
 func GetScriptEditorBase(obj ScriptEditorBase) [1]Object { return obj.AsObject() }
-type ScriptExtension struct{ _ScriptExtension struct{}; object }
-func NewScriptExtension(obj Object) ScriptExtension { return ScriptExtension{object: object(obj)} }
+
+type ScriptExtension struct {
+	_ScriptExtension struct{}
+	object
+}
+
+func NewScriptExtension(obj Object) ScriptExtension    { return ScriptExtension{object: object(obj)} }
 func GetScriptExtension(obj ScriptExtension) [1]Object { return obj.AsObject() }
-type ScriptLanguage struct{ _ScriptLanguage struct{}; object }
-func NewScriptLanguage(obj Object) ScriptLanguage { return ScriptLanguage{object: object(obj)} }
+
+type ScriptLanguage struct {
+	_ScriptLanguage struct{}
+	object
+}
+
+func NewScriptLanguage(obj Object) ScriptLanguage    { return ScriptLanguage{object: object(obj)} }
 func GetScriptLanguage(obj ScriptLanguage) [1]Object { return obj.AsObject() }
-type ScriptLanguageExtension struct{ _ScriptLanguageExtension struct{}; object }
-func NewScriptLanguageExtension(obj Object) ScriptLanguageExtension { return ScriptLanguageExtension{object: object(obj)} }
+
+type ScriptLanguageExtension struct {
+	_ScriptLanguageExtension struct{}
+	object
+}
+
+func NewScriptLanguageExtension(obj Object) ScriptLanguageExtension {
+	return ScriptLanguageExtension{object: object(obj)}
+}
 func GetScriptLanguageExtension(obj ScriptLanguageExtension) [1]Object { return obj.AsObject() }
-type ScrollBar struct{ _ScrollBar struct{}; object }
-func NewScrollBar(obj Object) ScrollBar { return ScrollBar{object: object(obj)} }
+
+type ScrollBar struct {
+	_ScrollBar struct{}
+	object
+}
+
+func NewScrollBar(obj Object) ScrollBar    { return ScrollBar{object: object(obj)} }
 func GetScrollBar(obj ScrollBar) [1]Object { return obj.AsObject() }
-type ScrollContainer struct{ _ScrollContainer struct{}; object }
-func NewScrollContainer(obj Object) ScrollContainer { return ScrollContainer{object: object(obj)} }
+
+type ScrollContainer struct {
+	_ScrollContainer struct{}
+	object
+}
+
+func NewScrollContainer(obj Object) ScrollContainer    { return ScrollContainer{object: object(obj)} }
 func GetScrollContainer(obj ScrollContainer) [1]Object { return obj.AsObject() }
-type SegmentShape2D struct{ _SegmentShape2D struct{}; object }
-func NewSegmentShape2D(obj Object) SegmentShape2D { return SegmentShape2D{object: object(obj)} }
+
+type SegmentShape2D struct {
+	_SegmentShape2D struct{}
+	object
+}
+
+func NewSegmentShape2D(obj Object) SegmentShape2D    { return SegmentShape2D{object: object(obj)} }
 func GetSegmentShape2D(obj SegmentShape2D) [1]Object { return obj.AsObject() }
-type Semaphore struct{ _Semaphore struct{}; object }
-func NewSemaphore(obj Object) Semaphore { return Semaphore{object: object(obj)} }
+
+type Semaphore struct {
+	_Semaphore struct{}
+	object
+}
+
+func NewSemaphore(obj Object) Semaphore    { return Semaphore{object: object(obj)} }
 func GetSemaphore(obj Semaphore) [1]Object { return obj.AsObject() }
-type SeparationRayShape2D struct{ _SeparationRayShape2D struct{}; object }
-func NewSeparationRayShape2D(obj Object) SeparationRayShape2D { return SeparationRayShape2D{object: object(obj)} }
+
+type SeparationRayShape2D struct {
+	_SeparationRayShape2D struct{}
+	object
+}
+
+func NewSeparationRayShape2D(obj Object) SeparationRayShape2D {
+	return SeparationRayShape2D{object: object(obj)}
+}
 func GetSeparationRayShape2D(obj SeparationRayShape2D) [1]Object { return obj.AsObject() }
-type SeparationRayShape3D struct{ _SeparationRayShape3D struct{}; object }
-func NewSeparationRayShape3D(obj Object) SeparationRayShape3D { return SeparationRayShape3D{object: object(obj)} }
+
+type SeparationRayShape3D struct {
+	_SeparationRayShape3D struct{}
+	object
+}
+
+func NewSeparationRayShape3D(obj Object) SeparationRayShape3D {
+	return SeparationRayShape3D{object: object(obj)}
+}
 func GetSeparationRayShape3D(obj SeparationRayShape3D) [1]Object { return obj.AsObject() }
-type Separator struct{ _Separator struct{}; object }
-func NewSeparator(obj Object) Separator { return Separator{object: object(obj)} }
+
+type Separator struct {
+	_Separator struct{}
+	object
+}
+
+func NewSeparator(obj Object) Separator    { return Separator{object: object(obj)} }
 func GetSeparator(obj Separator) [1]Object { return obj.AsObject() }
-type Shader struct{ _Shader struct{}; object }
-func NewShader(obj Object) Shader { return Shader{object: object(obj)} }
+
+type Shader struct {
+	_Shader struct{}
+	object
+}
+
+func NewShader(obj Object) Shader    { return Shader{object: object(obj)} }
 func GetShader(obj Shader) [1]Object { return obj.AsObject() }
-type ShaderGlobalsOverride struct{ _ShaderGlobalsOverride struct{}; object }
-func NewShaderGlobalsOverride(obj Object) ShaderGlobalsOverride { return ShaderGlobalsOverride{object: object(obj)} }
+
+type ShaderGlobalsOverride struct {
+	_ShaderGlobalsOverride struct{}
+	object
+}
+
+func NewShaderGlobalsOverride(obj Object) ShaderGlobalsOverride {
+	return ShaderGlobalsOverride{object: object(obj)}
+}
 func GetShaderGlobalsOverride(obj ShaderGlobalsOverride) [1]Object { return obj.AsObject() }
-type ShaderInclude struct{ _ShaderInclude struct{}; object }
-func NewShaderInclude(obj Object) ShaderInclude { return ShaderInclude{object: object(obj)} }
+
+type ShaderInclude struct {
+	_ShaderInclude struct{}
+	object
+}
+
+func NewShaderInclude(obj Object) ShaderInclude    { return ShaderInclude{object: object(obj)} }
 func GetShaderInclude(obj ShaderInclude) [1]Object { return obj.AsObject() }
-type ShaderIncludeDB struct{ _ShaderIncludeDB struct{}; object }
-func NewShaderIncludeDB(obj Object) ShaderIncludeDB { return ShaderIncludeDB{object: object(obj)} }
+
+type ShaderIncludeDB struct {
+	_ShaderIncludeDB struct{}
+	object
+}
+
+func NewShaderIncludeDB(obj Object) ShaderIncludeDB    { return ShaderIncludeDB{object: object(obj)} }
 func GetShaderIncludeDB(obj ShaderIncludeDB) [1]Object { return obj.AsObject() }
-type ShaderMaterial struct{ _ShaderMaterial struct{}; object }
-func NewShaderMaterial(obj Object) ShaderMaterial { return ShaderMaterial{object: object(obj)} }
+
+type ShaderMaterial struct {
+	_ShaderMaterial struct{}
+	object
+}
+
+func NewShaderMaterial(obj Object) ShaderMaterial    { return ShaderMaterial{object: object(obj)} }
 func GetShaderMaterial(obj ShaderMaterial) [1]Object { return obj.AsObject() }
-type Shape2D struct{ _Shape2D struct{}; object }
-func NewShape2D(obj Object) Shape2D { return Shape2D{object: object(obj)} }
+
+type Shape2D struct {
+	_Shape2D struct{}
+	object
+}
+
+func NewShape2D(obj Object) Shape2D    { return Shape2D{object: object(obj)} }
 func GetShape2D(obj Shape2D) [1]Object { return obj.AsObject() }
-type Shape3D struct{ _Shape3D struct{}; object }
-func NewShape3D(obj Object) Shape3D { return Shape3D{object: object(obj)} }
+
+type Shape3D struct {
+	_Shape3D struct{}
+	object
+}
+
+func NewShape3D(obj Object) Shape3D    { return Shape3D{object: object(obj)} }
 func GetShape3D(obj Shape3D) [1]Object { return obj.AsObject() }
-type ShapeCast2D struct{ _ShapeCast2D struct{}; object }
-func NewShapeCast2D(obj Object) ShapeCast2D { return ShapeCast2D{object: object(obj)} }
+
+type ShapeCast2D struct {
+	_ShapeCast2D struct{}
+	object
+}
+
+func NewShapeCast2D(obj Object) ShapeCast2D    { return ShapeCast2D{object: object(obj)} }
 func GetShapeCast2D(obj ShapeCast2D) [1]Object { return obj.AsObject() }
-type ShapeCast3D struct{ _ShapeCast3D struct{}; object }
-func NewShapeCast3D(obj Object) ShapeCast3D { return ShapeCast3D{object: object(obj)} }
+
+type ShapeCast3D struct {
+	_ShapeCast3D struct{}
+	object
+}
+
+func NewShapeCast3D(obj Object) ShapeCast3D    { return ShapeCast3D{object: object(obj)} }
 func GetShapeCast3D(obj ShapeCast3D) [1]Object { return obj.AsObject() }
-type Shortcut struct{ _Shortcut struct{}; object }
-func NewShortcut(obj Object) Shortcut { return Shortcut{object: object(obj)} }
+
+type Shortcut struct {
+	_Shortcut struct{}
+	object
+}
+
+func NewShortcut(obj Object) Shortcut    { return Shortcut{object: object(obj)} }
 func GetShortcut(obj Shortcut) [1]Object { return obj.AsObject() }
-type Skeleton2D struct{ _Skeleton2D struct{}; object }
-func NewSkeleton2D(obj Object) Skeleton2D { return Skeleton2D{object: object(obj)} }
+
+type Skeleton2D struct {
+	_Skeleton2D struct{}
+	object
+}
+
+func NewSkeleton2D(obj Object) Skeleton2D    { return Skeleton2D{object: object(obj)} }
 func GetSkeleton2D(obj Skeleton2D) [1]Object { return obj.AsObject() }
-type Skeleton3D struct{ _Skeleton3D struct{}; object }
-func NewSkeleton3D(obj Object) Skeleton3D { return Skeleton3D{object: object(obj)} }
+
+type Skeleton3D struct {
+	_Skeleton3D struct{}
+	object
+}
+
+func NewSkeleton3D(obj Object) Skeleton3D    { return Skeleton3D{object: object(obj)} }
 func GetSkeleton3D(obj Skeleton3D) [1]Object { return obj.AsObject() }
-type SkeletonIK3D struct{ _SkeletonIK3D struct{}; object }
-func NewSkeletonIK3D(obj Object) SkeletonIK3D { return SkeletonIK3D{object: object(obj)} }
+
+type SkeletonIK3D struct {
+	_SkeletonIK3D struct{}
+	object
+}
+
+func NewSkeletonIK3D(obj Object) SkeletonIK3D    { return SkeletonIK3D{object: object(obj)} }
 func GetSkeletonIK3D(obj SkeletonIK3D) [1]Object { return obj.AsObject() }
-type SkeletonModification2D struct{ _SkeletonModification2D struct{}; object }
-func NewSkeletonModification2D(obj Object) SkeletonModification2D { return SkeletonModification2D{object: object(obj)} }
+
+type SkeletonModification2D struct {
+	_SkeletonModification2D struct{}
+	object
+}
+
+func NewSkeletonModification2D(obj Object) SkeletonModification2D {
+	return SkeletonModification2D{object: object(obj)}
+}
 func GetSkeletonModification2D(obj SkeletonModification2D) [1]Object { return obj.AsObject() }
-type SkeletonModification2DCCDIK struct{ _SkeletonModification2DCCDIK struct{}; object }
-func NewSkeletonModification2DCCDIK(obj Object) SkeletonModification2DCCDIK { return SkeletonModification2DCCDIK{object: object(obj)} }
+
+type SkeletonModification2DCCDIK struct {
+	_SkeletonModification2DCCDIK struct{}
+	object
+}
+
+func NewSkeletonModification2DCCDIK(obj Object) SkeletonModification2DCCDIK {
+	return SkeletonModification2DCCDIK{object: object(obj)}
+}
 func GetSkeletonModification2DCCDIK(obj SkeletonModification2DCCDIK) [1]Object { return obj.AsObject() }
-type SkeletonModification2DFABRIK struct{ _SkeletonModification2DFABRIK struct{}; object }
-func NewSkeletonModification2DFABRIK(obj Object) SkeletonModification2DFABRIK { return SkeletonModification2DFABRIK{object: object(obj)} }
-func GetSkeletonModification2DFABRIK(obj SkeletonModification2DFABRIK) [1]Object { return obj.AsObject() }
-type SkeletonModification2DJiggle struct{ _SkeletonModification2DJiggle struct{}; object }
-func NewSkeletonModification2DJiggle(obj Object) SkeletonModification2DJiggle { return SkeletonModification2DJiggle{object: object(obj)} }
-func GetSkeletonModification2DJiggle(obj SkeletonModification2DJiggle) [1]Object { return obj.AsObject() }
-type SkeletonModification2DLookAt struct{ _SkeletonModification2DLookAt struct{}; object }
-func NewSkeletonModification2DLookAt(obj Object) SkeletonModification2DLookAt { return SkeletonModification2DLookAt{object: object(obj)} }
-func GetSkeletonModification2DLookAt(obj SkeletonModification2DLookAt) [1]Object { return obj.AsObject() }
-type SkeletonModification2DPhysicalBones struct{ _SkeletonModification2DPhysicalBones struct{}; object }
-func NewSkeletonModification2DPhysicalBones(obj Object) SkeletonModification2DPhysicalBones { return SkeletonModification2DPhysicalBones{object: object(obj)} }
-func GetSkeletonModification2DPhysicalBones(obj SkeletonModification2DPhysicalBones) [1]Object { return obj.AsObject() }
-type SkeletonModification2DStackHolder struct{ _SkeletonModification2DStackHolder struct{}; object }
-func NewSkeletonModification2DStackHolder(obj Object) SkeletonModification2DStackHolder { return SkeletonModification2DStackHolder{object: object(obj)} }
-func GetSkeletonModification2DStackHolder(obj SkeletonModification2DStackHolder) [1]Object { return obj.AsObject() }
-type SkeletonModification2DTwoBoneIK struct{ _SkeletonModification2DTwoBoneIK struct{}; object }
-func NewSkeletonModification2DTwoBoneIK(obj Object) SkeletonModification2DTwoBoneIK { return SkeletonModification2DTwoBoneIK{object: object(obj)} }
-func GetSkeletonModification2DTwoBoneIK(obj SkeletonModification2DTwoBoneIK) [1]Object { return obj.AsObject() }
-type SkeletonModificationStack2D struct{ _SkeletonModificationStack2D struct{}; object }
-func NewSkeletonModificationStack2D(obj Object) SkeletonModificationStack2D { return SkeletonModificationStack2D{object: object(obj)} }
+
+type SkeletonModification2DFABRIK struct {
+	_SkeletonModification2DFABRIK struct{}
+	object
+}
+
+func NewSkeletonModification2DFABRIK(obj Object) SkeletonModification2DFABRIK {
+	return SkeletonModification2DFABRIK{object: object(obj)}
+}
+func GetSkeletonModification2DFABRIK(obj SkeletonModification2DFABRIK) [1]Object {
+	return obj.AsObject()
+}
+
+type SkeletonModification2DJiggle struct {
+	_SkeletonModification2DJiggle struct{}
+	object
+}
+
+func NewSkeletonModification2DJiggle(obj Object) SkeletonModification2DJiggle {
+	return SkeletonModification2DJiggle{object: object(obj)}
+}
+func GetSkeletonModification2DJiggle(obj SkeletonModification2DJiggle) [1]Object {
+	return obj.AsObject()
+}
+
+type SkeletonModification2DLookAt struct {
+	_SkeletonModification2DLookAt struct{}
+	object
+}
+
+func NewSkeletonModification2DLookAt(obj Object) SkeletonModification2DLookAt {
+	return SkeletonModification2DLookAt{object: object(obj)}
+}
+func GetSkeletonModification2DLookAt(obj SkeletonModification2DLookAt) [1]Object {
+	return obj.AsObject()
+}
+
+type SkeletonModification2DPhysicalBones struct {
+	_SkeletonModification2DPhysicalBones struct{}
+	object
+}
+
+func NewSkeletonModification2DPhysicalBones(obj Object) SkeletonModification2DPhysicalBones {
+	return SkeletonModification2DPhysicalBones{object: object(obj)}
+}
+func GetSkeletonModification2DPhysicalBones(obj SkeletonModification2DPhysicalBones) [1]Object {
+	return obj.AsObject()
+}
+
+type SkeletonModification2DStackHolder struct {
+	_SkeletonModification2DStackHolder struct{}
+	object
+}
+
+func NewSkeletonModification2DStackHolder(obj Object) SkeletonModification2DStackHolder {
+	return SkeletonModification2DStackHolder{object: object(obj)}
+}
+func GetSkeletonModification2DStackHolder(obj SkeletonModification2DStackHolder) [1]Object {
+	return obj.AsObject()
+}
+
+type SkeletonModification2DTwoBoneIK struct {
+	_SkeletonModification2DTwoBoneIK struct{}
+	object
+}
+
+func NewSkeletonModification2DTwoBoneIK(obj Object) SkeletonModification2DTwoBoneIK {
+	return SkeletonModification2DTwoBoneIK{object: object(obj)}
+}
+func GetSkeletonModification2DTwoBoneIK(obj SkeletonModification2DTwoBoneIK) [1]Object {
+	return obj.AsObject()
+}
+
+type SkeletonModificationStack2D struct {
+	_SkeletonModificationStack2D struct{}
+	object
+}
+
+func NewSkeletonModificationStack2D(obj Object) SkeletonModificationStack2D {
+	return SkeletonModificationStack2D{object: object(obj)}
+}
 func GetSkeletonModificationStack2D(obj SkeletonModificationStack2D) [1]Object { return obj.AsObject() }
-type SkeletonModifier3D struct{ _SkeletonModifier3D struct{}; object }
-func NewSkeletonModifier3D(obj Object) SkeletonModifier3D { return SkeletonModifier3D{object: object(obj)} }
+
+type SkeletonModifier3D struct {
+	_SkeletonModifier3D struct{}
+	object
+}
+
+func NewSkeletonModifier3D(obj Object) SkeletonModifier3D {
+	return SkeletonModifier3D{object: object(obj)}
+}
 func GetSkeletonModifier3D(obj SkeletonModifier3D) [1]Object { return obj.AsObject() }
-type SkeletonProfile struct{ _SkeletonProfile struct{}; object }
-func NewSkeletonProfile(obj Object) SkeletonProfile { return SkeletonProfile{object: object(obj)} }
+
+type SkeletonProfile struct {
+	_SkeletonProfile struct{}
+	object
+}
+
+func NewSkeletonProfile(obj Object) SkeletonProfile    { return SkeletonProfile{object: object(obj)} }
 func GetSkeletonProfile(obj SkeletonProfile) [1]Object { return obj.AsObject() }
-type SkeletonProfileHumanoid struct{ _SkeletonProfileHumanoid struct{}; object }
-func NewSkeletonProfileHumanoid(obj Object) SkeletonProfileHumanoid { return SkeletonProfileHumanoid{object: object(obj)} }
+
+type SkeletonProfileHumanoid struct {
+	_SkeletonProfileHumanoid struct{}
+	object
+}
+
+func NewSkeletonProfileHumanoid(obj Object) SkeletonProfileHumanoid {
+	return SkeletonProfileHumanoid{object: object(obj)}
+}
 func GetSkeletonProfileHumanoid(obj SkeletonProfileHumanoid) [1]Object { return obj.AsObject() }
-type Skin struct{ _Skin struct{}; object }
-func NewSkin(obj Object) Skin { return Skin{object: object(obj)} }
+
+type Skin struct {
+	_Skin struct{}
+	object
+}
+
+func NewSkin(obj Object) Skin    { return Skin{object: object(obj)} }
 func GetSkin(obj Skin) [1]Object { return obj.AsObject() }
-type SkinReference struct{ _SkinReference struct{}; object }
-func NewSkinReference(obj Object) SkinReference { return SkinReference{object: object(obj)} }
+
+type SkinReference struct {
+	_SkinReference struct{}
+	object
+}
+
+func NewSkinReference(obj Object) SkinReference    { return SkinReference{object: object(obj)} }
 func GetSkinReference(obj SkinReference) [1]Object { return obj.AsObject() }
-type Sky struct{ _Sky struct{}; object }
-func NewSky(obj Object) Sky { return Sky{object: object(obj)} }
+
+type Sky struct {
+	_Sky struct{}
+	object
+}
+
+func NewSky(obj Object) Sky    { return Sky{object: object(obj)} }
 func GetSky(obj Sky) [1]Object { return obj.AsObject() }
-type Slider struct{ _Slider struct{}; object }
-func NewSlider(obj Object) Slider { return Slider{object: object(obj)} }
+
+type Slider struct {
+	_Slider struct{}
+	object
+}
+
+func NewSlider(obj Object) Slider    { return Slider{object: object(obj)} }
 func GetSlider(obj Slider) [1]Object { return obj.AsObject() }
-type SliderJoint3D struct{ _SliderJoint3D struct{}; object }
-func NewSliderJoint3D(obj Object) SliderJoint3D { return SliderJoint3D{object: object(obj)} }
+
+type SliderJoint3D struct {
+	_SliderJoint3D struct{}
+	object
+}
+
+func NewSliderJoint3D(obj Object) SliderJoint3D    { return SliderJoint3D{object: object(obj)} }
 func GetSliderJoint3D(obj SliderJoint3D) [1]Object { return obj.AsObject() }
-type SocketServer struct{ _SocketServer struct{}; object }
-func NewSocketServer(obj Object) SocketServer { return SocketServer{object: object(obj)} }
+
+type SocketServer struct {
+	_SocketServer struct{}
+	object
+}
+
+func NewSocketServer(obj Object) SocketServer    { return SocketServer{object: object(obj)} }
 func GetSocketServer(obj SocketServer) [1]Object { return obj.AsObject() }
-type SoftBody3D struct{ _SoftBody3D struct{}; object }
-func NewSoftBody3D(obj Object) SoftBody3D { return SoftBody3D{object: object(obj)} }
+
+type SoftBody3D struct {
+	_SoftBody3D struct{}
+	object
+}
+
+func NewSoftBody3D(obj Object) SoftBody3D    { return SoftBody3D{object: object(obj)} }
 func GetSoftBody3D(obj SoftBody3D) [1]Object { return obj.AsObject() }
-type SphereMesh struct{ _SphereMesh struct{}; object }
-func NewSphereMesh(obj Object) SphereMesh { return SphereMesh{object: object(obj)} }
+
+type SphereMesh struct {
+	_SphereMesh struct{}
+	object
+}
+
+func NewSphereMesh(obj Object) SphereMesh    { return SphereMesh{object: object(obj)} }
 func GetSphereMesh(obj SphereMesh) [1]Object { return obj.AsObject() }
-type SphereOccluder3D struct{ _SphereOccluder3D struct{}; object }
-func NewSphereOccluder3D(obj Object) SphereOccluder3D { return SphereOccluder3D{object: object(obj)} }
+
+type SphereOccluder3D struct {
+	_SphereOccluder3D struct{}
+	object
+}
+
+func NewSphereOccluder3D(obj Object) SphereOccluder3D    { return SphereOccluder3D{object: object(obj)} }
 func GetSphereOccluder3D(obj SphereOccluder3D) [1]Object { return obj.AsObject() }
-type SphereShape3D struct{ _SphereShape3D struct{}; object }
-func NewSphereShape3D(obj Object) SphereShape3D { return SphereShape3D{object: object(obj)} }
+
+type SphereShape3D struct {
+	_SphereShape3D struct{}
+	object
+}
+
+func NewSphereShape3D(obj Object) SphereShape3D    { return SphereShape3D{object: object(obj)} }
 func GetSphereShape3D(obj SphereShape3D) [1]Object { return obj.AsObject() }
-type SpinBox struct{ _SpinBox struct{}; object }
-func NewSpinBox(obj Object) SpinBox { return SpinBox{object: object(obj)} }
+
+type SpinBox struct {
+	_SpinBox struct{}
+	object
+}
+
+func NewSpinBox(obj Object) SpinBox    { return SpinBox{object: object(obj)} }
 func GetSpinBox(obj SpinBox) [1]Object { return obj.AsObject() }
-type SplineIK3D struct{ _SplineIK3D struct{}; object }
-func NewSplineIK3D(obj Object) SplineIK3D { return SplineIK3D{object: object(obj)} }
+
+type SplineIK3D struct {
+	_SplineIK3D struct{}
+	object
+}
+
+func NewSplineIK3D(obj Object) SplineIK3D    { return SplineIK3D{object: object(obj)} }
 func GetSplineIK3D(obj SplineIK3D) [1]Object { return obj.AsObject() }
-type SplitContainer struct{ _SplitContainer struct{}; object }
-func NewSplitContainer(obj Object) SplitContainer { return SplitContainer{object: object(obj)} }
+
+type SplitContainer struct {
+	_SplitContainer struct{}
+	object
+}
+
+func NewSplitContainer(obj Object) SplitContainer    { return SplitContainer{object: object(obj)} }
 func GetSplitContainer(obj SplitContainer) [1]Object { return obj.AsObject() }
-type SpotLight3D struct{ _SpotLight3D struct{}; object }
-func NewSpotLight3D(obj Object) SpotLight3D { return SpotLight3D{object: object(obj)} }
+
+type SpotLight3D struct {
+	_SpotLight3D struct{}
+	object
+}
+
+func NewSpotLight3D(obj Object) SpotLight3D    { return SpotLight3D{object: object(obj)} }
 func GetSpotLight3D(obj SpotLight3D) [1]Object { return obj.AsObject() }
-type SpringArm3D struct{ _SpringArm3D struct{}; object }
-func NewSpringArm3D(obj Object) SpringArm3D { return SpringArm3D{object: object(obj)} }
+
+type SpringArm3D struct {
+	_SpringArm3D struct{}
+	object
+}
+
+func NewSpringArm3D(obj Object) SpringArm3D    { return SpringArm3D{object: object(obj)} }
 func GetSpringArm3D(obj SpringArm3D) [1]Object { return obj.AsObject() }
-type SpringBoneCollision3D struct{ _SpringBoneCollision3D struct{}; object }
-func NewSpringBoneCollision3D(obj Object) SpringBoneCollision3D { return SpringBoneCollision3D{object: object(obj)} }
+
+type SpringBoneCollision3D struct {
+	_SpringBoneCollision3D struct{}
+	object
+}
+
+func NewSpringBoneCollision3D(obj Object) SpringBoneCollision3D {
+	return SpringBoneCollision3D{object: object(obj)}
+}
 func GetSpringBoneCollision3D(obj SpringBoneCollision3D) [1]Object { return obj.AsObject() }
-type SpringBoneCollisionCapsule3D struct{ _SpringBoneCollisionCapsule3D struct{}; object }
-func NewSpringBoneCollisionCapsule3D(obj Object) SpringBoneCollisionCapsule3D { return SpringBoneCollisionCapsule3D{object: object(obj)} }
-func GetSpringBoneCollisionCapsule3D(obj SpringBoneCollisionCapsule3D) [1]Object { return obj.AsObject() }
-type SpringBoneCollisionPlane3D struct{ _SpringBoneCollisionPlane3D struct{}; object }
-func NewSpringBoneCollisionPlane3D(obj Object) SpringBoneCollisionPlane3D { return SpringBoneCollisionPlane3D{object: object(obj)} }
+
+type SpringBoneCollisionCapsule3D struct {
+	_SpringBoneCollisionCapsule3D struct{}
+	object
+}
+
+func NewSpringBoneCollisionCapsule3D(obj Object) SpringBoneCollisionCapsule3D {
+	return SpringBoneCollisionCapsule3D{object: object(obj)}
+}
+func GetSpringBoneCollisionCapsule3D(obj SpringBoneCollisionCapsule3D) [1]Object {
+	return obj.AsObject()
+}
+
+type SpringBoneCollisionPlane3D struct {
+	_SpringBoneCollisionPlane3D struct{}
+	object
+}
+
+func NewSpringBoneCollisionPlane3D(obj Object) SpringBoneCollisionPlane3D {
+	return SpringBoneCollisionPlane3D{object: object(obj)}
+}
 func GetSpringBoneCollisionPlane3D(obj SpringBoneCollisionPlane3D) [1]Object { return obj.AsObject() }
-type SpringBoneCollisionSphere3D struct{ _SpringBoneCollisionSphere3D struct{}; object }
-func NewSpringBoneCollisionSphere3D(obj Object) SpringBoneCollisionSphere3D { return SpringBoneCollisionSphere3D{object: object(obj)} }
+
+type SpringBoneCollisionSphere3D struct {
+	_SpringBoneCollisionSphere3D struct{}
+	object
+}
+
+func NewSpringBoneCollisionSphere3D(obj Object) SpringBoneCollisionSphere3D {
+	return SpringBoneCollisionSphere3D{object: object(obj)}
+}
 func GetSpringBoneCollisionSphere3D(obj SpringBoneCollisionSphere3D) [1]Object { return obj.AsObject() }
-type SpringBoneSimulator3D struct{ _SpringBoneSimulator3D struct{}; object }
-func NewSpringBoneSimulator3D(obj Object) SpringBoneSimulator3D { return SpringBoneSimulator3D{object: object(obj)} }
+
+type SpringBoneSimulator3D struct {
+	_SpringBoneSimulator3D struct{}
+	object
+}
+
+func NewSpringBoneSimulator3D(obj Object) SpringBoneSimulator3D {
+	return SpringBoneSimulator3D{object: object(obj)}
+}
 func GetSpringBoneSimulator3D(obj SpringBoneSimulator3D) [1]Object { return obj.AsObject() }
-type Sprite2D struct{ _Sprite2D struct{}; object }
-func NewSprite2D(obj Object) Sprite2D { return Sprite2D{object: object(obj)} }
+
+type Sprite2D struct {
+	_Sprite2D struct{}
+	object
+}
+
+func NewSprite2D(obj Object) Sprite2D    { return Sprite2D{object: object(obj)} }
 func GetSprite2D(obj Sprite2D) [1]Object { return obj.AsObject() }
-type Sprite3D struct{ _Sprite3D struct{}; object }
-func NewSprite3D(obj Object) Sprite3D { return Sprite3D{object: object(obj)} }
+
+type Sprite3D struct {
+	_Sprite3D struct{}
+	object
+}
+
+func NewSprite3D(obj Object) Sprite3D    { return Sprite3D{object: object(obj)} }
 func GetSprite3D(obj Sprite3D) [1]Object { return obj.AsObject() }
-type SpriteBase3D struct{ _SpriteBase3D struct{}; object }
-func NewSpriteBase3D(obj Object) SpriteBase3D { return SpriteBase3D{object: object(obj)} }
+
+type SpriteBase3D struct {
+	_SpriteBase3D struct{}
+	object
+}
+
+func NewSpriteBase3D(obj Object) SpriteBase3D    { return SpriteBase3D{object: object(obj)} }
 func GetSpriteBase3D(obj SpriteBase3D) [1]Object { return obj.AsObject() }
-type SpriteFrames struct{ _SpriteFrames struct{}; object }
-func NewSpriteFrames(obj Object) SpriteFrames { return SpriteFrames{object: object(obj)} }
+
+type SpriteFrames struct {
+	_SpriteFrames struct{}
+	object
+}
+
+func NewSpriteFrames(obj Object) SpriteFrames    { return SpriteFrames{object: object(obj)} }
 func GetSpriteFrames(obj SpriteFrames) [1]Object { return obj.AsObject() }
-type StandardMaterial3D struct{ _StandardMaterial3D struct{}; object }
-func NewStandardMaterial3D(obj Object) StandardMaterial3D { return StandardMaterial3D{object: object(obj)} }
+
+type StandardMaterial3D struct {
+	_StandardMaterial3D struct{}
+	object
+}
+
+func NewStandardMaterial3D(obj Object) StandardMaterial3D {
+	return StandardMaterial3D{object: object(obj)}
+}
 func GetStandardMaterial3D(obj StandardMaterial3D) [1]Object { return obj.AsObject() }
-type StaticBody2D struct{ _StaticBody2D struct{}; object }
-func NewStaticBody2D(obj Object) StaticBody2D { return StaticBody2D{object: object(obj)} }
+
+type StaticBody2D struct {
+	_StaticBody2D struct{}
+	object
+}
+
+func NewStaticBody2D(obj Object) StaticBody2D    { return StaticBody2D{object: object(obj)} }
 func GetStaticBody2D(obj StaticBody2D) [1]Object { return obj.AsObject() }
-type StaticBody3D struct{ _StaticBody3D struct{}; object }
-func NewStaticBody3D(obj Object) StaticBody3D { return StaticBody3D{object: object(obj)} }
+
+type StaticBody3D struct {
+	_StaticBody3D struct{}
+	object
+}
+
+func NewStaticBody3D(obj Object) StaticBody3D    { return StaticBody3D{object: object(obj)} }
 func GetStaticBody3D(obj StaticBody3D) [1]Object { return obj.AsObject() }
-type StatusIndicator struct{ _StatusIndicator struct{}; object }
-func NewStatusIndicator(obj Object) StatusIndicator { return StatusIndicator{object: object(obj)} }
+
+type StatusIndicator struct {
+	_StatusIndicator struct{}
+	object
+}
+
+func NewStatusIndicator(obj Object) StatusIndicator    { return StatusIndicator{object: object(obj)} }
 func GetStatusIndicator(obj StatusIndicator) [1]Object { return obj.AsObject() }
-type StreamPeer struct{ _StreamPeer struct{}; object }
-func NewStreamPeer(obj Object) StreamPeer { return StreamPeer{object: object(obj)} }
+
+type StreamPeer struct {
+	_StreamPeer struct{}
+	object
+}
+
+func NewStreamPeer(obj Object) StreamPeer    { return StreamPeer{object: object(obj)} }
 func GetStreamPeer(obj StreamPeer) [1]Object { return obj.AsObject() }
-type StreamPeerBuffer struct{ _StreamPeerBuffer struct{}; object }
-func NewStreamPeerBuffer(obj Object) StreamPeerBuffer { return StreamPeerBuffer{object: object(obj)} }
+
+type StreamPeerBuffer struct {
+	_StreamPeerBuffer struct{}
+	object
+}
+
+func NewStreamPeerBuffer(obj Object) StreamPeerBuffer    { return StreamPeerBuffer{object: object(obj)} }
 func GetStreamPeerBuffer(obj StreamPeerBuffer) [1]Object { return obj.AsObject() }
-type StreamPeerExtension struct{ _StreamPeerExtension struct{}; object }
-func NewStreamPeerExtension(obj Object) StreamPeerExtension { return StreamPeerExtension{object: object(obj)} }
+
+type StreamPeerExtension struct {
+	_StreamPeerExtension struct{}
+	object
+}
+
+func NewStreamPeerExtension(obj Object) StreamPeerExtension {
+	return StreamPeerExtension{object: object(obj)}
+}
 func GetStreamPeerExtension(obj StreamPeerExtension) [1]Object { return obj.AsObject() }
-type StreamPeerGZIP struct{ _StreamPeerGZIP struct{}; object }
-func NewStreamPeerGZIP(obj Object) StreamPeerGZIP { return StreamPeerGZIP{object: object(obj)} }
+
+type StreamPeerGZIP struct {
+	_StreamPeerGZIP struct{}
+	object
+}
+
+func NewStreamPeerGZIP(obj Object) StreamPeerGZIP    { return StreamPeerGZIP{object: object(obj)} }
 func GetStreamPeerGZIP(obj StreamPeerGZIP) [1]Object { return obj.AsObject() }
-type StreamPeerSocket struct{ _StreamPeerSocket struct{}; object }
-func NewStreamPeerSocket(obj Object) StreamPeerSocket { return StreamPeerSocket{object: object(obj)} }
+
+type StreamPeerSocket struct {
+	_StreamPeerSocket struct{}
+	object
+}
+
+func NewStreamPeerSocket(obj Object) StreamPeerSocket    { return StreamPeerSocket{object: object(obj)} }
 func GetStreamPeerSocket(obj StreamPeerSocket) [1]Object { return obj.AsObject() }
-type StreamPeerTCP struct{ _StreamPeerTCP struct{}; object }
-func NewStreamPeerTCP(obj Object) StreamPeerTCP { return StreamPeerTCP{object: object(obj)} }
+
+type StreamPeerTCP struct {
+	_StreamPeerTCP struct{}
+	object
+}
+
+func NewStreamPeerTCP(obj Object) StreamPeerTCP    { return StreamPeerTCP{object: object(obj)} }
 func GetStreamPeerTCP(obj StreamPeerTCP) [1]Object { return obj.AsObject() }
-type StreamPeerTLS struct{ _StreamPeerTLS struct{}; object }
-func NewStreamPeerTLS(obj Object) StreamPeerTLS { return StreamPeerTLS{object: object(obj)} }
+
+type StreamPeerTLS struct {
+	_StreamPeerTLS struct{}
+	object
+}
+
+func NewStreamPeerTLS(obj Object) StreamPeerTLS    { return StreamPeerTLS{object: object(obj)} }
 func GetStreamPeerTLS(obj StreamPeerTLS) [1]Object { return obj.AsObject() }
-type StreamPeerUDS struct{ _StreamPeerUDS struct{}; object }
-func NewStreamPeerUDS(obj Object) StreamPeerUDS { return StreamPeerUDS{object: object(obj)} }
+
+type StreamPeerUDS struct {
+	_StreamPeerUDS struct{}
+	object
+}
+
+func NewStreamPeerUDS(obj Object) StreamPeerUDS    { return StreamPeerUDS{object: object(obj)} }
 func GetStreamPeerUDS(obj StreamPeerUDS) [1]Object { return obj.AsObject() }
-type StyleBox struct{ _StyleBox struct{}; object }
-func NewStyleBox(obj Object) StyleBox { return StyleBox{object: object(obj)} }
+
+type StreamedTexture2D struct {
+	_StreamedTexture2D struct{}
+	object
+}
+
+func NewStreamedTexture2D(obj Object) StreamedTexture2D {
+	return StreamedTexture2D{object: object(obj)}
+}
+func GetStreamedTexture2D(obj StreamedTexture2D) [1]Object { return obj.AsObject() }
+
+type StyleBox struct {
+	_StyleBox struct{}
+	object
+}
+
+func NewStyleBox(obj Object) StyleBox    { return StyleBox{object: object(obj)} }
 func GetStyleBox(obj StyleBox) [1]Object { return obj.AsObject() }
-type StyleBoxEmpty struct{ _StyleBoxEmpty struct{}; object }
-func NewStyleBoxEmpty(obj Object) StyleBoxEmpty { return StyleBoxEmpty{object: object(obj)} }
+
+type StyleBoxEmpty struct {
+	_StyleBoxEmpty struct{}
+	object
+}
+
+func NewStyleBoxEmpty(obj Object) StyleBoxEmpty    { return StyleBoxEmpty{object: object(obj)} }
 func GetStyleBoxEmpty(obj StyleBoxEmpty) [1]Object { return obj.AsObject() }
-type StyleBoxFlat struct{ _StyleBoxFlat struct{}; object }
-func NewStyleBoxFlat(obj Object) StyleBoxFlat { return StyleBoxFlat{object: object(obj)} }
+
+type StyleBoxFlat struct {
+	_StyleBoxFlat struct{}
+	object
+}
+
+func NewStyleBoxFlat(obj Object) StyleBoxFlat    { return StyleBoxFlat{object: object(obj)} }
 func GetStyleBoxFlat(obj StyleBoxFlat) [1]Object { return obj.AsObject() }
-type StyleBoxLine struct{ _StyleBoxLine struct{}; object }
-func NewStyleBoxLine(obj Object) StyleBoxLine { return StyleBoxLine{object: object(obj)} }
+
+type StyleBoxLine struct {
+	_StyleBoxLine struct{}
+	object
+}
+
+func NewStyleBoxLine(obj Object) StyleBoxLine    { return StyleBoxLine{object: object(obj)} }
 func GetStyleBoxLine(obj StyleBoxLine) [1]Object { return obj.AsObject() }
-type StyleBoxTexture struct{ _StyleBoxTexture struct{}; object }
-func NewStyleBoxTexture(obj Object) StyleBoxTexture { return StyleBoxTexture{object: object(obj)} }
+
+type StyleBoxTexture struct {
+	_StyleBoxTexture struct{}
+	object
+}
+
+func NewStyleBoxTexture(obj Object) StyleBoxTexture    { return StyleBoxTexture{object: object(obj)} }
 func GetStyleBoxTexture(obj StyleBoxTexture) [1]Object { return obj.AsObject() }
-type SubViewport struct{ _SubViewport struct{}; object }
-func NewSubViewport(obj Object) SubViewport { return SubViewport{object: object(obj)} }
+
+type SubViewport struct {
+	_SubViewport struct{}
+	object
+}
+
+func NewSubViewport(obj Object) SubViewport    { return SubViewport{object: object(obj)} }
 func GetSubViewport(obj SubViewport) [1]Object { return obj.AsObject() }
-type SubViewportContainer struct{ _SubViewportContainer struct{}; object }
-func NewSubViewportContainer(obj Object) SubViewportContainer { return SubViewportContainer{object: object(obj)} }
+
+type SubViewportContainer struct {
+	_SubViewportContainer struct{}
+	object
+}
+
+func NewSubViewportContainer(obj Object) SubViewportContainer {
+	return SubViewportContainer{object: object(obj)}
+}
 func GetSubViewportContainer(obj SubViewportContainer) [1]Object { return obj.AsObject() }
-type SubtweenTweener struct{ _SubtweenTweener struct{}; object }
-func NewSubtweenTweener(obj Object) SubtweenTweener { return SubtweenTweener{object: object(obj)} }
+
+type SubtweenTweener struct {
+	_SubtweenTweener struct{}
+	object
+}
+
+func NewSubtweenTweener(obj Object) SubtweenTweener    { return SubtweenTweener{object: object(obj)} }
 func GetSubtweenTweener(obj SubtweenTweener) [1]Object { return obj.AsObject() }
-type SurfaceTool struct{ _SurfaceTool struct{}; object }
-func NewSurfaceTool(obj Object) SurfaceTool { return SurfaceTool{object: object(obj)} }
+
+type SurfaceTool struct {
+	_SurfaceTool struct{}
+	object
+}
+
+func NewSurfaceTool(obj Object) SurfaceTool    { return SurfaceTool{object: object(obj)} }
 func GetSurfaceTool(obj SurfaceTool) [1]Object { return obj.AsObject() }
-type SyntaxHighlighter struct{ _SyntaxHighlighter struct{}; object }
-func NewSyntaxHighlighter(obj Object) SyntaxHighlighter { return SyntaxHighlighter{object: object(obj)} }
+
+type SyntaxHighlighter struct {
+	_SyntaxHighlighter struct{}
+	object
+}
+
+func NewSyntaxHighlighter(obj Object) SyntaxHighlighter {
+	return SyntaxHighlighter{object: object(obj)}
+}
 func GetSyntaxHighlighter(obj SyntaxHighlighter) [1]Object { return obj.AsObject() }
-type SystemFont struct{ _SystemFont struct{}; object }
-func NewSystemFont(obj Object) SystemFont { return SystemFont{object: object(obj)} }
+
+type SystemFont struct {
+	_SystemFont struct{}
+	object
+}
+
+func NewSystemFont(obj Object) SystemFont    { return SystemFont{object: object(obj)} }
 func GetSystemFont(obj SystemFont) [1]Object { return obj.AsObject() }
-type TCPServer struct{ _TCPServer struct{}; object }
-func NewTCPServer(obj Object) TCPServer { return TCPServer{object: object(obj)} }
+
+type TCPServer struct {
+	_TCPServer struct{}
+	object
+}
+
+func NewTCPServer(obj Object) TCPServer    { return TCPServer{object: object(obj)} }
 func GetTCPServer(obj TCPServer) [1]Object { return obj.AsObject() }
-type TLSOptions struct{ _TLSOptions struct{}; object }
-func NewTLSOptions(obj Object) TLSOptions { return TLSOptions{object: object(obj)} }
+
+type TLSOptions struct {
+	_TLSOptions struct{}
+	object
+}
+
+func NewTLSOptions(obj Object) TLSOptions    { return TLSOptions{object: object(obj)} }
 func GetTLSOptions(obj TLSOptions) [1]Object { return obj.AsObject() }
-type TabBar struct{ _TabBar struct{}; object }
-func NewTabBar(obj Object) TabBar { return TabBar{object: object(obj)} }
+
+type TabBar struct {
+	_TabBar struct{}
+	object
+}
+
+func NewTabBar(obj Object) TabBar    { return TabBar{object: object(obj)} }
 func GetTabBar(obj TabBar) [1]Object { return obj.AsObject() }
-type TabContainer struct{ _TabContainer struct{}; object }
-func NewTabContainer(obj Object) TabContainer { return TabContainer{object: object(obj)} }
+
+type TabContainer struct {
+	_TabContainer struct{}
+	object
+}
+
+func NewTabContainer(obj Object) TabContainer    { return TabContainer{object: object(obj)} }
 func GetTabContainer(obj TabContainer) [1]Object { return obj.AsObject() }
-type TextEdit struct{ _TextEdit struct{}; object }
-func NewTextEdit(obj Object) TextEdit { return TextEdit{object: object(obj)} }
+
+type TextEdit struct {
+	_TextEdit struct{}
+	object
+}
+
+func NewTextEdit(obj Object) TextEdit    { return TextEdit{object: object(obj)} }
 func GetTextEdit(obj TextEdit) [1]Object { return obj.AsObject() }
-type TextLine struct{ _TextLine struct{}; object }
-func NewTextLine(obj Object) TextLine { return TextLine{object: object(obj)} }
+
+type TextLine struct {
+	_TextLine struct{}
+	object
+}
+
+func NewTextLine(obj Object) TextLine    { return TextLine{object: object(obj)} }
 func GetTextLine(obj TextLine) [1]Object { return obj.AsObject() }
-type TextMesh struct{ _TextMesh struct{}; object }
-func NewTextMesh(obj Object) TextMesh { return TextMesh{object: object(obj)} }
+
+type TextMesh struct {
+	_TextMesh struct{}
+	object
+}
+
+func NewTextMesh(obj Object) TextMesh    { return TextMesh{object: object(obj)} }
 func GetTextMesh(obj TextMesh) [1]Object { return obj.AsObject() }
-type TextParagraph struct{ _TextParagraph struct{}; object }
-func NewTextParagraph(obj Object) TextParagraph { return TextParagraph{object: object(obj)} }
+
+type TextParagraph struct {
+	_TextParagraph struct{}
+	object
+}
+
+func NewTextParagraph(obj Object) TextParagraph    { return TextParagraph{object: object(obj)} }
 func GetTextParagraph(obj TextParagraph) [1]Object { return obj.AsObject() }
-type TextServer struct{ _TextServer struct{}; object }
-func NewTextServer(obj Object) TextServer { return TextServer{object: object(obj)} }
+
+type TextServer struct {
+	_TextServer struct{}
+	object
+}
+
+func NewTextServer(obj Object) TextServer    { return TextServer{object: object(obj)} }
 func GetTextServer(obj TextServer) [1]Object { return obj.AsObject() }
-type TextServerAdvanced struct{ _TextServerAdvanced struct{}; object }
-func NewTextServerAdvanced(obj Object) TextServerAdvanced { return TextServerAdvanced{object: object(obj)} }
+
+type TextServerAdvanced struct {
+	_TextServerAdvanced struct{}
+	object
+}
+
+func NewTextServerAdvanced(obj Object) TextServerAdvanced {
+	return TextServerAdvanced{object: object(obj)}
+}
 func GetTextServerAdvanced(obj TextServerAdvanced) [1]Object { return obj.AsObject() }
-type TextServerDummy struct{ _TextServerDummy struct{}; object }
-func NewTextServerDummy(obj Object) TextServerDummy { return TextServerDummy{object: object(obj)} }
+
+type TextServerDummy struct {
+	_TextServerDummy struct{}
+	object
+}
+
+func NewTextServerDummy(obj Object) TextServerDummy    { return TextServerDummy{object: object(obj)} }
 func GetTextServerDummy(obj TextServerDummy) [1]Object { return obj.AsObject() }
-type TextServerExtension struct{ _TextServerExtension struct{}; object }
-func NewTextServerExtension(obj Object) TextServerExtension { return TextServerExtension{object: object(obj)} }
+
+type TextServerExtension struct {
+	_TextServerExtension struct{}
+	object
+}
+
+func NewTextServerExtension(obj Object) TextServerExtension {
+	return TextServerExtension{object: object(obj)}
+}
 func GetTextServerExtension(obj TextServerExtension) [1]Object { return obj.AsObject() }
-type TextServerManager struct{ _TextServerManager struct{}; object }
-func NewTextServerManager(obj Object) TextServerManager { return TextServerManager{object: object(obj)} }
+
+type TextServerManager struct {
+	_TextServerManager struct{}
+	object
+}
+
+func NewTextServerManager(obj Object) TextServerManager {
+	return TextServerManager{object: object(obj)}
+}
 func GetTextServerManager(obj TextServerManager) [1]Object { return obj.AsObject() }
-type Texture struct{ _Texture struct{}; object }
-func NewTexture(obj Object) Texture { return Texture{object: object(obj)} }
+
+type Texture struct {
+	_Texture struct{}
+	object
+}
+
+func NewTexture(obj Object) Texture    { return Texture{object: object(obj)} }
 func GetTexture(obj Texture) [1]Object { return obj.AsObject() }
-type Texture2D struct{ _Texture2D struct{}; object }
-func NewTexture2D(obj Object) Texture2D { return Texture2D{object: object(obj)} }
+
+type Texture2D struct {
+	_Texture2D struct{}
+	object
+}
+
+func NewTexture2D(obj Object) Texture2D    { return Texture2D{object: object(obj)} }
 func GetTexture2D(obj Texture2D) [1]Object { return obj.AsObject() }
-type Texture2DArray struct{ _Texture2DArray struct{}; object }
-func NewTexture2DArray(obj Object) Texture2DArray { return Texture2DArray{object: object(obj)} }
+
+type Texture2DArray struct {
+	_Texture2DArray struct{}
+	object
+}
+
+func NewTexture2DArray(obj Object) Texture2DArray    { return Texture2DArray{object: object(obj)} }
 func GetTexture2DArray(obj Texture2DArray) [1]Object { return obj.AsObject() }
-type Texture2DArrayRD struct{ _Texture2DArrayRD struct{}; object }
-func NewTexture2DArrayRD(obj Object) Texture2DArrayRD { return Texture2DArrayRD{object: object(obj)} }
+
+type Texture2DArrayRD struct {
+	_Texture2DArrayRD struct{}
+	object
+}
+
+func NewTexture2DArrayRD(obj Object) Texture2DArrayRD    { return Texture2DArrayRD{object: object(obj)} }
 func GetTexture2DArrayRD(obj Texture2DArrayRD) [1]Object { return obj.AsObject() }
-type Texture2DRD struct{ _Texture2DRD struct{}; object }
-func NewTexture2DRD(obj Object) Texture2DRD { return Texture2DRD{object: object(obj)} }
+
+type Texture2DRD struct {
+	_Texture2DRD struct{}
+	object
+}
+
+func NewTexture2DRD(obj Object) Texture2DRD    { return Texture2DRD{object: object(obj)} }
 func GetTexture2DRD(obj Texture2DRD) [1]Object { return obj.AsObject() }
-type Texture3D struct{ _Texture3D struct{}; object }
-func NewTexture3D(obj Object) Texture3D { return Texture3D{object: object(obj)} }
+
+type Texture3D struct {
+	_Texture3D struct{}
+	object
+}
+
+func NewTexture3D(obj Object) Texture3D    { return Texture3D{object: object(obj)} }
 func GetTexture3D(obj Texture3D) [1]Object { return obj.AsObject() }
-type Texture3DRD struct{ _Texture3DRD struct{}; object }
-func NewTexture3DRD(obj Object) Texture3DRD { return Texture3DRD{object: object(obj)} }
+
+type Texture3DRD struct {
+	_Texture3DRD struct{}
+	object
+}
+
+func NewTexture3DRD(obj Object) Texture3DRD    { return Texture3DRD{object: object(obj)} }
 func GetTexture3DRD(obj Texture3DRD) [1]Object { return obj.AsObject() }
-type TextureButton struct{ _TextureButton struct{}; object }
-func NewTextureButton(obj Object) TextureButton { return TextureButton{object: object(obj)} }
+
+type TextureButton struct {
+	_TextureButton struct{}
+	object
+}
+
+func NewTextureButton(obj Object) TextureButton    { return TextureButton{object: object(obj)} }
 func GetTextureButton(obj TextureButton) [1]Object { return obj.AsObject() }
-type TextureCubemapArrayRD struct{ _TextureCubemapArrayRD struct{}; object }
-func NewTextureCubemapArrayRD(obj Object) TextureCubemapArrayRD { return TextureCubemapArrayRD{object: object(obj)} }
+
+type TextureCubemapArrayRD struct {
+	_TextureCubemapArrayRD struct{}
+	object
+}
+
+func NewTextureCubemapArrayRD(obj Object) TextureCubemapArrayRD {
+	return TextureCubemapArrayRD{object: object(obj)}
+}
 func GetTextureCubemapArrayRD(obj TextureCubemapArrayRD) [1]Object { return obj.AsObject() }
-type TextureCubemapRD struct{ _TextureCubemapRD struct{}; object }
-func NewTextureCubemapRD(obj Object) TextureCubemapRD { return TextureCubemapRD{object: object(obj)} }
+
+type TextureCubemapRD struct {
+	_TextureCubemapRD struct{}
+	object
+}
+
+func NewTextureCubemapRD(obj Object) TextureCubemapRD    { return TextureCubemapRD{object: object(obj)} }
 func GetTextureCubemapRD(obj TextureCubemapRD) [1]Object { return obj.AsObject() }
-type TextureLayered struct{ _TextureLayered struct{}; object }
-func NewTextureLayered(obj Object) TextureLayered { return TextureLayered{object: object(obj)} }
+
+type TextureLayered struct {
+	_TextureLayered struct{}
+	object
+}
+
+func NewTextureLayered(obj Object) TextureLayered    { return TextureLayered{object: object(obj)} }
 func GetTextureLayered(obj TextureLayered) [1]Object { return obj.AsObject() }
-type TextureLayeredRD struct{ _TextureLayeredRD struct{}; object }
-func NewTextureLayeredRD(obj Object) TextureLayeredRD { return TextureLayeredRD{object: object(obj)} }
+
+type TextureLayeredRD struct {
+	_TextureLayeredRD struct{}
+	object
+}
+
+func NewTextureLayeredRD(obj Object) TextureLayeredRD    { return TextureLayeredRD{object: object(obj)} }
 func GetTextureLayeredRD(obj TextureLayeredRD) [1]Object { return obj.AsObject() }
-type TextureProgressBar struct{ _TextureProgressBar struct{}; object }
-func NewTextureProgressBar(obj Object) TextureProgressBar { return TextureProgressBar{object: object(obj)} }
+
+type TextureProgressBar struct {
+	_TextureProgressBar struct{}
+	object
+}
+
+func NewTextureProgressBar(obj Object) TextureProgressBar {
+	return TextureProgressBar{object: object(obj)}
+}
 func GetTextureProgressBar(obj TextureProgressBar) [1]Object { return obj.AsObject() }
-type TextureRect struct{ _TextureRect struct{}; object }
-func NewTextureRect(obj Object) TextureRect { return TextureRect{object: object(obj)} }
+
+type TextureRect struct {
+	_TextureRect struct{}
+	object
+}
+
+func NewTextureRect(obj Object) TextureRect    { return TextureRect{object: object(obj)} }
 func GetTextureRect(obj TextureRect) [1]Object { return obj.AsObject() }
-type Theme struct{ _Theme struct{}; object }
-func NewTheme(obj Object) Theme { return Theme{object: object(obj)} }
+
+type TextureStreaming struct {
+	_TextureStreaming struct{}
+	object
+}
+
+func NewTextureStreaming(obj Object) TextureStreaming    { return TextureStreaming{object: object(obj)} }
+func GetTextureStreaming(obj TextureStreaming) [1]Object { return obj.AsObject() }
+
+type Theme struct {
+	_Theme struct{}
+	object
+}
+
+func NewTheme(obj Object) Theme    { return Theme{object: object(obj)} }
 func GetTheme(obj Theme) [1]Object { return obj.AsObject() }
-type ThemeDB struct{ _ThemeDB struct{}; object }
-func NewThemeDB(obj Object) ThemeDB { return ThemeDB{object: object(obj)} }
+
+type ThemeDB struct {
+	_ThemeDB struct{}
+	object
+}
+
+func NewThemeDB(obj Object) ThemeDB    { return ThemeDB{object: object(obj)} }
 func GetThemeDB(obj ThemeDB) [1]Object { return obj.AsObject() }
-type Thread struct{ _Thread struct{}; object }
-func NewThread(obj Object) Thread { return Thread{object: object(obj)} }
+
+type Thread struct {
+	_Thread struct{}
+	object
+}
+
+func NewThread(obj Object) Thread    { return Thread{object: object(obj)} }
 func GetThread(obj Thread) [1]Object { return obj.AsObject() }
-type TileData struct{ _TileData struct{}; object }
-func NewTileData(obj Object) TileData { return TileData{object: object(obj)} }
+
+type TileData struct {
+	_TileData struct{}
+	object
+}
+
+func NewTileData(obj Object) TileData    { return TileData{object: object(obj)} }
 func GetTileData(obj TileData) [1]Object { return obj.AsObject() }
-type TileMap struct{ _TileMap struct{}; object }
-func NewTileMap(obj Object) TileMap { return TileMap{object: object(obj)} }
+
+type TileMap struct {
+	_TileMap struct{}
+	object
+}
+
+func NewTileMap(obj Object) TileMap    { return TileMap{object: object(obj)} }
 func GetTileMap(obj TileMap) [1]Object { return obj.AsObject() }
-type TileMapLayer struct{ _TileMapLayer struct{}; object }
-func NewTileMapLayer(obj Object) TileMapLayer { return TileMapLayer{object: object(obj)} }
+
+type TileMapLayer struct {
+	_TileMapLayer struct{}
+	object
+}
+
+func NewTileMapLayer(obj Object) TileMapLayer    { return TileMapLayer{object: object(obj)} }
 func GetTileMapLayer(obj TileMapLayer) [1]Object { return obj.AsObject() }
-type TileMapPattern struct{ _TileMapPattern struct{}; object }
-func NewTileMapPattern(obj Object) TileMapPattern { return TileMapPattern{object: object(obj)} }
+
+type TileMapPattern struct {
+	_TileMapPattern struct{}
+	object
+}
+
+func NewTileMapPattern(obj Object) TileMapPattern    { return TileMapPattern{object: object(obj)} }
 func GetTileMapPattern(obj TileMapPattern) [1]Object { return obj.AsObject() }
-type TileSet struct{ _TileSet struct{}; object }
-func NewTileSet(obj Object) TileSet { return TileSet{object: object(obj)} }
+
+type TileSet struct {
+	_TileSet struct{}
+	object
+}
+
+func NewTileSet(obj Object) TileSet    { return TileSet{object: object(obj)} }
 func GetTileSet(obj TileSet) [1]Object { return obj.AsObject() }
-type TileSetAtlasSource struct{ _TileSetAtlasSource struct{}; object }
-func NewTileSetAtlasSource(obj Object) TileSetAtlasSource { return TileSetAtlasSource{object: object(obj)} }
+
+type TileSetAtlasSource struct {
+	_TileSetAtlasSource struct{}
+	object
+}
+
+func NewTileSetAtlasSource(obj Object) TileSetAtlasSource {
+	return TileSetAtlasSource{object: object(obj)}
+}
 func GetTileSetAtlasSource(obj TileSetAtlasSource) [1]Object { return obj.AsObject() }
-type TileSetScenesCollectionSource struct{ _TileSetScenesCollectionSource struct{}; object }
-func NewTileSetScenesCollectionSource(obj Object) TileSetScenesCollectionSource { return TileSetScenesCollectionSource{object: object(obj)} }
-func GetTileSetScenesCollectionSource(obj TileSetScenesCollectionSource) [1]Object { return obj.AsObject() }
-type TileSetSource struct{ _TileSetSource struct{}; object }
-func NewTileSetSource(obj Object) TileSetSource { return TileSetSource{object: object(obj)} }
+
+type TileSetScenesCollectionSource struct {
+	_TileSetScenesCollectionSource struct{}
+	object
+}
+
+func NewTileSetScenesCollectionSource(obj Object) TileSetScenesCollectionSource {
+	return TileSetScenesCollectionSource{object: object(obj)}
+}
+func GetTileSetScenesCollectionSource(obj TileSetScenesCollectionSource) [1]Object {
+	return obj.AsObject()
+}
+
+type TileSetSource struct {
+	_TileSetSource struct{}
+	object
+}
+
+func NewTileSetSource(obj Object) TileSetSource    { return TileSetSource{object: object(obj)} }
 func GetTileSetSource(obj TileSetSource) [1]Object { return obj.AsObject() }
-type Time struct{ _Time struct{}; object }
-func NewTime(obj Object) Time { return Time{object: object(obj)} }
+
+type Time struct {
+	_Time struct{}
+	object
+}
+
+func NewTime(obj Object) Time    { return Time{object: object(obj)} }
 func GetTime(obj Time) [1]Object { return obj.AsObject() }
-type Timer struct{ _Timer struct{}; object }
-func NewTimer(obj Object) Timer { return Timer{object: object(obj)} }
+
+type Timer struct {
+	_Timer struct{}
+	object
+}
+
+func NewTimer(obj Object) Timer    { return Timer{object: object(obj)} }
 func GetTimer(obj Timer) [1]Object { return obj.AsObject() }
-type TorusMesh struct{ _TorusMesh struct{}; object }
-func NewTorusMesh(obj Object) TorusMesh { return TorusMesh{object: object(obj)} }
+
+type TorusMesh struct {
+	_TorusMesh struct{}
+	object
+}
+
+func NewTorusMesh(obj Object) TorusMesh    { return TorusMesh{object: object(obj)} }
 func GetTorusMesh(obj TorusMesh) [1]Object { return obj.AsObject() }
-type TouchScreenButton struct{ _TouchScreenButton struct{}; object }
-func NewTouchScreenButton(obj Object) TouchScreenButton { return TouchScreenButton{object: object(obj)} }
+
+type TouchScreenButton struct {
+	_TouchScreenButton struct{}
+	object
+}
+
+func NewTouchScreenButton(obj Object) TouchScreenButton {
+	return TouchScreenButton{object: object(obj)}
+}
 func GetTouchScreenButton(obj TouchScreenButton) [1]Object { return obj.AsObject() }
-type Translation struct{ _Translation struct{}; object }
-func NewTranslation(obj Object) Translation { return Translation{object: object(obj)} }
+
+type Trail3D struct {
+	_Trail3D struct{}
+	object
+}
+
+func NewTrail3D(obj Object) Trail3D    { return Trail3D{object: object(obj)} }
+func GetTrail3D(obj Trail3D) [1]Object { return obj.AsObject() }
+
+type Translation struct {
+	_Translation struct{}
+	object
+}
+
+func NewTranslation(obj Object) Translation    { return Translation{object: object(obj)} }
 func GetTranslation(obj Translation) [1]Object { return obj.AsObject() }
-type TranslationDomain struct{ _TranslationDomain struct{}; object }
-func NewTranslationDomain(obj Object) TranslationDomain { return TranslationDomain{object: object(obj)} }
+
+type TranslationDomain struct {
+	_TranslationDomain struct{}
+	object
+}
+
+func NewTranslationDomain(obj Object) TranslationDomain {
+	return TranslationDomain{object: object(obj)}
+}
 func GetTranslationDomain(obj TranslationDomain) [1]Object { return obj.AsObject() }
-type TranslationServer struct{ _TranslationServer struct{}; object }
-func NewTranslationServer(obj Object) TranslationServer { return TranslationServer{object: object(obj)} }
+
+type TranslationServer struct {
+	_TranslationServer struct{}
+	object
+}
+
+func NewTranslationServer(obj Object) TranslationServer {
+	return TranslationServer{object: object(obj)}
+}
 func GetTranslationServer(obj TranslationServer) [1]Object { return obj.AsObject() }
-type Tree struct{ _Tree struct{}; object }
-func NewTree(obj Object) Tree { return Tree{object: object(obj)} }
+
+type Tree struct {
+	_Tree struct{}
+	object
+}
+
+func NewTree(obj Object) Tree    { return Tree{object: object(obj)} }
 func GetTree(obj Tree) [1]Object { return obj.AsObject() }
-type TreeItem struct{ _TreeItem struct{}; object }
-func NewTreeItem(obj Object) TreeItem { return TreeItem{object: object(obj)} }
+
+type TreeItem struct {
+	_TreeItem struct{}
+	object
+}
+
+func NewTreeItem(obj Object) TreeItem    { return TreeItem{object: object(obj)} }
 func GetTreeItem(obj TreeItem) [1]Object { return obj.AsObject() }
-type TriangleMesh struct{ _TriangleMesh struct{}; object }
-func NewTriangleMesh(obj Object) TriangleMesh { return TriangleMesh{object: object(obj)} }
+
+type TriangleMesh struct {
+	_TriangleMesh struct{}
+	object
+}
+
+func NewTriangleMesh(obj Object) TriangleMesh    { return TriangleMesh{object: object(obj)} }
 func GetTriangleMesh(obj TriangleMesh) [1]Object { return obj.AsObject() }
-type TubeTrailMesh struct{ _TubeTrailMesh struct{}; object }
-func NewTubeTrailMesh(obj Object) TubeTrailMesh { return TubeTrailMesh{object: object(obj)} }
+
+type TubeTrailMesh struct {
+	_TubeTrailMesh struct{}
+	object
+}
+
+func NewTubeTrailMesh(obj Object) TubeTrailMesh    { return TubeTrailMesh{object: object(obj)} }
 func GetTubeTrailMesh(obj TubeTrailMesh) [1]Object { return obj.AsObject() }
-type Tween struct{ _Tween struct{}; object }
-func NewTween(obj Object) Tween { return Tween{object: object(obj)} }
+
+type Tween struct {
+	_Tween struct{}
+	object
+}
+
+func NewTween(obj Object) Tween    { return Tween{object: object(obj)} }
 func GetTween(obj Tween) [1]Object { return obj.AsObject() }
-type Tweener struct{ _Tweener struct{}; object }
-func NewTweener(obj Object) Tweener { return Tweener{object: object(obj)} }
+
+type Tweener struct {
+	_Tweener struct{}
+	object
+}
+
+func NewTweener(obj Object) Tweener    { return Tweener{object: object(obj)} }
 func GetTweener(obj Tweener) [1]Object { return obj.AsObject() }
-type TwoBoneIK3D struct{ _TwoBoneIK3D struct{}; object }
-func NewTwoBoneIK3D(obj Object) TwoBoneIK3D { return TwoBoneIK3D{object: object(obj)} }
+
+type TwoBoneIK3D struct {
+	_TwoBoneIK3D struct{}
+	object
+}
+
+func NewTwoBoneIK3D(obj Object) TwoBoneIK3D    { return TwoBoneIK3D{object: object(obj)} }
 func GetTwoBoneIK3D(obj TwoBoneIK3D) [1]Object { return obj.AsObject() }
-type UDPServer struct{ _UDPServer struct{}; object }
-func NewUDPServer(obj Object) UDPServer { return UDPServer{object: object(obj)} }
+
+type UDPServer struct {
+	_UDPServer struct{}
+	object
+}
+
+func NewUDPServer(obj Object) UDPServer    { return UDPServer{object: object(obj)} }
 func GetUDPServer(obj UDPServer) [1]Object { return obj.AsObject() }
-type UDSServer struct{ _UDSServer struct{}; object }
-func NewUDSServer(obj Object) UDSServer { return UDSServer{object: object(obj)} }
+
+type UDSServer struct {
+	_UDSServer struct{}
+	object
+}
+
+func NewUDSServer(obj Object) UDSServer    { return UDSServer{object: object(obj)} }
 func GetUDSServer(obj UDSServer) [1]Object { return obj.AsObject() }
-type UPNP struct{ _UPNP struct{}; object }
-func NewUPNP(obj Object) UPNP { return UPNP{object: object(obj)} }
+
+type UPNP struct {
+	_UPNP struct{}
+	object
+}
+
+func NewUPNP(obj Object) UPNP    { return UPNP{object: object(obj)} }
 func GetUPNP(obj UPNP) [1]Object { return obj.AsObject() }
-type UPNPDevice struct{ _UPNPDevice struct{}; object }
-func NewUPNPDevice(obj Object) UPNPDevice { return UPNPDevice{object: object(obj)} }
+
+type UPNPDevice struct {
+	_UPNPDevice struct{}
+	object
+}
+
+func NewUPNPDevice(obj Object) UPNPDevice    { return UPNPDevice{object: object(obj)} }
 func GetUPNPDevice(obj UPNPDevice) [1]Object { return obj.AsObject() }
-type UndoRedo struct{ _UndoRedo struct{}; object }
-func NewUndoRedo(obj Object) UndoRedo { return UndoRedo{object: object(obj)} }
+
+type UndoRedo struct {
+	_UndoRedo struct{}
+	object
+}
+
+func NewUndoRedo(obj Object) UndoRedo    { return UndoRedo{object: object(obj)} }
 func GetUndoRedo(obj UndoRedo) [1]Object { return obj.AsObject() }
-type UniformSetCacheRD struct{ _UniformSetCacheRD struct{}; object }
-func NewUniformSetCacheRD(obj Object) UniformSetCacheRD { return UniformSetCacheRD{object: object(obj)} }
+
+type UniformSetCacheRD struct {
+	_UniformSetCacheRD struct{}
+	object
+}
+
+func NewUniformSetCacheRD(obj Object) UniformSetCacheRD {
+	return UniformSetCacheRD{object: object(obj)}
+}
 func GetUniformSetCacheRD(obj UniformSetCacheRD) [1]Object { return obj.AsObject() }
-type VBoxContainer struct{ _VBoxContainer struct{}; object }
-func NewVBoxContainer(obj Object) VBoxContainer { return VBoxContainer{object: object(obj)} }
+
+type VBoxContainer struct {
+	_VBoxContainer struct{}
+	object
+}
+
+func NewVBoxContainer(obj Object) VBoxContainer    { return VBoxContainer{object: object(obj)} }
 func GetVBoxContainer(obj VBoxContainer) [1]Object { return obj.AsObject() }
-type VFlowContainer struct{ _VFlowContainer struct{}; object }
-func NewVFlowContainer(obj Object) VFlowContainer { return VFlowContainer{object: object(obj)} }
+
+type VFlowContainer struct {
+	_VFlowContainer struct{}
+	object
+}
+
+func NewVFlowContainer(obj Object) VFlowContainer    { return VFlowContainer{object: object(obj)} }
 func GetVFlowContainer(obj VFlowContainer) [1]Object { return obj.AsObject() }
-type VScrollBar struct{ _VScrollBar struct{}; object }
-func NewVScrollBar(obj Object) VScrollBar { return VScrollBar{object: object(obj)} }
+
+type VScrollBar struct {
+	_VScrollBar struct{}
+	object
+}
+
+func NewVScrollBar(obj Object) VScrollBar    { return VScrollBar{object: object(obj)} }
 func GetVScrollBar(obj VScrollBar) [1]Object { return obj.AsObject() }
-type VSeparator struct{ _VSeparator struct{}; object }
-func NewVSeparator(obj Object) VSeparator { return VSeparator{object: object(obj)} }
+
+type VSeparator struct {
+	_VSeparator struct{}
+	object
+}
+
+func NewVSeparator(obj Object) VSeparator    { return VSeparator{object: object(obj)} }
 func GetVSeparator(obj VSeparator) [1]Object { return obj.AsObject() }
-type VSlider struct{ _VSlider struct{}; object }
-func NewVSlider(obj Object) VSlider { return VSlider{object: object(obj)} }
+
+type VSlider struct {
+	_VSlider struct{}
+	object
+}
+
+func NewVSlider(obj Object) VSlider    { return VSlider{object: object(obj)} }
 func GetVSlider(obj VSlider) [1]Object { return obj.AsObject() }
-type VSplitContainer struct{ _VSplitContainer struct{}; object }
-func NewVSplitContainer(obj Object) VSplitContainer { return VSplitContainer{object: object(obj)} }
+
+type VSplitContainer struct {
+	_VSplitContainer struct{}
+	object
+}
+
+func NewVSplitContainer(obj Object) VSplitContainer    { return VSplitContainer{object: object(obj)} }
 func GetVSplitContainer(obj VSplitContainer) [1]Object { return obj.AsObject() }
-type VehicleBody3D struct{ _VehicleBody3D struct{}; object }
-func NewVehicleBody3D(obj Object) VehicleBody3D { return VehicleBody3D{object: object(obj)} }
+
+type VehicleBody3D struct {
+	_VehicleBody3D struct{}
+	object
+}
+
+func NewVehicleBody3D(obj Object) VehicleBody3D    { return VehicleBody3D{object: object(obj)} }
 func GetVehicleBody3D(obj VehicleBody3D) [1]Object { return obj.AsObject() }
-type VehicleWheel3D struct{ _VehicleWheel3D struct{}; object }
-func NewVehicleWheel3D(obj Object) VehicleWheel3D { return VehicleWheel3D{object: object(obj)} }
+
+type VehicleWheel3D struct {
+	_VehicleWheel3D struct{}
+	object
+}
+
+func NewVehicleWheel3D(obj Object) VehicleWheel3D    { return VehicleWheel3D{object: object(obj)} }
 func GetVehicleWheel3D(obj VehicleWheel3D) [1]Object { return obj.AsObject() }
-type VideoStream struct{ _VideoStream struct{}; object }
-func NewVideoStream(obj Object) VideoStream { return VideoStream{object: object(obj)} }
+
+type VideoStream struct {
+	_VideoStream struct{}
+	object
+}
+
+func NewVideoStream(obj Object) VideoStream    { return VideoStream{object: object(obj)} }
 func GetVideoStream(obj VideoStream) [1]Object { return obj.AsObject() }
-type VideoStreamPlayback struct{ _VideoStreamPlayback struct{}; object }
-func NewVideoStreamPlayback(obj Object) VideoStreamPlayback { return VideoStreamPlayback{object: object(obj)} }
+
+type VideoStreamPlayback struct {
+	_VideoStreamPlayback struct{}
+	object
+}
+
+func NewVideoStreamPlayback(obj Object) VideoStreamPlayback {
+	return VideoStreamPlayback{object: object(obj)}
+}
 func GetVideoStreamPlayback(obj VideoStreamPlayback) [1]Object { return obj.AsObject() }
-type VideoStreamPlayer struct{ _VideoStreamPlayer struct{}; object }
-func NewVideoStreamPlayer(obj Object) VideoStreamPlayer { return VideoStreamPlayer{object: object(obj)} }
+
+type VideoStreamPlayer struct {
+	_VideoStreamPlayer struct{}
+	object
+}
+
+func NewVideoStreamPlayer(obj Object) VideoStreamPlayer {
+	return VideoStreamPlayer{object: object(obj)}
+}
 func GetVideoStreamPlayer(obj VideoStreamPlayer) [1]Object { return obj.AsObject() }
-type VideoStreamTheora struct{ _VideoStreamTheora struct{}; object }
-func NewVideoStreamTheora(obj Object) VideoStreamTheora { return VideoStreamTheora{object: object(obj)} }
+
+type VideoStreamTheora struct {
+	_VideoStreamTheora struct{}
+	object
+}
+
+func NewVideoStreamTheora(obj Object) VideoStreamTheora {
+	return VideoStreamTheora{object: object(obj)}
+}
 func GetVideoStreamTheora(obj VideoStreamTheora) [1]Object { return obj.AsObject() }
-type Viewport struct{ _Viewport struct{}; object }
-func NewViewport(obj Object) Viewport { return Viewport{object: object(obj)} }
+
+type Viewport struct {
+	_Viewport struct{}
+	object
+}
+
+func NewViewport(obj Object) Viewport    { return Viewport{object: object(obj)} }
 func GetViewport(obj Viewport) [1]Object { return obj.AsObject() }
-type ViewportTexture struct{ _ViewportTexture struct{}; object }
-func NewViewportTexture(obj Object) ViewportTexture { return ViewportTexture{object: object(obj)} }
+
+type ViewportTexture struct {
+	_ViewportTexture struct{}
+	object
+}
+
+func NewViewportTexture(obj Object) ViewportTexture    { return ViewportTexture{object: object(obj)} }
 func GetViewportTexture(obj ViewportTexture) [1]Object { return obj.AsObject() }
-type VirtualJoystick struct{ _VirtualJoystick struct{}; object }
-func NewVirtualJoystick(obj Object) VirtualJoystick { return VirtualJoystick{object: object(obj)} }
+
+type VirtualJoystick struct {
+	_VirtualJoystick struct{}
+	object
+}
+
+func NewVirtualJoystick(obj Object) VirtualJoystick    { return VirtualJoystick{object: object(obj)} }
 func GetVirtualJoystick(obj VirtualJoystick) [1]Object { return obj.AsObject() }
-type VisibleOnScreenEnabler2D struct{ _VisibleOnScreenEnabler2D struct{}; object }
-func NewVisibleOnScreenEnabler2D(obj Object) VisibleOnScreenEnabler2D { return VisibleOnScreenEnabler2D{object: object(obj)} }
+
+type VisibleOnScreenEnabler2D struct {
+	_VisibleOnScreenEnabler2D struct{}
+	object
+}
+
+func NewVisibleOnScreenEnabler2D(obj Object) VisibleOnScreenEnabler2D {
+	return VisibleOnScreenEnabler2D{object: object(obj)}
+}
 func GetVisibleOnScreenEnabler2D(obj VisibleOnScreenEnabler2D) [1]Object { return obj.AsObject() }
-type VisibleOnScreenEnabler3D struct{ _VisibleOnScreenEnabler3D struct{}; object }
-func NewVisibleOnScreenEnabler3D(obj Object) VisibleOnScreenEnabler3D { return VisibleOnScreenEnabler3D{object: object(obj)} }
+
+type VisibleOnScreenEnabler3D struct {
+	_VisibleOnScreenEnabler3D struct{}
+	object
+}
+
+func NewVisibleOnScreenEnabler3D(obj Object) VisibleOnScreenEnabler3D {
+	return VisibleOnScreenEnabler3D{object: object(obj)}
+}
 func GetVisibleOnScreenEnabler3D(obj VisibleOnScreenEnabler3D) [1]Object { return obj.AsObject() }
-type VisibleOnScreenNotifier2D struct{ _VisibleOnScreenNotifier2D struct{}; object }
-func NewVisibleOnScreenNotifier2D(obj Object) VisibleOnScreenNotifier2D { return VisibleOnScreenNotifier2D{object: object(obj)} }
+
+type VisibleOnScreenNotifier2D struct {
+	_VisibleOnScreenNotifier2D struct{}
+	object
+}
+
+func NewVisibleOnScreenNotifier2D(obj Object) VisibleOnScreenNotifier2D {
+	return VisibleOnScreenNotifier2D{object: object(obj)}
+}
 func GetVisibleOnScreenNotifier2D(obj VisibleOnScreenNotifier2D) [1]Object { return obj.AsObject() }
-type VisibleOnScreenNotifier3D struct{ _VisibleOnScreenNotifier3D struct{}; object }
-func NewVisibleOnScreenNotifier3D(obj Object) VisibleOnScreenNotifier3D { return VisibleOnScreenNotifier3D{object: object(obj)} }
+
+type VisibleOnScreenNotifier3D struct {
+	_VisibleOnScreenNotifier3D struct{}
+	object
+}
+
+func NewVisibleOnScreenNotifier3D(obj Object) VisibleOnScreenNotifier3D {
+	return VisibleOnScreenNotifier3D{object: object(obj)}
+}
 func GetVisibleOnScreenNotifier3D(obj VisibleOnScreenNotifier3D) [1]Object { return obj.AsObject() }
-type VisualInstance3D struct{ _VisualInstance3D struct{}; object }
-func NewVisualInstance3D(obj Object) VisualInstance3D { return VisualInstance3D{object: object(obj)} }
+
+type VisualInstance3D struct {
+	_VisualInstance3D struct{}
+	object
+}
+
+func NewVisualInstance3D(obj Object) VisualInstance3D    { return VisualInstance3D{object: object(obj)} }
 func GetVisualInstance3D(obj VisualInstance3D) [1]Object { return obj.AsObject() }
-type VisualShader struct{ _VisualShader struct{}; object }
-func NewVisualShader(obj Object) VisualShader { return VisualShader{object: object(obj)} }
+
+type VisualShader struct {
+	_VisualShader struct{}
+	object
+}
+
+func NewVisualShader(obj Object) VisualShader    { return VisualShader{object: object(obj)} }
 func GetVisualShader(obj VisualShader) [1]Object { return obj.AsObject() }
-type VisualShaderNode struct{ _VisualShaderNode struct{}; object }
-func NewVisualShaderNode(obj Object) VisualShaderNode { return VisualShaderNode{object: object(obj)} }
+
+type VisualShaderGroup struct {
+	_VisualShaderGroup struct{}
+	object
+}
+
+func NewVisualShaderGroup(obj Object) VisualShaderGroup {
+	return VisualShaderGroup{object: object(obj)}
+}
+func GetVisualShaderGroup(obj VisualShaderGroup) [1]Object { return obj.AsObject() }
+
+type VisualShaderNode struct {
+	_VisualShaderNode struct{}
+	object
+}
+
+func NewVisualShaderNode(obj Object) VisualShaderNode    { return VisualShaderNode{object: object(obj)} }
 func GetVisualShaderNode(obj VisualShaderNode) [1]Object { return obj.AsObject() }
-type VisualShaderNodeBillboard struct{ _VisualShaderNodeBillboard struct{}; object }
-func NewVisualShaderNodeBillboard(obj Object) VisualShaderNodeBillboard { return VisualShaderNodeBillboard{object: object(obj)} }
+
+type VisualShaderNodeBillboard struct {
+	_VisualShaderNodeBillboard struct{}
+	object
+}
+
+func NewVisualShaderNodeBillboard(obj Object) VisualShaderNodeBillboard {
+	return VisualShaderNodeBillboard{object: object(obj)}
+}
 func GetVisualShaderNodeBillboard(obj VisualShaderNodeBillboard) [1]Object { return obj.AsObject() }
-type VisualShaderNodeBooleanConstant struct{ _VisualShaderNodeBooleanConstant struct{}; object }
-func NewVisualShaderNodeBooleanConstant(obj Object) VisualShaderNodeBooleanConstant { return VisualShaderNodeBooleanConstant{object: object(obj)} }
-func GetVisualShaderNodeBooleanConstant(obj VisualShaderNodeBooleanConstant) [1]Object { return obj.AsObject() }
-type VisualShaderNodeBooleanParameter struct{ _VisualShaderNodeBooleanParameter struct{}; object }
-func NewVisualShaderNodeBooleanParameter(obj Object) VisualShaderNodeBooleanParameter { return VisualShaderNodeBooleanParameter{object: object(obj)} }
-func GetVisualShaderNodeBooleanParameter(obj VisualShaderNodeBooleanParameter) [1]Object { return obj.AsObject() }
-type VisualShaderNodeClamp struct{ _VisualShaderNodeClamp struct{}; object }
-func NewVisualShaderNodeClamp(obj Object) VisualShaderNodeClamp { return VisualShaderNodeClamp{object: object(obj)} }
+
+type VisualShaderNodeBooleanConstant struct {
+	_VisualShaderNodeBooleanConstant struct{}
+	object
+}
+
+func NewVisualShaderNodeBooleanConstant(obj Object) VisualShaderNodeBooleanConstant {
+	return VisualShaderNodeBooleanConstant{object: object(obj)}
+}
+func GetVisualShaderNodeBooleanConstant(obj VisualShaderNodeBooleanConstant) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeBooleanParameter struct {
+	_VisualShaderNodeBooleanParameter struct{}
+	object
+}
+
+func NewVisualShaderNodeBooleanParameter(obj Object) VisualShaderNodeBooleanParameter {
+	return VisualShaderNodeBooleanParameter{object: object(obj)}
+}
+func GetVisualShaderNodeBooleanParameter(obj VisualShaderNodeBooleanParameter) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeClamp struct {
+	_VisualShaderNodeClamp struct{}
+	object
+}
+
+func NewVisualShaderNodeClamp(obj Object) VisualShaderNodeClamp {
+	return VisualShaderNodeClamp{object: object(obj)}
+}
 func GetVisualShaderNodeClamp(obj VisualShaderNodeClamp) [1]Object { return obj.AsObject() }
-type VisualShaderNodeColorConstant struct{ _VisualShaderNodeColorConstant struct{}; object }
-func NewVisualShaderNodeColorConstant(obj Object) VisualShaderNodeColorConstant { return VisualShaderNodeColorConstant{object: object(obj)} }
-func GetVisualShaderNodeColorConstant(obj VisualShaderNodeColorConstant) [1]Object { return obj.AsObject() }
-type VisualShaderNodeColorFunc struct{ _VisualShaderNodeColorFunc struct{}; object }
-func NewVisualShaderNodeColorFunc(obj Object) VisualShaderNodeColorFunc { return VisualShaderNodeColorFunc{object: object(obj)} }
+
+type VisualShaderNodeColorConstant struct {
+	_VisualShaderNodeColorConstant struct{}
+	object
+}
+
+func NewVisualShaderNodeColorConstant(obj Object) VisualShaderNodeColorConstant {
+	return VisualShaderNodeColorConstant{object: object(obj)}
+}
+func GetVisualShaderNodeColorConstant(obj VisualShaderNodeColorConstant) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeColorFunc struct {
+	_VisualShaderNodeColorFunc struct{}
+	object
+}
+
+func NewVisualShaderNodeColorFunc(obj Object) VisualShaderNodeColorFunc {
+	return VisualShaderNodeColorFunc{object: object(obj)}
+}
 func GetVisualShaderNodeColorFunc(obj VisualShaderNodeColorFunc) [1]Object { return obj.AsObject() }
-type VisualShaderNodeColorOp struct{ _VisualShaderNodeColorOp struct{}; object }
-func NewVisualShaderNodeColorOp(obj Object) VisualShaderNodeColorOp { return VisualShaderNodeColorOp{object: object(obj)} }
+
+type VisualShaderNodeColorOp struct {
+	_VisualShaderNodeColorOp struct{}
+	object
+}
+
+func NewVisualShaderNodeColorOp(obj Object) VisualShaderNodeColorOp {
+	return VisualShaderNodeColorOp{object: object(obj)}
+}
 func GetVisualShaderNodeColorOp(obj VisualShaderNodeColorOp) [1]Object { return obj.AsObject() }
-type VisualShaderNodeColorParameter struct{ _VisualShaderNodeColorParameter struct{}; object }
-func NewVisualShaderNodeColorParameter(obj Object) VisualShaderNodeColorParameter { return VisualShaderNodeColorParameter{object: object(obj)} }
-func GetVisualShaderNodeColorParameter(obj VisualShaderNodeColorParameter) [1]Object { return obj.AsObject() }
-type VisualShaderNodeComment struct{ _VisualShaderNodeComment struct{}; object }
-func NewVisualShaderNodeComment(obj Object) VisualShaderNodeComment { return VisualShaderNodeComment{object: object(obj)} }
+
+type VisualShaderNodeColorParameter struct {
+	_VisualShaderNodeColorParameter struct{}
+	object
+}
+
+func NewVisualShaderNodeColorParameter(obj Object) VisualShaderNodeColorParameter {
+	return VisualShaderNodeColorParameter{object: object(obj)}
+}
+func GetVisualShaderNodeColorParameter(obj VisualShaderNodeColorParameter) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeComment struct {
+	_VisualShaderNodeComment struct{}
+	object
+}
+
+func NewVisualShaderNodeComment(obj Object) VisualShaderNodeComment {
+	return VisualShaderNodeComment{object: object(obj)}
+}
 func GetVisualShaderNodeComment(obj VisualShaderNodeComment) [1]Object { return obj.AsObject() }
-type VisualShaderNodeCompare struct{ _VisualShaderNodeCompare struct{}; object }
-func NewVisualShaderNodeCompare(obj Object) VisualShaderNodeCompare { return VisualShaderNodeCompare{object: object(obj)} }
+
+type VisualShaderNodeCompare struct {
+	_VisualShaderNodeCompare struct{}
+	object
+}
+
+func NewVisualShaderNodeCompare(obj Object) VisualShaderNodeCompare {
+	return VisualShaderNodeCompare{object: object(obj)}
+}
 func GetVisualShaderNodeCompare(obj VisualShaderNodeCompare) [1]Object { return obj.AsObject() }
-type VisualShaderNodeConstant struct{ _VisualShaderNodeConstant struct{}; object }
-func NewVisualShaderNodeConstant(obj Object) VisualShaderNodeConstant { return VisualShaderNodeConstant{object: object(obj)} }
+
+type VisualShaderNodeConstant struct {
+	_VisualShaderNodeConstant struct{}
+	object
+}
+
+func NewVisualShaderNodeConstant(obj Object) VisualShaderNodeConstant {
+	return VisualShaderNodeConstant{object: object(obj)}
+}
 func GetVisualShaderNodeConstant(obj VisualShaderNodeConstant) [1]Object { return obj.AsObject() }
-type VisualShaderNodeCubemap struct{ _VisualShaderNodeCubemap struct{}; object }
-func NewVisualShaderNodeCubemap(obj Object) VisualShaderNodeCubemap { return VisualShaderNodeCubemap{object: object(obj)} }
+
+type VisualShaderNodeCubemap struct {
+	_VisualShaderNodeCubemap struct{}
+	object
+}
+
+func NewVisualShaderNodeCubemap(obj Object) VisualShaderNodeCubemap {
+	return VisualShaderNodeCubemap{object: object(obj)}
+}
 func GetVisualShaderNodeCubemap(obj VisualShaderNodeCubemap) [1]Object { return obj.AsObject() }
-type VisualShaderNodeCubemapParameter struct{ _VisualShaderNodeCubemapParameter struct{}; object }
-func NewVisualShaderNodeCubemapParameter(obj Object) VisualShaderNodeCubemapParameter { return VisualShaderNodeCubemapParameter{object: object(obj)} }
-func GetVisualShaderNodeCubemapParameter(obj VisualShaderNodeCubemapParameter) [1]Object { return obj.AsObject() }
-type VisualShaderNodeCurveTexture struct{ _VisualShaderNodeCurveTexture struct{}; object }
-func NewVisualShaderNodeCurveTexture(obj Object) VisualShaderNodeCurveTexture { return VisualShaderNodeCurveTexture{object: object(obj)} }
-func GetVisualShaderNodeCurveTexture(obj VisualShaderNodeCurveTexture) [1]Object { return obj.AsObject() }
-type VisualShaderNodeCurveXYZTexture struct{ _VisualShaderNodeCurveXYZTexture struct{}; object }
-func NewVisualShaderNodeCurveXYZTexture(obj Object) VisualShaderNodeCurveXYZTexture { return VisualShaderNodeCurveXYZTexture{object: object(obj)} }
-func GetVisualShaderNodeCurveXYZTexture(obj VisualShaderNodeCurveXYZTexture) [1]Object { return obj.AsObject() }
-type VisualShaderNodeCustom struct{ _VisualShaderNodeCustom struct{}; object }
-func NewVisualShaderNodeCustom(obj Object) VisualShaderNodeCustom { return VisualShaderNodeCustom{object: object(obj)} }
+
+type VisualShaderNodeCubemapParameter struct {
+	_VisualShaderNodeCubemapParameter struct{}
+	object
+}
+
+func NewVisualShaderNodeCubemapParameter(obj Object) VisualShaderNodeCubemapParameter {
+	return VisualShaderNodeCubemapParameter{object: object(obj)}
+}
+func GetVisualShaderNodeCubemapParameter(obj VisualShaderNodeCubemapParameter) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeCurveTexture struct {
+	_VisualShaderNodeCurveTexture struct{}
+	object
+}
+
+func NewVisualShaderNodeCurveTexture(obj Object) VisualShaderNodeCurveTexture {
+	return VisualShaderNodeCurveTexture{object: object(obj)}
+}
+func GetVisualShaderNodeCurveTexture(obj VisualShaderNodeCurveTexture) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeCurveXYZTexture struct {
+	_VisualShaderNodeCurveXYZTexture struct{}
+	object
+}
+
+func NewVisualShaderNodeCurveXYZTexture(obj Object) VisualShaderNodeCurveXYZTexture {
+	return VisualShaderNodeCurveXYZTexture{object: object(obj)}
+}
+func GetVisualShaderNodeCurveXYZTexture(obj VisualShaderNodeCurveXYZTexture) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeCustom struct {
+	_VisualShaderNodeCustom struct{}
+	object
+}
+
+func NewVisualShaderNodeCustom(obj Object) VisualShaderNodeCustom {
+	return VisualShaderNodeCustom{object: object(obj)}
+}
 func GetVisualShaderNodeCustom(obj VisualShaderNodeCustom) [1]Object { return obj.AsObject() }
-type VisualShaderNodeDerivativeFunc struct{ _VisualShaderNodeDerivativeFunc struct{}; object }
-func NewVisualShaderNodeDerivativeFunc(obj Object) VisualShaderNodeDerivativeFunc { return VisualShaderNodeDerivativeFunc{object: object(obj)} }
-func GetVisualShaderNodeDerivativeFunc(obj VisualShaderNodeDerivativeFunc) [1]Object { return obj.AsObject() }
-type VisualShaderNodeDeterminant struct{ _VisualShaderNodeDeterminant struct{}; object }
-func NewVisualShaderNodeDeterminant(obj Object) VisualShaderNodeDeterminant { return VisualShaderNodeDeterminant{object: object(obj)} }
+
+type VisualShaderNodeDerivativeFunc struct {
+	_VisualShaderNodeDerivativeFunc struct{}
+	object
+}
+
+func NewVisualShaderNodeDerivativeFunc(obj Object) VisualShaderNodeDerivativeFunc {
+	return VisualShaderNodeDerivativeFunc{object: object(obj)}
+}
+func GetVisualShaderNodeDerivativeFunc(obj VisualShaderNodeDerivativeFunc) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeDeterminant struct {
+	_VisualShaderNodeDeterminant struct{}
+	object
+}
+
+func NewVisualShaderNodeDeterminant(obj Object) VisualShaderNodeDeterminant {
+	return VisualShaderNodeDeterminant{object: object(obj)}
+}
 func GetVisualShaderNodeDeterminant(obj VisualShaderNodeDeterminant) [1]Object { return obj.AsObject() }
-type VisualShaderNodeDistanceFade struct{ _VisualShaderNodeDistanceFade struct{}; object }
-func NewVisualShaderNodeDistanceFade(obj Object) VisualShaderNodeDistanceFade { return VisualShaderNodeDistanceFade{object: object(obj)} }
-func GetVisualShaderNodeDistanceFade(obj VisualShaderNodeDistanceFade) [1]Object { return obj.AsObject() }
-type VisualShaderNodeDotProduct struct{ _VisualShaderNodeDotProduct struct{}; object }
-func NewVisualShaderNodeDotProduct(obj Object) VisualShaderNodeDotProduct { return VisualShaderNodeDotProduct{object: object(obj)} }
+
+type VisualShaderNodeDistanceFade struct {
+	_VisualShaderNodeDistanceFade struct{}
+	object
+}
+
+func NewVisualShaderNodeDistanceFade(obj Object) VisualShaderNodeDistanceFade {
+	return VisualShaderNodeDistanceFade{object: object(obj)}
+}
+func GetVisualShaderNodeDistanceFade(obj VisualShaderNodeDistanceFade) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeDotProduct struct {
+	_VisualShaderNodeDotProduct struct{}
+	object
+}
+
+func NewVisualShaderNodeDotProduct(obj Object) VisualShaderNodeDotProduct {
+	return VisualShaderNodeDotProduct{object: object(obj)}
+}
 func GetVisualShaderNodeDotProduct(obj VisualShaderNodeDotProduct) [1]Object { return obj.AsObject() }
-type VisualShaderNodeExpression struct{ _VisualShaderNodeExpression struct{}; object }
-func NewVisualShaderNodeExpression(obj Object) VisualShaderNodeExpression { return VisualShaderNodeExpression{object: object(obj)} }
+
+type VisualShaderNodeExpression struct {
+	_VisualShaderNodeExpression struct{}
+	object
+}
+
+func NewVisualShaderNodeExpression(obj Object) VisualShaderNodeExpression {
+	return VisualShaderNodeExpression{object: object(obj)}
+}
 func GetVisualShaderNodeExpression(obj VisualShaderNodeExpression) [1]Object { return obj.AsObject() }
-type VisualShaderNodeFaceForward struct{ _VisualShaderNodeFaceForward struct{}; object }
-func NewVisualShaderNodeFaceForward(obj Object) VisualShaderNodeFaceForward { return VisualShaderNodeFaceForward{object: object(obj)} }
+
+type VisualShaderNodeFaceForward struct {
+	_VisualShaderNodeFaceForward struct{}
+	object
+}
+
+func NewVisualShaderNodeFaceForward(obj Object) VisualShaderNodeFaceForward {
+	return VisualShaderNodeFaceForward{object: object(obj)}
+}
 func GetVisualShaderNodeFaceForward(obj VisualShaderNodeFaceForward) [1]Object { return obj.AsObject() }
-type VisualShaderNodeFloatConstant struct{ _VisualShaderNodeFloatConstant struct{}; object }
-func NewVisualShaderNodeFloatConstant(obj Object) VisualShaderNodeFloatConstant { return VisualShaderNodeFloatConstant{object: object(obj)} }
-func GetVisualShaderNodeFloatConstant(obj VisualShaderNodeFloatConstant) [1]Object { return obj.AsObject() }
-type VisualShaderNodeFloatFunc struct{ _VisualShaderNodeFloatFunc struct{}; object }
-func NewVisualShaderNodeFloatFunc(obj Object) VisualShaderNodeFloatFunc { return VisualShaderNodeFloatFunc{object: object(obj)} }
+
+type VisualShaderNodeFloatConstant struct {
+	_VisualShaderNodeFloatConstant struct{}
+	object
+}
+
+func NewVisualShaderNodeFloatConstant(obj Object) VisualShaderNodeFloatConstant {
+	return VisualShaderNodeFloatConstant{object: object(obj)}
+}
+func GetVisualShaderNodeFloatConstant(obj VisualShaderNodeFloatConstant) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeFloatFunc struct {
+	_VisualShaderNodeFloatFunc struct{}
+	object
+}
+
+func NewVisualShaderNodeFloatFunc(obj Object) VisualShaderNodeFloatFunc {
+	return VisualShaderNodeFloatFunc{object: object(obj)}
+}
 func GetVisualShaderNodeFloatFunc(obj VisualShaderNodeFloatFunc) [1]Object { return obj.AsObject() }
-type VisualShaderNodeFloatOp struct{ _VisualShaderNodeFloatOp struct{}; object }
-func NewVisualShaderNodeFloatOp(obj Object) VisualShaderNodeFloatOp { return VisualShaderNodeFloatOp{object: object(obj)} }
+
+type VisualShaderNodeFloatOp struct {
+	_VisualShaderNodeFloatOp struct{}
+	object
+}
+
+func NewVisualShaderNodeFloatOp(obj Object) VisualShaderNodeFloatOp {
+	return VisualShaderNodeFloatOp{object: object(obj)}
+}
 func GetVisualShaderNodeFloatOp(obj VisualShaderNodeFloatOp) [1]Object { return obj.AsObject() }
-type VisualShaderNodeFloatParameter struct{ _VisualShaderNodeFloatParameter struct{}; object }
-func NewVisualShaderNodeFloatParameter(obj Object) VisualShaderNodeFloatParameter { return VisualShaderNodeFloatParameter{object: object(obj)} }
-func GetVisualShaderNodeFloatParameter(obj VisualShaderNodeFloatParameter) [1]Object { return obj.AsObject() }
-type VisualShaderNodeFrame struct{ _VisualShaderNodeFrame struct{}; object }
-func NewVisualShaderNodeFrame(obj Object) VisualShaderNodeFrame { return VisualShaderNodeFrame{object: object(obj)} }
+
+type VisualShaderNodeFloatParameter struct {
+	_VisualShaderNodeFloatParameter struct{}
+	object
+}
+
+func NewVisualShaderNodeFloatParameter(obj Object) VisualShaderNodeFloatParameter {
+	return VisualShaderNodeFloatParameter{object: object(obj)}
+}
+func GetVisualShaderNodeFloatParameter(obj VisualShaderNodeFloatParameter) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeFrame struct {
+	_VisualShaderNodeFrame struct{}
+	object
+}
+
+func NewVisualShaderNodeFrame(obj Object) VisualShaderNodeFrame {
+	return VisualShaderNodeFrame{object: object(obj)}
+}
 func GetVisualShaderNodeFrame(obj VisualShaderNodeFrame) [1]Object { return obj.AsObject() }
-type VisualShaderNodeFresnel struct{ _VisualShaderNodeFresnel struct{}; object }
-func NewVisualShaderNodeFresnel(obj Object) VisualShaderNodeFresnel { return VisualShaderNodeFresnel{object: object(obj)} }
+
+type VisualShaderNodeFresnel struct {
+	_VisualShaderNodeFresnel struct{}
+	object
+}
+
+func NewVisualShaderNodeFresnel(obj Object) VisualShaderNodeFresnel {
+	return VisualShaderNodeFresnel{object: object(obj)}
+}
 func GetVisualShaderNodeFresnel(obj VisualShaderNodeFresnel) [1]Object { return obj.AsObject() }
-type VisualShaderNodeGlobalExpression struct{ _VisualShaderNodeGlobalExpression struct{}; object }
-func NewVisualShaderNodeGlobalExpression(obj Object) VisualShaderNodeGlobalExpression { return VisualShaderNodeGlobalExpression{object: object(obj)} }
-func GetVisualShaderNodeGlobalExpression(obj VisualShaderNodeGlobalExpression) [1]Object { return obj.AsObject() }
-type VisualShaderNodeGroupBase struct{ _VisualShaderNodeGroupBase struct{}; object }
-func NewVisualShaderNodeGroupBase(obj Object) VisualShaderNodeGroupBase { return VisualShaderNodeGroupBase{object: object(obj)} }
+
+type VisualShaderNodeGlobalExpression struct {
+	_VisualShaderNodeGlobalExpression struct{}
+	object
+}
+
+func NewVisualShaderNodeGlobalExpression(obj Object) VisualShaderNodeGlobalExpression {
+	return VisualShaderNodeGlobalExpression{object: object(obj)}
+}
+func GetVisualShaderNodeGlobalExpression(obj VisualShaderNodeGlobalExpression) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeGroup struct {
+	_VisualShaderNodeGroup struct{}
+	object
+}
+
+func NewVisualShaderNodeGroup(obj Object) VisualShaderNodeGroup {
+	return VisualShaderNodeGroup{object: object(obj)}
+}
+func GetVisualShaderNodeGroup(obj VisualShaderNodeGroup) [1]Object { return obj.AsObject() }
+
+type VisualShaderNodeGroupBase struct {
+	_VisualShaderNodeGroupBase struct{}
+	object
+}
+
+func NewVisualShaderNodeGroupBase(obj Object) VisualShaderNodeGroupBase {
+	return VisualShaderNodeGroupBase{object: object(obj)}
+}
 func GetVisualShaderNodeGroupBase(obj VisualShaderNodeGroupBase) [1]Object { return obj.AsObject() }
-type VisualShaderNodeIf struct{ _VisualShaderNodeIf struct{}; object }
-func NewVisualShaderNodeIf(obj Object) VisualShaderNodeIf { return VisualShaderNodeIf{object: object(obj)} }
+
+type VisualShaderNodeGroupInput struct {
+	_VisualShaderNodeGroupInput struct{}
+	object
+}
+
+func NewVisualShaderNodeGroupInput(obj Object) VisualShaderNodeGroupInput {
+	return VisualShaderNodeGroupInput{object: object(obj)}
+}
+func GetVisualShaderNodeGroupInput(obj VisualShaderNodeGroupInput) [1]Object { return obj.AsObject() }
+
+type VisualShaderNodeGroupOutput struct {
+	_VisualShaderNodeGroupOutput struct{}
+	object
+}
+
+func NewVisualShaderNodeGroupOutput(obj Object) VisualShaderNodeGroupOutput {
+	return VisualShaderNodeGroupOutput{object: object(obj)}
+}
+func GetVisualShaderNodeGroupOutput(obj VisualShaderNodeGroupOutput) [1]Object { return obj.AsObject() }
+
+type VisualShaderNodeIf struct {
+	_VisualShaderNodeIf struct{}
+	object
+}
+
+func NewVisualShaderNodeIf(obj Object) VisualShaderNodeIf {
+	return VisualShaderNodeIf{object: object(obj)}
+}
 func GetVisualShaderNodeIf(obj VisualShaderNodeIf) [1]Object { return obj.AsObject() }
-type VisualShaderNodeInput struct{ _VisualShaderNodeInput struct{}; object }
-func NewVisualShaderNodeInput(obj Object) VisualShaderNodeInput { return VisualShaderNodeInput{object: object(obj)} }
+
+type VisualShaderNodeInput struct {
+	_VisualShaderNodeInput struct{}
+	object
+}
+
+func NewVisualShaderNodeInput(obj Object) VisualShaderNodeInput {
+	return VisualShaderNodeInput{object: object(obj)}
+}
 func GetVisualShaderNodeInput(obj VisualShaderNodeInput) [1]Object { return obj.AsObject() }
-type VisualShaderNodeIntConstant struct{ _VisualShaderNodeIntConstant struct{}; object }
-func NewVisualShaderNodeIntConstant(obj Object) VisualShaderNodeIntConstant { return VisualShaderNodeIntConstant{object: object(obj)} }
+
+type VisualShaderNodeIntConstant struct {
+	_VisualShaderNodeIntConstant struct{}
+	object
+}
+
+func NewVisualShaderNodeIntConstant(obj Object) VisualShaderNodeIntConstant {
+	return VisualShaderNodeIntConstant{object: object(obj)}
+}
 func GetVisualShaderNodeIntConstant(obj VisualShaderNodeIntConstant) [1]Object { return obj.AsObject() }
-type VisualShaderNodeIntFunc struct{ _VisualShaderNodeIntFunc struct{}; object }
-func NewVisualShaderNodeIntFunc(obj Object) VisualShaderNodeIntFunc { return VisualShaderNodeIntFunc{object: object(obj)} }
+
+type VisualShaderNodeIntFunc struct {
+	_VisualShaderNodeIntFunc struct{}
+	object
+}
+
+func NewVisualShaderNodeIntFunc(obj Object) VisualShaderNodeIntFunc {
+	return VisualShaderNodeIntFunc{object: object(obj)}
+}
 func GetVisualShaderNodeIntFunc(obj VisualShaderNodeIntFunc) [1]Object { return obj.AsObject() }
-type VisualShaderNodeIntOp struct{ _VisualShaderNodeIntOp struct{}; object }
-func NewVisualShaderNodeIntOp(obj Object) VisualShaderNodeIntOp { return VisualShaderNodeIntOp{object: object(obj)} }
+
+type VisualShaderNodeIntOp struct {
+	_VisualShaderNodeIntOp struct{}
+	object
+}
+
+func NewVisualShaderNodeIntOp(obj Object) VisualShaderNodeIntOp {
+	return VisualShaderNodeIntOp{object: object(obj)}
+}
 func GetVisualShaderNodeIntOp(obj VisualShaderNodeIntOp) [1]Object { return obj.AsObject() }
-type VisualShaderNodeIntParameter struct{ _VisualShaderNodeIntParameter struct{}; object }
-func NewVisualShaderNodeIntParameter(obj Object) VisualShaderNodeIntParameter { return VisualShaderNodeIntParameter{object: object(obj)} }
-func GetVisualShaderNodeIntParameter(obj VisualShaderNodeIntParameter) [1]Object { return obj.AsObject() }
-type VisualShaderNodeIs struct{ _VisualShaderNodeIs struct{}; object }
-func NewVisualShaderNodeIs(obj Object) VisualShaderNodeIs { return VisualShaderNodeIs{object: object(obj)} }
+
+type VisualShaderNodeIntParameter struct {
+	_VisualShaderNodeIntParameter struct{}
+	object
+}
+
+func NewVisualShaderNodeIntParameter(obj Object) VisualShaderNodeIntParameter {
+	return VisualShaderNodeIntParameter{object: object(obj)}
+}
+func GetVisualShaderNodeIntParameter(obj VisualShaderNodeIntParameter) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeIs struct {
+	_VisualShaderNodeIs struct{}
+	object
+}
+
+func NewVisualShaderNodeIs(obj Object) VisualShaderNodeIs {
+	return VisualShaderNodeIs{object: object(obj)}
+}
 func GetVisualShaderNodeIs(obj VisualShaderNodeIs) [1]Object { return obj.AsObject() }
-type VisualShaderNodeLinearSceneDepth struct{ _VisualShaderNodeLinearSceneDepth struct{}; object }
-func NewVisualShaderNodeLinearSceneDepth(obj Object) VisualShaderNodeLinearSceneDepth { return VisualShaderNodeLinearSceneDepth{object: object(obj)} }
-func GetVisualShaderNodeLinearSceneDepth(obj VisualShaderNodeLinearSceneDepth) [1]Object { return obj.AsObject() }
-type VisualShaderNodeMix struct{ _VisualShaderNodeMix struct{}; object }
-func NewVisualShaderNodeMix(obj Object) VisualShaderNodeMix { return VisualShaderNodeMix{object: object(obj)} }
+
+type VisualShaderNodeLinearSceneDepth struct {
+	_VisualShaderNodeLinearSceneDepth struct{}
+	object
+}
+
+func NewVisualShaderNodeLinearSceneDepth(obj Object) VisualShaderNodeLinearSceneDepth {
+	return VisualShaderNodeLinearSceneDepth{object: object(obj)}
+}
+func GetVisualShaderNodeLinearSceneDepth(obj VisualShaderNodeLinearSceneDepth) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeMix struct {
+	_VisualShaderNodeMix struct{}
+	object
+}
+
+func NewVisualShaderNodeMix(obj Object) VisualShaderNodeMix {
+	return VisualShaderNodeMix{object: object(obj)}
+}
 func GetVisualShaderNodeMix(obj VisualShaderNodeMix) [1]Object { return obj.AsObject() }
-type VisualShaderNodeMultiplyAdd struct{ _VisualShaderNodeMultiplyAdd struct{}; object }
-func NewVisualShaderNodeMultiplyAdd(obj Object) VisualShaderNodeMultiplyAdd { return VisualShaderNodeMultiplyAdd{object: object(obj)} }
+
+type VisualShaderNodeMultiplyAdd struct {
+	_VisualShaderNodeMultiplyAdd struct{}
+	object
+}
+
+func NewVisualShaderNodeMultiplyAdd(obj Object) VisualShaderNodeMultiplyAdd {
+	return VisualShaderNodeMultiplyAdd{object: object(obj)}
+}
 func GetVisualShaderNodeMultiplyAdd(obj VisualShaderNodeMultiplyAdd) [1]Object { return obj.AsObject() }
-type VisualShaderNodeOuterProduct struct{ _VisualShaderNodeOuterProduct struct{}; object }
-func NewVisualShaderNodeOuterProduct(obj Object) VisualShaderNodeOuterProduct { return VisualShaderNodeOuterProduct{object: object(obj)} }
-func GetVisualShaderNodeOuterProduct(obj VisualShaderNodeOuterProduct) [1]Object { return obj.AsObject() }
-type VisualShaderNodeOutput struct{ _VisualShaderNodeOutput struct{}; object }
-func NewVisualShaderNodeOutput(obj Object) VisualShaderNodeOutput { return VisualShaderNodeOutput{object: object(obj)} }
+
+type VisualShaderNodeOuterProduct struct {
+	_VisualShaderNodeOuterProduct struct{}
+	object
+}
+
+func NewVisualShaderNodeOuterProduct(obj Object) VisualShaderNodeOuterProduct {
+	return VisualShaderNodeOuterProduct{object: object(obj)}
+}
+func GetVisualShaderNodeOuterProduct(obj VisualShaderNodeOuterProduct) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeOutput struct {
+	_VisualShaderNodeOutput struct{}
+	object
+}
+
+func NewVisualShaderNodeOutput(obj Object) VisualShaderNodeOutput {
+	return VisualShaderNodeOutput{object: object(obj)}
+}
 func GetVisualShaderNodeOutput(obj VisualShaderNodeOutput) [1]Object { return obj.AsObject() }
-type VisualShaderNodeParameter struct{ _VisualShaderNodeParameter struct{}; object }
-func NewVisualShaderNodeParameter(obj Object) VisualShaderNodeParameter { return VisualShaderNodeParameter{object: object(obj)} }
+
+type VisualShaderNodeParameter struct {
+	_VisualShaderNodeParameter struct{}
+	object
+}
+
+func NewVisualShaderNodeParameter(obj Object) VisualShaderNodeParameter {
+	return VisualShaderNodeParameter{object: object(obj)}
+}
 func GetVisualShaderNodeParameter(obj VisualShaderNodeParameter) [1]Object { return obj.AsObject() }
-type VisualShaderNodeParameterRef struct{ _VisualShaderNodeParameterRef struct{}; object }
-func NewVisualShaderNodeParameterRef(obj Object) VisualShaderNodeParameterRef { return VisualShaderNodeParameterRef{object: object(obj)} }
-func GetVisualShaderNodeParameterRef(obj VisualShaderNodeParameterRef) [1]Object { return obj.AsObject() }
-type VisualShaderNodeParticleAccelerator struct{ _VisualShaderNodeParticleAccelerator struct{}; object }
-func NewVisualShaderNodeParticleAccelerator(obj Object) VisualShaderNodeParticleAccelerator { return VisualShaderNodeParticleAccelerator{object: object(obj)} }
-func GetVisualShaderNodeParticleAccelerator(obj VisualShaderNodeParticleAccelerator) [1]Object { return obj.AsObject() }
-type VisualShaderNodeParticleBoxEmitter struct{ _VisualShaderNodeParticleBoxEmitter struct{}; object }
-func NewVisualShaderNodeParticleBoxEmitter(obj Object) VisualShaderNodeParticleBoxEmitter { return VisualShaderNodeParticleBoxEmitter{object: object(obj)} }
-func GetVisualShaderNodeParticleBoxEmitter(obj VisualShaderNodeParticleBoxEmitter) [1]Object { return obj.AsObject() }
-type VisualShaderNodeParticleConeVelocity struct{ _VisualShaderNodeParticleConeVelocity struct{}; object }
-func NewVisualShaderNodeParticleConeVelocity(obj Object) VisualShaderNodeParticleConeVelocity { return VisualShaderNodeParticleConeVelocity{object: object(obj)} }
-func GetVisualShaderNodeParticleConeVelocity(obj VisualShaderNodeParticleConeVelocity) [1]Object { return obj.AsObject() }
-type VisualShaderNodeParticleEmit struct{ _VisualShaderNodeParticleEmit struct{}; object }
-func NewVisualShaderNodeParticleEmit(obj Object) VisualShaderNodeParticleEmit { return VisualShaderNodeParticleEmit{object: object(obj)} }
-func GetVisualShaderNodeParticleEmit(obj VisualShaderNodeParticleEmit) [1]Object { return obj.AsObject() }
-type VisualShaderNodeParticleEmitter struct{ _VisualShaderNodeParticleEmitter struct{}; object }
-func NewVisualShaderNodeParticleEmitter(obj Object) VisualShaderNodeParticleEmitter { return VisualShaderNodeParticleEmitter{object: object(obj)} }
-func GetVisualShaderNodeParticleEmitter(obj VisualShaderNodeParticleEmitter) [1]Object { return obj.AsObject() }
-type VisualShaderNodeParticleMeshEmitter struct{ _VisualShaderNodeParticleMeshEmitter struct{}; object }
-func NewVisualShaderNodeParticleMeshEmitter(obj Object) VisualShaderNodeParticleMeshEmitter { return VisualShaderNodeParticleMeshEmitter{object: object(obj)} }
-func GetVisualShaderNodeParticleMeshEmitter(obj VisualShaderNodeParticleMeshEmitter) [1]Object { return obj.AsObject() }
-type VisualShaderNodeParticleMultiplyByAxisAngle struct{ _VisualShaderNodeParticleMultiplyByAxisAngle struct{}; object }
-func NewVisualShaderNodeParticleMultiplyByAxisAngle(obj Object) VisualShaderNodeParticleMultiplyByAxisAngle { return VisualShaderNodeParticleMultiplyByAxisAngle{object: object(obj)} }
-func GetVisualShaderNodeParticleMultiplyByAxisAngle(obj VisualShaderNodeParticleMultiplyByAxisAngle) [1]Object { return obj.AsObject() }
-type VisualShaderNodeParticleOutput struct{ _VisualShaderNodeParticleOutput struct{}; object }
-func NewVisualShaderNodeParticleOutput(obj Object) VisualShaderNodeParticleOutput { return VisualShaderNodeParticleOutput{object: object(obj)} }
-func GetVisualShaderNodeParticleOutput(obj VisualShaderNodeParticleOutput) [1]Object { return obj.AsObject() }
-type VisualShaderNodeParticleRandomness struct{ _VisualShaderNodeParticleRandomness struct{}; object }
-func NewVisualShaderNodeParticleRandomness(obj Object) VisualShaderNodeParticleRandomness { return VisualShaderNodeParticleRandomness{object: object(obj)} }
-func GetVisualShaderNodeParticleRandomness(obj VisualShaderNodeParticleRandomness) [1]Object { return obj.AsObject() }
-type VisualShaderNodeParticleRingEmitter struct{ _VisualShaderNodeParticleRingEmitter struct{}; object }
-func NewVisualShaderNodeParticleRingEmitter(obj Object) VisualShaderNodeParticleRingEmitter { return VisualShaderNodeParticleRingEmitter{object: object(obj)} }
-func GetVisualShaderNodeParticleRingEmitter(obj VisualShaderNodeParticleRingEmitter) [1]Object { return obj.AsObject() }
-type VisualShaderNodeParticleSphereEmitter struct{ _VisualShaderNodeParticleSphereEmitter struct{}; object }
-func NewVisualShaderNodeParticleSphereEmitter(obj Object) VisualShaderNodeParticleSphereEmitter { return VisualShaderNodeParticleSphereEmitter{object: object(obj)} }
-func GetVisualShaderNodeParticleSphereEmitter(obj VisualShaderNodeParticleSphereEmitter) [1]Object { return obj.AsObject() }
-type VisualShaderNodeProximityFade struct{ _VisualShaderNodeProximityFade struct{}; object }
-func NewVisualShaderNodeProximityFade(obj Object) VisualShaderNodeProximityFade { return VisualShaderNodeProximityFade{object: object(obj)} }
-func GetVisualShaderNodeProximityFade(obj VisualShaderNodeProximityFade) [1]Object { return obj.AsObject() }
-type VisualShaderNodeRandomRange struct{ _VisualShaderNodeRandomRange struct{}; object }
-func NewVisualShaderNodeRandomRange(obj Object) VisualShaderNodeRandomRange { return VisualShaderNodeRandomRange{object: object(obj)} }
+
+type VisualShaderNodeParameterRef struct {
+	_VisualShaderNodeParameterRef struct{}
+	object
+}
+
+func NewVisualShaderNodeParameterRef(obj Object) VisualShaderNodeParameterRef {
+	return VisualShaderNodeParameterRef{object: object(obj)}
+}
+func GetVisualShaderNodeParameterRef(obj VisualShaderNodeParameterRef) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeParticleAccelerator struct {
+	_VisualShaderNodeParticleAccelerator struct{}
+	object
+}
+
+func NewVisualShaderNodeParticleAccelerator(obj Object) VisualShaderNodeParticleAccelerator {
+	return VisualShaderNodeParticleAccelerator{object: object(obj)}
+}
+func GetVisualShaderNodeParticleAccelerator(obj VisualShaderNodeParticleAccelerator) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeParticleBoxEmitter struct {
+	_VisualShaderNodeParticleBoxEmitter struct{}
+	object
+}
+
+func NewVisualShaderNodeParticleBoxEmitter(obj Object) VisualShaderNodeParticleBoxEmitter {
+	return VisualShaderNodeParticleBoxEmitter{object: object(obj)}
+}
+func GetVisualShaderNodeParticleBoxEmitter(obj VisualShaderNodeParticleBoxEmitter) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeParticleConeVelocity struct {
+	_VisualShaderNodeParticleConeVelocity struct{}
+	object
+}
+
+func NewVisualShaderNodeParticleConeVelocity(obj Object) VisualShaderNodeParticleConeVelocity {
+	return VisualShaderNodeParticleConeVelocity{object: object(obj)}
+}
+func GetVisualShaderNodeParticleConeVelocity(obj VisualShaderNodeParticleConeVelocity) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeParticleEmit struct {
+	_VisualShaderNodeParticleEmit struct{}
+	object
+}
+
+func NewVisualShaderNodeParticleEmit(obj Object) VisualShaderNodeParticleEmit {
+	return VisualShaderNodeParticleEmit{object: object(obj)}
+}
+func GetVisualShaderNodeParticleEmit(obj VisualShaderNodeParticleEmit) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeParticleEmitter struct {
+	_VisualShaderNodeParticleEmitter struct{}
+	object
+}
+
+func NewVisualShaderNodeParticleEmitter(obj Object) VisualShaderNodeParticleEmitter {
+	return VisualShaderNodeParticleEmitter{object: object(obj)}
+}
+func GetVisualShaderNodeParticleEmitter(obj VisualShaderNodeParticleEmitter) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeParticleMeshEmitter struct {
+	_VisualShaderNodeParticleMeshEmitter struct{}
+	object
+}
+
+func NewVisualShaderNodeParticleMeshEmitter(obj Object) VisualShaderNodeParticleMeshEmitter {
+	return VisualShaderNodeParticleMeshEmitter{object: object(obj)}
+}
+func GetVisualShaderNodeParticleMeshEmitter(obj VisualShaderNodeParticleMeshEmitter) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeParticleMultiplyByAxisAngle struct {
+	_VisualShaderNodeParticleMultiplyByAxisAngle struct{}
+	object
+}
+
+func NewVisualShaderNodeParticleMultiplyByAxisAngle(obj Object) VisualShaderNodeParticleMultiplyByAxisAngle {
+	return VisualShaderNodeParticleMultiplyByAxisAngle{object: object(obj)}
+}
+func GetVisualShaderNodeParticleMultiplyByAxisAngle(obj VisualShaderNodeParticleMultiplyByAxisAngle) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeParticleOutput struct {
+	_VisualShaderNodeParticleOutput struct{}
+	object
+}
+
+func NewVisualShaderNodeParticleOutput(obj Object) VisualShaderNodeParticleOutput {
+	return VisualShaderNodeParticleOutput{object: object(obj)}
+}
+func GetVisualShaderNodeParticleOutput(obj VisualShaderNodeParticleOutput) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeParticleRandomness struct {
+	_VisualShaderNodeParticleRandomness struct{}
+	object
+}
+
+func NewVisualShaderNodeParticleRandomness(obj Object) VisualShaderNodeParticleRandomness {
+	return VisualShaderNodeParticleRandomness{object: object(obj)}
+}
+func GetVisualShaderNodeParticleRandomness(obj VisualShaderNodeParticleRandomness) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeParticleRingEmitter struct {
+	_VisualShaderNodeParticleRingEmitter struct{}
+	object
+}
+
+func NewVisualShaderNodeParticleRingEmitter(obj Object) VisualShaderNodeParticleRingEmitter {
+	return VisualShaderNodeParticleRingEmitter{object: object(obj)}
+}
+func GetVisualShaderNodeParticleRingEmitter(obj VisualShaderNodeParticleRingEmitter) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeParticleSphereEmitter struct {
+	_VisualShaderNodeParticleSphereEmitter struct{}
+	object
+}
+
+func NewVisualShaderNodeParticleSphereEmitter(obj Object) VisualShaderNodeParticleSphereEmitter {
+	return VisualShaderNodeParticleSphereEmitter{object: object(obj)}
+}
+func GetVisualShaderNodeParticleSphereEmitter(obj VisualShaderNodeParticleSphereEmitter) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeProximityFade struct {
+	_VisualShaderNodeProximityFade struct{}
+	object
+}
+
+func NewVisualShaderNodeProximityFade(obj Object) VisualShaderNodeProximityFade {
+	return VisualShaderNodeProximityFade{object: object(obj)}
+}
+func GetVisualShaderNodeProximityFade(obj VisualShaderNodeProximityFade) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeRandomRange struct {
+	_VisualShaderNodeRandomRange struct{}
+	object
+}
+
+func NewVisualShaderNodeRandomRange(obj Object) VisualShaderNodeRandomRange {
+	return VisualShaderNodeRandomRange{object: object(obj)}
+}
 func GetVisualShaderNodeRandomRange(obj VisualShaderNodeRandomRange) [1]Object { return obj.AsObject() }
-type VisualShaderNodeRemap struct{ _VisualShaderNodeRemap struct{}; object }
-func NewVisualShaderNodeRemap(obj Object) VisualShaderNodeRemap { return VisualShaderNodeRemap{object: object(obj)} }
+
+type VisualShaderNodeRemap struct {
+	_VisualShaderNodeRemap struct{}
+	object
+}
+
+func NewVisualShaderNodeRemap(obj Object) VisualShaderNodeRemap {
+	return VisualShaderNodeRemap{object: object(obj)}
+}
 func GetVisualShaderNodeRemap(obj VisualShaderNodeRemap) [1]Object { return obj.AsObject() }
-type VisualShaderNodeReroute struct{ _VisualShaderNodeReroute struct{}; object }
-func NewVisualShaderNodeReroute(obj Object) VisualShaderNodeReroute { return VisualShaderNodeReroute{object: object(obj)} }
+
+type VisualShaderNodeReroute struct {
+	_VisualShaderNodeReroute struct{}
+	object
+}
+
+func NewVisualShaderNodeReroute(obj Object) VisualShaderNodeReroute {
+	return VisualShaderNodeReroute{object: object(obj)}
+}
 func GetVisualShaderNodeReroute(obj VisualShaderNodeReroute) [1]Object { return obj.AsObject() }
-type VisualShaderNodeResizableBase struct{ _VisualShaderNodeResizableBase struct{}; object }
-func NewVisualShaderNodeResizableBase(obj Object) VisualShaderNodeResizableBase { return VisualShaderNodeResizableBase{object: object(obj)} }
-func GetVisualShaderNodeResizableBase(obj VisualShaderNodeResizableBase) [1]Object { return obj.AsObject() }
-type VisualShaderNodeRotationByAxis struct{ _VisualShaderNodeRotationByAxis struct{}; object }
-func NewVisualShaderNodeRotationByAxis(obj Object) VisualShaderNodeRotationByAxis { return VisualShaderNodeRotationByAxis{object: object(obj)} }
-func GetVisualShaderNodeRotationByAxis(obj VisualShaderNodeRotationByAxis) [1]Object { return obj.AsObject() }
-type VisualShaderNodeSDFRaymarch struct{ _VisualShaderNodeSDFRaymarch struct{}; object }
-func NewVisualShaderNodeSDFRaymarch(obj Object) VisualShaderNodeSDFRaymarch { return VisualShaderNodeSDFRaymarch{object: object(obj)} }
+
+type VisualShaderNodeResizableBase struct {
+	_VisualShaderNodeResizableBase struct{}
+	object
+}
+
+func NewVisualShaderNodeResizableBase(obj Object) VisualShaderNodeResizableBase {
+	return VisualShaderNodeResizableBase{object: object(obj)}
+}
+func GetVisualShaderNodeResizableBase(obj VisualShaderNodeResizableBase) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeRotationByAxis struct {
+	_VisualShaderNodeRotationByAxis struct{}
+	object
+}
+
+func NewVisualShaderNodeRotationByAxis(obj Object) VisualShaderNodeRotationByAxis {
+	return VisualShaderNodeRotationByAxis{object: object(obj)}
+}
+func GetVisualShaderNodeRotationByAxis(obj VisualShaderNodeRotationByAxis) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeSDFRaymarch struct {
+	_VisualShaderNodeSDFRaymarch struct{}
+	object
+}
+
+func NewVisualShaderNodeSDFRaymarch(obj Object) VisualShaderNodeSDFRaymarch {
+	return VisualShaderNodeSDFRaymarch{object: object(obj)}
+}
 func GetVisualShaderNodeSDFRaymarch(obj VisualShaderNodeSDFRaymarch) [1]Object { return obj.AsObject() }
-type VisualShaderNodeSDFToScreenUV struct{ _VisualShaderNodeSDFToScreenUV struct{}; object }
-func NewVisualShaderNodeSDFToScreenUV(obj Object) VisualShaderNodeSDFToScreenUV { return VisualShaderNodeSDFToScreenUV{object: object(obj)} }
-func GetVisualShaderNodeSDFToScreenUV(obj VisualShaderNodeSDFToScreenUV) [1]Object { return obj.AsObject() }
-type VisualShaderNodeSample3D struct{ _VisualShaderNodeSample3D struct{}; object }
-func NewVisualShaderNodeSample3D(obj Object) VisualShaderNodeSample3D { return VisualShaderNodeSample3D{object: object(obj)} }
+
+type VisualShaderNodeSDFToScreenUV struct {
+	_VisualShaderNodeSDFToScreenUV struct{}
+	object
+}
+
+func NewVisualShaderNodeSDFToScreenUV(obj Object) VisualShaderNodeSDFToScreenUV {
+	return VisualShaderNodeSDFToScreenUV{object: object(obj)}
+}
+func GetVisualShaderNodeSDFToScreenUV(obj VisualShaderNodeSDFToScreenUV) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeSample3D struct {
+	_VisualShaderNodeSample3D struct{}
+	object
+}
+
+func NewVisualShaderNodeSample3D(obj Object) VisualShaderNodeSample3D {
+	return VisualShaderNodeSample3D{object: object(obj)}
+}
 func GetVisualShaderNodeSample3D(obj VisualShaderNodeSample3D) [1]Object { return obj.AsObject() }
-type VisualShaderNodeScreenNormalWorldSpace struct{ _VisualShaderNodeScreenNormalWorldSpace struct{}; object }
-func NewVisualShaderNodeScreenNormalWorldSpace(obj Object) VisualShaderNodeScreenNormalWorldSpace { return VisualShaderNodeScreenNormalWorldSpace{object: object(obj)} }
-func GetVisualShaderNodeScreenNormalWorldSpace(obj VisualShaderNodeScreenNormalWorldSpace) [1]Object { return obj.AsObject() }
-type VisualShaderNodeScreenUVToSDF struct{ _VisualShaderNodeScreenUVToSDF struct{}; object }
-func NewVisualShaderNodeScreenUVToSDF(obj Object) VisualShaderNodeScreenUVToSDF { return VisualShaderNodeScreenUVToSDF{object: object(obj)} }
-func GetVisualShaderNodeScreenUVToSDF(obj VisualShaderNodeScreenUVToSDF) [1]Object { return obj.AsObject() }
-type VisualShaderNodeSmoothStep struct{ _VisualShaderNodeSmoothStep struct{}; object }
-func NewVisualShaderNodeSmoothStep(obj Object) VisualShaderNodeSmoothStep { return VisualShaderNodeSmoothStep{object: object(obj)} }
+
+type VisualShaderNodeScreenNormalWorldSpace struct {
+	_VisualShaderNodeScreenNormalWorldSpace struct{}
+	object
+}
+
+func NewVisualShaderNodeScreenNormalWorldSpace(obj Object) VisualShaderNodeScreenNormalWorldSpace {
+	return VisualShaderNodeScreenNormalWorldSpace{object: object(obj)}
+}
+func GetVisualShaderNodeScreenNormalWorldSpace(obj VisualShaderNodeScreenNormalWorldSpace) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeScreenUVToSDF struct {
+	_VisualShaderNodeScreenUVToSDF struct{}
+	object
+}
+
+func NewVisualShaderNodeScreenUVToSDF(obj Object) VisualShaderNodeScreenUVToSDF {
+	return VisualShaderNodeScreenUVToSDF{object: object(obj)}
+}
+func GetVisualShaderNodeScreenUVToSDF(obj VisualShaderNodeScreenUVToSDF) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeSmoothStep struct {
+	_VisualShaderNodeSmoothStep struct{}
+	object
+}
+
+func NewVisualShaderNodeSmoothStep(obj Object) VisualShaderNodeSmoothStep {
+	return VisualShaderNodeSmoothStep{object: object(obj)}
+}
 func GetVisualShaderNodeSmoothStep(obj VisualShaderNodeSmoothStep) [1]Object { return obj.AsObject() }
-type VisualShaderNodeStep struct{ _VisualShaderNodeStep struct{}; object }
-func NewVisualShaderNodeStep(obj Object) VisualShaderNodeStep { return VisualShaderNodeStep{object: object(obj)} }
+
+type VisualShaderNodeStep struct {
+	_VisualShaderNodeStep struct{}
+	object
+}
+
+func NewVisualShaderNodeStep(obj Object) VisualShaderNodeStep {
+	return VisualShaderNodeStep{object: object(obj)}
+}
 func GetVisualShaderNodeStep(obj VisualShaderNodeStep) [1]Object { return obj.AsObject() }
-type VisualShaderNodeSwitch struct{ _VisualShaderNodeSwitch struct{}; object }
-func NewVisualShaderNodeSwitch(obj Object) VisualShaderNodeSwitch { return VisualShaderNodeSwitch{object: object(obj)} }
+
+type VisualShaderNodeSwitch struct {
+	_VisualShaderNodeSwitch struct{}
+	object
+}
+
+func NewVisualShaderNodeSwitch(obj Object) VisualShaderNodeSwitch {
+	return VisualShaderNodeSwitch{object: object(obj)}
+}
 func GetVisualShaderNodeSwitch(obj VisualShaderNodeSwitch) [1]Object { return obj.AsObject() }
-type VisualShaderNodeTexture struct{ _VisualShaderNodeTexture struct{}; object }
-func NewVisualShaderNodeTexture(obj Object) VisualShaderNodeTexture { return VisualShaderNodeTexture{object: object(obj)} }
+
+type VisualShaderNodeTexture struct {
+	_VisualShaderNodeTexture struct{}
+	object
+}
+
+func NewVisualShaderNodeTexture(obj Object) VisualShaderNodeTexture {
+	return VisualShaderNodeTexture{object: object(obj)}
+}
 func GetVisualShaderNodeTexture(obj VisualShaderNodeTexture) [1]Object { return obj.AsObject() }
-type VisualShaderNodeTexture2DArray struct{ _VisualShaderNodeTexture2DArray struct{}; object }
-func NewVisualShaderNodeTexture2DArray(obj Object) VisualShaderNodeTexture2DArray { return VisualShaderNodeTexture2DArray{object: object(obj)} }
-func GetVisualShaderNodeTexture2DArray(obj VisualShaderNodeTexture2DArray) [1]Object { return obj.AsObject() }
-type VisualShaderNodeTexture2DArrayParameter struct{ _VisualShaderNodeTexture2DArrayParameter struct{}; object }
-func NewVisualShaderNodeTexture2DArrayParameter(obj Object) VisualShaderNodeTexture2DArrayParameter { return VisualShaderNodeTexture2DArrayParameter{object: object(obj)} }
-func GetVisualShaderNodeTexture2DArrayParameter(obj VisualShaderNodeTexture2DArrayParameter) [1]Object { return obj.AsObject() }
-type VisualShaderNodeTexture2DParameter struct{ _VisualShaderNodeTexture2DParameter struct{}; object }
-func NewVisualShaderNodeTexture2DParameter(obj Object) VisualShaderNodeTexture2DParameter { return VisualShaderNodeTexture2DParameter{object: object(obj)} }
-func GetVisualShaderNodeTexture2DParameter(obj VisualShaderNodeTexture2DParameter) [1]Object { return obj.AsObject() }
-type VisualShaderNodeTexture3D struct{ _VisualShaderNodeTexture3D struct{}; object }
-func NewVisualShaderNodeTexture3D(obj Object) VisualShaderNodeTexture3D { return VisualShaderNodeTexture3D{object: object(obj)} }
+
+type VisualShaderNodeTexture2DArray struct {
+	_VisualShaderNodeTexture2DArray struct{}
+	object
+}
+
+func NewVisualShaderNodeTexture2DArray(obj Object) VisualShaderNodeTexture2DArray {
+	return VisualShaderNodeTexture2DArray{object: object(obj)}
+}
+func GetVisualShaderNodeTexture2DArray(obj VisualShaderNodeTexture2DArray) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeTexture2DArrayParameter struct {
+	_VisualShaderNodeTexture2DArrayParameter struct{}
+	object
+}
+
+func NewVisualShaderNodeTexture2DArrayParameter(obj Object) VisualShaderNodeTexture2DArrayParameter {
+	return VisualShaderNodeTexture2DArrayParameter{object: object(obj)}
+}
+func GetVisualShaderNodeTexture2DArrayParameter(obj VisualShaderNodeTexture2DArrayParameter) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeTexture2DParameter struct {
+	_VisualShaderNodeTexture2DParameter struct{}
+	object
+}
+
+func NewVisualShaderNodeTexture2DParameter(obj Object) VisualShaderNodeTexture2DParameter {
+	return VisualShaderNodeTexture2DParameter{object: object(obj)}
+}
+func GetVisualShaderNodeTexture2DParameter(obj VisualShaderNodeTexture2DParameter) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeTexture3D struct {
+	_VisualShaderNodeTexture3D struct{}
+	object
+}
+
+func NewVisualShaderNodeTexture3D(obj Object) VisualShaderNodeTexture3D {
+	return VisualShaderNodeTexture3D{object: object(obj)}
+}
 func GetVisualShaderNodeTexture3D(obj VisualShaderNodeTexture3D) [1]Object { return obj.AsObject() }
-type VisualShaderNodeTexture3DParameter struct{ _VisualShaderNodeTexture3DParameter struct{}; object }
-func NewVisualShaderNodeTexture3DParameter(obj Object) VisualShaderNodeTexture3DParameter { return VisualShaderNodeTexture3DParameter{object: object(obj)} }
-func GetVisualShaderNodeTexture3DParameter(obj VisualShaderNodeTexture3DParameter) [1]Object { return obj.AsObject() }
-type VisualShaderNodeTextureParameter struct{ _VisualShaderNodeTextureParameter struct{}; object }
-func NewVisualShaderNodeTextureParameter(obj Object) VisualShaderNodeTextureParameter { return VisualShaderNodeTextureParameter{object: object(obj)} }
-func GetVisualShaderNodeTextureParameter(obj VisualShaderNodeTextureParameter) [1]Object { return obj.AsObject() }
-type VisualShaderNodeTextureParameterTriplanar struct{ _VisualShaderNodeTextureParameterTriplanar struct{}; object }
-func NewVisualShaderNodeTextureParameterTriplanar(obj Object) VisualShaderNodeTextureParameterTriplanar { return VisualShaderNodeTextureParameterTriplanar{object: object(obj)} }
-func GetVisualShaderNodeTextureParameterTriplanar(obj VisualShaderNodeTextureParameterTriplanar) [1]Object { return obj.AsObject() }
-type VisualShaderNodeTextureSDF struct{ _VisualShaderNodeTextureSDF struct{}; object }
-func NewVisualShaderNodeTextureSDF(obj Object) VisualShaderNodeTextureSDF { return VisualShaderNodeTextureSDF{object: object(obj)} }
+
+type VisualShaderNodeTexture3DParameter struct {
+	_VisualShaderNodeTexture3DParameter struct{}
+	object
+}
+
+func NewVisualShaderNodeTexture3DParameter(obj Object) VisualShaderNodeTexture3DParameter {
+	return VisualShaderNodeTexture3DParameter{object: object(obj)}
+}
+func GetVisualShaderNodeTexture3DParameter(obj VisualShaderNodeTexture3DParameter) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeTextureParameter struct {
+	_VisualShaderNodeTextureParameter struct{}
+	object
+}
+
+func NewVisualShaderNodeTextureParameter(obj Object) VisualShaderNodeTextureParameter {
+	return VisualShaderNodeTextureParameter{object: object(obj)}
+}
+func GetVisualShaderNodeTextureParameter(obj VisualShaderNodeTextureParameter) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeTextureParameterTriplanar struct {
+	_VisualShaderNodeTextureParameterTriplanar struct{}
+	object
+}
+
+func NewVisualShaderNodeTextureParameterTriplanar(obj Object) VisualShaderNodeTextureParameterTriplanar {
+	return VisualShaderNodeTextureParameterTriplanar{object: object(obj)}
+}
+func GetVisualShaderNodeTextureParameterTriplanar(obj VisualShaderNodeTextureParameterTriplanar) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeTextureSDF struct {
+	_VisualShaderNodeTextureSDF struct{}
+	object
+}
+
+func NewVisualShaderNodeTextureSDF(obj Object) VisualShaderNodeTextureSDF {
+	return VisualShaderNodeTextureSDF{object: object(obj)}
+}
 func GetVisualShaderNodeTextureSDF(obj VisualShaderNodeTextureSDF) [1]Object { return obj.AsObject() }
-type VisualShaderNodeTextureSDFNormal struct{ _VisualShaderNodeTextureSDFNormal struct{}; object }
-func NewVisualShaderNodeTextureSDFNormal(obj Object) VisualShaderNodeTextureSDFNormal { return VisualShaderNodeTextureSDFNormal{object: object(obj)} }
-func GetVisualShaderNodeTextureSDFNormal(obj VisualShaderNodeTextureSDFNormal) [1]Object { return obj.AsObject() }
-type VisualShaderNodeTransformCompose struct{ _VisualShaderNodeTransformCompose struct{}; object }
-func NewVisualShaderNodeTransformCompose(obj Object) VisualShaderNodeTransformCompose { return VisualShaderNodeTransformCompose{object: object(obj)} }
-func GetVisualShaderNodeTransformCompose(obj VisualShaderNodeTransformCompose) [1]Object { return obj.AsObject() }
-type VisualShaderNodeTransformConstant struct{ _VisualShaderNodeTransformConstant struct{}; object }
-func NewVisualShaderNodeTransformConstant(obj Object) VisualShaderNodeTransformConstant { return VisualShaderNodeTransformConstant{object: object(obj)} }
-func GetVisualShaderNodeTransformConstant(obj VisualShaderNodeTransformConstant) [1]Object { return obj.AsObject() }
-type VisualShaderNodeTransformDecompose struct{ _VisualShaderNodeTransformDecompose struct{}; object }
-func NewVisualShaderNodeTransformDecompose(obj Object) VisualShaderNodeTransformDecompose { return VisualShaderNodeTransformDecompose{object: object(obj)} }
-func GetVisualShaderNodeTransformDecompose(obj VisualShaderNodeTransformDecompose) [1]Object { return obj.AsObject() }
-type VisualShaderNodeTransformFunc struct{ _VisualShaderNodeTransformFunc struct{}; object }
-func NewVisualShaderNodeTransformFunc(obj Object) VisualShaderNodeTransformFunc { return VisualShaderNodeTransformFunc{object: object(obj)} }
-func GetVisualShaderNodeTransformFunc(obj VisualShaderNodeTransformFunc) [1]Object { return obj.AsObject() }
-type VisualShaderNodeTransformOp struct{ _VisualShaderNodeTransformOp struct{}; object }
-func NewVisualShaderNodeTransformOp(obj Object) VisualShaderNodeTransformOp { return VisualShaderNodeTransformOp{object: object(obj)} }
+
+type VisualShaderNodeTextureSDFNormal struct {
+	_VisualShaderNodeTextureSDFNormal struct{}
+	object
+}
+
+func NewVisualShaderNodeTextureSDFNormal(obj Object) VisualShaderNodeTextureSDFNormal {
+	return VisualShaderNodeTextureSDFNormal{object: object(obj)}
+}
+func GetVisualShaderNodeTextureSDFNormal(obj VisualShaderNodeTextureSDFNormal) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeTransformCompose struct {
+	_VisualShaderNodeTransformCompose struct{}
+	object
+}
+
+func NewVisualShaderNodeTransformCompose(obj Object) VisualShaderNodeTransformCompose {
+	return VisualShaderNodeTransformCompose{object: object(obj)}
+}
+func GetVisualShaderNodeTransformCompose(obj VisualShaderNodeTransformCompose) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeTransformConstant struct {
+	_VisualShaderNodeTransformConstant struct{}
+	object
+}
+
+func NewVisualShaderNodeTransformConstant(obj Object) VisualShaderNodeTransformConstant {
+	return VisualShaderNodeTransformConstant{object: object(obj)}
+}
+func GetVisualShaderNodeTransformConstant(obj VisualShaderNodeTransformConstant) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeTransformDecompose struct {
+	_VisualShaderNodeTransformDecompose struct{}
+	object
+}
+
+func NewVisualShaderNodeTransformDecompose(obj Object) VisualShaderNodeTransformDecompose {
+	return VisualShaderNodeTransformDecompose{object: object(obj)}
+}
+func GetVisualShaderNodeTransformDecompose(obj VisualShaderNodeTransformDecompose) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeTransformFunc struct {
+	_VisualShaderNodeTransformFunc struct{}
+	object
+}
+
+func NewVisualShaderNodeTransformFunc(obj Object) VisualShaderNodeTransformFunc {
+	return VisualShaderNodeTransformFunc{object: object(obj)}
+}
+func GetVisualShaderNodeTransformFunc(obj VisualShaderNodeTransformFunc) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeTransformOp struct {
+	_VisualShaderNodeTransformOp struct{}
+	object
+}
+
+func NewVisualShaderNodeTransformOp(obj Object) VisualShaderNodeTransformOp {
+	return VisualShaderNodeTransformOp{object: object(obj)}
+}
 func GetVisualShaderNodeTransformOp(obj VisualShaderNodeTransformOp) [1]Object { return obj.AsObject() }
-type VisualShaderNodeTransformParameter struct{ _VisualShaderNodeTransformParameter struct{}; object }
-func NewVisualShaderNodeTransformParameter(obj Object) VisualShaderNodeTransformParameter { return VisualShaderNodeTransformParameter{object: object(obj)} }
-func GetVisualShaderNodeTransformParameter(obj VisualShaderNodeTransformParameter) [1]Object { return obj.AsObject() }
-type VisualShaderNodeTransformVecMult struct{ _VisualShaderNodeTransformVecMult struct{}; object }
-func NewVisualShaderNodeTransformVecMult(obj Object) VisualShaderNodeTransformVecMult { return VisualShaderNodeTransformVecMult{object: object(obj)} }
-func GetVisualShaderNodeTransformVecMult(obj VisualShaderNodeTransformVecMult) [1]Object { return obj.AsObject() }
-type VisualShaderNodeUIntConstant struct{ _VisualShaderNodeUIntConstant struct{}; object }
-func NewVisualShaderNodeUIntConstant(obj Object) VisualShaderNodeUIntConstant { return VisualShaderNodeUIntConstant{object: object(obj)} }
-func GetVisualShaderNodeUIntConstant(obj VisualShaderNodeUIntConstant) [1]Object { return obj.AsObject() }
-type VisualShaderNodeUIntFunc struct{ _VisualShaderNodeUIntFunc struct{}; object }
-func NewVisualShaderNodeUIntFunc(obj Object) VisualShaderNodeUIntFunc { return VisualShaderNodeUIntFunc{object: object(obj)} }
+
+type VisualShaderNodeTransformParameter struct {
+	_VisualShaderNodeTransformParameter struct{}
+	object
+}
+
+func NewVisualShaderNodeTransformParameter(obj Object) VisualShaderNodeTransformParameter {
+	return VisualShaderNodeTransformParameter{object: object(obj)}
+}
+func GetVisualShaderNodeTransformParameter(obj VisualShaderNodeTransformParameter) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeTransformVecMult struct {
+	_VisualShaderNodeTransformVecMult struct{}
+	object
+}
+
+func NewVisualShaderNodeTransformVecMult(obj Object) VisualShaderNodeTransformVecMult {
+	return VisualShaderNodeTransformVecMult{object: object(obj)}
+}
+func GetVisualShaderNodeTransformVecMult(obj VisualShaderNodeTransformVecMult) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeUIntConstant struct {
+	_VisualShaderNodeUIntConstant struct{}
+	object
+}
+
+func NewVisualShaderNodeUIntConstant(obj Object) VisualShaderNodeUIntConstant {
+	return VisualShaderNodeUIntConstant{object: object(obj)}
+}
+func GetVisualShaderNodeUIntConstant(obj VisualShaderNodeUIntConstant) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeUIntFunc struct {
+	_VisualShaderNodeUIntFunc struct{}
+	object
+}
+
+func NewVisualShaderNodeUIntFunc(obj Object) VisualShaderNodeUIntFunc {
+	return VisualShaderNodeUIntFunc{object: object(obj)}
+}
 func GetVisualShaderNodeUIntFunc(obj VisualShaderNodeUIntFunc) [1]Object { return obj.AsObject() }
-type VisualShaderNodeUIntOp struct{ _VisualShaderNodeUIntOp struct{}; object }
-func NewVisualShaderNodeUIntOp(obj Object) VisualShaderNodeUIntOp { return VisualShaderNodeUIntOp{object: object(obj)} }
+
+type VisualShaderNodeUIntOp struct {
+	_VisualShaderNodeUIntOp struct{}
+	object
+}
+
+func NewVisualShaderNodeUIntOp(obj Object) VisualShaderNodeUIntOp {
+	return VisualShaderNodeUIntOp{object: object(obj)}
+}
 func GetVisualShaderNodeUIntOp(obj VisualShaderNodeUIntOp) [1]Object { return obj.AsObject() }
-type VisualShaderNodeUIntParameter struct{ _VisualShaderNodeUIntParameter struct{}; object }
-func NewVisualShaderNodeUIntParameter(obj Object) VisualShaderNodeUIntParameter { return VisualShaderNodeUIntParameter{object: object(obj)} }
-func GetVisualShaderNodeUIntParameter(obj VisualShaderNodeUIntParameter) [1]Object { return obj.AsObject() }
-type VisualShaderNodeUVFunc struct{ _VisualShaderNodeUVFunc struct{}; object }
-func NewVisualShaderNodeUVFunc(obj Object) VisualShaderNodeUVFunc { return VisualShaderNodeUVFunc{object: object(obj)} }
+
+type VisualShaderNodeUIntParameter struct {
+	_VisualShaderNodeUIntParameter struct{}
+	object
+}
+
+func NewVisualShaderNodeUIntParameter(obj Object) VisualShaderNodeUIntParameter {
+	return VisualShaderNodeUIntParameter{object: object(obj)}
+}
+func GetVisualShaderNodeUIntParameter(obj VisualShaderNodeUIntParameter) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeUVFunc struct {
+	_VisualShaderNodeUVFunc struct{}
+	object
+}
+
+func NewVisualShaderNodeUVFunc(obj Object) VisualShaderNodeUVFunc {
+	return VisualShaderNodeUVFunc{object: object(obj)}
+}
 func GetVisualShaderNodeUVFunc(obj VisualShaderNodeUVFunc) [1]Object { return obj.AsObject() }
-type VisualShaderNodeUVPolarCoord struct{ _VisualShaderNodeUVPolarCoord struct{}; object }
-func NewVisualShaderNodeUVPolarCoord(obj Object) VisualShaderNodeUVPolarCoord { return VisualShaderNodeUVPolarCoord{object: object(obj)} }
-func GetVisualShaderNodeUVPolarCoord(obj VisualShaderNodeUVPolarCoord) [1]Object { return obj.AsObject() }
-type VisualShaderNodeVarying struct{ _VisualShaderNodeVarying struct{}; object }
-func NewVisualShaderNodeVarying(obj Object) VisualShaderNodeVarying { return VisualShaderNodeVarying{object: object(obj)} }
+
+type VisualShaderNodeUVPolarCoord struct {
+	_VisualShaderNodeUVPolarCoord struct{}
+	object
+}
+
+func NewVisualShaderNodeUVPolarCoord(obj Object) VisualShaderNodeUVPolarCoord {
+	return VisualShaderNodeUVPolarCoord{object: object(obj)}
+}
+func GetVisualShaderNodeUVPolarCoord(obj VisualShaderNodeUVPolarCoord) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeVarying struct {
+	_VisualShaderNodeVarying struct{}
+	object
+}
+
+func NewVisualShaderNodeVarying(obj Object) VisualShaderNodeVarying {
+	return VisualShaderNodeVarying{object: object(obj)}
+}
 func GetVisualShaderNodeVarying(obj VisualShaderNodeVarying) [1]Object { return obj.AsObject() }
-type VisualShaderNodeVaryingGetter struct{ _VisualShaderNodeVaryingGetter struct{}; object }
-func NewVisualShaderNodeVaryingGetter(obj Object) VisualShaderNodeVaryingGetter { return VisualShaderNodeVaryingGetter{object: object(obj)} }
-func GetVisualShaderNodeVaryingGetter(obj VisualShaderNodeVaryingGetter) [1]Object { return obj.AsObject() }
-type VisualShaderNodeVaryingSetter struct{ _VisualShaderNodeVaryingSetter struct{}; object }
-func NewVisualShaderNodeVaryingSetter(obj Object) VisualShaderNodeVaryingSetter { return VisualShaderNodeVaryingSetter{object: object(obj)} }
-func GetVisualShaderNodeVaryingSetter(obj VisualShaderNodeVaryingSetter) [1]Object { return obj.AsObject() }
-type VisualShaderNodeVec2Constant struct{ _VisualShaderNodeVec2Constant struct{}; object }
-func NewVisualShaderNodeVec2Constant(obj Object) VisualShaderNodeVec2Constant { return VisualShaderNodeVec2Constant{object: object(obj)} }
-func GetVisualShaderNodeVec2Constant(obj VisualShaderNodeVec2Constant) [1]Object { return obj.AsObject() }
-type VisualShaderNodeVec2Parameter struct{ _VisualShaderNodeVec2Parameter struct{}; object }
-func NewVisualShaderNodeVec2Parameter(obj Object) VisualShaderNodeVec2Parameter { return VisualShaderNodeVec2Parameter{object: object(obj)} }
-func GetVisualShaderNodeVec2Parameter(obj VisualShaderNodeVec2Parameter) [1]Object { return obj.AsObject() }
-type VisualShaderNodeVec3Constant struct{ _VisualShaderNodeVec3Constant struct{}; object }
-func NewVisualShaderNodeVec3Constant(obj Object) VisualShaderNodeVec3Constant { return VisualShaderNodeVec3Constant{object: object(obj)} }
-func GetVisualShaderNodeVec3Constant(obj VisualShaderNodeVec3Constant) [1]Object { return obj.AsObject() }
-type VisualShaderNodeVec3Parameter struct{ _VisualShaderNodeVec3Parameter struct{}; object }
-func NewVisualShaderNodeVec3Parameter(obj Object) VisualShaderNodeVec3Parameter { return VisualShaderNodeVec3Parameter{object: object(obj)} }
-func GetVisualShaderNodeVec3Parameter(obj VisualShaderNodeVec3Parameter) [1]Object { return obj.AsObject() }
-type VisualShaderNodeVec4Constant struct{ _VisualShaderNodeVec4Constant struct{}; object }
-func NewVisualShaderNodeVec4Constant(obj Object) VisualShaderNodeVec4Constant { return VisualShaderNodeVec4Constant{object: object(obj)} }
-func GetVisualShaderNodeVec4Constant(obj VisualShaderNodeVec4Constant) [1]Object { return obj.AsObject() }
-type VisualShaderNodeVec4Parameter struct{ _VisualShaderNodeVec4Parameter struct{}; object }
-func NewVisualShaderNodeVec4Parameter(obj Object) VisualShaderNodeVec4Parameter { return VisualShaderNodeVec4Parameter{object: object(obj)} }
-func GetVisualShaderNodeVec4Parameter(obj VisualShaderNodeVec4Parameter) [1]Object { return obj.AsObject() }
-type VisualShaderNodeVectorBase struct{ _VisualShaderNodeVectorBase struct{}; object }
-func NewVisualShaderNodeVectorBase(obj Object) VisualShaderNodeVectorBase { return VisualShaderNodeVectorBase{object: object(obj)} }
+
+type VisualShaderNodeVaryingGetter struct {
+	_VisualShaderNodeVaryingGetter struct{}
+	object
+}
+
+func NewVisualShaderNodeVaryingGetter(obj Object) VisualShaderNodeVaryingGetter {
+	return VisualShaderNodeVaryingGetter{object: object(obj)}
+}
+func GetVisualShaderNodeVaryingGetter(obj VisualShaderNodeVaryingGetter) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeVaryingSetter struct {
+	_VisualShaderNodeVaryingSetter struct{}
+	object
+}
+
+func NewVisualShaderNodeVaryingSetter(obj Object) VisualShaderNodeVaryingSetter {
+	return VisualShaderNodeVaryingSetter{object: object(obj)}
+}
+func GetVisualShaderNodeVaryingSetter(obj VisualShaderNodeVaryingSetter) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeVec2Constant struct {
+	_VisualShaderNodeVec2Constant struct{}
+	object
+}
+
+func NewVisualShaderNodeVec2Constant(obj Object) VisualShaderNodeVec2Constant {
+	return VisualShaderNodeVec2Constant{object: object(obj)}
+}
+func GetVisualShaderNodeVec2Constant(obj VisualShaderNodeVec2Constant) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeVec2Parameter struct {
+	_VisualShaderNodeVec2Parameter struct{}
+	object
+}
+
+func NewVisualShaderNodeVec2Parameter(obj Object) VisualShaderNodeVec2Parameter {
+	return VisualShaderNodeVec2Parameter{object: object(obj)}
+}
+func GetVisualShaderNodeVec2Parameter(obj VisualShaderNodeVec2Parameter) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeVec3Constant struct {
+	_VisualShaderNodeVec3Constant struct{}
+	object
+}
+
+func NewVisualShaderNodeVec3Constant(obj Object) VisualShaderNodeVec3Constant {
+	return VisualShaderNodeVec3Constant{object: object(obj)}
+}
+func GetVisualShaderNodeVec3Constant(obj VisualShaderNodeVec3Constant) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeVec3Parameter struct {
+	_VisualShaderNodeVec3Parameter struct{}
+	object
+}
+
+func NewVisualShaderNodeVec3Parameter(obj Object) VisualShaderNodeVec3Parameter {
+	return VisualShaderNodeVec3Parameter{object: object(obj)}
+}
+func GetVisualShaderNodeVec3Parameter(obj VisualShaderNodeVec3Parameter) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeVec4Constant struct {
+	_VisualShaderNodeVec4Constant struct{}
+	object
+}
+
+func NewVisualShaderNodeVec4Constant(obj Object) VisualShaderNodeVec4Constant {
+	return VisualShaderNodeVec4Constant{object: object(obj)}
+}
+func GetVisualShaderNodeVec4Constant(obj VisualShaderNodeVec4Constant) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeVec4Parameter struct {
+	_VisualShaderNodeVec4Parameter struct{}
+	object
+}
+
+func NewVisualShaderNodeVec4Parameter(obj Object) VisualShaderNodeVec4Parameter {
+	return VisualShaderNodeVec4Parameter{object: object(obj)}
+}
+func GetVisualShaderNodeVec4Parameter(obj VisualShaderNodeVec4Parameter) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeVectorBase struct {
+	_VisualShaderNodeVectorBase struct{}
+	object
+}
+
+func NewVisualShaderNodeVectorBase(obj Object) VisualShaderNodeVectorBase {
+	return VisualShaderNodeVectorBase{object: object(obj)}
+}
 func GetVisualShaderNodeVectorBase(obj VisualShaderNodeVectorBase) [1]Object { return obj.AsObject() }
-type VisualShaderNodeVectorCompose struct{ _VisualShaderNodeVectorCompose struct{}; object }
-func NewVisualShaderNodeVectorCompose(obj Object) VisualShaderNodeVectorCompose { return VisualShaderNodeVectorCompose{object: object(obj)} }
-func GetVisualShaderNodeVectorCompose(obj VisualShaderNodeVectorCompose) [1]Object { return obj.AsObject() }
-type VisualShaderNodeVectorDecompose struct{ _VisualShaderNodeVectorDecompose struct{}; object }
-func NewVisualShaderNodeVectorDecompose(obj Object) VisualShaderNodeVectorDecompose { return VisualShaderNodeVectorDecompose{object: object(obj)} }
-func GetVisualShaderNodeVectorDecompose(obj VisualShaderNodeVectorDecompose) [1]Object { return obj.AsObject() }
-type VisualShaderNodeVectorDistance struct{ _VisualShaderNodeVectorDistance struct{}; object }
-func NewVisualShaderNodeVectorDistance(obj Object) VisualShaderNodeVectorDistance { return VisualShaderNodeVectorDistance{object: object(obj)} }
-func GetVisualShaderNodeVectorDistance(obj VisualShaderNodeVectorDistance) [1]Object { return obj.AsObject() }
-type VisualShaderNodeVectorFunc struct{ _VisualShaderNodeVectorFunc struct{}; object }
-func NewVisualShaderNodeVectorFunc(obj Object) VisualShaderNodeVectorFunc { return VisualShaderNodeVectorFunc{object: object(obj)} }
+
+type VisualShaderNodeVectorCompose struct {
+	_VisualShaderNodeVectorCompose struct{}
+	object
+}
+
+func NewVisualShaderNodeVectorCompose(obj Object) VisualShaderNodeVectorCompose {
+	return VisualShaderNodeVectorCompose{object: object(obj)}
+}
+func GetVisualShaderNodeVectorCompose(obj VisualShaderNodeVectorCompose) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeVectorDecompose struct {
+	_VisualShaderNodeVectorDecompose struct{}
+	object
+}
+
+func NewVisualShaderNodeVectorDecompose(obj Object) VisualShaderNodeVectorDecompose {
+	return VisualShaderNodeVectorDecompose{object: object(obj)}
+}
+func GetVisualShaderNodeVectorDecompose(obj VisualShaderNodeVectorDecompose) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeVectorDistance struct {
+	_VisualShaderNodeVectorDistance struct{}
+	object
+}
+
+func NewVisualShaderNodeVectorDistance(obj Object) VisualShaderNodeVectorDistance {
+	return VisualShaderNodeVectorDistance{object: object(obj)}
+}
+func GetVisualShaderNodeVectorDistance(obj VisualShaderNodeVectorDistance) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeVectorFunc struct {
+	_VisualShaderNodeVectorFunc struct{}
+	object
+}
+
+func NewVisualShaderNodeVectorFunc(obj Object) VisualShaderNodeVectorFunc {
+	return VisualShaderNodeVectorFunc{object: object(obj)}
+}
 func GetVisualShaderNodeVectorFunc(obj VisualShaderNodeVectorFunc) [1]Object { return obj.AsObject() }
-type VisualShaderNodeVectorLen struct{ _VisualShaderNodeVectorLen struct{}; object }
-func NewVisualShaderNodeVectorLen(obj Object) VisualShaderNodeVectorLen { return VisualShaderNodeVectorLen{object: object(obj)} }
+
+type VisualShaderNodeVectorLen struct {
+	_VisualShaderNodeVectorLen struct{}
+	object
+}
+
+func NewVisualShaderNodeVectorLen(obj Object) VisualShaderNodeVectorLen {
+	return VisualShaderNodeVectorLen{object: object(obj)}
+}
 func GetVisualShaderNodeVectorLen(obj VisualShaderNodeVectorLen) [1]Object { return obj.AsObject() }
-type VisualShaderNodeVectorOp struct{ _VisualShaderNodeVectorOp struct{}; object }
-func NewVisualShaderNodeVectorOp(obj Object) VisualShaderNodeVectorOp { return VisualShaderNodeVectorOp{object: object(obj)} }
+
+type VisualShaderNodeVectorOp struct {
+	_VisualShaderNodeVectorOp struct{}
+	object
+}
+
+func NewVisualShaderNodeVectorOp(obj Object) VisualShaderNodeVectorOp {
+	return VisualShaderNodeVectorOp{object: object(obj)}
+}
 func GetVisualShaderNodeVectorOp(obj VisualShaderNodeVectorOp) [1]Object { return obj.AsObject() }
-type VisualShaderNodeVectorRefract struct{ _VisualShaderNodeVectorRefract struct{}; object }
-func NewVisualShaderNodeVectorRefract(obj Object) VisualShaderNodeVectorRefract { return VisualShaderNodeVectorRefract{object: object(obj)} }
-func GetVisualShaderNodeVectorRefract(obj VisualShaderNodeVectorRefract) [1]Object { return obj.AsObject() }
-type VisualShaderNodeWorldPositionFromDepth struct{ _VisualShaderNodeWorldPositionFromDepth struct{}; object }
-func NewVisualShaderNodeWorldPositionFromDepth(obj Object) VisualShaderNodeWorldPositionFromDepth { return VisualShaderNodeWorldPositionFromDepth{object: object(obj)} }
-func GetVisualShaderNodeWorldPositionFromDepth(obj VisualShaderNodeWorldPositionFromDepth) [1]Object { return obj.AsObject() }
-type VoxelGI struct{ _VoxelGI struct{}; object }
-func NewVoxelGI(obj Object) VoxelGI { return VoxelGI{object: object(obj)} }
+
+type VisualShaderNodeVectorRefract struct {
+	_VisualShaderNodeVectorRefract struct{}
+	object
+}
+
+func NewVisualShaderNodeVectorRefract(obj Object) VisualShaderNodeVectorRefract {
+	return VisualShaderNodeVectorRefract{object: object(obj)}
+}
+func GetVisualShaderNodeVectorRefract(obj VisualShaderNodeVectorRefract) [1]Object {
+	return obj.AsObject()
+}
+
+type VisualShaderNodeWorldPositionFromDepth struct {
+	_VisualShaderNodeWorldPositionFromDepth struct{}
+	object
+}
+
+func NewVisualShaderNodeWorldPositionFromDepth(obj Object) VisualShaderNodeWorldPositionFromDepth {
+	return VisualShaderNodeWorldPositionFromDepth{object: object(obj)}
+}
+func GetVisualShaderNodeWorldPositionFromDepth(obj VisualShaderNodeWorldPositionFromDepth) [1]Object {
+	return obj.AsObject()
+}
+
+type VoxelGI struct {
+	_VoxelGI struct{}
+	object
+}
+
+func NewVoxelGI(obj Object) VoxelGI    { return VoxelGI{object: object(obj)} }
 func GetVoxelGI(obj VoxelGI) [1]Object { return obj.AsObject() }
-type VoxelGIData struct{ _VoxelGIData struct{}; object }
-func NewVoxelGIData(obj Object) VoxelGIData { return VoxelGIData{object: object(obj)} }
+
+type VoxelGIData struct {
+	_VoxelGIData struct{}
+	object
+}
+
+func NewVoxelGIData(obj Object) VoxelGIData    { return VoxelGIData{object: object(obj)} }
 func GetVoxelGIData(obj VoxelGIData) [1]Object { return obj.AsObject() }
-type WeakRef struct{ _WeakRef struct{}; object }
-func NewWeakRef(obj Object) WeakRef { return WeakRef{object: object(obj)} }
+
+type WeakRef struct {
+	_WeakRef struct{}
+	object
+}
+
+func NewWeakRef(obj Object) WeakRef    { return WeakRef{object: object(obj)} }
 func GetWeakRef(obj WeakRef) [1]Object { return obj.AsObject() }
-type WebRTCDataChannel struct{ _WebRTCDataChannel struct{}; object }
-func NewWebRTCDataChannel(obj Object) WebRTCDataChannel { return WebRTCDataChannel{object: object(obj)} }
+
+type WebRTCDataChannel struct {
+	_WebRTCDataChannel struct{}
+	object
+}
+
+func NewWebRTCDataChannel(obj Object) WebRTCDataChannel {
+	return WebRTCDataChannel{object: object(obj)}
+}
 func GetWebRTCDataChannel(obj WebRTCDataChannel) [1]Object { return obj.AsObject() }
-type WebRTCDataChannelExtension struct{ _WebRTCDataChannelExtension struct{}; object }
-func NewWebRTCDataChannelExtension(obj Object) WebRTCDataChannelExtension { return WebRTCDataChannelExtension{object: object(obj)} }
+
+type WebRTCDataChannelExtension struct {
+	_WebRTCDataChannelExtension struct{}
+	object
+}
+
+func NewWebRTCDataChannelExtension(obj Object) WebRTCDataChannelExtension {
+	return WebRTCDataChannelExtension{object: object(obj)}
+}
 func GetWebRTCDataChannelExtension(obj WebRTCDataChannelExtension) [1]Object { return obj.AsObject() }
-type WebRTCMultiplayerPeer struct{ _WebRTCMultiplayerPeer struct{}; object }
-func NewWebRTCMultiplayerPeer(obj Object) WebRTCMultiplayerPeer { return WebRTCMultiplayerPeer{object: object(obj)} }
+
+type WebRTCMultiplayerPeer struct {
+	_WebRTCMultiplayerPeer struct{}
+	object
+}
+
+func NewWebRTCMultiplayerPeer(obj Object) WebRTCMultiplayerPeer {
+	return WebRTCMultiplayerPeer{object: object(obj)}
+}
 func GetWebRTCMultiplayerPeer(obj WebRTCMultiplayerPeer) [1]Object { return obj.AsObject() }
-type WebRTCPeerConnection struct{ _WebRTCPeerConnection struct{}; object }
-func NewWebRTCPeerConnection(obj Object) WebRTCPeerConnection { return WebRTCPeerConnection{object: object(obj)} }
+
+type WebRTCPeerConnection struct {
+	_WebRTCPeerConnection struct{}
+	object
+}
+
+func NewWebRTCPeerConnection(obj Object) WebRTCPeerConnection {
+	return WebRTCPeerConnection{object: object(obj)}
+}
 func GetWebRTCPeerConnection(obj WebRTCPeerConnection) [1]Object { return obj.AsObject() }
-type WebRTCPeerConnectionExtension struct{ _WebRTCPeerConnectionExtension struct{}; object }
-func NewWebRTCPeerConnectionExtension(obj Object) WebRTCPeerConnectionExtension { return WebRTCPeerConnectionExtension{object: object(obj)} }
-func GetWebRTCPeerConnectionExtension(obj WebRTCPeerConnectionExtension) [1]Object { return obj.AsObject() }
-type WebSocketMultiplayerPeer struct{ _WebSocketMultiplayerPeer struct{}; object }
-func NewWebSocketMultiplayerPeer(obj Object) WebSocketMultiplayerPeer { return WebSocketMultiplayerPeer{object: object(obj)} }
+
+type WebRTCPeerConnectionExtension struct {
+	_WebRTCPeerConnectionExtension struct{}
+	object
+}
+
+func NewWebRTCPeerConnectionExtension(obj Object) WebRTCPeerConnectionExtension {
+	return WebRTCPeerConnectionExtension{object: object(obj)}
+}
+func GetWebRTCPeerConnectionExtension(obj WebRTCPeerConnectionExtension) [1]Object {
+	return obj.AsObject()
+}
+
+type WebSocketMultiplayerPeer struct {
+	_WebSocketMultiplayerPeer struct{}
+	object
+}
+
+func NewWebSocketMultiplayerPeer(obj Object) WebSocketMultiplayerPeer {
+	return WebSocketMultiplayerPeer{object: object(obj)}
+}
 func GetWebSocketMultiplayerPeer(obj WebSocketMultiplayerPeer) [1]Object { return obj.AsObject() }
-type WebSocketPeer struct{ _WebSocketPeer struct{}; object }
-func NewWebSocketPeer(obj Object) WebSocketPeer { return WebSocketPeer{object: object(obj)} }
+
+type WebSocketPeer struct {
+	_WebSocketPeer struct{}
+	object
+}
+
+func NewWebSocketPeer(obj Object) WebSocketPeer    { return WebSocketPeer{object: object(obj)} }
 func GetWebSocketPeer(obj WebSocketPeer) [1]Object { return obj.AsObject() }
-type WebXRInterface struct{ _WebXRInterface struct{}; object }
-func NewWebXRInterface(obj Object) WebXRInterface { return WebXRInterface{object: object(obj)} }
+
+type WebXRInterface struct {
+	_WebXRInterface struct{}
+	object
+}
+
+func NewWebXRInterface(obj Object) WebXRInterface    { return WebXRInterface{object: object(obj)} }
 func GetWebXRInterface(obj WebXRInterface) [1]Object { return obj.AsObject() }
-type Window struct{ _Window struct{}; object }
-func NewWindow(obj Object) Window { return Window{object: object(obj)} }
+
+type Window struct {
+	_Window struct{}
+	object
+}
+
+func NewWindow(obj Object) Window    { return Window{object: object(obj)} }
 func GetWindow(obj Window) [1]Object { return obj.AsObject() }
-type WorkerThreadPool struct{ _WorkerThreadPool struct{}; object }
-func NewWorkerThreadPool(obj Object) WorkerThreadPool { return WorkerThreadPool{object: object(obj)} }
+
+type WorkerThreadPool struct {
+	_WorkerThreadPool struct{}
+	object
+}
+
+func NewWorkerThreadPool(obj Object) WorkerThreadPool    { return WorkerThreadPool{object: object(obj)} }
 func GetWorkerThreadPool(obj WorkerThreadPool) [1]Object { return obj.AsObject() }
-type World2D struct{ _World2D struct{}; object }
-func NewWorld2D(obj Object) World2D { return World2D{object: object(obj)} }
+
+type World2D struct {
+	_World2D struct{}
+	object
+}
+
+func NewWorld2D(obj Object) World2D    { return World2D{object: object(obj)} }
 func GetWorld2D(obj World2D) [1]Object { return obj.AsObject() }
-type World3D struct{ _World3D struct{}; object }
-func NewWorld3D(obj Object) World3D { return World3D{object: object(obj)} }
+
+type World3D struct {
+	_World3D struct{}
+	object
+}
+
+func NewWorld3D(obj Object) World3D    { return World3D{object: object(obj)} }
 func GetWorld3D(obj World3D) [1]Object { return obj.AsObject() }
-type WorldBoundaryShape2D struct{ _WorldBoundaryShape2D struct{}; object }
-func NewWorldBoundaryShape2D(obj Object) WorldBoundaryShape2D { return WorldBoundaryShape2D{object: object(obj)} }
+
+type WorldBoundaryShape2D struct {
+	_WorldBoundaryShape2D struct{}
+	object
+}
+
+func NewWorldBoundaryShape2D(obj Object) WorldBoundaryShape2D {
+	return WorldBoundaryShape2D{object: object(obj)}
+}
 func GetWorldBoundaryShape2D(obj WorldBoundaryShape2D) [1]Object { return obj.AsObject() }
-type WorldBoundaryShape3D struct{ _WorldBoundaryShape3D struct{}; object }
-func NewWorldBoundaryShape3D(obj Object) WorldBoundaryShape3D { return WorldBoundaryShape3D{object: object(obj)} }
+
+type WorldBoundaryShape3D struct {
+	_WorldBoundaryShape3D struct{}
+	object
+}
+
+func NewWorldBoundaryShape3D(obj Object) WorldBoundaryShape3D {
+	return WorldBoundaryShape3D{object: object(obj)}
+}
 func GetWorldBoundaryShape3D(obj WorldBoundaryShape3D) [1]Object { return obj.AsObject() }
-type WorldEnvironment struct{ _WorldEnvironment struct{}; object }
-func NewWorldEnvironment(obj Object) WorldEnvironment { return WorldEnvironment{object: object(obj)} }
+
+type WorldEnvironment struct {
+	_WorldEnvironment struct{}
+	object
+}
+
+func NewWorldEnvironment(obj Object) WorldEnvironment    { return WorldEnvironment{object: object(obj)} }
 func GetWorldEnvironment(obj WorldEnvironment) [1]Object { return obj.AsObject() }
-type X509Certificate struct{ _X509Certificate struct{}; object }
-func NewX509Certificate(obj Object) X509Certificate { return X509Certificate{object: object(obj)} }
+
+type X509Certificate struct {
+	_X509Certificate struct{}
+	object
+}
+
+func NewX509Certificate(obj Object) X509Certificate    { return X509Certificate{object: object(obj)} }
 func GetX509Certificate(obj X509Certificate) [1]Object { return obj.AsObject() }
-type XMLParser struct{ _XMLParser struct{}; object }
-func NewXMLParser(obj Object) XMLParser { return XMLParser{object: object(obj)} }
+
+type XMLParser struct {
+	_XMLParser struct{}
+	object
+}
+
+func NewXMLParser(obj Object) XMLParser    { return XMLParser{object: object(obj)} }
 func GetXMLParser(obj XMLParser) [1]Object { return obj.AsObject() }
-type XRAnchor3D struct{ _XRAnchor3D struct{}; object }
-func NewXRAnchor3D(obj Object) XRAnchor3D { return XRAnchor3D{object: object(obj)} }
+
+type XRAnchor3D struct {
+	_XRAnchor3D struct{}
+	object
+}
+
+func NewXRAnchor3D(obj Object) XRAnchor3D    { return XRAnchor3D{object: object(obj)} }
 func GetXRAnchor3D(obj XRAnchor3D) [1]Object { return obj.AsObject() }
-type XRBodyModifier3D struct{ _XRBodyModifier3D struct{}; object }
-func NewXRBodyModifier3D(obj Object) XRBodyModifier3D { return XRBodyModifier3D{object: object(obj)} }
+
+type XRBodyModifier3D struct {
+	_XRBodyModifier3D struct{}
+	object
+}
+
+func NewXRBodyModifier3D(obj Object) XRBodyModifier3D    { return XRBodyModifier3D{object: object(obj)} }
 func GetXRBodyModifier3D(obj XRBodyModifier3D) [1]Object { return obj.AsObject() }
-type XRBodyTracker struct{ _XRBodyTracker struct{}; object }
-func NewXRBodyTracker(obj Object) XRBodyTracker { return XRBodyTracker{object: object(obj)} }
+
+type XRBodyTracker struct {
+	_XRBodyTracker struct{}
+	object
+}
+
+func NewXRBodyTracker(obj Object) XRBodyTracker    { return XRBodyTracker{object: object(obj)} }
 func GetXRBodyTracker(obj XRBodyTracker) [1]Object { return obj.AsObject() }
-type XRCamera3D struct{ _XRCamera3D struct{}; object }
-func NewXRCamera3D(obj Object) XRCamera3D { return XRCamera3D{object: object(obj)} }
+
+type XRCamera3D struct {
+	_XRCamera3D struct{}
+	object
+}
+
+func NewXRCamera3D(obj Object) XRCamera3D    { return XRCamera3D{object: object(obj)} }
 func GetXRCamera3D(obj XRCamera3D) [1]Object { return obj.AsObject() }
-type XRController3D struct{ _XRController3D struct{}; object }
-func NewXRController3D(obj Object) XRController3D { return XRController3D{object: object(obj)} }
+
+type XRController3D struct {
+	_XRController3D struct{}
+	object
+}
+
+func NewXRController3D(obj Object) XRController3D    { return XRController3D{object: object(obj)} }
 func GetXRController3D(obj XRController3D) [1]Object { return obj.AsObject() }
-type XRControllerTracker struct{ _XRControllerTracker struct{}; object }
-func NewXRControllerTracker(obj Object) XRControllerTracker { return XRControllerTracker{object: object(obj)} }
+
+type XRControllerTracker struct {
+	_XRControllerTracker struct{}
+	object
+}
+
+func NewXRControllerTracker(obj Object) XRControllerTracker {
+	return XRControllerTracker{object: object(obj)}
+}
 func GetXRControllerTracker(obj XRControllerTracker) [1]Object { return obj.AsObject() }
-type XRFaceModifier3D struct{ _XRFaceModifier3D struct{}; object }
-func NewXRFaceModifier3D(obj Object) XRFaceModifier3D { return XRFaceModifier3D{object: object(obj)} }
+
+type XRFaceModifier3D struct {
+	_XRFaceModifier3D struct{}
+	object
+}
+
+func NewXRFaceModifier3D(obj Object) XRFaceModifier3D    { return XRFaceModifier3D{object: object(obj)} }
 func GetXRFaceModifier3D(obj XRFaceModifier3D) [1]Object { return obj.AsObject() }
-type XRFaceTracker struct{ _XRFaceTracker struct{}; object }
-func NewXRFaceTracker(obj Object) XRFaceTracker { return XRFaceTracker{object: object(obj)} }
+
+type XRFaceTracker struct {
+	_XRFaceTracker struct{}
+	object
+}
+
+func NewXRFaceTracker(obj Object) XRFaceTracker    { return XRFaceTracker{object: object(obj)} }
 func GetXRFaceTracker(obj XRFaceTracker) [1]Object { return obj.AsObject() }
-type XRHandModifier3D struct{ _XRHandModifier3D struct{}; object }
-func NewXRHandModifier3D(obj Object) XRHandModifier3D { return XRHandModifier3D{object: object(obj)} }
+
+type XRHandModifier3D struct {
+	_XRHandModifier3D struct{}
+	object
+}
+
+func NewXRHandModifier3D(obj Object) XRHandModifier3D    { return XRHandModifier3D{object: object(obj)} }
 func GetXRHandModifier3D(obj XRHandModifier3D) [1]Object { return obj.AsObject() }
-type XRHandTracker struct{ _XRHandTracker struct{}; object }
-func NewXRHandTracker(obj Object) XRHandTracker { return XRHandTracker{object: object(obj)} }
+
+type XRHandTracker struct {
+	_XRHandTracker struct{}
+	object
+}
+
+func NewXRHandTracker(obj Object) XRHandTracker    { return XRHandTracker{object: object(obj)} }
 func GetXRHandTracker(obj XRHandTracker) [1]Object { return obj.AsObject() }
-type XRInterface struct{ _XRInterface struct{}; object }
-func NewXRInterface(obj Object) XRInterface { return XRInterface{object: object(obj)} }
+
+type XRInterface struct {
+	_XRInterface struct{}
+	object
+}
+
+func NewXRInterface(obj Object) XRInterface    { return XRInterface{object: object(obj)} }
 func GetXRInterface(obj XRInterface) [1]Object { return obj.AsObject() }
-type XRInterfaceExtension struct{ _XRInterfaceExtension struct{}; object }
-func NewXRInterfaceExtension(obj Object) XRInterfaceExtension { return XRInterfaceExtension{object: object(obj)} }
+
+type XRInterfaceExtension struct {
+	_XRInterfaceExtension struct{}
+	object
+}
+
+func NewXRInterfaceExtension(obj Object) XRInterfaceExtension {
+	return XRInterfaceExtension{object: object(obj)}
+}
 func GetXRInterfaceExtension(obj XRInterfaceExtension) [1]Object { return obj.AsObject() }
-type XRNode3D struct{ _XRNode3D struct{}; object }
-func NewXRNode3D(obj Object) XRNode3D { return XRNode3D{object: object(obj)} }
+
+type XRNode3D struct {
+	_XRNode3D struct{}
+	object
+}
+
+func NewXRNode3D(obj Object) XRNode3D    { return XRNode3D{object: object(obj)} }
 func GetXRNode3D(obj XRNode3D) [1]Object { return obj.AsObject() }
-type XROrigin3D struct{ _XROrigin3D struct{}; object }
-func NewXROrigin3D(obj Object) XROrigin3D { return XROrigin3D{object: object(obj)} }
+
+type XROrigin3D struct {
+	_XROrigin3D struct{}
+	object
+}
+
+func NewXROrigin3D(obj Object) XROrigin3D    { return XROrigin3D{object: object(obj)} }
 func GetXROrigin3D(obj XROrigin3D) [1]Object { return obj.AsObject() }
-type XRPose struct{ _XRPose struct{}; object }
-func NewXRPose(obj Object) XRPose { return XRPose{object: object(obj)} }
+
+type XRPose struct {
+	_XRPose struct{}
+	object
+}
+
+func NewXRPose(obj Object) XRPose    { return XRPose{object: object(obj)} }
 func GetXRPose(obj XRPose) [1]Object { return obj.AsObject() }
-type XRPositionalTracker struct{ _XRPositionalTracker struct{}; object }
-func NewXRPositionalTracker(obj Object) XRPositionalTracker { return XRPositionalTracker{object: object(obj)} }
+
+type XRPositionalTracker struct {
+	_XRPositionalTracker struct{}
+	object
+}
+
+func NewXRPositionalTracker(obj Object) XRPositionalTracker {
+	return XRPositionalTracker{object: object(obj)}
+}
 func GetXRPositionalTracker(obj XRPositionalTracker) [1]Object { return obj.AsObject() }
-type XRServer struct{ _XRServer struct{}; object }
-func NewXRServer(obj Object) XRServer { return XRServer{object: object(obj)} }
+
+type XRServer struct {
+	_XRServer struct{}
+	object
+}
+
+func NewXRServer(obj Object) XRServer    { return XRServer{object: object(obj)} }
 func GetXRServer(obj XRServer) [1]Object { return obj.AsObject() }
-type XRTracker struct{ _XRTracker struct{}; object }
-func NewXRTracker(obj Object) XRTracker { return XRTracker{object: object(obj)} }
+
+type XRTracker struct {
+	_XRTracker struct{}
+	object
+}
+
+func NewXRTracker(obj Object) XRTracker    { return XRTracker{object: object(obj)} }
 func GetXRTracker(obj XRTracker) [1]Object { return obj.AsObject() }
-type XRVRS struct{ _XRVRS struct{}; object }
-func NewXRVRS(obj Object) XRVRS { return XRVRS{object: object(obj)} }
+
+type XRVRS struct {
+	_XRVRS struct{}
+	object
+}
+
+func NewXRVRS(obj Object) XRVRS    { return XRVRS{object: object(obj)} }
 func GetXRVRS(obj XRVRS) [1]Object { return obj.AsObject() }
-type ZIPPacker struct{ _ZIPPacker struct{}; object }
-func NewZIPPacker(obj Object) ZIPPacker { return ZIPPacker{object: object(obj)} }
+
+type ZIPPacker struct {
+	_ZIPPacker struct{}
+	object
+}
+
+func NewZIPPacker(obj Object) ZIPPacker    { return ZIPPacker{object: object(obj)} }
 func GetZIPPacker(obj ZIPPacker) [1]Object { return obj.AsObject() }
-type ZIPReader struct{ _ZIPReader struct{}; object }
-func NewZIPReader(obj Object) ZIPReader { return ZIPReader{object: object(obj)} }
+
+type ZIPReader struct {
+	_ZIPReader struct{}
+	object
+}
+
+func NewZIPReader(obj Object) ZIPReader    { return ZIPReader{object: object(obj)} }
 func GetZIPReader(obj ZIPReader) [1]Object { return obj.AsObject() }

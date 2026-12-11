@@ -27,7 +27,7 @@ See [Range] class for more options over the [SpinBox].
 
 Note: With the [SpinBox]'s context menu disabled, you can right-click the bottom half of the spinbox to set the value to its minimum, while right-clicking the top half sets the value to its maximum.
 
-Note: [SpinBox] relies on an underlying [LineEdit] node. To theme a [SpinBox]'s background, add theme items for [LineEdit] and customize them. The [LineEdit] has the SpinBoxInnerLineEdit theme variation, so that you can give it a distinct appearance from regular [LineEdit]s.
+Note: [SpinBox] relies on an underlying [LineEdit] node. To theme a [SpinBox]'s background and audio feedback on its text field, add theme items for [LineEdit] and customize them. The [LineEdit] has the SpinBoxInnerLineEdit theme variation, so that you can give it a distinct appearance from regular [LineEdit]s.
 
 Note: If you want to implement drag and drop for the underlying [LineEdit], you can use [Control.SetDragForwarding] on the node returned by [GetLineEdit].
 
@@ -140,24 +140,30 @@ type Instance [1]gdclass.SpinBox
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	set_horizontal_alignment   gdunsafe.Method `hash:"2312603777"`
-	get_horizontal_alignment   gdunsafe.Method `hash:"341400642"`
-	set_suffix                 gdunsafe.Method `hash:"83702148"`
-	get_suffix                 gdunsafe.Method `hash:"201670096"`
-	set_prefix                 gdunsafe.Method `hash:"83702148"`
-	get_prefix                 gdunsafe.Method `hash:"201670096"`
-	set_editable               gdunsafe.Method `hash:"2586408642"`
-	set_custom_arrow_step      gdunsafe.Method `hash:"373806689"`
-	get_custom_arrow_step      gdunsafe.Method `hash:"1740695150"`
-	set_custom_arrow_round     gdunsafe.Method `hash:"2586408642"`
-	is_custom_arrow_rounding   gdunsafe.Method `hash:"36873697"`
-	is_editable                gdunsafe.Method `hash:"36873697"`
-	set_update_on_text_changed gdunsafe.Method `hash:"2586408642"`
-	get_update_on_text_changed gdunsafe.Method `hash:"36873697"`
-	set_select_all_on_focus    gdunsafe.Method `hash:"2586408642"`
-	is_select_all_on_focus     gdunsafe.Method `hash:"36873697"`
-	apply                      gdunsafe.Method `hash:"3218959716"`
-	get_line_edit              gdunsafe.Method `hash:"4071694264"`
+	set_horizontal_alignment       gdunsafe.Method `hash:"2312603777"`
+	get_horizontal_alignment       gdunsafe.Method `hash:"341400642"`
+	set_format                     gdunsafe.Method `hash:"83702148"`
+	get_format                     gdunsafe.Method `hash:"201670096"`
+	set_plural_format              gdunsafe.Method `hash:"83702148"`
+	get_plural_format              gdunsafe.Method `hash:"201670096"`
+	set_format_auto_translate_mode gdunsafe.Method `hash:"776149714"`
+	get_format_auto_translate_mode gdunsafe.Method `hash:"2498906432"`
+	set_suffix                     gdunsafe.Method `hash:"83702148"`
+	get_suffix                     gdunsafe.Method `hash:"201670096"`
+	set_prefix                     gdunsafe.Method `hash:"83702148"`
+	get_prefix                     gdunsafe.Method `hash:"201670096"`
+	set_editable                   gdunsafe.Method `hash:"2586408642"`
+	set_custom_arrow_step          gdunsafe.Method `hash:"373806689"`
+	get_custom_arrow_step          gdunsafe.Method `hash:"1740695150"`
+	set_custom_arrow_round         gdunsafe.Method `hash:"2586408642"`
+	is_custom_arrow_rounding       gdunsafe.Method `hash:"36873697"`
+	is_editable                    gdunsafe.Method `hash:"36873697"`
+	set_update_on_text_changed     gdunsafe.Method `hash:"2586408642"`
+	get_update_on_text_changed     gdunsafe.Method `hash:"36873697"`
+	set_select_all_on_focus        gdunsafe.Method `hash:"2586408642"`
+	is_select_all_on_focus         gdunsafe.Method `hash:"36873697"`
+	apply                          gdunsafe.Method `hash:"3218959716"`
+	get_line_edit                  gdunsafe.Method `hash:"4071694264"`
 }
 
 func init() {
@@ -298,36 +304,6 @@ func (self Instance) SetUpdateOnTextChanged(value bool) Instance { //gd:SpinBox.
 }
 
 /*
-Adds the specified prefix string before the numerical value of the [SpinBox].
-
-[SpinBox]: https://pkg.go.dev/graphics.gd/classdb/SpinBox
-*/
-func (self Instance) Prefix() string { //gd:SpinBox.prefix
-	return string(class(self).GetPrefix().String())
-}
-
-// SetPrefix sets the property returned by [GetPrefix]. Returns the instance, so that property settings can be chained.
-func (self Instance) SetPrefix(value string) Instance { //gd:SpinBox.prefix
-	class(self).SetPrefix(String.From(value))
-	return self
-}
-
-/*
-Adds the specified suffix string after the numerical value of the [SpinBox].
-
-[SpinBox]: https://pkg.go.dev/graphics.gd/classdb/SpinBox
-*/
-func (self Instance) Suffix() string { //gd:SpinBox.suffix
-	return string(class(self).GetSuffix().String())
-}
-
-// SetSuffix sets the property returned by [GetSuffix]. Returns the instance, so that property settings can be chained.
-func (self Instance) SetSuffix(value string) Instance { //gd:SpinBox.suffix
-	class(self).SetSuffix(String.From(value))
-	return self
-}
-
-/*
 If not 0, sets the step when interacting with the arrow buttons of the [SpinBox].
 
 Note: [Range.Value] will still be rounded to a multiple of [Range.Step].
@@ -378,6 +354,62 @@ func (self Instance) SetSelectAllOnFocus(value bool) Instance { //gd:SpinBox.sel
 	return self
 }
 
+/*
+The formatting of the displayed numeric value, using the same rules as string's % operator (see [GDScript format strings]). If empty, the value is displayed with no special formatting. If the format string is invalid, the [SpinBox] will display "<Invalid>", with the error message available as a configuration warning.
+
+The following format strings can be used as examples:
+
+- "(%s)" displays as a number in parentheses (e.g. (6.9)).
+
+- "%d ms" displays as an integer with milliseconds unit (e.g. 420 ms).
+
+- "%0.2f%%" displays as a percentage, with 2 decimal places of precision (e.g. 21.37%).
+
+[GDScript format strings]: https://docs.godotengine.org/tutorials/scripting/gdscript/gdscript_format_string.html
+[SpinBox]: https://pkg.go.dev/graphics.gd/classdb/SpinBox
+*/
+func (self Instance) Format() string { //gd:SpinBox.format
+	return string(class(self).GetFormat().String())
+}
+
+// SetFormat sets the property returned by [GetFormat]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetFormat(value string) Instance { //gd:SpinBox.format
+	class(self).SetFormat(String.From(value))
+	return self
+}
+
+/*
+Plural version of [Format]. Used only if [Format] is not empty and [FormatAutoTranslateMode] is not disabled. If either [Format] or this contain %s the other must also use it. See also [Object.TrN].
+
+[Format]: https://pkg.go.dev/graphics.gd/classdb/SpinBox#Instance.Format
+[FormatAutoTranslateMode]: https://pkg.go.dev/graphics.gd/classdb/SpinBox#Instance.FormatAutoTranslateMode
+[Object.TrN]: https://pkg.go.dev/graphics.gd/variant/Object#TrN
+*/
+func (self Instance) PluralFormat() string { //gd:SpinBox.plural_format
+	return string(class(self).GetPluralFormat().String())
+}
+
+// SetPluralFormat sets the property returned by [GetPluralFormat]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetPluralFormat(value string) Instance { //gd:SpinBox.plural_format
+	class(self).SetPluralFormat(String.From(value))
+	return self
+}
+
+/*
+Auto-translation mode for the [Format]. Useful when the format has a word that can be translated.
+
+[Format]: https://pkg.go.dev/graphics.gd/classdb/SpinBox#Instance.Format
+*/
+func (self Instance) FormatAutoTranslateMode() Node.AutoTranslateMode { //gd:SpinBox.format_auto_translate_mode
+	return Node.AutoTranslateMode(class(self).GetFormatAutoTranslateMode())
+}
+
+// SetFormatAutoTranslateMode sets the property returned by [GetFormatAutoTranslateMode]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetFormatAutoTranslateMode(value Node.AutoTranslateMode) Instance { //gd:SpinBox.format_auto_translate_mode
+	class(self).SetFormatAutoTranslateMode(value)
+	return self
+}
+
 func (self class) SetHorizontalAlignment(alignment GUI.HorizontalAlignment) { //gd:SpinBox.set_horizontal_alignment
 	r_args := struct{ alignment GUI.HorizontalAlignment }{alignment}
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_horizontal_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
@@ -386,6 +418,44 @@ func (self class) SetHorizontalAlignment(alignment GUI.HorizontalAlignment) { //
 func (self class) GetHorizontalAlignment() GUI.HorizontalAlignment { //gd:SpinBox.get_horizontal_alignment
 	r_args := struct{}{}
 	var r_ret = gdcast.To[GUI.HorizontalAlignment](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_horizontal_alignment, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) SetFormat(format String.Readable) { //gd:SpinBox.set_format
+	r_args := struct{ format gdunsafe.String }{pointers.Get(gd.InternalString(format))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_format, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(format)
+}
+func (self class) GetFormat() String.Readable { //gd:SpinBox.get_format
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_format, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
+	return ret
+}
+func (self class) SetPluralFormat(format String.Readable) { //gd:SpinBox.set_plural_format
+	r_args := struct{ format gdunsafe.String }{pointers.Get(gd.InternalString(format))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_plural_format, gdunsafe.Shape(0|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(format)
+}
+func (self class) GetPluralFormat() String.Readable { //gd:SpinBox.get_plural_format
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_plural_format, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
+	return ret
+}
+func (self class) SetFormatAutoTranslateMode(mode Node.AutoTranslateMode) { //gd:SpinBox.set_format_auto_translate_mode
+	r_args := struct{ mode Node.AutoTranslateMode }{mode}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_format_auto_translate_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) GetFormatAutoTranslateMode() Node.AutoTranslateMode { //gd:SpinBox.get_format_auto_translate_mode
+	r_args := struct{}{}
+	var r_ret = gdcast.To[Node.AutoTranslateMode](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_format_auto_translate_mode, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

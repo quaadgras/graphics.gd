@@ -30,7 +30,11 @@ After setting the request and changing the animation playback, the one-shot node
 		Object.Get(tree, "parameters/OneShot/internal_active")
 	}
 
+Optionally, signals can be used by setting an [AnimationNodeObserverOneShot] through [AnimationTree].
+
 [AnimationNodeBlendTree]: https://pkg.go.dev/graphics.gd/classdb/AnimationNodeBlendTree
+[AnimationNodeObserverOneShot]: https://pkg.go.dev/graphics.gd/classdb/AnimationNodeObserverOneShot
+[AnimationTree]: https://pkg.go.dev/graphics.gd/classdb/AnimationTree
 */
 package AnimationNodeOneShot
 

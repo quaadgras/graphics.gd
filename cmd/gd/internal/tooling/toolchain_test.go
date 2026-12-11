@@ -14,6 +14,7 @@ import (
 
 func TestDottedVersionPrefix(t *testing.T) {
 	for reported, expect := range map[string]string{
+		"4.8.stable.official.6b1d9928d":     "4.8",
 		"4.7.2.stable.official.ed1daf0bf":   "4.7.2",
 		"4.7.stable.official.abcdef123\n":   "4.7",
 		"4.7.stable.custom_build.4923e4443": "4.7",

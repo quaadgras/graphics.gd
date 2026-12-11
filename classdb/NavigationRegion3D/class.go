@@ -363,9 +363,7 @@ func (self Instance) SetNavigationLayers(value int) Instance { //gd:NavigationRe
 }
 
 /*
-When pathfinding enters this region's navigation mesh from another regions navigation mesh the [EnterCost] value is added to the path distance for determining the shortest path.
-
-[EnterCost]: https://pkg.go.dev/graphics.gd/classdb/NavigationRegion3D#Instance.EnterCost
+When pathfinding enters this region's navigation mesh from another region's navigation mesh, this property's value is added to the path distance used to determine the shortest path.
 */
 func (self Instance) EnterCost() Float.X { //gd:NavigationRegion3D.enter_cost
 	return Float.X(Float.X(class(self).GetEnterCost()))

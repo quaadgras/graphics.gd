@@ -140,6 +140,7 @@ type Interface interface {
 	ValidatePath(path string) string
 	CreateScript() Object.Instance
 	HasNamedClasses() bool
+	GetRecognizedExtensions() []string
 	SupportsBuiltinMode() bool
 	SupportsDocumentation() bool
 	CanInheritFromFile() bool
@@ -173,13 +174,16 @@ type Interface interface {
 	ReloadAllScripts()
 	// Reloads all 'scripts' from disk and the specifics of how that happens is [ScriptLanguageExtension] specific.
 	//
+	// 'soft_reload' is always true.
+	//
 	// [ScriptLanguageExtension]: https://pkg.go.dev/graphics.gd/classdb/ScriptLanguageExtension
 	ReloadScripts(scripts []Script.Instance, soft_reload bool)
 	// Reloads the given 'script' from disk and the specifics of how that happens is [ScriptLanguageExtension] specific.
 	//
+	// 'soft_reload' is always true.
+	//
 	// [ScriptLanguageExtension]: https://pkg.go.dev/graphics.gd/classdb/ScriptLanguageExtension
 	ReloadToolScript(script Script.Instance, soft_reload bool)
-	GetRecognizedExtensions() []string
 	GetPublicFunctions() []Object.MethodInfo
 	GetPublicConstants() []Constant
 	GetPublicAnnotations() []Object.MethodInfo
@@ -245,6 +249,9 @@ func (self implementation) CreateScript() (_ Object.Instance) {
 	return
 }
 func (self implementation) HasNamedClasses() (_ bool) {
+	return
+}
+func (self implementation) GetRecognizedExtensions() (_ []string) {
 	return
 }
 func (self implementation) SupportsBuiltinMode() (_ bool) {
@@ -331,9 +338,6 @@ func (self implementation) ReloadAllScripts() {
 func (self implementation) ReloadScripts(scripts []Script.Instance, soft_reload bool) {
 }
 func (self implementation) ReloadToolScript(script Script.Instance, soft_reload bool) {
-}
-func (self implementation) GetRecognizedExtensions() (_ []string) {
-	return
 }
 func (self implementation) GetPublicFunctions() (_ []Object.MethodInfo) {
 	return
@@ -554,6 +558,18 @@ func (Instance) _has_named_classes(impl func(ptr gdclass.Receiver) bool) (cb gd.
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
+	}
+}
+func (Instance) _get_recognized_extensions(impl func(ptr gdclass.Receiver) []string) (cb gd.ExtensionClassCallVirtualFunc) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		self := gdclass.ReceiverOf(class)
+		ret := impl(self)
+		ptr, ok := pointers.End(gd.InternalPackedStrings(Packed.MakeStrings(ret...)))
+
+		if !ok {
+			return
+		}
+		gd.UnsafeSet(p_back, ptr)
 	}
 }
 func (Instance) _supports_builtin_mode(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
@@ -895,6 +911,8 @@ func (Instance) _reload_all_scripts(impl func(ptr gdclass.Receiver)) (cb gd.Exte
 /*
 Reloads all 'scripts' from disk and the specifics of how that happens is [ScriptLanguageExtension] specific.
 
+'soft_reload' is always true.
+
 [ScriptLanguageExtension]: https://pkg.go.dev/graphics.gd/classdb/ScriptLanguageExtension
 */
 func (Instance) _reload_scripts(impl func(ptr gdclass.Receiver, scripts []Script.Instance, soft_reload bool)) (cb gd.ExtensionClassCallVirtualFunc) {
@@ -910,6 +928,8 @@ func (Instance) _reload_scripts(impl func(ptr gdclass.Receiver, scripts []Script
 /*
 Reloads the given 'script' from disk and the specifics of how that happens is [ScriptLanguageExtension] specific.
 
+'soft_reload' is always true.
+
 [ScriptLanguageExtension]: https://pkg.go.dev/graphics.gd/classdb/ScriptLanguageExtension
 */
 func (Instance) _reload_tool_script(impl func(ptr gdclass.Receiver, script Script.Instance, soft_reload bool)) (cb gd.ExtensionClassCallVirtualFunc) {
@@ -920,18 +940,6 @@ func (Instance) _reload_tool_script(impl func(ptr gdclass.Receiver, script Scrip
 		var soft_reload = gd.UnsafeGet[bool](p_args, 1)
 		self := gdclass.ReceiverOf(class)
 		impl(self, script, soft_reload)
-	}
-}
-func (Instance) _get_recognized_extensions(impl func(ptr gdclass.Receiver) []string) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		self := gdclass.ReceiverOf(class)
-		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalPackedStrings(Packed.MakeStrings(ret...)))
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
 	}
 }
 func (Instance) _get_public_functions(impl func(ptr gdclass.Receiver) []Object.MethodInfo) (cb gd.ExtensionClassCallVirtualFunc) {
@@ -1270,6 +1278,18 @@ func (class) _has_named_classes(impl func(ptr gdclass.Receiver) bool) (cb gd.Ext
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self)
 		gd.UnsafeSet(p_back, ret)
+	}
+}
+func (class) _get_recognized_extensions(impl func(ptr gdclass.Receiver) Packed.Strings) (cb gd.ExtensionClassCallVirtualFunc) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		self := gdclass.ReceiverOf(class)
+		ret := impl(self)
+		ptr, ok := pointers.End(gd.InternalPackedStrings(ret))
+
+		if !ok {
+			return
+		}
+		gd.UnsafeSet(p_back, ptr)
 	}
 }
 func (class) _supports_builtin_mode(impl func(ptr gdclass.Receiver) bool) (cb gd.ExtensionClassCallVirtualFunc) {
@@ -1618,18 +1638,6 @@ func (class) _reload_tool_script(impl func(ptr gdclass.Receiver, script [1]gdcla
 		impl(self, script, soft_reload)
 	}
 }
-func (class) _get_recognized_extensions(impl func(ptr gdclass.Receiver) Packed.Strings) (cb gd.ExtensionClassCallVirtualFunc) {
-	return func(class any, p_args, p_back gdunsafe.Pointer) {
-		self := gdclass.ReceiverOf(class)
-		ret := impl(self)
-		ptr, ok := pointers.End(gd.InternalPackedStrings(ret))
-
-		if !ok {
-			return
-		}
-		gd.UnsafeSet(p_back, ptr)
-	}
-}
 func (class) _get_public_functions(impl func(ptr gdclass.Receiver) Array.Contains[Dictionary.Any]) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
@@ -1784,6 +1792,8 @@ func (self class) Virtual(name string) reflect.Value {
 		return reflect.ValueOf(self._create_script)
 	case "_has_named_classes":
 		return reflect.ValueOf(self._has_named_classes)
+	case "_get_recognized_extensions":
+		return reflect.ValueOf(self._get_recognized_extensions)
 	case "_supports_builtin_mode":
 		return reflect.ValueOf(self._supports_builtin_mode)
 	case "_supports_documentation":
@@ -1846,8 +1856,6 @@ func (self class) Virtual(name string) reflect.Value {
 		return reflect.ValueOf(self._reload_scripts)
 	case "_reload_tool_script":
 		return reflect.ValueOf(self._reload_tool_script)
-	case "_get_recognized_extensions":
-		return reflect.ValueOf(self._get_recognized_extensions)
 	case "_get_public_functions":
 		return reflect.ValueOf(self._get_public_functions)
 	case "_get_public_constants":
@@ -1911,6 +1919,8 @@ func (self Instance) Virtual(name string) reflect.Value {
 		return reflect.ValueOf(self._create_script)
 	case "_has_named_classes":
 		return reflect.ValueOf(self._has_named_classes)
+	case "_get_recognized_extensions":
+		return reflect.ValueOf(self._get_recognized_extensions)
 	case "_supports_builtin_mode":
 		return reflect.ValueOf(self._supports_builtin_mode)
 	case "_supports_documentation":
@@ -1973,8 +1983,6 @@ func (self Instance) Virtual(name string) reflect.Value {
 		return reflect.ValueOf(self._reload_scripts)
 	case "_reload_tool_script":
 		return reflect.ValueOf(self._reload_tool_script)
-	case "_get_recognized_extensions":
-		return reflect.ValueOf(self._get_recognized_extensions)
 	case "_get_public_functions":
 		return reflect.ValueOf(self._get_public_functions)
 	case "_get_public_constants":

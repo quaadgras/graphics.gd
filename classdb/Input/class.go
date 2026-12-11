@@ -42,6 +42,7 @@ import "graphics.gd/variant/Float"
 import "graphics.gd/variant/Object"
 import "graphics.gd/variant/Packed"
 import "graphics.gd/variant/Path"
+import "graphics.gd/variant/Quaternion"
 import "graphics.gd/variant/RID"
 import "graphics.gd/variant/RefCounted"
 import "graphics.gd/variant/String"
@@ -113,83 +114,91 @@ type Instance [1]gdclass.Input
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	is_anything_pressed                         gdunsafe.Method `hash:"36873697"`
-	is_key_pressed                              gdunsafe.Method `hash:"1938909964"`
-	is_physical_key_pressed                     gdunsafe.Method `hash:"1938909964"`
-	is_key_label_pressed                        gdunsafe.Method `hash:"1938909964"`
-	is_mouse_button_pressed                     gdunsafe.Method `hash:"1821097125"`
-	is_joy_button_pressed                       gdunsafe.Method `hash:"787208542"`
-	is_action_pressed                           gdunsafe.Method `hash:"1558498928"`
-	is_action_just_pressed                      gdunsafe.Method `hash:"1558498928"`
-	is_action_just_released                     gdunsafe.Method `hash:"1558498928"`
-	is_action_just_pressed_by_event             gdunsafe.Method `hash:"551972873"`
-	is_action_just_released_by_event            gdunsafe.Method `hash:"551972873"`
-	get_action_strength                         gdunsafe.Method `hash:"801543509"`
-	get_action_raw_strength                     gdunsafe.Method `hash:"801543509"`
-	get_axis                                    gdunsafe.Method `hash:"1958752504"`
-	get_vector                                  gdunsafe.Method `hash:"2479607902"`
-	add_joy_mapping                             gdunsafe.Method `hash:"1168363258"`
-	remove_joy_mapping                          gdunsafe.Method `hash:"83702148"`
-	is_joy_known                                gdunsafe.Method `hash:"3067735520"`
-	get_joy_axis                                gdunsafe.Method `hash:"4063175957"`
-	get_joy_name                                gdunsafe.Method `hash:"990163283"`
-	get_joy_guid                                gdunsafe.Method `hash:"844755477"`
-	get_joy_info                                gdunsafe.Method `hash:"3485342025"`
-	should_ignore_device                        gdunsafe.Method `hash:"2522259332"`
-	get_connected_joypads                       gdunsafe.Method `hash:"2915620761"`
-	get_joy_vibration_strength                  gdunsafe.Method `hash:"3114997196"`
-	get_joy_vibration_duration                  gdunsafe.Method `hash:"4025615559"`
-	get_joy_vibration_remaining_duration        gdunsafe.Method `hash:"4025615559"`
-	is_joy_vibrating                            gdunsafe.Method `hash:"3067735520"`
-	has_joy_vibration                           gdunsafe.Method `hash:"1116898809"`
-	start_joy_vibration                         gdunsafe.Method `hash:"2576575033"`
-	stop_joy_vibration                          gdunsafe.Method `hash:"1286410249"`
-	vibrate_handheld                            gdunsafe.Method `hash:"544894297"`
-	set_ignore_joypad_on_unfocused_application  gdunsafe.Method `hash:"2586408642"`
-	is_ignoring_joypad_on_unfocused_application gdunsafe.Method `hash:"36873697"`
-	get_gravity                                 gdunsafe.Method `hash:"3360562783"`
-	get_accelerometer                           gdunsafe.Method `hash:"3360562783"`
-	get_magnetometer                            gdunsafe.Method `hash:"3360562783"`
-	get_gyroscope                               gdunsafe.Method `hash:"3360562783"`
-	get_joy_accelerometer                       gdunsafe.Method `hash:"711720468"`
-	get_joy_gravity                             gdunsafe.Method `hash:"711720468"`
-	get_joy_gyroscope                           gdunsafe.Method `hash:"711720468"`
-	get_joy_motion_sensors_rate                 gdunsafe.Method `hash:"2339986948"`
-	is_joy_motion_sensors_enabled               gdunsafe.Method `hash:"1116898809"`
-	set_joy_motion_sensors_enabled              gdunsafe.Method `hash:"300928843"`
-	has_joy_motion_sensors                      gdunsafe.Method `hash:"1116898809"`
-	start_joy_motion_sensors_calibration        gdunsafe.Method `hash:"1286410249"`
-	stop_joy_motion_sensors_calibration         gdunsafe.Method `hash:"1286410249"`
-	clear_joy_motion_sensors_calibration        gdunsafe.Method `hash:"1286410249"`
-	get_joy_motion_sensors_calibration          gdunsafe.Method `hash:"3485342025"`
-	set_joy_motion_sensors_calibration          gdunsafe.Method `hash:"64545446"`
-	is_joy_motion_sensors_calibrated            gdunsafe.Method `hash:"1116898809"`
-	is_joy_motion_sensors_calibrating           gdunsafe.Method `hash:"1116898809"`
-	set_gravity                                 gdunsafe.Method `hash:"3460891852"`
-	set_accelerometer                           gdunsafe.Method `hash:"3460891852"`
-	set_magnetometer                            gdunsafe.Method `hash:"3460891852"`
-	set_gyroscope                               gdunsafe.Method `hash:"3460891852"`
-	set_joy_light                               gdunsafe.Method `hash:"2878471219"`
-	has_joy_light                               gdunsafe.Method `hash:"1116898809"`
-	get_last_mouse_velocity                     gdunsafe.Method `hash:"1497962370"`
-	get_last_mouse_screen_velocity              gdunsafe.Method `hash:"1497962370"`
-	get_mouse_button_mask                       gdunsafe.Method `hash:"2512161324"`
-	set_mouse_mode                              gdunsafe.Method `hash:"2228490894"`
-	get_mouse_mode                              gdunsafe.Method `hash:"965286182"`
-	warp_mouse                                  gdunsafe.Method `hash:"743155724"`
-	action_press                                gdunsafe.Method `hash:"1713091165"`
-	action_release                              gdunsafe.Method `hash:"3304788590"`
-	set_default_cursor_shape                    gdunsafe.Method `hash:"2124816902"`
-	get_current_cursor_shape                    gdunsafe.Method `hash:"3455658929"`
-	set_custom_mouse_cursor                     gdunsafe.Method `hash:"703945977"`
-	parse_input_event                           gdunsafe.Method `hash:"3754044979"`
-	set_use_accumulated_input                   gdunsafe.Method `hash:"2586408642"`
-	is_using_accumulated_input                  gdunsafe.Method `hash:"2240911060"`
-	flush_buffered_events                       gdunsafe.Method `hash:"3218959716"`
-	set_emulate_mouse_from_touch                gdunsafe.Method `hash:"2586408642"`
-	is_emulating_mouse_from_touch               gdunsafe.Method `hash:"36873697"`
-	set_emulate_touch_from_mouse                gdunsafe.Method `hash:"2586408642"`
-	is_emulating_touch_from_mouse               gdunsafe.Method `hash:"36873697"`
+	is_anything_pressed                             gdunsafe.Method `hash:"36873697"`
+	is_key_pressed                                  gdunsafe.Method `hash:"1938909964"`
+	is_physical_key_pressed                         gdunsafe.Method `hash:"1938909964"`
+	is_key_label_pressed                            gdunsafe.Method `hash:"1938909964"`
+	is_mouse_button_pressed                         gdunsafe.Method `hash:"1821097125"`
+	is_joy_button_pressed                           gdunsafe.Method `hash:"787208542"`
+	is_action_pressed                               gdunsafe.Method `hash:"1558498928"`
+	is_action_just_pressed                          gdunsafe.Method `hash:"1558498928"`
+	is_action_just_released                         gdunsafe.Method `hash:"1558498928"`
+	is_action_just_pressed_by_event                 gdunsafe.Method `hash:"551972873"`
+	is_action_just_released_by_event                gdunsafe.Method `hash:"551972873"`
+	get_action_strength                             gdunsafe.Method `hash:"801543509"`
+	get_action_raw_strength                         gdunsafe.Method `hash:"801543509"`
+	get_axis                                        gdunsafe.Method `hash:"1958752504"`
+	get_vector                                      gdunsafe.Method `hash:"2479607902"`
+	add_joy_mapping                                 gdunsafe.Method `hash:"1168363258"`
+	remove_joy_mapping                              gdunsafe.Method `hash:"83702148"`
+	is_joy_known                                    gdunsafe.Method `hash:"3067735520"`
+	get_joy_axis                                    gdunsafe.Method `hash:"4063175957"`
+	get_joy_name                                    gdunsafe.Method `hash:"990163283"`
+	get_joy_guid                                    gdunsafe.Method `hash:"844755477"`
+	get_joy_info                                    gdunsafe.Method `hash:"3485342025"`
+	should_ignore_device                            gdunsafe.Method `hash:"2522259332"`
+	get_connected_joypads                           gdunsafe.Method `hash:"2915620761"`
+	get_joy_vibration_strength                      gdunsafe.Method `hash:"3114997196"`
+	get_joy_vibration_duration                      gdunsafe.Method `hash:"4025615559"`
+	get_joy_vibration_remaining_duration            gdunsafe.Method `hash:"4025615559"`
+	is_joy_vibrating                                gdunsafe.Method `hash:"3067735520"`
+	has_joy_vibration                               gdunsafe.Method `hash:"1116898809"`
+	start_joy_vibration                             gdunsafe.Method `hash:"2576575033"`
+	stop_joy_vibration                              gdunsafe.Method `hash:"1286410249"`
+	vibrate_handheld                                gdunsafe.Method `hash:"544894297"`
+	set_ignore_joypad_on_unfocused_application      gdunsafe.Method `hash:"2586408642"`
+	is_ignoring_joypad_on_unfocused_application     gdunsafe.Method `hash:"36873697"`
+	get_gravity                                     gdunsafe.Method `hash:"3360562783"`
+	get_accelerometer                               gdunsafe.Method `hash:"3360562783"`
+	get_magnetometer                                gdunsafe.Method `hash:"3360562783"`
+	get_gyroscope                                   gdunsafe.Method `hash:"3360562783"`
+	get_device_orientation                          gdunsafe.Method `hash:"1222331677"`
+	get_joy_accelerometer                           gdunsafe.Method `hash:"711720468"`
+	get_joy_gravity                                 gdunsafe.Method `hash:"711720468"`
+	get_joy_gyroscope                               gdunsafe.Method `hash:"711720468"`
+	get_joy_motion_sensors_rate                     gdunsafe.Method `hash:"2339986948"`
+	is_joy_motion_sensors_enabled                   gdunsafe.Method `hash:"1116898809"`
+	set_joy_motion_sensors_enabled                  gdunsafe.Method `hash:"300928843"`
+	has_joy_motion_sensors                          gdunsafe.Method `hash:"1116898809"`
+	start_joy_motion_sensors_calibration            gdunsafe.Method `hash:"1286410249"`
+	stop_joy_motion_sensors_calibration             gdunsafe.Method `hash:"1286410249"`
+	clear_joy_motion_sensors_calibration            gdunsafe.Method `hash:"1286410249"`
+	get_joy_motion_sensors_calibration              gdunsafe.Method `hash:"3485342025"`
+	set_joy_motion_sensors_calibration              gdunsafe.Method `hash:"64545446"`
+	is_joy_motion_sensors_calibrated                gdunsafe.Method `hash:"1116898809"`
+	is_joy_motion_sensors_calibrating               gdunsafe.Method `hash:"1116898809"`
+	set_joy_motion_sensors_auto_calibration_enabled gdunsafe.Method `hash:"300928843"`
+	is_joy_motion_sensors_auto_calibration_enabled  gdunsafe.Method `hash:"1116898809"`
+	get_joy_touchpad_finger_position                gdunsafe.Method `hash:"4135671252"`
+	get_joy_touchpad_finger_pressure                gdunsafe.Method `hash:"4212583121"`
+	get_joy_touchpad_fingers                        gdunsafe.Method `hash:"3923454890"`
+	get_joy_num_touchpads                           gdunsafe.Method `hash:"923996154"`
+	set_gravity                                     gdunsafe.Method `hash:"3460891852"`
+	set_accelerometer                               gdunsafe.Method `hash:"3460891852"`
+	set_magnetometer                                gdunsafe.Method `hash:"3460891852"`
+	set_gyroscope                                   gdunsafe.Method `hash:"3460891852"`
+	set_device_orientation                          gdunsafe.Method `hash:"1727505552"`
+	set_joy_light                                   gdunsafe.Method `hash:"2878471219"`
+	has_joy_light                                   gdunsafe.Method `hash:"1116898809"`
+	get_last_mouse_velocity                         gdunsafe.Method `hash:"1497962370"`
+	get_last_mouse_screen_velocity                  gdunsafe.Method `hash:"1497962370"`
+	get_mouse_button_mask                           gdunsafe.Method `hash:"2512161324"`
+	set_mouse_mode                                  gdunsafe.Method `hash:"2228490894"`
+	get_mouse_mode                                  gdunsafe.Method `hash:"965286182"`
+	warp_mouse                                      gdunsafe.Method `hash:"743155724"`
+	action_press                                    gdunsafe.Method `hash:"1713091165"`
+	action_release                                  gdunsafe.Method `hash:"3304788590"`
+	set_default_cursor_shape                        gdunsafe.Method `hash:"2124816902"`
+	get_current_cursor_shape                        gdunsafe.Method `hash:"3455658929"`
+	set_custom_mouse_cursor                         gdunsafe.Method `hash:"703945977"`
+	parse_input_event                               gdunsafe.Method `hash:"3754044979"`
+	set_use_accumulated_input                       gdunsafe.Method `hash:"2586408642"`
+	is_using_accumulated_input                      gdunsafe.Method `hash:"2240911060"`
+	flush_buffered_events                           gdunsafe.Method `hash:"3218959716"`
+	set_emulate_mouse_from_touch                    gdunsafe.Method `hash:"2586408642"`
+	is_emulating_mouse_from_touch                   gdunsafe.Method `hash:"36873697"`
+	set_emulate_touch_from_mouse                    gdunsafe.Method `hash:"2586408642"`
+	is_emulating_touch_from_mouse                   gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -487,7 +496,7 @@ func IsActionJustReleasedByEvent(action string, event InputEvent.Instance, exact
 }
 
 /*
-Returns a value between 0 and 1 representing the intensity of the given action. In a joypad, for example, the further away the axis (analog sticks or L2, R2 triggers) is from the dead zone, the closer the value will be to 1. If the action is mapped to a control that has no axis such as the keyboard, the value returned will be 0 or 1.
+Returns a value between 0.0 and 1.0 representing the intensity of the given action. In a joypad, for example, the further away the axis (analog sticks or L2, R2 triggers) is from the dead zone, the closer the value will be to 1.0. If the action is mapped to a control that has no axis such as the keyboard, the value returned will be 0.0 or 1.0.
 
 If 'exact_match' is false, it ignores additional input modifiers for [InputEventKey] and [InputEventMouseButton] events, and the direction for [InputEventJoypadMotion] events.
 
@@ -500,7 +509,7 @@ func GetActionStrength(action string, exact_match bool) Float.X { //gd:Input.get
 }
 
 /*
-Returns a value between 0 and 1 representing the raw intensity of the given action, ignoring the action's deadzone. In most cases, you should use [GetActionStrength] instead.
+Returns a value between 0.0 and 1.0 representing the raw intensity of the given action, ignoring the action's deadzone. In most cases, you should use [GetActionStrength] instead.
 
 If 'exact_match' is false, it ignores additional input modifiers for [InputEventKey] and [InputEventMouseButton] events, and the direction for [InputEventJoypadMotion] events.
 
@@ -513,7 +522,7 @@ func GetActionRawStrength(action string, exact_match bool) Float.X { //gd:Input.
 }
 
 /*
-Get axis input by specifying two actions, one negative and one positive.
+Returns axis input value by specifying two actions, one negative and one positive.
 
 This is a shorthand for writing Input.get_action_strength("positive_action") - Input.get_action_strength("negative_action").
 */
@@ -522,29 +531,33 @@ func GetAxis(negative_action string, positive_action string) Float.X { //gd:Inpu
 }
 
 /*
-Gets an input vector by specifying four actions for the positive and negative X and Y axes.
+Returns an input vector by specifying four actions for the positive and negative X and Y axes.
 
-This method is useful when getting vector input, such as from a joystick, directional pad, arrows, or WASD. The vector has its length limited to 1 and has a circular deadzone, which is useful for using vector input as movement.
+This method is useful when getting vector input, such as from a joystick, directional pad, arrows, or WASD. The vector has its length limited to 1.0 and has a circular deadzone, which is useful for using vector input as movement.
 
-By default, the deadzone is automatically calculated from the average of the action deadzones. However, you can override the deadzone to be whatever you want (on the range of 0 to 1).
+By default, the deadzone is automatically calculated from the average of the action deadzones. However, you can override the deadzone to be whatever you want (on the range of 0.0 to 1.0).
 */
 func GetVector(negative_x string, positive_x string, negative_y string, positive_y string) Vector2.XY { //gd:Input.get_vector
 	return Vector2.XY(Advanced().GetVector(String.Name(String.From(negative_x)), String.Name(String.From(positive_x)), String.Name(String.From(negative_y)), String.Name(String.From(positive_y)), float64(-1.0)))
 }
 
 /*
-Gets an input vector by specifying four actions for the positive and negative X and Y axes.
+Returns an input vector by specifying four actions for the positive and negative X and Y axes.
 
-This method is useful when getting vector input, such as from a joystick, directional pad, arrows, or WASD. The vector has its length limited to 1 and has a circular deadzone, which is useful for using vector input as movement.
+This method is useful when getting vector input, such as from a joystick, directional pad, arrows, or WASD. The vector has its length limited to 1.0 and has a circular deadzone, which is useful for using vector input as movement.
 
-By default, the deadzone is automatically calculated from the average of the action deadzones. However, you can override the deadzone to be whatever you want (on the range of 0 to 1).
+By default, the deadzone is automatically calculated from the average of the action deadzones. However, you can override the deadzone to be whatever you want (on the range of 0.0 to 1.0).
 */
 func GetVectorOptions(negative_x string, positive_x string, negative_y string, positive_y string, deadzone Float.X) Vector2.XY { //gd:Input.get_vector
 	return Vector2.XY(Advanced().GetVector(String.Name(String.From(negative_x)), String.Name(String.From(positive_x)), String.Name(String.From(negative_y)), String.Name(String.From(positive_y)), float64(deadzone)))
 }
 
 /*
-Adds a new mapping entry (in SDL2 format) to the mapping database. Optionally update already connected devices.
+Adds a new joypad mapping entry (in SDL format) to the mapping database, and optionally updates the already connected devices.
+
+Note: See [SDL documentation] for more information about the SDL controller mapping format.
+
+[SDL documentation]: https://wiki.libsdl.org/SDL3/SDL_AddGamepadMapping#remarks
 */
 func AddJoyMapping(mapping string, update_existing bool) { //gd:Input.add_joy_mapping
 	Advanced().AddJoyMapping(String.From(mapping), update_existing)
@@ -574,9 +587,9 @@ func GetJoyAxis(device Device, axis JoyAxis) Float.X { //gd:Input.get_joy_axis
 }
 
 /*
-Returns the name of the joypad at the specified device index, e.g. PS4 Controller. Godot uses the [SDL2 game controller database] to determine gamepad names.
+Returns the name of the joypad at the specified device index, e.g. PS4 Controller. Godot uses the [SDL game controller database] to determine gamepad names.
 
-[SDL2 game controller database]: https://github.com/gabomdq/SDL_GameControllerDB
+[SDL game controller database]: https://github.com/gabomdq/SDL_GameControllerDB
 */
 func GetJoyName(device Device) string { //gd:Input.get_joy_name
 	return string(Advanced().GetJoyName(int64(device)).String())
@@ -584,8 +597,6 @@ func GetJoyName(device Device) string { //gd:Input.get_joy_name
 
 /*
 Returns an SDL-compatible device GUID on platforms that use gamepad remapping, e.g. 030000004c050000c405000000010000. Returns an empty string if it cannot be found. Godot uses SDL's internal mappings, supplemented by community-contributed mappings, to determine gamepad names and mappings based on this GUID.
-
-On Windows, all XInput joypad GUIDs will be overridden by Godot to __XINPUT_DEVICE__, because their mappings are the same.
 */
 func GetJoyGuid(device Device) string { //gd:Input.get_joy_guid
 	return string(Advanced().GetJoyGuid(int64(device)).String())
@@ -617,11 +628,11 @@ func GetJoyInfo(device Device) JoyInfo { //gd:Input.get_joy_info
 }
 
 /*
-Queries whether an input device should be ignored or not. Devices can be ignored by setting the environment variable SDL_GAMECONTROLLER_IGNORE_DEVICES. Read the [SDL documentation] for more information.
+Queries whether an input device should be ignored or not. Devices can be ignored by setting the environment variable SDL_GAMECONTROLLER_IGNORE_DEVICES. See [SDL documentation] for more information.
 
 Note: Some 3rd party tools can contribute to the list of ignored devices. For example, SteamInput creates virtual devices from physical devices for remapping purposes. To avoid handling the same input device twice, the original device is added to the ignore list.
 
-[SDL documentation]: https://wiki.libsdl.org/SDL2
+[SDL documentation]: https://wiki.libsdl.org/SDL3/SDL_HINT_GAMECONTROLLER_IGNORE_DEVICES
 */
 func ShouldIgnoreDevice(vendor_id int, product_id int) bool { //gd:Input.should_ignore_device
 	return bool(Advanced().ShouldIgnoreDevice(int64(vendor_id), int64(product_id)))
@@ -684,7 +695,7 @@ func HasJoyVibration(device Device) bool { //gd:Input.has_joy_vibration
 }
 
 /*
-Starts to vibrate the joypad. See also [HasJoyVibration] and [IsJoyVibrating].
+Starts vibrating the joypad. See also [HasJoyVibration] and [IsJoyVibrating].
 
 Joypads usually come with two rumble motors, a strong and a weak one.
 
@@ -712,7 +723,7 @@ func StopJoyVibration(device Device) { //gd:Input.stop_joy_vibration
 }
 
 /*
-Vibrate the handheld device for the specified duration in milliseconds.
+Starts vibrating the handheld device for the specified duration in milliseconds.
 
 'amplitude' is the strength of the vibration, as a value between 0.0 and 1.0. If set to -1.0, the default vibration strength of the device is used.
 
@@ -733,7 +744,7 @@ func VibrateHandheld() { //gd:Input.vibrate_handheld
 }
 
 /*
-Vibrate the handheld device for the specified duration in milliseconds.
+Starts vibrating the handheld device for the specified duration in milliseconds.
 
 'amplitude' is the strength of the vibration, as a value between 0.0 and 1.0. If set to -1.0, the default vibration strength of the device is used.
 
@@ -809,6 +820,26 @@ func GetGyroscope() Vector3.XYZ { //gd:Input.get_gyroscope
 }
 
 /*
+Returns the device's orientation as a [Quaternion.IJKX], using hardware-level sensor fusion for stable, drift-free results. If the device does not support orientation sensing, the method returns [Quaternion.Identity].
+
+The returned quaternion represents the rotation from the device coordinate frame to the world coordinate frame. In portrait mode, the device's coordinate system is: X right, Y up, Z towards viewer.
+
+Note: This method only works on Android and iOS. On other platforms, it always returns [Quaternion.Identity].
+
+Note: For Android, [ProjectSettings] "input_devices/sensors/enable_device_orientation" must be enabled.
+
+	var orientation = Input.GetDeviceOrientation()
+	var euler = Quaternion.EulerRadians(Angle.OrderYXZ, orientation)
+	var roll = euler.Z // Device roll angle in radians.
+
+[ProjectSettings]: https://pkg.go.dev/graphics.gd/classdb/ProjectSettings
+[Quaternion.IJKX]: https://pkg.go.dev/graphics.gd/variant/Quaternion#IJKX
+*/
+func GetDeviceOrientation() Quaternion.IJKX { //gd:Input.get_device_orientation
+	return Quaternion.IJKX(Advanced().GetDeviceOrientation())
+}
+
+/*
 Returns the acceleration, including the force of gravity, in m/s² of the joypad's accelerometer sensor, if the joypad has one and it's currently enabled. Otherwise, the method returns [Vector3.Zero]. See also [GetJoyGravity] and [SetJoyMotionSensorsEnabled].
 
 For a joypad held in front of you, the returned axes are defined as follows:
@@ -821,7 +852,7 @@ For a joypad held in front of you, the returned axes are defined as follows:
 
 The gravity part value is measured as a vector with length of 9.8 away from the center of the Earth, which is a negative Y value.
 
-Note: This feature is only supported on Windows, Linux, and macOS. On iOS, joypad accelerometer sensor reading is not supported due to OS limitations.
+Note: This feature is only supported on Windows, Linux, macOS, and iOS.
 */
 func GetJoyAccelerometer(device Device) Vector3.XYZ { //gd:Input.get_joy_accelerometer
 	return Vector3.XYZ(Advanced().GetJoyAccelerometer(int64(device)))
@@ -840,7 +871,7 @@ For a joypad held in front of you, the returned axes are defined as follows:
 
 The gravity part value is measured as a vector with length of 9.8 away from the center of the Earth, which is a negative Y value.
 
-Note: This feature is only supported on Windows, Linux, and macOS. On iOS, joypad accelerometer sensor reading is not supported due to OS limitations.
+Note: This feature is only supported on Windows, Linux, macOS, and iOS.
 */
 func GetJoyGravity(device Device) Vector3.XYZ { //gd:Input.get_joy_gravity
 	return Vector3.XYZ(Advanced().GetJoyGravity(int64(device)))
@@ -877,7 +908,7 @@ func GetJoyMotionSensorsRate(device Device) Float.X { //gd:Input.get_joy_motion_
 }
 
 /*
-Returns true if the requested joypad has motion sensors (accelerometer and gyroscope) and they are currently enabled. See also [SetJoyMotionSensorsEnabled] and [HasJoyMotionSensors].
+Returns true if the requested joypad has motion sensors (gyroscope and/or accelerometer) and they are currently enabled. See also [SetJoyMotionSensorsEnabled] and [HasJoyMotionSensors].
 
 See [StartJoyMotionSensorsCalibration] for an example on how to use joypad motion sensors and calibration in your games.
 
@@ -888,7 +919,9 @@ func IsJoyMotionSensorsEnabled(device Device) bool { //gd:Input.is_joy_motion_se
 }
 
 /*
-Enables or disables the motion sensors (accelerometer and gyroscope), if available, on the specified joypad.
+Enables or disables the motion sensors (gyroscope and/or accelerometer), if available, on the specified joypad.
+
+While the motion sensors are enabled, the gyroscope is calibrated automatically by default; see [SetJoyMotionSensorsAutoCalibrationEnabled].
 
 See [StartJoyMotionSensorsCalibration] for an example on how to use joypad motion sensors and calibration in your games.
 
@@ -901,9 +934,7 @@ func SetJoyMotionSensorsEnabled(device Device, enable bool) { //gd:Input.set_joy
 }
 
 /*
-Returns true if the joypad has motion sensors (accelerometer and gyroscope).
-
-Note: On iOS, joypad accelerometer sensor reading is not supported due to OS limitations.
+Returns true if the joypad has motion sensors (gyroscope and/or accelerometer).
 
 Note: This feature is only supported on Windows, Linux, macOS, and iOS.
 */
@@ -912,9 +943,11 @@ func HasJoyMotionSensors(device Device) bool { //gd:Input.has_joy_motion_sensors
 }
 
 /*
-Starts the process of calibrating the specified joypad's gyroscope, if it has one.
+Starts the process of manually calibrating the specified joypad's gyroscope, if it has one.
 
 Once a joypad's gyroscope has been calibrated correctly (e.g. laying still on a table without being rotated), [GetJoyGyroscope] will return values close or equal to [Vector3.Zero] when the joypad is not being rotated.
+
+Since the gyroscope is calibrated automatically by default (see [SetJoyMotionSensorsAutoCalibrationEnabled]), most games don't need to calibrate manually. If automatic calibration is enabled, it's paused while the manual calibration is in progress, and resumes when [StopJoyMotionSensorsCalibration] is called.
 
 Here's an example of how to use joypad gyroscope and gyroscope calibration in your games:
 
@@ -984,7 +1017,7 @@ func StartJoyMotionSensorsCalibration(device Device) { //gd:Input.start_joy_moti
 }
 
 /*
-Stops the calibration process of the specified joypad's motion sensors.
+Stops the manual calibration process of the specified joypad's motion sensors.
 
 See [StartJoyMotionSensorsCalibration] for an example on how to use joypad motion sensors and calibration in your games.
 
@@ -1043,7 +1076,7 @@ func IsJoyMotionSensorsCalibrated(device Device) bool { //gd:Input.is_joy_motion
 }
 
 /*
-Returns true if the joypad's motion sensors are currently being calibrated.
+Returns true if the joypad's motion sensors are currently being manually calibrated.
 
 See [StartJoyMotionSensorsCalibration] for an example on how to use joypad motion sensors and calibration in your games.
 
@@ -1051,6 +1084,70 @@ Note: This feature is only supported on Windows, Linux, macOS, and iOS.
 */
 func IsJoyMotionSensorsCalibrating(device Device) bool { //gd:Input.is_joy_motion_sensors_calibrating
 	return bool(Advanced().IsJoyMotionSensorsCalibrating(int64(device)))
+}
+
+/*
+Enables or disables automatic calibration of the joypad's gyroscope. Automatic calibration is enabled by default, so most games don't need to call this or perform any calibration.
+
+While enabled, the gyroscope calibration is continuously refined whenever the joypad is detected to be held still, easing corrections in gradually. This removes the need for a dedicated calibration step in most games and keeps up with calibration drift, e.g. from the controller warming up during play.
+
+When automatic calibration is disabled, the last calibrated values remain in effect.
+
+Note: This feature is only supported on Windows, Linux, macOS, and iOS.
+*/
+func SetJoyMotionSensorsAutoCalibrationEnabled(device Device, enable bool) { //gd:Input.set_joy_motion_sensors_auto_calibration_enabled
+	Advanced().SetJoyMotionSensorsAutoCalibrationEnabled(int64(device), enable)
+}
+
+/*
+Returns true if automatic calibration is enabled on the joypad's motion sensors. Automatic calibration is enabled by default. See also [SetJoyMotionSensorsAutoCalibrationEnabled].
+
+Note: This feature is only supported on Windows, Linux, macOS, and iOS.
+*/
+func IsJoyMotionSensorsAutoCalibrationEnabled(device Device) bool { //gd:Input.is_joy_motion_sensors_auto_calibration_enabled
+	return bool(Advanced().IsJoyMotionSensorsAutoCalibrationEnabled(int64(device)))
+}
+
+/*
+Returns the position of the specified finger on the specified touchpad on the joypad. The X and Y values, if the specified finger is touching the specified touchpad, are in the range from 0.0 to 1.0, with (0.0, 0.0) representing the top-left corner of the touchpad and (1.0, 1.0) representing the bottom-right corner.
+
+If the joypad doesn't have the specified touchpad or the specified finger is not currently touching the touchpad, this method returns Vector2(-1.0, -1.0).
+
+Note: This feature is only supported on Windows, Linux, macOS, and iOS.
+*/
+func GetJoyTouchpadFingerPosition(device Device, finger int, touchpad int) Vector2.XY { //gd:Input.get_joy_touchpad_finger_position
+	return Vector2.XY(Advanced().GetJoyTouchpadFingerPosition(int64(device), int64(finger), int64(touchpad)))
+}
+
+/*
+Returns the pressure of the specified finger on the specified touchpad on the joypad. The return value, if the specified finger is touching the specified touchpad, is in the range from 0.0 to 1.0.
+
+If the joypad doesn't have the specified touchpad or the specified finger is not currently touching the touchpad, this method returns -1.0.
+
+Note: This feature is only supported on Windows, Linux, macOS, and iOS.
+*/
+func GetJoyTouchpadFingerPressure(device Device, finger int, touchpad int) Float.X { //gd:Input.get_joy_touchpad_finger_pressure
+	return Float.X(Float.X(Advanced().GetJoyTouchpadFingerPressure(int64(device), int64(finger), int64(touchpad))))
+}
+
+/*
+Returns an array of finger IDs that are currently touching the specified touchpad on the joypad. If the joypad doesn't have the specified touchpad or no fingers are currently touching this touchpad, this method returns an empty array.
+
+Note: To retrieve the positions of the touchpad fingers, use [GetJoyTouchpadFingerPosition].
+
+Note: This feature is only supported on Windows, Linux, macOS, and iOS.
+*/
+func GetJoyTouchpadFingers(device Device, touchpad int) []int32 { //gd:Input.get_joy_touchpad_fingers
+	return []int32(slices.Collect(Advanced().GetJoyTouchpadFingers(int64(device), int64(touchpad)).Values()))
+}
+
+/*
+Returns the number of touchpads on the specified joypad, if it has any. Otherwise, the method returns 0.
+
+Note: This feature is only supported on Windows, Linux, macOS, and iOS.
+*/
+func GetJoyNumTouchpads(device Device) int { //gd:Input.get_joy_num_touchpads
+	return int(int(Advanced().GetJoyNumTouchpads(int64(device))))
 }
 
 /*
@@ -1087,6 +1184,15 @@ Note: This value can be immediately overwritten by the hardware sensor value on 
 */
 func SetGyroscope(value Vector3.XYZ) { //gd:Input.set_gyroscope
 	Advanced().SetGyroscope(Vector3.XYZ(value))
+}
+
+/*
+Sets the device orientation quaternion. Can be used for debugging on devices without a hardware sensor, for example in an editor on a PC.
+
+Note: This value can be immediately overwritten by the hardware sensor value on Android and iOS.
+*/
+func SetDeviceOrientation(value Quaternion.IJKX) { //gd:Input.set_device_orientation
+	Advanced().SetDeviceOrientation(value)
 }
 
 /*
@@ -1144,9 +1250,9 @@ func WarpMouse(position Vector2.XY) { //gd:Input.warp_mouse
 }
 
 /*
-This will simulate pressing the specified action.
+Simulates pressing the specified input action.
 
-The strength can be used for non-boolean actions, it's ranged between 0 and 1 representing the intensity of the given action.
+The 'strength' can be used for non-boolean actions, it's ranged between 0.0 and 1.0 representing the intensity of the given action.
 
 Note: This method will not cause any [Node.Input] calls. It is intended to be used with [IsActionPressed] and [IsActionJustPressed]. If you want to simulate _input, use [ParseInputEvent] instead.
 
@@ -1157,9 +1263,9 @@ func ActionPress(action string) { //gd:Input.action_press
 }
 
 /*
-This will simulate pressing the specified action.
+Simulates pressing the specified input action.
 
-The strength can be used for non-boolean actions, it's ranged between 0 and 1 representing the intensity of the given action.
+The 'strength' can be used for non-boolean actions, it's ranged between 0.0 and 1.0 representing the intensity of the given action.
 
 Note: This method will not cause any [Node.Input] calls. It is intended to be used with [IsActionPressed] and [IsActionJustPressed]. If you want to simulate _input, use [ParseInputEvent] instead.
 
@@ -1170,7 +1276,7 @@ func ActionPressOptions(action string, strength Float.X) { //gd:Input.action_pre
 }
 
 /*
-If the specified action is already pressed, this will release it.
+Releases the specified input action, if the action is currently pressed.
 */
 func ActionRelease(action string) { //gd:Input.action_release
 	Advanced().ActionRelease(String.Name(String.From(action)))
@@ -1240,7 +1346,7 @@ func ParseInputEvent(event InputEvent.Instance) { //gd:Input.parse_input_event
 }
 
 /*
-Sends all input events which are in the current buffer to the game loop. These events may have been buffered as a result of accumulated input ([UseAccumulatedInput]) or agile input flushing ([ProjectSettings] "input_devices/buffering/agile_event_flushing").
+Sends all buffered input events to the game loop. These events may have been buffered as a result of accumulated input ([UseAccumulatedInput]) or agile input flushing ([ProjectSettings] "input_devices/buffering/agile_event_flushing").
 
 The engine will already do this itself at key execution points (at least once per frame). However, this can be useful in advanced cases where you want precise control over the timing of event handling.
 
@@ -1674,6 +1780,13 @@ func (self class) GetGyroscope() Vector3.XYZ { //gd:Input.get_gyroscope
 	var ret = r_ret
 	return ret
 }
+func (self class) GetDeviceOrientation() Quaternion.IJKX { //gd:Input.get_device_orientation
+	once.Do(singleton)
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Quaternion.IJKX](methods.get_device_orientation, gdunsafe.Shape(gdunsafe.ShapeQuaternion), unsafe.Pointer(&r_args))
+	var ret = r_ret
+	return ret
+}
 func (self class) GetJoyAccelerometer(device int64) Vector3.XYZ { //gd:Input.get_joy_accelerometer
 	once.Do(singleton)
 	r_args := struct{ device int64 }{device}
@@ -1769,6 +1882,60 @@ func (self class) IsJoyMotionSensorsCalibrating(device int64) bool { //gd:Input.
 	var ret = r_ret
 	return ret
 }
+func (self class) SetJoyMotionSensorsAutoCalibrationEnabled(device int64, enable bool) { //gd:Input.set_joy_motion_sensors_auto_calibration_enabled
+	once.Do(singleton)
+	r_args := struct {
+		device int64
+		enable bool
+	}{device, enable}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_joy_motion_sensors_auto_calibration_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
+}
+func (self class) IsJoyMotionSensorsAutoCalibrationEnabled(device int64) bool { //gd:Input.is_joy_motion_sensors_auto_calibration_enabled
+	once.Do(singleton)
+	r_args := struct{ device int64 }{device}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_joy_motion_sensors_auto_calibration_enabled, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var ret = r_ret
+	return ret
+}
+func (self class) GetJoyTouchpadFingerPosition(device int64, finger int64, touchpad int64) Vector2.XY { //gd:Input.get_joy_touchpad_finger_position
+	once.Do(singleton)
+	r_args := struct {
+		device   int64
+		finger   int64
+		touchpad int64
+	}{device, finger, touchpad}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Vector2.XY](methods.get_joy_touchpad_finger_position, gdunsafe.Shape(gdunsafe.ShapeVector2|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
+	var ret = r_ret
+	return ret
+}
+func (self class) GetJoyTouchpadFingerPressure(device int64, finger int64, touchpad int64) float64 { //gd:Input.get_joy_touchpad_finger_pressure
+	once.Do(singleton)
+	r_args := struct {
+		device   int64
+		finger   int64
+		touchpad int64
+	}{device, finger, touchpad}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[float64](methods.get_joy_touchpad_finger_pressure, gdunsafe.Shape(gdunsafe.ShapeFloat|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)), unsafe.Pointer(&r_args))
+	var ret = r_ret
+	return ret
+}
+func (self class) GetJoyTouchpadFingers(device int64, touchpad int64) Packed.Array[int32] { //gd:Input.get_joy_touchpad_fingers
+	once.Do(singleton)
+	r_args := struct {
+		device   int64
+		touchpad int64
+	}{device, touchpad}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.PackedArray[int32]](methods.get_joy_touchpad_fingers, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var ret = Packed.Array[int32](Array.Through(gd.WrapPacked[gd.PackedInt32Array, int32](pointers.Let[gd.PackedInt32Array](r_ret))))
+	return ret
+}
+func (self class) GetJoyNumTouchpads(device int64) int64 { //gd:Input.get_joy_num_touchpads
+	once.Do(singleton)
+	r_args := struct{ device int64 }{device}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.get_joy_num_touchpads, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	var ret = r_ret
+	return ret
+}
 func (self class) SetGravity(value Vector3.XYZ) { //gd:Input.set_gravity
 	once.Do(singleton)
 	r_args := struct{ value Vector3.XYZ }{value}
@@ -1788,6 +1955,11 @@ func (self class) SetGyroscope(value Vector3.XYZ) { //gd:Input.set_gyroscope
 	once.Do(singleton)
 	r_args := struct{ value Vector3.XYZ }{value}
 	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_gyroscope, gdunsafe.Shape(0|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
+}
+func (self class) SetDeviceOrientation(value Quaternion.IJKX) { //gd:Input.set_device_orientation
+	once.Do(singleton)
+	r_args := struct{ value Quaternion.IJKX }{value}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_device_orientation, gdunsafe.Shape(0|(gdunsafe.ShapeQuaternion<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) SetJoyLight(device int64, color Color.RGBA) { //gd:Input.set_joy_light
 	once.Do(singleton)
@@ -2011,9 +2183,12 @@ const (
 	MouseModeHidden MouseModeValue = 1
 	// Captures the mouse. The mouse will be hidden and its position locked at the center of the window manager's window.
 	//
-	// Note: If you want to process the mouse's movement in this mode, you need to use [InputEventMouseMotion.Relative].
+	// Note: If you want to process the mouse's movement in this mode, you need to use [InputEventMouseMotion.Relative] or [InputEventMouseMotion.ScreenRelative].
+	//
+	// Note: Even when captured, the mouse cursor is still able to press buttons if they overlap with the center of the window.
 	//
 	// [InputEventMouseMotion.Relative]: https://pkg.go.dev/graphics.gd/classdb/InputEventMouseMotion#Instance.Relative
+	// [InputEventMouseMotion.ScreenRelative]: https://pkg.go.dev/graphics.gd/classdb/InputEventMouseMotion#Instance.ScreenRelative
 	MouseModeCaptured MouseModeValue = 2
 	// Confines the mouse cursor to the game window, and make it visible.
 	MouseModeConfined MouseModeValue = 3

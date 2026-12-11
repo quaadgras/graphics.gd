@@ -219,6 +219,8 @@ var methods struct {
 	get_enabled_features                gdunsafe.Method `hash:"201670096"`
 	set_requested_reference_space_types gdunsafe.Method `hash:"83702148"`
 	get_requested_reference_space_types gdunsafe.Method `hash:"201670096"`
+	set_disable_webxr_layers            gdunsafe.Method `hash:"2586408642"`
+	get_disable_webxr_layers            gdunsafe.Method `hash:"36873697"`
 	is_input_source_active              gdunsafe.Method `hash:"1116898809"`
 	get_input_source_tracker            gdunsafe.Method `hash:"399776966"`
 	get_input_source_target_ray_mode    gdunsafe.Method `hash:"2852387453"`
@@ -402,7 +404,7 @@ func (self Instance) SetSessionMode(value string) Instance { //gd:WebXRInterface
 }
 
 /*
-A comma-seperated list of required features used by [XRInterface.Initialize] when setting up the WebXR session.
+A comma-separated list of required features used by [XRInterface.Initialize] when setting up the WebXR session.
 
 If a user's browser or device doesn't support one of the given features, initialization will fail and [OnSessionFailed] will be emitted.
 
@@ -425,7 +427,7 @@ func (self Instance) SetRequiredFeatures(value string) Instance { //gd:WebXRInte
 }
 
 /*
-A comma-seperated list of optional features used by [XRInterface.Initialize] when setting up the WebXR session.
+A comma-separated list of optional features used by [XRInterface.Initialize] when setting up the WebXR session.
 
 If a user's browser or device doesn't support one of the given features, initialization will continue, but you won't be able to use the requested feature.
 
@@ -447,7 +449,7 @@ func (self Instance) SetOptionalFeatures(value string) Instance { //gd:WebXRInte
 }
 
 /*
-A comma-seperated list of reference space types used by [XRInterface.Initialize] when setting up the WebXR session.
+A comma-separated list of reference space types used by [XRInterface.Initialize] when setting up the WebXR session.
 
 The reference space types are requested in order, and the first one supported by the user's device or browser will be used. The [ReferenceSpaceType] property contains the reference space type that was ultimately selected.
 
@@ -472,6 +474,23 @@ func (self Instance) SetRequestedReferenceSpaceTypes(value string) Instance { //
 }
 
 /*
+If true, the WebXR Layers API won't be used even when the browser supports it.
+
+Godot falls back to this mode automatically when the browser doesn't support WebXR Layers and the polyfill isn't in use.
+
+This doesn't have any effect on the interface when already initialized.
+*/
+func (self Instance) DisableWebxrLayers() bool { //gd:WebXRInterface.disable_webxr_layers
+	return bool(class(self).GetDisableWebxrLayers())
+}
+
+// SetDisableWebxrLayers sets the property returned by [GetDisableWebxrLayers]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetDisableWebxrLayers(value bool) Instance { //gd:WebXRInterface.disable_webxr_layers
+	class(self).SetDisableWebxrLayers(value)
+	return self
+}
+
+/*
 The reference space type (from the list of requested types set in the [RequestedReferenceSpaceTypes] property), that was ultimately used by [XRInterface.Initialize] when setting up the WebXR session.
 
 Possible values come from [WebXR's XRReferenceSpaceType]. If you want to use a particular reference space type, it must be listed in either [RequiredFeatures] or [OptionalFeatures].
@@ -491,7 +510,7 @@ A comma-separated list of features that were successfully enabled by [XRInterfac
 
 This may include features requested by setting [RequiredFeatures] and [OptionalFeatures], and will only be available after [OnSessionStarted] has been emitted.
 
-Note: This may not be support by all web browsers, in which case it will be an empty string.
+Note: This may not be supported by all web browsers, in which case it will be an empty string.
 
 [OnSessionStarted]: https://pkg.go.dev/graphics.gd/classdb/WebXRInterface#Instance.OnSessionStarted
 [OptionalFeatures]: https://pkg.go.dev/graphics.gd/classdb/WebXRInterface#Instance.OptionalFeatures
@@ -583,6 +602,18 @@ func (self class) GetRequestedReferenceSpaceTypes() String.Readable { //gd:WebXR
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_requested_reference_space_types, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
+	return ret
+}
+func (self class) SetDisableWebxrLayers(disable bool) { //gd:WebXRInterface.set_disable_webxr_layers
+	r_args := struct{ disable bool }{disable}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_disable_webxr_layers, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) GetDisableWebxrLayers() bool { //gd:WebXRInterface.get_disable_webxr_layers
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_disable_webxr_layers, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
 	return ret
 }
 func (self class) IsInputSourceActive(input_source_id int64) bool { //gd:WebXRInterface.is_input_source_active

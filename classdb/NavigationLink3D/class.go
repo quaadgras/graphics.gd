@@ -371,7 +371,7 @@ func (self Instance) SetEndPosition(value Vector3.XYZ) Instance { //gd:Navigatio
 }
 
 /*
-When pathfinding enters this link from another regions navigation mesh the [EnterCost] value is added to the path distance for determining the shortest path.
+When pathfinding enters this link from another region's navigation mesh the [EnterCost] value is added to the path distance for determining the shortest path.
 
 [EnterCost]: https://pkg.go.dev/graphics.gd/classdb/NavigationLink3D#Instance.EnterCost
 */

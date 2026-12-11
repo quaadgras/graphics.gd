@@ -193,8 +193,8 @@ var methods struct {
 	clipboard_has_image                               gdunsafe.Method `hash:"36873697"`
 	clipboard_set_primary                             gdunsafe.Method `hash:"83702148"`
 	clipboard_get_primary                             gdunsafe.Method `hash:"201670096"`
-	get_display_cutouts                               gdunsafe.Method `hash:"3995934104"`
-	get_display_safe_area                             gdunsafe.Method `hash:"410525958"`
+	get_display_cutouts                               gdunsafe.Method `hash:"1388654637"`
+	get_display_safe_area                             gdunsafe.Method `hash:"2439012528"`
 	get_screen_count                                  gdunsafe.Method `hash:"3905245786"`
 	get_primary_screen                                gdunsafe.Method `hash:"3905245786"`
 	get_keyboard_focus_screen                         gdunsafe.Method `hash:"3905245786"`
@@ -258,6 +258,7 @@ var methods struct {
 	window_set_exclusive                              gdunsafe.Method `hash:"300928843"`
 	window_set_ime_active                             gdunsafe.Method `hash:"1661950165"`
 	window_set_ime_position                           gdunsafe.Method `hash:"2019273902"`
+	window_set_ime_rect                               gdunsafe.Method `hash:"2829673102"`
 	window_set_vsync_mode                             gdunsafe.Method `hash:"2179333492"`
 	window_get_vsync_mode                             gdunsafe.Method `hash:"578873795"`
 	window_is_hdr_output_supported                    gdunsafe.Method `hash:"1051549951"`
@@ -363,6 +364,8 @@ var methods struct {
 	cursor_set_shape                                  gdunsafe.Method `hash:"2026291549"`
 	cursor_get_shape                                  gdunsafe.Method `hash:"1087724927"`
 	cursor_set_custom_image                           gdunsafe.Method `hash:"1816663697"`
+	send_toast_notification                           gdunsafe.Method `hash:"3914862447"`
+	hide_toast_notification                           gdunsafe.Method `hash:"1286410249"`
 	get_swap_cancel_ok                                gdunsafe.Method `hash:"2240911060"`
 	enable_for_stealing_focus                         gdunsafe.Method `hash:"1286410249"`
 	dialog_show                                       gdunsafe.Method `hash:"4115553226"`
@@ -737,21 +740,57 @@ func ClipboardGetPrimary() string { //gd:DisplayServer.clipboard_get_primary
 /*
 Returns an slice of [Rect2.PositionSize], each of which is the bounding rectangle for a display cutout or notch. These are non-functional areas on edge-to-edge screens used by cameras and sensors. Returns an empty array if the device does not have cutouts. See also [GetDisplaySafeArea].
 
-Note: Currently only implemented on Android. Other platforms will return an empty array even if they do have display cutouts or notches.
+Note: The returned rectangles are relative to the physical screen and not the virtual desktop.
+
+Note: One of the following constants can be used as 'screen': [ScreenOfMainWindow], [ScreenPrimary], [ScreenWithMouseFocus], or [ScreenWithKeyboardFocus].
+
+Note: Currently only implemented on Android and macOS. Other platforms will return an empty array even if they do have display cutouts or notches.
 
 [Rect2.PositionSize]: https://pkg.go.dev/graphics.gd/variant/Rect2#PositionSize
 */
 func GetDisplayCutouts() []Rect2.PositionSize { //gd:DisplayServer.get_display_cutouts
-	return []Rect2.PositionSize(gd.ArrayAs[[]Rect2.PositionSize](gd.InternalArray(Advanced().GetDisplayCutouts())))
+	return []Rect2.PositionSize(gd.ArrayAs[[]Rect2.PositionSize](gd.InternalArray(Advanced().GetDisplayCutouts(int64(-1)))))
+}
+
+/*
+Returns an slice of [Rect2.PositionSize], each of which is the bounding rectangle for a display cutout or notch. These are non-functional areas on edge-to-edge screens used by cameras and sensors. Returns an empty array if the device does not have cutouts. See also [GetDisplaySafeArea].
+
+Note: The returned rectangles are relative to the physical screen and not the virtual desktop.
+
+Note: One of the following constants can be used as 'screen': [ScreenOfMainWindow], [ScreenPrimary], [ScreenWithMouseFocus], or [ScreenWithKeyboardFocus].
+
+Note: Currently only implemented on Android and macOS. Other platforms will return an empty array even if they do have display cutouts or notches.
+
+[Rect2.PositionSize]: https://pkg.go.dev/graphics.gd/variant/Rect2#PositionSize
+*/
+func GetDisplayCutoutsOptions(screen Screen) []Rect2.PositionSize { //gd:DisplayServer.get_display_cutouts
+	return []Rect2.PositionSize(gd.ArrayAs[[]Rect2.PositionSize](gd.InternalArray(Advanced().GetDisplayCutouts(int64(screen)))))
 }
 
 /*
 Returns the unobscured area of the display where interactive controls should be rendered. See also [GetDisplayCutouts].
 
-Note: Currently only implemented on Android and iOS. On other platforms, screen_get_usable_rect(SCREEN_OF_MAIN_WINDOW) will be returned as a fallback. See also [ScreenGetUsableRect].
+Note: The returned rectangle is relative to the physical screen and not the virtual desktop.
+
+Note: One of the following constants can be used as 'screen': [ScreenOfMainWindow], [ScreenPrimary], [ScreenWithMouseFocus], or [ScreenWithKeyboardFocus].
+
+Note: Currently only implemented on Android, iOS, and macOS. On other platforms, screen_get_usable_rect(SCREEN_OF_MAIN_WINDOW) will be returned as a fallback. See also [ScreenGetUsableRect].
 */
 func GetDisplaySafeArea() Rect2i.PositionSize { //gd:DisplayServer.get_display_safe_area
-	return Rect2i.PositionSize(Advanced().GetDisplaySafeArea())
+	return Rect2i.PositionSize(Advanced().GetDisplaySafeArea(int64(-1)))
+}
+
+/*
+Returns the unobscured area of the display where interactive controls should be rendered. See also [GetDisplayCutouts].
+
+Note: The returned rectangle is relative to the physical screen and not the virtual desktop.
+
+Note: One of the following constants can be used as 'screen': [ScreenOfMainWindow], [ScreenPrimary], [ScreenWithMouseFocus], or [ScreenWithKeyboardFocus].
+
+Note: Currently only implemented on Android, iOS, and macOS. On other platforms, screen_get_usable_rect(SCREEN_OF_MAIN_WINDOW) will be returned as a fallback. See also [ScreenGetUsableRect].
+*/
+func GetDisplaySafeAreaOptions(screen Screen) Rect2i.PositionSize { //gd:DisplayServer.get_display_safe_area
+	return Rect2i.PositionSize(Advanced().GetDisplaySafeArea(int64(screen)))
 }
 
 /*
@@ -889,7 +928,7 @@ Note: On macOS, the returned value is 2.0 for hiDPI (Retina) screens, and 1.0 fo
 
 Note: On Linux (Wayland), the returned value is accurate only when 'screen' is [ScreenOfMainWindow]. Due to API limitations, passing a direct index will return a rounded-up integer, if the screen has a fractional scale (e.g. 1.25 would get rounded up to 2.0).
 
-Note: This method is implemented on Android, iOS, Web, macOS, and Linux (Wayland). On other platforms, this method always returns 1.0.
+Note: This method is implemented on Android, iOS, Web, macOS, Linux, and Windows. On other platforms, this method always returns 1.0.
 */
 func ScreenGetScale() Float.X { //gd:DisplayServer.screen_get_scale
 	return Float.X(Float.X(Advanced().ScreenGetScale(int64(-1))))
@@ -904,7 +943,7 @@ Note: On macOS, the returned value is 2.0 for hiDPI (Retina) screens, and 1.0 fo
 
 Note: On Linux (Wayland), the returned value is accurate only when 'screen' is [ScreenOfMainWindow]. Due to API limitations, passing a direct index will return a rounded-up integer, if the screen has a fractional scale (e.g. 1.25 would get rounded up to 2.0).
 
-Note: This method is implemented on Android, iOS, Web, macOS, and Linux (Wayland). On other platforms, this method always returns 1.0.
+Note: This method is implemented on Android, iOS, Web, macOS, Linux, and Windows. On other platforms, this method always returns 1.0.
 */
 func ScreenGetScaleOptions(screen Screen) Float.X { //gd:DisplayServer.screen_get_scale
 	return Float.X(Float.X(Advanced().ScreenGetScale(int64(screen))))
@@ -1172,7 +1211,7 @@ Passing an empty array will disable passthrough support (all mouse events will b
 
 Note: On Windows, the portion of a window that lies outside the region is not drawn, while on Linux (X11) and macOS it is.
 
-Note: This method is implemented on Linux (X11), macOS and Windows.
+Note: This method is implemented on Linux (X11/Wayland), macOS, and Windows.
 */
 func WindowSetMousePassthrough(region []Vector2.XY, window_id Window) { //gd:DisplayServer.window_set_mouse_passthrough
 	Advanced().WindowSetMousePassthrough(Packed.New(region...), int64(window_id))
@@ -1296,6 +1335,8 @@ Sets the 'callback' that should be called when files are dropped from the operat
 Warning: Advanced users only! Adding such a callback to a [Window] node will override its default implementation, which can introduce bugs.
 
 Note: This method is implemented on Windows, macOS, Linux (X11/Wayland), and Web.
+
+Note: On the web platform, the files are dropped to a temporary folder and will be removed automatically after the callback.
 
 [Window]: https://pkg.go.dev/graphics.gd/classdb/Window
 */
@@ -1514,6 +1555,17 @@ func WindowSetImePosition(position Vector2i.XY, window_id Window) { //gd:Display
 }
 
 /*
+Sets a rectangle which should not be obstructed by the [Input Method Editor] popup for the specified 'window_id'. Only effective if [WindowSetImeActive] was set to true for the specified 'window_id'.
+
+Note: This method is implemented only on Windows.
+
+[Input Method Editor]: https://en.wikipedia.org/wiki/Input_method
+*/
+func WindowSetImeRect(rect Rect2i.PositionSize, window_id Window) { //gd:DisplayServer.window_set_ime_rect
+	Advanced().WindowSetImeRect(Rect2i.PositionSize(rect), int64(window_id))
+}
+
+/*
 Sets the V-Sync mode of the given window. See also [ProjectSettings] "display/window/vsync/vsync_mode".
 
 Depending on the platform and used renderer, the engine will fall back to [VsyncEnabled] if the desired mode is not supported.
@@ -1684,7 +1736,7 @@ func WindowSetColor(color Color.RGBA) { //gd:DisplayServer.window_set_color
 /*
 Returns 1 if a high-contrast user interface theme should be used, 0 otherwise. Returns -1 if status is unknown.
 
-Note: This method is implemented on Linux (X11/Wayland, GNOME), macOS, and Windows.
+Note: This method is implemented on Android, Linux (X11/Wayland, GNOME), macOS, and Windows.
 */
 func AccessibilityShouldIncreaseContrast() int { //gd:DisplayServer.accessibility_should_increase_contrast
 	return int(int(Advanced().AccessibilityShouldIncreaseContrast()))
@@ -1693,7 +1745,7 @@ func AccessibilityShouldIncreaseContrast() int { //gd:DisplayServer.accessibilit
 /*
 Returns 1 if flashing, blinking, and other moving content that can cause seizures in users with photosensitive epilepsy should be disabled, 0 otherwise. Returns -1 if status is unknown.
 
-Note: This method is implemented on macOS and Windows.
+Note: This method is implemented on Android, macOS, and Windows.
 */
 func AccessibilityShouldReduceAnimation() int { //gd:DisplayServer.accessibility_should_reduce_animation
 	return int(int(Advanced().AccessibilityShouldReduceAnimation()))
@@ -1711,7 +1763,7 @@ func AccessibilityShouldReduceTransparency() int { //gd:DisplayServer.accessibil
 /*
 Returns 1 if a screen reader, Braille display or other assistive app is active, 0 otherwise. Returns -1 if status is unknown.
 
-Note: This method is implemented on Linux, macOS, and Windows.
+Note: This method is implemented on Android, Linux, macOS, and Windows.
 
 Note: Accessibility debugging tools, such as Accessibility Insights for Windows, Accessibility Inspector (macOS), or AT-SPI Browser (Linux/BSD), do not count as assistive apps and will not affect this value. To test your project with these tools, set [ProjectSettings] "accessibility/general/accessibility_support" to 1.
 
@@ -1857,6 +1909,24 @@ func CursorSetCustomImage(cursor Resource.Instance, shape CursorShape, hotspot V
 }
 
 /*
+Displays a toast notification with 'title', 'text', and optionally 'image'. 'image' should be square, have a maximum edge length of 512 pixels, and should not exceed 4 MB when encoded as PNG. 'callback' should accept two arguments: int (notification ID) and [NotificationStatus]. Returns the notification ID or [InvalidNotificationId] if it failed.
+
+Note: This method is only implemented on Windows.
+*/
+func SendToastNotification(title string, text string, image Texture2D.Instance, callback func(id int, status NotificationStatus)) int { //gd:DisplayServer.send_toast_notification
+	return int(int(Advanced().SendToastNotification(String.From(title), String.From(text), image, Callable.New(callback))))
+}
+
+/*
+Hides the toast notification with 'id' returned by [SendToastNotification].
+
+Note: This method is only implemented on Windows.
+*/
+func HideToastNotification(id int) { //gd:DisplayServer.hide_toast_notification
+	Advanced().HideToastNotification(int64(id))
+}
+
+/*
 Returns true if positions of OK and Cancel buttons are swapped in dialogs. This is enabled by default on Windows to follow interface conventions, and be toggled by changing [ProjectSettings] "gui/common/swap_cancel_ok".
 
 Note: This doesn't affect native dialogs such as the ones spawned by [DisplayServer.DialogShow].
@@ -1983,7 +2053,7 @@ func Beep() { //gd:DisplayServer.beep
 /*
 Returns the number of keyboard layouts.
 
-Note: This method is implemented on Linux (X11/Wayland), macOS and Windows.
+Note: This method is implemented on Linux (X11/Wayland), macOS, and Windows.
 */
 func KeyboardGetLayoutCount() int { //gd:DisplayServer.keyboard_get_layout_count
 	return int(int(Advanced().KeyboardGetLayoutCount()))
@@ -2001,7 +2071,7 @@ func KeyboardGetCurrentLayout() int { //gd:DisplayServer.keyboard_get_current_la
 /*
 Sets the active keyboard layout.
 
-Note: This method is implemented on Linux (X11/Wayland), macOS and Windows.
+Note: This method is implemented on Linux (X11/Wayland), macOS, and Windows.
 */
 func KeyboardSetCurrentLayout(index int) { //gd:DisplayServer.keyboard_set_current_layout
 	Advanced().KeyboardSetCurrentLayout(int64(index))
@@ -2010,7 +2080,7 @@ func KeyboardSetCurrentLayout(index int) { //gd:DisplayServer.keyboard_set_curre
 /*
 Returns the ISO-639/BCP-47 language code of the keyboard layout at position 'index'.
 
-Note: This method is implemented on Linux (X11/Wayland), macOS and Windows.
+Note: This method is implemented on Linux (X11/Wayland), macOS, and Windows.
 */
 func KeyboardGetLayoutLanguage(index int) string { //gd:DisplayServer.keyboard_get_layout_language
 	return string(Advanced().KeyboardGetLayoutLanguage(int64(index)).String())
@@ -2019,7 +2089,7 @@ func KeyboardGetLayoutLanguage(index int) string { //gd:DisplayServer.keyboard_g
 /*
 Returns the localized name of the keyboard layout at position 'index'.
 
-Note: This method is implemented on Linux (X11/Wayland), macOS and Windows.
+Note: This method is implemented on Linux (X11/Wayland), macOS, and Windows.
 */
 func KeyboardGetLayoutName(index int) string { //gd:DisplayServer.keyboard_get_layout_name
 	return string(Advanced().KeyboardGetLayoutName(int64(index)).String())
@@ -2028,7 +2098,7 @@ func KeyboardGetLayoutName(index int) string { //gd:DisplayServer.keyboard_get_l
 /*
 Converts a physical (US QWERTY) 'keycode' to one in the active keyboard layout.
 
-Note: This method is implemented on Linux (X11/Wayland), macOS and Windows.
+Note: This method is implemented on Linux (X11/Wayland), macOS, and Windows.
 */
 func KeyboardGetKeycodeFromPhysical(keycode Input.Key) Input.Key { //gd:DisplayServer.keyboard_get_keycode_from_physical
 	return Input.Key(Advanced().KeyboardGetKeycodeFromPhysical(keycode))
@@ -2037,7 +2107,7 @@ func KeyboardGetKeycodeFromPhysical(keycode Input.Key) Input.Key { //gd:DisplayS
 /*
 Converts a physical (US QWERTY) 'keycode' to localized label printed on the key in the active keyboard layout.
 
-Note: This method is implemented on Linux (X11/Wayland), macOS and Windows.
+Note: This method is implemented on Linux (X11/Wayland), macOS, and Windows.
 */
 func KeyboardGetLabelFromPhysical(keycode Input.Key) Input.Key { //gd:DisplayServer.keyboard_get_label_from_physical
 	return Input.Key(Advanced().KeyboardGetLabelFromPhysical(keycode))
@@ -2522,17 +2592,17 @@ func (self class) ClipboardGetPrimary() String.Readable { //gd:DisplayServer.cli
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret
 }
-func (self class) GetDisplayCutouts() Array.Contains[Rect2.PositionSize] { //gd:DisplayServer.get_display_cutouts
+func (self class) GetDisplayCutouts(screen int64) Array.Contains[Rect2.PositionSize] { //gd:DisplayServer.get_display_cutouts
 	once.Do(singleton)
-	r_args := struct{}{}
-	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Array](methods.get_display_cutouts, gdunsafe.Shape(gdunsafe.ShapeArray), unsafe.Pointer(&r_args))
+	r_args := struct{ screen int64 }{screen}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Array](methods.get_display_cutouts, gdunsafe.Shape(gdunsafe.ShapeArray|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = Array.Through(gd.WrapArray[Rect2.PositionSize](pointers.New[gd.Array](r_ret)))
 	return ret
 }
-func (self class) GetDisplaySafeArea() Rect2i.PositionSize { //gd:DisplayServer.get_display_safe_area
+func (self class) GetDisplaySafeArea(screen int64) Rect2i.PositionSize { //gd:DisplayServer.get_display_safe_area
 	once.Do(singleton)
-	r_args := struct{}{}
-	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Rect2i.PositionSize](methods.get_display_safe_area, gdunsafe.Shape(gdunsafe.ShapeRect2i), unsafe.Pointer(&r_args))
+	r_args := struct{ screen int64 }{screen}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[Rect2i.PositionSize](methods.get_display_safe_area, gdunsafe.Shape(gdunsafe.ShapeRect2i|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	var ret = r_ret
 	return ret
 }
@@ -3014,6 +3084,14 @@ func (self class) WindowSetImePosition(position Vector2i.XY, window_id int64) { 
 	}{position, window_id}
 	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_ime_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
 }
+func (self class) WindowSetImeRect(rect Rect2i.PositionSize, window_id int64) { //gd:DisplayServer.window_set_ime_rect
+	once.Do(singleton)
+	r_args := struct {
+		rect      Rect2i.PositionSize
+		window_id int64
+	}{rect, window_id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.window_set_ime_rect, gdunsafe.Shape(0|(gdunsafe.ShapeRect2i<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+}
 func (self class) WindowSetVsyncMode(vsync_mode VSyncMode, window_id int64) { //gd:DisplayServer.window_set_vsync_mode
 	once.Do(singleton)
 	r_args := struct {
@@ -3249,6 +3327,27 @@ func (self class) CursorSetCustomImage(cursor [1]gdclass.Resource, shape CursorS
 	}{gdreference.GetObject(gdclass.GetResource(cursor[0])[0]), shape, hotspot}
 	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.cursor_set_custom_image, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeVector2<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(cursor[0].Anchor())
+}
+func (self class) SendToastNotification(title String.Readable, text String.Readable, image [1]gdclass.Texture2D, callback Callable.Function) int64 { //gd:DisplayServer.send_toast_notification
+	once.Do(singleton)
+	r_args := struct {
+		title    gdunsafe.String
+		text     gdunsafe.String
+		image    gdunsafe.Object
+		callback gdunsafe.Callable
+	}{pointers.Get(gd.InternalString(title)), pointers.Get(gd.InternalString(text)), gdreference.GetObject(gdclass.GetTexture2D(image[0])[0]), pointers.Get(gd.InternalCallable(callback))}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.send_toast_notification, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeObject<<12)|(gdunsafe.ShapeCallable<<16)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(title)
+	runtime.KeepAlive(text)
+	runtime.KeepAlive(image[0].Anchor())
+	runtime.KeepAlive(callback)
+	var ret = r_ret
+	return ret
+}
+func (self class) HideToastNotification(id int64) { //gd:DisplayServer.hide_toast_notification
+	once.Do(singleton)
+	r_args := struct{ id int64 }{id}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.hide_toast_notification, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 }
 func (self class) GetSwapCancelOk() bool { //gd:DisplayServer.get_swap_cancel_ok
 	once.Do(singleton)
@@ -3572,13 +3671,11 @@ func (self class) PipModeSetAutoEnterOnBackground(auto_enter_on_background bool,
 }
 
 /*
-Emitted when the device orientation changes. 'orientation' is the new orientation.
-
-Returns 1 for portrait, 2 for landscape, and 0 if the orientation is undefined.
+Emitted when the screen orientation changes. 'orientation' is the new orientation.
 
 Note: This method is implemented on Android and iOS.
 */
-func OnOrientationChanged(cb func(orientation int), flags ...Signal.Flags) {
+func OnOrientationChanged(cb func(orientation SensorOrientation), flags ...Signal.Flags) {
 	var flags_together Signal.Flags
 	for _, flag := range flags {
 		flags_together |= flag
@@ -3707,6 +3804,8 @@ const (
 	FeatureHdrOutput Feature = 35
 	// Display server supports putting the application in picture-in-picture mode. Android
 	FeaturePipMode Feature = 36
+	// Display server is embedding windows to another process. macOS
+	FeatureEmbedded Feature = 37
 )
 
 type AccessibilityRole int64 //gd:DisplayServer.AccessibilityRole
@@ -3959,9 +4058,12 @@ const (
 	MouseModeHidden MouseModeValue = 1
 	// Captures the mouse. The mouse will be hidden and its position locked at the center of the window manager's window.
 	//
-	// Note: If you want to process the mouse's movement in this mode, you need to use [InputEventMouseMotion.Relative].
+	// Note: If you want to process the mouse's movement in this mode, you need to use [InputEventMouseMotion.Relative] or [InputEventMouseMotion.ScreenRelative].
+	//
+	// Note: Even when captured, the mouse cursor is still able to press buttons if they overlap with the center of the window.
 	//
 	// [InputEventMouseMotion.Relative]: https://pkg.go.dev/graphics.gd/classdb/InputEventMouseMotion#Instance.Relative
+	// [InputEventMouseMotion.ScreenRelative]: https://pkg.go.dev/graphics.gd/classdb/InputEventMouseMotion#Instance.ScreenRelative
 	MouseModeCaptured MouseModeValue = 2
 	// Confines the mouse cursor to the game window, and make it visible.
 	MouseModeConfined MouseModeValue = 3
@@ -3988,6 +4090,17 @@ const (
 	ScreenSensorPortrait ScreenOrientation = 5
 	// Automatic landscape or portrait orientation (default or reverse depending on sensor).
 	ScreenSensor ScreenOrientation = 6
+)
+
+type SensorOrientation int64 //gd:DisplayServer.SensorOrientation
+
+const (
+	// Unspecified screen sensor orientation.
+	SensorOrientationUndefined SensorOrientation = 0
+	// Portrait orientation (either standard portrait or reverse portrait).
+	SensorOrientationPortrait SensorOrientation = 1
+	// Landscape orientation (either standard landscape or reverse landscape).
+	SensorOrientationLandscape SensorOrientation = 2
 )
 
 type VirtualKeyboardType int64 //gd:DisplayServer.VirtualKeyboardType
@@ -4220,7 +4333,7 @@ const (
 	WindowFlagExtendToTitle WindowFlags = 6
 	// All mouse events are passed to the underlying window of the same application.
 	//
-	// Note: This flag is implemented on Linux (X11), macOS, and Windows.
+	// Note: This flag is implemented on Linux (X11/Wayland), macOS, and Windows.
 	WindowFlagMousePassthrough WindowFlags = 7
 	// Window style is overridden, forcing sharp corners.
 	//
@@ -4312,10 +4425,23 @@ const (
 	WindowEdgeMax WindowResizeEdge = 8
 )
 
+type NotificationStatus int64 //gd:DisplayServer.NotificationStatus
+
+const (
+	// User activates a toast notification through a click or touch.
+	NotificationActivated NotificationStatus = 0
+	// A toast notification expires or is explicitly dismissed by the user.
+	NotificationDismissed NotificationStatus = 1
+	// Attempts to raise a toast notification failed.
+	NotificationFailed NotificationStatus = 2
+)
+
 type VSyncMode int64 //gd:DisplayServer.VSyncMode
 
 const (
 	// No vertical synchronization, which means the engine will display frames as fast as possible (tearing may be visible). Framerate is unlimited (regardless of [Engine.MaxFps]).
+	//
+	// Note: Since the framerate may reach very high values, this can lead to audible coil whine depending on the hardware. To avoid this, cap the framerate with [member Engine.max_fps] (lower values result in less coil whine).
 	//
 	// [Engine.MaxFps]: https://pkg.go.dev/graphics.gd/classdb/Engine#MaxFps
 	VsyncDisabled VSyncMode = 0
@@ -4330,6 +4456,8 @@ const (
 	// Displays the most recent image in the queue on vertical blanking intervals, while rendering to the other images (no tearing is visible). Framerate is unlimited (regardless of [Engine.MaxFps]).
 	//
 	// Although not guaranteed, the images can be rendered as fast as possible, which may reduce input lag (also called "Fast" V-Sync mode). [VsyncMailbox] works best when at least twice as many frames as the display refresh rate are rendered. Behaves like [VsyncEnabled] when using the Compatibility rendering method.
+	//
+	// Note: Since the framerate may reach very high values, this can lead to audible coil whine depending on the hardware. To avoid this, cap the framerate with [member Engine.max_fps] (lower values result in less coil whine).
 	//
 	// [Engine.MaxFps]: https://pkg.go.dev/graphics.gd/classdb/Engine#MaxFps
 	VsyncMailbox VSyncMode = 3

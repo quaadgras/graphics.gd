@@ -3,7 +3,7 @@
 /*
 Resource is the base class for all Godot-specific resource types, serving primarily as data containers. Since they inherit from [RefCounted], resources are reference-counted and freed when no longer in use. They can also be nested within other resources, and saved on disk. [PackedScene], one of the most common [Object]s in a Godot project, is also a resource, uniquely capable of storing and instantiating the [Node]s it contains as many times as desired.
 
-In GDScript, resources can loaded from disk by their [ResourcePath] using [@GDScript.Load] or [@GDScript.Preload].
+In GDScript, resources can be loaded from disk by their [ResourcePath] using [@GDScript.Load] or [@GDScript.Preload].
 
 The engine keeps a global cache of all loaded resources, referenced by paths (see [ResourceLoader.HasCached]). A resource will be cached when loaded for the first time and removed from cache once all references are released. When a resource is cached, subsequent loads using its path will return the cached reference.
 

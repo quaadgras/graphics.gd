@@ -298,7 +298,7 @@ func (self Instance) SetDepthBiasClamp(value Float.X) Instance { //gd:RDPipeline
 }
 
 /*
-A constant scale applied to the slope of each polygons' depth. Applied before [DepthBiasConstantFactor].
+A constant scale applied to the slope of each polygon's depth. Applied before [DepthBiasConstantFactor].
 
 [DepthBiasConstantFactor]: https://pkg.go.dev/graphics.gd/classdb/RDPipelineRasterizationState#Instance.DepthBiasConstantFactor
 */

@@ -33,6 +33,7 @@ import "graphics.gd/variant"
 import "graphics.gd/variant/Angle"
 import "graphics.gd/variant/Euler"
 import "graphics.gd/variant/Signal"
+import "graphics.gd/classdb/AudioStream"
 import "graphics.gd/classdb/Font"
 import "graphics.gd/classdb/Resource"
 import "graphics.gd/classdb/StyleBox"
@@ -157,6 +158,13 @@ var methods struct {
 	clear_constant           gdunsafe.Method `hash:"3740211285"`
 	get_constant_list        gdunsafe.Method `hash:"4291131558"`
 	get_constant_type_list   gdunsafe.Method `hash:"1139954409"`
+	set_sound                gdunsafe.Method `hash:"2577918927"`
+	get_sound                gdunsafe.Method `hash:"1175136407"`
+	has_sound                gdunsafe.Method `hash:"471820014"`
+	rename_sound             gdunsafe.Method `hash:"642128662"`
+	clear_sound              gdunsafe.Method `hash:"3740211285"`
+	get_sound_list           gdunsafe.Method `hash:"4291131558"`
+	get_sound_type_list      gdunsafe.Method `hash:"1139954409"`
 	set_default_base_scale   gdunsafe.Method `hash:"373806689"`
 	get_default_base_scale   gdunsafe.Method `hash:"1740695150"`
 	has_default_base_scale   gdunsafe.Method `hash:"36873697"`
@@ -692,6 +700,82 @@ func (self Instance) GetConstantTypeList() []string { //gd:Theme.get_constant_ty
 }
 
 /*
+Creates or changes the value of the sound property defined by 'name' and 'theme_type'. Use [ClearSound] to remove the property.
+
+Returns 'self' to enable method chaining.
+
+[ClearSound]: https://pkg.go.dev/graphics.gd/classdb/Theme#Instance.ClearSound
+*/
+func (self Instance) SetSound(name string, theme_type string, sound AudioStream.Instance) Instance { //gd:Theme.set_sound
+	Advanced(self).SetSound(String.Name(String.From(name)), String.Name(String.From(theme_type)), sound)
+	return self
+}
+
+/*
+Returns the sound property defined by 'name' and 'theme_type', if it exists.
+
+Returns the engine fallback sound value if the property doesn't exist (see [ThemeDB.FallbackSound]). Use [HasSound] to check for existence.
+
+[HasSound]: https://pkg.go.dev/graphics.gd/classdb/Theme#Instance.HasSound
+[ThemeDB.FallbackSound]: https://pkg.go.dev/graphics.gd/classdb/ThemeDB#FallbackSound
+*/
+func (self Instance) GetSound(name string, theme_type string) AudioStream.Instance { //gd:Theme.get_sound
+	return AudioStream.Instance(Advanced(self).GetSound(String.Name(String.From(name)), String.Name(String.From(theme_type))))
+}
+
+/*
+Returns true if the sound property defined by 'name' and 'theme_type' exists.
+
+Returns false if it doesn't exist. Use [SetSound] to define it.
+
+[SetSound]: https://pkg.go.dev/graphics.gd/classdb/Theme#Instance.SetSound
+*/
+func (self Instance) HasSound(name string, theme_type string) bool { //gd:Theme.has_sound
+	return bool(Advanced(self).HasSound(String.Name(String.From(name)), String.Name(String.From(theme_type))))
+}
+
+/*
+Renames the sound property defined by 'old_name' and 'theme_type' to 'name', if it exists.
+
+Fails if it doesn't exist, or if a similar property with the new name already exists. Use [HasSound] to check for existence, and [ClearSound] to remove the existing property.
+
+[ClearSound]: https://pkg.go.dev/graphics.gd/classdb/Theme#Instance.ClearSound
+[HasSound]: https://pkg.go.dev/graphics.gd/classdb/Theme#Instance.HasSound
+*/
+func (self Instance) RenameSound(old_name string, name string, theme_type string) { //gd:Theme.rename_sound
+	Advanced(self).RenameSound(String.Name(String.From(old_name)), String.Name(String.From(name)), String.Name(String.From(theme_type)))
+}
+
+/*
+Removes the sound property defined by 'name' and 'theme_type', if it exists.
+
+Fails if it doesn't exist. Use [HasSound] to check for existence.
+
+[HasSound]: https://pkg.go.dev/graphics.gd/classdb/Theme#Instance.HasSound
+*/
+func (self Instance) ClearSound(name string, theme_type string) { //gd:Theme.clear_sound
+	Advanced(self).ClearSound(String.Name(String.From(name)), String.Name(String.From(theme_type)))
+}
+
+/*
+Returns a list of names for sound properties defined with 'theme_type'. Use [GetSoundTypeList] to get a list of possible theme type names.
+
+[GetSoundTypeList]: https://pkg.go.dev/graphics.gd/classdb/Theme#Instance.GetSoundTypeList
+*/
+func (self Instance) GetSoundList(theme_type string) []string { //gd:Theme.get_sound_list
+	return []string(Advanced(self).GetSoundList(String.From(theme_type)).Strings())
+}
+
+/*
+Returns a list of all unique theme type names for sound properties. Use [GetTypeList] to get a list of all unique theme types.
+
+[GetTypeList]: https://pkg.go.dev/graphics.gd/classdb/Theme#Instance.GetTypeList
+*/
+func (self Instance) GetSoundTypeList() []string { //gd:Theme.get_sound_type_list
+	return []string(Advanced(self).GetSoundTypeList().Strings())
+}
+
+/*
 Returns true if [DefaultBaseScale] has a valid value.
 
 Returns false if it doesn't. The value must be greater than 0.0 to be considered valid.
@@ -823,13 +907,10 @@ This adds 'theme_type' as a suggested option for [Control.ThemeTypeVariation] on
 
 Variations can also be nested, i.e. 'base_type' can be another variation. If a chain of variations ends with a 'base_type' matching the class of the [Control], the whole chain is going to be suggested as options.
 
-Note: Suggestions only show up if this theme resource is set as the project default theme. See [ProjectSettings] "gui/theme/custom".
-
 Returns 'self' to enable method chaining.
 
 [Control]: https://pkg.go.dev/graphics.gd/classdb/Control
 [Control.ThemeTypeVariation]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.ThemeTypeVariation
-[ProjectSettings]: https://pkg.go.dev/graphics.gd/classdb/ProjectSettings
 */
 func (self Instance) SetTypeVariation(theme_type string, base_type string) Instance { //gd:Theme.set_type_variation
 	Advanced(self).SetTypeVariation(String.Name(String.From(theme_type)), String.Name(String.From(base_type)))
@@ -1445,6 +1526,79 @@ func (self class) GetConstantTypeList() Packed.Strings { //gd:Theme.get_constant
 	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
+func (self class) SetSound(name String.Name, theme_type String.Name, sound [1]gdclass.AudioStream) { //gd:Theme.set_sound
+	r_args := struct {
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
+		sound      gdunsafe.Object
+	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type)), gdreference.GetObject(gdclass.GetAudioStream(sound[0])[0])}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sound, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)|(gdunsafe.ShapeObject<<12)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(name)
+	runtime.KeepAlive(theme_type)
+	runtime.KeepAlive(sound[0].Anchor())
+}
+func (self class) GetSound(name String.Name, theme_type String.Name) [1]gdclass.AudioStream { //gd:Theme.get_sound
+	r_args := struct {
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
+	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_sound, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(name)
+	runtime.KeepAlive(theme_type)
+	var ret = [1]gdclass.AudioStream{gdclass.NewAudioStream(gd.PointerWithOwnershipTransferredToGo(r_ret))}
+	return ret
+}
+func (self class) HasSound(name String.Name, theme_type String.Name) bool { //gd:Theme.has_sound
+	r_args := struct {
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
+	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.has_sound, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(name)
+	runtime.KeepAlive(theme_type)
+	var ret = r_ret
+	return ret
+}
+func (self class) RenameSound(old_name String.Name, name String.Name, theme_type String.Name) { //gd:Theme.rename_sound
+	r_args := struct {
+		old_name   gdunsafe.StringName
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
+	}{pointers.Get(gd.InternalStringName(old_name)), pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.rename_sound, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)|(gdunsafe.ShapeStringName<<12)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(old_name)
+	runtime.KeepAlive(name)
+	runtime.KeepAlive(theme_type)
+}
+func (self class) ClearSound(name String.Name, theme_type String.Name) { //gd:Theme.clear_sound
+	r_args := struct {
+		name       gdunsafe.StringName
+		theme_type gdunsafe.StringName
+	}{pointers.Get(gd.InternalStringName(name)), pointers.Get(gd.InternalStringName(theme_type))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_sound, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)|(gdunsafe.ShapeStringName<<8)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(name)
+	runtime.KeepAlive(theme_type)
+}
+func (self class) GetSoundList(theme_type String.Readable) Packed.Strings { //gd:Theme.get_sound_list
+	r_args := struct{ theme_type gdunsafe.String }{pointers.Get(gd.InternalString(theme_type))}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_sound_list, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(theme_type)
+	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
+	return ret
+}
+func (self class) GetSoundTypeList() Packed.Strings { //gd:Theme.get_sound_type_list
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_sound_type_list, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
+	return ret
+}
 func (self class) SetDefaultBaseScale(base_scale float64) { //gd:Theme.set_default_base_scale
 	r_args := struct{ base_scale float64 }{base_scale}
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_default_base_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
@@ -1718,6 +1872,10 @@ const (
 	//
 	// [StyleBox]: https://pkg.go.dev/graphics.gd/classdb/StyleBox
 	DataTypeStylebox DataType = 5
+	// Theme's [AudioStream] item type.
+	//
+	// [AudioStream]: https://pkg.go.dev/graphics.gd/classdb/AudioStream
+	DataTypeSound DataType = 6
 	// Maximum value for the DataType enum.
-	DataTypeMax DataType = 6
+	DataTypeMax DataType = 7
 )

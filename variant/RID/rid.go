@@ -99,4 +99,5 @@ type (
 	SpatialContext     Any
 	SpatialSnapshot    Any
 	SpatialEntity      Any
+	SpatialContainer   Any
 )

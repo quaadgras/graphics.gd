@@ -125,6 +125,7 @@ var sname gdunsafe.StringName
 var methods struct {
 	has_feature                                 gdunsafe.Method `hash:"3967367083"`
 	get_name                                    gdunsafe.Method `hash:"201670096"`
+	get_short_name                              gdunsafe.Method `hash:"201670096"`
 	get_features                                gdunsafe.Method `hash:"3905245786"`
 	load_support_data                           gdunsafe.Method `hash:"2323990056"`
 	get_support_data_filename                   gdunsafe.Method `hash:"201670096"`
@@ -408,6 +409,15 @@ Returns the name of the server interface.
 */
 func (self Instance) GetName() string { //gd:TextServer.get_name
 	return string(Advanced(self).GetName().String())
+}
+
+/*
+Returns the short name of the server interface. This short name can be used as a value for the --text-driver [command line argument] (the full name is also supported for compatibility, but it must be quoted if it contains spaces).
+
+[command line argument]: https://docs.godotengine.org/tutorials/editor/command_line_tutorial.html
+*/
+func (self Instance) GetShortName() string { //gd:TextServer.get_short_name
+	return string(Advanced(self).GetShortName().String())
 }
 
 /*
@@ -2580,6 +2590,13 @@ func (self class) HasFeature(feature Feature) bool { //gd:TextServer.has_feature
 func (self class) GetName() String.Readable { //gd:TextServer.get_name
 	r_args := struct{}{}
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
+	return ret
+}
+func (self class) GetShortName() String.Readable { //gd:TextServer.get_short_name
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_short_name, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
 	return ret

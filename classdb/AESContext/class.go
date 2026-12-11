@@ -204,17 +204,6 @@ func (self Instance) Update(src []byte) []byte { //gd:AESContext.update
 }
 
 /*
-Get the current IV state for this context (IV gets updated when calling [Update]). You normally don't need this function.
-
-Note: This function only makes sense when the context is started with [ModeCbcEncrypt] or [ModeCbcDecrypt].
-
-[Update]: https://pkg.go.dev/graphics.gd/classdb/AESContext#Instance.Update
-*/
-func (self Instance) GetIvState() []byte { //gd:AESContext.get_iv_state
-	return []byte(Advanced(self).GetIvState().Bytes())
-}
-
-/*
 Close this AES context so it can be started again. See [Start].
 
 [Start]: https://pkg.go.dev/graphics.gd/classdb/AESContext#Instance.Start
@@ -283,13 +272,6 @@ func (self class) Update(src Packed.Bytes) Packed.Bytes { //gd:AESContext.update
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[byte]](methods.update, gdunsafe.Shape(gdunsafe.ShapePackedArray|(gdunsafe.ShapePackedArray<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(src)
-	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
-	return ret
-}
-func (self class) GetIvState() Packed.Bytes { //gd:AESContext.get_iv_state
-	r_args := struct{}{}
-	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[byte]](methods.get_iv_state, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
-	runtime.KeepAlive(self[0].Anchor())
 	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
 }

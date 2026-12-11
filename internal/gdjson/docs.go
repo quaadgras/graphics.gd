@@ -118,6 +118,8 @@ func DocsToGoDoc(docs string, classdb map[string]Class, className, codeblock str
 		})
 		parser.AddTag("i", func(t bbparser.Tag, s string) string { return s })
 		parser.AddTag("b", func(tag bbparser.Tag, body string) string { return body })
+		// Godot 4.8 has notes as a tag of their own, [b]Note:[/b] before.
+		parser.AddTag("note", func(tag bbparser.Tag, body string) string { return "Note: " + body })
 		parser.AddTag("code", func(t bbparser.Tag, s string) string { return s })
 		parser.AddTag("kbd", func(t bbparser.Tag, s string) string { return s })
 		parser.AddTag("annotation", func(t bbparser.Tag, s string) string { return s })
@@ -327,6 +329,9 @@ func DocsToGoDoc(docs string, classdb map[string]Class, className, codeblock str
 		}
 	})
 	docs = strings.ReplaceAll(docs, "$DOCS_URL", "https://docs.godotengine.org")
+	// Godot 4.8 writes the bracket keys as they are, [lb] and [rb] before.
+	docs = strings.ReplaceAll(docs, "[code skip-lint][[/code]", "[code][lb][/code]")
+	docs = strings.ReplaceAll(docs, "[code]][/code]", "[code][rb][/code]")
 	docs = strings.ReplaceAll(docs, "\n", "\n\n")
 
 	var parsed strings.Builder

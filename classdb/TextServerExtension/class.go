@@ -139,6 +139,8 @@ type Interface interface {
 	HasFeature(feature TextServer.Feature) bool
 	// Returns the name of the server interface.
 	GetName() string
+	// Returns the short name of the server interface. By convention, this should return a lowercase string that follows the snake_case naming scheme.
+	GetShortName() string
 	// Returns text server features, see [TextServer.Feature].
 	GetFeatures() int
 	// Frees an object created by this [TextServer].
@@ -175,6 +177,8 @@ type Interface interface {
 	FontSetData(font_rid RID.Font, data []byte)
 	// Sets pointer to the font source data, e.g contents of the dynamic font source file.
 	FontSetDataPtr(font_rid RID.Font, data_ptr Packed.Bytes)
+	// Returns true if the font data is valid.
+	FontValidate(font_rid RID.Font) bool
 	// Sets an active face index in the TrueType / OpenType collection.
 	FontSetFaceIndex(font_rid RID.Font, face_index int)
 	// Returns an active face index in the TrueType / OpenType collection.
@@ -680,6 +684,9 @@ func (self implementation) HasFeature(feature TextServer.Feature) (_ bool) {
 func (self implementation) GetName() (_ string) {
 	return
 }
+func (self implementation) GetShortName() (_ string) {
+	return
+}
 func (self implementation) GetFeatures() (_ int) {
 	return
 }
@@ -724,6 +731,9 @@ func (self implementation) CreateFontLinkedVariation(font_rid RID.Font) (_ RID.F
 func (self implementation) FontSetData(font_rid RID.Font, data []byte) {
 }
 func (self implementation) FontSetDataPtr(font_rid RID.Font, data_ptr Packed.Bytes) {
+}
+func (self implementation) FontValidate(font_rid RID.Font) (_ bool) {
+	return
 }
 func (self implementation) FontSetFaceIndex(font_rid RID.Font, face_index int) {
 }
@@ -1374,6 +1384,22 @@ func (Instance) _get_name(impl func(ptr gdclass.Receiver) string) (cb gd.Extensi
 }
 
 /*
+Returns the short name of the server interface. By convention, this should return a lowercase string that follows the snake_case naming scheme.
+*/
+func (Instance) _get_short_name(impl func(ptr gdclass.Receiver) string) (cb gd.ExtensionClassCallVirtualFunc) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		self := gdclass.ReceiverOf(class)
+		ret := impl(self)
+		ptr, ok := gd.EndString(gd.InternalString(String.From(ret)))
+
+		if !ok {
+			return
+		}
+		gd.UnsafeSet(p_back, ptr)
+	}
+}
+
+/*
 Returns text server features, see [TextServer.Feature].
 */
 func (Instance) _get_features(impl func(ptr gdclass.Receiver) int) (cb gd.ExtensionClassCallVirtualFunc) {
@@ -1588,6 +1614,18 @@ func (Instance) _font_set_data_ptr(impl func(ptr gdclass.Receiver, font_rid RID.
 		var data_ptr = Packed.Bytes{Array: Packed.Array[byte](gdmemory.ArrayContains[byte](data_ptr_ptr, int(data_size)))}
 		self := gdclass.ReceiverOf(class)
 		impl(self, RID.Font(font_rid), data_ptr)
+	}
+}
+
+/*
+Returns true if the font data is valid.
+*/
+func (Instance) _font_validate(impl func(ptr gdclass.Receiver, font_rid RID.Font) bool) (cb gd.ExtensionClassCallVirtualFunc) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
+		self := gdclass.ReceiverOf(class)
+		ret := impl(self, RID.Font(font_rid))
+		gd.UnsafeSet(p_back, ret)
 	}
 }
 
@@ -4897,6 +4935,18 @@ func (class) _get_name(impl func(ptr gdclass.Receiver) String.Readable) (cb gd.E
 		gd.UnsafeSet(p_back, ptr)
 	}
 }
+func (class) _get_short_name(impl func(ptr gdclass.Receiver) String.Readable) (cb gd.ExtensionClassCallVirtualFunc) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		self := gdclass.ReceiverOf(class)
+		ret := impl(self)
+		ptr, ok := gd.EndString(gd.InternalString(ret))
+
+		if !ok {
+			return
+		}
+		gd.UnsafeSet(p_back, ptr)
+	}
+}
 func (class) _get_features(impl func(ptr gdclass.Receiver) int64) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		self := gdclass.ReceiverOf(class)
@@ -5045,6 +5095,14 @@ func (class) _font_set_data_ptr(impl func(ptr gdclass.Receiver, font_rid RID.Any
 		var data_size = gd.UnsafeGet[int64](p_args, 2)
 		self := gdclass.ReceiverOf(class)
 		impl(self, font_rid, data_ptr, data_size)
+	}
+}
+func (class) _font_validate(impl func(ptr gdclass.Receiver, font_rid RID.Any) bool) (cb gd.ExtensionClassCallVirtualFunc) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var font_rid = gd.UnsafeGet[RID.Any](p_args, 0)
+		self := gdclass.ReceiverOf(class)
+		ret := impl(self, font_rid)
+		gd.UnsafeSet(p_back, ret)
 	}
 }
 func (class) _font_set_face_index(impl func(ptr gdclass.Receiver, font_rid RID.Any, face_index int64)) (cb gd.ExtensionClassCallVirtualFunc) {
@@ -7358,6 +7416,8 @@ func (self class) Virtual(name string) reflect.Value {
 		return reflect.ValueOf(self._has_feature)
 	case "_get_name":
 		return reflect.ValueOf(self._get_name)
+	case "_get_short_name":
+		return reflect.ValueOf(self._get_short_name)
 	case "_get_features":
 		return reflect.ValueOf(self._get_features)
 	case "_free_rid":
@@ -7390,6 +7450,8 @@ func (self class) Virtual(name string) reflect.Value {
 		return reflect.ValueOf(self._font_set_data)
 	case "_font_set_data_ptr":
 		return reflect.ValueOf(self._font_set_data_ptr)
+	case "_font_validate":
+		return reflect.ValueOf(self._font_validate)
 	case "_font_set_face_index":
 		return reflect.ValueOf(self._font_set_face_index)
 	case "_font_get_face_index":
@@ -7863,6 +7925,8 @@ func (self Instance) Virtual(name string) reflect.Value {
 		return reflect.ValueOf(self._has_feature)
 	case "_get_name":
 		return reflect.ValueOf(self._get_name)
+	case "_get_short_name":
+		return reflect.ValueOf(self._get_short_name)
 	case "_get_features":
 		return reflect.ValueOf(self._get_features)
 	case "_free_rid":
@@ -7895,6 +7959,8 @@ func (self Instance) Virtual(name string) reflect.Value {
 		return reflect.ValueOf(self._font_set_data)
 	case "_font_set_data_ptr":
 		return reflect.ValueOf(self._font_set_data_ptr)
+	case "_font_validate":
+		return reflect.ValueOf(self._font_validate)
 	case "_font_set_face_index":
 		return reflect.ValueOf(self._font_set_face_index)
 	case "_font_get_face_index":

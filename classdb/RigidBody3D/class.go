@@ -162,6 +162,8 @@ var methods struct {
 	is_contact_monitor_enabled              gdunsafe.Method `hash:"36873697"`
 	set_use_continuous_collision_detection  gdunsafe.Method `hash:"2586408642"`
 	is_using_continuous_collision_detection gdunsafe.Method `hash:"36873697"`
+	get_velocity_at_local_position          gdunsafe.Method `hash:"192990374"`
+	get_velocity_at_position                gdunsafe.Method `hash:"192990374"`
 	set_axis_velocity                       gdunsafe.Method `hash:"3460891852"`
 	apply_central_impulse                   gdunsafe.Method `hash:"3460891852"`
 	apply_impulse                           gdunsafe.Method `hash:"2754756483"`
@@ -265,6 +267,32 @@ Note: To retrieve the colliding bodies, use [GetCollidingBodies].
 */
 func (self Instance) GetContactCount() int { //gd:RigidBody3D.get_contact_count
 	return int(int(Advanced(self).GetContactCount()))
+}
+
+/*
+Returns the body's velocity at the given relative position.
+
+'local_position' is the offset from the body origin in global coordinates.
+
+See also [GetVelocityAtPosition].
+
+[GetVelocityAtPosition]: https://pkg.go.dev/graphics.gd/classdb/RigidBody3D#Instance.GetVelocityAtPosition
+*/
+func (self Instance) GetVelocityAtLocalPosition(local_position Vector3.XYZ) Vector3.XYZ { //gd:RigidBody3D.get_velocity_at_local_position
+	return Vector3.XYZ(Advanced(self).GetVelocityAtLocalPosition(Vector3.XYZ(local_position)))
+}
+
+/*
+Returns the body's velocity at the given global position.
+
+This is equivalent to get_velocity_at_local_position(global_point - global_position).
+
+See also [GetVelocityAtLocalPosition].
+
+[GetVelocityAtLocalPosition]: https://pkg.go.dev/graphics.gd/classdb/RigidBody3D#Instance.GetVelocityAtLocalPosition
+*/
+func (self Instance) GetVelocityAtPosition(global_point Vector3.XYZ) Vector3.XYZ { //gd:RigidBody3D.get_velocity_at_position
+	return Vector3.XYZ(Advanced(self).GetVelocityAtPosition(Vector3.XYZ(global_point)))
 }
 
 /*
@@ -1048,6 +1076,20 @@ func (self class) SetUseContinuousCollisionDetection(enable bool) { //gd:RigidBo
 func (self class) IsUsingContinuousCollisionDetection() bool { //gd:RigidBody3D.is_using_continuous_collision_detection
 	r_args := struct{}{}
 	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_using_continuous_collision_detection, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) GetVelocityAtLocalPosition(local_position Vector3.XYZ) Vector3.XYZ { //gd:RigidBody3D.get_velocity_at_local_position
+	r_args := struct{ local_position Vector3.XYZ }{local_position}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3.XYZ](methods.get_velocity_at_local_position, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) GetVelocityAtPosition(global_point Vector3.XYZ) Vector3.XYZ { //gd:RigidBody3D.get_velocity_at_position
+	r_args := struct{ global_point Vector3.XYZ }{global_point}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Vector3.XYZ](methods.get_velocity_at_position, gdunsafe.Shape(gdunsafe.ShapeVector3|(gdunsafe.ShapeVector3<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

@@ -250,7 +250,7 @@ func (self MoreArgs) ConnectToUrl(url string, tls_client_options TLSOptions.Inst
 /*
 Accepts a peer connection performing the HTTP handshake as a WebSocket server. The 'stream' must be a valid TCP stream retrieved via [TCPServer.TakeConnection], or a TLS stream accepted via [StreamPeerTLS.AcceptStream].
 
-Note: Not supported in Web exports due to browsers' restrictions.
+Note: Not supported in Web exports due to browser restrictions.
 
 [StreamPeerTLS.AcceptStream]: https://pkg.go.dev/graphics.gd/classdb/StreamPeerTLS#Instance.AcceptStream
 [TCPServer.TakeConnection]: https://pkg.go.dev/graphics.gd/classdb/TCPServer#Instance.TakeConnection
@@ -474,7 +474,7 @@ func (self Instance) SetSupportedProtocols(value []string) Instance { //gd:WebSo
 /*
 The extra HTTP headers to be sent during the WebSocket handshake.
 
-Note: Not supported in Web exports due to browsers' restrictions.
+Note: Not supported in Web exports due to browser restrictions.
 */
 func (self Instance) HandshakeHeaders() []string { //gd:WebSocketPeer.handshake_headers
 	return []string(class(self).GetHandshakeHeaders().Strings())

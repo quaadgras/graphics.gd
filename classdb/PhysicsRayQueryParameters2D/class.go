@@ -3,6 +3,8 @@
 /*
 By changing various properties of this object, such as the ray position, you can configure the parameters for [PhysicsDirectSpaceState2D.IntersectRay].
 
+Note: For optimal performance results, it is recommended to create this object in advance, store it, and reuse it for every subsequent query.
+
 [PhysicsDirectSpaceState2D.IntersectRay]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectSpaceState2D#Instance.IntersectRay
 */
 package PhysicsRayQueryParameters2D

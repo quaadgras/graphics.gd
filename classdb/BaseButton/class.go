@@ -108,9 +108,10 @@ type Instance [1]gdclass.BaseButton
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
+	press                          gdunsafe.Method `hash:"3218959716"`
 	set_pressed                    gdunsafe.Method `hash:"2586408642"`
-	is_pressed                     gdunsafe.Method `hash:"36873697"`
 	set_pressed_no_signal          gdunsafe.Method `hash:"2586408642"`
+	is_pressed                     gdunsafe.Method `hash:"36873697"`
 	is_hovered                     gdunsafe.Method `hash:"36873697"`
 	set_toggle_mode                gdunsafe.Method `hash:"2586408642"`
 	is_toggle_mode                 gdunsafe.Method `hash:"36873697"`
@@ -199,6 +200,18 @@ func (Instance) _toggled(impl func(ptr gdclass.Receiver, toggled_on bool)) (cb g
 		self := gdclass.ReceiverOf(class)
 		impl(self, toggled_on)
 	}
+}
+
+/*
+Presses the button. This causes the corresponding virtual method to be called and the corresponding signal to be emitted, depending on [ToggleMode]. If [Disabled] is true, nothing happens.
+
+Note: This method does not change the visual state of the button and does not grab focus to the button.
+
+[Disabled]: https://pkg.go.dev/graphics.gd/classdb/BaseButton#Instance.Disabled
+[ToggleMode]: https://pkg.go.dev/graphics.gd/classdb/BaseButton#Instance.ToggleMode
+*/
+func (self Instance) Press() { //gd:BaseButton.press
+	Advanced(self).Press()
 }
 
 /*
@@ -428,9 +441,19 @@ func (class) _toggled(impl func(ptr gdclass.Receiver, toggled_on bool)) (cb gd.E
 	}
 }
 
+func (self class) Press() { //gd:BaseButton.press
+	r_args := struct{}{}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.press, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
 func (self class) SetPressed(pressed bool) { //gd:BaseButton.set_pressed
 	r_args := struct{ pressed bool }{pressed}
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_pressed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) SetPressedNoSignal(pressed bool) { //gd:BaseButton.set_pressed_no_signal
+	r_args := struct{ pressed bool }{pressed}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_pressed_no_signal, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPressed() bool { //gd:BaseButton.is_pressed
@@ -439,11 +462,6 @@ func (self class) IsPressed() bool { //gd:BaseButton.is_pressed
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret
-}
-func (self class) SetPressedNoSignal(pressed bool) { //gd:BaseButton.set_pressed_no_signal
-	r_args := struct{ pressed bool }{pressed}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_pressed_no_signal, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
-	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsHovered() bool { //gd:BaseButton.is_hovered
 	r_args := struct{}{}

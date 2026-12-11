@@ -265,7 +265,7 @@ func (self Instance) SetRadius(value Float.X) Instance { //gd:NavigationObstacle
 }
 
 /*
-Sets the obstacle height used in 2D avoidance. 2D avoidance using agent's ignore obstacles that are below or above them.
+Sets the obstacle height used in 2D avoidance. 2D avoidance using agents ignore obstacles that are below or above them.
 */
 func (self Instance) Height() Float.X { //gd:NavigationObstacle3D.height
 	return Float.X(Float.X(class(self).GetHeight()))
@@ -278,7 +278,7 @@ func (self Instance) SetHeight(value Float.X) Instance { //gd:NavigationObstacle
 }
 
 /*
-The outline vertices of the obstacle. If the vertices are winded in clockwise order agents will be pushed in by the obstacle, else they will be pushed out. Outlines can not be crossed or overlap. Should the vertices using obstacle be warped to a new position agent's can not predict this movement and may get trapped inside the obstacle.
+The outline vertices of the obstacle. If the vertices are winded in clockwise order, agents will be pushed in by the obstacle, otherwise they will be pushed out. Outlines cannot be crossed or overlap. If the obstacle is warped to a new position, agents cannot predict this movement and may get trapped inside the obstacle.
 */
 func (self Instance) Vertices() []Vector3.XYZ { //gd:NavigationObstacle3D.vertices
 	return []Vector3.XYZ(slices.Collect(class(self).GetVertices().Values()))
@@ -339,7 +339,9 @@ func (self Instance) SetAvoidanceEnabled(value bool) Instance { //gd:NavigationO
 }
 
 /*
-Sets the wanted velocity for the obstacle so other agent's can better predict the obstacle if it is moved with a velocity regularly (every frame) instead of warped to a new position. Does only affect avoidance for the obstacles [Radius]. Does nothing for the obstacles static vertices.
+The wanted velocity for the obstacle, used by other agents to better predict the obstacle if it is moved with a velocity regularly (every frame), instead of warped to a new position.
+
+Note: This property only affects avoidance for the obstacle's [Radius]. Does nothing for the obstacle's static vertices.
 
 [Radius]: https://pkg.go.dev/graphics.gd/classdb/NavigationObstacle3D#Instance.Radius
 */
@@ -367,9 +369,9 @@ func (self Instance) SetAvoidanceLayers(value int) Instance { //gd:NavigationObs
 }
 
 /*
-If true the obstacle affects 3D avoidance using agent's with obstacle [Radius].
+If true the obstacle affects 3D avoidance using agents with obstacle [Radius].
 
-If false the obstacle affects 2D avoidance using agent's with both obstacle [Vertices] as well as obstacle [Radius].
+If false the obstacle affects 2D avoidance using agents with both obstacle [Vertices] as well as obstacle [Radius].
 
 [Radius]: https://pkg.go.dev/graphics.gd/classdb/NavigationObstacle3D#Instance.Radius
 [Vertices]: https://pkg.go.dev/graphics.gd/classdb/NavigationObstacle3D#Instance.Vertices

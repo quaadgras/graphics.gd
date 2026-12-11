@@ -40,6 +40,7 @@ import "graphics.gd/variant/Float"
 import "graphics.gd/variant/Object"
 import "graphics.gd/variant/Packed"
 import "graphics.gd/variant/Path"
+import "graphics.gd/variant/Quaternion"
 import "graphics.gd/variant/RID"
 import "graphics.gd/variant/RefCounted"
 import "graphics.gd/variant/String"
@@ -316,6 +317,8 @@ type Interface interface {
 	Generic6dofJointGetParam(joint RID.Joint3D, axis Vector3.Axis, param PhysicsServer3D.G6DOFJointAxisParam) Float.X
 	Generic6dofJointSetFlag(joint RID.Joint3D, axis Vector3.Axis, flag PhysicsServer3D.G6DOFJointAxisFlag, enable bool)
 	Generic6dofJointGetFlag(joint RID.Joint3D, axis Vector3.Axis, flag PhysicsServer3D.G6DOFJointAxisFlag) bool
+	Generic6dofJointSetAngularTargetRotation(joint RID.Joint3D, target_rotation Quaternion.IJKX)
+	Generic6dofJointGetAngularTargetRotation(joint RID.Joint3D) Quaternion.IJKX
 	JointGetType(joint RID.Joint3D) PhysicsServer3D.JointType
 	JointSetSolverPriority(joint RID.Joint3D, priority int)
 	JointGetSolverPriority(joint RID.Joint3D) int
@@ -773,6 +776,11 @@ func (self implementation) Generic6dofJointGetParam(joint RID.Joint3D, axis Vect
 func (self implementation) Generic6dofJointSetFlag(joint RID.Joint3D, axis Vector3.Axis, flag PhysicsServer3D.G6DOFJointAxisFlag, enable bool) {
 }
 func (self implementation) Generic6dofJointGetFlag(joint RID.Joint3D, axis Vector3.Axis, flag PhysicsServer3D.G6DOFJointAxisFlag) (_ bool) {
+	return
+}
+func (self implementation) Generic6dofJointSetAngularTargetRotation(joint RID.Joint3D, target_rotation Quaternion.IJKX) {
+}
+func (self implementation) Generic6dofJointGetAngularTargetRotation(joint RID.Joint3D) (_ Quaternion.IJKX) {
 	return
 }
 func (self implementation) JointGetType(joint RID.Joint3D) (_ PhysicsServer3D.JointType) {
@@ -2363,6 +2371,22 @@ func (Instance) _generic_6dof_joint_get_flag(impl func(ptr gdclass.Receiver, joi
 		var flag = gd.UnsafeGet[PhysicsServer3D.G6DOFJointAxisFlag](p_args, 2)
 		self := gdclass.ReceiverOf(class)
 		ret := impl(self, RID.Joint3D(joint), axis, flag)
+		gd.UnsafeSet(p_back, ret)
+	}
+}
+func (Instance) _generic_6dof_joint_set_angular_target_rotation(impl func(ptr gdclass.Receiver, joint RID.Joint3D, target_rotation Quaternion.IJKX)) (cb gd.ExtensionClassCallVirtualFunc) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
+		var target_rotation = gd.UnsafeGet[Quaternion.IJKX](p_args, 1)
+		self := gdclass.ReceiverOf(class)
+		impl(self, RID.Joint3D(joint), target_rotation)
+	}
+}
+func (Instance) _generic_6dof_joint_get_angular_target_rotation(impl func(ptr gdclass.Receiver, joint RID.Joint3D) Quaternion.IJKX) (cb gd.ExtensionClassCallVirtualFunc) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
+		self := gdclass.ReceiverOf(class)
+		ret := impl(self, RID.Joint3D(joint))
 		gd.UnsafeSet(p_back, ret)
 	}
 }
@@ -4076,6 +4100,22 @@ func (class) _generic_6dof_joint_get_flag(impl func(ptr gdclass.Receiver, joint 
 		gd.UnsafeSet(p_back, ret)
 	}
 }
+func (class) _generic_6dof_joint_set_angular_target_rotation(impl func(ptr gdclass.Receiver, joint RID.Any, target_rotation Quaternion.IJKX)) (cb gd.ExtensionClassCallVirtualFunc) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
+		var target_rotation = gd.UnsafeGet[Quaternion.IJKX](p_args, 1)
+		self := gdclass.ReceiverOf(class)
+		impl(self, joint, target_rotation)
+	}
+}
+func (class) _generic_6dof_joint_get_angular_target_rotation(impl func(ptr gdclass.Receiver, joint RID.Any) Quaternion.IJKX) (cb gd.ExtensionClassCallVirtualFunc) {
+	return func(class any, p_args, p_back gdunsafe.Pointer) {
+		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
+		self := gdclass.ReceiverOf(class)
+		ret := impl(self, joint)
+		gd.UnsafeSet(p_back, ret)
+	}
+}
 func (class) _joint_get_type(impl func(ptr gdclass.Receiver, joint RID.Any) PhysicsServer3D.JointType) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
 		var joint = gd.UnsafeGet[RID.Any](p_args, 0)
@@ -4561,6 +4601,10 @@ func (self class) Virtual(name string) reflect.Value {
 		return reflect.ValueOf(self._generic_6dof_joint_set_flag)
 	case "_generic_6dof_joint_get_flag":
 		return reflect.ValueOf(self._generic_6dof_joint_get_flag)
+	case "_generic_6dof_joint_set_angular_target_rotation":
+		return reflect.ValueOf(self._generic_6dof_joint_set_angular_target_rotation)
+	case "_generic_6dof_joint_get_angular_target_rotation":
+		return reflect.ValueOf(self._generic_6dof_joint_get_angular_target_rotation)
 	case "_joint_get_type":
 		return reflect.ValueOf(self._joint_get_type)
 	case "_joint_set_solver_priority":
@@ -4956,6 +5000,10 @@ func (self Instance) Virtual(name string) reflect.Value {
 		return reflect.ValueOf(self._generic_6dof_joint_set_flag)
 	case "_generic_6dof_joint_get_flag":
 		return reflect.ValueOf(self._generic_6dof_joint_get_flag)
+	case "_generic_6dof_joint_set_angular_target_rotation":
+		return reflect.ValueOf(self._generic_6dof_joint_set_angular_target_rotation)
+	case "_generic_6dof_joint_get_angular_target_rotation":
+		return reflect.ValueOf(self._generic_6dof_joint_get_angular_target_rotation)
 	case "_joint_get_type":
 		return reflect.ValueOf(self._joint_get_type)
 	case "_joint_set_solver_priority":

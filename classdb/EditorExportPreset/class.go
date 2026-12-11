@@ -124,6 +124,7 @@ var methods struct {
 	get_encrypt_pck              gdunsafe.Method `hash:"36873697"`
 	get_encrypt_directory        gdunsafe.Method `hash:"36873697"`
 	get_encryption_key           gdunsafe.Method `hash:"201670096"`
+	resolve_encryption_key       gdunsafe.Method `hash:"2115431945"`
 	get_script_export_mode       gdunsafe.Method `hash:"2835358398"`
 	get_or_env                   gdunsafe.Method `hash:"389838787"`
 	get_version                  gdunsafe.Method `hash:"1132184663"`
@@ -315,10 +316,21 @@ func (self Instance) GetEncryptDirectory() bool { //gd:EditorExportPreset.get_en
 }
 
 /*
-Returns PCK encryption key.
+Returns PCK encryption key. This will only return the value set in the export preset and not the value of the GODOT_SCRIPT_ENCRYPTION_KEY environment variable. See also [ResolveEncryptionKey].
+
+[ResolveEncryptionKey]: https://pkg.go.dev/graphics.gd/classdb/EditorExportPreset#Instance.ResolveEncryptionKey
 */
 func (self Instance) GetEncryptionKey() string { //gd:EditorExportPreset.get_encryption_key
 	return string(Advanced(self).GetEncryptionKey().String())
+}
+
+/*
+Returns PCK encryption key as a []byte. If the GODOT_SCRIPT_ENCRYPTION_KEY environment variable is set, this will return that key instead of the key set in the export preset. See also [GetEncryptionKey].
+
+[GetEncryptionKey]: https://pkg.go.dev/graphics.gd/classdb/EditorExportPreset#Instance.GetEncryptionKey
+*/
+func (self Instance) ResolveEncryptionKey() []byte { //gd:EditorExportPreset.resolve_encryption_key
+	return []byte(Advanced(self).ResolveEncryptionKey().Bytes())
 }
 
 /*
@@ -547,6 +559,13 @@ func (self class) GetEncryptionKey() String.Readable { //gd:EditorExportPreset.g
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_encryption_key, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
+	return ret
+}
+func (self class) ResolveEncryptionKey() Packed.Bytes { //gd:EditorExportPreset.resolve_encryption_key
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.PackedArray[byte]](methods.resolve_encryption_key, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = Packed.Bytes{Array: Packed.Array[byte](Array.Through(gd.WrapPacked[gd.PackedByteArray, byte](pointers.Let[gd.PackedByteArray](r_ret))))}
 	return ret
 }
 func (self class) GetScriptExportMode() ScriptExportMode { //gd:EditorExportPreset.get_script_export_mode

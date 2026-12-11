@@ -5,6 +5,7 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"slices"
 	"strings"
 )
 
@@ -161,6 +162,72 @@ type Specification struct {
 	} `json:"native_structures"`
 }
 
+// TypedDictionary returns the key and value types of a dictionary that the
+// specification names them for ("typeddictionary::int;String", since Godot
+// 4.8).
+func TypedDictionary(gdType string) (key, val string, ok bool) {
+	after, ok := strings.CutPrefix(gdType, "typeddictionary::")
+	if !ok {
+		return "", "", false
+	}
+	key, val, ok = strings.Cut(after, ";")
+	return key, val, ok
+}
+
+// Structured reports whether a Go type for the engine type is looked up by
+// the name of its method or property ([Structables]): an Array or Dictionary
+// that the specification does not name the element types of, alone or within
+// a typed dictionary or array.
+func Structured(gdType string) bool {
+	if key, val, ok := TypedDictionary(gdType); ok {
+		return Structured(key) || Structured(val)
+	}
+	if after, ok := strings.CutPrefix(gdType, "typedarray::"); ok {
+		if _, rest, ok := strings.Cut(after, ":"); ok {
+			after = rest
+		}
+		return Structured(after)
+	}
+	return gdType == "Array" || gdType == "Dictionary"
+}
+
+// Normalize has the specification of a later Godot read as the one that the
+// generators were written for:
+//
+//   - the methods that get and set a property that is a typed dictionary
+//     ("typeddictionary::int;String", since Godot 4.8) return and take the
+//     property's type, where the specification has a Dictionary for them.
+//   - the virtual methods of a class come before its other methods, in the
+//     order that they have: Godot 4.8 lists them after.
+func (spec *Specification) Normalize() {
+	for c := range spec.Classes {
+		class := &spec.Classes[c]
+		slices.SortStableFunc(class.Methods, func(a, b Method) int {
+			switch {
+			case a.IsVirtual && !b.IsVirtual:
+				return -1
+			case b.IsVirtual && !a.IsVirtual:
+				return 1
+			}
+			return 0
+		})
+		for _, property := range class.Properties {
+			if _, _, ok := TypedDictionary(property.Type); !ok {
+				continue
+			}
+			for m := range class.Methods {
+				method := &class.Methods[m]
+				if method.Name == property.Getter && method.ReturnValue.Type == "Dictionary" {
+					method.ReturnValue.Type = property.Type
+				}
+				if n := len(method.Arguments); method.Name == property.Setter && n > 0 && method.Arguments[n-1].Type == "Dictionary" {
+					method.Arguments[n-1].Type = property.Type
+				}
+			}
+		}
+	}
+}
+
 // LoadSpecification, either from a local file or by downloading
 // it from the Godot Github repository.
 func LoadSpecification() (*Specification, error) {
@@ -189,6 +256,7 @@ func LoadSpecification() (*Specification, error) {
 	if err := json.NewDecoder(file).Decode(&spec); err != nil {
 		return nil, err
 	}
+	spec.Normalize()
 	var singletons = make(map[string]bool)
 	for _, class := range spec.Singletons {
 		singletons[class.Name] = true

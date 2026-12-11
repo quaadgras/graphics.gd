@@ -8,6 +8,9 @@ import "runtime"
 import "unsafe"
 import gdunsafe "graphics.gd"
 import gd "graphics.gd/internal"
+import "graphics.gd/variant/Float"
+import "graphics.gd/variant/Projection"
+import "graphics.gd/variant/Transform3D"
 
 /*
 Returns true if this interface supports passthrough.
@@ -55,6 +58,30 @@ func (self Instance) StopPassthrough() { //gd:XRInterface.stop_passthrough
 	Advanced(self).StopPassthrough()
 }
 
+/*
+Returns the transform for a view/eye.
+
+'view' is the view/eye index.
+
+'cam_transform' is the transform that maps device coordinates to scene coordinates, typically the [Node3D.GlobalTransform] of the current XROrigin3D.
+
+Deprecated: Use get_camera_offsets
+
+[Node3D.GlobalTransform]: https://pkg.go.dev/graphics.gd/classdb/Node3D#Instance.GlobalTransform
+*/
+func (self Instance) GetTransformForView(view int, cam_transform Transform3D.BasisOrigin) Transform3D.BasisOrigin { //gd:XRInterface.get_transform_for_view
+	return Transform3D.BasisOrigin(Advanced(self).GetTransformForView(int64(view), Transform3D.BasisOrigin(cam_transform)))
+}
+
+/*
+Returns the projection matrix for a view/eye.
+
+Deprecated: Use get_camera_projections
+*/
+func (self Instance) GetProjectionForView(view int, aspect Float.X, near Float.X, far Float.X) Projection.XYZW { //gd:XRInterface.get_projection_for_view
+	return Projection.XYZW(Advanced(self).GetProjectionForView(int64(view), float64(aspect), float64(near), float64(far)))
+}
+
 // Deprecated: Check that [Xrinterface.XrEnvBlendModeAlphaBlend] is supported using [GetSupportedEnvironmentBlendModes], instead.
 //
 // [GetSupportedEnvironmentBlendModes]: https://pkg.go.dev/graphics.gd/classdb/XRInterface#Instance.GetSupportedEnvironmentBlendModes
@@ -95,4 +122,30 @@ func (self class) StopPassthrough() { //gd:XRInterface.stop_passthrough
 	r_args := struct{}{}
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.stop_passthrough, gdunsafe.Shape(0), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
+}
+
+// Deprecated: Use get_camera_offsets
+func (self class) GetTransformForView(view int64, cam_transform Transform3D.BasisOrigin) Transform3D.BasisOrigin { //gd:XRInterface.get_transform_for_view
+	r_args := struct {
+		view          int64
+		cam_transform Transform3D.BasisOrigin
+	}{view, gd.Transposed(cam_transform)}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Transform3D.BasisOrigin](methods.get_transform_for_view, gdunsafe.Shape(gdunsafe.ShapeTransform3D|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeTransform3D<<8)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = gd.Transposed(r_ret)
+	return ret
+}
+
+// Deprecated: Use get_camera_projections
+func (self class) GetProjectionForView(view int64, aspect float64, near float64, far float64) Projection.XYZW { //gd:XRInterface.get_projection_for_view
+	r_args := struct {
+		view   int64
+		aspect float64
+		near   float64
+		far    float64
+	}{view, aspect, near, far}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[Projection.XYZW](methods.get_projection_for_view, gdunsafe.Shape(gdunsafe.ShapeProjection|(gdunsafe.ShapeInt<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeFloat<<12)|(gdunsafe.ShapeFloat<<16)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
 }

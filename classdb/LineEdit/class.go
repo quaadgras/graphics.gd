@@ -69,6 +69,8 @@ On macOS, some extra keyboard shortcuts are available:
 
 Note: Caret movement shortcuts listed above are not affected by [ShortcutKeysEnabled].
 
+Note: Column numbers are [i]zero-based[/i], like elements of an array. For example, [member caret_column] being [code]0[/code] indicates the caret is on the first column (i.e., before the first character).
+
 [Control.GrabFocus]: https://pkg.go.dev/graphics.gd/classdb/Control#Instance.GrabFocus
 [Edit]: https://pkg.go.dev/graphics.gd/classdb/LineEdit#Instance.Edit
 [IsEditing]: https://pkg.go.dev/graphics.gd/classdb/LineEdit#Instance.IsEditing
@@ -1096,7 +1098,7 @@ func (self Instance) SetRightIcon(value Texture2D.Instance) Instance { //gd:Line
 }
 
 /*
-Define the scaling behavior of the [RightIcon].
+Define the scaling behavior of the [RightIcon] and the theme's 'clear' button.
 
 [RightIcon]: https://pkg.go.dev/graphics.gd/classdb/LineEdit#Instance.RightIcon
 */

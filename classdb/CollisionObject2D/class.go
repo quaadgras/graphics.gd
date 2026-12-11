@@ -175,15 +175,24 @@ type Any interface {
 }
 
 type Interface interface {
-	// Accepts unhandled [InputEvent]s. 'shape_idx' is the child index of the clicked [Shape2D]. Connect to [OnInputEvent] to easily pick up these events.
+	// Detects unhandled mouse and touch [InputEvent]s through 'event' when they happen while hovering over the object. Gesture events are not detected. 'viewport' is the [Viewport] that the event originated in (for viewports other than the main one to be detected, [Viewport.PhysicsObjectPicking] needs to be set to true). 'shape_idx' is the index of the detected shape from [PhysicsServer2D].
+	//
+	// See also [Node.UnhandledInput], [ShapeFindOwner], and [ShapeOwnerGetOwner].
+	//
+	// Note: [InputEventScreenDrag] events are triggered if the drag events started while hovering the object, or when the object is in the path of the drag event.
 	//
 	// Note: [InputEvent] requires [InputPickable] to be true and at least one [CollisionLayer] bit to be set.
 	//
 	// [CollisionLayer]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject2D#Instance.CollisionLayer
 	// [InputEvent]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject2D#Interface
+	// [InputEventScreenDrag]: https://pkg.go.dev/graphics.gd/classdb/InputEventScreenDrag
 	// [InputPickable]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject2D#Instance.InputPickable
-	// [OnInputEvent]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject2D#Instance.OnInputEvent
-	// [Shape2D]: https://pkg.go.dev/graphics.gd/classdb/Shape2D
+	// [Node.UnhandledInput]: https://pkg.go.dev/graphics.gd/classdb/Node#Instance.UnhandledInput
+	// [PhysicsServer2D]: https://pkg.go.dev/graphics.gd/classdb/PhysicsServer2D
+	// [ShapeFindOwner]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject2D#Instance.ShapeFindOwner
+	// [ShapeOwnerGetOwner]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject2D#Instance.ShapeOwnerGetOwner
+	// [Viewport]: https://pkg.go.dev/graphics.gd/classdb/Viewport
+	// [Viewport.PhysicsObjectPicking]: https://pkg.go.dev/graphics.gd/classdb/Viewport#Instance.PhysicsObjectPicking
 	InputEvent(viewport Viewport.Instance, event InputEvent.Instance, shape_idx int)
 	// Called when the mouse pointer enters any of this object's shapes. Requires [InputPickable] to be true and at least one [CollisionLayer] bit to be set. Note that moving between different shapes within a single [CollisionObject2D] won't cause this function to be called.
 	//
@@ -228,15 +237,24 @@ func (self implementation) MouseShapeExit(shape_idx int) {
 }
 
 /*
-Accepts unhandled [InputEvent]s. 'shape_idx' is the child index of the clicked [Shape2D]. Connect to [OnInputEvent] to easily pick up these events.
+Detects unhandled mouse and touch [InputEvent]s through 'event' when they happen while hovering over the object. Gesture events are not detected. 'viewport' is the [Viewport] that the event originated in (for viewports other than the main one to be detected, [Viewport.PhysicsObjectPicking] needs to be set to true). 'shape_idx' is the index of the detected shape from [PhysicsServer2D].
+
+See also [Node.UnhandledInput], [ShapeFindOwner], and [ShapeOwnerGetOwner].
+
+Note: [InputEventScreenDrag] events are triggered if the drag events started while hovering the object, or when the object is in the path of the drag event.
 
 Note: [InputEvent] requires [InputPickable] to be true and at least one [CollisionLayer] bit to be set.
 
 [CollisionLayer]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject2D#Instance.CollisionLayer
 [InputEvent]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject2D#Interface
+[InputEventScreenDrag]: https://pkg.go.dev/graphics.gd/classdb/InputEventScreenDrag
 [InputPickable]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject2D#Instance.InputPickable
-[OnInputEvent]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject2D#Instance.OnInputEvent
-[Shape2D]: https://pkg.go.dev/graphics.gd/classdb/Shape2D
+[Node.UnhandledInput]: https://pkg.go.dev/graphics.gd/classdb/Node#Instance.UnhandledInput
+[PhysicsServer2D]: https://pkg.go.dev/graphics.gd/classdb/PhysicsServer2D
+[ShapeFindOwner]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject2D#Instance.ShapeFindOwner
+[ShapeOwnerGetOwner]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject2D#Instance.ShapeOwnerGetOwner
+[Viewport]: https://pkg.go.dev/graphics.gd/classdb/Viewport
+[Viewport.PhysicsObjectPicking]: https://pkg.go.dev/graphics.gd/classdb/Viewport#Instance.PhysicsObjectPicking
 */
 func (Instance) _input_event(impl func(ptr gdclass.Receiver, viewport Viewport.Instance, event InputEvent.Instance, shape_idx int)) (cb gd.ExtensionClassCallVirtualFunc) {
 	return func(class any, p_args, p_back gdunsafe.Pointer) {
@@ -332,9 +350,10 @@ func (self Instance) SetCollisionLayerValue(layer_number int, value bool) Instan
 }
 
 /*
-Returns whether or not the specified layer of the [CollisionLayer] is enabled, given a 'layer_number' between 1 and 32.
+Returns whether or not the specified layer of the [CollisionLayer] is enabled, given a 'layer_number' between 1 and 32. This simplifies editing this [CollisionObject2D]'s collision layer compared to assigning the [CollisionLayer] property directly.
 
 [CollisionLayer]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject2D#Instance.CollisionLayer
+[CollisionObject2D]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject2D
 */
 func (self Instance) GetCollisionLayerValue(layer_number int) bool { //gd:CollisionObject2D.get_collision_layer_value
 	return bool(Advanced(self).GetCollisionLayerValue(int64(layer_number)))
@@ -353,9 +372,10 @@ func (self Instance) SetCollisionMaskValue(layer_number int, value bool) Instanc
 }
 
 /*
-Returns whether or not the specified layer of the [CollisionMask] is enabled, given a 'layer_number' between 1 and 32.
+Returns whether or not the specified layer of the [CollisionMask] is enabled, given a 'layer_number' between 1 and 32. This simplifies editing this [CollisionObject2D]'s collision mask compared to assigning the [CollisionMask] property directly.
 
 [CollisionMask]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject2D#Instance.CollisionMask
+[CollisionObject2D]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject2D
 */
 func (self Instance) GetCollisionMaskValue(layer_number int) bool { //gd:CollisionObject2D.get_collision_mask_value
 	return bool(Advanced(self).GetCollisionMaskValue(int64(layer_number)))
@@ -580,12 +600,13 @@ func (self Instance) SetDisableMode(value DisableMode) Instance { //gd:Collision
 }
 
 /*
-The physics layers this CollisionObject2D is in. Collision objects can exist in one or more of 32 different layers. See also [CollisionMask].
+The physics layers this CollisionObject2D is in. Collision objects can exist in one or more of 32 different layers. See also [CollisionMask]. For an easier way to change this value from a script, see [SetCollisionLayerValue].
 
 Note: Object A can detect a contact with object B only if object B is in any of the layers that object A scans. See [Collision layers and masks] in the documentation for more information.
 
 [Collision layers and masks]: https://docs.godotengine.org/tutorials/physics/physics_introduction.html#collision-layers-and-masks
 [CollisionMask]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject2D#Instance.CollisionMask
+[SetCollisionLayerValue]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject2D#Instance.SetCollisionLayerValue
 */
 func (self Instance) CollisionLayer() int { //gd:CollisionObject2D.collision_layer
 	return int(int(class(self).GetCollisionLayer()))
@@ -598,12 +619,13 @@ func (self Instance) SetCollisionLayer(value int) Instance { //gd:CollisionObjec
 }
 
 /*
-The physics layers this CollisionObject2D scans. Collision objects can scan one or more of 32 different layers. See also [CollisionLayer].
+The physics layers this CollisionObject2D scans. Collision objects can scan one or more of 32 different layers. See also [CollisionLayer]. For an easier way to change this value from a script, see [SetCollisionMaskValue].
 
 Note: Object A can detect a contact with object B only if object B is in any of the layers that object A scans. See [Collision layers and masks] in the documentation for more information.
 
 [Collision layers and masks]: https://docs.godotengine.org/tutorials/physics/physics_introduction.html#collision-layers-and-masks
 [CollisionLayer]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject2D#Instance.CollisionLayer
+[SetCollisionMaskValue]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject2D#Instance.SetCollisionMaskValue
 */
 func (self Instance) CollisionMask() int { //gd:CollisionObject2D.collision_mask
 	return int(int(class(self).GetCollisionMask()))
@@ -939,7 +961,7 @@ func (self class) ShapeFindOwner(shape_index int64) int64 { //gd:CollisionObject
 }
 
 /*
-Emitted when an input event occurs. Requires [InputPickable] to be true and at least one [CollisionLayer] bit to be set. See [InputEvent] for details.
+Emitted when an unhandled input event occurs. Requires [InputPickable] to be true and at least one [CollisionLayer] bit to be set. See [InputEvent] for details.
 
 [CollisionLayer]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject2D#Instance.CollisionLayer
 [InputEvent]: https://pkg.go.dev/graphics.gd/classdb/CollisionObject2D#Interface

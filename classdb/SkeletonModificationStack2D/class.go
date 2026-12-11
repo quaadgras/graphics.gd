@@ -233,7 +233,7 @@ func New() Instance {
 }
 
 /*
-If true, the modification's in the stack will be called. This is handled automatically through the [Skeleton2D] node.
+If true, the modifications in the stack will be called. This is handled automatically through the [Skeleton2D] node.
 
 [Skeleton2D]: https://pkg.go.dev/graphics.gd/classdb/Skeleton2D
 */

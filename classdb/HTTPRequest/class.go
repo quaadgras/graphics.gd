@@ -7,7 +7,7 @@ Can be used to make HTTP requests, i.e. download or upload files or web content 
 
 Warning: See the notes and warnings on [HTTPClient] for limitations, especially regarding TLS security.
 
-Note: When exporting to Android, make sure to enable the INTERNET permission in the Android export preset before exporting the project or using one-click deploy. Otherwise, network communication of any kind will be blocked by Android.
+Note: When exporting to Android, make sure to enable the INTERNET permission in the Android export preset before exporting the project or using remote deploy. Otherwise, network communication of any kind will be blocked by Android.
 
 Example: Contact a REST API and print one of its returned fields:
 
@@ -202,29 +202,33 @@ type Instance [1]gdclass.HTTPRequest
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
-	request                 gdunsafe.Method `hash:"3215244323"`
-	request_raw             gdunsafe.Method `hash:"2714829993"`
-	cancel_request          gdunsafe.Method `hash:"3218959716"`
-	set_tls_options         gdunsafe.Method `hash:"2210231844"`
-	get_http_client_status  gdunsafe.Method `hash:"1426656811"`
-	set_use_threads         gdunsafe.Method `hash:"2586408642"`
-	is_using_threads        gdunsafe.Method `hash:"36873697"`
-	set_accept_gzip         gdunsafe.Method `hash:"2586408642"`
-	is_accepting_gzip       gdunsafe.Method `hash:"36873697"`
-	set_body_size_limit     gdunsafe.Method `hash:"1286410249"`
-	get_body_size_limit     gdunsafe.Method `hash:"3905245786"`
-	set_max_redirects       gdunsafe.Method `hash:"1286410249"`
-	get_max_redirects       gdunsafe.Method `hash:"3905245786"`
-	set_download_file       gdunsafe.Method `hash:"83702148"`
-	get_download_file       gdunsafe.Method `hash:"201670096"`
-	get_downloaded_bytes    gdunsafe.Method `hash:"3905245786"`
-	get_body_size           gdunsafe.Method `hash:"3905245786"`
-	set_timeout             gdunsafe.Method `hash:"373806689"`
-	get_timeout             gdunsafe.Method `hash:"191475506"`
-	set_download_chunk_size gdunsafe.Method `hash:"1286410249"`
-	get_download_chunk_size gdunsafe.Method `hash:"3905245786"`
-	set_http_proxy          gdunsafe.Method `hash:"2956805083"`
-	set_https_proxy         gdunsafe.Method `hash:"2956805083"`
+	request                       gdunsafe.Method `hash:"3215244323"`
+	request_raw                   gdunsafe.Method `hash:"2714829993"`
+	cancel_request                gdunsafe.Method `hash:"3218959716"`
+	set_tls_options               gdunsafe.Method `hash:"2210231844"`
+	get_http_client_status        gdunsafe.Method `hash:"1426656811"`
+	set_use_threads               gdunsafe.Method `hash:"2586408642"`
+	is_using_threads              gdunsafe.Method `hash:"36873697"`
+	set_accept_gzip               gdunsafe.Method `hash:"2586408642"`
+	is_accepting_gzip             gdunsafe.Method `hash:"36873697"`
+	set_body_size_limit           gdunsafe.Method `hash:"1286410249"`
+	get_body_size_limit           gdunsafe.Method `hash:"3905245786"`
+	set_max_redirects             gdunsafe.Method `hash:"1286410249"`
+	get_max_redirects             gdunsafe.Method `hash:"3905245786"`
+	set_download_file             gdunsafe.Method `hash:"83702148"`
+	get_download_file             gdunsafe.Method `hash:"201670096"`
+	set_keep_partial_download     gdunsafe.Method `hash:"2586408642"`
+	is_keeping_partial_download   gdunsafe.Method `hash:"36873697"`
+	set_append_to_download_file   gdunsafe.Method `hash:"2586408642"`
+	is_appending_to_download_file gdunsafe.Method `hash:"36873697"`
+	get_downloaded_bytes          gdunsafe.Method `hash:"3905245786"`
+	get_body_size                 gdunsafe.Method `hash:"3905245786"`
+	set_timeout                   gdunsafe.Method `hash:"373806689"`
+	get_timeout                   gdunsafe.Method `hash:"191475506"`
+	set_download_chunk_size       gdunsafe.Method `hash:"1286410249"`
+	get_download_chunk_size       gdunsafe.Method `hash:"3905245786"`
+	set_http_proxy                gdunsafe.Method `hash:"2956805083"`
+	set_https_proxy               gdunsafe.Method `hash:"2956805083"`
 }
 
 func init() {
@@ -460,6 +464,42 @@ func (self Instance) SetDownloadChunkSize(value int) Instance { //gd:HTTPRequest
 }
 
 /*
+If true, the partially downloaded file set via [DownloadFile] will not be deleted when the request fails or is canceled. This allows resuming an interrupted download later by sending a new request with an HTTP Range header and [AppendToDownloadFile] set to true.
+
+If false (the default), incomplete download files are automatically deleted on failure or cancellation.
+
+[AppendToDownloadFile]: https://pkg.go.dev/graphics.gd/classdb/HTTPRequest#Instance.AppendToDownloadFile
+[DownloadFile]: https://pkg.go.dev/graphics.gd/classdb/HTTPRequest#Instance.DownloadFile
+*/
+func (self Instance) KeepPartialDownload() bool { //gd:HTTPRequest.keep_partial_download
+	return bool(class(self).IsKeepingPartialDownload())
+}
+
+// SetKeepPartialDownload sets the property returned by [IsKeepingPartialDownload]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetKeepPartialDownload(value bool) Instance { //gd:HTTPRequest.keep_partial_download
+	class(self).SetKeepPartialDownload(value)
+	return self
+}
+
+/*
+If true and the server responds with HTTP status code 206 Partial Content, the response body will be appended to the existing [DownloadFile] instead of overwriting it. If the server responds with 200 OK (e.g. if it does not support range requests), the file will be overwritten as usual.
+
+This is useful for resuming interrupted downloads when used together with an HTTP Range header in the request. See also [KeepPartialDownload].
+
+[DownloadFile]: https://pkg.go.dev/graphics.gd/classdb/HTTPRequest#Instance.DownloadFile
+[KeepPartialDownload]: https://pkg.go.dev/graphics.gd/classdb/HTTPRequest#Instance.KeepPartialDownload
+*/
+func (self Instance) AppendToDownloadFile() bool { //gd:HTTPRequest.append_to_download_file
+	return bool(class(self).IsAppendingToDownloadFile())
+}
+
+// SetAppendToDownloadFile sets the property returned by [IsAppendingToDownloadFile]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetAppendToDownloadFile(value bool) Instance { //gd:HTTPRequest.append_to_download_file
+	class(self).SetAppendToDownloadFile(value)
+	return self
+}
+
+/*
 If true, multithreading is used to improve performance.
 */
 func (self Instance) UseThreads() bool { //gd:HTTPRequest.use_threads
@@ -645,6 +685,30 @@ func (self class) GetDownloadFile() String.Readable { //gd:HTTPRequest.get_downl
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.String](methods.get_download_file, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
+	return ret
+}
+func (self class) SetKeepPartialDownload(enabled bool) { //gd:HTTPRequest.set_keep_partial_download
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_keep_partial_download, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) IsKeepingPartialDownload() bool { //gd:HTTPRequest.is_keeping_partial_download
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_keeping_partial_download, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) SetAppendToDownloadFile(enabled bool) { //gd:HTTPRequest.set_append_to_download_file
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_append_to_download_file, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) IsAppendingToDownloadFile() bool { //gd:HTTPRequest.is_appending_to_download_file
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_appending_to_download_file, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
 	return ret
 }
 func (self class) GetDownloadedBytes() int64 { //gd:HTTPRequest.get_downloaded_bytes

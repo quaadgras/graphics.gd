@@ -3,14 +3,9 @@
 /*
 A camera node which automatically positions itself based on XR tracking data.
 
-In contrast to [XRController3D], the render thread has access to more up-to-date tracking data, and the location of the [XRCamera3D] node can lag a few milliseconds behind what is used for rendering.
+Note: Due to the nature of headsets, camera positioning needs to update every frame even when your game is paused. [Node.ProcessMode] must be set to [Node.ProcessModeAlways].
 
-Note: If [Viewport.UseXr] is true, most of the camera properties are overridden by the active [XRInterface]. The only properties that can be trusted are the near and far planes.
-
-[Viewport.UseXr]: https://pkg.go.dev/graphics.gd/classdb/Viewport#Instance.UseXr
-[XRCamera3D]: https://pkg.go.dev/graphics.gd/classdb/XRCamera3D
-[XRController3D]: https://pkg.go.dev/graphics.gd/classdb/XRController3D
-[XRInterface]: https://pkg.go.dev/graphics.gd/classdb/XRInterface
+[Node.ProcessMode]: https://pkg.go.dev/graphics.gd/classdb/Node#Instance.ProcessMode
 */
 package XRCamera3D
 
@@ -109,6 +104,8 @@ type Instance [1]gdclass.XRCamera3D
 var otype gdunsafe.ClassTag
 var sname gdunsafe.StringName
 var methods struct {
+	set_tracker gdunsafe.Method `hash:"3304788590"`
+	get_tracker gdunsafe.Method `hash:"2002593661"`
 }
 
 func init() {
@@ -173,6 +170,36 @@ func New() Instance {
 	return casted
 }
 
+/*
+The name of the camera tracker we're bound to. Which trackers are available is not known during design time.
+
+The default tracker refers to the HMD position of the main player. Consult the documentation of the [XRInterface] for any additional trackers. There may be additional tracked headsets for multiplayer systems or a tracker may be available for a physical camera in a mixed reality scenario.
+
+[XRInterface]: https://pkg.go.dev/graphics.gd/classdb/XRInterface
+*/
+func (self Instance) Tracker() string { //gd:XRCamera3D.tracker
+	return string(class(self).GetTracker().String())
+}
+
+// SetTracker sets the property returned by [GetTracker]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetTracker(value string) Instance { //gd:XRCamera3D.tracker
+	class(self).SetTracker(String.Name(String.From(value)))
+	return self
+}
+
+func (self class) SetTracker(tracker_name String.Name) { //gd:XRCamera3D.set_tracker
+	r_args := struct{ tracker_name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(tracker_name))}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tracker, gdunsafe.Shape(0|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(tracker_name)
+}
+func (self class) GetTracker() String.Name { //gd:XRCamera3D.get_tracker
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.StringName](methods.get_tracker, gdunsafe.Shape(gdunsafe.ShapeStringName), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = String.Name(String.Via(gd.WrapStringName(pointers.New[gd.StringName](r_ret))))
+	return ret
+}
 func (o class) AsXRCamera3D() Advanced                { return Advanced(o) }
 func (o Instance) AsXRCamera3D() Instance             { return o }
 func (o *Extension[T]) AsXRCamera3D() Instance        { return o.Super() }

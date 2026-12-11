@@ -130,6 +130,8 @@ var methods struct {
 	set_title_position              gdunsafe.Method `hash:"2276829442"`
 	get_title_position              gdunsafe.Method `hash:"3028840207"`
 	add_title_bar_control           gdunsafe.Method `hash:"1496901182"`
+	get_title_bar_control           gdunsafe.Method `hash:"1065994134"`
+	get_title_bar_control_count     gdunsafe.Method `hash:"3905245786"`
 	remove_title_bar_control        gdunsafe.Method `hash:"1496901182"`
 }
 
@@ -181,6 +183,27 @@ The control will be added as a child of this container and removed from previous
 */
 func (self Instance) AddTitleBarControl(control Control.Instance) { //gd:FoldableContainer.add_title_bar_control
 	Advanced(self).AddTitleBarControl(control)
+}
+
+/*
+Returns the title bar [Control] at the given 'index', or null if the index is out of bounds.
+
+Use [GetTitleBarControlCount] to get the total number of title bar controls.
+
+[Control]: https://pkg.go.dev/graphics.gd/classdb/Control
+[GetTitleBarControlCount]: https://pkg.go.dev/graphics.gd/classdb/FoldableContainer#Instance.GetTitleBarControlCount
+*/
+func (self Instance) GetTitleBarControl(index int) Control.Instance { //gd:FoldableContainer.get_title_bar_control
+	return Control.Instance(Advanced(self).GetTitleBarControl(int64(index)))
+}
+
+/*
+Returns the number of controls added to the title bar via [AddTitleBarControl].
+
+[AddTitleBarControl]: https://pkg.go.dev/graphics.gd/classdb/FoldableContainer#Instance.AddTitleBarControl
+*/
+func (self Instance) GetTitleBarControlCount() int { //gd:FoldableContainer.get_title_bar_control_count
+	return int(int(Advanced(self).GetTitleBarControlCount()))
 }
 
 /*
@@ -441,6 +464,20 @@ func (self class) AddTitleBarControl(control [1]gdclass.Control) { //gd:Foldable
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_title_bar_control, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(control[0].Anchor())
+}
+func (self class) GetTitleBarControl(index int64) [1]gdclass.Control { //gd:FoldableContainer.get_title_bar_control
+	r_args := struct{ index int64 }{index}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_title_bar_control, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = [1]gdclass.Control{gdclass.NewControl(gdreference.LetObject(r_ret))}
+	return ret
+}
+func (self class) GetTitleBarControlCount() int64 { //gd:FoldableContainer.get_title_bar_control_count
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.get_title_bar_control_count, gdunsafe.Shape(gdunsafe.ShapeInt), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
 }
 func (self class) RemoveTitleBarControl(control [1]gdclass.Control) { //gd:FoldableContainer.remove_title_bar_control
 	r_args := struct{ control gdunsafe.Object }{gdreference.GetObject(gdclass.GetControl(control[0])[0])}

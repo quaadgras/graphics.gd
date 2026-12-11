@@ -3,7 +3,7 @@
 /*
 A container that displays the contents of underlying [SubViewport] child nodes. It uses the combined size of the [SubViewport]s as minimum size, unless [Stretch] is enabled.
 
-Note: Changing a [SubViewportContainer]'s [Control.Scale] will cause its contents to appear distorted. To change its visual size without causing distortion, adjust the node's margins instead (if it's not already in a container).
+Note: Changing a [SubViewportContainer]'s [Control.Scale] will cause its contents to appear distorted. To change its visual size without causing distortion, adjust the node's offset properties instead (if it's not already in a container).
 
 Note: The [SubViewportContainer] forwards mouse-enter and mouse-exit notifications to its sub-viewports.
 

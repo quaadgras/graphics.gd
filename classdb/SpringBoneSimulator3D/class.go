@@ -1000,7 +1000,7 @@ func (self Instance) ClearCollisions(index int) { //gd:SpringBoneSimulator3D.cle
 /*
 Resets a simulating state with respect to the current bone pose.
 
-It is useful to prevent the simulation result getting violent. For example, calling this immediately after a call to [AnimationPlayer.Play] without a fading, or within the previous [OnSkeletonmodifier3d.ModificationProcessed] signal if it's condition changes significantly.
+It is useful to prevent the simulation result getting violent. For example, calling this immediately after a call to [AnimationPlayer.Play] without a fading, or within the previous [OnSkeletonmodifier3d.ModificationProcessed] signal if its condition changes significantly.
 
 [AnimationPlayer.Play]: https://pkg.go.dev/graphics.gd/classdb/AnimationPlayer#Instance.Play
 [OnSkeletonmodifier3d.ModificationProcessed]: https://pkg.go.dev/graphics.gd/classdb/SpringBoneSimulator3D#Instance.OnSkeletonmodifier3d.ModificationProcessed

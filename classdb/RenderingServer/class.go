@@ -63,6 +63,7 @@ import "graphics.gd/variant/Object"
 import "graphics.gd/variant/Packed"
 import "graphics.gd/variant/Path"
 import "graphics.gd/variant/Plane"
+import "graphics.gd/variant/Projection"
 import "graphics.gd/variant/RID"
 import "graphics.gd/variant/Rect2"
 import "graphics.gd/variant/Rect2i"
@@ -159,6 +160,7 @@ var methods struct {
 	texture_drawable_generate_mipmaps                         gdunsafe.Method `hash:"2722037293"`
 	texture_drawable_get_default_material                     gdunsafe.Method `hash:"2944877500"`
 	texture_replace                                           gdunsafe.Method `hash:"395945892"`
+	texture_replace_compatible                                gdunsafe.Method `hash:"395945892"`
 	texture_set_size_override                                 gdunsafe.Method `hash:"4288446313"`
 	texture_set_path                                          gdunsafe.Method `hash:"2726140452"`
 	texture_get_path                                          gdunsafe.Method `hash:"642473191"`
@@ -209,6 +211,10 @@ var methods struct {
 	mesh_surface_update_attribute_region                      gdunsafe.Method `hash:"2900195149"`
 	mesh_surface_update_skin_region                           gdunsafe.Method `hash:"2900195149"`
 	mesh_surface_update_index_region                          gdunsafe.Method `hash:"2900195149"`
+	mesh_surface_get_vertex_buffer_rd_rid                     gdunsafe.Method `hash:"1066463050"`
+	mesh_surface_get_attribute_buffer_rd_rid                  gdunsafe.Method `hash:"1066463050"`
+	mesh_surface_get_skin_buffer_rd_rid                       gdunsafe.Method `hash:"1066463050"`
+	mesh_surface_get_index_buffer_rd_rid                      gdunsafe.Method `hash:"1066463050"`
 	mesh_set_shadow_mesh                                      gdunsafe.Method `hash:"395945892"`
 	multimesh_create                                          gdunsafe.Method `hash:"529393457"`
 	multimesh_allocate_data                                   gdunsafe.Method `hash:"557240154"`
@@ -260,6 +266,7 @@ var methods struct {
 	light_set_shadow_caster_mask                              gdunsafe.Method `hash:"3411492887"`
 	light_set_bake_mode                                       gdunsafe.Method `hash:"1048525260"`
 	light_set_max_sdfgi_cascade                               gdunsafe.Method `hash:"3411492887"`
+	light_set_allow_contact_shadows                           gdunsafe.Method `hash:"1265174801"`
 	light_omni_set_shadow_mode                                gdunsafe.Method `hash:"2552677200"`
 	light_directional_set_shadow_mode                         gdunsafe.Method `hash:"380462970"`
 	light_directional_set_blend_splits                        gdunsafe.Method `hash:"1265174801"`
@@ -390,6 +397,7 @@ var methods struct {
 	camera_set_perspective                                    gdunsafe.Method `hash:"157498339"`
 	camera_set_orthogonal                                     gdunsafe.Method `hash:"157498339"`
 	camera_set_frustum                                        gdunsafe.Method `hash:"1889878953"`
+	camera_set_xr_projections                                 gdunsafe.Method `hash:"1352140595"`
 	camera_set_transform                                      gdunsafe.Method `hash:"3935195649"`
 	camera_set_cull_mask                                      gdunsafe.Method `hash:"3411492887"`
 	camera_set_environment                                    gdunsafe.Method `hash:"395945892"`
@@ -912,6 +920,17 @@ func TextureReplace(texture RID.Texture, by_texture RID.Texture) { //gd:Renderin
 }
 
 /*
+Replaces 'texture”s texture data by the texture specified by the 'by_texture' RID, without changing 'texture”s RID.
+
+Unlike [TextureReplace], this method automatically patches any uniform sets that reference 'texture' so they point to the new underlying resource. This makes it suitable for replacing textures that are already bound in materials or shaders without invalidating existing draw state. The new texture may have different dimensions (e.g. for texture streaming mip level changes).
+
+Textures that are not compatible will likely cause rendering errors, so it's recommended to only use this method on textures that are compatible with each other (e.g. same format and usage flags).
+*/
+func TextureReplaceCompatible(texture RID.Texture, by_texture RID.Texture) { //gd:RenderingServer.texture_replace_compatible
+	Advanced().TextureReplaceCompatible(RID.Any(texture), RID.Any(by_texture))
+}
+
+/*
 Sets the size at which the texture should be displayed in 2D, ignoring its original size. This does not rescale the texture data itself, only how it is drawn in 2D. Set 'width' and 'height' to 0 to disable the size override.
 */
 func TextureSetSizeOverride(texture RID.Texture, width int, height int) { //gd:RenderingServer.texture_set_size_override
@@ -1373,6 +1392,64 @@ Updates the index buffer of the mesh surface with the given 'data'. The expected
 */
 func MeshSurfaceUpdateIndexRegion(mesh RID.Mesh, surface int, offset int, data []byte) { //gd:RenderingServer.mesh_surface_update_index_region
 	Advanced().MeshSurfaceUpdateIndexRegion(RID.Any(mesh), int64(surface), int64(offset), Packed.BytesFrom(data...))
+}
+
+/*
+Returns the [RenderingDevice] [Resource.ID] handle of the vertex buffer of the given mesh surface (Vertex, Normal, Tangent). The returned [Resource.ID] can be used like any other buffer on the [RenderingDevice], so the surface vertices can be read or written from a compute shader without a CPU round-trip. This is the [Mesh] equivalent of [MultimeshGetBufferRdRid] and is intended for GPU-driven mesh workflows (procedural meshes, ribbon trails, cloth, hair, grass) implemented from a [GDExtension].
+
+To bind the buffer as a storage buffer in compute, the surface must have been created with the [ArrayFlagUseStorageBuffer] flag set in its format.
+
+Returns an invalid [Resource.ID] if the surface has no vertex buffer or if the rendering backend does not expose [RenderingDevice] [Resource.ID]s (such as the OpenGL backend).
+
+[GDExtension]: https://pkg.go.dev/graphics.gd/classdb/GDExtension
+[Mesh]: https://pkg.go.dev/graphics.gd/classdb/Mesh
+[RenderingDevice]: https://pkg.go.dev/graphics.gd/classdb/RenderingDevice
+[Resource.ID]: https://pkg.go.dev/graphics.gd/variant/Resource#ID
+*/
+func MeshSurfaceGetVertexBufferRdRid(mesh RID.Mesh, surface int) RID.VertexBuffer { //gd:RenderingServer.mesh_surface_get_vertex_buffer_rd_rid
+	return RID.VertexBuffer(RID.VertexBuffer(Advanced().MeshSurfaceGetVertexBufferRdRid(RID.Any(mesh), int64(surface))))
+}
+
+/*
+Returns the [RenderingDevice] [Resource.ID] handle of the attribute buffer of the given mesh surface (Color, UV, UV2, Custom0-3). The returned [Resource.ID] can be used like any other buffer on the [RenderingDevice], so the surface attributes can be read or written from a compute shader without a CPU round-trip.
+
+To bind the buffer as a storage buffer in compute, the surface must have been created with the [ArrayFlagUseStorageBuffer] flag set in its format.
+
+Returns an invalid [Resource.ID] if the surface has no attribute buffer or if the rendering backend does not expose [RenderingDevice] [Resource.ID]s (such as the OpenGL backend).
+
+[RenderingDevice]: https://pkg.go.dev/graphics.gd/classdb/RenderingDevice
+[Resource.ID]: https://pkg.go.dev/graphics.gd/variant/Resource#ID
+*/
+func MeshSurfaceGetAttributeBufferRdRid(mesh RID.Mesh, surface int) RID.VertexBuffer { //gd:RenderingServer.mesh_surface_get_attribute_buffer_rd_rid
+	return RID.VertexBuffer(RID.VertexBuffer(Advanced().MeshSurfaceGetAttributeBufferRdRid(RID.Any(mesh), int64(surface))))
+}
+
+/*
+Returns the [RenderingDevice] [Resource.ID] handle of the skin buffer of the given mesh surface (Bones, Weights). The returned [Resource.ID] can be used like any other buffer on the [RenderingDevice], so the skin data can be read or written from a compute shader without a CPU round-trip.
+
+This buffer is created with the storage-buffer usage bit whenever the surface has skinning data, so it can be bound as a storage buffer in compute even without [ArrayFlagUseStorageBuffer].
+
+Returns an invalid [Resource.ID] if the surface has no skin buffer or if the rendering backend does not expose [RenderingDevice] [Resource.ID]s (such as the OpenGL backend).
+
+[RenderingDevice]: https://pkg.go.dev/graphics.gd/classdb/RenderingDevice
+[Resource.ID]: https://pkg.go.dev/graphics.gd/variant/Resource#ID
+*/
+func MeshSurfaceGetSkinBufferRdRid(mesh RID.Mesh, surface int) RID.VertexBuffer { //gd:RenderingServer.mesh_surface_get_skin_buffer_rd_rid
+	return RID.VertexBuffer(RID.VertexBuffer(Advanced().MeshSurfaceGetSkinBufferRdRid(RID.Any(mesh), int64(surface))))
+}
+
+/*
+Returns the [RenderingDevice] [Resource.ID] handle of the index buffer of the given mesh surface. The returned [Resource.ID] can be used like any other buffer on the [RenderingDevice], so the indices can be read or written from a compute shader without a CPU round-trip.
+
+To bind the buffer as a storage buffer in compute, the surface must have been created with the [ArrayFlagUseStorageBuffer] flag set in its format.
+
+Returns an invalid [Resource.ID] if the surface is not indexed or if the rendering backend does not expose [RenderingDevice] [Resource.ID]s (such as the OpenGL backend).
+
+[RenderingDevice]: https://pkg.go.dev/graphics.gd/classdb/RenderingDevice
+[Resource.ID]: https://pkg.go.dev/graphics.gd/variant/Resource#ID
+*/
+func MeshSurfaceGetIndexBufferRdRid(mesh RID.Mesh, surface int) RID.IndexBuffer { //gd:RenderingServer.mesh_surface_get_index_buffer_rd_rid
+	return RID.IndexBuffer(RID.IndexBuffer(Advanced().MeshSurfaceGetIndexBufferRdRid(RID.Any(mesh), int64(surface))))
 }
 
 /*
@@ -1858,6 +1935,16 @@ Sets the maximum SDFGI cascade in which the 3D light's indirect lighting is rend
 */
 func LightSetMaxSdfgiCascade(light RID.Light, cascade int) { //gd:RenderingServer.light_set_max_sdfgi_cascade
 	Advanced().LightSetMaxSdfgiCascade(RID.Any(light), int64(cascade))
+}
+
+/*
+If true, allows screen-space contact shadows for this light. Only used when [ProjectSettings] "rendering/lights_and_shadows/contact_shadow/enabled" is enabled. Equivalent to [Light3D.ShadowContactShadowsAllow].
+
+[Light3D.ShadowContactShadowsAllow]: https://pkg.go.dev/graphics.gd/classdb/Light3D#Instance.ShadowContactShadowsAllow
+[ProjectSettings]: https://pkg.go.dev/graphics.gd/classdb/ProjectSettings
+*/
+func LightSetAllowContactShadows(light RID.Light, enable bool) { //gd:RenderingServer.light_set_allow_contact_shadows
+	Advanced().LightSetAllowContactShadows(RID.Any(light), enable)
 }
 
 /*
@@ -3038,6 +3125,20 @@ Sets camera to use frustum projection. This mode allows adjusting the 'offset' a
 */
 func CameraSetFrustum(camera RID.Camera, size Float.X, offset Vector2.XY, z_near Float.X, z_far Float.X) { //gd:RenderingServer.camera_set_frustum
 	Advanced().CameraSetFrustum(RID.Any(camera), float64(size), Vector2.XY(offset), float64(z_near), float64(z_far))
+}
+
+/*
+Sets camera to use any set of 'projections'. You can specify one projection for each view set on the viewport. If the views are offset (e.g. ocular distance) and/or skewed, this data can be provided through 'offsets'.
+*/
+func CameraSetXrProjections(camera RID.Camera, projections []Projection.XYZW) { //gd:RenderingServer.camera_set_xr_projections
+	Advanced().CameraSetXrProjections(RID.Any(camera), gd.ArrayFromSlice[Array.Contains[Projection.XYZW]](projections), gd.ArrayFromSlice[Array.Contains[Transform3D.BasisOrigin]]([1][]Transform3D.BasisOrigin{}[0]))
+}
+
+/*
+Sets camera to use any set of 'projections'. You can specify one projection for each view set on the viewport. If the views are offset (e.g. ocular distance) and/or skewed, this data can be provided through 'offsets'.
+*/
+func CameraSetXrProjectionsOptions(camera RID.Camera, projections []Projection.XYZW, offsets []Transform3D.BasisOrigin) { //gd:RenderingServer.camera_set_xr_projections
+	Advanced().CameraSetXrProjections(RID.Any(camera), gd.ArrayFromSlice[Array.Contains[Projection.XYZW]](projections), gd.ArrayFromSlice[Array.Contains[Transform3D.BasisOrigin]](offsets))
 }
 
 /*
@@ -5694,7 +5795,7 @@ func SetDefaultClearColor(color Color.RGBA) { //gd:RenderingServer.set_default_c
 }
 
 /*
-Returns true if the OS supports a certain 'feature'. Features might be s3tc, etc, and etc2.
+Returns true if the OS supports a certain 'feature'. Features might be s3tc, rgtc, bptc, etc, etc2, astc, and astc_hdr.
 */
 func HasOsFeature(feature string) bool { //gd:RenderingServer.has_os_feature
 	return bool(Advanced().HasOsFeature(String.From(feature)))
@@ -5968,6 +6069,14 @@ func (self class) TextureReplace(texture RID.Any, by_texture RID.Any) { //gd:Ren
 		by_texture RID.Any
 	}{texture, by_texture}
 	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.texture_replace, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
+}
+func (self class) TextureReplaceCompatible(texture RID.Any, by_texture RID.Any) { //gd:RenderingServer.texture_replace_compatible
+	once.Do(singleton)
+	r_args := struct {
+		texture    RID.Any
+		by_texture RID.Any
+	}{texture, by_texture}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.texture_replace_compatible, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeRID<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) TextureSetSizeOverride(texture RID.Any, width int64, height int64) { //gd:RenderingServer.texture_set_size_override
 	once.Do(singleton)
@@ -6423,6 +6532,46 @@ func (self class) MeshSurfaceUpdateIndexRegion(mesh RID.Any, surface int64, offs
 	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.mesh_surface_update_index_region, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapePackedArray<<16)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(data)
 }
+func (self class) MeshSurfaceGetVertexBufferRdRid(mesh RID.Any, surface int64) RID.Any { //gd:RenderingServer.mesh_surface_get_vertex_buffer_rd_rid
+	once.Do(singleton)
+	r_args := struct {
+		mesh    RID.Any
+		surface int64
+	}{mesh, surface}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[RID.Any](methods.mesh_surface_get_vertex_buffer_rd_rid, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var ret = r_ret
+	return ret
+}
+func (self class) MeshSurfaceGetAttributeBufferRdRid(mesh RID.Any, surface int64) RID.Any { //gd:RenderingServer.mesh_surface_get_attribute_buffer_rd_rid
+	once.Do(singleton)
+	r_args := struct {
+		mesh    RID.Any
+		surface int64
+	}{mesh, surface}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[RID.Any](methods.mesh_surface_get_attribute_buffer_rd_rid, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var ret = r_ret
+	return ret
+}
+func (self class) MeshSurfaceGetSkinBufferRdRid(mesh RID.Any, surface int64) RID.Any { //gd:RenderingServer.mesh_surface_get_skin_buffer_rd_rid
+	once.Do(singleton)
+	r_args := struct {
+		mesh    RID.Any
+		surface int64
+	}{mesh, surface}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[RID.Any](methods.mesh_surface_get_skin_buffer_rd_rid, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var ret = r_ret
+	return ret
+}
+func (self class) MeshSurfaceGetIndexBufferRdRid(mesh RID.Any, surface int64) RID.Any { //gd:RenderingServer.mesh_surface_get_index_buffer_rd_rid
+	once.Do(singleton)
+	r_args := struct {
+		mesh    RID.Any
+		surface int64
+	}{mesh, surface}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[RID.Any](methods.mesh_surface_get_index_buffer_rd_rid, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+	var ret = r_ret
+	return ret
+}
 func (self class) MeshSetShadowMesh(mesh RID.Any, shadow_mesh RID.Any) { //gd:RenderingServer.mesh_set_shadow_mesh
 	once.Do(singleton)
 	r_args := struct {
@@ -6843,6 +6992,14 @@ func (self class) LightSetMaxSdfgiCascade(light RID.Any, cascade int64) { //gd:R
 		cascade int64
 	}{light, cascade}
 	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.light_set_max_sdfgi_cascade, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeInt<<8)), unsafe.Pointer(&r_args))
+}
+func (self class) LightSetAllowContactShadows(light RID.Any, enable bool) { //gd:RenderingServer.light_set_allow_contact_shadows
+	once.Do(singleton)
+	r_args := struct {
+		light  RID.Any
+		enable bool
+	}{light, enable}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.light_set_allow_contact_shadows, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 }
 func (self class) LightOmniSetShadowMode(light RID.Any, mode LightOmniShadowMode) { //gd:RenderingServer.light_omni_set_shadow_mode
 	once.Do(singleton)
@@ -7862,6 +8019,17 @@ func (self class) CameraSetFrustum(camera RID.Any, size float64, offset Vector2.
 		z_far  float64
 	}{camera, size, offset, z_near, z_far}
 	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.camera_set_frustum, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeFloat<<8)|(gdunsafe.ShapeVector2<<12)|(gdunsafe.ShapeFloat<<16)|(gdunsafe.ShapeFloat<<20)), unsafe.Pointer(&r_args))
+}
+func (self class) CameraSetXrProjections(camera RID.Any, projections Array.Contains[Projection.XYZW], offsets Array.Contains[Transform3D.BasisOrigin]) { //gd:RenderingServer.camera_set_xr_projections
+	once.Do(singleton)
+	r_args := struct {
+		camera      RID.Any
+		projections gdunsafe.Array
+		offsets     gdunsafe.Array
+	}{camera, pointers.Get(gd.InternalArray(projections)), pointers.Get(gd.InternalArray(offsets))}
+	gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[struct{}](methods.camera_set_xr_projections, gdunsafe.Shape(0|(gdunsafe.ShapeRID<<4)|(gdunsafe.ShapeArray<<8)|(gdunsafe.ShapeArray<<12)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(projections)
+	runtime.KeepAlive(offsets)
 }
 func (self class) CameraSetTransform(camera RID.Any, transform Transform3D.BasisOrigin) { //gd:RenderingServer.camera_set_transform
 	once.Do(singleton)
@@ -10396,7 +10564,7 @@ const (
 	TextureDrawableFormatRgba8 TextureDrawableFormat = 0
 	// OpenGL texture format RGBA with four components, each with a bitdepth of 8.
 	//
-	// When drawn to, an sRGB to linear color space conversion is performed.
+	// When drawn to, a linear to sRGB color encoding conversion is performed.
 	TextureDrawableFormatRgba8Srgb TextureDrawableFormat = 1
 	// OpenGL texture format GL_RGBA16F where there are four components, each a 16-bit "half-precision" floating-point value.
 	TextureDrawableFormatRgbah TextureDrawableFormat = 2
@@ -10539,6 +10707,12 @@ const (
 	ArrayFlagUsesEmptyVertexArray ArrayFormat = 268435456
 	// Flag used to mark that a mesh is using compressed attributes (vertices, normals, tangents, UVs). When this form of compression is enabled, vertex positions will be packed into an RGBA16UNORM attribute and scaled in the vertex shader. The normal and tangent will be packed into an RG16UNORM representing an axis, and a 16-bit float stored in the A-channel of the vertex. UVs will use 16-bit normalized floats instead of full 32-bit signed floats. When using this compression mode you must use either vertices, normals, and tangents or only vertices. You cannot use normals without tangents. Importers will automatically enable this compression if they can.
 	ArrayFlagCompressAttributes ArrayFormat = 536870912
+	// Flag used to mark that the surface's vertex, attribute, skin, and index buffers must be created with the storage-buffer usage bit so they can be bound as storage buffers in compute shaders. This is required to write into them from a compute pipeline through the [Resource.ID]s returned by [RenderingServer.MeshSurfaceGetVertexBufferRdRid] and the matching methods for the attribute, skin, and index buffers. Has no effect on the OpenGL backend, which does not expose [RenderingDevice] [Resource.ID]s.
+	//
+	// [RenderingDevice]: https://pkg.go.dev/graphics.gd/classdb/RenderingDevice
+	// [RenderingServer.MeshSurfaceGetVertexBufferRdRid]: https://pkg.go.dev/graphics.gd/classdb/RenderingServer#MeshSurfaceGetVertexBufferRdRid
+	// [Resource.ID]: https://pkg.go.dev/graphics.gd/variant/Resource#ID
+	ArrayFlagUseStorageBuffer ArrayFormat = 1073741824
 	// Flag used to mark the start of the bits used to store the mesh version.
 	ArrayFlagFormatVersionBase ArrayFormat = 35
 	// Flag used to shift a mesh format int to bring the version into the lowest digits.
@@ -10692,8 +10866,10 @@ const (
 	// [ProjectSettings]: https://pkg.go.dev/graphics.gd/classdb/ProjectSettings
 	// [SpotLight3D]: https://pkg.go.dev/graphics.gd/classdb/SpotLight3D
 	LightParamIntensity LightParam = 20
+	// Blurs the edges of the contact shadow. 0.0 produces sharp shadows; higher values increase the noise magnitude.
+	LightParamContactShadowBlur LightParam = 21
 	// Represents the size of the [LightParam] enum.
-	LightParamMax LightParam = 21
+	LightParamMax LightParam = 22
 )
 
 type LightBakeMode int64 //gd:RenderingServer.LightBakeMode

@@ -128,6 +128,8 @@ var methods struct {
 	get_shadow_reverse_cull_face gdunsafe.Method `hash:"36873697"`
 	set_shadow_caster_mask       gdunsafe.Method `hash:"1286410249"`
 	get_shadow_caster_mask       gdunsafe.Method `hash:"3905245786"`
+	set_allow_contact_shadows    gdunsafe.Method `hash:"2586408642"`
+	get_allow_contact_shadows    gdunsafe.Method `hash:"36873697"`
 	set_bake_mode                gdunsafe.Method `hash:"37739303"`
 	get_bake_mode                gdunsafe.Method `hash:"371737608"`
 	set_projector                gdunsafe.Method `hash:"4051416890"`
@@ -572,6 +574,36 @@ func (self Instance) SetShadowCasterMask(value int) Instance { //gd:Light3D.shad
 }
 
 /*
+Enables screen-space contact shadows for this light. Only used when [ProjectSettings] "rendering/lights_and_shadows/contact_shadow/enabled" is enabled.
+
+[ProjectSettings]: https://pkg.go.dev/graphics.gd/classdb/ProjectSettings
+*/
+func (self Instance) ShadowContactShadowsAllow() bool { //gd:Light3D.shadow_contact_shadows_allow
+	return bool(class(self).GetAllowContactShadows())
+}
+
+// SetShadowContactShadowsAllow sets the property returned by [GetAllowContactShadows]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetShadowContactShadowsAllow(value bool) Instance { //gd:Light3D.shadow_contact_shadows_allow
+	class(self).SetAllowContactShadows(value)
+	return self
+}
+
+/*
+Blurs the edges of the contact shadow. 0.0 produces sharp shadows; higher values increase the noise magnitude. Only used when [ShadowContactShadowsAllow] is enabled.
+
+[ShadowContactShadowsAllow]: https://pkg.go.dev/graphics.gd/classdb/Light3D#Instance.ShadowContactShadowsAllow
+*/
+func (self Instance) ShadowContactShadowsBlur() Float.X { //gd:Light3D.shadow_contact_shadows_blur
+	return Float.X(Float.X(class(self).GetParam(21)))
+}
+
+// SetShadowContactShadowsBlur sets the property returned by [GetParam]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetShadowContactShadowsBlur(value Float.X) Instance { //gd:Light3D.shadow_contact_shadows_blur
+	class(self).SetParam(21, float64(value))
+	return self
+}
+
+/*
 If true, the light will smoothly fade away when far from the active [Camera3D] starting at [DistanceFadeBegin]. This acts as a form of level of detail (LOD). The light will fade out over [DistanceFadeBegin] + [DistanceFadeLength], after which it will be culled and not sent to the shader at all. Use this to reduce the number of active lights in a scene and thus improve performance.
 
 Note: Only effective for [OmniLight3D] and [SpotLight3D].
@@ -812,6 +844,18 @@ func (self class) GetShadowCasterMask() int64 { //gd:Light3D.get_shadow_caster_m
 	var ret = r_ret
 	return ret
 }
+func (self class) SetAllowContactShadows(enabled bool) { //gd:Light3D.set_allow_contact_shadows
+	r_args := struct{ enabled bool }{enabled}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_allow_contact_shadows, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) GetAllowContactShadows() bool { //gd:Light3D.get_allow_contact_shadows
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.get_allow_contact_shadows, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
 func (self class) SetBakeMode(bake_mode BakeMode) { //gd:Light3D.set_bake_mode
 	r_args := struct{ bake_mode BakeMode }{bake_mode}
 	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bake_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
@@ -983,8 +1027,12 @@ const (
 	// [LightIntensityLux]: https://pkg.go.dev/graphics.gd/classdb/#Instance.LightIntensityLux
 	// [ProjectSettings]: https://pkg.go.dev/graphics.gd/classdb/ProjectSettings
 	ParamIntensity Param = 20
+	// Constant for accessing [ShadowContactShadowsBlur].
+	//
+	// [ShadowContactShadowsBlur]: https://pkg.go.dev/graphics.gd/classdb/#Instance.ShadowContactShadowsBlur
+	ParamContactShadowBlur Param = 21
 	// Represents the size of the [Param] enum.
-	ParamMax Param = 21
+	ParamMax Param = 22
 )
 
 type BakeMode int64 //gd:Light3D.BakeMode
@@ -1002,11 +1050,12 @@ const (
 	//
 	// Note: The light is not baked in [LightmapGI] if [EditorOnly] is true.
 	//
-	// Note: When using [LightmapGI], both the direct and indirect light are baked. Since direct light is baked, the light doesn't display a specular lobe on static lightmapped meshes. Shadows on static lightmapped meshes will also look less detailed, but the light still casts shadows that can be displayed on dynamic objects. Since real-time light computations are skipped on static lightmapped meshes, this bake mode improves runtime performance compared to [BakeDynamic] and [BakeDisabled].
+	// Note: When using [LightmapGI], both the direct and indirect light are baked. Since direct light is baked, the light doesn't display a specular lobe by default on static lightmapped meshes ([LightmapGI.SpecularIntensity] can be enabled to get an approximation). The light will also not be able to cast shadows for dynamic objects onto static objects, although dynamic objects can still receive real-time shadows from other static or dynamic objects. Since real-time light computations are skipped on static lightmapped meshes, this bake mode improves runtime performance compared to [BakeDynamic] and [BakeDisabled].
 	//
 	// [EditorOnly]: https://pkg.go.dev/graphics.gd/classdb/#Instance.EditorOnly
 	// [Environment.SdfgiEnabled]: https://pkg.go.dev/graphics.gd/classdb/Environment#Instance.SdfgiEnabled
 	// [LightmapGI]: https://pkg.go.dev/graphics.gd/classdb/LightmapGI
+	// [LightmapGI.SpecularIntensity]: https://pkg.go.dev/graphics.gd/classdb/LightmapGI#Instance.SpecularIntensity
 	// [VoxelGI]: https://pkg.go.dev/graphics.gd/classdb/VoxelGI
 	BakeStatic BakeMode = 1
 	// Light is taken into account in dynamic baking ([VoxelGI] and SDFGI ([Environment.SdfgiEnabled])). The light can be moved around or modified with global illumination updating in real-time. The light's global illumination appearance will be slightly different compared to [BakeStatic]. This has a greater performance cost compared to [BakeStatic]. When using SDFGI, the update speed of dynamic lights is affected by [ProjectSettings] "rendering/global_illumination/sdfgi/frames_to_update_lights".

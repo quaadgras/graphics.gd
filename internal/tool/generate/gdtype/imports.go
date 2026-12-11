@@ -109,6 +109,19 @@ func ImportsForClass(class gdjson.Class) iter.Seq[string] {
 
 func importsForEngineType(class gdjson.Class, identifier, s string) iter.Seq[string] {
 	return func(yield func(string) bool) {
+		if key, val, ok := gdjson.TypedDictionary(s); ok {
+			if !yield("graphics.gd/variant/Dictionary") {
+				return
+			}
+			for _, elem := range []string{key, val} {
+				for pkg := range importsForEngineType(class, identifier, elem) {
+					if !yield(pkg) {
+						return
+					}
+				}
+			}
+			return
+		}
 		if after, ok := strings.CutPrefix(s, "typedarray::"); ok {
 			s = after
 			for pkg := range importsForEngineType(class, identifier, s) {

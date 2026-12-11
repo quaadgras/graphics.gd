@@ -877,7 +877,7 @@ func (self Instance) SetAlternativeLevelTileProxy(source_from int, coords_from V
 }
 
 /*
-Returns the alternative-level proxy for the given identifiers. The returned array contains the three proxie's target identifiers (source ID, atlas coords ID and alternative tile ID).
+Returns the alternative-level proxy for the given identifiers. The returned array contains the three proxies' target identifiers (source ID, atlas coordinate ID, and alternative tile ID).
 
 If the TileSet has no proxy for the given identifiers, returns an empty Array.
 */

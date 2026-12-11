@@ -28,6 +28,7 @@ import "graphics.gd/variant"
 import "graphics.gd/variant/Angle"
 import "graphics.gd/variant/Euler"
 import "graphics.gd/variant/Signal"
+import "graphics.gd/classdb/AudioStream"
 import "graphics.gd/classdb/Font"
 import "graphics.gd/classdb/StyleBox"
 import "graphics.gd/classdb/Texture2D"
@@ -121,6 +122,8 @@ var methods struct {
 	get_fallback_icon       gdunsafe.Method `hash:"255860311"`
 	set_fallback_stylebox   gdunsafe.Method `hash:"2797200388"`
 	get_fallback_stylebox   gdunsafe.Method `hash:"496040854"`
+	set_fallback_sound      gdunsafe.Method `hash:"2210767741"`
+	get_fallback_sound      gdunsafe.Method `hash:"1183832186"`
 }
 
 func init() {
@@ -281,6 +284,23 @@ func SetFallbackStylebox(value StyleBox.Instance) { //gd:ThemeDB.fallback_styleb
 	class(self).SetFallbackStylebox(value)
 }
 
+/*
+The fallback sound of every [Control] node and [Theme] resource. Used when no other value is available to the control.
+
+[Control]: https://pkg.go.dev/graphics.gd/classdb/Control
+[Theme]: https://pkg.go.dev/graphics.gd/classdb/Theme
+*/
+func FallbackSound() AudioStream.Instance { //gd:ThemeDB.fallback_sound
+	once.Do(singleton)
+	return AudioStream.Instance(class(self).GetFallbackSound())
+}
+
+// SetFallbackSound sets the property returned by [GetFallbackSound].
+func SetFallbackSound(value AudioStream.Instance) { //gd:ThemeDB.fallback_sound
+	once.Do(singleton)
+	class(self).SetFallbackSound(value)
+}
+
 func (self class) GetDefaultTheme() [1]gdclass.Theme { //gd:ThemeDB.get_default_theme
 	once.Do(singleton)
 	r_args := struct{}{}
@@ -356,6 +376,19 @@ func (self class) GetFallbackStylebox() [1]gdclass.StyleBox { //gd:ThemeDB.get_f
 	r_args := struct{}{}
 	var r_ret = jumponly.Call[gdunsafe.Object](gdreference.GetObject(self.AsObject()[0]), methods.get_fallback_stylebox, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	var ret = [1]gdclass.StyleBox{gdclass.NewStyleBox(gd.PointerWithOwnershipTransferredToGo(r_ret))}
+	return ret
+}
+func (self class) SetFallbackSound(audio [1]gdclass.AudioStream) { //gd:ThemeDB.set_fallback_sound
+	once.Do(singleton)
+	r_args := struct{ audio gdunsafe.Object }{gdreference.GetObject(gdclass.GetAudioStream(audio[0])[0])}
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.set_fallback_sound, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(audio[0].Anchor())
+}
+func (self class) GetFallbackSound() [1]gdclass.AudioStream { //gd:ThemeDB.get_fallback_sound
+	once.Do(singleton)
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Object](methods.get_fallback_sound, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
+	var ret = [1]gdclass.AudioStream{gdclass.NewAudioStream(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 

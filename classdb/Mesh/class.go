@@ -121,10 +121,10 @@ var methods struct {
 	surface_set_material           gdunsafe.Method `hash:"3671737478"`
 	surface_get_material           gdunsafe.Method `hash:"2897466400"`
 	create_placeholder             gdunsafe.Method `hash:"121922552"`
-	create_trimesh_shape           gdunsafe.Method `hash:"4160111210"`
-	create_convex_shape            gdunsafe.Method `hash:"2529984628"`
 	create_outline                 gdunsafe.Method `hash:"1208642001"`
 	generate_triangle_mesh         gdunsafe.Method `hash:"3476533166"`
+	create_trimesh_shape           gdunsafe.Method `hash:"4160111210"`
+	create_convex_shape            gdunsafe.Method `hash:"2529984628"`
 }
 
 func init() {
@@ -561,6 +561,24 @@ func (self Instance) CreatePlaceholder() Resource.Instance { //gd:Mesh.create_pl
 }
 
 /*
+Calculate an outline mesh at a defined offset (margin) from the original mesh.
+
+Note: This method typically returns the vertices in reverse order (e.g. clockwise to counterclockwise).
+*/
+func (self Instance) CreateOutline(margin Float.X) Instance { //gd:Mesh.create_outline
+	return Instance(Advanced(self).CreateOutline(float64(margin)))
+}
+
+/*
+Generate a [TriangleMesh] from the mesh. Considers only surfaces using one of these primitive types: [PrimitiveTriangles], [PrimitiveTriangleStrip].
+
+[TriangleMesh]: https://pkg.go.dev/graphics.gd/classdb/TriangleMesh
+*/
+func (self Instance) GenerateTriangleMesh() TriangleMesh.Instance { //gd:Mesh.generate_triangle_mesh
+	return TriangleMesh.Instance(Advanced(self).GenerateTriangleMesh())
+}
+
+/*
 Calculate a [ConcavePolygonShape3D] from the mesh.
 
 [ConcavePolygonShape3D]: https://pkg.go.dev/graphics.gd/classdb/ConcavePolygonShape3D
@@ -593,24 +611,6 @@ If 'simplify' is true, the geometry can be further simplified to reduce the numb
 */
 func (self MoreArgs) CreateConvexShape(clean bool, simplify bool) ConvexPolygonShape3D.Instance { //gd:Mesh.create_convex_shape
 	return ConvexPolygonShape3D.Instance(Advanced(self).CreateConvexShape(clean, simplify))
-}
-
-/*
-Calculate an outline mesh at a defined offset (margin) from the original mesh.
-
-Note: This method typically returns the vertices in reverse order (e.g. clockwise to counterclockwise).
-*/
-func (self Instance) CreateOutline(margin Float.X) Instance { //gd:Mesh.create_outline
-	return Instance(Advanced(self).CreateOutline(float64(margin)))
-}
-
-/*
-Generate a [TriangleMesh] from the mesh. Considers only surfaces using one of these primitive types: [PrimitiveTriangles], [PrimitiveTriangleStrip].
-
-[TriangleMesh]: https://pkg.go.dev/graphics.gd/classdb/TriangleMesh
-*/
-func (self Instance) GenerateTriangleMesh() TriangleMesh.Instance { //gd:Mesh.generate_triangle_mesh
-	return TriangleMesh.Instance(Advanced(self).GenerateTriangleMesh())
 }
 
 // Advanced exposes a 1:1 low-level instance of the class, undocumented, for those who know what they are doing.
@@ -870,6 +870,20 @@ func (self class) CreatePlaceholder() [1]gdclass.Resource { //gd:Mesh.create_pla
 	var ret = [1]gdclass.Resource{gdclass.NewResource(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
+func (self class) CreateOutline(margin float64) [1]gdclass.Mesh { //gd:Mesh.create_outline
+	r_args := struct{ margin float64 }{margin}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.create_outline, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = [1]gdclass.Mesh{gdclass.NewMesh(gd.PointerWithOwnershipTransferredToGo(r_ret))}
+	return ret
+}
+func (self class) GenerateTriangleMesh() [1]gdclass.TriangleMesh { //gd:Mesh.generate_triangle_mesh
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.generate_triangle_mesh, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = [1]gdclass.TriangleMesh{gdclass.NewTriangleMesh(gd.PointerWithOwnershipTransferredToGo(r_ret))}
+	return ret
+}
 func (self class) CreateTrimeshShape() [1]gdclass.ConcavePolygonShape3D { //gd:Mesh.create_trimesh_shape
 	r_args := struct{}{}
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.create_trimesh_shape, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
@@ -885,20 +899,6 @@ func (self class) CreateConvexShape(clean bool, simplify bool) [1]gdclass.Convex
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.create_convex_shape, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeBool<<4)|(gdunsafe.ShapeBool<<8)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.ConvexPolygonShape3D{gdclass.NewConvexPolygonShape3D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
-	return ret
-}
-func (self class) CreateOutline(margin float64) [1]gdclass.Mesh { //gd:Mesh.create_outline
-	r_args := struct{ margin float64 }{margin}
-	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.create_outline, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
-	runtime.KeepAlive(self[0].Anchor())
-	var ret = [1]gdclass.Mesh{gdclass.NewMesh(gd.PointerWithOwnershipTransferredToGo(r_ret))}
-	return ret
-}
-func (self class) GenerateTriangleMesh() [1]gdclass.TriangleMesh { //gd:Mesh.generate_triangle_mesh
-	r_args := struct{}{}
-	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.generate_triangle_mesh, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
-	runtime.KeepAlive(self[0].Anchor())
-	var ret = [1]gdclass.TriangleMesh{gdclass.NewTriangleMesh(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
 func (o class) AsMesh() Advanced                      { return Advanced(o) }
@@ -1130,6 +1130,12 @@ const (
 	ArrayFlagUsesEmptyVertexArray ArrayFormat = 268435456
 	// Flag used to mark that a mesh is using compressed attributes (vertices, normals, tangents, UVs). When this form of compression is enabled, vertex positions will be packed into an RGBA16UNORM attribute and scaled in the vertex shader. The normal and tangent will be packed into an RG16UNORM representing an axis, and a 16-bit float stored in the A-channel of the vertex. UVs will use 16-bit normalized floats instead of full 32-bit signed floats. When using this compression mode you must use either vertices, normals, and tangents or only vertices. You cannot use normals without tangents. Importers will automatically enable this compression if they can.
 	ArrayFlagCompressAttributes ArrayFormat = 536870912
+	// Flag used to mark that the surface's vertex, attribute, skin, and index buffers must be created with the storage-buffer usage bit so they can be bound as storage buffers in compute shaders. This is required to write into them from a compute pipeline through the [Resource.ID]s returned by [RenderingServer.MeshSurfaceGetVertexBufferRdRid] and the matching methods for the attribute, skin, and index buffers. Has no effect on the OpenGL backend, which does not expose [RenderingDevice] [Resource.ID]s.
+	//
+	// [RenderingDevice]: https://pkg.go.dev/graphics.gd/classdb/RenderingDevice
+	// [RenderingServer.MeshSurfaceGetVertexBufferRdRid]: https://pkg.go.dev/graphics.gd/classdb/RenderingServer#MeshSurfaceGetVertexBufferRdRid
+	// [Resource.ID]: https://pkg.go.dev/graphics.gd/variant/Resource#ID
+	ArrayFlagUseStorageBuffer ArrayFormat = 1073741824
 )
 
 type BlendShapeMode int64 //gd:Mesh.BlendShapeMode

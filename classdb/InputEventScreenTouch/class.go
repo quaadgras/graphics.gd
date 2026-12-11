@@ -113,6 +113,8 @@ var methods struct {
 	set_canceled   gdunsafe.Method `hash:"2586408642"`
 	set_double_tap gdunsafe.Method `hash:"2586408642"`
 	is_double_tap  gdunsafe.Method `hash:"36873697"`
+	set_long_press gdunsafe.Method `hash:"2586408642"`
+	is_long_press  gdunsafe.Method `hash:"36873697"`
 }
 
 func init() {
@@ -234,6 +236,21 @@ func (self Instance) SetDoubleTap(value bool) Instance { //gd:InputEventScreenTo
 	return self
 }
 
+/*
+If true, the touch's state is a long press.
+
+Note: This is only supported on Android and iOS.
+*/
+func (self Instance) LongPress() bool { //gd:InputEventScreenTouch.long_press
+	return bool(class(self).IsLongPress())
+}
+
+// SetLongPress sets the property returned by [IsLongPress]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetLongPress(value bool) Instance { //gd:InputEventScreenTouch.long_press
+	class(self).SetLongPress(value)
+	return self
+}
+
 func (self class) SetIndex(index int64) { //gd:InputEventScreenTouch.set_index
 	r_args := struct{ index int64 }{index}
 	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.set_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
@@ -276,6 +293,18 @@ func (self class) SetDoubleTap(double_tap bool) { //gd:InputEventScreenTouch.set
 func (self class) IsDoubleTap() bool { //gd:InputEventScreenTouch.is_double_tap
 	r_args := struct{}{}
 	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_double_tap, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
+func (self class) SetLongPress(long_press bool) { //gd:InputEventScreenTouch.set_long_press
+	r_args := struct{ long_press bool }{long_press}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_long_press, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) IsLongPress() bool { //gd:InputEventScreenTouch.is_long_press
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[bool](methods.is_long_press, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = r_ret
 	return ret

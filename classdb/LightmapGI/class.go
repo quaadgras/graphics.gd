@@ -171,6 +171,8 @@ var methods struct {
 	is_using_texture_for_bounces  gdunsafe.Method `hash:"36873697"`
 	set_camera_attributes         gdunsafe.Method `hash:"2817810567"`
 	get_camera_attributes         gdunsafe.Method `hash:"3921283215"`
+	set_specular_intensity        gdunsafe.Method `hash:"373806689"`
+	get_specular_intensity        gdunsafe.Method `hash:"1740695150"`
 }
 
 func init() {
@@ -345,6 +347,23 @@ func (self Instance) SetDirectional(value bool) Instance { //gd:LightmapGI.direc
 }
 
 /*
+The strength of the lightmap's approximated specular lobe. This helps make lightmapped scenes look closer to real-time lighting, which is particularly noticeable for lights that use the [Light3d.BakeStatic] bake mode. Only effective if [Directional] is true.
+
+Note: The lightmap is only able to represent one light direction per texel, which means that the specular direction may appear to be incorrect in certain cases. This can manifest as specular lobes appearing to warp around as the camera moves.
+
+[Directional]: https://pkg.go.dev/graphics.gd/classdb/LightmapGI#Instance.Directional
+*/
+func (self Instance) SpecularIntensity() Float.X { //gd:LightmapGI.specular_intensity
+	return Float.X(Float.X(class(self).GetSpecularIntensity()))
+}
+
+// SetSpecularIntensity sets the property returned by [GetSpecularIntensity]. Returns the instance, so that property settings can be chained.
+func (self Instance) SetSpecularIntensity(value Float.X) Instance { //gd:LightmapGI.specular_intensity
+	class(self).SetSpecularIntensity(float64(value))
+	return self
+}
+
+/*
 The shadowmasking policy to use for directional shadows on static objects that are baked with this [LightmapGI] instance.
 
 Shadowmasking allows [DirectionalLight3D] nodes to cast shadows even outside the range defined by their [DirectionalLight3D.DirectionalShadowMaxDistance] property. This is done by baking a texture that contains a shadowmap for the directional light, then using this texture according to the current shadowmask mode.
@@ -478,7 +497,11 @@ func (self Instance) SetTexelScale(value Float.X) Instance { //gd:LightmapGI.tex
 /*
 The maximum texture size for the generated texture atlas. Higher values will result in fewer slices being generated, but may not work on all hardware as a result of hardware limitations on texture sizes. Leave [MaxTextureSize] at its default value of 16384 if unsure.
 
+Note: If [Supersampling] is enabled, the texture atlas used while baking may be up to [SupersamplingFactor] times larger than [MaxTextureSize], since it's downsampled before saving.
+
 [MaxTextureSize]: https://pkg.go.dev/graphics.gd/classdb/LightmapGI#Instance.MaxTextureSize
+[Supersampling]: https://pkg.go.dev/graphics.gd/classdb/LightmapGI#Instance.Supersampling
+[SupersamplingFactor]: https://pkg.go.dev/graphics.gd/classdb/LightmapGI#Instance.SupersamplingFactor
 */
 func (self Instance) MaxTextureSize() int { //gd:LightmapGI.max_texture_size
 	return int(int(class(self).GetMaxTextureSize()))
@@ -868,6 +891,18 @@ func (self class) GetCameraAttributes() [1]gdclass.CameraAttributes { //gd:Light
 	var ret = [1]gdclass.CameraAttributes{gdclass.NewCameraAttributes(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }
+func (self class) SetSpecularIntensity(specular_intensity float64) { //gd:LightmapGI.set_specular_intensity
+	r_args := struct{ specular_intensity float64 }{specular_intensity}
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_specular_intensity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+}
+func (self class) GetSpecularIntensity() float64 { //gd:LightmapGI.get_specular_intensity
+	r_args := struct{}{}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[float64](methods.get_specular_intensity, gdunsafe.Shape(gdunsafe.ShapeFloat), unsafe.Pointer(&r_args))
+	runtime.KeepAlive(self[0].Anchor())
+	var ret = r_ret
+	return ret
+}
 func (o class) AsLightmapGI() Advanced         { return Advanced(o) }
 func (o Instance) AsLightmapGI() Instance      { return o }
 func (o *Extension[T]) AsLightmapGI() Instance { return o.Super() }
@@ -928,7 +963,9 @@ const (
 type GenerateProbes int64 //gd:LightmapGI.GenerateProbes
 
 const (
-	// Don't generate lightmap probes for lighting dynamic objects.
+	// Don't generate additional lightmap probes for lighting dynamic objects. Probes will still be generated on each corner of the LightmapGI's bounds (8 probes total), so that interpolation works correctly when using additional [LightmapProbe] nodes.
+	//
+	// [LightmapProbe]: https://pkg.go.dev/graphics.gd/classdb/LightmapProbe
 	GenerateProbesDisabled GenerateProbes = 0
 	// Lowest level of subdivision (fastest bake times, smallest file sizes).
 	GenerateProbesSubdiv4 GenerateProbes = 1
@@ -971,6 +1008,11 @@ const (
 	BakeErrorLightmapTooSmall BakeError = 10
 	// Lightmap baking failed as the lightmap was unable to fit into an atlas.
 	BakeErrorAtlasTooSmall BakeError = 11
+	// Lightmap baking failed as the baking process requires a texture larger than the maximum texture size supported by the rendering device. This can happen when [Supersampling] is enabled with a high [SupersamplingFactor].
+	//
+	// [Supersampling]: https://pkg.go.dev/graphics.gd/classdb/#Instance.Supersampling
+	// [SupersamplingFactor]: https://pkg.go.dev/graphics.gd/classdb/#Instance.SupersamplingFactor
+	BakeErrorTextureExceedsDeviceLimit BakeError = 12
 )
 
 type EnvironmentMode int64 //gd:LightmapGI.EnvironmentMode

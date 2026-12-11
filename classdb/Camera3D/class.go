@@ -593,9 +593,9 @@ func (self Instance) SetCurrent(value bool) Instance { //gd:Camera3D.current
 }
 
 /*
-The camera's field of view angle (in degrees). Only applicable in perspective mode. Since [KeepAspect] locks one axis, [Fov] sets the other axis' field of view angle.
+The camera's field of view (also known as FOV), as an angle in degrees. Only applicable in perspective mode. Since [KeepAspect] locks one axis, this property sets the field of view on the other axis.
 
-For reference, the default vertical field of view value (75.0) is equivalent to a horizontal FOV of:
+For reference, the default angle for the vertical FOV (75.0) is equivalent to a horizontal FOV of:
 
 - ~91.31 degrees in a 4:3 viewport
 
@@ -605,7 +605,6 @@ For reference, the default vertical field of view value (75.0) is equivalent to 
 
 - ~121.63 degrees in a 21:9 viewport
 
-[Fov]: https://pkg.go.dev/graphics.gd/classdb/Camera3D#Instance.Fov
 [KeepAspect]: https://pkg.go.dev/graphics.gd/classdb/Camera3D#Instance.KeepAspect
 */
 func (self Instance) Fov() Float.X { //gd:Camera3D.fov

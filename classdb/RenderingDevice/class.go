@@ -139,7 +139,7 @@ var sname gdunsafe.StringName
 var methods struct {
 	texture_create                           gdunsafe.Method `hash:"3709173589"`
 	texture_create_shared                    gdunsafe.Method `hash:"3178156134"`
-	texture_create_shared_from_slice         gdunsafe.Method `hash:"1808971279"`
+	texture_create_shared_from_slice         gdunsafe.Method `hash:"1274035419"`
 	texture_create_from_extension            gdunsafe.Method `hash:"3732868568"`
 	texture_update                           gdunsafe.Method `hash:"1349464008"`
 	texture_get_data                         gdunsafe.Method `hash:"1859412099"`
@@ -153,6 +153,7 @@ var methods struct {
 	texture_clear                            gdunsafe.Method `hash:"3477703247"`
 	texture_resolve_multisample              gdunsafe.Method `hash:"3181288260"`
 	texture_get_format                       gdunsafe.Method `hash:"1374471690"`
+	texture_get_nearest_supported_samples    gdunsafe.Method `hash:"1603719724"`
 	texture_get_native_handle                gdunsafe.Method `hash:"3917799429"`
 	framebuffer_format_create                gdunsafe.Method `hash:"697032759"`
 	framebuffer_format_create_multipass      gdunsafe.Method `hash:"2647479094"`
@@ -347,33 +348,29 @@ func (self Instance) TextureCreateShared(view RDTextureView.Instance, with_textu
 }
 
 /*
-Creates a shared texture using the specified 'view' and the texture information from 'with_texture”s 'layer' and 'mipmap'. The number of included mipmaps from the original texture can be controlled using the 'mipmaps' parameter. Only relevant for textures with multiple layers, such as 3D textures, texture arrays and cubemaps. For single-layer textures, use [TextureCreateShared].
+Creates a shared texture using the specified 'view' and the texture information from 'with_texture”s 'layer' and 'mipmap'. The number of included mipmaps from the original texture can be controlled using the 'mipmaps' parameter. The 'layers' parameter controls the number of included layers from the original texture for 2D texture arrays, and must be 0 for all other texture types. If 'layers' is 0 for a 2D texture array, 'layer' must also be 0, and all available layers will be included. Only relevant for textures with multiple layers, such as 3D textures, texture arrays and cubemaps. For single-layer textures, use [TextureCreateShared].
 
 For 2D textures (which only have one layer), 'layer' must be 0.
-
-Note: Layer slicing is only supported for 2D texture arrays, not 3D textures or cubemaps.
 
 This will be freed automatically when the 'with_texture' is freed.
 
 [TextureCreateShared]: https://pkg.go.dev/graphics.gd/classdb/RenderingDevice#Instance.TextureCreateShared
 */
 func (self Instance) TextureCreateSharedFromSlice(view RDTextureView.Instance, with_texture RID.Texture, layer int, mipmap int) RID.Texture { //gd:RenderingDevice.texture_create_shared_from_slice
-	return RID.Texture(RID.Texture(Advanced(self).TextureCreateSharedFromSlice(view, RID.Any(with_texture), int64(layer), int64(mipmap), int64(1), 0)))
+	return RID.Texture(RID.Texture(Advanced(self).TextureCreateSharedFromSlice(view, RID.Any(with_texture), int64(layer), int64(mipmap), int64(1), 0, int64(0))))
 }
 
 /*
-Creates a shared texture using the specified 'view' and the texture information from 'with_texture”s 'layer' and 'mipmap'. The number of included mipmaps from the original texture can be controlled using the 'mipmaps' parameter. Only relevant for textures with multiple layers, such as 3D textures, texture arrays and cubemaps. For single-layer textures, use [TextureCreateShared].
+Creates a shared texture using the specified 'view' and the texture information from 'with_texture”s 'layer' and 'mipmap'. The number of included mipmaps from the original texture can be controlled using the 'mipmaps' parameter. The 'layers' parameter controls the number of included layers from the original texture for 2D texture arrays, and must be 0 for all other texture types. If 'layers' is 0 for a 2D texture array, 'layer' must also be 0, and all available layers will be included. Only relevant for textures with multiple layers, such as 3D textures, texture arrays and cubemaps. For single-layer textures, use [TextureCreateShared].
 
 For 2D textures (which only have one layer), 'layer' must be 0.
-
-Note: Layer slicing is only supported for 2D texture arrays, not 3D textures or cubemaps.
 
 This will be freed automatically when the 'with_texture' is freed.
 
 [TextureCreateShared]: https://pkg.go.dev/graphics.gd/classdb/RenderingDevice#Instance.TextureCreateShared
 */
-func (self MoreArgs) TextureCreateSharedFromSlice(view RDTextureView.Instance, with_texture RID.Texture, layer int, mipmap int, mipmaps int, slice_type Rendering.TextureSliceType) RID.Texture { //gd:RenderingDevice.texture_create_shared_from_slice
-	return RID.Texture(RID.Texture(Advanced(self).TextureCreateSharedFromSlice(view, RID.Any(with_texture), int64(layer), int64(mipmap), int64(mipmaps), slice_type)))
+func (self MoreArgs) TextureCreateSharedFromSlice(view RDTextureView.Instance, with_texture RID.Texture, layer int, mipmap int, mipmaps int, slice_type Rendering.TextureSliceType, layers int) RID.Texture { //gd:RenderingDevice.texture_create_shared_from_slice
+	return RID.Texture(RID.Texture(Advanced(self).TextureCreateSharedFromSlice(view, RID.Any(with_texture), int64(layer), int64(mipmap), int64(mipmaps), slice_type, int64(layers))))
 }
 
 /*
@@ -534,6 +531,16 @@ Returns the data format used to create this texture.
 */
 func (self Instance) TextureGetFormat(texture RID.Texture) RDTextureFormat.Instance { //gd:RenderingDevice.texture_get_format
 	return RDTextureFormat.Instance(Advanced(self).TextureGetFormat(RID.Any(texture)))
+}
+
+/*
+Returns the sample count that [TextureCreate] will use for 'format'. This is [RDTextureFormat.Samples] if the driver supports that sample count for the format and usage, otherwise the nearest lower supported sample count. Use this to know the actual sample count in advance, for example when choosing a matching sample count for shaders or pipelines.
+
+[RDTextureFormat.Samples]: https://pkg.go.dev/graphics.gd/classdb/RDTextureFormat#Instance.Samples
+[TextureCreate]: https://pkg.go.dev/graphics.gd/classdb/RenderingDevice#Instance.TextureCreate
+*/
+func (self Instance) TextureGetNearestSupportedSamples(format RDTextureFormat.Instance) Rendering.TextureSamples { //gd:RenderingDevice.texture_get_nearest_supported_samples
+	return Rendering.TextureSamples(Advanced(self).TextureGetNearestSupportedSamples(format))
 }
 
 /*
@@ -1903,7 +1910,7 @@ func (self Instance) GetCapturedTimestampsFrame() int { //gd:RenderingDevice.get
 }
 
 /*
-Returns the timestamp in GPU time for the rendering step specified by 'index' (in microseconds since the engine started). See also [GetCapturedTimestampCpuTime] and [CaptureTimestamp].
+Returns the timestamp in GPU time for the rendering step specified by 'index' (in nanoseconds since the engine started). See also [GetCapturedTimestampCpuTime] and [CaptureTimestamp].
 
 [CaptureTimestamp]: https://pkg.go.dev/graphics.gd/classdb/RenderingDevice#Instance.CaptureTimestamp
 [GetCapturedTimestampCpuTime]: https://pkg.go.dev/graphics.gd/classdb/RenderingDevice#Instance.GetCapturedTimestampCpuTime
@@ -2320,7 +2327,7 @@ func (self class) TextureCreateShared(view [1]gdclass.RDTextureView, with_textur
 	var ret = r_ret
 	return ret
 }
-func (self class) TextureCreateSharedFromSlice(view [1]gdclass.RDTextureView, with_texture RID.Any, layer int64, mipmap int64, mipmaps int64, slice_type Rendering.TextureSliceType) RID.Any { //gd:RenderingDevice.texture_create_shared_from_slice
+func (self class) TextureCreateSharedFromSlice(view [1]gdclass.RDTextureView, with_texture RID.Any, layer int64, mipmap int64, mipmaps int64, slice_type Rendering.TextureSliceType, layers int64) RID.Any { //gd:RenderingDevice.texture_create_shared_from_slice
 	r_args := struct {
 		view         gdunsafe.Object
 		with_texture RID.Any
@@ -2328,8 +2335,9 @@ func (self class) TextureCreateSharedFromSlice(view [1]gdclass.RDTextureView, wi
 		mipmap       int64
 		mipmaps      int64
 		slice_type   Rendering.TextureSliceType
-	}{gdreference.GetObject(gdclass.GetRDTextureView(view[0])[0]), with_texture, layer, mipmap, mipmaps, slice_type}
-	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.texture_create_shared_from_slice, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeRID<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeInt<<24)), unsafe.Pointer(&r_args))
+		layers       int64
+	}{gdreference.GetObject(gdclass.GetRDTextureView(view[0])[0]), with_texture, layer, mipmap, mipmaps, slice_type, layers}
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[RID.Any](methods.texture_create_shared_from_slice, gdunsafe.Shape(gdunsafe.ShapeRID|(gdunsafe.ShapeObject<<4)|(gdunsafe.ShapeRID<<8)|(gdunsafe.ShapeInt<<12)|(gdunsafe.ShapeInt<<16)|(gdunsafe.ShapeInt<<20)|(gdunsafe.ShapeInt<<24)|(gdunsafe.ShapeInt<<28)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(view[0].Anchor())
 	var ret = r_ret
@@ -2472,6 +2480,14 @@ func (self class) TextureGetFormat(texture RID.Any) [1]gdclass.RDTextureFormat {
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.texture_get_format, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeRID<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.RDTextureFormat{gdclass.NewRDTextureFormat(gd.PointerWithOwnershipTransferredToGo(r_ret))}
+	return ret
+}
+func (self class) TextureGetNearestSupportedSamples(format [1]gdclass.RDTextureFormat) Rendering.TextureSamples { //gd:RenderingDevice.texture_get_nearest_supported_samples
+	r_args := struct{ format gdunsafe.Object }{gdreference.GetObject(gdclass.GetRDTextureFormat(format[0])[0])}
+	var r_ret = gdcast.To[Rendering.TextureSamples](gd.ObjectChecked(self.AsObject()).CallShaped[int64](methods.texture_get_nearest_supported_samples, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args)))
+	runtime.KeepAlive(self[0].Anchor())
+	runtime.KeepAlive(format[0].Anchor())
+	var ret = r_ret
 	return ret
 }
 func (self class) FramebufferFormatCreate(attachments Array.Contains[[1]gdclass.RDAttachmentFormat], view_count int64) int64 { //gd:RenderingDevice.framebuffer_format_create

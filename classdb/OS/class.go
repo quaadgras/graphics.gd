@@ -161,6 +161,7 @@ var methods struct {
 	delay_usec                              gdunsafe.Method `hash:"998575451"`
 	delay_msec                              gdunsafe.Method `hash:"998575451"`
 	get_locale                              gdunsafe.Method `hash:"201670096"`
+	get_preferred_locales                   gdunsafe.Method `hash:"1139954409"`
 	get_locale_language                     gdunsafe.Method `hash:"201670096"`
 	get_model_name                          gdunsafe.Method `hash:"201670096"`
 	is_userfs_persistent                    gdunsafe.Method `hash:"36873697"`
@@ -309,7 +310,7 @@ func GetProcessorCount() int { //gd:OS.get_processor_count
 /*
 Returns the full name of the CPU model on the host machine (e.g. "Intel(R) Core(TM) i7-6700K CPU @ 4.00GHz").
 
-Note: This method is only implemented on Windows, macOS, Linux and iOS. On Android and Web, [GetProcessorName] returns an empty string.
+Note: This method is only implemented on Windows, macOS, Linux, Android (API level 31+), and iOS. On Web, [GetProcessorName] returns an empty string.
 */
 func GetProcessorName() string { //gd:OS.get_processor_name
 	return string(Advanced().GetProcessorName().String())
@@ -620,11 +621,11 @@ func CreateProcess(path string, arguments []string, open_console bool) int { //g
 /*
 Creates a new instance of Godot that runs independently. The 'arguments' are used in the given order and separated by a space.
 
-If the process is successfully created, this method returns the new process' ID, which you can use to monitor the process (and potentially terminate it with [Kill]). If the process cannot be created, this method returns -1.
+If the process is successfully created, this method returns the new process's ID, which you can use to monitor the process (and potentially terminate it with [Kill]). If the process cannot be created, this method returns -1.
 
 See [CreateProcess] if you wish to run a different process.
 
-Note: This method is implemented on Android, Linux, macOS and Windows.
+Note: This method is implemented on Android, Linux, macOS, and Windows.
 */
 func CreateInstance(arguments []string) int { //gd:OS.create_instance
 	return int(int(Advanced().CreateInstance(Packed.MakeStrings(arguments...))))
@@ -1016,9 +1017,9 @@ Returns the host OS locale as a string of the form language_Script_COUNTRY_VARIA
 
 - COUNTRY - 2 or 3-letter [country code], in upper case.
 
-- VARIANT - language variant, region and sort order. The variant can have any number of underscored keywords.
+- VARIANT - language variant, region, and sort order. The variant can have any number of underscored keywords.
 
-- extra - semicolon separated list of additional key words. This may include currency, calendar, sort order and numbering system information.
+- extra - semicolon separated list of additional key words. This may include currency, calendar, sort order, and numbering system information.
 
 If you want only the language code and not the fully specified locale from the OS, you can use [GetLocaleLanguage].
 
@@ -1028,6 +1029,29 @@ If you want only the language code and not the fully specified locale from the O
 */
 func GetLocale() string { //gd:OS.get_locale
 	return string(Advanced().GetLocale().String())
+}
+
+/*
+Returns an array of locales preferred by the user, in order of preference. Each locale is as a string on the form language_Script_COUNTRY_VARIANT@extra. Every substring after language is optional and may not exist.
+
+- language - 2 or 3-letter [language code], in lower case.
+
+- Script - 4-letter [script code], in title case.
+
+- COUNTRY - 2 or 3-letter [country code], in upper case.
+
+- VARIANT - language variant, region, and sort order. The variant can have any number of underscored keywords.
+
+- extra - semicolon separated list of additional key words. This may include currency, calendar, sort order, and numbering system information.
+
+Note: This method is implemented on macOS, iOS, and Windows.
+
+[country code]: https://en.wikipedia.org/wiki/ISO_3166-1
+[language code]: https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes
+[script code]: https://en.wikipedia.org/wiki/ISO_15924
+*/
+func GetPreferredLocales() []string { //gd:OS.get_preferred_locales
+	return []string(Advanced().GetPreferredLocales().Strings())
 }
 
 /*
@@ -1879,6 +1903,13 @@ func (self class) GetLocale() String.Readable { //gd:OS.get_locale
 	r_args := struct{}{}
 	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.String](methods.get_locale, gdunsafe.Shape(gdunsafe.ShapeString), unsafe.Pointer(&r_args))
 	var ret = String.Via(gd.WrapString(pointers.New[gd.String](r_ret)))
+	return ret
+}
+func (self class) GetPreferredLocales() Packed.Strings { //gd:OS.get_preferred_locales
+	once.Do(singleton)
+	r_args := struct{}{}
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.PackedArray[gdunsafe.String]](methods.get_preferred_locales, gdunsafe.Shape(gdunsafe.ShapePackedArray), unsafe.Pointer(&r_args))
+	var ret = Packed.Strings(Array.Through(gd.WrapPackedStrings(pointers.Let[gd.PackedStringArray](r_ret))))
 	return ret
 }
 func (self class) GetLocaleLanguage() String.Readable { //gd:OS.get_locale_language

@@ -358,7 +358,7 @@ func Register[T Class](exports ...any) {
 		default:
 			registerClassInformation(className, rename, nameOf(superType), classType, documentation, method_renames)
 			registerSignals(className, classType)
-			registerMethods(className, classType, method_renames)
+			registerMethods(className, nameOf(superType), classType, method_renames)
 		}
 		if registrator, ok := any(reference).(interface{ OnRegister() }); ok {
 			registrator.OnRegister()
@@ -556,6 +556,11 @@ func registerClassInformation(className gd.StringName, classNameString string, i
 				signal.Description = extractDoc(docs)
 			}
 			class.Signals = append(class.Signals, signal)
+			return
+		}
+		// the name is an ancestor's (a Position field in a Node2D), which the
+		// engine refuses since Godot 4.8.
+		if inheritedMember(inherits, name) {
 			return
 		}
 		var ptype gdunsafe.PropertyList

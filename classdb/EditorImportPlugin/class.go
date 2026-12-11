@@ -260,13 +260,13 @@ type Interface interface {
 	//
 	//
 	GetOptionVisibility(path string, option_name string, options map[string]any) bool
-	// Imports 'source_file' with the import 'options' specified. Should return [@Globalscope.Ok] if the import is successful, other values indicate failure.
+	// Imports 'source_file' with the specified import 'options'. Should return [@Globalscope.Ok] if the import is successful.
 	//
 	// The imported resource is expected to be saved to save_path + "." + _get_save_extension(). If a different variant is preferred for a [feature tag], save the variant to save_path + "." + tag + "." + _get_save_extension() and add the feature tag to 'platform_variants'.
 	//
 	// If additional resource files are generated in the resource filesystem (res://), add their full path to 'gen_files' so that the editor knows they depend on 'source_file'.
 	//
-	// This method must be overridden to do the actual importing work. See this class' description for an example of overriding this method.
+	// This method must be overridden to do the actual importing work. See this class's description for an example of overriding this method.
 	//
 	// [feature tag]: https://docs.godotengine.org/tutorials/export/feature_tags.html
 	Import(source_file string, save_path string, options map[string]any, platform_variants []string, gen_files []string) error
@@ -534,13 +534,13 @@ func (Instance) _get_option_visibility(impl func(ptr gdclass.Receiver, path stri
 }
 
 /*
-Imports 'source_file' with the import 'options' specified. Should return [@Globalscope.Ok] if the import is successful, other values indicate failure.
+Imports 'source_file' with the specified import 'options'. Should return [@Globalscope.Ok] if the import is successful.
 
 The imported resource is expected to be saved to save_path + "." + _get_save_extension(). If a different variant is preferred for a [feature tag], save the variant to save_path + "." + tag + "." + _get_save_extension() and add the feature tag to 'platform_variants'.
 
 If additional resource files are generated in the resource filesystem (res://), add their full path to 'gen_files' so that the editor knows they depend on 'source_file'.
 
-This method must be overridden to do the actual importing work. See this class' description for an example of overriding this method.
+This method must be overridden to do the actual importing work. See this class's description for an example of overriding this method.
 
 [feature tag]: https://docs.godotengine.org/tutorials/export/feature_tags.html
 */
