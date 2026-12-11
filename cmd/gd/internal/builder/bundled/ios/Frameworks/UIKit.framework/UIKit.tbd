@@ -16,6 +16,7 @@ exports:
     - _UIKeyboardDidHideNotification
     - _UIEdgeInsetsZero
     - _UIApplicationMain
+    - _UIAccessibilityIsVoiceOverRunning
    objc-classes:
     - UISceneConfiguration
     - UIWindowSceneGeometryPreferencesIOS

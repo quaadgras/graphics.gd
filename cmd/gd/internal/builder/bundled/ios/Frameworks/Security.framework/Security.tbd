@@ -9,10 +9,12 @@ exports:
     - _SecCertificateCopyData
     - _SecCertificateCreateWithData
     - _SecPolicyCreateSSL
+    - _SecRandomCopyBytes
     - _SecTrustCopyCertificateChain
     - _SecTrustCreateWithCertificates
     - _SecTrustEvaluateWithError
     - _SecTrustGetCertificateAtIndex
     - _SecTrustGetCertificateCount
     - _SecTrustSetVerifyDate
+    - _kSecRandomDefault
 ...

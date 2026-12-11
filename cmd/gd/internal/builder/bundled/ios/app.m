@@ -1,8 +1,9 @@
 // The entry point of a Godot iOS app, for engines built by gd.
 //
-// Godot's own is written in Swift (drivers/apple_embedded/app.swift), which
-// zig cannot compile: a SwiftUI App whose only scene hosts the engine's
-// GDTViewController, with GDTApplicationDelegate adapted as its delegate.
+// Godot's own is written in Swift (platform/ios/app_ios.swift, with the scene
+// of drivers/apple_embedded/godot_swiftui_view_controller.swift), which zig
+// cannot compile: a SwiftUI App whose only scene hosts the engine's
+// GDTViewController, with GDTAppDelegateIOS adapted as its delegate.
 // This is that, in terms of UIKit: gd's stand-in for swift-frontend compiles
 // this file in place of the Swift it is asked for.
 
@@ -15,13 +16,16 @@
 + (void)setViewController:(GDTViewController *)viewController;
 @end
 
-@interface GDTApplicationDelegate : NSObject <UIApplicationDelegate, UIWindowSceneDelegate>
+@interface GDTAppDelegate : NSObject <UIApplicationDelegate, UIWindowSceneDelegate>
+@end
+
+@interface GDTAppDelegateIOS : GDTAppDelegate
 @end
 
 // GDSceneDelegate is what a SwiftUI WindowGroup amounts to: a window with the
 // engine's view controller at its root. Everything else about the scene is
 // left to the engine's delegate, as it is when SwiftUI adapts it.
-@interface GDSceneDelegate : GDTApplicationDelegate
+@interface GDSceneDelegate : GDTAppDelegateIOS
 @property(strong, nonatomic) UIWindow *window;
 @end
 
@@ -46,7 +50,7 @@
 
 @end
 
-@interface GDApplicationDelegate : GDTApplicationDelegate
+@interface GDApplicationDelegate : GDTAppDelegateIOS
 @end
 
 @implementation GDApplicationDelegate

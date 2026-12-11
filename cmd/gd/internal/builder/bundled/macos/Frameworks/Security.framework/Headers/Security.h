@@ -6,6 +6,8 @@
 #define GD_SECURITY_H
 
 #include <CoreFoundation/CoreFoundation.h>
+#include <Security/SecBase.h>
+#include <Security/SecRandom.h>
 
 CF_EXTERN_C_BEGIN
 
@@ -13,13 +15,6 @@ typedef struct CF_BRIDGED_TYPE(id) __SecCertificate *SecCertificateRef;
 typedef struct CF_BRIDGED_TYPE(id) __SecTrust *SecTrustRef;
 typedef struct CF_BRIDGED_TYPE(id) __SecKey *SecKeyRef;
 typedef struct CF_BRIDGED_TYPE(id) __SecPolicy *SecPolicyRef;
-
-enum {
-	errSecSuccess = 0,
-	errSecUnimplemented = -4,
-	errSecParam = -50,
-	errSecAllocate = -108,
-};
 
 CF_EXPORT OSStatus SecTrustCopyAnchorCertificates(CFArrayRef *anchors);
 CF_EXPORT SecCertificateRef SecCertificateCreateWithData(CFAllocatorRef allocator, CFDataRef data) CF_RETURNS_RETAINED;

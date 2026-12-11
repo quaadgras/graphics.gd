@@ -15,6 +15,7 @@ exports:
     - _SecItemCopyMatching
     - _SecKeyCreateSignature
     - _SecPolicyCreateSSL
+    - _SecRandomCopyBytes
     - _SecTrustCopyAnchorCertificates
     - _SecTrustCopyCertificateChain
     - _SecTrustCreateWithCertificates
@@ -40,4 +41,5 @@ exports:
     - _kSecMatchLimit
     - _kSecMatchLimitAll
     - _kSecReturnRef
+    - _kSecRandomDefault
 ...

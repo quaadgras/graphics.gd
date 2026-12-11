@@ -62,4 +62,5 @@ exports:
     - _IOServiceGetMatchingServices
     - _IOServiceMatching
     - _IORegistryEntrySearchCFProperty
+    - _IOObjectConformsTo
 ...

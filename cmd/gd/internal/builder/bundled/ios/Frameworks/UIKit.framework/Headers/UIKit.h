@@ -57,6 +57,9 @@ UIKIT_EXTERN NSString *NSStringFromCGRect(CGRect rect);
 UIKIT_EXTERN NSString *NSStringFromCGSize(CGSize size);
 UIKIT_EXTERN NSString *NSStringFromCGPoint(CGPoint point);
 
+// Accessibility
+UIKIT_EXTERN BOOL UIAccessibilityIsVoiceOverRunning(void);
+
 // Orientation & idiom
 
 typedef NS_ENUM(NSInteger, UIDeviceOrientation) {

@@ -8,6 +8,27 @@ targets:
 exports:
  - targets: [ x86_64-macos, arm64-macos, arm64-ios ]
    symbols:
+    - __ZNKSt3__115basic_stringbufIcNS_11char_traitsIcEENS_9allocatorIcEEE3strEv
+    - __ZNSt3__112__get_sp_mutEPKv
+    - __ZNSt3__113basic_filebufIcNS_11char_traitsIcEEE4openEPKcj
+    - __ZNSt3__113basic_filebufIcNS_11char_traitsIcEEE5closeEv
+    - __ZNSt3__113basic_filebufIcNS_11char_traitsIcEEED1Ev
+    - __ZNSt3__114basic_ifstreamIcNS_11char_traitsIcEEE4openERKNS_12basic_stringIcS2_NS_9allocatorIcEEEEj
+    - __ZNSt3__114basic_ofstreamIcNS_11char_traitsIcEEE4openEPKcj
+    - __ZNSt3__14stoiERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPmi
+    - __ZNSt3__18__sp_mut4lockEv
+    - __ZNSt3__18__sp_mut6unlockEv
+    - __ZTTNSt3__114basic_ifstreamIcNS_11char_traitsIcEEEE
+    - __ZTTNSt3__114basic_ofstreamIcNS_11char_traitsIcEEEE
+    - __ZTTNSt3__118basic_stringstreamIcNS_11char_traitsIcEENS_9allocatorIcEEEE
+    - __ZTTNSt3__119basic_istringstreamIcNS_11char_traitsIcEENS_9allocatorIcEEEE
+    - __ZTTNSt3__119basic_ostringstreamIcNS_11char_traitsIcEENS_9allocatorIcEEEE
+    - __ZTVNSt3__114basic_ifstreamIcNS_11char_traitsIcEEEE
+    - __ZTVNSt3__114basic_ofstreamIcNS_11char_traitsIcEEEE
+    - __ZTVNSt3__115basic_stringbufIcNS_11char_traitsIcEENS_9allocatorIcEEEE
+    - __ZTVNSt3__118basic_stringstreamIcNS_11char_traitsIcEENS_9allocatorIcEEEE
+    - __ZTVNSt3__119basic_istringstreamIcNS_11char_traitsIcEENS_9allocatorIcEEEE
+    - __ZTVNSt3__119basic_ostringstreamIcNS_11char_traitsIcEENS_9allocatorIcEEEE
     - __ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEPNS_15basic_streambufIcS2_EE
     - __ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_mmRKS4_
     - ___dynamic_cast

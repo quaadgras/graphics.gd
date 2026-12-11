@@ -58,8 +58,8 @@ func SCons() (name string, args []string, env []string, err error) {
 }
 
 const (
-	pythonVersion = "3.13.15"
-	pythonRelease = "20260901" // of python-build-standalone
+	pythonVersion = "3.14.11"
+	pythonRelease = "20261210" // of python-build-standalone, 3.14 for its compression.zstd, which the engine's build needs since Godot 4.8
 	sconsVersion  = "4.11.1"
 	sconsWheel    = "https://files.pythonhosted.org/packages/8e/43/d6285848e893c19682c06e92679dc1a07d37ff7ea148747b1df681ec496c/scons-4.11.1-py3-none-any.whl"
 )

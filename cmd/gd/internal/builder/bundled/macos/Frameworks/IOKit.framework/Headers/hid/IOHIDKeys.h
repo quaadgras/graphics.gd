@@ -28,6 +28,7 @@
 #define kIOHIDReportDescriptorKey "ReportDescriptor"
 #define kIOHIDUniqueIDKey "UniqueID"
 #define kIOHIDPhysicalDeviceUniqueIDKey "PhysicalDeviceUniqueID"
+#define kIOHIDVirtualHIDevice "HIDVirtualDevice"
 
 #define kIOHIDTransportUSBValue "USB"
 #define kIOHIDTransportBluetoothValue "Bluetooth"

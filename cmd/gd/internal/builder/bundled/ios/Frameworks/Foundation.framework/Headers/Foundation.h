@@ -7,6 +7,7 @@
 
 #include <CoreFoundation/CoreFoundation.h>
 #include <CoreGraphics/CoreGraphics.h>
+#include <Security/Security.h>
 #include <os/availability.h>
 #include <dispatch/dispatch.h>
 #include <stdarg.h>

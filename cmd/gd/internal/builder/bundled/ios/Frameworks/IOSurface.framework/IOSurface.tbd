@@ -21,6 +21,7 @@ exports:
     - _IOSurfaceGetWidthOfPlane
     - _IOSurfaceGetWidth
     - _IOSurfaceGetPlaneCount
+    - _IOSurfaceGetID
     - _IOSurfaceGetHeightOfPlane
     - _IOSurfaceGetHeight
     - _IOSurfaceGetElementWidthOfPlane

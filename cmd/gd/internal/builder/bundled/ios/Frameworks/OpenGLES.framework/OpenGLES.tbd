@@ -36,6 +36,7 @@ exports:
     - _glUniform1f
     - _glTransformFeedbackVaryings
     - _glTexSubImage3D
+    - _glTexSubImage2D
     - _glTexStorage2D
     - _glTexParameteri
     - _glTexParameterf
