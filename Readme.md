@@ -1,7 +1,7 @@
 # graphics.gd ![Go 1.27](https://img.shields.io/badge/Go-1.27-00ADD8?style=flat&logo=go&logoColor=white) ![Godot 4.8](https://img.shields.io/badge/Godot-4.8-478CBF?style=flat&logo=godotengine&logoColor=white) [![Go Reference](https://pkg.go.dev/badge/graphics.gd.svg)](https://pkg.go.dev/graphics.gd)
 
-A cross platform 2D/3D graphics runtime for [Go](https://go.dev/) suitable for building native mobile apps,
-gdextensions, multimedia applications, games and more.
+A cross platform 2D/3D graphics runtime for [Go](https://go.dev/) suitable for building 
+native mobile apps, gdextensions, multimedia applications, games and more.
 
 https://github.com/user-attachments/assets/143bb3b6-8412-400b-bc5e-8aa4a25d57ea
 
@@ -9,11 +9,15 @@ _Why use graphics.gd?_
 
 * [Faster](https://github.com/quaadgras/graphics.gd/discussions/277) than GDScript.
 * [Write shaders in Go!](./shaders/Readme.md)
-* Full compatibility with the [Godot Engine](https://godotengine.org/) editor and ecosystem.
-* Unlike C++/C#/GDScript/Rust/Swift, RIDs, Callables and Dictionary arguments are strongly typed.
-* Fully documented API reference on [pkg.go.dev](https://pkg.go.dev/graphics.gd), with all code snippets in Go.
+* Full compatibility with the [Godot Engine](https://godotengine.org/) editor and 
+  ecosystem.
+* Unlike C++/C#/GDScript/Rust/Swift, RIDs, Callables and Dictionary arguments are strongly 
+  typed.
+* Fully documented API reference on [pkg.go.dev](https://pkg.go.dev/graphics.gd), with all 
+  code snippets in Go.
 * Pure-Go ported `variant` packages, for vector math and more, reuse them in any Go project.
-* After an initial build, recompile quickly, with an experience similar to scripting languages.
+* After an initial build, recompile quickly, with an experience similar to scripting 
+  languages.
 * Easily cross-compile for windows/macos/android/linux/ios/web on any host platform.
 * Neither Java, nor an Android SDK/NDK is needed to build Android apps [Read More](https://github.com/quaadgras/graphics.gd/discussions/177).
 * Neither Xcode nor macOS is needed to build macOS/iOS apps [Read More](https://github.com/quaadgras/graphics.gd/discussions/184).
@@ -21,8 +25,8 @@ _Why use graphics.gd?_
 * Export static `GOOS=musl` binaries that will run on any linux system (no more libc issues).
 * Designed for readablity by humans (but your LLM will manage too).
 
-Not just a 1:1 wrapper for gdextension! `graphics.gd` has been designed from the ground up to
-provide a cohesive and curated experience for using [Go](https://go.dev/) on top of
+Not just a 1:1 wrapper for gdextension! `graphics.gd` has been designed from the ground up 
+to provide a cohesive and curated experience for using [Go](https://go.dev/) on top of
 [Godot](https://godotengine.org/) +
 [GDExtension](https://docs.godotengine.org/en/stable/tutorials/scripting/gdextension/what_is_gdextension.html).
 
@@ -65,7 +69,8 @@ $ `go install graphics.gd/cmd/gd@release`
 
 Now you can run `gd run`, `gd test` anywhere in your project and things should work 
 as expected. For Go projects, `gd` will create a "graphics" subdirectory at the root of 
-your module where you can manage your assets via the [Godot Engine](https://godotengine.org/) editor.
+your module where you can manage your assets via the [Godot Engine](https://godotengine.org/) 
+editor.
 
 Running the command without any additional arguments will startup the editor.
 
@@ -81,7 +86,8 @@ Check out the [the.graphics.gd/guide](https://the.graphics.gd/guide) which cover
 much more!
 
 There are also a number of example projects in the [samples](https://github.com/quaadgras/graphics.gd/tree/samples)
-branch. All of these samples are designed to be able to run with `gd run` without any additional setup.
+branch. All of these samples are designed to be able to run with `gd run` without any 
+additional setup.
 
 ## TLDR
 
@@ -138,9 +144,10 @@ Secure the development of `graphics.gd` and prioritise issues by
 [sponsoring me](https://github.com/sponsors/Splizard).
 
 ## Performance
-It's feasible to write high performance code with `graphics.gd`, keep to allocation-efficient types
-where possible and avoid allocating memory on the heap in frequently called functions. `Advanced`
-instances are available for each class which allow more fine-grained control over memory allocations.
+It's feasible to write high performance code with `graphics.gd`, keep to 
+allocation-efficient types where possible and avoid allocating memory on the heap in 
+frequently called functions. `Advanced` instances are available for each class which allow 
+more fine-grained control over memory allocations.
 
 Benchmarks show that `Advanced` method calls from Go -> Godot don't typically allocate any
 memory.
@@ -149,68 +156,62 @@ memory.
 
 * Windows `GOOS=windows gd build`
 * Linux   `GOOS=linux gd build`
-* MacOS   `GOOS=macos gd build`
+* macOS   `GOOS=macos gd build`
 * Android `GOOS=android GOARCH=arm64 gd run`
-* IOS     `GOOS=ios gd run` (requires [SideStore](https://sidestore.io) on the IOS device)
+* iOS     `GOOS=ios gd run` (requires [SideStore](https://sidestore.io) on the IOS device)
 * Web     `GOOS=web gd run`
 
-`gd install` does a release build for the host and installs it: into `GOBIN` (`GOPATH/bin`) on Linux,
-`/Applications` on MacOS, `%LOCALAPPDATA%\Programs` (with a Start menu shortcut) on Windows and,
-on Android under Termux, as an app through the system package installer. On MacOS and Windows, `GOBIN` also gets
-a command that runs the installed app, so it is on the `PATH` like anything else installed with `go install`.
-`gd install` with packages to install (`gd install ./cmd/tool`, `gd install pkg@version`) is `go install`.
+Builds are for `amd64` or `arm64` (and `wasm` on the web). 32-bit x86 is supported on 
+Windows and Linux with `GOARCH=386`, for `gd build` only: `gd run` and `gd test` are for 
+the host's own architecture.
 
-## Platform Restrictions
+## Console Support
 
-* 64bit only (`arm64`, `amd64` and `wasm`).
-* No support for Playstation/Xbox/Switch yet (achievable in the future with [gd-compiler](https://github.com/quaadgras/gd-compiler), [TamaGo](https://github.com/usbarmory/tamago), [WASI](https://github.com/WebAssembly/WASI), [wasm2c](https://github.com/WebAssembly/wabt/tree/main/wasm2c) or [hitsumabushi](https://github.com/hajimehoshi/hitsumabushi)).
+* Playstation 5   `GOOS=ps5 gd build`
+* Xbox Series X   `GOOS=xbox gd build`
+* Nintendo Switch `GOOS=switch gd build` 
+
+This project has theoretical support for consoles, via compiler.gd's `GOOS=godot` target, 
+this builds an ELF or COFF object file that you should be able to link via the 
+platform-protected compiler / SDK. Since consoles are typically covered by strict NDAs, 
+you must not share any information with us that violates any agreement you may have with 
+the platform provider.
 
 ## Contributing
 
-The best way you can contribute to `graphics.gd` is to **try it**, this project needs you to find out
-what works best and what doesn't, so do please let us know of any trouble that you run into! Any
-examples you can contribute are more than welcome.
+The best way you can contribute to `graphics.gd` is to **try it**, this project needs you 
+to find out what works best and what doesn't, so do please let us know of any trouble that 
+you run into! Any examples you can contribute are more than welcome.
 
-The next best thing you can do to help is improve the Variant packages, these are general-purpose
-packages inspired by the Godot engine's Variant types. Specifically any changes you can make to
-optimize functionality and/or improve test coverage of these packages is more than welcome.
-
-If you enjoy hunting down memory-safety issues, we would appreciate this.
-
-`graphics.gd` is looking for someone to create benchmarks to compare this project with `.gd` script
-and/or other gdextension-based alternatives.
-
-The project also needs more tests to ensure that everything is working, the best way you can
-guarantee that graphics.gd won't break on you is to contribute tests that cover any functionality
-that you need!
-
-To run the go tests for `graphics.gd`, cd into the repo and run `cd internal && gd test`.
-
-Another great way to contribute, is to write a blog, share a post or let others know about your
-experience with `graphics.gd`!
+The next best thing you can do is to write a blog, share a post or let others know about 
+your experience with `graphics.gd`!
 
 ## Known Projects
 
 #### [Aviary](https://the.quetzal.community/aviary) 
-A cooperative space and scene editor (using creative commons assets) inspired by the creative capabilities of
-popular RTS, Tycoon and Simulation Games.  
+A cooperative space and scene editor (using creative commons assets) inspired by the 
+creative capabilities of popular RTS, Tycoon and Simulation Games.  
 
 <img width="512" height="256" alt="image" src="https://github.com/user-attachments/assets/336e56f6-445b-42c9-bc9a-808f1931700c" />
 
 
 ## See Also
 
-If you're interested in `graphics.gd`, you may also like to explore these other Open Source projects:
+If you're interested in `graphics.gd`, you may also like to explore these other Open 
+Source projects:
 
 * [godot-go](https://github.com/godot-go/godot-go) (a different Go + Godot project)
 * [ebiten](https://github.com/hajimehoshi/ebiten/) (a 2D game engine for Go)
-* [g3n](https://github.com/g3n/engine) (a 3D game engine for Go, includes `math32` vector types that are compatible with `graphics.gd`)
+* [g3n](https://github.com/g3n/engine) (a 3D game engine for Go, includes `math32` vector 
+  types that are compatible with `graphics.gd`)
 * [gdext](https://github.com/godot-rust/gdext) (Rust bindings for Godot 4)
-* [Mesh2Motion](https://github.com/scottpetrovic/mesh2motion-app) (tool for adding skeletons and animations to 3D models)
+* [Mesh2Motion](https://github.com/scottpetrovic/mesh2motion-app) (tool for adding 
+  skeletons and animations to 3D models)
 
 ## Licensing
-The project is licensed under an MIT license (the same license as Godot), you can use it in any manner
-you can use the Godot engine. If you do use this project for any commercially successful products, please
-consider [sponsoring the maintainer](https://github.com/sponsors/Splizard) to show your appreciation!
+The project is licensed under an MIT license (the same license as Godot), you can use it 
+in any manner you can use the Godot engine. If you do use this project for any commercially 
+successful products, please consider [sponsoring the maintainer](https://github.com/sponsors/Splizard) 
+to show your appreciation!
 
 **NOTE** the `gd` command line tool, reuses some code licensed under the Apache 2.0 license.
