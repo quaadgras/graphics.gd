@@ -20,7 +20,11 @@ int main(int argc, char *argv[]) {
 	// The project's own entry for the extension (its .gdextension file) is
 	// this executable: the engine has it registered by that name, and does
 	// not look for a library of it.
+#ifdef _WIN32
+	_putenv_s("LIBGODOT_MAIN_EXTENSION", GD_MAIN_EXTENSION);
+#else
 	setenv("LIBGODOT_MAIN_EXTENSION", GD_MAIN_EXTENSION, 1);
+#endif
 #endif
 	GDExtensionObjectPtr instance = libgodot_create_godot_instance(argc, argv, (GDExtensionInitializationFunction)gdhost_extension_init);
 	if (!instance) return 1;
