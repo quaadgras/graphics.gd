@@ -100,7 +100,7 @@ func find() (table, bool) {
 // anchor's exact _func address — a coincidental magic match in the middle of
 // table data cannot survive that round trip.
 func validate(hdr *pcHeader, base, anchor unsafe.Pointer, anchorEntryOff uintptr) bool {
-	if hdr.nfunc <= 0 || hdr.nfunc >= 1<<31 {
+	if hdr.nfunc <= 0 || int64(hdr.nfunc) >= 1<<31 {
 		return false
 	}
 	if hdr.funcnameOffset < unsafe.Sizeof(pcHeader{}) ||

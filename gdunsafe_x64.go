@@ -21,7 +21,8 @@ type (
 )
 
 const (
-	wide          = 1        // 1 where a pointer is 8 bytes, 0 where it is 4
+	// 1 where a pointer is 8 bytes, 0 where it is 4 (a 32-bit machine's).
+	wide          = 1 << (^uintptr(0) >> 63) >> 1
 	bytesCallable = bytes8x2 // a [Callable]
 )
 

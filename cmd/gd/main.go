@@ -239,8 +239,9 @@ func gd(args ...string) error {
 	if goarch := os.Getenv("GOARCH"); goarch != "" {
 		GOARCH = goarch
 	}
-	if GOARCH != "amd64" && GOARCH != "arm64" && GOARCH != "wasm" && !((GOOS == "godot" || GOOS == "ios") && GOARCH == "thasm") {
-		return errors.New("gd requires an amd64, wasm, or arm64 GOARCH")
+	// (386 is the 32-bit x86 that the engine has for Windows and Linux.)
+	if GOARCH != "amd64" && GOARCH != "arm64" && GOARCH != "wasm" && !((GOOS == "godot" || GOOS == "ios") && GOARCH == "thasm") && !((GOOS == "windows" || GOOS == "linux") && GOARCH == "386") {
+		return errors.New("gd requires an amd64, wasm, or arm64 GOARCH (or 386, for windows and linux)")
 	}
 	// Compile with a copy of the Go compiler that shares generic
 	// instantiations between packages (see builder/dedup.go).

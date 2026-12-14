@@ -259,13 +259,18 @@ func (shape Shape) Size() int { return int(shapeSizes[shape&0xF]) }
 
 // Alignment returns the alignment in bytes of the result a shape describes,
 // which is where a value of it starts among packed arguments.
-func (shape Shape) Alignment() int { return int(shapeAligns[shape&0xF]) }
+func (shape Shape) Alignment() int { return min(int(shapeAligns[shape&0xF]), alignLimit) }
+
+// alignLimit is the most that a packed argument is aligned to, which is what
+// Go aligns an int64 to: 4 bytes on a 32-bit machine, 8 elsewhere and on the
+// web (see GD_ALIGN_LIMIT in gd.c).
+const alignLimit = int(unsafe.Alignof(int64(0)))
 
 // SizeArguments returns the size in bytes of the packed arguments a shape
 // describes: everything after the result, each at its alignment.
 func (shape Shape) SizeArguments() (size int) {
 	for s := shape >> 4; s != 0; s >>= 4 {
-		align := int(shapeAligns[s&0xF])
+		align := min(int(shapeAligns[s&0xF]), alignLimit)
 		size = (size + align - 1) &^ (align - 1)
 		size += int(shapeSizes[s&0xF])
 	}

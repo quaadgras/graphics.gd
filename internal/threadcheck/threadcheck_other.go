@@ -1,4 +1,4 @@
-//go:build (!go1.26 || (!amd64 && !arm64)) && !wasm
+//go:build (!go1.26 || (!amd64 && !arm64 && !386)) && !wasm
 
 package threadcheck
 

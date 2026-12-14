@@ -23,7 +23,7 @@ func (Linux) Build(args ...string) error {
 	if goarch := os.Getenv("GOARCH"); goarch != "" {
 		GOARCH = goarch
 	}
-	var glibc bool
+	var glibc, fix32 bool
 	if runtime.GOOS != "linux" || runtime.GOARCH != GOARCH {
 		zig, err := tooling.Zig.Lookup()
 		if err != nil {
@@ -38,6 +38,13 @@ func (Linux) Build(args ...string) error {
 			if err := os.Setenv("CC", zig+" cc -target aarch64-linux-gnu"); err != nil {
 				return xray.New(err)
 			}
+		case "386":
+			if err := os.Setenv("CC", zig+" cc -target x86-linux-gnu"); err != nil {
+				return xray.New(err)
+			}
+			// zig's linker leaves the places where the Go program finds its
+			// thread-local storage wrong, see fixThreadLocals32.
+			fix32 = true
 		default:
 			return fmt.Errorf("gd build: cannot cross-compile linux %v on %v", GOARCH, runtime.GOOS)
 		}
@@ -79,7 +86,16 @@ func (Linux) Build(args ...string) error {
 			return xray.New(err)
 		}
 	}
-	return tooling.Go.Action("build", args, append(fastcbFlags("linux", ""), "-buildmode=c-shared", "-o", filepath.Join(project.GraphicsDirectory, library("linux_"+GOARCH+".so")))...)
+	output := filepath.Join(project.GraphicsDirectory, library("linux_"+GOARCH+".so"))
+	if err := tooling.Go.Action("build", args, append(fastcbFlags("linux", ""), "-buildmode=c-shared", "-o", output)...); err != nil {
+		return err
+	}
+	if fix32 {
+		if err := fixThreadLocals32(output); err != nil {
+			return xray.New(err)
+		}
+	}
+	return nil
 }
 
 func (linux Linux) BuildMain(args ...string) error {
@@ -101,6 +117,8 @@ func (linux Linux) BuildMain(args ...string) error {
 		export = []string{"--headless", "--export-release", "Linux x86_64"}
 	case "arm64":
 		export = []string{"--headless", "--export-release", "Linux arm64"}
+	case "386":
+		export = []string{"--headless", "--export-release", "Linux x86_32"}
 	default:
 		return fmt.Errorf("gd export: cannot export linux %v", GOARCH)
 	}

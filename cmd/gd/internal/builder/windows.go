@@ -24,27 +24,8 @@ func (Windows) Build(args ...string) error {
 		GOARCH = goarch
 	}
 	if runtime.GOOS != "windows" || runtime.GOARCH != GOARCH {
-		zig, err := tooling.Zig.Lookup()
-		if err != nil {
-			return xray.New(err)
-		}
-		switch GOARCH {
-		case "amd64":
-			if err := os.Setenv("CC", zig+" cc -target x86_64-windows-gnu"); err != nil {
-				return xray.New(err)
-			}
-			if err := os.Setenv("CXX", zig+" c++ -target x86_64-windows-gnu"); err != nil { // a package's C++ too
-				return xray.New(err)
-			}
-		case "arm64":
-			if err := os.Setenv("CC", zig+" cc -target aarch64-windows-gnu"); err != nil {
-				return xray.New(err)
-			}
-			if err := os.Setenv("CXX", zig+" c++ -target aarch64-windows-gnu"); err != nil { // a package's C++ too
-				return xray.New(err)
-			}
-		default:
-			return fmt.Errorf("gd build: cannot cross-compile windows %v on %v", GOARCH, runtime.GOOS)
+		if err := windowsCompilers(GOARCH); err != nil {
+			return err
 		}
 	}
 	return tooling.Go.Action("build", args, append(fastcbFlags("windows", ""), "-ldflags=-w -s", "-buildmode=c-shared", "-o", filepath.Join(project.GraphicsDirectory, library("windows_"+GOARCH+".dll")))...)
@@ -67,6 +48,8 @@ func (windows Windows) BuildMain(args ...string) error {
 		export = []string{"--headless", "--export-release", "Windows x86_64"}
 	case "arm64":
 		export = []string{"--headless", "--export-release", "Windows arm64"}
+	case "386":
+		export = []string{"--headless", "--export-release", "Windows x86_32"}
 	default:
 		return fmt.Errorf("gd export: cannot export windows %v", GOARCH)
 	}
@@ -118,16 +101,59 @@ func (Windows) Test(args ...string) error {
 	if goarch := os.Getenv("GOARCH"); goarch != "" {
 		GOARCH = goarch
 	}
-	if runtime.GOOS != "windows" || runtime.GOARCH != GOARCH {
-		return fmt.Errorf("gd test: cannot run windows/%v tests on %v/%v", GOARCH, runtime.GOOS, runtime.GOARCH)
+	// (the tests are built for any Windows that the host can build for, and
+	// left in the project for a machine that can run them.)
+	cross := runtime.GOOS != "windows" || runtime.GOARCH != GOARCH
+	if cross {
+		if err := windowsCompilers(GOARCH); err != nil {
+			return err
+		}
 	}
 	ForEditor = true
 	if err := tooling.Go.Action("test", args, append(fastcbFlags("windows", ""), "-c", "-buildmode=c-shared", "-o", filepath.Join(project.GraphicsDirectory, library("windows_"+GOARCH+".dll")))...); err != nil {
 		return xray.New(err)
+	}
+	if cross {
+		return fmt.Errorf("gd test: cannot run windows/%v tests on %v/%v", GOARCH, runtime.GOOS, runtime.GOARCH)
 	}
 	if err := os.Chdir(project.GraphicsDirectory); err != nil {
 		return xray.New(err)
 	}
 	args = append(args, "--headless")
 	return tooling.Godot.Exec(args...)
+}
+
+// windowsCompilers has CC and CXX be zig's for Windows on the architecture,
+// for a build on a host that is not it.
+func windowsCompilers(GOARCH string) error {
+	zig, err := tooling.Zig.Lookup()
+	if err != nil {
+		return xray.New(err)
+	}
+	switch GOARCH {
+	case "amd64":
+		if err := os.Setenv("CC", zig+" cc -target x86_64-windows-gnu"); err != nil {
+			return xray.New(err)
+		}
+		if err := os.Setenv("CXX", zig+" c++ -target x86_64-windows-gnu"); err != nil { // a package's C++ too
+			return xray.New(err)
+		}
+	case "arm64":
+		if err := os.Setenv("CC", zig+" cc -target aarch64-windows-gnu"); err != nil {
+			return xray.New(err)
+		}
+		if err := os.Setenv("CXX", zig+" c++ -target aarch64-windows-gnu"); err != nil { // a package's C++ too
+			return xray.New(err)
+		}
+	case "386":
+		if err := os.Setenv("CC", zig+" cc -target x86-windows-gnu"); err != nil {
+			return xray.New(err)
+		}
+		if err := os.Setenv("CXX", zig+" c++ -target x86-windows-gnu"); err != nil { // a package's C++ too
+			return xray.New(err)
+		}
+	default:
+		return fmt.Errorf("gd build: cannot cross-compile windows %v on %v", GOARCH, runtime.GOOS)
+	}
+	return nil
 }

@@ -20,6 +20,7 @@ type AudioFrame struct {
 
 type PhysicsServer2DExtensionMotionResult struct {
 	_ structs.HostLayout
+	_ align64
 
 	Travel, Remainder, CollisionPoint, CollisionNormal, ColliderVelocity Vector2
 	CollisionDepth, CollisionSafeFraction, CollisionUnsafeFraction       float32
@@ -31,6 +32,7 @@ type PhysicsServer2DExtensionMotionResult struct {
 
 type PhysicsServer2DExtensionRayResult struct {
 	_ structs.HostLayout
+	_ align64
 
 	Position, Normal Vector2
 	RID              RID
@@ -41,6 +43,7 @@ type PhysicsServer2DExtensionRayResult struct {
 
 type PhysicsServer2DExtensionShapeRestInfo struct {
 	_ structs.HostLayout
+	_ align64
 
 	Point, Normal, LinearVelocity Vector2
 	RID                           RID
@@ -50,6 +53,7 @@ type PhysicsServer2DExtensionShapeRestInfo struct {
 
 type PhysicsServer2DExtensionShapeResult struct {
 	_ structs.HostLayout
+	_ align64
 
 	RID        RID
 	ColliderID uint64
@@ -59,6 +63,7 @@ type PhysicsServer2DExtensionShapeResult struct {
 
 type PhysicsServer3DExtensionRayResult struct {
 	_ structs.HostLayout
+	_ align64
 
 	Position, Normal Vector3
 	RID              RID
@@ -69,6 +74,7 @@ type PhysicsServer3DExtensionRayResult struct {
 }
 type PhysicsServer3DExtensionShapeResult struct {
 	_ structs.HostLayout
+	_ align64
 
 	RID        RID
 	ColliderID uint64
@@ -77,6 +83,7 @@ type PhysicsServer3DExtensionShapeResult struct {
 }
 type PhysicsServer3DExtensionShapeRestInfo struct {
 	_ structs.HostLayout
+	_ align64
 
 	Point, Normal  Vector3
 	RID            RID
@@ -86,6 +93,7 @@ type PhysicsServer3DExtensionShapeRestInfo struct {
 }
 type PhysicsServer3DExtensionMotionCollision struct {
 	_ structs.HostLayout
+	_ align64
 
 	Position, Normal        Vector3
 	ColliderVelocity        Vector3
@@ -98,6 +106,7 @@ type PhysicsServer3DExtensionMotionCollision struct {
 }
 type PhysicsServer3DExtensionMotionResult struct {
 	_ structs.HostLayout
+	_ align64
 
 	Travel                  Vector3
 	Remainder               Vector3
@@ -109,8 +118,10 @@ type PhysicsServer3DExtensionMotionResult struct {
 }
 type ScriptLanguageExtensionProfilingInfo struct {
 	_ structs.HostLayout
+	_ align64
 
 	Signature    gdptr // StringName.Pointer()
+	_            pad64
 	CallCount    uint64
 	TotalTime    uint64
 	SelfTime     uint64
@@ -128,6 +139,7 @@ var profilingSignature gdunsafe.StringName
 var _ [unsafe.Sizeof(profilingSignature) - unsafe.Sizeof(gdptr(0))]byte // a name is no smaller than a pointer
 type Glyph struct {
 	_ structs.HostLayout
+	_ align64
 
 	Start     int32
 	End       int32

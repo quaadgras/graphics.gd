@@ -103,6 +103,7 @@ static void gdu_resident_call(void *v) {
     for (gd_shape rest = p->shape >> 4; rest; rest >>= 4) {
         unsigned code = (unsigned)(rest & 0xF);
         size_t align = gd_shape_aligns[code];
+        if (align > GD_ALIGN_LIMIT) align = GD_ALIGN_LIMIT;
         offset = (offset + (align - 1)) & ~(align - 1);
         points[count++] = p->args + offset;
         offset += gd_shape_sizes[code];

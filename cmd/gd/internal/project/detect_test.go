@@ -172,7 +172,7 @@ func TestPresetTemplates(t *testing.T) {
 		return seen
 	}
 	gd, godot := names(export_presets_cfg), names(gdscript_export_presets_cfg)
-	for _, name := range []string{"Windows x86_64", "Windows arm64", "macOS", "iOS", "Android arm64-v8a", "Android x86_64", "Linux x86_64", "Linux arm64", "Web", "Musl x86_64", "Musl arm64"} {
+	for _, name := range []string{"Windows x86_64", "Windows arm64", "macOS", "iOS", "Android arm64-v8a", "Android x86_64", "Linux x86_64", "Linux arm64", "Web", "Musl x86_64", "Musl arm64", "Windows x86_32", "Linux x86_32"} {
 		if !gd[name] || !godot[name] {
 			t.Errorf("preset %q missing (graphics.gd: %v, Godot: %v)", name, gd[name], godot[name])
 		}

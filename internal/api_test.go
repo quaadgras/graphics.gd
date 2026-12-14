@@ -89,7 +89,7 @@ func TestNativeStructSize(t *testing.T) {
 		size := named.Size()
 		named.Free()
 		if uintptr(size) != expectation {
-			t.Fatalf("Our size of %v is %v, but Godot's is %v", name, expectation, size)
+			t.Errorf("Our size of %v is %v, but Godot's is %v", name, expectation, size)
 		}
 	}
 }

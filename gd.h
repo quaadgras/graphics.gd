@@ -207,7 +207,8 @@ typedef struct { float r, g, b, a; } gd_color;
 // for none). If the function takes a `self` pointer, the next four bits
 // describe what it points to. The arguments follow in order, and the first
 // GD_BYTES_0 ends them. Each argument sits in the args block at the next
-// offset that satisfies its alignment.
+// offset that satisfies its alignment, which is no more than 4 bytes on a
+// 32-bit machine (x86 and arm, not the web).
 typedef uint64_t gd_shape;
 
 #define GD_BYTES_0   0 // nothing

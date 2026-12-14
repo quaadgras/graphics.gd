@@ -1,4 +1,4 @@
-//go:build arm || i386 || (gd && wasm.gc)
+//go:build arm || 386 || (gd && wasm.gc)
 
 package String
 

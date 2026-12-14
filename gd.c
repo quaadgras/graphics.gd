@@ -272,6 +272,15 @@ static const uint8_t gd_shape_aligns[16] = { 1, 1, 2, 4, 8, 4, 4, 8, 4, 8, 4, 4,
 #define GD_STAGE_SIZE 1024 // 15 arguments of at most 64 bytes each always fit
 #endif
 
+// The most that a packed argument is aligned to: 4 bytes on a 32-bit machine
+// (where that is what Go, which packs them, aligns an int64_t to, as most C
+// does there), 8 elsewhere and on the web.
+#if (defined(__i386__) || defined(_M_IX86) || defined(__arm__) || defined(_M_ARM)) && !defined(__EMSCRIPTEN__)
+#define GD_ALIGN_LIMIT 4
+#else
+#define GD_ALIGN_LIMIT 8
+#endif
+
 // What a build can add around the callbacks that are made most often. Each
 // is defined before this file is included, or is nothing.
 //
@@ -316,6 +325,7 @@ static inline int32_t gd_frame(int skip, const void **frame, gd_shape shape, con
         unsigned code = (unsigned)(rest & 0xF);
         if (code == GD_BYTES_0) break;
         size_t align = gd_shape_aligns[code];
+        if (align > GD_ALIGN_LIMIT) align = GD_ALIGN_LIMIT;
         offset = (offset + (align - 1)) & ~(align - 1);
         frame[count++] = base + offset;
         offset += gd_shape_sizes[code];
