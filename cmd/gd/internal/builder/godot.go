@@ -90,7 +90,7 @@ func (godot Godot) Build(args ...string) error {
 		return xray.New(err)
 	}
 	host := filepath.Join(strings.TrimSpace(GOROOT), "misc", "godot")
-	if _, err := os.Stat(filepath.Join(host, "gdhost.c")); err != nil {
+	if _, err := os.Stat(filepath.Join(host, "gohost.cpp")); err != nil {
 		return fmt.Errorf("gd: GOOS=godot needs compiler.gd's go command (https://compiler.gd), and %s has no host for the engine (misc/godot)", strings.TrimSpace(GOROOT))
 	}
 	module, err := tooling.Go.Output("list", "-m", "-f", "{{.Dir}}", "graphics.gd")
@@ -159,8 +159,17 @@ func (godot Godot) Build(args ...string) error {
 		"-o", hostBuilt, source); err != nil {
 		return xray.New(err)
 	}
+	// What the program has of a system (compiler.gd's gohost.h), which is
+	// the C and C++ standards' and nothing of linux's.
+	systemObject := filepath.Join(dir, fmt.Sprintf("godot_host_%v.o", GOARCH))
+	systemBuilt := filepath.Join(dir, fmt.Sprintf("godot_host_%v.%d.o", GOARCH, os.Getpid()))
+	defer os.Remove(systemBuilt)
+	if err := tooling.Zig.Exec("c++", "-target", triple, "-std=c++17", "-O2", "-w", "-c",
+		"-I", host, "-o", systemBuilt, filepath.Join(host, "gohost.cpp")); err != nil {
+		return xray.New(err)
+	}
 	zigArgs := append([]string{"c++", "-target", triple, "-static"}, godot.objects...)
-	zigArgs = append(zigArgs, hostObject, object, godot.lib, "-lpthread", "-lm")
+	zigArgs = append(zigArgs, hostObject, systemObject, object, godot.lib, "-lpthread", "-lm")
 	if godot.strip {
 		zigArgs = append(zigArgs, "-s")
 	}
@@ -172,6 +181,9 @@ func (godot Godot) Build(args ...string) error {
 		return xray.New(err)
 	}
 	if err := replaceIfChanged(hostObject, hostBuilt); err != nil {
+		return xray.New(err)
+	}
+	if err := replaceIfChanged(systemObject, systemBuilt); err != nil {
 		return xray.New(err)
 	}
 	if err := linkStatic(godot.out, object, zigArgs...); err != nil {
