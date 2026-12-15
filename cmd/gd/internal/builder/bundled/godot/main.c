@@ -26,6 +26,25 @@ int main(int argc, char *argv[]) {
 	setenv("LIBGODOT_MAIN_EXTENSION", GD_MAIN_EXTENSION, 1);
 #endif
 #endif
+#if defined(GD_MAIN_PACK) || defined(GD_MAIN_HEADLESS)
+	// (a system that starts the program with no arguments: what the engine
+	// is to be told is the build's to say. The project's pack is named
+	// where the program's files are in a place of their own, and the engine
+	// is headless where there is nothing that it can draw to yet.)
+	char *named[5];
+	int count = 0;
+	named[count++] = argc > 0 ? argv[0] : "godot";
+#ifdef GD_MAIN_HEADLESS
+	named[count++] = "--headless";
+#endif
+#ifdef GD_MAIN_PACK
+	named[count++] = "--main-pack";
+	named[count++] = GD_MAIN_PACK;
+#endif
+	named[count] = NULL;
+	argc = count;
+	argv = named;
+#endif
 	GDExtensionObjectPtr instance = libgodot_create_godot_instance(argc, argv, (GDExtensionInitializationFunction)gdhost_extension_init);
 	if (!instance) return 1;
 	uint8_t started = 0;

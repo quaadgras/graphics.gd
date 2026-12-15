@@ -330,6 +330,21 @@ func (custom engine) uncommitted(repository, dir, commit string) (string, error)
 		}
 		os.Remove(record)
 	}
+	// A file that an earlier build added may be one of the commit's now (the
+	// changes were committed since), and was removed just now or by that
+	// build: the checkout has it back.
+	restore := exec.Command("git", "-C", dir, "ls-files", "--deleted", "-z")
+	if deleted, err := restore.Output(); err == nil && len(deleted) > 0 {
+		args := []string{"-C", dir, "checkout", "--"}
+		for name := range strings.SplitSeq(string(deleted), "\x00") {
+			if name != "" {
+				args = append(args, name)
+			}
+		}
+		if err := exec.Command("git", args...).Run(); err != nil {
+			return "", fmt.Errorf("gd: could not restore the files of %s that an earlier build's changes replaced: %w", dir, err)
+		}
+	}
 	head, err := git("rev-parse", "HEAD")
 	if err != nil || len(head) != 1 || strings.TrimSpace(head[0]) != commit {
 		return "", nil

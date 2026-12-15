@@ -19,6 +19,9 @@ var windowsSystemLibraries = []string{
 	"mingw32", "dsound", "ole32", "d3d9", "winmm", "gdi32", "iphlpapi", "shell32", "shlwapi", "shcore",
 	"wsock32", "ws2_32", "kernel32", "oleaut32", "sapi", "dinput8", "dxguid", "ksuser", "imm32", "bcrypt",
 	"crypt32", "avrt", "uuid", "dwmapi", "dwrite", "wbemuuid", "ntdll", "hid", "user32", "psapi", "dbghelp",
+	// (the strings of the Windows Runtime, which the engine has of mincore
+	// since 4.8.)
+	"api-ms-win-core-winrt-string-l1-1-0",
 }
 
 // buildMainLibgodot exports the project as one executable: the Go program

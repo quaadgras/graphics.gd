@@ -122,6 +122,18 @@ func builderFor(goos string) Builder {
 	case "godot":
 		// compiler.gd's target: the engine is the program's system.
 		return builder.Godot{}
+	case "xbox":
+		// a title for the Xbox Series consoles, of compiler.gd's GOOS=godot.
+		os.Setenv("GOARCH", "amd64")
+		return builder.Xbox{}
+	case "ps5":
+		// a homebrew program for the PS5, of compiler.gd's GOOS=godot.
+		os.Setenv("GOARCH", "amd64")
+		return builder.PS5{}
+	case "switch":
+		// a homebrew program for the Switch, of compiler.gd's GOOS=godot.
+		os.Setenv("GOARCH", "arm64")
+		return builder.Switch{}
 	default:
 		fmt.Fprint(os.Stderr, "gd: unsupported GOOS '"+goos+"'\n")
 		os.Exit(1)
