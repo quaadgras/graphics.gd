@@ -6,6 +6,7 @@ import (
 	"graphics.gd/nativeui/internal/cosmic"
 	"strings"
 
+	"graphics.gd/classdb/DisplayServer"
 	"graphics.gd/nativeui/internal/desktop"
 	"graphics.gd/variant/Color"
 	"graphics.gd/variant/Float"
@@ -48,6 +49,11 @@ func init() { platformDetect = detectDesktop }
 // CSS files on disk is loaded as is (built-in themes like Adwaita keep the
 // Adwaita look), along with the desktop's font.
 func detectDesktop(opts *options) {
+	// X11's screen scale is always 1: judged by the screen's density.
+	// Wayland's is the compositor's, kept.
+	if opts.Scale <= 1 {
+		opts.Scale = densityScale(DisplayServer.ScreenGetDpi(), DisplayServer.ScreenGetSize().Y)
+	}
 	s := desktop.Env{}.Read()
 	opts.Desktop = string(s.Desktop)
 	opts.Font = typeface{Family: s.Font.Family, Weight: s.Font.Weight, Size: Float.X(s.Pixels())}

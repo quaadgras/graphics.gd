@@ -51,9 +51,7 @@ func detectWindows(opts *options) {
 		opts.textScale = Float.X(v) / 100
 	}
 	// Windows sizes are for 96 dpi; Godot's screen scale is always 1 there.
-	if dpi := DisplayServer.ScreenGetDpi(); dpi > 0 {
-		opts.Scale = Float.X(dpi) / 96
-	}
+	opts.Scale = densityScale(DisplayServer.ScreenGetDpi(), DisplayServer.ScreenGetSize().Y)
 	if highContrastOn() {
 		opts.HighContrast = true
 		opts.Palette = &palette{

@@ -106,6 +106,25 @@ func parseVersion(s string) osVersion {
 	return v
 }
 
+// densityScale is the scale for a screen of dpi dots per inch, rows pixels
+// high, where the system gives none of its own: 96 dpi is a scale of 1, in
+// steps of a quarter. A screen reporting no density, or the 96 that stands for
+// none, is judged by its height: 4K is a high-density screen.
+func densityScale(dpi int, rows int32) Float.X {
+	if dpi <= 0 || dpi == 96 {
+		switch {
+		case rows >= 2000:
+			return 2
+		case rows >= 1600:
+			return 1.5
+		}
+		return 1
+	}
+	scale := Float.X(dpi) / 96
+	scale = Float.X(int(scale*4+0.5)) / 4
+	return max(1, min(scale, 4))
+}
+
 // detect returns options matching the current system: its look and version,
 // dark mode, accent color, display scale and accessibility preferences (where
 // the platform reports them).
