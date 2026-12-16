@@ -650,27 +650,29 @@ type atomicSlice[T any] struct {
 	len atomic.Uint64
 }
 
-// Index returns the element at the given index, extending the slice if necessary.
+// Index returns the element at the given index, extending the slice as far as
+// it if necessary. A slice can be more than one element short of the index:
+// [born] grows only when an off-main allocation reaches a page of [tables].
 func (s *atomicSlice[T]) Index(i uint64) *T {
 	l := s.len.Load()
-	old := unsafe.Slice(s.ptr.Load(), l)
-	if uint64(i) >= l {
-		s.mut.Lock()
-		defer s.mut.Unlock()
-		l = s.len.Load()
-		if !(uint64(i) >= l) {
-			old := unsafe.Slice(s.ptr.Load(), l)
-			return old[i]
-		}
-		end := new(T)
-		new := make([]*T, len(old)+1)
-		copy(new, old)
-		new[len(old)] = end
-		s.ptr.Store(&new[0])
-		s.len.Store(uint64(len(new)))
-		return end
+	if i < l {
+		return unsafe.Slice(s.ptr.Load(), l)[i]
 	}
-	return old[i]
+	s.mut.Lock()
+	defer s.mut.Unlock()
+	l = s.len.Load()
+	old := unsafe.Slice(s.ptr.Load(), l)
+	if i < l {
+		return old[i]
+	}
+	grown := make([]*T, i+1)
+	copy(grown, old)
+	for j := l; j <= i; j++ {
+		grown[j] = new(T)
+	}
+	s.ptr.Store(&grown[0])
+	s.len.Store(uint64(len(grown)))
+	return grown[i]
 }
 
 // Raw returns an [unsafe.Pointer] equivalent to [Pointer], zero overhead, but it provides no protections on use.
