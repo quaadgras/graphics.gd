@@ -105,20 +105,12 @@ func presetSet(presetName string, option bool, key, value string) (restore func(
 
 var renderingMethod = regexp.MustCompile(`(?m)^renderer/rendering_method\s*=\s*"([^"]+)"`)
 
-// ps5Export exports the project's pack for the PlayStation 5. A console has
-// no compiler of shaders: they are compiled here, by the engine's own editor
-// as it exports (its shader baker) with the compiler that the environment
-// names (GODOT_AGC_SHADER_COMPILER, the engine's drivers/agc/compiler built,
-// and AGCSC_ICD, the Mesa driver that it compiles with). Without one the
-// pack has none, and the program draws nothing.
+// ps5Export exports the project's pack for the PlayStation 5, with the
+// engine's own editor: as it exports it compiles the project's shaders, and
+// the engine's, for the console's GPU (its shader baker). The console can
+// compile a shader too, which is for those that the program makes as it runs:
+// one that is in the pack is there at once.
 func ps5Export(custom engine, pack string) error {
-	if os.Getenv("GODOT_AGC_SHADER_COMPILER") == "" {
-		fmt.Println("gd: no compiler of the PS5's shaders is named (GODOT_AGC_SHADER_COMPILER), the program will run and draw nothing")
-		return consolePack(ps5Preset, pack)
-	}
-	if os.Getenv("AGCSC_ICD") == "" {
-		return fmt.Errorf("gd: the compiler of the PS5's shaders needs the Mesa driver it compiles with (AGCSC_ICD)")
-	}
 	editor, err := custom.editor()
 	if err != nil {
 		return err
@@ -137,8 +129,14 @@ func ps5Export(custom engine, pack string) error {
 	}
 	defer restoreFilter()
 	// The preset is one for a desktop: the feature tells the export that
-	// its shaders are the console's.
-	restoreFeature, err := presetSet(ps5Preset, false, "custom_features", strconv.Quote("ps5"))
+	// its shaders are the console's. An engine for an emulator of the console
+	// (ps5_emulator=yes in the project's engine options) has them compiled
+	// without what the emulator has not of the GPU.
+	features := "ps5"
+	if slices.Contains(custom.Options, "ps5_emulator=yes") {
+		features += ",ps5_emulator"
+	}
+	restoreFeature, err := presetSet(ps5Preset, false, "custom_features", strconv.Quote(features))
 	if err != nil {
 		return xray.New(err)
 	}
@@ -159,12 +157,6 @@ func ps5Export(custom engine, pack string) error {
 	os.Remove(pack)
 	cmd := exec.Command(editor, "--headless", "--rendering-driver", "vulkan", "--rendering-method", method, "--export-pack", ps5Preset, pack)
 	cmd.Stdout, cmd.Stderr = os.Stdout, os.Stderr
-	// An engine for an emulator of the console (ps5_emulator=yes in the
-	// project's engine options) has its shaders compiled without what the
-	// emulator has not of the GPU.
-	if slices.Contains(custom.Options, "ps5_emulator=yes") {
-		cmd.Env = append(os.Environ(), "RADV_EMULATED_GPU=1")
-	}
 	if err := cmd.Run(); err != nil {
 		return xray.New(err)
 	}
