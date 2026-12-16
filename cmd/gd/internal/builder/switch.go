@@ -29,10 +29,6 @@ type Switch struct{}
 // with.
 var switchArch = []string{"-march=armv8-a+crc+crypto", "-mtune=cortex-a57", "-mtp=soft", "-fPIE"}
 
-// switchPreset is the export preset that the program's pack is made with:
-// there is no preset for the console, and this one is for its processor.
-const switchPreset = "Linux arm64"
-
 // devkitPro returns where devkitPro is installed.
 func devkitPro() (string, error) {
 	root := os.Getenv("DEVKITPRO")
@@ -145,7 +141,7 @@ func (Switch) BuildMain(args ...string) error {
 		"-lEGL", "-lGLESv2", "-lglapi", "-ldrm_nouveau", "-lnx", "-lm")...); err != nil {
 		return xray.New(err)
 	}
-	if err := consolePack(switchPreset, filepath.Join(dir, "romfs", switchPack)); err != nil {
+	if err := consoleExport(custom, "Nintendo Switch", filepath.Join(dir, "romfs", switchPack), nil); err != nil {
 		return err
 	}
 	nacp := filepath.Join(dir, "program.nacp")

@@ -25,10 +25,6 @@ import (
 // project names it (engine/repository in project.godot's [gd]).
 type PS5 struct{}
 
-// ps5Preset is the export preset that the program's pack is made with:
-// there is no preset for the console, and this one is for its processor.
-const ps5Preset = "Linux x86_64"
-
 // ps5Pack is the name of the project's pack, beside the program.
 const ps5Pack = "main.pck"
 

@@ -70,9 +70,10 @@ func consoleEntry(dir string) (string, error) {
 	return source, os.WriteFile(source, godotMain, 0o644)
 }
 
-// consolePack exports the project's pack, with the given preset (there is
-// none for a console: one for its processor is used). It goes without the
-// extension's libraries, as the program is in the executable.
+// consolePack exports the project's pack with the given preset of a desktop,
+// for a console whose engine is that desktop's (the others have a platform of
+// their own, see [consoleExport]). It goes without the extension's libraries,
+// as the program is in the executable.
 func consolePack(preset, pack string) error {
 	if err := os.Chdir(project.GraphicsDirectory); err != nil {
 		return xray.New(err)
