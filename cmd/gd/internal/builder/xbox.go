@@ -23,13 +23,10 @@ import (
 //
 // A title's program is one for Windows, with the console's own libraries
 // in the place of some of Windows': nothing of those (the GDK) is used
-// here, so the engine is the one for Windows and runs headless, as it has
-// no window to draw to on the console.
+// here, so the engine is the one for Windows (told that it is on the
+// console, whose features it then has: xbox and console) and runs headless,
+// as it has no window to draw to there.
 type Xbox struct{}
-
-// xboxPreset is the export preset that the title's pack is made with:
-// there is no preset for the console, and this one is for its processor.
-const xboxPreset = "Windows x86_64"
 
 const xboxTarget = "x86_64-windows-gnu"
 
@@ -56,7 +53,11 @@ func (Xbox) BuildMain(args ...string) error {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return xray.New(err)
 	}
-	library, err := custom.windows("amd64")
+	// (the console's engine is its own build: the editor's is the same for
+	// every console.)
+	console := custom
+	console.Options = append([]string{"xbox=yes"}, custom.Options...)
+	library, err := console.windows("amd64")
 	if err != nil {
 		return xray.New(err)
 	}
@@ -101,7 +102,7 @@ func (Xbox) BuildMain(args ...string) error {
 	// (what the linker leaves beside a program for others to link with it.)
 	os.Remove(filepath.Join(out, project.Name+".pdb"))
 	os.Remove(filepath.Join(out, "godot_res.lib"))
-	if err := consolePack(xboxPreset, filepath.Join(out, project.Name+".pck")); err != nil {
+	if err := consoleExport(custom, "Xbox Series X", filepath.Join(out, project.Name+".pck"), nil); err != nil {
 		return err
 	}
 	if err := os.WriteFile(filepath.Join(out, "MicrosoftGame.Config"), []byte(xboxConfig(project.Name, executable)), 0o644); err != nil {

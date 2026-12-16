@@ -7,7 +7,6 @@ import (
 	"slices"
 	"strings"
 
-	"graphics.gd/cmd/gd/internal/project"
 	"graphics.gd/cmd/gd/internal/tooling"
 
 	"runtime.link/api/xray"
@@ -68,32 +67,4 @@ func consoleProgram(GOOS, GOARCH, dir string, args []string) (object, host, modu
 func consoleEntry(dir string) (string, error) {
 	source := filepath.Join(dir, "godot_main.c")
 	return source, os.WriteFile(source, godotMain, 0o644)
-}
-
-// consolePack exports the project's pack with the given preset of a desktop,
-// for a console whose engine is that desktop's (the others have a platform of
-// their own, see [consoleExport]). It goes without the extension's libraries,
-// as the program is in the executable.
-func consolePack(preset, pack string) error {
-	if err := os.Chdir(project.GraphicsDirectory); err != nil {
-		return xray.New(err)
-	}
-	restoreExtensions, err := ignoreEnabledExtensions(true)
-	if err != nil {
-		return xray.New(err)
-	}
-	defer restoreExtensions()
-	restorePreset, err := excludeFromExport(preset, project.ExtensionFile(project.GraphicsDirectory))
-	if err != nil {
-		return xray.New(err)
-	}
-	defer restorePreset()
-	os.Remove(pack)
-	if err := tooling.Godot.Exec("--headless", "--export-pack", preset, pack); err != nil {
-		return xray.New(err)
-	}
-	if _, err := os.Stat(pack); err != nil {
-		return fmt.Errorf("gd: the export of preset %q did not produce %s", preset, pack)
-	}
-	return nil
 }
