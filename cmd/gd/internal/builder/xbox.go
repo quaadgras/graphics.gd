@@ -22,10 +22,11 @@ import (
 // hosts.
 //
 // A title's program is one for Windows, with the console's own libraries
-// in the place of some of Windows': nothing of those (the GDK) is used
-// here, so the engine is the one for Windows (told that it is on the
-// console, whose features it then has: xbox and console) and runs headless,
-// as it has no window to draw to there.
+// in the place of some of Windows'. Nothing of the kit for those (the GDK) is
+// used here: the engine is the one for Windows, told that it is on the
+// console, whose features it then has (xbox and console), and it draws with
+// the console's Direct3D 12 by what its driver knows of that itself. The
+// shaders are compiled as the pack is exported.
 type Xbox struct{}
 
 const xboxTarget = "x86_64-windows-gnu"
@@ -56,7 +57,7 @@ func (Xbox) BuildMain(args ...string) error {
 	// (the console's engine is its own build: the editor's is the same for
 	// every console.)
 	console := custom
-	console.Options = append([]string{"xbox=yes"}, custom.Options...)
+	console.Options = append([]string{"xbox=yes", "d3d12=yes"}, custom.Options...)
 	library, err := console.windows("amd64")
 	if err != nil {
 		return xray.New(err)
@@ -74,7 +75,6 @@ func (Xbox) BuildMain(args ...string) error {
 	entry := filepath.Join(dir, "godot_main.o")
 	if err := tooling.Zig.Exec("cc", "-target", xboxTarget, "-O2", "-w", "-c", "-I", host, "-I", module,
 		"-DGD_MAIN_EXTENSION=\"res://"+project.ExtensionFile(project.GraphicsDirectory)+"\"",
-		"-DGD_MAIN_HEADLESS",
 		"-o", entry, source); err != nil {
 		return xray.New(err)
 	}
@@ -102,7 +102,9 @@ func (Xbox) BuildMain(args ...string) error {
 	// (what the linker leaves beside a program for others to link with it.)
 	os.Remove(filepath.Join(out, project.Name+".pdb"))
 	os.Remove(filepath.Join(out, "godot_res.lib"))
-	if err := consoleExport(custom, "Xbox Series X", filepath.Join(out, project.Name+".pck"), nil); err != nil {
+	// (the editor compiles the shaders with no GPU, as for the PlayStation 5.)
+	if err := consoleExport(custom, "Xbox Series X", filepath.Join(out, project.Name+".pck"), nil,
+		"--rendering-driver", "d3d12", "--rendering-method", renderingMethod("xbox")); err != nil {
 		return err
 	}
 	if err := os.WriteFile(filepath.Join(out, "MicrosoftGame.Config"), []byte(xboxConfig(project.Name, executable)), 0o644); err != nil {
