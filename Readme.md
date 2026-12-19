@@ -194,6 +194,10 @@ creative capabilities of popular RTS, Tycoon and Simulation Games.
 
 <img width="512" height="256" alt="image" src="https://github.com/user-attachments/assets/336e56f6-445b-42c9-bc9a-808f1931700c" />
 
+#### [Fable & Fang](https://www.youtube.com/watch?v=dvDpCRPgQOY&t=29s)
+A cozy fantasy MMORPG. Watch the official gameplay trailer.
+
+<img width="480" height="360" alt="Fable & Fang gameplay trailer thumbnail" src="https://i.ytimg.com/vi/dvDpCRPgQOY/hqdefault.jpg" />
 
 ## See Also
 
