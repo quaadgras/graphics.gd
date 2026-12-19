@@ -149,6 +149,28 @@ func (android Android) build(testing, bake bool, args ...string) error {
 	return tooling.Go.Action("build", args, append(fastcbFlags("android", ""), "-buildmode=c-shared", "-o", out)...)
 }
 
+// androidBuildToolsVersion is the build-tools directory the faux SDK
+// provides apksigner under. It must match Godot's
+// ANDROID_SDK_PACKAGES entry ("build-tools/36.1.0", from
+// platform/android/java/app/config.gradle#buildTools):
+// AndroidSDKManager::_is_android_sdk_setup rejects an SDK without it, and
+// get_apksigner_path splits on "." so it still matches target SDK 36.
+const androidBuildToolsVersion = "36.1.0"
+
+// androidSDKRequiredPackages are the directories Godot's
+// AndroidSDKManager::_is_android_sdk_setup requires to exist for an
+// export to validate (ANDROID_SDK_PACKAGES with required=true).
+var androidSDKRequiredPackages = []string{
+	"platform-tools",
+	"build-tools/" + androidBuildToolsVersion,
+	"platforms/android-36",
+	"cmdline-tools/latest",
+}
+
+// fauxSDKMarker is written into a faux SDK at creation, so later runs can
+// tell it apart from a real SDK at the same path and upgrade it in place.
+const fauxSDKMarker = ".gd-faux-sdk"
+
 // setupHostExportTools prepares everything godot's android export needs on a
 // desktop host: a debug signing keystore, a java stub, and a fake Android SDK
 // layout pointing at gd-managed tools.
@@ -271,55 +293,58 @@ func setupHostExportTools(debug_keystore string) error {
 			}
 			return os.WriteFile(dest, []byte(name+" stub"), 0755)
 		}
-		if _, err := os.Stat(default_sdk_path); os.IsNotExist(err) {
-			if err := os.MkdirAll(filepath.Join(default_sdk_path, "platform-tools"), 0755); err != nil {
-				return xray.New(err)
-			}
-			if err := os.MkdirAll(filepath.Join(default_sdk_path, "build-tools", "35"), 0755); err != nil {
-				return xray.New(err)
-			}
-			if runtime.GOOS == "windows" {
-				if err := project.CopyFile(filepath.Join(GDPATH, "bin", "AdbWinApi.dll"), filepath.Join(default_sdk_path, "platform-tools", "AdbWinApi.dll")); err != nil {
-					return xray.New(err)
-				}
-				if err := project.CopyFile(filepath.Join(GDPATH, "bin", "AdbWinUsbApi.dll"), filepath.Join(default_sdk_path, "platform-tools", "AdbWinUsbApi.dll")); err != nil {
-					return xray.New(err)
-				}
-				if err := project.CopyFile(filepath.Join(GDPATH, "bin", "adb.exe"), filepath.Join(default_sdk_path, "platform-tools", "adb.exe")); err != nil {
-					return xray.New(err)
-				}
-			} else {
-				if err := fauxTool("adb", filepath.Join(default_sdk_path, "platform-tools", "adb")); err != nil {
-					return xray.New(err)
-				}
-			}
-			if runtime.GOOS == "windows" {
-				if err := project.CopyFile(filepath.Join(GDPATH, "bin", "apksigner.exe"), filepath.Join(default_sdk_path, "build-tools", "35", "apksigner.bat")); err != nil {
-					return xray.New(err)
-				}
-			} else {
-				if err := fauxTool("apksigner", filepath.Join(default_sdk_path, "build-tools", "35", "apksigner")); err != nil {
-					return xray.New(err)
-				}
+		_, statErr := os.Stat(default_sdk_path)
+		isNew := os.IsNotExist(statErr)
+		// Only ever create or upgrade a faux SDK: a real SDK at the
+		// default path must be left alone, so Godot's own "install this
+		// package" prompt stays visible. Faux SDKs made before the
+		// marker existed are recognised by their adb entry: a symlink
+		// (desktop, or Termux with the package installed) or a stub file.
+		isFaux := isNew
+		if !isNew {
+			if _, err := os.Stat(filepath.Join(default_sdk_path, fauxSDKMarker)); err == nil {
+				isFaux = true
+			} else if info, err := os.Lstat(filepath.Join(default_sdk_path, "platform-tools", "adb")); err == nil && info.Mode()&os.ModeSymlink != 0 {
+				isFaux = true
+			} else if data, err := os.ReadFile(filepath.Join(default_sdk_path, "platform-tools", "adb")); err == nil && bytes.HasSuffix(data, []byte(" stub")) {
+				isFaux = true
 			}
 		}
-		// On-device the faux SDK entries point at Termux packages, which
-		// come and go with pkg install/uninstall — refresh them every run so
-		// a tool installed after the SDK was first created replaces its
-		// stub, and a removed one does not linger as a dangling symlink for
-		// godot's export to trip over.
-		if runtime.GOOS == "android" {
-			for name, dest := range map[string]string{
-				"adb":       filepath.Join(default_sdk_path, "platform-tools", "adb"),
-				"apksigner": filepath.Join(default_sdk_path, "build-tools", "35", "apksigner"),
-			} {
-				if err := os.MkdirAll(filepath.Dir(dest), 0755); err != nil {
+		if isFaux {
+			for _, pkg := range androidSDKRequiredPackages {
+				if err := os.MkdirAll(filepath.Join(default_sdk_path, pkg), 0755); err != nil {
 					return xray.New(err)
 				}
-				os.Remove(dest)
-				if err := fauxTool(name, dest); err != nil {
+			}
+			if isNew && runtime.GOOS == "windows" {
+				for _, dll := range []string{"AdbWinApi.dll", "AdbWinUsbApi.dll", "adb.exe"} {
+					if err := project.CopyFile(filepath.Join(GDPATH, "bin", dll), filepath.Join(default_sdk_path, "platform-tools", dll)); err != nil {
+						return xray.New(err)
+					}
+				}
+				if err := project.CopyFile(filepath.Join(GDPATH, "bin", "apksigner.exe"), filepath.Join(default_sdk_path, "build-tools", androidBuildToolsVersion, "apksigner.bat")); err != nil {
 					return xray.New(err)
 				}
+			} else if runtime.GOOS != "windows" {
+				// Refresh adb/apksigner every run: on-device they point
+				// at Termux packages, which come and go with
+				// pkg install/uninstall, so a tool installed after the
+				// SDK was first created replaces its stub, and a removed
+				// one does not linger as a dangling symlink for godot's
+				// export to trip over. On desktop this re-points the
+				// symlinks at GDPATH/bin, which is harmless.
+				for name, dest := range map[string]string{
+					"adb":       filepath.Join(default_sdk_path, "platform-tools", "adb"),
+					"apksigner": filepath.Join(default_sdk_path, "build-tools", androidBuildToolsVersion, "apksigner"),
+				} {
+					os.Remove(dest)
+					if err := fauxTool(name, dest); err != nil {
+						return xray.New(err)
+					}
+				}
+			}
+			if err := os.WriteFile(filepath.Join(default_sdk_path, fauxSDKMarker), []byte(""), 0644); err != nil {
+				return xray.New(err)
 			}
 		}
 	}
