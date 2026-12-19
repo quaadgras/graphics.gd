@@ -188,16 +188,10 @@ your experience with `graphics.gd`!
 
 ## Known Projects
 
-#### [Aviary](https://the.quetzal.community/aviary) 
-A cooperative space and scene editor (using creative commons assets) inspired by the 
-creative capabilities of popular RTS, Tycoon and Simulation Games.  
-
-<img width="512" height="256" alt="image" src="https://github.com/user-attachments/assets/336e56f6-445b-42c9-bc9a-808f1931700c" />
-
-#### [Fable & Fang](https://www.youtube.com/watch?v=dvDpCRPgQOY&t=29s)
-A cozy fantasy MMORPG. Watch the official gameplay trailer.
-
-<img width="480" height="360" alt="Fable & Fang gameplay trailer thumbnail" src="https://i.ytimg.com/vi/dvDpCRPgQOY/hqdefault.jpg" />
+| Project | Description | Screenshot |
+| --- | --- | --- |
+| [Aviary](https://the.quetzal.community/aviary) | A cooperative space and scene editor (using creative commons assets) inspired by the creative capabilities of popular RTS, Tycoon and Simulation Games. | <img width="256" height="128" alt="Aviary screenshot" src="https://github.com/user-attachments/assets/336e56f6-445b-42c9-bc9a-808f1931700c" /> |
+| [Fable & Fang](https://www.youtube.com/watch?v=dvDpCRPgQOY&t=29s) | A cozy fantasy MMORPG. Watch the official gameplay trailer. | <a href="https://www.youtube.com/watch?v=dvDpCRPgQOY&t=29s"><img width="256" height="192" alt="Fable & Fang gameplay trailer thumbnail" src="https://i.ytimg.com/vi/dvDpCRPgQOY/hqdefault.jpg" /></a> |
 
 ## See Also
 
