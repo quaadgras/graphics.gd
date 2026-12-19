@@ -58,7 +58,7 @@ func (MacOS) Build(args ...string) error {
 	if err := os.Setenv("GOARCH", "arm64"); err != nil {
 		return xray.New(err)
 	}
-	if err := tooling.Go.Action("build", args, append(fastcbFlags("macos", ""), "-buildmode=c-shared", "-o", filepath.Join(project.GraphicsDirectory, library("darwin_arm64.dylib")))...); err != nil {
+	if err := tooling.Go.Action("build", packageLast(args, append(fastcbFlags("macos", ""), "-buildmode=c-shared", "-o", filepath.Join(project.GraphicsDirectory, library("darwin_arm64.dylib")))...)); err != nil {
 		return xray.New(err)
 	}
 	if runtime.GOOS != "darwin" {
@@ -77,7 +77,7 @@ func (MacOS) Build(args ...string) error {
 	if err := os.Setenv("GOARCH", "amd64"); err != nil {
 		return xray.New(err)
 	}
-	if err := tooling.Go.Action("build", args, append(fastcbFlags("macos", ""), "-buildmode=c-shared", "-o", filepath.Join(project.GraphicsDirectory, library("darwin_amd64.dylib")))...); err != nil {
+	if err := tooling.Go.Action("build", packageLast(args, append(fastcbFlags("macos", ""), "-buildmode=c-shared", "-o", filepath.Join(project.GraphicsDirectory, library("darwin_amd64.dylib")))...)); err != nil {
 		return xray.New(err)
 	}
 	err := lipo.Execute(os.Stdout, os.Stderr,
@@ -158,7 +158,12 @@ func buildLocalDylib(action string, args []string) error {
 		flags = append(flags, "-c")
 	}
 	thin := filepath.Join(project.GraphicsDirectory, library("darwin_"+runtime.GOARCH+".dylib"))
-	if err := tooling.Go.Action(action, args, append(flags, "-buildmode=c-shared", "-o", thin)...); err != nil {
+	buildArgs := append(flags, "-buildmode=c-shared", "-o", thin)
+	if action == "build" {
+		buildArgs = packageLast(args, buildArgs...)
+		args = nil
+	}
+	if err := tooling.Go.Action(action, args, buildArgs...); err != nil {
 		return xray.New(err)
 	}
 	// the library is replaced, and not written over: a project that is

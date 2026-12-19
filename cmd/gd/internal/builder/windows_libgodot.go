@@ -60,7 +60,7 @@ func (windows Windows) buildMainLibgodot(GOARCH string, args ...string) error {
 	if err != nil {
 		return xray.New(err)
 	}
-	if err := tooling.Go.Action("build", args, append(fastcbFlags("windows", ""), "-tags", tags, "-buildmode=c-archive", "-o", libgo)...); err != nil {
+	if err := tooling.Go.Action("build", packageLast(args, append(fastcbFlags("windows", ""), "-tags", tags, "-buildmode=c-archive", "-o", libgo)...)); err != nil {
 		return xray.New(err)
 	}
 	// The final link is zig's, so the #cgo LDFLAGS of every linked package

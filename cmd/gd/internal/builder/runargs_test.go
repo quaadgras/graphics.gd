@@ -1,6 +1,7 @@
 package builder
 
 import (
+	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
@@ -56,14 +57,108 @@ func TestSplitRunArgs(t *testing.T) {
 			args:  "-tags",
 			build: "-tags",
 		},
+		{
+			args:  "../project",
+			build: "../project",
+		},
+		{
+			args:  ".",
+			build: ".",
+		},
+		{
+			args:   "-tags debug ../project --quit-after 100",
+			build:  "-tags=debug ../project",
+			engine: "--quit-after 100",
+		},
+		{
+			// a path that does not exist yet is an engine flag's value,
+			// not a package.
+			args:   "./does-not-exist",
+			engine: "./does-not-exist",
+		},
+		{
+			args:   "--write-movie ./out.avi",
+			engine: "--write-movie ./out.avi",
+		},
+		{
+			args:   "--write-movie /tmp/x.avi",
+			engine: "--write-movie /tmp/x.avi",
+		},
+		{
+			args:   "./runargs.go",
+			engine: "./runargs.go",
+		},
+		{
+			args:   "../project -- ../x",
+			build:  "../project",
+			engine: "-- ../x",
+		},
 	} {
 		build, engine := SplitRunArgs(strings.Fields(test.args))
-		if !slices.Equal(build, strings.Fields(test.build)) {
+		wantBuild := strings.Fields(test.build)
+		for i, arg := range wantBuild {
+			if isPackagePath(arg) {
+				wantBuild[i] = mustAbs(t, arg)
+			}
+		}
+		if !slices.Equal(build, wantBuild) {
 			t.Errorf("SplitRunArgs(%q) build = %q, want %q", test.args, build, test.build)
 		}
 		if !slices.Equal(engine, strings.Fields(test.engine)) {
 			t.Errorf("SplitRunArgs(%q) engine = %q, want %q", test.args, engine, test.engine)
 		}
+	}
+}
+
+func TestMainPackage(t *testing.T) {
+	if got, want := MainPackage([]string{"-tags", "x", "../project"}), mustAbs(t, "../project"); got != want {
+		t.Errorf("MainPackage(-tags x ../project) = %q, want %q", got, want)
+	}
+	if got := MainPackage(nil); got != "" {
+		t.Errorf("MainPackage(nil) = %q, want \"\"", got)
+	}
+	if got := MainPackage([]string{"--quit-after", "1"}); got != "" {
+		t.Errorf("MainPackage(--quit-after 1) = %q, want \"\"", got)
+	}
+}
+
+func mustAbs(t *testing.T, path string) string {
+	t.Helper()
+	abs, err := filepath.Abs(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return abs
+}
+
+func TestPackageLast(t *testing.T) {
+	got := packageLast([]string{"-tags", "debug", "/tmp/scratch/cmd/app"}, "-buildmode=c-archive", "-o", "/tmp/x.a")
+	want := []string{"-tags", "debug", "-buildmode=c-archive", "-o", "/tmp/x.a", "/tmp/scratch/cmd/app"}
+	if !slices.Equal(got, want) {
+		t.Errorf("packageLast = %q, want %q", got, want)
+	}
+	if got := packageLast([]string{"-v"}, "-o", "/tmp/x.a"); !slices.Equal(got, []string{"-v", "-o", "/tmp/x.a"}) {
+		t.Errorf("packageLast without package = %q", got)
+	}
+}
+
+func TestAbsolutizePackage(t *testing.T) {
+	got := AbsolutizePackage([]string{"-tags", "debug", "../project", "--quit-after", "5"})
+	want := []string{"-tags", "debug", mustAbs(t, "../project"), "--quit-after", "5"}
+	if !slices.Equal(got, want) {
+		t.Errorf("AbsolutizePackage = %q, want %q", got, want)
+	}
+	// a flag value that looks like a path is not a package.
+	if got := AbsolutizePackage([]string{"-ldflags", "../project"}); !slices.Equal(got, []string{"-ldflags", "../project"}) {
+		t.Errorf("AbsolutizePackage flag value = %q", got)
+	}
+}
+
+func TestPackageLastTagsExtra(t *testing.T) {
+	got := packageLast([]string{"/tmp/scratch/cmd/app"}, "-tags", "musl", "-buildmode=c-archive", "-o", "/tmp/x.a")
+	want := []string{"-tags", "musl", "-buildmode=c-archive", "-o", "/tmp/x.a", "/tmp/scratch/cmd/app"}
+	if !slices.Equal(got, want) {
+		t.Errorf("packageLast with two-element -tags extra = %q, want %q", got, want)
 	}
 }
 

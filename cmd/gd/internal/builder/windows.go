@@ -28,7 +28,7 @@ func (Windows) Build(args ...string) error {
 			return err
 		}
 	}
-	return tooling.Go.Action("build", args, append(fastcbFlags("windows", ""), "-ldflags=-w -s", "-buildmode=c-shared", "-o", filepath.Join(project.GraphicsDirectory, library("windows_"+GOARCH+".dll")))...)
+	return tooling.Go.Action("build", packageLast(args, append(fastcbFlags("windows", ""), "-ldflags=-w -s", "-buildmode=c-shared", "-o", filepath.Join(project.GraphicsDirectory, library("windows_"+GOARCH+".dll")))...))
 }
 
 func (windows Windows) BuildMain(args ...string) error {

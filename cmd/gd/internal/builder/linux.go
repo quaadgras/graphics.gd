@@ -87,7 +87,7 @@ func (Linux) Build(args ...string) error {
 		}
 	}
 	output := filepath.Join(project.GraphicsDirectory, library("linux_"+GOARCH+".so"))
-	if err := tooling.Go.Action("build", args, append(fastcbFlags("linux", ""), "-buildmode=c-shared", "-o", output)...); err != nil {
+	if err := tooling.Go.Action("build", packageLast(args, append(fastcbFlags("linux", ""), "-buildmode=c-shared", "-o", output)...)); err != nil {
 		return err
 	}
 	if fix32 {

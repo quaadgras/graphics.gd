@@ -56,7 +56,7 @@ func consoleProgram(GOOS, GOARCH, dir string, args []string) (object, host, modu
 		args = append(args, "-tags", tags)
 	}
 	object = filepath.Join(dir, "program.o")
-	if err := tooling.Compiler.Action("build", args, "-o", object); err != nil {
+	if err := tooling.Compiler.Action("build", packageLast(args, "-o", object)); err != nil {
 		return "", "", "", xray.New(err)
 	}
 	return object, host, module, nil

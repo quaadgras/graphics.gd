@@ -136,7 +136,7 @@ func (godot Godot) Build(args ...string) error {
 	if tags != "" {
 		args = append(args, "-tags", tags)
 	}
-	if err := tooling.Go.Action("build", args, "-o", built); err != nil {
+	if err := tooling.Go.Action("build", packageLast(args, "-o", built)); err != nil {
 		return xray.New(err)
 	}
 	// The host, with the engine's entry for it.
@@ -317,7 +317,7 @@ func (godot Godot) translate(args ...string) error {
 	if _, err := tooling.Compiler.Lookup(); err != nil {
 		return xray.New(err)
 	}
-	if err := tooling.Compiler.Action("build", args, "-o", program); err != nil {
+	if err := tooling.Compiler.Action("build", packageLast(args, "-o", program)); err != nil {
 		return xray.New(err)
 	}
 	// compiler.gd's translator, with the set of gadgets that an engine of

@@ -157,7 +157,7 @@ func (musl Musl) Build(args ...string) (err error) {
 	built := filepath.Join(work, fmt.Sprintf("musl_%v.%d.a", GOARCH, os.Getpid()))
 	defer os.Remove(built)
 	defer os.Remove(strings.TrimSuffix(built, ".a") + ".h")
-	if err := tooling.Go.Action("build", args, "-tags", tags, "-buildmode=c-archive", "-overlay="+overlay, "-o", built); err != nil {
+	if err := tooling.Go.Action("build", packageLast(args, "-tags", tags, "-buildmode=c-archive", "-overlay="+overlay, "-o", built)); err != nil {
 		return xray.New(err)
 	}
 	// Forward each linked package's linker flags to the final link (see

@@ -191,7 +191,7 @@ func (macos MacOS) linkLibgodot(custom engine, slice macosSlice, args []string) 
 	if err != nil {
 		return "", xray.New(err)
 	}
-	if err := tooling.Go.Action("build", args, append(fastcbFlags("macos", ""), "-tags", tags, "-buildmode=c-archive", "-o", libgo)...); err != nil {
+	if err := tooling.Go.Action("build", packageLast(args, append(fastcbFlags("macos", ""), "-tags", tags, "-buildmode=c-archive", "-o", libgo)...)); err != nil {
 		return "", xray.New(err)
 	}
 	// @available checks compile to __isPlatformVersionAtLeast from the

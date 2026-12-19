@@ -50,7 +50,7 @@ func (browser Browser) Build(args ...string) error {
 	if browser.testing {
 		return tooling.Go.Action("test", args, append(flags, "-c", "-o", filepath.Join(project.ReleasesDirectory, "js", "wasm", "library.wasm"))...)
 	}
-	return tooling.Go.Action("build", args, append(flags, "-o", filepath.Join(project.ReleasesDirectory, "js", "wasm", "library.wasm"))...)
+	return tooling.Go.Action("build", packageLast(args, append(flags, "-o", filepath.Join(project.ReleasesDirectory, "js", "wasm", "library.wasm"))...))
 }
 
 func (browser Browser) Run(args ...string) error {

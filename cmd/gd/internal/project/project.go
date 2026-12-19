@@ -56,6 +56,11 @@ var (
 
 	IncludesGo bool
 	Shared     bool // the Go module and the Godot project are the one directory.
+
+	// MainDirectory is the directory of the main package that gd build or gd
+	// run was given (gd run ./cmd/app), or "" for the module's own. Its Godot
+	// project and releases are kept under it.
+	MainDirectory string
 )
 
 // sharedLayout reports whether dir is a Godot project itself, instead of
@@ -151,6 +156,7 @@ func Setup(build_godot func() error) error {
 	// project.godot: the one directory is the Go module and the Godot
 	// project, with the Go files among its scenes and assets.
 	Shared = sharedLayout(wd)
+	applyMainDirectory(wd)
 	if Shared {
 		GraphicsDirectory = wd
 		// the releases are not resources of the project they are in.
@@ -197,7 +203,7 @@ func Setup(build_godot func() error) error {
 		if err := SetupFile(false, filepath.Join(GraphicsDirectory, "main.tscn"), main_tscn); err != nil {
 			return xray.New(err)
 		}
-		if err := SetupFile(false, filepath.Join(GraphicsDirectory, "project.godot"), project_godot, filepath.Base(wd)); err != nil {
+		if err := SetupFile(false, filepath.Join(GraphicsDirectory, "project.godot"), project_godot, Name); err != nil {
 			return xray.New(err)
 		}
 	}
@@ -206,7 +212,7 @@ func Setup(build_godot func() error) error {
 		// the releases directory is in the project, not beside it.
 		presets = strings.ReplaceAll(presets, `export_path="../releases/`, `export_path="./releases/`)
 	}
-	if err := SetupPresets(filepath.Join(GraphicsDirectory, "export_presets.cfg"), presets, filepath.Base(wd), AndroidSafePackageName(filepath.Base(wd)), AppleSafePackageName(filepath.Base(wd))); err != nil {
+	if err := SetupPresets(filepath.Join(GraphicsDirectory, "export_presets.cfg"), presets, Name, AndroidSafePackageName(Name), AppleSafePackageName(Name)); err != nil {
 		return xray.New(err)
 	}
 	if err := SetupFile(false, filepath.Join(GraphicsDirectory, ".gitignore"), gitignore); err != nil {
@@ -263,6 +269,19 @@ func Setup(build_godot func() error) error {
 		}
 	}
 	return nil
+}
+
+// applyMainDirectory moves the project's name, graphics and releases under
+// the main package that gd build or gd run was given, when it is inside the
+// module. Without one, or with one outside it, they stay at the module root.
+func applyMainDirectory(wd string) {
+	if MainDirectory == "" || MainDirectory == wd || !within(MainDirectory, wd) {
+		return
+	}
+	Name = filepath.Base(MainDirectory)
+	GraphicsDirectory = filepath.Join(MainDirectory, "graphics")
+	ReleasesDirectory = filepath.Join(MainDirectory, "releases")
+	Shared = false
 }
 
 // versionNumbers returns the leading numbers of a Godot version, ie. "4.7.2"

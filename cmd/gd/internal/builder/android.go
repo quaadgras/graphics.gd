@@ -146,7 +146,7 @@ func (android Android) build(testing, bake bool, args ...string) error {
 	if testing {
 		return tooling.Go.Action("test", args, append(fastcbFlags("android", ""), "-c", "-buildmode=c-shared", "-o", out)...)
 	}
-	return tooling.Go.Action("build", args, append(fastcbFlags("android", ""), "-buildmode=c-shared", "-o", out)...)
+	return tooling.Go.Action("build", packageLast(args, append(fastcbFlags("android", ""), "-buildmode=c-shared", "-o", out)...))
 }
 
 // androidBuildToolsVersion is the build-tools directory the faux SDK

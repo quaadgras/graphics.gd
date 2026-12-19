@@ -402,9 +402,17 @@ func gd(args ...string) error {
 			// here, so this is the build its go flags are for (by the time
 			// Musl.Run gets them there is nothing left to build). A run that
 			// targets something else only uses the editor as tooling.
-			if target := os.Getenv("GOOS"); len(args) > 0 && args[0] == "run" && runtime.GOOS == "linux" && (target == "" || target == "musl") {
-				build, _ := builder.SplitRunArgs(args[1:])
-				hostBuildArgs = append(hostBuildArgs, build...)
+			if target := os.Getenv("GOOS"); len(args) > 0 && runtime.GOOS == "linux" && (target == "" || target == "musl") {
+				if args[0] == "run" {
+					build, _ := builder.SplitRunArgs(args[1:])
+					hostBuildArgs = append(hostBuildArgs, build...)
+				} else if args[0] == "build" {
+					// The editor built here is a c-archive, which needs a
+					// main package: the one named, not the module root's.
+					if pkg := builder.MainPackage(args[1:]); pkg != "" {
+						hostBuildArgs = append(hostBuildArgs, pkg)
+					}
+				}
 			}
 			build_godot = func() error {
 				GOARCH := os.Getenv("GOARCH")
@@ -468,6 +476,12 @@ func gd(args ...string) error {
 				}
 			}
 		}
+	}
+	if len(args) > 0 && (args[0] == "build" || args[0] == "run") {
+		// Absolute, so the package still names itself after the chdir to
+		// the project root that the build and the run both make.
+		args = append([]string{args[0]}, builder.AbsolutizePackage(args[1:])...)
+		project.MainDirectory = builder.MainPackage(args[1:])
 	}
 	if err := project.Setup(build_godot); err != nil {
 		// In reload mode a compile error must not stop the session: fall

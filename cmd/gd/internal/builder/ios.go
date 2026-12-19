@@ -143,7 +143,7 @@ func (IOS) Build(args ...string) error {
 	if err != nil {
 		return xray.New(err)
 	}
-	if err := tooling.Go.Action("build", args, append(fastcbFlags("ios", tags), "-buildmode=c-archive", "-o", filepath.Join(project.GraphicsDirectory, fmt.Sprintf("darwin_%v.a", GOARCH)))...); err != nil {
+	if err := tooling.Go.Action("build", packageLast(args, append(fastcbFlags("ios", tags), "-buildmode=c-archive", "-o", filepath.Join(project.GraphicsDirectory, fmt.Sprintf("darwin_%v.a", GOARCH)))...)); err != nil {
 		return xray.New(err)
 	}
 	if err := os.MkdirAll(filepath.Join(project.GraphicsDirectory, "go.xcframework", "ios-arm64"), 0755); err != nil {

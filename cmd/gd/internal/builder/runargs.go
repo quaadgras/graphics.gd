@@ -3,6 +3,8 @@ package builder
 import (
 	"fmt"
 	"os"
+	"path/filepath"
+	"slices"
 	"strings"
 )
 
@@ -26,7 +28,8 @@ var goBuildFlags = map[string]bool{
 //
 //	gd run -tags debug --quit-after 100 --write-movie out.avi
 //
-// builds with the debug tag and hands the rest to godot. The set of go build
+// builds with the debug tag and hands the rest to godot. A package path
+// (gd run ./cmd/app) names the main package to build. The set of go build
 // flags is small and fixed, the engine's is neither (it grows with each
 // release, and a fork may add its own), so the go flags are the ones
 // recognised. The two commands share verbosity, which goes to both, and
@@ -43,7 +46,16 @@ func SplitRunArgs(args []string) (build, engine []string) {
 			return build, append(engine, args[i:]...)
 		}
 		if !strings.HasPrefix(arg, "-") {
-			engine = append(engine, arg)
+			if isPackagePath(arg) {
+				// Absolute, so it still names the same package after gd
+				// changes directory to the project root to build.
+				if abs, err := filepath.Abs(arg); err == nil {
+					arg = abs
+				}
+				build = append(build, arg)
+			} else {
+				engine = append(engine, arg)
+			}
 			continue
 		}
 		// go accepts its flags with either one dash or two.
@@ -66,6 +78,78 @@ func SplitRunArgs(args []string) (build, engine []string) {
 		build = append(build, arg)
 	}
 	return build, engine
+}
+
+// isPackagePath reports whether arg names a package directory for go build
+// (gd run ./cmd/app) rather than something for the engine: an existing
+// directory named by a relative or absolute path. A path that does not
+// exist yet (an engine flag's value, like --write-movie ./out.avi) is not
+// one, so it stays with the engine.
+func isPackagePath(arg string) bool {
+	if !(arg == "." || arg == ".." || strings.HasPrefix(arg, "./") || strings.HasPrefix(arg, "../") || filepath.IsAbs(arg)) {
+		return false
+	}
+	info, err := os.Stat(arg)
+	return err == nil && info.IsDir()
+}
+
+// MainPackage returns the absolute directory of the package that the
+// arguments of gd build or gd run name, or "" when they name none.
+func MainPackage(args []string) string {
+	build, _ := SplitRunArgs(args)
+	for _, arg := range build {
+		if !strings.HasPrefix(arg, "-") {
+			if dir, err := filepath.Abs(arg); err == nil {
+				return dir
+			}
+			return ""
+		}
+	}
+	return ""
+}
+
+// AbsolutizePackage rewrites each package-path argument to its absolute
+// form, so it still names the same package after gd changes directory to
+// the project root to build. Flag values are left alone.
+func AbsolutizePackage(args []string) []string {
+	out := slices.Clone(args)
+	for i := 0; i < len(out); i++ {
+		arg := out[i]
+		if !strings.HasPrefix(arg, "-") {
+			if isPackagePath(arg) {
+				if abs, err := filepath.Abs(arg); err == nil {
+					out[i] = abs
+				}
+			}
+			continue
+		}
+		name, _, inline := strings.Cut(strings.TrimPrefix(strings.TrimPrefix(arg, "-"), "-"), "=")
+		if value, ok := goBuildFlags[name]; ok && value && !inline && i+1 < len(out) {
+			i++
+		}
+	}
+	return out
+}
+
+// packageLast returns args with the builder's extra flags after the user's
+// flags and before any package argument: go build takes flags only before
+// the package, so a package named by gd run or gd build must come last.
+func packageLast(args []string, extra ...string) []string {
+	var flags, packages []string
+	for i := 0; i < len(args); i++ {
+		arg := args[i]
+		if !strings.HasPrefix(arg, "-") {
+			packages = append(packages, arg)
+			continue
+		}
+		name, _, inline := strings.Cut(strings.TrimPrefix(strings.TrimPrefix(arg, "-"), "-"), "=")
+		flags = append(flags, arg)
+		if value, ok := goBuildFlags[name]; ok && value && !inline && i+1 < len(args) {
+			i++
+			flags = append(flags, args[i])
+		}
+	}
+	return append(append(flags, extra...), packages...)
 }
 
 // userTags takes the -tags flag out of the arguments for go and returns the
