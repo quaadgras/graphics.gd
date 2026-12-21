@@ -6,6 +6,35 @@ targets:
 exports:
  - targets: [ arm64-ios ]
    symbols: # the required symbols to link MoltenVK
+    - _UIAccessibilityAnnouncementNotification
+    - _UIAccessibilityBoldTextStatusDidChangeNotification
+    - _UIAccessibilityConvertFrameToScreenCoordinates
+    - _UIAccessibilityDarkerSystemColorsStatusDidChangeNotification
+    - _UIAccessibilityInvertColorsStatusDidChangeNotification
+    - _UIAccessibilityIsSpeakScreenEnabled
+    - _UIAccessibilityIsSwitchControlRunning
+    - _UIAccessibilityLayoutChangedNotification
+    - _UIAccessibilityOnOffSwitchLabelsDidChangeNotification
+    - _UIAccessibilityPostNotification
+    - _UIAccessibilityReduceMotionStatusDidChangeNotification
+    - _UIAccessibilityScreenChangedNotification
+    - _UIAccessibilitySpeakScreenStatusDidChangeNotification
+    - _UIAccessibilitySpeechAttributeQueueAnnouncement
+    - _UIAccessibilitySwitchControlStatusDidChangeNotification
+    - _UIAccessibilityTraitAdjustable
+    - _UIAccessibilityTraitAllowsDirectInteraction
+    - _UIAccessibilityTraitButton
+    - _UIAccessibilityTraitHeader
+    - _UIAccessibilityTraitImage
+    - _UIAccessibilityTraitLink
+    - _UIAccessibilityTraitNone
+    - _UIAccessibilityTraitNotEnabled
+    - _UIAccessibilityTraitSearchField
+    - _UIAccessibilityTraitSelected
+    - _UIAccessibilityTraitStaticText
+    - _UIAccessibilityTraitUpdatesFrequently
+    - _UIAccessibilityVideoAutoplayStatusDidChangeNotification
+    - _UIAccessibilityVoiceOverStatusDidChangeNotification
     - _UITextViewTextDidChangeNotification
     - _UITextContentTypeURL
     - _UITextContentTypeTelephoneNumber

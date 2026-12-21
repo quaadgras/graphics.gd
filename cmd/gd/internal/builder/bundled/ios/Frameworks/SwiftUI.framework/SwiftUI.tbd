@@ -10,6 +10,7 @@ exports:
     - _$s20UIViewControllerType7SwiftUI0aB13RepresentablePTl
     - _$s4Body7SwiftUI3AppPTl
     - _$s4Body7SwiftUI4ViewPTl
+    - _$s4Body7SwiftUI5ScenePTl
     - _$s7SwiftUI10ScenePhaseO10backgroundyA2CmFWC
     - _$s7SwiftUI10ScenePhaseO6activeyA2CmFWC
     - _$s7SwiftUI10ScenePhaseO8inactiveyA2CmFWC
@@ -72,5 +73,9 @@ exports:
     - _$s7SwiftUI4ViewP4body4BodyQzvgTq
     - _$s7SwiftUI4ViewPAAE14_viewListCount6inputsSiSgAA01_ceF6InputsV_tFZ
     - _$s7SwiftUI5SceneMp
+    - _$s7SwiftUI5SceneP05_makeC05scene6inputsAA01_C7OutputsVAA11_GraphValueVyxG_AA01_C6InputsVtFZTq
+    - _$s7SwiftUI5SceneP4BodyAC_AaBTn
+    - _$s7SwiftUI5SceneP4body4BodyQzvgTq
+    - _$s7SwiftUI5ScenePAAE05_makeC05scene6inputsAA01_C7OutputsVAA11_GraphValueVyxG_AA01_C6InputsVtFZ
     - _$ss5NeverO7SwiftUI4ViewACWP
 ...

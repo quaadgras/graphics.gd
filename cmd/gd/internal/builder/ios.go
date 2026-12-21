@@ -303,6 +303,11 @@ func (ios IOS) BuildMain(args ...string) error {
 		dummyObj,
 		stubsObj,
 	}
+	// Godot 4.8's iOS templates come with AccessKit, which the engine's
+	// accessibility server calls.
+	if accesskit := filepath.Join(".", "AccessKit.xcframework", "ios-arm64", "libaccesskit.a"); exists(accesskit) {
+		lld_args = append(lld_args, accesskit)
+	}
 	if includesGo {
 		lld_args = append(lld_args, filepath.Join(".", project.Name, "dylibs", "go.xcframework", "ios-arm64", "libgo.a"))
 		lld_args = append(lld_args, cgoFlags...)
@@ -422,6 +427,12 @@ func (ios IOS) BuildMain(args ...string) error {
 	}
 
 	return nil
+}
+
+// exists reports whether there's a file at path.
+func exists(path string) bool {
+	_, err := os.Stat(path)
+	return err == nil
 }
 
 // ld64 runs LLD's Mach-O linker. Desktops use gd's bundled multi-tool llvm
