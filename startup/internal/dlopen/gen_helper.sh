@@ -52,7 +52,7 @@ emit() { # emit <arch-triple> <goarch> <out.c> <symbol> <libc description>
 		*-musl) libs="" ; link="-dynamic" ;;
 		*) libs="-ldl -lpthread" ; link="" ;;
 	esac
-	"$ZIG" cc -target "$triple" $link -pie -fPIE -O2 -s \
+	"$ZIG" cc -target "$triple" $link -pie -fPIE -O2 -s -rdynamic \
 		"$WORK/helper_main.c" -o "$WORK/helper.$goarch" $libs
 	sz=$(wc -c < "$WORK/helper.$goarch")
 	echo ">> $goarch helper is $sz bytes"

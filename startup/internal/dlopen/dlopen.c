@@ -128,7 +128,49 @@ struct {
   /* Factory (in the helper's glibc context) that spawns a parked glibc thread
    * and returns its TLS pointer, used to grow past the pre-spawned pool. */
   void *(*glibc_tcb_create)(void);
+  /* The helper's table of borrowing threads' real stacks (helper_src.h's
+   * __stack_table), read by its pthread_getattr_np. */
+  struct stack_ent *stacks;
 } __foreign;
+
+/* Must match helper_src.h's struct stack_ent and STACK_TABLE_SIZE. */
+#define STACK_TABLE_SIZE 1024
+struct stack_ent {
+  _Atomic(uintptr_t) key;   /* foreign TLS pointer (0 = empty) */
+  void *addr;
+  size_t size;
+};
+
+/* Tell the helper where the calling thread's stack really is, so that a foreign
+ * library asking pthread_getattr_np about the thread holding `ftls` (which
+ * describes a parked helper thread) gets this thread's stack instead. Runs on
+ * the thread's native TLS, the first time it makes a foreign call. */
+static void record_stack(void *ftls) {
+  if (!__foreign.stacks) return;
+  pthread_attr_t a;
+  void *addr;
+  size_t size;
+  if (pthread_getattr_np(pthread_self(), &a) != 0) return;
+  int rc = pthread_attr_getstack(&a, &addr, &size);
+  pthread_attr_destroy(&a);
+  if (rc != 0) return;
+  uintptr_t key = (uintptr_t)ftls;
+  unsigned start = (unsigned)((key >> 4) * 2654435761u) % STACK_TABLE_SIZE;
+  for (unsigned i = 0; i < STACK_TABLE_SIZE; i++) {
+    struct stack_ent *e = &__foreign.stacks[(start + i) % STACK_TABLE_SIZE];
+    uintptr_t k = atomic_load_explicit(&e->key, memory_order_acquire);
+    if (k == key) return;
+    if (k != 0) continue;
+    /* Only the thread that owns ftls looks it up, so the entry is filled before
+     * the key is published and a race between two claimers is just a retry. */
+    e->addr = addr;
+    e->size = size;
+    uintptr_t expected = 0;
+    if (atomic_compare_exchange_strong_explicit(
+            &e->key, &expected, key, memory_order_acq_rel, memory_order_acquire))
+      return;
+  }
+}
 
 /* --- async-signal blocking around the TLS-switched window --------------------
  *
@@ -253,6 +295,7 @@ void *get_thread_foreign_tls(void *entry_tls) {
    * (which enters on the foreign TLS) also hits the fast path above. */
   ftls_insert(key, ftls);
   ftls_insert((uintptr_t)ftls, ftls);
+  record_stack(ftls);
   return ftls;
 }
 
@@ -432,6 +475,7 @@ static void foreign_helper(void **p) {
   __foreign.dlerror_real = p[3];
   __foreign.pool = p[4];  /* TLS pool for multi-threaded support */
   __foreign.glibc_tcb_create = p[5];  /* on-demand glibc TCB factory */
+  __foreign.stacks = p[6];  /* borrowing threads' real stacks */
 
   /* Capture the foreign TLS - we're running in foreign context now */
   __foreign.foreign_tls = get_current_tls();
@@ -942,7 +986,7 @@ static bool run_compiler(const char *compiler, const char *src, const char *out,
   posix_spawn_file_actions_init(&fa);
   posix_spawn_file_actions_addopen(&fa, 2, errfile, O_WRONLY | O_CREAT | O_TRUNC, 0600);
 
-  char *args[] = {(char *)compiler, "-pie", "-fPIC", "-O2",
+  char *args[] = {(char *)compiler, "-pie", "-fPIC", "-O2", "-rdynamic",
                   (char *)src, "-o", (char *)out, "-ldl", "-lpthread", NULL};
   pid_t pid;
   int rc = posix_spawnp(&pid, compiler, &fa, NULL, args, environ);

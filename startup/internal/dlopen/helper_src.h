@@ -101,6 +101,35 @@
   "  return __tcb_captured;\n" \
   "}\n" \
   "\n" \
+  "/* Real stacks of the threads that borrow a TCB above, keyed by that TCB's\n" \
+  "   TLS pointer. The musl side fills it (callback slot 6) when it hands a TCB\n" \
+  "   to a thread, and pthread_getattr_np below reports these bounds: without\n" \
+  "   it a borrowing thread reads the parked thread's 16 KiB stack, and a\n" \
+  "   library that scans or clears its own stack (JavaScriptCore's garbage\n" \
+  "   collector) runs off the end of the real one. Entries are only added. */\n" \
+  "#define STACK_TABLE_SIZE 1024\n" \
+  "struct stack_ent { void *volatile key; void *addr; size_t size; };\n" \
+  "struct stack_ent __stack_table[STACK_TABLE_SIZE];\n" \
+  "\n" \
+  "/* Exported (the helper is linked with -rdynamic), so it interposes the C\n" \
+  "   library's definition for every library the helper's loader opens. */\n" \
+  "int pthread_getattr_np(pthread_t th, pthread_attr_t *attr) {\n" \
+  "  static int (*real)(pthread_t, pthread_attr_t *);\n" \
+  "  if (!real) real = (int (*)(pthread_t, pthread_attr_t *))dlsym(RTLD_NEXT, \"pthread_getattr_np\");\n" \
+  "  if (!real) return -1;\n" \
+  "  int rc = real(th, attr);\n" \
+  "  if (rc != 0 || !pthread_equal(th, pthread_self())) return rc;\n" \
+  "  void *key = get_tls();\n" \
+  "  unsigned start = (unsigned)(((uintptr_t)key >> 4) * 2654435761u) % STACK_TABLE_SIZE;\n" \
+  "  for (unsigned i = 0; i < STACK_TABLE_SIZE; i++) {\n" \
+  "    struct stack_ent *e = &__stack_table[(start + i) % STACK_TABLE_SIZE];\n" \
+  "    void *k = __atomic_load_n(&e->key, __ATOMIC_ACQUIRE);\n" \
+  "    if (!k) break;\n" \
+  "    if (k == key) { pthread_attr_setstack(attr, e->addr, e->size); break; }\n" \
+  "  }\n" \
+  "  return rc;\n" \
+  "}\n" \
+  "\n" \
   "int main(int argc, char **argv, char **envp) {\n" \
   "  (void)envp;\n" \
   "  char *ep;\n" \
@@ -151,6 +180,7 @@
   "      dlerror,\n" \
   "      &__tls_pool,\n" \
   "      glibc_tcb_create,\n" \
+  "      __stack_table,\n" \
   "  });\n" \
   "}\n"
 
