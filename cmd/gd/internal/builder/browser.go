@@ -164,6 +164,10 @@ func (Browser) AssertExportTemplate() error {
 	if _, err := io.Copy(out, wasm_exec); err != nil {
 		return xray.New(err)
 	}
+	worker := filepath.Join(project.ReleasesDirectory, "js", "wasm", "gd.serviceworker.js")
+	if err := os.WriteFile(worker, []byte(serviceWorker), 0o644); err != nil {
+		return xray.New(err)
+	}
 	template_path := filepath.Join(project.GraphicsDirectory, ".godot", "godot.web.template_release.wasm32.zip")
 	stat, statErr := os.Stat(template_path)
 	resp, err := http.Get("https://release.graphics.gd/godot.web.template_release.wasm32.zip")
@@ -190,3 +194,49 @@ func (Browser) AssertExportTemplate() error {
 	}
 	return nil
 }
+
+// serviceWorker is written beside the game's index.html, for
+// graphics.gd/nativeui/Browser.Serve: it answers the requests for the
+// pages under gd-app/ beside it with the Go program of a window of the
+// game, which registers it when Serve is used.
+const serviceWorker = `// graphics.gd's service worker (graphics.gd/nativeui/Browser.Serve): the
+// requests for pages under gd-app/ beside it are answered by the Go
+// program in a window of the game.
+const root = new URL("gd-app/", self.registration.scope).href;
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener("fetch", (e) => {
+	if (e.request.url.startsWith(root)) e.respondWith(answer(e.request));
+});
+// ask sends the request to a window, which answers if its program serves.
+function ask(w, request) {
+	return new Promise((resolve, reject) => {
+		const channel = new MessageChannel();
+		channel.port1.onmessage = (e) => (e.data ? resolve(e.data) : reject());
+		w.postMessage(request, [channel.port2]);
+	});
+}
+async function answer(request) {
+	const method = request.method;
+	const body = method === "GET" || method === "HEAD" ? null : await request.arrayBuffer();
+	const headers = [];
+	request.headers.forEach((value, name) => headers.push([name, value]));
+	const asked = { gdServe: true, method, url: request.url, headers, body };
+	const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+	let reply;
+	try {
+		reply = await Promise.any([
+			...windows.map((w) => ask(w, asked)),
+			new Promise((_, reject) => setTimeout(reject, 60000)),
+		]);
+	} catch (e) {
+		return new Response("no window of the game answered", { status: 504 });
+	}
+	const out = new Headers(reply.headers);
+	// For a game that is cross-origin isolated, as threads need.
+	out.set("Cross-Origin-Embedder-Policy", "require-corp");
+	out.set("Cross-Origin-Resource-Policy", "same-origin");
+	const empty = method === "HEAD" || [101, 204, 205, 304].includes(reply.status);
+	return new Response(empty ? null : reply.body, { status: reply.status, statusText: reply.statusText || "", headers: out });
+}
+`
