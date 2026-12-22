@@ -47,7 +47,7 @@ type androidView struct {
 	script  string // run in each page, before its own scripts where it can be
 }
 
-func open(report func(event), names []string) (view, error) {
+func open(report func(event), page pageSetup) (view, error) {
 	if !android.tried {
 		android.tried = true
 		android.err = startAndroid()
@@ -56,7 +56,8 @@ func open(report func(event), names []string) (view, error) {
 	if android.err != nil {
 		return nil, android.err
 	}
-	script := shim("function(s){window.gdbrowser.postMessage(s)}", true, names) + "\n" + fetchBodies
+	page.saves = true
+	script := shim("function(s){window.gdbrowser.postMessage(s)}", true, page) + "\n" + bodiesScript
 	reply, err := call("new", escape(script))
 	if err != nil {
 		return nil, err
@@ -203,6 +204,15 @@ func service() {
 			}
 		case f[0] == "M" && len(f) >= 3:
 			v.report(event{kind: eventMessage, text: unescape(f[2])})
+		case f[0] == "W" && len(f) >= 3:
+			v.report(event{kind: eventOpen, text: unescape(f[2])})
+		case (f[0] == "A" || f[0] == "F") && len(f) >= 4:
+			kind := eventAsk
+			if f[0] == "F" {
+				kind = eventFiles
+			}
+			id, _ := strconv.Atoi(f[2])
+			v.report(event{kind: kind, id: id, text: unescape(f[3])})
 		case f[0] == "Q":
 			v.requested(f)
 		case f[0] == "R" && len(f) >= 4:
@@ -287,3 +297,17 @@ func (v *androidView) close() {
 	v.send("close")
 	delete(android.views, v.id)
 }
+
+func (v *androidView) allow(id int, yes bool) {
+	on := "0"
+	if yes {
+		on = "1"
+	}
+	v.send("allow", strconv.Itoa(id), on)
+}
+
+func (v *androidView) files(id int, paths []string) {
+	v.send("files", strconv.Itoa(id), escape(strings.Join(paths, "\n")))
+}
+
+func (v *androidView) saves() {}

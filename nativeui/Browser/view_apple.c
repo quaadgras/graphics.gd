@@ -120,6 +120,17 @@ static void did_fail(id self, SEL cmd, id webview, id navigation, id error) {
 	objc_autoreleasePoolPop(pool);
 }
 
+// create_webview, the UI delegate's, is a page opening a new window: Go
+// opens it elsewhere.
+static id create_webview(id self, SEL cmd, id webview, id config, id action, id features) {
+	void *pool = objc_autoreleasePoolPush();
+	int v = slot_of(webview);
+	id url = MSG(id)(MSG(id)(action, sel("request")), sel("URL"));
+	if (v >= 0 && url) push(v, BV_OPEN, 0, utf8(MSG(id)(url, sel("absoluteString"))));
+	objc_autoreleasePoolPop(pool);
+	return NULL;
+}
+
 // The script message handler, for gd.postMessage.
 static void did_receive_message(id self, SEL cmd, id controller, id message) {
 	void *pool = objc_autoreleasePoolPush();
@@ -144,6 +155,8 @@ struct block {
 static struct block_descriptor block_descriptor = {0, sizeof(struct block)};
 static struct block blocks[256];
 static void *global_block_isa; // _NSConcreteGlobalBlock
+static void *(*_Block_copy_)(const void *);
+static void (*_Block_release_)(const void *);
 
 // json converts a script's value, as WebKit gives it (NSString, NSNumber,
 // NSArray, NSDictionary, NSNull, NSDate or nil), to JSON: inside an array,
@@ -213,6 +226,165 @@ static void stop_task(id self, SEL cmd, id webview, id task) {
 			requests[i].task = NULL;
 		}
 	}
+}
+
+// What pages ask for, waiting for an answer: each holds the block that
+// takes it. WebKit raises an exception if one is never called.
+#define ASKS 64
+enum { ASK_NONE, ASK_ALERT, ASK_CONFIRM, ASK_PROMPT, ASK_FILES };
+static struct ask {
+	int kind, view;
+	struct block *answer;
+	id alert, field;
+	struct block done[2]; // the dialog's own: its buttons
+} asks[ASKS];
+
+static struct ask *hold(id webview, int kind, id answer) {
+	for (int i = 0; i < ASKS; i++) {
+		if (asks[i].kind) continue;
+		asks[i].kind = kind;
+		asks[i].view = slot_of(webview);
+		asks[i].answer = _Block_copy_(answer);
+		return &asks[i];
+	}
+	return NULL;
+}
+
+// answer_page gives the page the user's answer: yes or no, a prompt's text,
+// or files (an NSArray of NSURLs, or nil).
+static void answer_page(struct ask *a, int yes, id value) {
+	int kind = a->kind;
+	struct block *b = a->answer;
+	a->kind = ASK_NONE;
+	a->answer = NULL;
+	if (!b) return;
+	void (*call)(void) = (void (*)(void))b->invoke;
+	switch (kind) {
+	case ASK_ALERT: ((void (*)(void *))call)(b); break;
+	case ASK_CONFIRM: ((void (*)(void *, BOOL_))call)(b, yes ? 1 : 0); break;
+	case ASK_PROMPT: ((void (*)(void *, id))call)(b, yes ? value : NULL); break;
+	case ASK_FILES: ((void (*)(void *, id))call)(b, value); break;
+	}
+	_Block_release_(b);
+}
+
+static void finish_dialog(struct ask *a, int yes) {
+	void *pool = objc_autoreleasePoolPush();
+	id text = NULL;
+	if (a->field) {
+#ifdef BV_IOS
+		text = MSG(id)(a->field, sel("text"));
+#else
+		text = MSG(id)(a->field, sel("stringValue"));
+#endif
+	}
+	answer_page(a, yes, text ? text : nsstring(""));
+	if (a->alert) MSG(void)(a->alert, sel("release"));
+	a->alert = a->field = NULL;
+	objc_autoreleasePoolPop(pool);
+}
+
+// A dialog's block: id is the ask's slot, twice, plus the button.
+static void dialog_done(struct block *b, id result, id error) {
+	struct ask *a = &asks[b->id / 2];
+#ifdef BV_IOS
+	finish_dialog(a, b->id % 2 == 0);
+#else
+	finish_dialog(a, (long)result == 1000); // NSAlertFirstButtonReturn
+#endif
+}
+
+static struct block *done_block(struct ask *a, int button) {
+	struct block *b = &a->done[button];
+	b->isa = global_block_isa;
+	b->flags = 1 << 28; // BLOCK_IS_GLOBAL
+	b->invoke = dialog_done;
+	b->descriptor = &block_descriptor;
+	b->id = (int)(a - asks) * 2 + button;
+	return b;
+}
+
+// show_dialog shows a page's alert, confirm or prompt over its window.
+static void show_dialog(id webview, int kind, id message, id initial, id frame, id answer) {
+	void *pool = objc_autoreleasePoolPush();
+	struct ask *a = hold(webview, kind, answer);
+	if (!a) { // too many: as if dismissed
+		struct ask now = {kind, 0, _Block_copy_(answer)};
+		answer_page(&now, 0, NULL);
+		objc_autoreleasePoolPop(pool);
+		return;
+	}
+	id window = MSG(id)(webview, sel("window"));
+	id host = MSG(id)(MSG(id)(frame, sel("securityOrigin")), sel("host"));
+	id title = host && MSG(unsigned long)(host, sel("length")) ? host : nsstring("");
+#ifdef BV_IOS
+	id alert = MSG(id, id, id, long)((id)cls("UIAlertController"), sel("alertControllerWithTitle:message:preferredStyle:"), title, message, 1);
+	a->alert = MSG(id)(alert, sel("retain"));
+	if (kind == ASK_PROMPT) {
+		MSG(void, id)(alert, sel("addTextFieldWithConfigurationHandler:"), NULL);
+		a->field = MSG(id)(MSG(id)(alert, sel("textFields")), sel("firstObject"));
+		MSG(void, id)(a->field, sel("setText:"), initial);
+	}
+	for (int button = 0; button < (kind == ASK_ALERT ? 1 : 2); button++) {
+		id action = MSG(id, id, long, id)((id)cls("UIAlertAction"), sel("actionWithTitle:style:handler:"),
+			nsstring(button ? "Cancel" : "OK"), (long)button, (id)done_block(a, button));
+		MSG(void, id)(alert, sel("addAction:"), action);
+	}
+	id from = window ? MSG(id)(window, sel("rootViewController")) : NULL;
+	while (from && MSG(id)(from, sel("presentedViewController"))) from = MSG(id)(from, sel("presentedViewController"));
+	if (from) MSG(void, id, BOOL_, id)(from, sel("presentViewController:animated:completion:"), alert, 1, NULL);
+	else finish_dialog(a, 0);
+#else
+	id alert = MSG(id)(MSG(id)((id)cls("NSAlert"), sel("alloc")), sel("init"));
+	a->alert = alert;
+	MSG(void, id)(alert, sel("setMessageText:"), title);
+	MSG(void, id)(alert, sel("setInformativeText:"), message ? message : nsstring(""));
+	MSG(id, id)(alert, sel("addButtonWithTitle:"), nsstring("OK"));
+	if (kind != ASK_ALERT) MSG(id, id)(alert, sel("addButtonWithTitle:"), nsstring("Cancel"));
+	if (kind == ASK_PROMPT) {
+		Rect r = {0, 0, 280, 24};
+		id field = MSG(id, Rect)(MSG(id)((id)cls("NSTextField"), sel("alloc")), sel("initWithFrame:"), r);
+		MSG(void, id)(field, sel("setStringValue:"), initial ? initial : nsstring(""));
+		MSG(void, id)(alert, sel("setAccessoryView:"), field); // which holds it
+		MSG(void)(field, sel("release"));
+		MSG(void, id)(MSG(id)(alert, sel("window")), sel("setInitialFirstResponder:"), field);
+		a->field = field;
+	}
+	if (window) MSG(void, id, id)(alert, sel("beginSheetModalForWindow:completionHandler:"), window, (id)done_block(a, 0));
+	else finish_dialog(a, 0);
+#endif
+	objc_autoreleasePoolPop(pool);
+}
+
+static void run_alert(id self, SEL cmd, id webview, id message, id frame, id answer) {
+	show_dialog(webview, ASK_ALERT, message, NULL, frame, answer);
+}
+static void run_confirm(id self, SEL cmd, id webview, id message, id frame, id answer) {
+	show_dialog(webview, ASK_CONFIRM, message, NULL, frame, answer);
+}
+static void run_prompt(id self, SEL cmd, id webview, id message, id initial, id frame, id answer) {
+	show_dialog(webview, ASK_PROMPT, message, initial, frame, answer);
+}
+
+#ifndef BV_IOS
+// run_open_panel is an <input type=file>, on macOS: Go shows the panel.
+static void run_open_panel(id self, SEL cmd, id webview, id parameters, id frame, id answer) {
+	struct ask *a = hold(webview, ASK_FILES, answer);
+	if (!a) {
+		struct ask now = {ASK_FILES, 0, _Block_copy_(answer)};
+		answer_page(&now, 0, NULL);
+		return;
+	}
+	push(a->view, BV_FILES, (int)(a - asks), yes(MSG(BOOL_)(parameters, sel("allowsMultipleSelection"))) ? "1\n" : "0\n");
+}
+#endif
+
+// media_permission lets Serve's pages use the camera and microphone, and
+// has WebKit ask the user for the others.
+static void media_permission(id self, SEL cmd, id webview, id origin, id frame, long type, id decide) {
+	id protocol = MSG(id)(origin, sel("protocol"));
+	int own = protocol && !strcmp(utf8(protocol), "gd");
+	((void (*)(void *, long))(void (*)(void))((struct block *)decide)->invoke)(decide, own ? 1 : 0); // grant, or prompt
 }
 
 static id delegate, message_handler, scheme_handler;
@@ -305,8 +477,9 @@ static BOOL_ perform_key_equivalent(id self, SEL cmd, id event) {
 		return -1;                                         \
 	}
 
-int bv_init(char *err, int errlen, const char *prgname, int offscreen) {
+int bv_init(char *err, int errlen, const char *prgname, const char *data_dir, int offscreen) {
 	(void)prgname;
+	(void)data_dir;
 	dlopen("/usr/lib/libobjc.A.dylib", RTLD_NOW | RTLD_GLOBAL);
 	RUNTIME(objc_getClass)
 	RUNTIME(sel_registerName)
@@ -324,6 +497,12 @@ int bv_init(char *err, int errlen, const char *prgname, int offscreen) {
 		copy(err, errlen, "Browser: _NSConcreteGlobalBlock is missing");
 		return -1;
 	}
+	*(void **)&_Block_copy_ = dlsym(RTLD_DEFAULT, "_Block_copy");
+	*(void **)&_Block_release_ = dlsym(RTLD_DEFAULT, "_Block_release");
+	if (!_Block_copy_ || !_Block_release_) {
+		copy(err, errlen, "Browser: _Block_copy is missing");
+		return -1;
+	}
 	dlopen("/System/Library/Frameworks/WebKit.framework/WebKit", RTLD_NOW | RTLD_GLOBAL);
 	if (!cls("WKWebView")) {
 		copy(err, errlen, "Browser: WebKit is not available");
@@ -334,6 +513,14 @@ int bv_init(char *err, int errlen, const char *prgname, int offscreen) {
 		class_addMethod(d, sel("webView:didFinishNavigation:"), (void (*)(void))did_finish, "v@:@@");
 		class_addMethod(d, sel("webView:didFailNavigation:withError:"), (void (*)(void))did_fail, "v@:@@@");
 		class_addMethod(d, sel("webView:didFailProvisionalNavigation:withError:"), (void (*)(void))did_fail, "v@:@@@");
+		class_addMethod(d, sel("webView:createWebViewWithConfiguration:forNavigationAction:windowFeatures:"), (void (*)(void))create_webview, "@@:@@@@");
+		class_addMethod(d, sel("webView:runJavaScriptAlertPanelWithMessage:initiatedByFrame:completionHandler:"), (void (*)(void))run_alert, "v@:@@@@?");
+		class_addMethod(d, sel("webView:runJavaScriptConfirmPanelWithMessage:initiatedByFrame:completionHandler:"), (void (*)(void))run_confirm, "v@:@@@@?");
+		class_addMethod(d, sel("webView:runJavaScriptTextInputPanelWithPrompt:defaultText:initiatedByFrame:completionHandler:"), (void (*)(void))run_prompt, "v@:@@@@@?");
+		class_addMethod(d, sel("webView:requestMediaCapturePermissionForOrigin:initiatedByFrame:type:decisionHandler:"), (void (*)(void))media_permission, "v@:@@@q@?");
+#ifndef BV_IOS
+		class_addMethod(d, sel("webView:runOpenPanelWithParameters:initiatedByFrame:completionHandler:"), (void (*)(void))run_open_panel, "v@:@@@@?");
+#endif
 		objc_registerClassPair(d);
 	} else {
 		d = cls("GDBrowserNavigationDelegate");
@@ -392,11 +579,16 @@ int bv_new(unsigned long parent, unsigned long display, const char *shim) {
 	id config = MSG(id)(MSG(id)((id)cls("WKWebViewConfiguration"), sel("alloc")), sel("init"));
 	id controller = MSG(id)(config, sel("userContentController"));
 	id script = MSG(id, id, long, BOOL_)(MSG(id)((id)cls("WKUserScript"), sel("alloc")), sel("initWithSource:injectionTime:forMainFrameOnly:"),
-		nsstring(shim), 0 /* WKUserScriptInjectionTimeAtDocumentStart */, 1);
+		nsstring(shim), 0 /* WKUserScriptInjectionTimeAtDocumentStart */, 0 /* every frame: gd is only made in the top one */);
 	MSG(void, id)(controller, sel("addUserScript:"), script);
 	MSG(void)(script, sel("release"));
 	MSG(void, id, id)(controller, sel("addScriptMessageHandler:name:"), message_handler, nsstring("gd"));
 	MSG(void, id, id)(config, sel("setURLSchemeHandler:forURLScheme:"), scheme_handler, nsstring("gd"));
+	// macOS lets pages open windows that no one clicked for, by default.
+	MSG(void, BOOL_)(MSG(id)(config, sel("preferences")), sel("setJavaScriptCanOpenWindowsAutomatically:"), 0);
+	if (yes(MSG(BOOL_, SEL)(MSG(id)(config, sel("preferences")), sel("respondsToSelector:"), sel("setElementFullscreenEnabled:")))) { // macOS 12.3, iOS 15.4
+		MSG(void, BOOL_)(MSG(id)(config, sel("preferences")), sel("setElementFullscreenEnabled:"), 1);
+	}
 	Rect frame = {0, 0, 100, 100};
 	id webview = MSG(id, Rect, id)(MSG(id)((id)webview_class, sel("alloc")), sel("initWithFrame:configuration:"), frame, config);
 	MSG(void)(config, sel("release"));
@@ -405,6 +597,7 @@ int bv_new(unsigned long parent, unsigned long display, const char *shim) {
 		return -1;
 	}
 	MSG(void, id)(webview, sel("setNavigationDelegate:"), delegate);
+	MSG(void, id)(webview, sel("setUIDelegate:"), delegate);
 	MSG(void, BOOL_)(webview, sel("setHidden:"), 1);
 	MSG(void, id)(superview, sel("addSubview:"), webview);
 	views[v].webview = webview;
@@ -418,9 +611,18 @@ int bv_new(unsigned long parent, unsigned long display, const char *shim) {
 
 void bv_close(int v) {
 	void *pool = objc_autoreleasePoolPush();
+	for (int i = 0; i < ASKS; i++) { // a dialog still shown answers no one
+		if (asks[i].kind && asks[i].view == v) {
+			int dialog = asks[i].alert != NULL;
+			int kind = asks[i].kind;
+			answer_page(&asks[i], 0, NULL);
+			if (dialog) asks[i].kind = kind; // its slot is free once it's closed
+		}
+	}
 	id webview = views[v].webview;
 	MSG(void)(webview, sel("stopLoading"));
 	MSG(void, id)(webview, sel("setNavigationDelegate:"), NULL);
+	MSG(void, id)(webview, sel("setUIDelegate:"), NULL);
 	// The controller holds its handler until it's removed.
 	id controller = MSG(id)(MSG(id)(webview, sel("configuration")), sel("userContentController"));
 	MSG(void, id)(controller, sel("removeScriptMessageHandlerForName:"), nsstring("gd"));
@@ -596,7 +798,7 @@ static char *dup_utf8(id s) { return strdup(s ? MSG(const char *)(s, sel("UTF8St
 
 void bv_free(void *p) { free(p); }
 
-int bv_request(int rid, char **method, char **url, char **header, void **body, long *body_n) {
+int bv_request(int rid, char **method, char **url, char **header) {
 	int slot = request_slot(rid);
 	if (slot < 0) return 0;
 	void *pool = objc_autoreleasePoolPush();
@@ -626,9 +828,17 @@ int bv_request(int rid, char **method, char **url, char **header, void **body, l
 		text[n] = 0;
 	}
 	*header = text;
+	objc_autoreleasePoolPop(pool);
+	return 1;
+}
 
+void bv_body(int rid, void **body, long *body_n) {
 	*body = NULL;
 	*body_n = 0;
+	int slot = request_slot(rid);
+	if (slot < 0) return;
+	void *pool = objc_autoreleasePoolPush();
+	id request = MSG(id)(requests[slot].task, sel("request"));
 	id data = MSG(id)(request, sel("HTTPBody"));
 	if (data) {
 		unsigned long len = MSG(unsigned long)(data, sel("length"));
@@ -653,7 +863,6 @@ int bv_request(int rid, char **method, char **url, char **header, void **body, l
 		}
 	}
 	objc_autoreleasePoolPop(pool);
-	return 1;
 }
 
 void bv_respond(int rid, int status, const char *header, const void *body, long body_n) {
@@ -662,6 +871,13 @@ void bv_respond(int rid, int status, const char *header, const void *body, long 
 	id task = requests[slot].task;
 	requests[slot].task = NULL;
 	void *pool = objc_autoreleasePoolPush();
+	if (!status) { // a download that Go saved: its page stays
+		id error = MSG(id, id, long, id)((id)cls("NSError"), sel("errorWithDomain:code:userInfo:"), nsstring("NSURLErrorDomain"), -999, NULL); // did_fail's
+		MSG(void, id)(task, sel("didFailWithError:"), error);
+		MSG(void)(task, sel("release"));
+		objc_autoreleasePoolPop(pool);
+		return;
+	}
 	id fields = MSG(id)((id)cls("NSMutableDictionary"), sel("dictionary"));
 	for (const char *line = header; line && *line;) {
 		const char *end = strchr(line, '\n');
@@ -692,5 +908,24 @@ void bv_respond(int rid, int status, const char *header, const void *body, long 
 	}
 	MSG(void)(task, sel("didFinish"));
 	MSG(void)(task, sel("release"));
+	objc_autoreleasePoolPop(pool);
+}
+
+void bv_allow(int id, int yes) {} // WebKit asks the user itself
+void bv_files(int slot, const char *paths) {
+	if (slot < 0 || slot >= ASKS || asks[slot].kind != ASK_FILES) return;
+	void *pool = objc_autoreleasePoolPush();
+	id urls = NULL;
+	if (paths) {
+		urls = MSG(id)((id)cls("NSMutableArray"), sel("array"));
+		for (const char *p = paths; p;) {
+			const char *end = strchr(p, '\n');
+			char *path = strndup(p, end ? (size_t)(end - p) : strlen(p));
+			MSG(void, id)(urls, sel("addObject:"), MSG(id, id)((id)cls("NSURL"), sel("fileURLWithPath:"), nsstring(path)));
+			free(path);
+			p = end ? end + 1 : NULL;
+		}
+	}
+	answer_page(&asks[slot], 1, urls);
 	objc_autoreleasePoolPop(pool);
 }

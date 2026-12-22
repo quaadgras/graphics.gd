@@ -28,10 +28,12 @@ import (
 // so take it from Serve rather than writing it out; relative URLs need no
 // change.
 //
-// On Android, WebView doesn't give a request's body to Go, so pages send
-// the bodies of their fetch calls ahead of them; an XMLHttpRequest or a
-// form's body doesn't reach the handler there, and redirects become a page
-// that goes to their Location. On the web, the origin is the game's own,
+// Requests have their bodies, whatever sends them, but for some of a
+// worker's: none do on Android and with WebKitGTK, nor those with a Blob
+// on macOS and iOS. Such a request is answered with an error, and
+// doesn't reach the handler: send it from the page instead.
+//
+// On Android, redirects become a page that goes to their Location. On the web, the origin is the game's own,
 // and its pages are answered by gd.serviceworker.js, which gd's web build
 // puts beside the game's page: browsers only run service workers on https
 // (and localhost), and the handler sees paths from the gd-app/ directory.
@@ -71,6 +73,7 @@ type pageRequest struct {
 	url    string
 	header http.Header
 	body   []byte
+	lost   bool // it had a body, which the view couldn't read (lostBody)
 }
 
 // served is a response that a handler has finished, for the view that
@@ -81,6 +84,7 @@ type served struct {
 	status int
 	header http.Header
 	body   []byte
+	save   string // the name of a download that Go saves, if not ""
 }
 
 // request runs the handler for the request that an eventRequest names.
@@ -93,6 +97,13 @@ func (b *Instance) request(id int) {
 	if !ok {
 		return
 	}
+	b.takeBody(&pr)
+	if pr.lost {
+		v.respond(id, http.StatusInternalServerError, http.Header{"Content-Type": {"text/plain; charset=utf-8"}},
+			[]byte("Browser: the browser doesn't give the body of this request: send it from the page, not a worker\n"))
+		return
+	}
+	pr.header.Del(bodyHeader)
 	handler := handlerFor(pr.url)
 	if handler == nil {
 		v.respond(id, http.StatusNotFound, http.Header{"Content-Type": {"text/plain; charset=utf-8"}}, []byte("404 page not found\n"))
@@ -101,6 +112,11 @@ func (b *Instance) request(id int) {
 	go func() {
 		s := run(handler, pr)
 		s.view, s.id = v, id
+		if _, ok := v.(saver); ok && isNavigation(pr.header) {
+			if name, ok := attachment(s.header, pr.url); ok {
+				s.save = name
+			}
+		}
 		b.mutex.Lock()
 		b.served = append(b.served, s)
 		b.mutex.Unlock()
@@ -200,6 +216,10 @@ func (b *Instance) respondAll() {
 	b.mutex.Unlock()
 	for _, s := range done {
 		if s.view == b.view && s.view != nil {
+			if s.save != "" {
+				b.save(s.save, s.body)
+				s.status, s.header, s.body = 0, http.Header{}, nil
+			}
 			s.view.respond(s.id, s.status, s.header, s.body)
 		}
 	}

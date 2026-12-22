@@ -4,7 +4,7 @@ package Browser
 
 const pumpedByFrames = false
 
-func open(func(event), []string) (view, error) { return nil, errUnavailable }
+func open(func(event), pageSetup) (view, error) { return nil, errUnavailable }
 
 func service() {}
 

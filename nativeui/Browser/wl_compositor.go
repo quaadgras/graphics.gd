@@ -338,7 +338,7 @@ func (c *wlCompositor) newSurface(r *wlResource) {
 				cb.destroy()
 			}
 		}
-		if s.sub != nil {
+		if s.sub != nil && s.sub.parent != nil {
 			s.sub.parent.removeChild(s.sub)
 		}
 		for _, sub := range append(append([]*wlSubsurface(nil), s.below...), s.above...) {
@@ -349,6 +349,9 @@ func (c *wlCompositor) newSurface(r *wlResource) {
 }
 
 func (s *wlSurface) removeChild(sub *wlSubsurface) {
+	if s == nil {
+		return
+	}
 	remove := func(list []*wlSubsurface) []*wlSubsurface {
 		for i, x := range list {
 			if x == sub {

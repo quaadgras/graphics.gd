@@ -1,9 +1,13 @@
 package android.webkit;
 public class WebView extends android.view.ViewGroup {
+	public class WebViewTransport {
+		public void setWebView(WebView webview) {}
+	}
 	public WebView(android.content.Context context) {}
 	public WebSettings getSettings() { return null; }
 	public void setWebViewClient(WebViewClient client) {}
 	public void setWebChromeClient(WebChromeClient client) {}
+	public void setDownloadListener(DownloadListener listener) {}
 	public void loadUrl(String url) {}
 	public boolean canGoBack() { return false; }
 	public void goBack() {}

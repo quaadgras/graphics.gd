@@ -27,8 +27,21 @@ func useChrome() bool {
 }
 func chromeActive() bool { return false }
 func chromeService()     {}
-func openChrome(report func(event), names []string) (view, error) {
+
+var firefoxChosen bool
+
+func firefoxFind() string { return "" }
+func firefoxActive() bool { return false }
+func firefoxService()     {}
+func openFirefox(report func(event), page pageSetup) (view, error) {
+	return nil, errUnavailable
+}
+func openChrome(report func(event), page pageSetup) (view, error) {
 	return nil, errUnavailable
 }
 
 func openOffscreen(func(event), string) (view, error) { panic("unreachable") }
+
+// bodiesCrash is whether asking for a body with a Blob in it ends the
+// program: here it has none.
+const bodiesCrash = false

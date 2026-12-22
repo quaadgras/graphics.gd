@@ -382,3 +382,7 @@ func (v *gtkDrawn) menu() (items []menuItem, at rect, state int) {
 }
 
 func (v *gtkDrawn) choose(i int) { C.bv_menu_choose(v.id, C.int(i)) }
+
+// bodiesCrash is whether asking for a body with a Blob in it ends the
+// program (plainBody).
+const bodiesCrash = true

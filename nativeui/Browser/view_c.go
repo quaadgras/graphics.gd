@@ -13,6 +13,7 @@ import "C"
 import (
 	"errors"
 	"net/http"
+	"path/filepath"
 	"strings"
 	"unsafe"
 
@@ -32,19 +33,23 @@ type cView struct {
 	report func(event)
 }
 
-func open(report func(event), names []string) (view, error) {
+func open(report func(event), page pageSetup) (view, error) {
 	if err := platformCheck(); err != nil {
 		return nil, err
 	}
 	if useChrome() {
-		return openChrome(report, names)
+		if firefoxChosen {
+			return openFirefox(report, page)
+		}
+		return openChrome(report, page)
 	}
 	if cErr != nil {
 		return nil, cErr
 	}
 	script := ""
 	if errScripts == nil {
-		script = shim(cShimSend, true, names)
+		page.saves = true
+		script = shim(cShimSend, true, page) + "\n" + bodiesScript
 	}
 	if offscreen {
 		return openOffscreen(report, script)
@@ -83,13 +88,19 @@ func programName() string {
 func cInit() error {
 	cname := C.CString(programName())
 	defer C.free(unsafe.Pointer(cname))
+	folder := dataFolder()
+	if folder != "" {
+		folder = filepath.Join(folder, "webkit")
+	}
+	cfolder := C.CString(folder)
+	defer C.free(unsafe.Pointer(cfolder))
 	var buf [512]C.char
 	off := C.int(0)
 	if offscreen {
 		off = 1
 		startCompositor()
 	}
-	if C.bv_init(&buf[0], C.int(len(buf)), cname, off) != 0 {
+	if C.bv_init(&buf[0], C.int(len(buf)), cname, cfolder, off) != 0 {
 		return errors.New(C.GoString(&buf[0]))
 	}
 	return nil
@@ -102,8 +113,9 @@ func service() {
 		f()
 	}
 	chromeService()
+	firefoxService()
 	if len(cViews) == 0 {
-		if chromeActive() {
+		if chromeActive() || firefoxActive() {
 			tickCompositor()
 		}
 		return
@@ -132,6 +144,12 @@ func service() {
 			e.kind = eventError
 		case C.BV_REQUEST:
 			e.kind = eventRequest
+		case C.BV_OPEN:
+			e.kind = eventOpen
+		case C.BV_ASK:
+			e.kind = eventAsk
+		case C.BV_FILES:
+			e.kind = eventFiles
 		}
 		if e.kind == eventResult || e.kind == eventError {
 			// Results are the eval's, whichever view it was.
@@ -240,16 +258,22 @@ func (v *cView) request(id int) (pageRequest, bool) {
 		body                unsafe.Pointer
 		n                   C.long
 	)
-	if C.bv_request(C.int(id), &method, &url, &header, &body, &n) == 0 {
+	if C.bv_request(C.int(id), &method, &url, &header) == 0 {
 		return pageRequest{}, false
 	}
 	defer C.bv_free(unsafe.Pointer(method))
 	defer C.bv_free(unsafe.Pointer(url))
 	defer C.bv_free(unsafe.Pointer(header))
-	defer C.bv_free(body)
 	pr := pageRequest{method: C.GoString(method), url: C.GoString(url), header: parseHeader(C.GoString(header))}
-	if body != nil && n > 0 {
-		pr.body = C.GoBytes(body, C.int(n))
+	if pr.method != "GET" && pr.method != "HEAD" {
+		if !bodiesCrash || plainBody(pr.header, strings.HasPrefix(v.url(), serveURL)) {
+			C.bv_body(C.int(id), &body, &n)
+			defer C.bv_free(body)
+		}
+		if body != nil && n > 0 {
+			pr.body = C.GoBytes(body, C.int(n))
+		}
+		pr.lost = lostBody(pr)
 	}
 	return pr, true
 }
@@ -264,3 +288,23 @@ func (v *cView) respond(id int, status int, header http.Header, body []byte) {
 	}
 	C.bv_respond(C.int(id), C.int(status), cheader, p, C.long(len(body)))
 }
+
+func (v *cView) allow(id int, yes bool) {
+	on := C.int(0)
+	if yes {
+		on = 1
+	}
+	C.bv_allow(C.int(id), on)
+}
+
+func (v *cView) files(id int, paths []string) {
+	if len(paths) == 0 {
+		C.bv_files(C.int(id), nil)
+		return
+	}
+	text := C.CString(strings.Join(paths, "\n"))
+	defer C.free(unsafe.Pointer(text))
+	C.bv_files(C.int(id), text)
+}
+
+func (v *cView) saves() {}

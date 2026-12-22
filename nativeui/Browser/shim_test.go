@@ -20,7 +20,7 @@ var sent = [];
 global.window = {document: {}, top: null, addEventListener() {}};
 window.top = window;
 global.MessageEvent = function(t, o) { this.data = o.data };
-var install = function(window) {` + shim("function(s){sent.push(s)}", true, []string{"app.Save", "app.Score"}) + `};
+var install = function(window) {` + shim("function(s){sent.push(s)}", true, pageSetup{names: []string{"app.Save", "app.Score"}}) + `};
 install(window);
 var gd = window.gd, out = [];
 function frame(i) { return JSON.parse(sent[i].slice(2)) }

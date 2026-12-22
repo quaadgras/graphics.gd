@@ -16,6 +16,8 @@
 // function in the gtk table, goes through the trampolines, and these
 // handle being called back into).
 
+#include <stdio.h>
+#include <string.h>
 #include <dlfcn.h>
 #include <stddef.h>
 #include "view_c.h"
@@ -243,13 +245,23 @@ static struct {
 	int (*cairo_region_union_rectangle)(void *region, const cairo_rectangle_int_t *rectangle);
 	void (*cairo_region_destroy)(void *region);
 	// WebKitGTK
-	void *(*webkit_web_view_new)(void);
 	void (*webkit_web_view_load_uri)(void *view, const char *uri);
 	void (*webkit_web_view_go_back)(void *view);
 	void (*webkit_web_view_go_forward)(void *view);
 	void (*webkit_web_view_reload)(void *view);
 	void (*webkit_web_view_stop_loading)(void *view);
 	const char *(*webkit_web_view_get_uri)(void *view);
+	void *(*webkit_navigation_action_get_request)(void *action);
+	const char *(*g_type_name_from_instance)(void *instance);
+	void (*webkit_permission_request_allow)(void *request);
+	void (*webkit_permission_request_deny)(void *request);
+	gboolean (*webkit_user_media_permission_is_for_audio_device)(void *request);
+	gboolean (*webkit_user_media_permission_is_for_video_device)(void *request);
+	const char *const *(*webkit_file_chooser_request_get_mime_types)(void *request);
+	gboolean (*webkit_file_chooser_request_get_select_multiple)(void *request);
+	void (*webkit_file_chooser_request_select_files)(void *request, const char *const *files);
+	void (*webkit_file_chooser_request_cancel)(void *request);
+	const char *(*webkit_uri_request_get_uri)(void *request);
 	const char *(*webkit_web_view_get_title)(void *view);
 	gboolean (*webkit_web_view_is_loading)(void *view);
 	void (*webkit_web_view_set_background_color)(void *view, const GdkRGBA *rgba);
@@ -268,6 +280,9 @@ static struct {
 	void *(*webkit_web_view_run_javascript_finish)(void *view, void *result, GError **error);
 	// The origin of Serve: a scheme of the views' own.
 	void *(*webkit_web_context_get_default)(void);
+	void *(*webkit_website_data_manager_new)(const char *option, ...);
+	void *(*webkit_web_context_new_with_website_data_manager)(void *manager);
+	void *(*webkit_web_view_new_with_context)(void *context);
 	void (*webkit_web_context_register_uri_scheme)(void *context, const char *scheme, void *callback, void *data, void *destroy);
 	void *(*webkit_web_context_get_security_manager)(void *context);
 	void (*webkit_security_manager_register_uri_scheme_as_secure)(void *manager, const char *scheme);
@@ -520,10 +535,74 @@ static void on_load_changed(void *webview, int load_event, void *data) {
 
 static gboolean on_load_failed(void *webview, int load_event, const char *uri, GError *error, void *data) {
 	int v = (int)(size_t)data;
-	if (error && error->code == 302) return 0; // cancelled: another load replaced it
+	if (error && error->code == 302) { // cancelled: another load replaced it, or it was a download
+		views[v].failed = 1; // not finished either
+		return 0;
+	}
 	views[v].failed = 1;
 	push(v, BV_FAILED, 0, gtk.g_strdup(error ? error->message : "the page could not be loaded"));
 	return 0;
+}
+
+// on_create is a page opening a new window: Go opens it elsewhere.
+static void *on_create(void *webview, void *action, void *data) {
+	void *request = gtk.webkit_navigation_action_get_request(action);
+	const char *uri = request ? gtk.webkit_uri_request_get_uri(request) : NULL;
+	if (uri) push((int)(size_t)data, BV_OPEN, 0, gtk.g_strdup(uri));
+	return NULL;
+}
+
+// What pages ask for, waiting for bv_allow or bv_files, each held.
+#define ASKS 64
+static void *asks[ASKS];
+
+static int hold(void *request) {
+	for (int i = 0; i < ASKS; i++) {
+		if (!asks[i]) {
+			asks[i] = gtk.g_object_ref(request);
+			return i;
+		}
+	}
+	return -1;
+}
+
+static gboolean on_permission(void *webview, void *request, void *data) {
+	const char *type = gtk.g_type_name_from_instance(request), *kind = NULL;
+	if (!strcmp(type, "WebKitUserMediaPermissionRequest")) {
+		int audio = gtk.webkit_user_media_permission_is_for_audio_device(request);
+		int video = gtk.webkit_user_media_permission_is_for_video_device(request);
+		kind = audio && video ? "camera,microphone" : audio ? "microphone" : video ? "camera" : "screen";
+	} else if (!strcmp(type, "WebKitGeolocationPermissionRequest")) {
+		kind = "location";
+	} else if (!strcmp(type, "WebKitNotificationPermissionRequest")) {
+		kind = "notifications";
+	} else if (!strcmp(type, "WebKitClipboardPermissionRequest")) {
+		kind = "clipboard";
+	} else if (!strcmp(type, "WebKitWebsiteDataAccessPermissionRequest")) {
+		kind = "storage";
+	} else {
+		return 0; // the default: names of devices, taking the pointer
+	}
+	int id = hold(request);
+	if (id < 0) return 0;
+	push((int)(size_t)data, BV_ASK, id, gtk.g_strdup(kind));
+	return 1;
+}
+
+static gboolean on_file_chooser(void *webview, void *request, void *data) {
+	int id = hold(request);
+	if (id < 0) return 0;
+	const char *const *types = gtk.webkit_file_chooser_request_get_mime_types(request);
+	size_t n = 3;
+	for (int i = 0; types && types[i]; i++) n += strlen(types[i]) + 1;
+	char *text = gtk.g_malloc(n);
+	strcpy(text, gtk.webkit_file_chooser_request_get_select_multiple(request) ? "1\n" : "0\n");
+	for (int i = 0; types && types[i]; i++) {
+		if (i) strcat(text, ",");
+		strcat(text, types[i]);
+	}
+	push((int)(size_t)data, BV_FILES, id, text);
+	return 1;
 }
 
 static void on_script_message(void *manager, void *result, void *data) {
@@ -635,8 +714,9 @@ static gboolean on_context_menu(void *webview, void *menu, void *event, void *hi
 		return -1;                                             \
 	}
 
-static int start(char *err, int errlen, int offscreen);
-int bv_init(char *err, int errlen, const char *prgname, int offscreen) {
+static void *context; // the views' WebKitWebContext
+static int start(char *err, int errlen, const char *data_dir, int offscreen);
+int bv_init(char *err, int errlen, const char *prgname, const char *data_dir, int offscreen) {
 	offscreen_mode = offscreen;
 	const int flags = RTLD_NOW | RTLD_GLOBAL;
 	void *glib = dlopen("libglib-2.0.so.0", flags);
@@ -705,13 +785,23 @@ int bv_init(char *err, int errlen, const char *prgname, int offscreen) {
 	SYM(cairo, cairo_region_create)
 	SYM(cairo, cairo_region_union_rectangle)
 	SYM(cairo, cairo_region_destroy)
-	SYM(webkit, webkit_web_view_new)
 	SYM(webkit, webkit_web_view_load_uri)
 	SYM(webkit, webkit_web_view_go_back)
 	SYM(webkit, webkit_web_view_go_forward)
 	SYM(webkit, webkit_web_view_reload)
 	SYM(webkit, webkit_web_view_stop_loading)
 	SYM(webkit, webkit_web_view_get_uri)
+	SYM(webkit, webkit_navigation_action_get_request)
+	SYM(gobject, g_type_name_from_instance)
+	SYM(webkit, webkit_permission_request_allow)
+	SYM(webkit, webkit_permission_request_deny)
+	SYM(webkit, webkit_user_media_permission_is_for_audio_device)
+	SYM(webkit, webkit_user_media_permission_is_for_video_device)
+	SYM(webkit, webkit_file_chooser_request_get_mime_types)
+	SYM(webkit, webkit_file_chooser_request_get_select_multiple)
+	SYM(webkit, webkit_file_chooser_request_select_files)
+	SYM(webkit, webkit_file_chooser_request_cancel)
+	SYM(webkit, webkit_uri_request_get_uri)
 	SYM(webkit, webkit_web_view_get_title)
 	SYM(webkit, webkit_web_view_is_loading)
 	SYM(webkit, webkit_web_view_set_background_color)
@@ -742,6 +832,9 @@ int bv_init(char *err, int errlen, const char *prgname, int offscreen) {
 	SYM(gio, g_memory_input_stream_new_from_data)
 	SYM(gio, g_input_stream_read_all)
 	SYM(webkit, webkit_web_context_get_default)
+	SYM(webkit, webkit_website_data_manager_new)
+	SYM(webkit, webkit_web_context_new_with_website_data_manager)
+	SYM(webkit, webkit_web_view_new_with_context)
 	SYM(webkit, webkit_web_context_register_uri_scheme)
 	SYM(webkit, webkit_web_context_get_security_manager)
 	SYM(webkit, webkit_security_manager_register_uri_scheme_as_secure)
@@ -846,24 +939,31 @@ x11_done:
 		their_backend = gtk.g_strdup(gtk.g_getenv("GDK_BACKEND"));
 	}
 	// WebKit keeps the site data (cookies, storage) of the program by
-	// this name, in ~/.local/share/<prgname>.
+	// this name, in ~/.local/share/<prgname>, unless given a data_dir.
 	gtk.g_set_prgname(prgname);
 	gl_load();
 	enter();
-	int ok = start(err, errlen, offscreen);
+	int ok = start(err, errlen, data_dir, offscreen);
 	leave();
 	return ok;
 }
 
 // start opens GTK's display and readies WebKit, for bv_init.
-static int start(char *err, int errlen, int offscreen) {
+static int start(char *err, int errlen, const char *data_dir, int offscreen) {
 	if (!gtk.gtk_init_check(NULL, NULL)) {
 		copy(err, errlen, composited ? "Browser: GTK cannot open the Browser's Wayland display" : offscreen ? "Browser: GTK cannot open the display" : "Browser: GTK cannot open the X11 display");
 		return -1;
 	}
 	if (!offscreen) gdk_xdisplay = gtk.gdk_x11_display_get_xdisplay(gtk.gdk_display_get_default());
 
-	void *context = gtk.webkit_web_context_get_default();
+	context = gtk.webkit_web_context_get_default();
+	if (data_dir[0]) {
+		char cache[4096];
+		snprintf(cache, sizeof cache, "%s/cache", data_dir);
+		void *manager = gtk.webkit_website_data_manager_new("base-data-directory", data_dir, "base-cache-directory", cache, NULL);
+		context = gtk.webkit_web_context_new_with_website_data_manager(manager); // it holds the manager
+		gtk.g_object_unref(manager);
+	}
 	gtk.webkit_web_context_register_uri_scheme(context, "gd", (void *)on_request, NULL, NULL);
 	void *security = gtk.webkit_web_context_get_security_manager(context);
 	gtk.webkit_security_manager_register_uri_scheme_as_secure(security, "gd");
@@ -895,10 +995,10 @@ static int bv_new_(unsigned long parent, unsigned long godot_display, const char
 	if (v == VIEWS) return -1;
 	fix_parent((void *)godot_display, parent);
 
-	void *webview = gtk.webkit_web_view_new();
+	void *webview = gtk.webkit_web_view_new_with_context(context);
 	if (shim && shim[0]) { // else the build can't run scripts (see errScripts)
 		void *manager = gtk.webkit_web_view_get_user_content_manager(webview);
-		void *script = gtk.webkit_user_script_new(shim, 1 /* top frame */, 0 /* document start */, NULL, NULL);
+		void *script = gtk.webkit_user_script_new(shim, 0 /* every frame: gd is only made in the top one */, 0 /* document start */, NULL, NULL);
 		gtk.webkit_user_content_manager_add_script(manager, script);
 		gtk.webkit_user_script_unref(script);
 		gtk.webkit_user_content_manager_register_script_message_handler(manager, "gd", NULL);
@@ -918,6 +1018,9 @@ static int bv_new_(unsigned long parent, unsigned long godot_display, const char
 	gtk.gtk_widget_grab_focus(webview);
 	gtk.g_signal_connect_data(webview, "load-changed", (void *)on_load_changed, (void *)(size_t)v, NULL, 0);
 	gtk.g_signal_connect_data(webview, "load-failed", (void *)on_load_failed, (void *)(size_t)v, NULL, 0);
+	gtk.g_signal_connect_data(webview, "create", (void *)on_create, (void *)(size_t)v, NULL, 0);
+	gtk.g_signal_connect_data(webview, "permission-request", (void *)on_permission, (void *)(size_t)v, NULL, 0);
+	gtk.g_signal_connect_data(webview, "run-file-chooser", (void *)on_file_chooser, (void *)(size_t)v, NULL, 0);
 	gtk.g_signal_connect_data(webview, "button-press-event", (void *)on_button_press, (void *)(size_t)v, NULL, 0);
 
 	XWindow xid = gtk.gdk_x11_window_get_xid(gtk.gtk_widget_get_window(window));
@@ -1212,6 +1315,7 @@ void bv_focus(void) {
 
 // Serve's origin. These run on Go's thread, so they can use libc.
 
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
@@ -1234,7 +1338,7 @@ static char *dup(const char *s) { return dup_n(s ? s : "", s ? strlen(s) : 0); }
 
 void bv_free(void *p) { free(p); }
 
-int bv_request(int id, char **method, char **url, char **header, void **body, long *body_n) {
+int bv_request(int id, char **method, char **url, char **header) {
 	int slot = request_slot(id);
 	if (slot < 0) return 0;
 	void *request = requests[slot].request;
@@ -1261,9 +1365,15 @@ int bv_request(int id, char **method, char **url, char **header, void **body, lo
 		}
 	}
 	*header = text;
+	return 1;
+}
 
+void bv_body(int id, void **body, long *body_n) {
 	*body = NULL;
 	*body_n = 0;
+	int slot = request_slot(id);
+	if (slot < 0) return;
+	void *request = requests[slot].request;
 	void *stream = gtk.webkit_uri_scheme_request_get_http_body ? gtk.webkit_uri_scheme_request_get_http_body(request) : NULL;
 	if (stream) {
 		size_t have = 0, cap = 0;
@@ -1281,7 +1391,6 @@ int bv_request(int id, char **method, char **url, char **header, void **body, lo
 		*body = data;
 		*body_n = (long)have;
 	}
-	return 1;
 }
 
 static void bv_respond_(int id, int status, const char *header, const void *body, long body_n) {
@@ -1289,6 +1398,13 @@ static void bv_respond_(int id, int status, const char *header, const void *body
 	if (slot < 0) return;
 	void *request = requests[slot].request;
 	requests[slot].request = NULL;
+	if (!status) { // a download that Go saved: its page stays
+		GError *error = gtk.g_error_new_literal(gtk.g_quark_from_static_string("WebKitNetworkError"), 302, "cancelled");
+		gtk.webkit_uri_scheme_request_finish_error(request, error);
+		gtk.g_error_free(error);
+		gtk.g_object_unref(request);
+		return;
+	}
 
 	// The body is GLib's, which frees it with the stream.
 	void *data = gtk.g_malloc(body_n > 0 ? (size_t)body_n : 1);
@@ -1338,14 +1454,14 @@ static int bv_new_offscreen_(const char *shim) {
 	int v = 0;
 	for (; v < VIEWS && views[v].used; v++) {}
 	if (v == VIEWS) return -1;
-	void *webview = gtk.webkit_web_view_new();
+	void *webview = gtk.webkit_web_view_new_with_context(context);
 	// WebKit can't draw an offscreen window with the GPU: GDK has no GL
 	// context for one. Our display's windows it can, if the compositor
 	// takes dmabufs.
 	gtk.webkit_settings_set_hardware_acceleration_policy(gtk.webkit_web_view_get_settings(webview), composited && composited_gpu ? 1 /* ALWAYS */ : 2 /* NEVER */);
 	if (shim && shim[0]) {
 		void *manager = gtk.webkit_web_view_get_user_content_manager(webview);
-		void *script = gtk.webkit_user_script_new(shim, 1, 0, NULL, NULL);
+		void *script = gtk.webkit_user_script_new(shim, 0, 0, NULL, NULL);
 		gtk.webkit_user_content_manager_add_script(manager, script);
 		gtk.webkit_user_script_unref(script);
 		gtk.webkit_user_content_manager_register_script_message_handler(manager, "gd", NULL);
@@ -1375,6 +1491,9 @@ static int bv_new_offscreen_(const char *shim) {
 	gtk.gtk_widget_grab_focus(webview);
 	gtk.g_signal_connect_data(webview, "load-changed", (void *)on_load_changed, (void *)(size_t)v, NULL, 0);
 	gtk.g_signal_connect_data(webview, "load-failed", (void *)on_load_failed, (void *)(size_t)v, NULL, 0);
+	gtk.g_signal_connect_data(webview, "create", (void *)on_create, (void *)(size_t)v, NULL, 0);
+	gtk.g_signal_connect_data(webview, "permission-request", (void *)on_permission, (void *)(size_t)v, NULL, 0);
+	gtk.g_signal_connect_data(webview, "run-file-chooser", (void *)on_file_chooser, (void *)(size_t)v, NULL, 0);
 	gtk.g_signal_connect_data(webview, "context-menu", (void *)on_context_menu, (void *)(size_t)v, NULL, 0);
 	gtk.g_signal_connect_data(window, "damage-event", (void *)on_damage, (void *)(size_t)v, NULL, 0);
 	if (gtk.webkit_option_menu_get_n_items && gtk.webkit_option_menu_get_item && gtk.webkit_option_menu_item_get_label &&
@@ -1756,3 +1875,37 @@ void bv_title(int v, char *buf, int n) {
 	leave();
 }
 
+
+void bv_allow(int id, int yes) {
+	if (id < 0 || id >= ASKS || !asks[id]) return;
+	enter();
+	if (yes) gtk.webkit_permission_request_allow(asks[id]);
+	else gtk.webkit_permission_request_deny(asks[id]);
+	gtk.g_object_unref(asks[id]);
+	leave();
+	asks[id] = NULL;
+}
+
+void bv_files(int id, const char *paths) {
+	if (id < 0 || id >= ASKS || !asks[id]) return;
+	enter();
+	if (!paths) {
+		gtk.webkit_file_chooser_request_cancel(asks[id]);
+	} else {
+		int n = 1;
+		for (const char *p = paths; *p; p++) n += *p == '\n';
+		char *text = strdup(paths);
+		const char **files = calloc(n + 1, sizeof *files);
+		int i = 0;
+		for (char *p = text; p && i < n; i++) {
+			files[i] = p;
+			if ((p = strchr(p, '\n'))) *p++ = 0;
+		}
+		gtk.webkit_file_chooser_request_select_files(asks[id], files);
+		free(files);
+		free(text);
+	}
+	gtk.g_object_unref(asks[id]);
+	leave();
+	asks[id] = NULL;
+}

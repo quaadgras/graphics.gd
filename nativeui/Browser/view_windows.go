@@ -10,6 +10,7 @@ import (
 	"runtime"
 	"strings"
 	"syscall"
+	"time"
 	"unsafe"
 
 	win "golang.org/x/sys/windows"
@@ -55,6 +56,10 @@ var (
 	iidEnvironmentOptions   = mustGUID("{2fde08a8-1e9a-4766-8c05-95a9ceb9d1c5}")
 	iidScriptAdded          = mustGUID("{b99369f3-9b11-47b5-bc6f-8e7895fcea17}")
 	iidScriptExecuted       = mustGUID("{49511172-cc67-4bca-9923-137112f4c4cc}")
+	iidPermissionRequested  = mustGUID("{15e1c6a3-c72a-4df3-91d7-d097fbec6bfd}")
+	iidWebView4             = mustGUID("{20d02d59-6df2-42dc-bd06-f98a694b1302}")
+	iidDownloadStarting     = mustGUID("{efedc989-c396-41ca-83f7-07f845a55724}")
+	iidNewWindowRequested   = mustGUID("{d4c185fe-c81c-4989-97af-2d3fa7ab5651}")
 	iidWebMessageReceived   = mustGUID("{57213f19-00e6-49fa-8e07-898ea01ecbd2}")
 	iidController2          = mustGUID("{c979903e-d4ca-4228-92eb-47ee3fa96eab}")
 	iidController           = mustGUID("{4d00c0d1-9434-4eb6-8078-8697a560334f}")
@@ -104,12 +109,22 @@ const (
 	webviewGoBack                 = 40
 	webviewGoForward              = 41
 	webviewStop                   = 43
+	webviewAddPermissionRequested = 23
+	webview4AddDownloadStarting   = 75
+	webviewAddNewWindowRequested  = 44
 	webviewGetDocumentTitle       = 48
 
 	navigationGetIsSuccess      = 3
 	navigationGetWebErrorStatus = 4
 
 	messageTryGetWebMessageAsString = 5
+
+	permissionGetUri   = 3
+	permissionPutState = 7
+
+	newWindowGetUri             = 3
+	newWindowPutHandled         = 6
+	newWindowGetIsUserInitiated = 8
 )
 
 // shimSend is how pages send to Go.
@@ -142,7 +157,7 @@ type edgeEvent struct {
 }
 
 type edgeView struct {
-	names      []string // bound functions, for the shim
+	page       pageSetup // for the shim
 	report     func(event)
 	parent     win.HWND
 	controller unsafe.Pointer
@@ -154,7 +169,8 @@ type edgeView struct {
 	want     string // URL to load once ready
 	bounds   win.Rect
 	visible  bool
-	isLoaded bool // loading, as the navigation events say
+	isLoaded bool      // loading, as the navigation events say
+	aborted  time.Time // when its connection was, which a download that starts explains
 
 	// A transparent page is a composition visual over Godot's window,
 	// which gets the mouse's messages: those over the page's elements
@@ -168,7 +184,7 @@ type edgeView struct {
 	inside      bool           // the mouse is over the page's elements
 }
 
-func open(report func(event), names []string) (view, error) {
+func open(report func(event), page pageSetup) (view, error) {
 	if !webview2.tried {
 		webview2.tried = true
 		webview2.err = startWebView2()
@@ -177,7 +193,7 @@ func open(report func(event), names []string) (view, error) {
 		return nil, webview2.err
 	}
 	v := &edgeView{
-		names:  names,
+		page:   page,
 		report: report,
 		parent: win.HWND(DisplayServer.WindowGetNativeHandle(DisplayServer.WindowHandle, DisplayServer.MainWindowId)),
 		bounds: win.Rect{Right: 100, Bottom: 100},
@@ -220,6 +236,9 @@ func startWebView2() error {
 		name = strings.TrimSuffix(filepath.Base(os.Args[0]), ".exe")
 	}
 	folder = filepath.Join(folder, name, "WebView2")
+	if dir := dataFolder(); dir != "" {
+		folder = filepath.Join(dir, "WebView2")
+	}
 	folder16, _ := win.UTF16PtrFromString(folder)
 	options := newEnvironmentOptions()
 	var completed *comObject
@@ -386,7 +405,7 @@ func (v *edgeView) attach(c unsafe.Pointer) {
 		}
 		var token int64
 		starting := newHandler(iidNavigationStarting, func(sender, args uintptr) uintptr {
-			v.isLoaded = true
+			v.isLoaded, v.aborted = true, time.Time{}
 			return sOK
 		})
 		comCall(webview, webviewAddNavigationStarting, starting.ptr(), uintptr(unsafe.Pointer(&token)))
@@ -403,13 +422,48 @@ func (v *edgeView) attach(c unsafe.Pointer) {
 			return sOK
 		})
 		comCall(webview, webviewAddWebMessageReceived, message.ptr(), uintptr(unsafe.Pointer(&token)))
-		v.handlers = append(v.handlers, starting, completedNav, message)
+		newWindow := newHandler(iidNewWindowRequested, func(sender, args uintptr) uintptr {
+			a := asPointer(args)
+			comCall(a, newWindowPutHandled, 1) // or WebView2 opens one of its own
+			var byUser int32
+			comCall(a, newWindowGetIsUserInitiated, uintptr(unsafe.Pointer(&byUser)))
+			var p *uint16
+			if comCall(a, newWindowGetUri, uintptr(unsafe.Pointer(&p))) == sOK {
+				if address := comString(p); byUser != 0 {
+					v.queue(event{kind: eventOpen, text: address})
+				}
+			}
+			return sOK
+		})
+		comCall(webview, webviewAddNewWindowRequested, newWindow.ptr(), uintptr(unsafe.Pointer(&token)))
+		// Serve's pages may use anything; WebView2 asks the user for the others.
+		permission := newHandler(iidPermissionRequested, func(sender, args uintptr) uintptr {
+			a := asPointer(args)
+			var p *uint16
+			if comCall(a, permissionGetUri, uintptr(unsafe.Pointer(&p))) == sOK && ownPage(comString(p)) {
+				comCall(a, permissionPutState, 1) // COREWEBVIEW2_PERMISSION_STATE_ALLOW
+			}
+			return sOK
+		})
+		comCall(webview, webviewAddPermissionRequested, permission.ptr(), uintptr(unsafe.Pointer(&token)))
+		v.handlers = append(v.handlers, starting, completedNav, message, newWindow, permission)
+		// A download ends the navigation to it, whose page stays.
+		var webview4 unsafe.Pointer
+		if comCall(webview, 0, uintptr(unsafe.Pointer(&iidWebView4)), uintptr(unsafe.Pointer(&webview4))) == sOK && webview4 != nil {
+			download := newHandler(iidDownloadStarting, func(sender, args uintptr) uintptr {
+				v.aborted = time.Time{}
+				return sOK
+			})
+			comCall(webview4, webview4AddDownloadStarting, download.ptr(), uintptr(unsafe.Pointer(&token)))
+			comRelease(webview4)
+			v.handlers = append(v.handlers, download)
+		}
 		v.serveFrom(webview)
 		// What was asked for while it was starting.
 		comCall(c, controllerPutBounds, rectArgs(&v.bounds)...)
 		comCall(c, controllerPutIsVisible, boolArg(v.visible))
 		// Pages are loaded once the shim is there for them.
-		script, _ := win.UTF16PtrFromString(shim(shimSend, true, v.names))
+		script, _ := win.UTF16PtrFromString(shim(shimSend, true, v.page))
 		var added *comObject
 		added = newHandler(iidScriptAdded, func(hr, id uintptr) uintptr {
 			added.forget()
@@ -432,6 +486,9 @@ func (v *edgeView) attach(c unsafe.Pointer) {
 		runtime.KeepAlive(script)
 	}
 }
+
+// connectionAborted is also the status of a download.
+const connectionAborted = 9
 
 var webErrors = []string{
 	"the page could not be loaded",
@@ -468,6 +525,10 @@ func (v *edgeView) navigated(args unsafe.Pointer) {
 	reason := webErrors[0]
 	if status >= 0 && int(status) < len(webErrors) {
 		reason = webErrors[status]
+	}
+	if status == connectionAborted {
+		v.aborted = time.Now()
+		return
 	}
 	if reason != "" {
 		v.fail(reason)
@@ -732,6 +793,12 @@ func boolArg(b bool) uintptr {
 }
 
 func service() {
+	for v := range webview2.views {
+		if !v.aborted.IsZero() && time.Since(v.aborted) > time.Second/2 {
+			v.aborted = time.Time{}
+			v.fail(webErrors[connectionAborted])
+		}
+	}
 	events := webview2.events
 	webview2.events = nil
 	for _, e := range events {

@@ -33,6 +33,7 @@ func (v *androidView) requested(f []string) {
 	if f[6] != "" {
 		pr.body, _ = base64.StdEncoding.DecodeString(f[6])
 	}
+	pr.lost = lostBody(pr)
 	androidRequests[id] = pr
 	v.report(event{kind: eventRequest, id: id})
 }
@@ -44,6 +45,9 @@ func (v *androidView) request(id int) (pageRequest, bool) {
 }
 
 func (v *androidView) respond(id int, status int, header http.Header, body []byte) {
+	if status == 0 {
+		status = http.StatusNoContent
+	}
 	// Android has no way to run a script before a page's own, but a page
 	// of Serve's can have it first in its HTML.
 	if media, _, _ := mime.ParseMediaType(header.Get("Content-Type")); media == "text/html" && v.script != "" {
@@ -54,16 +58,3 @@ func (v *androidView) respond(id int, status int, header http.Header, body []byt
 	call("respond", strconv.Itoa(v.id), strconv.Itoa(id), strconv.Itoa(status), escape(headerText(header)),
 		base64.StdEncoding.EncodeToString(body), escape(http.StatusText(status)))
 }
-
-// fetchBodies sends the bodies of the pages' fetches to Serve's origin to
-// the helper first, as WebView doesn't give them to its interceptor, which
-// takes them by their key, in an X-Gd-Body header.
-var fetchBodies = `(function(w){if(w.__gdFetch||!w.gdbrowser||!w.fetch||!w.Request)return;w.__gdFetch=1;
-var f=w.fetch,n=0,origin=` + strconv.Quote(serveURL) + `;
-w.fetch=function(input,init){var r;try{r=new Request(input,init)}catch(e){return f.apply(w,arguments)}
-if(r.method==="GET"||r.method==="HEAD"||r.url.indexOf(origin)!==0)return f.apply(w,arguments);
-return r.arrayBuffer().then(function(b){var a=new Uint8Array(b),s="";
-for(var i=0;i<a.length;i+=32768)s+=String.fromCharCode.apply(null,a.subarray(i,i+32768));
-var k=Date.now().toString(36)+"-"+(++n);w.gdbrowser.putBody(k,btoa(s));
-var h=new Headers(r.headers);h.set("X-Gd-Body",k);
-return f.call(w,r.url,{method:r.method,headers:h,credentials:r.credentials,cache:r.cache,redirect:r.redirect,referrer:r.referrer,integrity:r.integrity,signal:r.signal})})}})(window);`

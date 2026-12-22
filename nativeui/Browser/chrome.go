@@ -24,6 +24,7 @@ import (
 
 	"graphics.gd/classdb/Control"
 	"graphics.gd/classdb/InputEvent"
+	"graphics.gd/classdb/OS"
 	"graphics.gd/variant/Float"
 	"graphics.gd/variant/Vector2"
 	"graphics.gd/variant/Vector3"
@@ -39,18 +40,29 @@ var chromeNames = []string{
 // be opened, or GD_BROWSER=chromium asks for it.
 var chromeChosen bool
 
-// useChrome decides between WebKitGTK and the browser, the first time.
+// firefoxChosen is whether views are Firefox's, when WebKitGTK can't
+// be opened and no Chromium-family browser is installed, or
+// GD_BROWSER=firefox asks for it.
+var firefoxChosen bool
+
+// useChrome decides between WebKitGTK and a browser of its own, the
+// first time: Chromium first, then Firefox.
 func useChrome() bool {
 	if !cTried {
 		cTried = true
-		if os.Getenv("GD_BROWSER") == "chromium" {
-			cErr = errors.New("Browser: GD_BROWSER=chromium")
-		} else {
+		want := os.Getenv("GD_BROWSER")
+		switch want {
+		case "chromium", "firefox":
+			cErr = errors.New("Browser: GD_BROWSER=" + want)
+		default:
 			cErr = cInit()
 		}
-		chromeChosen = cErr != nil && chromeFind() != ""
+		if cErr != nil {
+			chromeChosen = want != "firefox" && chromeFind() != ""
+			firefoxChosen = !chromeChosen && firefoxFind() != ""
+		}
 	}
-	return chromeChosen
+	return chromeChosen || firefoxChosen
 }
 
 func chromeActive() bool { return len(chromeViews) > 0 }
@@ -80,6 +92,9 @@ type chromeBrowser struct {
 	next int
 	// calls are the results Go waits for, by command id.
 	calls map[int]func(result json.RawMessage, err error)
+	// windows are the targets of windows that no view has (yet), and those
+	// that opened them.
+	windows map[string]string
 
 	mu   sync.Mutex
 	in   []chromeMessage // the browser's messages, for service to deliver
@@ -102,18 +117,42 @@ type chromeError struct {
 	Message string `json:"message"`
 }
 
+// browserHome is the home directory of the browsers run, in the game's
+// own data (user://browser), or SetDataDir's. The user's real one has their own browser's
+// data, which other programs have no business in, and mightn't be allowed
+// to open.
+func browserHome() string {
+	if dir := dataFolder(); dir != "" {
+		return dir
+	}
+	return filepath.Join(OS.GetUserDataDir(), "browser")
+}
+
+// browserEnv is the environment of a browser run on the compositor, with
+// home as its home directory.
+func browserEnv(home string) []string {
+	env := []string{"HOME=" + home, "WAYLAND_DISPLAY=" + compositor.path, "XDG_SESSION_TYPE=wayland"}
+	for _, kv := range os.Environ() {
+		k, _, _ := strings.Cut(kv, "=")
+		switch k {
+		case "HOME", "WAYLAND_DISPLAY", "DISPLAY", "XDG_SESSION_TYPE",
+			// These come before HOME, where they're set.
+			"XDG_CONFIG_HOME", "XDG_CACHE_HOME", "XDG_DATA_HOME", "XDG_STATE_HOME":
+			continue
+		}
+		env = append(env, kv)
+	}
+	return env
+}
+
 // chromeStart runs the browser, with its first window that of view id.
 func chromeStart(id int) (*chromeBrowser, error) {
 	path := chromeFind()
 	if path == "" {
-		return nil, errors.New("Browser: neither WebKitGTK nor a Chromium-family browser (" + strings.Join(chromeNames[:3], ", ") + "...) is installed")
+		return nil, errors.New("Browser: neither WebKitGTK nor a Chromium-family browser (" + strings.Join(chromeNames[:3], ", ") + "...) nor Firefox is installed")
 	}
-	data := os.Getenv("XDG_DATA_HOME")
-	if data == "" {
-		home, _ := os.UserHomeDir()
-		data = filepath.Join(home, ".local", "share")
-	}
-	dir := filepath.Join(data, programName(), "chromium")
+	home := browserHome()
+	dir := filepath.Join(home, "chromium")
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		return nil, errors.New("Browser: " + err.Error())
 	}
@@ -131,21 +170,17 @@ func chromeStart(id int) (*chromeBrowser, error) {
 		"--ozone-platform=wayland",
 		"--remote-debugging-pipe",
 		"--user-data-dir="+dir,
+		"--password-store=basic", // not the desktop's, which may ask to be unlocked, or not answer
 		"--no-first-run",
 		"--no-default-browser-check",
 		"--hide-crash-restore-bubble",
 		"--disable-features=Translate,MediaRouter",
 		"--app="+chromeBlank(id),
 	)
-	env := []string{"WAYLAND_DISPLAY=" + compositor.path, "XDG_SESSION_TYPE=wayland",
+	env := append(browserEnv(home),
 		// Chromium's own builds want keys for Google's services, and say so
 		// in a bar above the page otherwise.
-		"GOOGLE_API_KEY=no", "GOOGLE_DEFAULT_CLIENT_ID=no", "GOOGLE_DEFAULT_CLIENT_SECRET=no"}
-	for _, kv := range os.Environ() {
-		if k, _, _ := strings.Cut(kv, "="); k != "WAYLAND_DISPLAY" && k != "DISPLAY" && k != "XDG_SESSION_TYPE" && !strings.HasPrefix(k, "GOOGLE_") {
-			env = append(env, kv)
-		}
-	}
+		"GOOGLE_API_KEY=no", "GOOGLE_DEFAULT_CLIENT_ID=no", "GOOGLE_DEFAULT_CLIENT_SECRET=no")
 	cmd.Env = env
 	cmd.ExtraFiles = []*os.File{cmdIn, cmdOut}
 	if err := cmd.Start(); err != nil {
@@ -157,7 +192,7 @@ func chromeStart(id int) (*chromeBrowser, error) {
 	}
 	cmdIn.Close()
 	cmdOut.Close()
-	b := &chromeBrowser{cmd: cmd, out: out, calls: map[int]func(json.RawMessage, error){}}
+	b := &chromeBrowser{cmd: cmd, out: out, calls: map[int]func(json.RawMessage, error){}, windows: map[string]string{}}
 	go b.read(in)
 	go func() {
 		cmd.Wait()
@@ -166,6 +201,17 @@ func chromeStart(id int) (*chromeBrowser, error) {
 		b.mu.Unlock()
 	}()
 	b.call("", "Target.setDiscoverTargets", map[string]any{"discover": true}, nil)
+	// Serve's pages may use anything; it asks the user for the others.
+	b.call("", "Browser.grantPermissions", map[string]any{"origin": strings.TrimSuffix(chromeServeURL, "/"), "permissions": []string{
+		"audioCapture", "videoCapture", "displayCapture", "geolocation", "notifications", "clipboardReadWrite", "clipboardSanitizedWrite",
+		"midi", "midiSysex", "idleDetection", "sensors", "wakeLockScreen", "durableStorage", "storageAccess", "automaticFullscreen", "localFonts", "windowManagement", "speakerSelection",
+	}}, func(_ json.RawMessage, err error) {
+		if err != nil { // an older browser doesn't know them all
+			b.call("", "Browser.grantPermissions", map[string]any{"origin": strings.TrimSuffix(chromeServeURL, "/"), "permissions": []string{
+				"audioCapture", "videoCapture", "geolocation", "notifications", "clipboardReadWrite", "clipboardSanitizedWrite"}}, nil)
+		}
+	})
+	b.call("", "Browser.setDownloadBehavior", map[string]any{"behavior": "allow", "downloadPath": downloadDir()}, nil)
 	return b, nil
 }
 
@@ -285,12 +331,16 @@ func chromeEvent(m chromeMessage) {
 				Type     string `json:"type"`
 				Title    string `json:"title"`
 				URL      string `json:"url"`
+				OpenerID string `json:"openerId"`
 			} `json:"targetInfo"`
 		}
 		if json.Unmarshal(m.Params, &p) != nil || p.TargetInfo.Type != "page" {
 			return
 		}
 		t := p.TargetInfo
+		if m.Method == "Target.targetCreated" {
+			chromeNow.windows[t.TargetID] = t.OpenerID
+		}
 		for _, v := range chromeViews {
 			if v.target == "" && v.first && chromeIsBlank(t.URL, v.cid) {
 				v.attach(t.TargetID)
@@ -299,12 +349,26 @@ func chromeEvent(m chromeMessage) {
 				v.pageTitle = t.Title
 			}
 		}
+		if opener, ok := chromeNow.windows[t.TargetID]; ok && t.URL != "" && t.URL != "about:blank" && !strings.HasPrefix(t.URL, "data:") {
+			// A window that a page opened: a view's own are blank until
+			// it has them.
+			delete(chromeNow.windows, t.TargetID)
+			chromeNow.call("", "Target.closeTarget", map[string]any{"targetId": t.TargetID}, nil)
+			for _, v := range chromeViews {
+				if v.target == opener || opener == "" && len(chromeViews) == 1 {
+					v.report(event{kind: eventOpen, text: fromChrome(t.URL)})
+					return
+				}
+			}
+			openOutside(t.URL)
+		}
 		return
 	case "Target.targetDestroyed":
 		var p struct {
 			TargetID string `json:"targetId"`
 		}
 		json.Unmarshal(m.Params, &p)
+		delete(chromeNow.windows, p.TargetID)
 		for _, v := range chromeViews {
 			if v.target == p.TargetID {
 				v.lost()
@@ -348,7 +412,7 @@ type chromeView struct {
 	paused   map[int]pageRequest
 }
 
-func openChrome(report func(event), names []string) (view, error) {
+func openChrome(report func(event), page pageSetup) (view, error) {
 	if compositor == nil {
 		startCompositor()
 		if compositor == nil {
@@ -360,7 +424,7 @@ func openChrome(report func(event), names []string) (view, error) {
 	v := &chromeView{
 		compView: compView{cid: id},
 		report:   report,
-		shim:     shim(chromeShimSend, true, names) + chromeSizeScript + chromeNoMenuScript,
+		shim:     shim(chromeShimSend, true, page) + chromeSizeScript + chromeNoMenuScript,
 		hitAll:   true,
 		requests: map[int]string{},
 		paused:   map[int]pageRequest{},
@@ -413,6 +477,7 @@ const chromeNoMenuScript = `window.addEventListener("contextmenu",function(e){e.
 
 func (v *chromeView) attach(target string) {
 	v.target = target
+	delete(chromeNow.windows, target)
 	chromeNow.call("", "Target.attachToTarget", map[string]any{"targetId": target, "flatten": true}, func(r json.RawMessage, err error) {
 		var a struct {
 			SessionID string `json:"sessionId"`
@@ -431,6 +496,7 @@ func (v *chromeView) attach(target string) {
 		b.call(v.session, "Runtime.addBinding", map[string]any{"name": "gdChromeTitle"}, nil)
 		b.call(v.session, "Runtime.enable", nil, nil) // for its bindings' calls
 		b.call(v.session, "Page.enable", nil, nil)
+		b.call(v.session, "Page.setInterceptFileChooserDialog", map[string]any{"enabled": true}, nil)
 		b.call(v.session, "Page.addScriptToEvaluateOnNewDocument", map[string]any{"source": v.shim}, nil)
 		b.call(v.session, "Fetch.enable", map[string]any{"patterns": []map[string]any{{"urlPattern": chromeServeURL + "*", "requestStage": "Request"}}}, nil)
 		if v.clear {
@@ -538,6 +604,33 @@ func (v *chromeView) event(method string, params json.RawMessage) {
 		if p.FrameID == v.target {
 			v.isLoading = method == "Page.frameStartedLoading"
 		}
+	case "Page.fileChooserOpened":
+		var p struct {
+			Mode string `json:"mode"`
+			Node int    `json:"backendNodeId"`
+		}
+		if json.Unmarshal(params, &p) != nil || p.Node == 0 {
+			return // showOpenFilePicker's, which can't be answered
+		}
+		several := "0"
+		if p.Mode == "selectMultiple" {
+			several = "1"
+		}
+		chromeNow.call(v.session, "DOM.describeNode", map[string]any{"backendNodeId": p.Node}, func(r json.RawMessage, err error) {
+			var d struct {
+				Node struct {
+					Attributes []string `json:"attributes"`
+				} `json:"node"`
+			}
+			json.Unmarshal(r, &d)
+			accept := ""
+			for i := 0; i+1 < len(d.Node.Attributes); i += 2 {
+				if d.Node.Attributes[i] == "accept" {
+					accept = d.Node.Attributes[i+1]
+				}
+			}
+			v.report(event{kind: eventFiles, id: p.Node, text: several + "\n" + accept})
+		})
 	case "Page.loadEventFired":
 		if v.ready && v.pageURL != "" {
 			v.report(event{kind: eventLoaded})
@@ -792,3 +885,13 @@ func (v *chromeView) cursor() Control.CursorShape { return Control.CursorArrow }
 
 func (v *chromeView) menu() (items []menuItem, at rect, state int) { return nil, rect{}, 0 }
 func (v *chromeView) choose(i int)                                 {}
+
+// asker's: the browser asks the user for permissions itself.
+
+func (v *chromeView) allow(id int, yes bool) {}
+
+func (v *chromeView) files(id int, paths []string) {
+	if v.live() && len(paths) > 0 {
+		chromeNow.call(v.session, "DOM.setFileInputFiles", map[string]any{"backendNodeId": id, "files": paths}, nil)
+	}
+}

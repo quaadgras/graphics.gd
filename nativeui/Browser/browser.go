@@ -8,7 +8,8 @@
 //   - Linux and the BSDs: WebKitGTK (libwebkit2gtk-4.1 or 4.0), on X11
 //     (or XWayland) and on Wayland. Without it, on Linux, an installed
 //     browser of Chromium's family (Chromium, Chrome, Edge, Brave), run
-//     as a program of its own and drawn in the Browser's place.
+//     as a program of its own and drawn in the Browser's place, or
+//     Firefox, driven over WebDriver BiDi.
 //   - Web: an iframe over the canvas.
 //
 // A Browser is a Control: the page covers the rectangle the Control has in
@@ -99,7 +100,39 @@
 //     own, and it has no context menu. A transparent page is drawn over a key
 //     color that Godot takes as transparent: what the page draws
 //     translucent is drawn opaque, over a near black. Its site data is
-//     kept in ~/.local/share/<project name>/chromium.
+//     kept in user://browser/chromium.
+//   - Firefox, when neither WebKitGTK nor a Chromium-family browser is
+//     installed (or GD_BROWSER=firefox), is driven over WebDriver BiDi
+//     instead. It is drawn as a Chromium is, its pages are of
+//     https://app.localhost/ where Serve's are, its <select>s are its
+//     own, and it has no context menu. Its UI is hidden with
+//     userChrome.css, with the crop of the browser's UI above the page
+//     as a fallback. A transparent page is drawn over the same key
+//     color, painted behind the page only where the page's own
+//     backgrounds are transparent: what the page draws
+//     translucent is drawn opaque, over a near black. Its site data is
+//     kept in user://browser/firefox.
+//   - A page that opens a new window (a link with target=_blank, or
+//     window.open), as the user clicks or types, opens it in the user's
+//     default browser if it's an http:// or https:// address. Any other,
+//     Serve's included, doesn't open. window.open returns null, or a
+//     window that closes at once. On the web, the browser that the game
+//     runs in opens the window itself. SetDomains changes this.
+//   - Serve's pages may use the camera, microphone, location, clipboard
+//     and notifications without the user being asked; for another site's,
+//     the user is, by the browser or by a dialog of Godot's (WebKitGTK,
+//     Android). The operating system may still ask for the program, which
+//     needs a reason in its export on macOS and iOS (privacy/...), and the
+//     permissions on Android (permissions/camera, record_audio,
+//     modify_audio_settings, access_fine_location). WebKit has no
+//     notifications on macOS and iOS, nor location on macOS, and Android's
+//     WebView no notifications, nor lets pages read the clipboard.
+//   - Downloads go to the user's downloads folder. On macOS, iOS and
+//     Android, that's those of Serve's pages, and what pages make
+//     themselves (blob: and data: links with a download attribute).
+//   - SetDomains works in a page's own links, not in those of its frames.
+//     On the web it works in pages of the game's origin, Serve's, but not
+//     in another site's.
 //   - Overlay's children are drawn over the page on Windows, macOS and
 //     Linux. On X11 that's by a transparent window of their own, as on
 //     Windows and macOS: this needs the project setting
@@ -107,8 +140,13 @@
 //     desktop that composites its windows. On Wayland, Godot draws them
 //     over the page as any child. On Android, iOS and the web, and
 //     without the setting, the overlay is drawn under the page.
+//   - A Chromium's or Firefox's home directory is user://browser, or
+//     SetDataDir's, not the user's: it doesn't open their own browser's
+//     data, nor see fonts and certificates that are only installed in
+//     their home.
 //   - Each platform keeps the site data (cookies, storage) of the program
-//     in its usual place: ~/.local/share/<project name> on Linux,
+//     in its usual place, unless SetDataDir says where:
+//     ~/.local/share/<project name> on Linux (WebKitGTK's),
 //     %LOCALAPPDATA%\<project name>\WebView2 on Windows, the app's own
 //     container on macOS, iOS and Android.
 package Browser
@@ -118,6 +156,7 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"net/url"
 	"strconv"
 	"strings"
 	"sync"
@@ -161,6 +200,13 @@ type Instance struct {
 	evals    map[int]func(string, error) // waiting for their result
 
 	clear bool // SetTransparent
+
+	domains []string // SetDomains', nil if it wasn't called
+	key     string   // openFrame's
+
+	dialogs []dialog // what the page asks the user, in turn
+
+	bodies []sentBody // bodyFrame's, for their requests
 
 	// Bind's.
 	binds   map[string]*binding
@@ -406,13 +452,13 @@ func parseHits(text string) (rs []rect, all bool, width int) {
 // shim is the script that defines gd in a page, before the page's own
 // scripts run where the platform allows, given a JavaScript function that
 // sends a string to Go. topOnly leaves frames inside the page without it.
-func shim(send string, topOnly bool, names []string) string {
+func shim(send string, topOnly bool, page pageSetup) string {
 	top := ""
 	if topOnly {
 		top = "if(w!==w.top)return;"
 	}
-	list, _ := json.Marshal(names)
-	if names == nil {
+	list, _ := json.Marshal(page.names)
+	if page.names == nil {
 		list = []byte("[]")
 	}
 	return `(function(w){` + top + `if(w.gd&&w.gd._receive)return;
@@ -456,7 +502,7 @@ try{toGo("\u0001c"+JSON.stringify({s:session,i:i,n:n,a:a}))}catch(x){delete call
 Object.defineProperty(gd,"_settle",{value:function(s,i,ok,v){if(s!==session)return;
 var c=calls[i];if(!c)return;delete calls[i];if(ok)c[0](v);else c[1](new Error(v))}});
 gd._define(` + string(list) + `);
-w.gd=gd})(window);`
+` + domainsShim(!topOnly, page) + savesShim(page) + `w.gd=gd})(window);`
 }
 
 // view is a platform's browser view, at the top left of the main window
@@ -516,7 +562,26 @@ const (
 	eventResult  // text is the JSON value of an evalScript
 	eventError   // the eval could not run, text says why
 	eventRequest // the page asked the Browser's origin for id
+	eventOpen    // the page wants text, an address, in a new window
+	eventAsk     // the page asks for a permission (asker)
+	eventFiles   // the page asks for files (asker)
 )
+
+// openOutside opens a page that a view's page wants in a new window (a
+// link with target=_blank, window.open) in the user's own browser.
+func openOutside(address string) {
+	if isOutside(address) {
+		_ = OS.ShellOpen(address)
+	}
+}
+
+// isOutside reports whether openOutside may open address: pages choose
+// it, so nothing but web pages, which other programs or files may not be,
+// and none of Serve's, which only the game can answer.
+func isOutside(address string) bool {
+	u, err := url.Parse(address)
+	return err == nil && (u.Scheme == "http" || u.Scheme == "https") && u.Host != "" && u.Host != "app.localhost"
+}
 
 // errUnavailable is the error on platforms with no browser engine.
 var errUnavailable = errors.New("Browser: there is no web browser on this platform")
@@ -532,7 +597,7 @@ func (b *Instance) EnterTree() {
 	if b.view != nil || b.err != nil {
 		return
 	}
-	b.view, b.err = open(b.report, b.names)
+	b.view, b.err = open(b.report, b.setup())
 	if b.err != nil {
 		b.view = nil
 		b.Failed.Emit(b.err.Error())
@@ -553,6 +618,7 @@ func (b *Instance) EnterTree() {
 func (b *Instance) ExitTree() {
 	if b.view != nil {
 		b.stopDrawn()
+		b.closeDialogs()
 		b.view.close()
 		b.view = nil
 		shownChanged(b, false)
@@ -575,6 +641,9 @@ func (b *Instance) report(e event) {
 		if len(b.names) > 0 && b.view != nil {
 			b.view.eval(defineScript(b.names), 0) // for those bound since gd was made
 		}
+		if b.domains != nil && b.view != nil {
+			b.view.eval(domainsScript(b.domains, ""), 0) // if set since
+		}
 		b.Loaded.Emit()
 	case eventFailed:
 		b.Failed.Emit(e.text)
@@ -586,11 +655,26 @@ func (b *Instance) report(e event) {
 			if text, ok := strings.CutPrefix(e.text, callFrame); ok {
 				b.called(text)
 			}
+			if text, ok := strings.CutPrefix(e.text, bodyFrame); ok {
+				b.bodySent(text)
+			}
+			if text, ok := strings.CutPrefix(e.text, saveFrame); ok {
+				b.saved(text)
+			}
+			if text, ok := strings.CutPrefix(e.text, openFrame); ok {
+				b.clicked(text)
+			}
 			return
 		}
 		b.Message.Emit(strings.TrimPrefix(e.text, frameMark))
 	case eventRequest:
 		b.request(e.id)
+	case eventOpen:
+		b.opened(e.text)
+	case eventAsk:
+		b.ask(e.id, e.text)
+	case eventFiles:
+		b.askFiles(e.id, e.text)
 	case eventResult, eventError:
 		result, ok := b.evals[e.id]
 		if !ok {

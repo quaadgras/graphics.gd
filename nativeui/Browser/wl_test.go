@@ -303,3 +303,56 @@ func TestCompositor(t *testing.T) {
 		t.Fatalf("no error before the disconnect: %q", all)
 	}
 }
+
+// Destroying a parent surface before its subsurface's surface must not
+// panic in removeChild (Firefox tears down in that order).
+func TestSubsurfaceParentDestroyedFirst(t *testing.T) {
+	t.Setenv("XDG_RUNTIME_DIR", t.TempDir())
+	s, err := newWlServer("gd-browser-sub-test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.close()
+	go s.serve()
+	conn, err := net.DialUnix("unix", nil, &net.UnixAddr{Name: s.path, Net: "unix"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer conn.Close()
+	c := &wlTestClient{t: t, conn: conn, next: 1}
+	registry := c.id()
+	c.send(1, wlDisplayGetRegistry, registry)
+	done := c.id()
+	c.send(1, wlDisplaySync, done)
+	c.wait(done, wlCallbackDoneEvent)
+	globals := map[string]uint32{}
+	for _, e := range c.events {
+		if e.obj == registry && e.op == wlRegistryGlobalEvent {
+			globals[string(e.body[8:8+e.u(1)-1])] = e.u(0)
+		}
+	}
+	bind := func(name string, version uint32) uint32 {
+		g, ok := globals[name]
+		if !ok {
+			t.Fatalf("no %s", name)
+		}
+		id := c.id()
+		c.send(registry, wlRegistryBind, g, name, version, id)
+		return id
+	}
+	compositor := bind("wl_compositor", 4)
+	subcompositor := bind("wl_subcompositor", 1)
+	parent := c.id()
+	c.send(compositor, wlCompositorCreateSurface, parent)
+	child := c.id()
+	c.send(compositor, wlCompositorCreateSurface, child)
+	sub := c.id()
+	c.send(subcompositor, wlSubcompositorGetSubsurface, sub, child, parent)
+	c.send(child, wlSurfaceCommit)
+	c.roundtrip()
+	// Parent first, then the child's surface: the subsurface's
+	// parent is already nil when the child's gone handler runs.
+	c.send(parent, wlSurfaceDestroy)
+	c.send(child, wlSurfaceDestroy)
+	c.roundtrip()
+}

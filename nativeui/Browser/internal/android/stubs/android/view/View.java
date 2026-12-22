@@ -7,5 +7,7 @@ public class View {
 	public void setVisibility(int visibility) {}
 	public void setLayoutParams(ViewGroup.LayoutParams params) {}
 	public void setBackgroundColor(int color) {}
+	public boolean postDelayed(Runnable action, long delayMillis) { return true; }
+	public boolean post(Runnable action) { return true; }
 	public boolean dispatchTouchEvent(MotionEvent event) { return false; }
 }

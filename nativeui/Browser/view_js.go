@@ -48,14 +48,14 @@ type iframeView struct {
 	through  bool
 }
 
-func open(report func(event), names []string) (view, error) {
+func open(report func(event), page pageSetup) (view, error) {
 	document := js.Global().Get("document")
 	if !document.Truthy() || !document.Get("body").Truthy() {
 		return nil, errUnavailable
 	}
 	v := &iframeView{report: report, all: true}
 	// Made in this realm, so that the page's gd calls Go directly.
-	v.installer = js.Global().Get("Function").New("window", "send", shim("send", false, names))
+	v.installer = js.Global().Get("Function").New("window", "send", shim("send", false, page))
 	v.frame = document.Call("createElement", "iframe")
 	style := v.frame.Get("style")
 	style.Set("position", "fixed")

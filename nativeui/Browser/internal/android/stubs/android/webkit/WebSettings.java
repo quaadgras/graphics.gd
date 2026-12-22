@@ -8,4 +8,5 @@ public abstract class WebSettings {
 	public abstract void setBuiltInZoomControls(boolean enabled);
 	public abstract void setDisplayZoomControls(boolean enabled);
 	public abstract void setAllowFileAccess(boolean allow);
+	public abstract void setSupportMultipleWindows(boolean support);
 }

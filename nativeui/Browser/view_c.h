@@ -1,9 +1,9 @@
-enum { BV_FINISHED, BV_FAILED, BV_MESSAGE, BV_RESULT, BV_ERROR, BV_REQUEST };
+enum { BV_FINISHED, BV_FAILED, BV_MESSAGE, BV_RESULT, BV_ERROR, BV_REQUEST, BV_OPEN, BV_ASK, BV_FILES };
 
 // bv_init loads the platform's browser engine; offscreen (GTK only) is for
 // a Godot that can't have a child window (Wayland): every view is then
 // made with bv_new_offscreen.
-int bv_init(char *err, int errlen, const char *prgname, int offscreen);
+int bv_init(char *err, int errlen, const char *prgname, const char *data_dir, int offscreen);
 // bv_wayland (GTK only), before bv_init, has offscreen views made as
 // windows on the Wayland display at socket instead (the Browser's
 // compositor, wl_*.go), which WebKit draws with the GPU if gpu.
@@ -41,7 +41,14 @@ void bv_focus(void);
 // header (lines of "Name: value"), each NUL-terminated, and its body, all
 // malloc'd for bv_free; 0 if the request is gone. bv_respond answers it,
 // with header in the same form, and lets it go.
-int bv_request(int id, char **method, char **url, char **header, void **body, long *body_n);
+int bv_request(int id, char **method, char **url, char **header);
+void bv_body(int id, void **body, long *body_n); // before bv_respond
+
+// A page's BV_ASK event asks for the permissions its text names, and its
+// BV_FILES for files (see asker), each answered once by its id: paths are
+// separated by newlines, or NULL if the user chose none.
+void bv_allow(int id, int yes);
+void bv_files(int id, const char *paths);
 void bv_respond(int id, int status, const char *header, const void *body, long body_n);
 void bv_free(void *p);
 
