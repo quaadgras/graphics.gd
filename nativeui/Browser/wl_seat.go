@@ -56,6 +56,7 @@ type wlSeat struct {
 	keyFocus *wlSurface
 	mods     uint32
 	keymap   wlKeymap
+	texts    []*wlTextInput
 
 	// The clipboard: the page's (a data source of a client's) and what it
 	// holds as text, for Godot; and Godot's, as offered to pages.
@@ -135,6 +136,11 @@ func (st *wlSeat) surfaceGone(s *wlSurface) {
 	}
 	if st.keyFocus == s {
 		st.keyFocus = nil
+	}
+	for _, t := range st.texts {
+		if t.entered == s {
+			t.focus(nil)
+		}
 	}
 }
 
@@ -449,6 +455,11 @@ func (st *wlSeat) setKeyFocus(s *wlSurface) {
 		}
 	}
 	st.keyFocus = s
+	defer func() {
+		for _, t := range st.texts {
+			t.focus(s)
+		}
+	}()
 	if s == nil {
 		return
 	}

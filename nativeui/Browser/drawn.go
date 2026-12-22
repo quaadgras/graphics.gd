@@ -12,6 +12,7 @@ import (
 	"graphics.gd/classdb/Shader"
 	"graphics.gd/classdb/ShaderMaterial"
 	"graphics.gd/classdb/Texture2D"
+	"graphics.gd/classdb/Window"
 	"graphics.gd/variant/Float"
 	"graphics.gd/variant/Object"
 	"graphics.gd/variant/Rect2"
@@ -74,6 +75,17 @@ type keyedView interface {
 type drawnLayer struct {
 	tex        Texture2D.Instance
 	x, y, w, h float64
+	part       [4]float64 // what it shows of tex: x, y, w, h, of 1 (all of it if zero)
+}
+
+// A typedView takes an input method's text.
+type typedView interface {
+	// editing is where the caret is, in the view's pixels, if text is being
+	// edited in the page.
+	editing() (caret rect, ok bool)
+	// compose shows text being composed, with its caret from byte from to
+	// to.
+	compose(text string, from, to int)
 }
 
 // menuItem is an <option> of a <select>, or the label of an <optgroup>.
@@ -84,6 +96,13 @@ type menuItem struct {
 
 // drawn is the state of a Browser whose page is a drawnView.
 type drawn struct {
+	// An input method's: on while the page's text is edited, with its
+	// caret, and what is being composed.
+	typing     bool
+	caret      rect
+	composed   string
+	composedAt Vector2i.XY
+
 	view     drawnView
 	texture  ImageTexture.Instance
 	image    Image.Instance
@@ -223,6 +242,7 @@ func (b *Instance) processDrawn() {
 		}
 		b.AsCanvasItem().QueueRedraw()
 	}
+	b.processTyping()
 	b.processMenu()
 	if shape := v.cursor(); shape != b.drawn.cursor {
 		b.drawn.cursor = shape
@@ -307,14 +327,19 @@ func (b *Instance) Draw() {
 				Position: Vector2.XY{X: Float.X(x0 * sx), Y: Float.X(y0 * sy)},
 				Size:     Vector2.XY{X: Float.X((x1 - x0) * sx), Y: Float.X((y1 - y0) * sy)},
 			}
-			if x0 == l.x && y0 == l.y && x1 == l.x+l.w && y1 == l.y+l.h {
+			part := l.part
+			if part == ([4]float64{}) {
+				part = [4]float64{0, 0, 1, 1}
+			}
+			if x0 == l.x && y0 == l.y && x1 == l.x+l.w && y1 == l.y+l.h && part == ([4]float64{0, 0, 1, 1}) {
 				b.AsCanvasItem().DrawTextureRect(l.tex, to, false)
 				continue
 			}
 			ts := l.tex.GetSize()
-			px, py := float64(ts.X)/l.w, float64(ts.Y)/l.h
+			px, py := float64(ts.X)*part[2]/l.w, float64(ts.Y)*part[3]/l.h
+			ox, oy := float64(ts.X)*part[0], float64(ts.Y)*part[1]
 			b.AsCanvasItem().DrawTextureRectRegion(l.tex, to, Rect2.PositionSize{
-				Position: Vector2.XY{X: Float.X((x0 - l.x) * px), Y: Float.X((y0 - l.y) * py)},
+				Position: Vector2.XY{X: Float.X(ox + (x0-l.x)*px), Y: Float.X(oy + (y0-l.y)*py)},
 				Size:     Vector2.XY{X: Float.X((x1 - x0) * px), Y: Float.X((y1 - y0) * py)},
 			})
 		}
@@ -361,4 +386,58 @@ func (b *Instance) HasPoint(point Vector2.XY) bool {
 	}
 	scale := b.pixelScale()
 	return b.drawn.view.takes(float64(point.X*scale.X), float64(point.Y*scale.Y))
+}
+
+// processTyping turns Godot's input method on while text is being edited in
+// the page, at its caret, and shows there what is being composed.
+func (b *Instance) processTyping() {
+	v, ok := b.drawn.view.(typedView)
+	if !ok {
+		return
+	}
+	caret, on := v.editing()
+	on = on && b.visible && b.AsControl().HasFocus()
+	win := Window.Get(b.AsNode())
+	if win == Window.Nil {
+		return
+	}
+	id := DisplayServer.Window(win.GetWindowId())
+	if on != b.drawn.typing {
+		b.drawn.typing = on
+		b.drawn.caret = rect{}
+		DisplayServer.WindowSetImeActive(on, id)
+		if !on {
+			v.compose("", 0, 0)
+		}
+	}
+	if !on {
+		return
+	}
+	if caret != b.drawn.caret {
+		b.drawn.caret = caret
+		at := Vector2i.XY{X: int32(b.placed.x + caret.x), Y: int32(b.placed.y + caret.y + caret.h)}
+		DisplayServer.WindowSetImePosition(at, id)
+		DisplayServer.WindowSetImeRect(Rect2i.PositionSize{
+			Position: Vector2i.XY{X: at.X, Y: at.Y - int32(caret.h)},
+			Size:     Vector2i.XY{X: int32(max(caret.w, 1)), Y: int32(max(caret.h, 1))},
+		}, id)
+	}
+	text, selection := DisplayServer.ImeGetText(), DisplayServer.ImeGetSelection()
+	if text != b.drawn.composed || selection != b.drawn.composedAt {
+		b.drawn.composed, b.drawn.composedAt = text, selection
+		from, to := composedBytes(text, int(selection.X), int(selection.Y))
+		v.compose(text, from, to)
+	}
+}
+
+// composedBytes turns Godot's selection in composed text, from character
+// start for n (to the end if negative), into bytes.
+func composedBytes(text string, start, n int) (from, to int) {
+	runes := []rune(text)
+	start = min(max(start, 0), len(runes))
+	end := len(runes)
+	if n >= 0 {
+		end = min(start+n, len(runes))
+	}
+	return len(string(runes[:start])), len(string(runes[:end]))
 }

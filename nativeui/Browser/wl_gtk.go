@@ -9,6 +9,7 @@ import "C"
 
 import (
 	"encoding/binary"
+	"math"
 	"os"
 	"strconv"
 	"unsafe"
@@ -162,6 +163,10 @@ type compView struct {
 	wl  wlLayers // its window's surfaces
 
 	placedW, placedH int     // the size Go places it at, in Godot's pixels
+	scale            float64 // Godot's pixels to the window's units, 1 if 0
+	secret           bool    // a password is being typed, as the page says
+	composing        string  // an input method's text, as last shown
+	typed            string  // and what it has finished, to insert at once
 	frameW, frameH   float64 // its window's, less top, in the compositor's units
 	// top is the window's rows above the page (a browser's UI), which
 	// Godot doesn't draw: the window is that much taller than the view.
@@ -232,7 +237,7 @@ func (v *compView) layers() (out []drawnLayer, w, h float64, changed bool) {
 		if st.tex == Texture2D.Nil {
 			continue
 		}
-		out = append(out, drawnLayer{tex: st.tex, x: float64(l.x), y: float64(l.y - int32(v.top)), w: float64(l.w), h: float64(l.h)})
+		out = append(out, drawnLayer{tex: st.tex, x: float64(l.x), y: float64(l.y - int32(v.top)), w: float64(l.w), h: float64(l.h), part: l.part})
 	}
 	for key, st := range ls.states {
 		if !seen[key] {
@@ -377,8 +382,64 @@ func (st *wlLayerState) free() {
 func (v *compView) configure(w, h int) {
 	v.placedW, v.placedH = w, h
 	if compositor != nil {
-		compositor.comp.configure(v.cid, int32(w), int32(h+v.top))
+		z := v.pixels()
+		compositor.comp.configure(v.cid, int32(math.Round(float64(w)/z)), int32(math.Round(float64(h)/z))+int32(v.top))
 	}
+}
+
+// pixels is how many of Godot's pixels make one of the window's units.
+func (v *compView) pixels() float64 {
+	if v.scale <= 0 {
+		return 1
+	}
+	return v.scale
+}
+
+// rescale sets pixels, and tells the browser, which draws that much finer.
+func (v *compView) rescale(z float64) {
+	if z <= 0 || z == v.pixels() {
+		return
+	}
+	v.scale = z
+	if compositor != nil {
+		compositor.comp.setScale(z)
+	}
+	v.configure(v.placedW, v.placedH)
+}
+
+// typing's: an input method's text, as it's composed.
+
+func (v *compView) editing() (caret rect, ok bool) {
+	if compositor == nil {
+		return rect{}, false
+	}
+	v.insert()
+	r, ok := compositor.comp.editing(v.cid)
+	if !ok || v.secret {
+		return rect{}, false
+	}
+	z := v.pixels()
+	px := func(n int32) int { return int(math.Round(float64(n) * z)) }
+	return rect{px(r.x), px(r.y - int32(v.top)), px(r.w), px(r.h)}, true
+}
+
+// insert gives the page what an input method has typed.
+func (v *compView) insert() {
+	if v.typed == "" {
+		return
+	}
+	if compositor.comp.insert(v.typed) {
+		v.composing = "" // it took the place of what was
+	}
+	v.typed = ""
+}
+
+func (v *compView) compose(text string, from, to int) {
+	if text == "" && v.composing == "" {
+		return
+	}
+	v.composing = text
+	compositor.comp.compose(text, int32(from), int32(to))
 }
 
 // cut sets the window's rows above the page.
@@ -520,6 +581,9 @@ func (v *compView) wlInput(event InputEvent.Instance, scale Vector2.XY) bool {
 	if key, ok := Object.As[InputEventKey.Instance](event); ok {
 		code := linuxKey(key)
 		pressed := key.AsInputEvent().IsPressed()
+		if code != 0 {
+			v.insert()
+		}
 		mods := wlMods(event)
 		var sym uint32
 		if pressed {
@@ -532,6 +596,12 @@ func (v *compView) wlInput(event InputEvent.Instance, scale Vector2.XY) bool {
 		if code == 0 {
 			if sym == 0 {
 				return false
+			}
+			if text := key.Unicode(); text > 0 {
+				if _, ok := c.editing(id); ok && !v.secret {
+					v.typed += string(rune(text)) // with the rest of it, that follows
+					return true
+				}
 			}
 			// A key Godot can't place, typing a character: a key of no
 			// keyboard's, pressed and let go.

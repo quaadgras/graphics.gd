@@ -45,3 +45,6 @@ func openOffscreen(func(event), string) (view, error) { panic("unreachable") }
 // bodiesCrash is whether asking for a body with a Blob in it ends the
 // program: here it has none.
 const bodiesCrash = false
+
+// printsItself is whether window.print does something: WebKit leaves it to the program.
+const printsItself = false

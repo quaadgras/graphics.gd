@@ -131,11 +131,13 @@ func browserHome() string {
 // browserEnv is the environment of a browser run on the compositor, with
 // home as its home directory.
 func browserEnv(home string) []string {
-	env := []string{"HOME=" + home, "WAYLAND_DISPLAY=" + compositor.path, "XDG_SESSION_TYPE=wayland"}
+	env := []string{"HOME=" + home,
+		"GTK_IM_MODULE=wayland", // input methods are the compositor's, from Godot
+		"WAYLAND_DISPLAY=" + compositor.path, "XDG_SESSION_TYPE=wayland"}
 	for _, kv := range os.Environ() {
 		k, _, _ := strings.Cut(kv, "=")
 		switch k {
-		case "HOME", "WAYLAND_DISPLAY", "DISPLAY", "XDG_SESSION_TYPE",
+		case "HOME", "GTK_IM_MODULE", "WAYLAND_DISPLAY", "DISPLAY", "XDG_SESSION_TYPE",
 			// These come before HOME, where they're set.
 			"XDG_CONFIG_HOME", "XDG_CACHE_HOME", "XDG_DATA_HOME", "XDG_STATE_HOME":
 			continue
@@ -168,6 +170,7 @@ func chromeStart(id int) (*chromeBrowser, error) {
 	}
 	cmd := exec.Command(path,
 		"--ozone-platform=wayland",
+		"--enable-wayland-ime", "--wayland-text-input-version=3",
 		"--remote-debugging-pipe",
 		"--user-data-dir="+dir,
 		"--password-store=basic", // not the desktop's, which may ask to be unlocked, or not answer
@@ -813,6 +816,7 @@ func (v *chromeView) takes(x, y float64) bool {
 	if v.hitAll {
 		return true
 	}
+	x, y = x/v.pixels(), y/v.pixels() // hitRects are in CSS pixels
 	for _, r := range v.hitRects {
 		if x >= float64(r.x) && y >= float64(r.y) && x < float64(r.x+r.w) && y < float64(r.y+r.h) {
 			return true
@@ -870,7 +874,7 @@ func (v *chromeView) close() {
 
 // drawnView's, of a view drawn only as layers.
 
-func (v *chromeView) zoom(z float64) {}
+func (v *chromeView) zoom(z float64) { v.rescale(z) }
 
 func (v *chromeView) frame(pix []byte) (w, h int, out []byte, ok bool) { return 0, 0, pix, false }
 

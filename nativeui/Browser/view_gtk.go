@@ -386,3 +386,6 @@ func (v *gtkDrawn) choose(i int) { C.bv_menu_choose(v.id, C.int(i)) }
 // bodiesCrash is whether asking for a body with a Blob in it ends the
 // program (plainBody).
 const bodiesCrash = true
+
+// printsItself is whether window.print does something: by on_print.
+const printsItself = true

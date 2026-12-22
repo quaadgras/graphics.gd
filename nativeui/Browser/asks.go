@@ -294,6 +294,27 @@ func (b *Instance) saved(text string) {
 	b.save(name, body)
 }
 
+// printer is a view whose browser does nothing for window.print: the page
+// asks Go with a printFrame, the Browser's key after it, and it's printed
+// with the system's dialog.
+type printer interface{ print() }
+
+const printFrame = frameMark + "p"
+
+func (b *Instance) printed(key string) {
+	if v, ok := b.view.(printer); ok && key == b.key && key != "" {
+		v.print()
+	}
+}
+
+func printShim(page pageSetup) string {
+	if !page.prints {
+		return ""
+	}
+	return `w.print=function(){toGo("\u0001p"+key)};
+`
+}
+
 // savesShim is the shim's part for views that don't save downloads. A
 // link that isn't in the page, which scripts click to save something,
 // has its click taken as it's made.

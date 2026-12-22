@@ -56,7 +56,7 @@ func open(report func(event), page pageSetup) (view, error) {
 	if android.err != nil {
 		return nil, android.err
 	}
-	page.saves = true
+	page.saves, page.prints = true, true
 	script := shim("function(s){window.gdbrowser.postMessage(s)}", true, page) + "\n" + bodiesScript
 	reply, err := call("new", escape(script))
 	if err != nil {
@@ -311,3 +311,4 @@ func (v *androidView) files(id int, paths []string) {
 }
 
 func (v *androidView) saves() {}
+func (v *androidView) print() { v.send("print") }

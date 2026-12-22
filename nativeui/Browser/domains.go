@@ -45,6 +45,7 @@ type pageSetup struct {
 	domains []string // SetDomains', nil if it wasn't called
 	key     string   // openFrame's
 	saves   bool     // the page sends its downloads to Go (savesShim)
+	prints  bool     // the page has Go print it (printFrame)
 }
 
 func (b *Instance) setup() pageSetup {

@@ -127,6 +127,12 @@
 //     modify_audio_settings, access_fine_location). WebKit has no
 //     notifications on macOS and iOS, nor location on macOS, and Android's
 //     WebView no notifications, nor lets pages read the clipboard.
+//   - Where Godot draws the page (on Wayland, and with a Chromium or
+//     Firefox), it's as fine as the screen, at the desktop's scale, and
+//     Chinese, Japanese and others are typed with Godot's input method.
+//   - window.print shows the browser's or the system's print dialog, but
+//     with WebKitGTK, whose own would stop the game: it opens the page as a
+//     PDF in the user's viewer.
 //   - Downloads go to the user's downloads folder. On macOS, iOS and
 //     Android, that's those of Serve's pages, and what pages make
 //     themselves (blob: and data: links with a download attribute).
@@ -502,7 +508,7 @@ try{toGo("\u0001c"+JSON.stringify({s:session,i:i,n:n,a:a}))}catch(x){delete call
 Object.defineProperty(gd,"_settle",{value:function(s,i,ok,v){if(s!==session)return;
 var c=calls[i];if(!c)return;delete calls[i];if(ok)c[0](v);else c[1](new Error(v))}});
 gd._define(` + string(list) + `);
-` + domainsShim(!topOnly, page) + savesShim(page) + `w.gd=gd})(window);`
+` + domainsShim(!topOnly, page) + savesShim(page) + printShim(page) + `w.gd=gd})(window);`
 }
 
 // view is a platform's browser view, at the top left of the main window
@@ -565,6 +571,7 @@ const (
 	eventOpen    // the page wants text, an address, in a new window
 	eventAsk     // the page asks for a permission (asker)
 	eventFiles   // the page asks for files (asker)
+	eventPrinted // the page was printed to the PDF file text, for the user's viewer
 )
 
 // openOutside opens a page that a view's page wants in a new window (a
@@ -658,6 +665,9 @@ func (b *Instance) report(e event) {
 			if text, ok := strings.CutPrefix(e.text, bodyFrame); ok {
 				b.bodySent(text)
 			}
+			if text, ok := strings.CutPrefix(e.text, printFrame); ok {
+				b.printed(text)
+			}
 			if text, ok := strings.CutPrefix(e.text, saveFrame); ok {
 				b.saved(text)
 			}
@@ -675,6 +685,8 @@ func (b *Instance) report(e event) {
 		b.ask(e.id, e.text)
 	case eventFiles:
 		b.askFiles(e.id, e.text)
+	case eventPrinted:
+		_ = OS.ShellOpen(e.text)
 	case eventResult, eventError:
 		result, ok := b.evals[e.id]
 		if !ok {

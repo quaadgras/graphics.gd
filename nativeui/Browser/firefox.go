@@ -399,6 +399,7 @@ func firefoxPreload() string {
 function r(){report("s"+w.innerHeight)}
 function n(){if(d.title!==t){t=d.title;report("t"+t)}}
 w.addEventListener("resize",r);r();
+w.addEventListener("focusin",function(e){var t=e.composedPath()[0];report("p"+(t&&t.type==="password"?1:0))},true);
 new MutationObserver(n).observe(d,{subtree:true,childList:true,characterData:true});n()})(window);
 ` + firefoxNoMenuScript + `}`
 }
@@ -774,6 +775,10 @@ func (v *firefoxView) meta(text string) {
 		if inner, err := strconv.Atoi(rest); err == nil {
 			v.inner = inner
 		}
+		return
+	}
+	if rest, ok := strings.CutPrefix(text, "p"); ok {
+		v.secret = rest == "1" // which it doesn't tell the compositor
 		return
 	}
 	if rest, ok := strings.CutPrefix(text, "t"); ok && v.ready {
@@ -1162,6 +1167,7 @@ func (v *firefoxView) takes(x, y float64) bool {
 	if v.hitAll {
 		return true
 	}
+	x, y = x/v.pixels(), y/v.pixels() // hitRects are in CSS pixels
 	for _, r := range v.hitRects {
 		if x >= float64(r.x) && y >= float64(r.y) && x < float64(r.x+r.w) && y < float64(r.y+r.h) {
 			return true
@@ -1222,7 +1228,7 @@ func (v *firefoxView) close() {
 	delete(firefoxViews, v.cid)
 }
 
-func (v *firefoxView) zoom(z float64) {}
+func (v *firefoxView) zoom(z float64) { v.rescale(z) }
 func (v *firefoxView) frame(pix []byte) (w, h int, out []byte, ok bool) {
 	return 0, 0, pix, false
 }

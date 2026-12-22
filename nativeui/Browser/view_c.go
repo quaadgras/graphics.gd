@@ -48,7 +48,7 @@ func open(report func(event), page pageSetup) (view, error) {
 	}
 	script := ""
 	if errScripts == nil {
-		page.saves = true
+		page.saves, page.prints = true, !printsItself
 		script = shim(cShimSend, true, page) + "\n" + bodiesScript
 	}
 	if offscreen {
@@ -150,6 +150,8 @@ func service() {
 			e.kind = eventAsk
 		case C.BV_FILES:
 			e.kind = eventFiles
+		case C.BV_PRINTED:
+			e.kind = eventPrinted
 		}
 		if e.kind == eventResult || e.kind == eventError {
 			// Results are the eval's, whichever view it was.
@@ -308,3 +310,4 @@ func (v *cView) files(id int, paths []string) {
 }
 
 func (v *cView) saves() {}
+func (v *cView) print() { C.bv_print(v.id) }

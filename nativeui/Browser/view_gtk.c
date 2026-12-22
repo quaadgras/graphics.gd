@@ -18,6 +18,7 @@
 
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 #include <dlfcn.h>
 #include <stddef.h>
 #include "view_c.h"
@@ -254,6 +255,12 @@ static struct {
 	void *(*webkit_navigation_action_get_request)(void *action);
 	const char *(*g_type_name_from_instance)(void *instance);
 	void (*webkit_permission_request_allow)(void *request);
+	void *(*gtk_print_settings_new)(void);
+	void (*gtk_print_settings_set)(void *settings, const char *key, const char *value);
+	void (*webkit_print_operation_set_print_settings)(void *operation, void *settings);
+	void (*webkit_print_operation_print)(void *operation);
+	const char *(*g_dgettext)(const char *domain, const char *text);
+	char *(*g_filename_to_uri)(const char *path, const char *host, GError **error);
 	void (*webkit_permission_request_deny)(void *request);
 	gboolean (*webkit_user_media_permission_is_for_audio_device)(void *request);
 	gboolean (*webkit_user_media_permission_is_for_video_device)(void *request);
@@ -372,7 +379,7 @@ static int offscreen_mode; // GTK runs without X11: every view is offscreen
 // while GTK runs (in the calls below that may start one), so that the
 // programs Godot starts open on the desktop.
 static char our_display[64];
-static char *their_display, *their_backend; // GLib's, or NULL if unset
+static char *their_display, *their_backend, *their_im; // GLib's, or NULL if unset
 static int composited;
 static int composited_gpu; // WebKit draws with the GPU there
 
@@ -461,6 +468,7 @@ static void ours(void) {
 	if (!composited) return;
 	gtk.g_setenv("WAYLAND_DISPLAY", our_display, 1);
 	gtk.g_setenv("GDK_BACKEND", "wayland", 1);
+	gtk.g_setenv("GTK_IM_MODULE", "wayland", 1); // input methods are the compositor's, from Godot
 }
 
 static void theirs(void) {
@@ -469,6 +477,8 @@ static void theirs(void) {
 	else gtk.g_unsetenv("WAYLAND_DISPLAY");
 	if (their_backend) gtk.g_setenv("GDK_BACKEND", their_backend, 1);
 	else gtk.g_unsetenv("GDK_BACKEND");
+	if (their_im) gtk.g_setenv("GTK_IM_MODULE", their_im, 1);
+	else gtk.g_unsetenv("GTK_IM_MODULE");
 }
 
 // The event ring, written by callbacks and read by bv_event. The text of
@@ -586,6 +596,50 @@ static gboolean on_permission(void *webview, void *request, void *data) {
 	int id = hold(request);
 	if (id < 0) return 0;
 	push((int)(size_t)data, BV_ASK, id, gtk.g_strdup(kind));
+	return 1;
+}
+
+// slot_of_print is the view in a print's file name.
+static int slot_of_print(const char *path) {
+	int pid, v = -1, n;
+	const char *name = strrchr(path, '/');
+	if (!name || sscanf(name, "/gd-print-%d-%d-%d.pdf", &pid, &v, &n) != 3) return -1;
+	return v;
+}
+
+// on_print prints a page to a PDF, for Go to open: GTK's own dialog runs an
+// event loop until it's closed, and nothing else would.
+int getpid(void); // unistd.h has another dup
+static void print_finished(void *operation, void *data) {
+	char *path = data;
+	if (path[0]) push(slot_of_print(path), BV_PRINTED, 0, gtk.g_strdup(path));
+	free(path);
+	gtk.g_object_unref(operation);
+}
+
+static void print_failed(void *operation, GError *error, void *data) {
+	((char *)data)[0] = 0; // print_finished follows
+}
+
+static gboolean on_print(void *webview, void *operation, void *data) {
+	const char *dir = gtk.g_getenv("XDG_RUNTIME_DIR");
+	static int n;
+	char path[4096];
+	if (snprintf(path, sizeof path, "%s/gd-print-%d-%d-%d.pdf", dir ? dir : "/tmp", (int)getpid(), (int)(size_t)data, ++n) >= (int)sizeof path) return 1;
+	char *uri = gtk.g_filename_to_uri(path, NULL, NULL);
+	if (!uri) return 1;
+	void *settings = gtk.gtk_print_settings_new();
+	gtk.gtk_print_settings_set(settings, "printer", gtk.g_dgettext("gtk30", "Print to File"));
+	gtk.gtk_print_settings_set(settings, "output-file-format", "pdf");
+	gtk.gtk_print_settings_set(settings, "output-uri", uri);
+	gtk.webkit_print_operation_set_print_settings(operation, settings);
+	gtk.g_object_unref(settings);
+	gtk.g_free(uri);
+	gtk.g_object_ref(operation);
+	char *mine = strdup(path);
+	gtk.g_signal_connect_data(operation, "failed", (void *)print_failed, mine, NULL, 0);
+	gtk.g_signal_connect_data(operation, "finished", (void *)print_finished, mine, NULL, 0);
+	gtk.webkit_print_operation_print(operation);
 	return 1;
 }
 
@@ -794,6 +848,12 @@ int bv_init(char *err, int errlen, const char *prgname, const char *data_dir, in
 	SYM(webkit, webkit_navigation_action_get_request)
 	SYM(gobject, g_type_name_from_instance)
 	SYM(webkit, webkit_permission_request_allow)
+	SYM(gtk3, gtk_print_settings_new)
+	SYM(gtk3, gtk_print_settings_set)
+	SYM(webkit, webkit_print_operation_set_print_settings)
+	SYM(webkit, webkit_print_operation_print)
+	SYM(glib, g_dgettext)
+	SYM(glib, g_filename_to_uri)
 	SYM(webkit, webkit_permission_request_deny)
 	SYM(webkit, webkit_user_media_permission_is_for_audio_device)
 	SYM(webkit, webkit_user_media_permission_is_for_video_device)
@@ -937,6 +997,7 @@ x11_done:
 		composited = 1;
 		their_display = gtk.g_strdup(gtk.g_getenv("WAYLAND_DISPLAY"));
 		their_backend = gtk.g_strdup(gtk.g_getenv("GDK_BACKEND"));
+		their_im = gtk.g_strdup(gtk.g_getenv("GTK_IM_MODULE"));
 	}
 	// WebKit keeps the site data (cookies, storage) of the program by
 	// this name, in ~/.local/share/<prgname>, unless given a data_dir.
@@ -1020,6 +1081,7 @@ static int bv_new_(unsigned long parent, unsigned long godot_display, const char
 	gtk.g_signal_connect_data(webview, "load-failed", (void *)on_load_failed, (void *)(size_t)v, NULL, 0);
 	gtk.g_signal_connect_data(webview, "create", (void *)on_create, (void *)(size_t)v, NULL, 0);
 	gtk.g_signal_connect_data(webview, "permission-request", (void *)on_permission, (void *)(size_t)v, NULL, 0);
+	gtk.g_signal_connect_data(webview, "print", (void *)on_print, (void *)(size_t)v, NULL, 0);
 	gtk.g_signal_connect_data(webview, "run-file-chooser", (void *)on_file_chooser, (void *)(size_t)v, NULL, 0);
 	gtk.g_signal_connect_data(webview, "button-press-event", (void *)on_button_press, (void *)(size_t)v, NULL, 0);
 
@@ -1493,6 +1555,7 @@ static int bv_new_offscreen_(const char *shim) {
 	gtk.g_signal_connect_data(webview, "load-failed", (void *)on_load_failed, (void *)(size_t)v, NULL, 0);
 	gtk.g_signal_connect_data(webview, "create", (void *)on_create, (void *)(size_t)v, NULL, 0);
 	gtk.g_signal_connect_data(webview, "permission-request", (void *)on_permission, (void *)(size_t)v, NULL, 0);
+	gtk.g_signal_connect_data(webview, "print", (void *)on_print, (void *)(size_t)v, NULL, 0);
 	gtk.g_signal_connect_data(webview, "run-file-chooser", (void *)on_file_chooser, (void *)(size_t)v, NULL, 0);
 	gtk.g_signal_connect_data(webview, "context-menu", (void *)on_context_menu, (void *)(size_t)v, NULL, 0);
 	gtk.g_signal_connect_data(window, "damage-event", (void *)on_damage, (void *)(size_t)v, NULL, 0);
@@ -1909,3 +1972,5 @@ void bv_files(int id, const char *paths) {
 	leave();
 	asks[id] = NULL;
 }
+
+void bv_print(int v) {} // on_print does

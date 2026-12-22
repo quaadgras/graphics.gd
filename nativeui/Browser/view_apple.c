@@ -929,3 +929,25 @@ void bv_files(int slot, const char *paths) {
 	answer_page(&asks[slot], 1, urls);
 	objc_autoreleasePoolPop(pool);
 }
+
+// bv_print shows the system's print dialog for the page.
+void bv_print(int v) {
+	void *pool = objc_autoreleasePoolPush();
+	id webview = views[v].webview;
+#ifdef BV_IOS
+	id printing = MSG(id)((id)cls("UIPrintInteractionController"), sel("sharedPrintController"));
+	if (printing) {
+		MSG(void, id)(printing, sel("setPrintFormatter:"), MSG(id)(webview, sel("viewPrintFormatter")));
+		MSG(BOOL_, BOOL_, id)(printing, sel("presentAnimated:completionHandler:"), 1, NULL);
+	}
+#else
+	id window = MSG(id)(webview, sel("window"));
+	if (window && yes(MSG(BOOL_, SEL)(webview, sel("respondsToSelector:"), sel("printOperationWithPrintInfo:")))) { // macOS 11
+		id info = MSG(id)((id)cls("NSPrintInfo"), sel("sharedPrintInfo"));
+		id operation = MSG(id, id)(webview, sel("printOperationWithPrintInfo:"), info);
+		MSG(void, Rect)(MSG(id)(operation, sel("view")), sel("setFrame:"), bounds(webview)); // it has none, and prints nothing without
+		MSG(void, id, id, SEL, void *)(operation, sel("runOperationModalForWindow:delegate:didRunSelector:contextInfo:"), window, NULL, NULL, NULL);
+	}
+#endif
+	objc_autoreleasePoolPop(pool);
+}

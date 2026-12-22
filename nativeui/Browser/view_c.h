@@ -1,4 +1,4 @@
-enum { BV_FINISHED, BV_FAILED, BV_MESSAGE, BV_RESULT, BV_ERROR, BV_REQUEST, BV_OPEN, BV_ASK, BV_FILES };
+enum { BV_FINISHED, BV_FAILED, BV_MESSAGE, BV_RESULT, BV_ERROR, BV_REQUEST, BV_OPEN, BV_ASK, BV_FILES, BV_PRINTED };
 
 // bv_init loads the platform's browser engine; offscreen (GTK only) is for
 // a Godot that can't have a child window (Wayland): every view is then
@@ -47,6 +47,7 @@ void bv_body(int id, void **body, long *body_n); // before bv_respond
 // A page's BV_ASK event asks for the permissions its text names, and its
 // BV_FILES for files (see asker), each answered once by its id: paths are
 // separated by newlines, or NULL if the user chose none.
+void bv_print(int v); // where window.print does nothing
 void bv_allow(int id, int yes);
 void bv_files(int id, const char *paths);
 void bv_respond(int id, int status, const char *header, const void *body, long body_n);

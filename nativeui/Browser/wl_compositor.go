@@ -60,6 +60,8 @@ type wlCompositor struct {
 	serials uint64   // of buffers
 	spare   [][]byte // pixel memory that frames came in, to reuse
 	output  struct{ w, h int32 }
+	scale   float64       // of the screen: its pixels to the windows' units
+	scales  []*wlResource // who is told it
 }
 
 // wlView is a Browser's page: the toplevel window its client shows it in.
@@ -154,6 +156,10 @@ type wlSurfaceState struct {
 	input      wlRegion
 	inputSet   bool
 	inputClear bool // to the whole surface
+	// a viewport's
+	srcSet, dstSet bool
+	src            wlSource
+	dstW, dstH     int32
 	// a subsurface's position
 	moved  bool
 	sx, sy int32
@@ -170,6 +176,12 @@ type wlSurface struct {
 	input  wlRegion
 	hasIn  bool // input is set (else all of it takes input)
 	mapped bool
+
+	viewport   *wlResource // its wp_viewport, if any
+	bw, bh     int32       // its buffer's size
+	src        wlSource
+	dstW, dstH int32
+	part       [4]float64 // what it shows of its buffer: x, y, w, h, of 1
 
 	// Its latest frame, for Godot to take: a dmabuf (held), or pixels.
 	dmabuf *wlBuffer
@@ -240,6 +252,9 @@ func (c *wlCompositor) init(s *wlServer) {
 	s.global("wl_data_device_manager", wlDataManagerVersion, c.seat.bindDataManager)
 	s.global("xdg_wm_base", xdgWmBaseVersion, c.bindWm)
 	s.global("zxdg_decoration_manager_v1", zxdgDecorationVersion, c.bindDecorations)
+	s.global("wp_viewporter", 1, c.bindViewporter)
+	s.global("wp_fractional_scale_manager_v1", 1, c.bindFractionalScale)
+	s.global("zwp_text_input_manager_v3", 1, c.seat.bindTextInput)
 }
 
 // offerDmabufs adds linux-dmabuf, before any client connects.
@@ -393,6 +408,12 @@ func (c *wlCompositor) commit(s *wlSurface) {
 			if state.scale == 0 {
 				state.scale = old.scale
 			}
+			if !state.srcSet {
+				state.srcSet, state.src = old.srcSet, old.src
+			}
+			if !state.dstSet {
+				state.dstSet, state.dstW, state.dstH = old.dstSet, old.dstW, old.dstH
+			}
 			state.frames = append(old.frames, state.frames...)
 		}
 		s.cached = &state
@@ -407,6 +428,12 @@ func (c *wlCompositor) apply(s *wlSurface, state *wlSurfaceState) {
 	if state.scale != 0 {
 		s.scale = state.scale
 	}
+	if state.srcSet {
+		s.src = state.src
+	}
+	if state.dstSet {
+		s.dstW, s.dstH = state.dstW, state.dstH
+	}
 	if state.inputSet {
 		s.hasIn = !state.inputClear
 		s.input = state.input
@@ -418,13 +445,14 @@ func (c *wlCompositor) apply(s *wlSurface, state *wlSurfaceState) {
 		} else {
 			was := s.mapped
 			s.mapped = true
-			s.w, s.h = b.w/s.scale, b.h/s.scale
+			s.bw, s.bh = b.w, b.h
 			c.take(s, b)
 			if !was && s.xdg != nil && s.xdg.popup != nil {
 				c.seat.refocus() // a grabbing popup takes the keyboard
 			}
 		}
 	}
+	s.measure()
 	for _, sub := range append(append([]*wlSubsurface(nil), s.below...), s.above...) {
 		if sub.surf.cached != nil {
 			cached := sub.surf.cached
@@ -1085,6 +1113,7 @@ type wlLayer struct {
 	pixels     []byte
 	pw, ph     int32
 	opaque     bool
+	part       [4]float64 // of the frame, that it shows
 }
 
 // frame is the view's surfaces, bottom first, and its window's size.
@@ -1098,7 +1127,7 @@ func (c *wlCompositor) frame(id int, layers []wlLayer) ([]wlLayer, int32, int32)
 	}
 	for _, p := range c.placed(v, nil) {
 		s := p.s
-		l := wlLayer{key: s, x: p.x, y: p.y, w: s.w, h: s.h}
+		l := wlLayer{key: s, x: p.x, y: p.y, w: s.w, h: s.h, part: s.part}
 		if s.dmabuf != nil {
 			l.dmabuf = s.dmabuf
 			l.opaque = s.dmabuf.format == drmFormatXRGB8888
