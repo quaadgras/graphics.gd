@@ -23,6 +23,11 @@ func TestExpand(t *testing.T) {
 	gdtests.That(t, rect, Rect2.New(-5, 0, 15, 5))
 }
 
+func TestInside(t *testing.T) {
+	gdtests.That(t, Rect2.Inside(Rect2.New(0, 10, 20, 20), Rect2.New(5, 12, 2, 2)), true)
+	gdtests.That(t, Rect2.Inside(Rect2.New(10, 0, 20, 20), Rect2.New(5, 5, 2, 2)), false)
+}
+
 func TestGrow(t *testing.T) {
 	var a = Rect2.Expand(Rect2.New(4, 4, 8, 8), 4) // a is Rect2(0, 0, 16, 16)
 	var b = Rect2.Expand(Rect2.New(0, 0, 8, 4), 2) // b is Rect2(-2, -2, 12, 8)

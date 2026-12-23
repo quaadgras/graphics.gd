@@ -71,7 +71,7 @@ func Abs(v PositionSize) PositionSize { //gd:Rect2.abs
 func Inside(enclosure, rect PositionSize) bool { //gd:Rect2.encloses
 	a := enclosure
 	b := rect
-	return (b.Position.X >= a.Position.Y) && (b.Position.Y >= a.Position.Y) &&
+	return (b.Position.X >= a.Position.X) && (b.Position.Y >= a.Position.Y) &&
 		((b.Position.X + b.Size.X) <= (a.Position.X + a.Size.X)) &&
 		((b.Position.Y + b.Size.Y) <= (a.Position.Y + a.Size.Y))
 }
