@@ -86,7 +86,7 @@ func AngleBetween(a, b XY) Angle.Radians { return Angle.Atan2(Cross(a, b), Dot(a
 //
 // Illustration of the returned angle.
 // https://raw.githubusercontent.com/godotengine/godot-docs/master/img/vector2_angle_to_point.png
-func AngleToPoint(vec, p XY) Angle.Radians { return Angle.Radians(AngleRadians(Sub(vec, p))) } //gd:Vector2.angle_to_point
+func AngleToPoint(vec, p XY) Angle.Radians { return Angle.Radians(AngleRadians(Sub(p, vec))) } //gd:Vector2.angle_to_point
 
 // Aspect returns the aspect ratio of this vector, the ratio of x to y.
 func Aspect(vec XY) Float.X { return vec.X / vec.Y } //gd:Vector2.aspect
@@ -296,7 +296,7 @@ func Move[X Float.Any](a, b XY, delta X) XY { //gd:Vector2.move_toward
 	if len <= Float.X(delta) || len < Float.Epsilon {
 		return b
 	}
-	return Add(a, MulX(vd, len*Float.X(delta)))
+	return Add(a, MulX(DivX(vd, len), Float.X(delta)))
 }
 
 // Normalized returns the result of scaling the vector to unit length. Equivalent to v / v.Length().
