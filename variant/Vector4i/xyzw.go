@@ -141,13 +141,13 @@ func MaxAxis(v XYZW) Axis { //gd:Vector4i.max_axis_index
 }
 
 // MinAxis returns the axis of the vector's lowest value. See [Axis] constants. If all components are
-// equal, this method returns [Z].
+// equal, this method returns [W].
 func MinAxis(v XYZW) Axis { //gd:Vector4i.min_axis_index
 	var a = AsArray(v)
 	var min_index = 0
-	var min_value = a[W]
+	var min_value = a[X]
 	for i := 1; i < len(a); i++ {
-		if a[i] < min_value {
+		if a[i] <= min_value {
 			min_index = i
 			min_value = a[i]
 		}
@@ -200,7 +200,7 @@ func DivX[X Int.Any | Float.Any](a XYZW, b X) XYZW { //gd:Vector4i/(right:float)
 	return XYZW{a.X / int32(b), a.Y / int32(b), a.Z / int32(b), a.W / int32(b)}
 }
 func ModX[X Int.Any | Float.Any](a XYZW, b X) XYZW { //gd:Vector4i%(right:int)
-	return XYZW{a.X % int32(b), a.Y % int32(b), a.Z % int32(b), a.W - int32(b)}
+	return XYZW{a.X % int32(b), a.Y % int32(b), a.Z % int32(b), a.W % int32(b)}
 }
 
 func Neg(v XYZW) XYZW { return XYZW{-v.X, -v.Y, -v.Z, -v.W} } //gd:Vector4i-(unary)
