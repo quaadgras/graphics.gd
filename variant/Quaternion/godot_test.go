@@ -197,6 +197,9 @@ func TestGodotConstructBasisAxes(t *testing.T) {
 // [Quaternion] Construct Shortest Arc For 180 Degree Arc
 func TestGodotConstructShortestArcFor180DegreeArc(t *testing.T) {
 	t.Skip("Quaternion(Vector3, Vector3) shortest-arc constructor has no Go equivalent (needs Vector3.get_any_perpendicular)")
+	// up(0,1,0) down(0,-1,0) left(-1,0,0) right(1,0,0) forward(0,0,-1) back(0,0,1)
+	// diagonal_up = Vector3(1.2, 2.3, 4.5).normalized(); diagonal_down = -diagonal_up
+	// left_to_right = Quaternion(left, right); right_to_left = Quaternion(right, left)
 	// CHECK(Quaternion(left, right).xform(left).is_equal_approx(right));
 	// CHECK(Quaternion(right, left).xform(right).is_equal_approx(left));
 	// CHECK(Quaternion(up, down).xform(up).is_equal_approx(down));
@@ -285,6 +288,8 @@ func TestGodotXformVector(t *testing.T) {
 }
 
 // The C++ helper test_quat_vec_rotate (2 CHECKs) is never called by any TEST_CASE upstream.
+// CHECK(v_rot.length_squared() == doctest::Approx(v_in.length_squared()));
+// CHECK(v_rot.is_equal_approx(v_compare));
 
 // [Quaternion] Finite number checks
 func TestGodotFiniteNumberChecks(t *testing.T) {
