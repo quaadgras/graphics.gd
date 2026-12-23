@@ -387,7 +387,7 @@ func IntersectsRay(a PositionSize, fromv, dirv Vector3.XYZ) (clip, normal Vector
 			if c1[i] > c2[i] {
 				*c1, c2 = c2, *c1
 			}
-			if c1[i] > near {
+			if c1[i] >= near {
 				near = c1[i]
 				axis = i
 			}

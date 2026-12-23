@@ -99,6 +99,17 @@ func TestIntersectsRay(t *testing.T) {
 	gdtests.That(t, ok, true)
 	gdtests.That(t, clip, Vector3.New(1, 1, 1))
 
+	// When a ray meets an edge or a corner, Godot reports the last axis that ties.
+	clip, normal, ok = AABB.IntersectsRay(a, Vector3.New(-1, -1, 1), Vector3.New(1, 1, 0))
+	gdtests.That(t, ok, true)
+	gdtests.That(t, clip, Vector3.New(0, 0, 1))
+	gdtests.That(t, normal, Vector3.New(0, -1, 0))
+
+	clip, normal, ok = AABB.IntersectsRay(a, Vector3.New(-1, -1, -1), Vector3.New(1, 1, 1))
+	gdtests.That(t, ok, true)
+	gdtests.That(t, clip, Vector3.New(0, 0, 0))
+	gdtests.That(t, normal, Vector3.New(0, 0, -1))
+
 	_, _, ok = AABB.IntersectsRay(a, Vector3.New(-5, 5, 1), Vector3.New(1, 0, 0))
 	gdtests.That(t, ok, false)
 
