@@ -296,13 +296,13 @@ func MaxAxis(v XYZW) Axis { //gd:Vector4.max_axis_index
 }
 
 // MinAxis returns the axis of the vector's lowest value. See [Axis] constants. If all components are
-// equal, this method returns [Z].
+// equal, this method returns [W].
 func MinAxis(v XYZW) Axis { //gd:Vector4.min_axis_index
 	var a = AsArray(v)
 	var min_index = 0
-	var min_value = a[W]
+	var min_value = a[X]
 	for i := 1; i < len(a); i++ {
-		if a[i] < min_value {
+		if a[i] <= min_value {
 			min_index = i
 			min_value = a[i]
 		}
