@@ -4,6 +4,7 @@ package Path
 import (
 	"path"
 	"slices"
+	"strings"
 
 	"graphics.gd/variant/String"
 )
@@ -62,14 +63,37 @@ func (s ToNode) Selector() String.Unicode { //gd:NodePath.get_concatenated_subna
 	return String.Unicode(String.Slice(s, index+1, String.Length(s)))
 }
 
-// Element returns the element indicated by idx, starting from 0.
-func (s ToNode) Element(i int) String.Unicode { //gd:NodePath.get_name
-	return String.Unicode(slices.Collect(String.Splits(s, "/"))[i])
+// elementNames returns the slash-separated names in the path, without
+// any selectors and without empty items (so a leading slash of an
+// absolute path, repeated slashes and a trailing slash add no name).
+func (s ToNode) elementNames() []String.Unicode {
+	var names []String.Unicode
+	for name := range String.Splits(s.WithoutSelector(), "/") {
+		if String.Length(name) > 0 {
+			names = append(names, String.Unicode(name))
+		}
+	}
+	return names
 }
 
-// NumElement returns the number of elements in the path.
+// elementSelectors returns the colon-separated selectors in the path.
+func (s ToNode) elementSelectors() []String.Unicode {
+	if selector := s.Selector(); String.Length(selector) > 0 {
+		return slices.Collect(String.Splits(selector, ":"))
+	}
+	return nil
+}
+
+// Element returns the name indicated by idx, starting from 0. Names only:
+// selectors are not counted and a leading slash is not a name.
+func (s ToNode) Element(i int) String.Unicode { //gd:NodePath.get_name
+	return s.elementNames()[i]
+}
+
+// NumElement returns the number of names in the path. Names only:
+// selectors are not counted and a leading slash is not a name.
 func (s ToNode) NumElement() int { //gd:NodePath.get_name_count
-	return len(slices.Collect(String.Splits(s, "/"))) // FIXME optimise
+	return len(s.elementNames())
 }
 
 // Name returns the sub-selector indicated by idx, starting from 0.
@@ -108,7 +132,43 @@ func (s ToNode) IsEmpty() bool { //gd:NodePath.is_empty
 	return String.Length(s) == 0
 }
 
-// StartingFrom returns a slice of the path from the given start index to the end of the path.
+// StartingFrom returns the path from the given part index to the end of
+// the path. Parts are the names first, then the selectors: a negative
+// index counts back from the last part, and dropping the first part of
+// an absolute path makes it relative. An index past the last part
+// gives the empty path, and a negative index reaching before the first
+// part gives the whole path.
 func (s ToNode) StartingFrom(start int) ToNode { //gd:NodePath.slice
-	return String.Slice(s, start, String.Length(s))
+	names := s.elementNames()
+	selectors := s.elementSelectors()
+	total := len(names) + len(selectors)
+	if start < 0 {
+		start += total
+	}
+	if start <= 0 {
+		return s
+	}
+	if start >= total {
+		return AsNode("")
+	}
+	var remainingNames []String.Unicode
+	var remainingSelectors []String.Unicode
+	if start < len(names) {
+		remainingNames = names[start:]
+		remainingSelectors = selectors
+	} else {
+		remainingSelectors = selectors[start-len(names):]
+	}
+	var b strings.Builder
+	for _, name := range remainingNames {
+		if b.Len() > 0 {
+			b.WriteByte('/')
+		}
+		b.WriteString(name.String())
+	}
+	for _, selector := range remainingSelectors {
+		b.WriteByte(':')
+		b.WriteString(selector.String())
+	}
+	return AsNode(b.String())
 }

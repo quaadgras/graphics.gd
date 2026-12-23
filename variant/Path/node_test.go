@@ -38,6 +38,61 @@ func TestNodeSelectors(t *testing.T) {
 	}
 }
 
+func TestNodeElement(t *testing.T) {
+	tests := []struct {
+		path     string
+		count    int
+		elements []string
+	}{
+		{"", 0, nil},
+		{":Position", 0, nil},
+		{".", 1, []string{"."}},
+		{"Camera3D:Rotation:Y", 1, []string{"Camera3D"}},
+		{"/root", 1, []string{"root"}},
+		{"/root/A/B:p:x", 3, []string{"root", "A", "B"}},
+		{"../A", 2, []string{"..", "A"}},
+		{"A/", 1, []string{"A"}},
+		{"A//B", 2, []string{"A", "B"}},
+		{"//root", 1, []string{"root"}},
+		{"/", 0, nil},
+	}
+	for _, tc := range tests {
+		node := Path.AsNode(tc.path)
+		gdtests.That(t, node.NumElement(), tc.count)
+		for i, want := range tc.elements {
+			gdtests.That(t, node.Element(i).String(), want)
+		}
+	}
+}
+
+func TestNodeStartingFrom(t *testing.T) {
+	tests := []struct {
+		path  string
+		start int
+		want  string
+	}{
+		{"/root/A/B:p:x", 0, "/root/A/B:p:x"},
+		{"/root/A/B:p:x", 1, "A/B:p:x"},
+		{"/root/A/B:p:x", 2, "B:p:x"},
+		{"/root/A/B:p:x", 3, ":p:x"},
+		{"/root/A/B:p:x", 4, ":x"},
+		{"/root/A/B:p:x", 5, ""},
+		{"/root/A/B:p:x", 6, ""},
+		{"/root/A/B:p:x", -1, ":x"},
+		{"/root/A/B:p:x", -3, "B:p:x"},
+		{"/root/A/B:p:x", -5, "/root/A/B:p:x"},
+		{"/root/A/B:p:x", -6, "/root/A/B:p:x"},
+		{"A/B", 1, "B"},
+		{"A/B", 2, ""},
+		{"A//B", 1, "B"},
+		{"A//B", 2, ""},
+		{"A/B/", -1, "B"},
+	}
+	for _, tc := range tests {
+		gdtests.That(t, Path.AsNode(tc.path).StartingFrom(tc.start).String(), tc.want)
+	}
+}
+
 func TestNodeHash(t *testing.T) {
 	gdtests.That(t, Path.AsNode("").Hash(), uint32(5381))
 	gdtests.That(t, Path.AsNode("A").Hash(), uint32(177638))
