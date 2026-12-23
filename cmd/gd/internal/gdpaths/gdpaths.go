@@ -74,3 +74,22 @@ func ExportTemplates(version string) (string, bool) {
 	}
 	return "", false
 }
+
+// AndroidSDK returns the directory where Godot expects an Android SDK, when
+// neither the editor's settings nor ANDROID_HOME name another (since 4.8, it
+// is where Godot installs one itself).
+func AndroidSDK() (string, bool) {
+	switch runtime.GOOS {
+	case "linux", "android": // on-device (Termux) the editor is the linuxbsd build.
+		data := os.Getenv("XDG_DATA_HOME")
+		if !filepath.IsAbs(data) { // Godot ignores a relative one.
+			data = filepath.Join(os.Getenv("HOME"), ".local", "share")
+		}
+		return filepath.Join(data, "godot", "android-sdk"), true
+	case "windows":
+		return filepath.Join(os.Getenv("APPDATA"), "Godot", "android-sdk"), true
+	case "darwin":
+		return filepath.Join(os.Getenv("HOME"), "Library", "Application Support", "Godot", "android-sdk"), true
+	}
+	return "", false
+}

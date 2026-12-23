@@ -263,6 +263,8 @@ func setupHostExportTools(debug_keystore string) error {
 	if err := os.WriteFile(filepath.Join(GDPATH, "bin", "java"+exe), []byte("java stub"), 0755); err != nil {
 		return xray.New(err)
 	}
+	// Where Godot looked for an SDK before 4.8, and still does with settings
+	// carried over from then.
 	var default_sdk_path string
 	switch runtime.GOOS {
 	case "linux", "android":
@@ -280,7 +282,14 @@ func setupHostExportTools(debug_keystore string) error {
 	case "darwin":
 		default_sdk_path = filepath.Join(HOME, "Library", "Android", "Sdk")
 	}
-	if default_sdk_path != "" {
+	sdk_paths := []string{default_sdk_path}
+	if path, ok := gdpaths.AndroidSDK(); ok {
+		sdk_paths = append(sdk_paths, path)
+	}
+	for _, default_sdk_path := range sdk_paths {
+		if default_sdk_path == "" {
+			continue
+		}
 		// On-device (Termux) GDPATH holds no desktop adb/apksigner to
 		// point at; link the Termux packages when installed, otherwise a
 		// stub — the unsigned template export only checks these exist.
