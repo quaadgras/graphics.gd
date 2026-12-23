@@ -624,7 +624,7 @@ func basis_rotates_axis_angle(axis XYZ, angle Angle.Radians) basis {
 	xyzt = axis.X * axis.Z * t
 	zyxs = axis.Y * sine
 	rows.X.Z = xyzt + zyxs
-	rows.Y.X = xyzt - zyxs
+	rows.Z.X = xyzt - zyxs
 	xyzt = axis.Y * axis.Z * t
 	zyxs = axis.X * sine
 	rows.Y.Z = xyzt - zyxs
