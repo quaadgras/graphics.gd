@@ -205,6 +205,10 @@ func useAndroidEngine(presetName string, debug bool) error {
 // exportAndroid runs the Godot export of an android preset, mode is either
 // --export-release or --export-debug.
 func exportAndroid(mode, presetName string) error {
+	// Godot refuses the export without a java path in its settings.
+	if err := ensureExportEditorSettings(); err != nil {
+		return err
+	}
 	if err := useAndroidEngine(presetName, mode == "--export-debug"); err != nil {
 		return err
 	}

@@ -855,12 +855,6 @@ func (android Android) BuildMain(args ...string) error {
 	if err := os.WriteFile(filepath.Join(GDPATH, "bin", "java"+exe), []byte("java stub"), 0755); err != nil {
 		return xray.New(err)
 	}
-	// A headless export never runs the editor plugin that points the
-	// editor at the stub, on a host whose editor has never been opened
-	// it would refuse to export.
-	if err := ensureExportEditorSettings(); err != nil {
-		return xray.New(err)
-	}
 	presetName, exportPath, err := pickAndroidPreset(GOARCH)
 	if err != nil {
 		return xray.New(err)
@@ -1188,9 +1182,6 @@ func (android Android) exportOnDevice(bake bool, args ...string) (apkPath string
 	// it may validate live at the linux locations under Termux's HOME.
 	debug_keystore := filepath.Join(HOME, ".local", "share", "godot", "keystores", "debug.keystore")
 	if err := setupHostExportTools(debug_keystore); err != nil {
-		return "", false, xray.New(err)
-	}
-	if err := ensureExportEditorSettings(); err != nil {
 		return "", false, xray.New(err)
 	}
 	GOARCH := "arm64"
