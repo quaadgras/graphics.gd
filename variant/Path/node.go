@@ -88,7 +88,7 @@ func (s ToNode) NumName() int { //gd:NodePath.get_subname_count
 // as a result of hash collisions. Paths with different hash values are
 // guaranteed to be different.
 func (s ToNode) Hash() uint32 { //gd:NodePath.hash
-	return ToNode.Hash(s)
+	return String.Hash(s)
 }
 
 // IsAbsolute returns true if the path's starting point is explicitly defined.
