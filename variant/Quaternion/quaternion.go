@@ -197,8 +197,8 @@ func Slerp[X Float.Any](a, b IJKX, weight X) IJKX { //gd:Quaternion.slerp
 		cosom, sinom, scale0, scale1 Float.X
 		omega                        Angle.Radians
 	)
-	cosom = LengthSquared(b) // calc cosine
-	if cosom < 0.0 {         // adjust signs (if necessary)
+	cosom = Dot(a, b) // calc cosine
+	if cosom < 0.0 {  // adjust signs (if necessary)
 		cosom = -cosom
 		to1 = Neg(b)
 	} else {

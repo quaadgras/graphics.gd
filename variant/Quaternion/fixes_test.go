@@ -1,0 +1,44 @@
+package Quaternion_test
+
+import (
+	"math"
+	"testing"
+
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Quaternion"
+	"graphics.gd/variant/Vector3"
+)
+
+func axisAngleY(deg float64) Quaternion.IJKX {
+	half := deg * math.Pi / 360
+	return Quaternion.IJKX{J: Float.X(math.Sin(half)), X: Float.X(math.Cos(half))}
+}
+
+func TestSlerpFix(t *testing.T) {
+	a, b := Quaternion.Identity, axisAngleY(90)
+	if got := Slerp(a, b, 0); !Quaternion.IsApproximatelyEqual(got, a) {
+		t.Errorf("weight 0: got %v, want %v", got, a)
+	}
+	if got := Slerp(a, b, 1); !Quaternion.IsApproximatelyEqual(got, b) {
+		t.Errorf("weight 1: got %v, want %v", got, b)
+	}
+	want := axisAngleY(45)
+	if got := Slerp(a, b, 0.5); !Quaternion.IsApproximatelyEqual(got, want) {
+		t.Errorf("weight 0.5: got %v, want %v", got, want)
+	}
+	// Negative dot: -b is the same rotation as b.
+	if got := Slerp(a, Quaternion.Neg(b), 0.5); !Quaternion.IsApproximatelyEqual(got, want) {
+		t.Errorf("negative dot, weight 0.5: got %v, want %v", got, want)
+	}
+	if got := Slerp(a, Quaternion.Neg(b), 1); !Quaternion.IsApproximatelyEqual(got, b) {
+		t.Errorf("negative dot, weight 1: got %v, want %v (flipped sign)", got, b)
+	}
+	// Geometry: halfway from no rotation to 90 deg about Y maps X to 45 deg.
+	if got := Quaternion.Rotate(Vector3.New(1, 0, 0), Slerp(a, b, 0.5)); !Vector3.IsApproximatelyEqual(got, Vector3.New(math.Cos(math.Pi/4), 0, -math.Sin(math.Pi/4))) {
+		t.Errorf("rotate X at weight 0.5: got %v", got)
+	}
+}
+
+func Slerp(a, b Quaternion.IJKX, w float64) Quaternion.IJKX {
+	return Quaternion.Slerp(a, b, Float.X(w))
+}
