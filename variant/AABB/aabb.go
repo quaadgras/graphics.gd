@@ -68,11 +68,11 @@ func Inside(a, b PositionSize) bool { //gd:AABB.encloses
 	var dst_min = b.Position
 	var dst_max = Vector3.Add(b.Position, b.Size)
 	return ((src_min.X <= dst_min.X) &&
-		(src_max.X > dst_max.X) &&
+		(src_max.X >= dst_max.X) &&
 		(src_min.Y <= dst_min.Y) &&
-		(src_max.Y > dst_max.Y) &&
+		(src_max.Y >= dst_max.Y) &&
 		(src_min.Z <= dst_min.Z) &&
-		(src_max.Z > dst_max.Z))
+		(src_max.Z >= dst_max.Z))
 }
 
 // Expand returns a copy of this AABB expanded to include a given point.
@@ -285,7 +285,7 @@ func Intersection(a, b PositionSize) PositionSize { //gd:AABB.intersection
 		src_min = a.Position
 		src_max = Vector3.Add(a.Position, a.Size)
 		dst_min = b.Position
-		dst_max = Vector3.Add(b.Position, a.Size)
+		dst_max = Vector3.Add(b.Position, b.Size)
 	)
 	var (
 		min, max Vector3.XYZ
@@ -399,7 +399,12 @@ func IntersectsRay(a PositionSize, fromv, dirv Vector3.XYZ) (clip, normal Vector
 			}
 		}
 	}
-	n1[axis] = ʕ[Float.X](dir[axis] != 0, -1, 1)
+	n1[axis] = ʕ[Float.X](dir[axis] >= 0, -1, 1)
+	if near < 0 {
+		return fromv, normal, true
+	}
+	clip = Vector3.Add(fromv, Vector3.MulX(dirv, near))
+	c1[axis] = ʕ[Float.X](dir[axis] >= 0, Vector3.Index(a.Position, axis), Vector3.Index(end, axis))
 	return clip, normal, true
 }
 
