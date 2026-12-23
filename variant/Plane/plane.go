@@ -117,7 +117,7 @@ func IntersectsRay(p NormalD, from, dir Vector3.XYZ) (Vector3.XYZ, bool) { //gd:
 // IntersectsSegment returns the intersection point of a segment from position from to position to
 // with this plane. If no intersection is found, false is returned.
 func IntersectsSegment(p NormalD, from, to Vector3.XYZ) (Vector3.XYZ, bool) { //gd:Plane.intersects_segment
-	var segment = Vector3.Sub(to, from)
+	var segment = Vector3.Sub(from, to)
 	var den = Vector3.Dot(p.Normal, segment)
 	if Float.IsApproximatelyZero(den) {
 		return Vector3.Zero, false
@@ -126,6 +126,7 @@ func IntersectsSegment(p NormalD, from, to Vector3.XYZ) (Vector3.XYZ, bool) { //
 	if dist < -Float.Epsilon || dist > 1+Float.Epsilon {
 		return Vector3.Zero, false
 	}
+	dist = -dist
 	return Vector3.Add(from, Vector3.MulX(segment, dist)), true
 }
 
