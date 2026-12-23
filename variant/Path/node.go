@@ -46,20 +46,20 @@ func (s ToNode) PrefixedWithSelector() ToNode { return String.Append(ToNode(Stri
 
 // WithoutSelector returns the path up until the first selector.
 func (s ToNode) WithoutSelector() ToNode { //gd:NodePath.get_concatenated_names
-	index := String.FindLast(s, "/")
+	index := String.FindIndex(s, ":")
 	if index == -1 {
 		return s
 	}
-	return String.Slice(s, index, String.Length(s))
+	return String.Slice(s, 0, index)
 }
 
 // Selector returns the selector in the path.
 func (s ToNode) Selector() String.Unicode { //gd:NodePath.get_concatenated_subnames
-	index := String.FindLast(s, ".")
+	index := String.FindIndex(s, ":")
 	if index == -1 {
 		return String.New("")
 	}
-	return String.Unicode(String.Slice(s, index, String.Length(s)))
+	return String.Unicode(String.Slice(s, index+1, String.Length(s)))
 }
 
 // Element returns the element indicated by idx, starting from 0.
@@ -74,12 +74,15 @@ func (s ToNode) NumElement() int { //gd:NodePath.get_name_count
 
 // Name returns the sub-selector indicated by idx, starting from 0.
 func (s ToNode) Name(i int) String.Unicode { //gd:NodePath.get_subname
-	return String.Unicode(slices.Collect(String.Splits(s.Selector(), "."))[i])
+	return String.Unicode(slices.Collect(String.Splits(s.Selector(), ":"))[i])
 }
 
 // NumName returns the number of sub-selectors in the path.
 func (s ToNode) NumName() int { //gd:NodePath.get_subname_count
-	return len(slices.Collect(String.Splits(s.Selector(), "."))) // FIXME optimise
+	if selector := s.Selector(); String.Length(selector) == 0 {
+		return 0
+	}
+	return len(slices.Collect(String.Splits(s.Selector(), ":"))) // FIXME optimise
 }
 
 // Hash returns the 32-bit hash value representing the paths contents.
