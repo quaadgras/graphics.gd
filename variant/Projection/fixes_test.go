@@ -17,12 +17,22 @@ func TestHeadMountedDisplayFix(t *testing.T) {
 	checkProjectionApprox(t, got, [4][4]float64{
 		{0.32, 0, 0, 0}, {0, 0.56864, 0, 0}, {-0.76, 0, -1.002002, -1}, {0, 0, -0.2002, 0},
 	})
+	// Right eye: only the Z.X skew sign flips.
+	got = Projection.HeadMountedDisplay[float64, int](2, 1.777, 0.06, 0.5, 0.04, 1, 0.1, 100)
+	checkProjectionApprox(t, got, [4][4]float64{
+		{0.32, 0, 0, 0}, {0, 0.56864, 0, 0}, {0.76, 0, -1.002002, -1}, {0, 0, -0.2002, 0},
+	})
 }
 
 func TestHeadMountedDisplayPerspectiveFix(t *testing.T) {
 	got := Projection.HeadMountedDisplayPerspective(Angle.Degrees(90), 1.777, 0.1, 100, false, 1, 0.06, 1.0)
 	checkProjectionApprox(t, got, [4][4]float64{
 		{0.562746, 0, 0, 0}, {0, 1, 0, 0}, {0.016882, 0, -1.002002, -1}, {0.016882, 0, -0.2002, 0},
+	})
+	// Right eye: skew and translation signs flip.
+	got = Projection.HeadMountedDisplayPerspective(Angle.Degrees(90), 1.777, 0.1, 100, false, 2, 0.06, 1.0)
+	checkProjectionApprox(t, got, [4][4]float64{
+		{0.562746, 0, 0, 0}, {0, 1, 0, 0}, {-0.016882, 0, -1.002002, -1}, {-0.016882, 0, -0.2002, 0},
 	})
 	// Mono (eye 0) must match plain Perspective.
 	checkProjectionApprox(t, Projection.HeadMountedDisplayPerspective(Angle.Degrees(90), 1.777, 0.1, 100, false, 0, 0.06, 1.0),

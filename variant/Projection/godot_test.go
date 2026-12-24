@@ -311,13 +311,11 @@ func TestPlanesExtraction(t *testing.T) {
 
 func checkHalfExtents(t *testing.T, p Projection.XYZW, near, far Vector2.XY) {
 	t.Helper()
-	gotNear := Projection.ViewportHalfExtents(p)
-	gotFar := Projection.FarPlaneHalfExtents(p)
-	if math.Abs(float64(gotNear.X-near.X)) > 1e-4 || math.Abs(float64(gotNear.Y-near.Y)) > 1e-4 {
-		t.Errorf("viewport half extents: got %v, want %v", gotNear, near)
+	if got := Projection.ViewportHalfExtents(p); !Vector2.IsApproximatelyEqual(got, near) {
+		t.Errorf("viewport half extents: got %v, want %v", got, near)
 	}
-	if math.Abs(float64(gotFar.X-far.X)) > 1e-4 || math.Abs(float64(gotFar.Y-far.Y)) > 1e-4 {
-		t.Errorf("far plane half extents: got %v, want %v", gotFar, far)
+	if got := Projection.FarPlaneHalfExtents(p); !Vector2.IsApproximatelyEqual(got, far) {
+		t.Errorf("far plane half extents: got %v, want %v", got, far)
 	}
 }
 
