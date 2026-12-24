@@ -47,3 +47,13 @@ func TestFindLastEmptyNeedle(t *testing.T) {
 		t.Errorf("FindLast(WHA) = %d, want 7 (case-insensitive)", got)
 	}
 }
+
+func TestDecimalIntegralHasPoint(t *testing.T) {
+	// Godot String::num(0) == "0.0": integral values keep a decimal point.
+	if got := String.Decimal(0.0); got != "0.0" {
+		t.Errorf("Decimal(0) = %q, want \"0.0\"", got)
+	}
+	if got := String.Decimal(42.0); got != "42.0" {
+		t.Errorf("Decimal(42) = %q, want \"42.0\"", got)
+	}
+}

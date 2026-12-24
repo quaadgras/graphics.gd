@@ -659,7 +659,11 @@ func FindIndex[S, V Any](s S, what V) int { //gd:String.findn
 //
 // Trailing zeros are not included in the string. The last digit is rounded, not truncated.
 func Decimal[F Float.Any](number F) string { //gd:String.num
-	return strconv.FormatFloat(float64(number), 'g', -1, 64)
+	s := strconv.FormatFloat(float64(number), 'g', -1, 64)
+	if !strings.ContainsAny(s, ".ein") {
+		s += ".0"
+	}
+	return s
 }
 
 // Integer converts the given number to a string representation.
