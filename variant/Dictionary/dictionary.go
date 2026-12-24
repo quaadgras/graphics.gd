@@ -44,6 +44,7 @@ func (m *Map[K, V]) Assign(other Map[K, V]) { //gd:Dictionary.assign
 	if m.proxy == nil {
 		*m = New[K, V]()
 	}
+	Clear(*m)
 	for key, value := range other.Iter() {
 		m.SetIndex(key, value)
 	}
