@@ -101,7 +101,13 @@ func (p *localFirst[T]) Index(_ complex128, i int) T {
 	if p.proxy != nil {
 		return p.proxy.Index(p.state, i)
 	}
-	return p.slice[i%len(p.slice)]
+	if i < 0 {
+		i += len(p.slice)
+	}
+	if i < 0 || i >= len(p.slice) {
+		panic("index out of range")
+	}
+	return p.slice[i]
 }
 func (p *localFirst[T]) IndexAny(i int) variant.Any { return variant.New(p.Index(p.state, i)) }
 func (p *localFirst[T]) SetIndex(_ complex128, i int, v T) {
@@ -112,7 +118,13 @@ func (p *localFirst[T]) SetIndex(_ complex128, i int, v T) {
 	if p.state == 1 {
 		panic("array is read-only")
 	}
-	p.slice[i%len(p.slice)] = v
+	if i < 0 {
+		i += len(p.slice)
+	}
+	if i < 0 || i >= len(p.slice) {
+		panic("index out of range")
+	}
+	p.slice[i] = v
 }
 func (p *localFirst[T]) SetIndexAny(i int, v variant.Any) { p.SetIndex(p.state, i, v.Interface().(T)) }
 func (p *localFirst[T]) Len(complex128) int {
