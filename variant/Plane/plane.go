@@ -91,11 +91,11 @@ func Intersect3(a, b, c NormalD) (Vector3.XYZ, bool) { //gd:Plane.intersect_3
 	if Float.IsApproximatelyZero(denom) {
 		return Vector3.Zero, false
 	}
-	return Vector3.Add(
-		Vector3.MulX(Vector3.Cross(normal1, normal2), a.D),
-		Vector3.DivX(Vector3.Add(
-			Vector3.MulX(Vector3.Cross(normal2, normal0), b.D),
-			Vector3.MulX(Vector3.Cross(normal0, normal1), c.D)), denom)), true
+	return Vector3.DivX(Vector3.Add(
+		Vector3.Add(
+			Vector3.MulX(Vector3.Cross(normal1, normal2), a.D),
+			Vector3.MulX(Vector3.Cross(normal2, normal0), b.D)),
+		Vector3.MulX(Vector3.Cross(normal0, normal1), c.D)), denom), true
 }
 
 // IntersectsRay returns the intersection point of a ray consisting of the position from and the
