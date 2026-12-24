@@ -56,3 +56,42 @@ func TestLogNearIdentityFix(t *testing.T) {
 		t.Errorf("log near identity: got %v, want I=0.002", got)
 	}
 }
+func axisAngleX(deg float64) Quaternion.IJKX {
+	half := deg * 0.017453292519943295 / 2
+	return Quaternion.IJKX{I: Float.X(math.Sin(half)), X: Float.X(math.Cos(half))}
+}
+func axisAngleZ(deg float64) Quaternion.IJKX {
+	half := deg * 0.017453292519943295 / 2
+	return Quaternion.IJKX{K: Float.X(math.Sin(half)), X: Float.X(math.Cos(half))}
+}
+
+func TestSphericalCubicInterpolateFix(t *testing.T) {
+	pre, a, b, post := axisAngleY(-90), axisAngleY(0), axisAngleY(90), axisAngleY(180)
+	if got := Quaternion.SphericalCubicInterpolate(a, b, pre, post, Float.X(0)); !Quaternion.IsApproximatelyEqual(got, a) {
+		t.Errorf("weight 0: got %v, want %v", got, a)
+	}
+	if got := Quaternion.SphericalCubicInterpolate(a, b, pre, post, Float.X(1)); !Quaternion.IsApproximatelyEqual(got, b) {
+		t.Errorf("weight 1: got %v, want %v", got, b)
+	}
+	if got := Quaternion.SphericalCubicInterpolate(a, b, pre, post, Float.X(0.5)); !Quaternion.IsApproximatelyEqual(got, axisAngleY(45)) {
+		t.Errorf("weight 0.5: got %v, want 45 deg about Y", got)
+	}
+	if got := Quaternion.SphericalCubicInterpolateInTime(a, b, pre, post, Float.X(1), Float.X(1), Float.X(-1), Float.X(2)); !Quaternion.IsApproximatelyEqual(got, b) {
+		t.Errorf("in_time weight 1: got %v, want %v", got, b)
+	}
+	// Different axes: 90 deg about Y to 90 deg about X, pre=a, post=b.
+	// Expected from Godot's pre-blend expmap formula: 45 deg about (1,1,0)/sqrt(2).
+	half := 0.7071067811865476
+	a90 := Quaternion.IJKX{J: Float.X(half), X: Float.X(half)}
+	b90 := Quaternion.IJKX{I: Float.X(half), X: Float.X(half)}
+	want := Quaternion.IJKX{I: Float.X(0.408248290463863), J: Float.X(0.408248290463863), X: Float.X(0.8164965809277261)}
+	if got := Quaternion.SphericalCubicInterpolate(a90, b90, a90, b90, Float.X(0.5)); !Quaternion.IsApproximatelyEqual(got, want) {
+		t.Errorf("multi-axis weight 0.5: got %v, want %v", got, want)
+	}
+	// Asymmetric, different axes: identity to 90 deg about Y, pre 60 deg about X, post 90 deg about Z.
+	// Expected from Godot's pre-blend expmap formula (computed in Python).
+	want2 := Quaternion.IJKX{I: Float.X(-0.038800760629705305), J: Float.X(0.22203015793982317), K: Float.X(-0.024919152251675257), X: Float.X(0.9739487387901024)}
+	if got := Quaternion.SphericalCubicInterpolate(Quaternion.Identity, axisAngleY(90), axisAngleX(60), axisAngleZ(90), Float.X(0.3)); !Quaternion.IsApproximatelyEqual(got, want2) {
+		t.Errorf("asymmetric weight 0.3: got %v, want %v", got, want2)
+	}
+}
