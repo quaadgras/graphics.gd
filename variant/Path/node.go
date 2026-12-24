@@ -43,7 +43,16 @@ func (s *ToNode) UnmarshalText(text []byte) error {
 
 // PrefixedWithSelector returns a copy of this path with a period character (.) prefixed,
 // transforming it to a pure selector with no items (relative to the current item).
-func (s ToNode) PrefixedWithSelector() ToNode { return String.Append(ToNode(String.New(":")), s) } //gd:NodePath.get_as_property_path
+func (s ToNode) PrefixedWithSelector() ToNode { //gd:NodePath.get_as_property_path
+	if String.Length(s) == 0 {
+		return s
+	}
+	if s.IsAbsolute() {
+		// Absolute paths lose their leading slash: "/root" -> ":root".
+		return String.Append(ToNode(String.New(":")), ToNode(String.Slice(s, 1, String.Length(s))))
+	}
+	return String.Append(ToNode(String.New(":")), s)
+}
 
 // WithoutSelector returns the path up until the first selector.
 func (s ToNode) WithoutSelector() ToNode { //gd:NodePath.get_concatenated_names
