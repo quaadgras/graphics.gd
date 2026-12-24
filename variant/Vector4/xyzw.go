@@ -57,7 +57,7 @@ func New[X Int.Any | Float.Any](x, y, z, w X) XYZW { //gd:Vector4(x:float,y:floa
 // Note: Vectors with NaN elements don't behave the same as other vectors. Therefore, the results from this operator may not
 // be accurate if NaNs are included.
 func Less(a, b XYZW) bool { //gd:Vector4<Vector4
-	return a.X < b.X && a.Y < b.Y && a.Z < b.Z && a.W < b.W
+	return a.X < b.X || (a.X == b.X && (a.Y < b.Y || (a.Y == b.Y && (a.Z < b.Z || (a.Z == b.Z && a.W < b.W)))))
 }
 
 // Abs returns a new vector with all components in absolute values (i.e. positive).

@@ -29,3 +29,17 @@ func TestMinMaxAxisFix(t *testing.T) {
 		t.Errorf("(3,1,2) MinAxis: got %v want Y", got)
 	}
 }
+func TestLessFix(t *testing.T) {
+	if !Vector3.Less(Vector3.New(1, 99, 99), Vector3.New(2, 0, 0)) {
+		t.Error("(1,99,99) < (2,0,0) should be true (X decides)")
+	}
+	if Vector3.Less(Vector3.New(2, 0, 0), Vector3.New(1, 99, 99)) {
+		t.Error("(2,0,0) < (1,99,99) should be false")
+	}
+	if !Vector3.Less(Vector3.New(1, 2, 99), Vector3.New(1, 3, 0)) {
+		t.Error("(1,2,99) < (1,3,0) should be true (Y decides)")
+	}
+	if !Vector3.Less(Vector3.New(1, 2, 3), Vector3.New(1, 2, 4)) {
+		t.Error("(1,2,3) < (1,2,4) should be true")
+	}
+}

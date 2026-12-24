@@ -55,7 +55,7 @@ var (
 // Note: Vectors with NaN elements don't behave the same as other vectors. Therefore, the results from this operator may not
 // be accurate if NaNs are included.
 func Less(a, b XY) bool { //gd:Vector2<Vector2
-	return a.X < b.X && a.Y < b.Y
+	return a.X < b.X || (a.X == b.X && a.Y < b.Y)
 }
 
 // Abs returns a new vector with all components in absolute values (i.e. positive).
