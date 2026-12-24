@@ -389,6 +389,11 @@ func importProject(force bool) error {
 	if !force && !os.IsNotExist(missing_godot_dir) && !os.IsNotExist(missing_icon_remap) && len(stale) == 0 {
 		return nil
 	}
+	if os.IsNotExist(missing_godot_dir) {
+		if err := listExtensionBeforeImport(GraphicsDirectory); err != nil {
+			return xray.New(err)
+		}
+	}
 	current, err := os.Getwd()
 	if err != nil {
 		return xray.New(err)
@@ -410,6 +415,21 @@ func importProject(force bool) error {
 		}
 	}
 	return xray.New(os.Chdir(current))
+}
+
+// listExtensionBeforeImport lists the extension of a project that has been
+// built, but has no .godot directory (it was deleted, or not copied with the
+// rest), for the import that makes a new one. An importer that comes across an
+// extension that is not listed loads it half way through, and Godot 4.8 then
+// crashes as it exits, which fails the run.
+func listExtensionBeforeImport(graphics string) error {
+	if _, err := os.Stat(filepath.Join(graphics, ExtensionFile(graphics))); err != nil {
+		return nil // not built yet: there is nothing to come across.
+	}
+	if err := os.MkdirAll(filepath.Join(graphics, ".godot"), 0o755); err != nil {
+		return xray.New(err)
+	}
+	return setupExtensionList(filepath.Join(graphics, ".godot", "extension_list.cfg"))
 }
 
 // importable lists the file extensions that Godot imports as resources (and so
