@@ -13,8 +13,8 @@ import (
 // takes seconds; without a bound, a frozen suite printed nothing for the
 // runner's whole 8 minutes and left no goroutine stacks behind. With one,
 // testing's own alarm panics ("test timed out after …") and the runtime
-// dumps every goroutine to stderr, which the pipe below forwards to logcat
-// like any other test output — `gd test` then reports the freeze with its
+// dumps every goroutine, which on android it writes straight to logd —
+// `gd test` then reports the freeze with its
 // stacks instead of waiting for the deadline. Keep in sync with
 // androidTestTimeout in cmd/gd/internal/builder/android.go, which reports
 // the same value when it sees the panic. A freeze before the test main
