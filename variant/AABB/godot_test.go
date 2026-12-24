@@ -196,8 +196,10 @@ func TestAABBIntersectsRay(t *testing.T) {
 		}
 	}
 	// The find_intersects_ray point/normal checks are ported in
-	// TestAABBIntersectsRayPointNormal; only its `inside` flag has no
-	// Go equivalent.
+	// TestAABBIntersectsRayPointNormal. The `inside` flag has no Go
+	// equivalent, and for a ray starting inside the box Go returns the
+	// ray origin as the point (test_aabb.cpp:250 expects the
+	// backtracked point (0.5, 0, 0.5) instead).
 }
 
 // [AABB] Merging
@@ -305,8 +307,9 @@ func TestAABBFinite(t *testing.T) {
 	}
 }
 
-// Ported from the find_intersects_ray checks in [AABB] Intersection: only
-// the `inside` out-flag has no Go equivalent. Go IntersectsRay returns
+// Ported from the find_intersects_ray checks in [AABB] Intersection.
+// The `inside` out-flag has no Go equivalent, and the inside-ray point
+// is replaced (see TestAABBIntersectsRay). Go IntersectsRay returns
 // (clip, normal, ok); for a ray starting on the border, Godot's bound
 // intersects_ray reports the ray origin as the point and ok=true.
 func TestAABBIntersectsRayPointNormal(t *testing.T) {
