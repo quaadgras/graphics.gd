@@ -2,6 +2,7 @@
 package Color
 
 import (
+	"fmt"
 	"math"
 
 	"graphics.gd/variant/Float"
@@ -234,21 +235,8 @@ func AsHex(c RGBA) string { //gd:Color.to_html
 }
 
 func _to_hex(val float32) string {
-	v := rune(min(255, max(0, math.Round(float64(val*255)))))
-	var ret string
-	for range 2 {
-		var c = [2]rune{0, 0}
-		var lv = v & 0xF
-		if lv < 10 {
-			c[0] = '0' + lv
-		} else {
-			c[0] = 'a' + lv - 10
-		}
-		v >>= 4
-		var cs = string(c[:])
-		ret = cs + ret
-	}
-	return ret
+	v := int(min(255, max(0, math.Round(float64(val*255)))))
+	return fmt.Sprintf("%02x", v)
 }
 
 // AsRGBA32 returns the color converted to a 32-bit integer in RGBA format
