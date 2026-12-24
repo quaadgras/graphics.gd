@@ -64,7 +64,7 @@ func (s ToFile) IsAbsolute() bool { //gd:String.is_absolute_path
 // The path could begin from the current directory, or the current Node (if the string is derived from
 // a NodePath), and may sometimes be prefixed with "./". This method is the opposite of [ToFile.IsAbsolute].
 func (s ToFile) IsRelative() bool { //gd:String.is_relative_path
-	return !path.IsAbs(s.String())
+	return !s.IsAbsolute()
 }
 
 // Directory returns the directory if the string is a valid file path.
