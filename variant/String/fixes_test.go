@@ -38,3 +38,12 @@ func TestFindEmptyNeedle(t *testing.T) {
 		t.Errorf("FindIndex(\"\") = %d, want -1", got)
 	}
 }
+
+func TestFindLastEmptyNeedle(t *testing.T) {
+	if got := String.FindLast("Pretty Whale", ""); got != -1 {
+		t.Errorf("FindLast(\"\") = %d, want -1", got)
+	}
+	if got := String.FindLast("Pretty Whale", "WHA"); got != 7 {
+		t.Errorf("FindLast(WHA) = %d, want 7 (case-insensitive)", got)
+	}
+}
