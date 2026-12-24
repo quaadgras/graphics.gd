@@ -439,10 +439,8 @@ func Scale(b XYZ) Vector3.XYZ { //gd:Basis.get_scale
 		Y: Vector3.Length(b.Y),
 		Z: Vector3.Length(b.Z),
 	}
-	if Determinant(b) < 0 {
-		scale.X = -scale.X // Adjust one axis for reflection
-	}
-	return scale
+	// Godot: det_sign * get_scale_abs(), on all three axes.
+	return Vector3.MulX(scale, Float.Sign(Determinant(b)))
 }
 
 // Inverse returns the inverse of the matrix.
