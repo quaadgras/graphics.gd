@@ -1352,17 +1352,27 @@ func ToFloat[S Any](s S) Float.X { //gd:String.to_float
 // ToInt converts the string representing an integer number into an int. This method removes any
 // non-number character and stops at the first decimal point (.). See also [IsValidInt].
 func ToInt[S Any](s S) int { //gd:String.to_int
-	var n strings.Builder
+	// Godot _to_int: digits accumulate (stopping at '.'), and '-' toggles
+	// the sign only while no digits have been seen yet.
+	var n uint64
+	positive := true
+	seenDigit := false
 	for i := 0; i < Length(s); i++ {
-		if unicode.IsDigit(rune(Index(s, i))) || Index(s, i) == '-' {
-			n.WriteString(string(Index(s, i)))
-		}
-		if Index(s, i) == '.' {
+		c := Index(s, i)
+		if c == '.' {
 			break
 		}
+		if c >= '0' && c <= '9' {
+			n = n*10 + uint64(c-'0')
+			seenDigit = true
+		} else if c == '-' && !seenDigit {
+			positive = !positive
+		}
 	}
-	i, _ := strconv.Atoi(string(n.String()))
-	return i
+	if positive {
+		return int(n)
+	}
+	return int(-int64(n))
 }
 
 // ToLower converts the string to lowercase.

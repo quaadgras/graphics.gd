@@ -57,3 +57,15 @@ func TestDecimalIntegralHasPoint(t *testing.T) {
 		t.Errorf("Decimal(42) = %q, want \"42.0\"", got)
 	}
 }
+
+func TestToIntSignToggling(t *testing.T) {
+	// Godot _to_int: '-' toggles the sign while no digits have been seen.
+	for _, c := range []struct {
+		in   string
+		want int
+	}{{"--45", 45}, {"---46", -46}, {"-7-2", -72}, {"- 1123412", -1123412}} {
+		if got := String.ToInt(c.in); got != c.want {
+			t.Errorf("ToInt(%q) = %d, want %d", c.in, got, c.want)
+		}
+	}
+}
