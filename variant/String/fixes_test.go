@@ -69,3 +69,15 @@ func TestToIntSignToggling(t *testing.T) {
 		}
 	}
 }
+
+func TestHexToIntegerSignAndPrefix(t *testing.T) {
+	// Godot hex_to_int handles "-0xf" and rejects trailing junk.
+	for _, c := range []struct {
+		in   string
+		want int
+	}{{"-0xf", -15}, {"0XFFAE", 0xFFAE}, {"ff ", 0}, {"+ff", 0}, {"0x", 0}} {
+		if got := String.HexToInteger(c.in); got != c.want {
+			t.Errorf("HexToInteger(%q) = %d, want %d", c.in, got, c.want)
+		}
+	}
+}

@@ -794,14 +794,34 @@ func EncodeHex[S Any](s S) S { //gd:String.hex_encode
 // HexToInteger Converts the string representing a hexadecimal number into an int. The
 // string may be optionally prefixed with "0x", and an additional - prefix for negative numbers.
 func HexToInteger[S Any](s S) int { //gd:String.hex_to_int
-	if strings.HasPrefix(As[string](s), "0x") {
-		s = Slice(s, 2, Length(s))
+	str := As[string](s)
+	sign := 1
+	if strings.HasPrefix(str, "-") {
+		sign = -1
+		str = str[1:]
 	}
-	i, err := strconv.ParseInt(As[string](s), 16, 0)
-	if err != nil {
-		return 0
+	if len(As[string](s)) > 2 && len(str) >= 2 && str[0] == '0' && (str[1] == 'x' || str[1] == 'X') {
+		str = str[2:]
 	}
-	return int(i)
+	var n uint64
+	for i := 0; i < len(str); i++ {
+		var d uint64
+		switch c := str[i]; {
+		case c >= '0' && c <= '9':
+			d = uint64(c - '0')
+		case c >= 'a' && c <= 'f':
+			d = uint64(c-'a') + 10
+		case c >= 'A' && c <= 'F':
+			d = uint64(c-'A') + 10
+		default:
+			return 0
+		}
+		n = n<<4 | d
+	}
+	if sign < 0 {
+		return -int(int64(n))
+	}
+	return int(n)
 }
 
 // HumanReadableSize converts size which represents a number of bytes into a human-readable form.
