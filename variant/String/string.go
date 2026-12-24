@@ -241,18 +241,30 @@ func Bigrams[S Any](s S) iter.Seq[S] { //gd:String.bigrams
 // BinaryToInteger converts the string representing a binary number into an int. The string may
 // optionally be prefixed with "0b", and an additional - prefix for negative numbers.
 func BinaryToInteger[S Any](s S) int { //gd:String.bin_to_int
-	s = TrimPrefix(s, "0b")
-	var r int
-	for i := 0; i < Length(s); i++ {
-		b := Index(s, i)
-		if b == '0' || b == '1' {
-			r = r*2 + int(b-'0')
+	str := As[string](s)
+	sign := 1
+	if strings.HasPrefix(str, "-") {
+		sign = -1
+		str = str[1:]
+	}
+	if len(As[string](s)) > 2 && len(str) >= 2 && str[0] == '0' && (str[1] == 'b' || str[1] == 'B') {
+		str = str[2:]
+	}
+	var n uint64
+	for i := 0; i < len(str); i++ {
+		switch str[i] {
+		case '0':
+			n <<= 1
+		case '1':
+			n = n<<1 | 1
+		default:
+			return 0
 		}
 	}
-	if HasPrefix(s, "-") {
-		r = -r
+	if sign < 0 {
+		return -int(int64(n))
 	}
-	return r
+	return int(n)
 }
 
 // Escape returns a copy of the string with special characters escaped using the Go language standard.

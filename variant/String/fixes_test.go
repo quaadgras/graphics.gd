@@ -81,3 +81,16 @@ func TestHexToIntegerSignAndPrefix(t *testing.T) {
 		}
 	}
 }
+
+func TestBinaryToIntegerStrict(t *testing.T) {
+	// Godot bin_to_int: any character other than 0/1 (after sign and an
+	// optional 0b prefix) makes the whole string invalid (0).
+	for _, c := range []struct {
+		in   string
+		want int
+	}{{"0b", 0}, {"-0b11", -3}, {"0b1010", 10}, {"11 ", 0}, {"b12", 0}, {"0bqwerty", 0}} {
+		if got := String.BinaryToInteger(c.in); got != c.want {
+			t.Errorf("BinaryToInteger(%q) = %d, want %d", c.in, got, c.want)
+		}
+	}
+}
