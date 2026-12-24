@@ -3,7 +3,11 @@ package Array
 
 import (
 	"cmp"
+	"encoding/binary"
+	"hash"
+	"hash/fnv"
 	"iter"
+	"math"
 	"math/rand"
 	"reflect"
 	"sort"
@@ -321,7 +325,63 @@ func Has[T comparable](value T, array Contains[T]) bool { return Find(array, val
 // of hash collisions. On the countrary, arrays with different hash values are
 // guaranteed to be different.
 func Hash[T any](array Contains[T]) uint32 { //gd:Array.hash
-	panic("not implemented") // TODO/FIXME
+	h := fnv.New32a()
+	for _, v := range array.Iter() {
+		hashValue(h, v, 0)
+	}
+	return h.Sum32()
+}
+
+// hashValue mixes v into h. Values with a Hash method (nested arrays and
+// dictionaries) use it; other values are walked by reflect kind. Depth is
+// capped so self-referential arrays terminate.
+func hashValue(h hash.Hash, v any, depth int) {
+	if depth > 32 {
+		return
+	}
+	if hv, ok := v.(interface{ Hash() uint32 }); ok {
+		var buf [4]byte
+		binary.LittleEndian.PutUint32(buf[:], hv.Hash())
+		h.Write(buf[:])
+		return
+	}
+	var buf [8]byte
+	rv := reflect.ValueOf(v)
+	for rv.Kind() == reflect.Interface || rv.Kind() == reflect.Pointer {
+		if rv.IsNil() {
+			return
+		}
+		rv = rv.Elem()
+	}
+	switch rv.Kind() {
+	case reflect.Bool:
+		h.Write([]byte{1})
+		if rv.Bool() {
+			h.Write([]byte{1})
+		}
+	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
+		binary.LittleEndian.PutUint64(buf[:], uint64(rv.Int()))
+		h.Write(buf[:])
+	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
+		binary.LittleEndian.PutUint64(buf[:], rv.Uint())
+		h.Write(buf[:])
+	case reflect.Float32, reflect.Float64:
+		binary.LittleEndian.PutUint64(buf[:], math.Float64bits(rv.Float()))
+		h.Write(buf[:])
+	case reflect.String:
+		h.Write([]byte(rv.String()))
+	case reflect.Slice, reflect.Array:
+		for i := 0; i < rv.Len(); i++ {
+			hashValue(h, rv.Index(i).Interface(), depth+1)
+		}
+	case reflect.Struct:
+		for i := 0; i < rv.NumField(); i++ {
+			if rv.Type().Field(i).PkgPath != "" {
+				continue
+			}
+			hashValue(h, rv.Field(i).Interface(), depth+1)
+		}
+	}
 }
 
 // IsEmpty returns true if the array is empty ([]). See also [Size].

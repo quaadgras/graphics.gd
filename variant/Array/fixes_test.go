@@ -37,3 +37,17 @@ func TestRemoveFromEmpty(t *testing.T) {
 		t.Errorf("Remove from empty changed len to %d", a.Len())
 	}
 }
+
+func TestHashImplemented(t *testing.T) {
+	// Godot test_array.cpp: hash changes when an element is pushed/popped.
+	a := Array.New(1, 2, 3)
+	h := Array.Hash(a)
+	a.PushBack(0)
+	if Array.Hash(a) == h {
+		t.Error("Hash unchanged after push_back")
+	}
+	Array.PopBack(a)
+	if Array.Hash(a) != h {
+		t.Error("Hash changed after restoring contents")
+	}
+}
