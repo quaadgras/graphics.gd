@@ -13,3 +13,18 @@ func TestToUTF16RoundTrip(t *testing.T) {
 		t.Errorf("UTF16(ToUTF16(%q)) = %q", s, got)
 	}
 }
+
+func TestFileCompareLeadingUnderscore(t *testing.T) {
+	// Godot file_cmp_common only special-cases leading '_' sequences:
+	// "_img2.png" sorts after ".img10.png" (period beats underscore at the
+	// front), before letters.
+	if got := String.ComparisonStrictNaturalPrioritizePeriodsAndUnderscores("_img2.png", ".img10.png"); got <= 0 {
+		t.Errorf("filecasecmp _img2.png vs .img10.png = %d, want > 0", got)
+	}
+	if got := String.ComparisonStrictNaturalPrioritizePeriodsAndUnderscores("_img2.png", "img10.png"); got >= 0 {
+		t.Errorf("filecasecmp _img2.png vs img10.png = %d, want < 0", got)
+	}
+	if got := String.ComparisonNaturalPrioritizePeriodsAndUnderscores("_img2.png", ".img10.png"); got <= 0 {
+		t.Errorf("filenocasecmp _img2.png vs .img10.png = %d, want > 0", got)
+	}
+}

@@ -542,19 +542,24 @@ func ComparisonNatural[S Any](a, b S) int { //gd:String.naturalcasecmp_to
 func ComparisonStrictNaturalPrioritizePeriodsAndUnderscores[S Any](a, b S) int { //gd:String.filecasecmp_to
 	aStr := As[string](a)
 	bStr := As[string](b)
-	for i := 0; i < len(aStr) && i < len(bStr); i++ {
-		if aStr[i] == '_' && bStr[i] != '_' {
-			return -1
-		}
-		if aStr[i] == '.' && bStr[i] != '.' {
-			return -1
-		}
-		if aStr[i] != '_' && bStr[i] == '_' {
+	// Godot file_cmp_common: only leading '_' sequences are special;
+	// '_' sorts below everything except '.', which sorts below '_'.
+	ia, ib := 0, 0
+	for ia < len(aStr) && ib < len(bStr) && (aStr[ia] == '_' || bStr[ib] == '_') {
+		if aStr[ia] != '_' {
+			if aStr[ia] == '.' {
+				return -1
+			}
 			return 1
 		}
-		if aStr[i] != '.' && bStr[i] == '.' {
-			return 1
+		if bStr[ib] != '_' {
+			if bStr[ib] == '.' {
+				return 1
+			}
+			return -1
 		}
+		ia++
+		ib++
 	}
 	return ComparisonStrictNatural(a, b)
 }
@@ -567,19 +572,24 @@ func ComparisonStrictNaturalPrioritizePeriodsAndUnderscores[S Any](a, b S) int {
 func ComparisonNaturalPrioritizePeriodsAndUnderscores[S Any](a, b S) int { //gd:String.filenocasecmp_to
 	aStr := As[string](a)
 	bStr := As[string](b)
-	for i := 0; i < len(aStr) && i < len(bStr); i++ {
-		if aStr[i] == '_' && bStr[i] != '_' {
-			return -1
-		}
-		if aStr[i] == '.' && bStr[i] != '.' {
-			return -1
-		}
-		if aStr[i] != '_' && bStr[i] == '_' {
+	// Godot file_cmp_common: only leading '_' sequences are special;
+	// '_' sorts below everything except '.', which sorts below '_'.
+	ia, ib := 0, 0
+	for ia < len(aStr) && ib < len(bStr) && (aStr[ia] == '_' || bStr[ib] == '_') {
+		if aStr[ia] != '_' {
+			if aStr[ia] == '.' {
+				return -1
+			}
 			return 1
 		}
-		if aStr[i] != '.' && bStr[i] == '.' {
-			return 1
+		if bStr[ib] != '_' {
+			if bStr[ib] == '.' {
+				return 1
+			}
+			return -1
 		}
+		ia++
+		ib++
 	}
 	return ComparisonNatural(a, b)
 }
