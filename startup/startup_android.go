@@ -3,10 +3,10 @@
 package startup
 
 import (
-	"bufio"
 	"os"
-	"syscall"
 	"testing"
+
+	"graphics.gd/startup/internal/testoutput"
 )
 
 // prepareTestOutput routes the test binary's stdout/stderr to android logcat via
@@ -24,24 +24,7 @@ func prepareTestOutput() {
 	// verbose invocation so the whole suite runs.
 	os.Args = []string{"gdtest", "-test.v"}
 
-	r, w, err := os.Pipe()
-	if err != nil {
-		return
-	}
-	// arm64 linux has no dup2 syscall; Dup3 covers both arches. Redirecting the
-	// fds catches C-side writes too; the Go handles cover the testing package.
-	_ = syscall.Dup3(int(w.Fd()), 1, 0)
-	_ = syscall.Dup3(int(w.Fd()), 2, 0)
-	os.Stdout = w
-	os.Stderr = w
-
-	go func() {
-		sc := bufio.NewScanner(r)
-		sc.Buffer(make([]byte, 64*1024), 4*1024*1024)
-		for sc.Scan() {
-			// println goes through the runtime's logd writer (tag "Go"), not the
-			// redirected fds, so this does not loop back into the pipe.
-			println(sc.Text())
-		}
-	}()
+	// println goes to logd (tag "Go") and, on android too, to file
+	// descriptor 2, which Redirect therefore keeps open and out of the pipe.
+	_ = testoutput.Redirect(func(line string) { println(line) })
 }
