@@ -61,6 +61,8 @@ func TestColorConstructor(t *testing.T) {
 	check(t, Color.Hex("#4060ff80"), blue)
 	check(t, Color.Uint32(0x4060ff80), blue)
 	check(t, Color.Uint64(int64(0x40406060ffff8080)), blue)
+	// Godot returns Color() (opaque black, alpha 1) for invalid HTML;
+	// Go Hex returns the zero RGBA (alpha 0), per its docs.
 	check(t, Color.Hex("invalid"), Color.RGBA{})
 	check(t, Color.HSVA(120.0/360.0, 1, 1, 0.25), col(0, 1, 0, 0.25))
 }
@@ -123,9 +125,9 @@ func TestColorLinearSRGB(t *testing.T) {
 	if Color.ToLinear(col(1, 1, 1, 1)) != col(1, 1, 1, 1) {
 		t.Errorf("white srgb->linear changed")
 	}
-	// float32 rounding: (1.055*1 - 0.055) is 0.99999994 in float32, so use
-	// Approx here (the C++ == check only holds in double precision).
-	check(t, Color.ToSRGB(col(1, 1, 1, 1)), col(1, 1, 1, 1))
+	if Color.ToSRGB(col(1, 1, 1, 1)) != col(1, 1, 1, 1) {
+		t.Errorf("white linear->srgb changed")
+	}
 }
 
 // [Color] Named colors -- via Color.String (from_string), the Go equivalent path.
@@ -133,6 +135,7 @@ func TestColorNamed(t *testing.T) {
 	check(t, Color.String("red"), Color.Uint32(0xFF0000FF))
 	check(t, Color.String("white_smoke"), Color.Uint32(0xF5F5F5FF))
 	check(t, Color.String("Slate Blue"), Color.Uint32(0x6A5ACDFF))
+	// As above: Godot named() returns Color() (alpha 1); Go String returns Transparent (zero RGBA).
 	check(t, Color.String("doesn't exist"), Color.RGBA{})
 }
 

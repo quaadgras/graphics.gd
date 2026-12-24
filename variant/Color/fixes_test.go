@@ -74,3 +74,19 @@ func TestIntegerConversionsMaskChannels(t *testing.T) {
 		t.Errorf("AsRGBA64(B=2) = %#x, want 0x0000FFFEFFFF", got)
 	}
 }
+
+func TestIntegerConversionsMaskChannelsABGRARGB(t *testing.T) {
+	c := Color.RGBA{R: 0, G: 2.0, B: 0, A: 1}
+	if got := Color.AsABGR32(c); got != 0xFF00FE00 {
+		t.Errorf("AsABGR32(G=2) = %#x, want 0xFF00FE00", got)
+	}
+	if got := Color.AsARGB32(c); got != 0xFF00FE00 {
+		t.Errorf("AsARGB32(G=2) = %#x, want 0xFF00FE00", got)
+	}
+	if got := Color.AsABGR64(c); got != 0xFFFF0000FFFE0000 {
+		t.Errorf("AsABGR64(G=2) = %#x, want 0xFFFF0000FFFE0000", got)
+	}
+	if got := Color.AsARGB64(c); got != 0xFFFF0000FFFE0000 {
+		t.Errorf("AsARGB64(G=2) = %#x, want 0xFFFF0000FFFE0000", got)
+	}
+}

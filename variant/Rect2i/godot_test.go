@@ -168,7 +168,7 @@ func TestRect2iHasPoint(t *testing.T) {
 		{Vector2i.Add(Vector2i.Add(r.Position, r.Size), vi(-1, -1)), true},
 		{Vector2i.Add(Vector2i.Add(r.Position, r.Size), vi(-1, 1)), false},
 		{Vector2i.Add(r.Position, vi(0, 10)), true},
-		{Vector2i.New(r.Size.X, 10), false},
+		{Vector2i.Add(r.Position, Vector2i.New(r.Size.X, 10)), false},
 		{Vector2i.Add(r.Position, vi(10, 0)), true},
 		{Vector2i.Add(r.Position, Vector2i.New(10, r.Size.Y)), false},
 	}

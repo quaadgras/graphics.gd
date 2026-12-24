@@ -48,3 +48,11 @@ func TestLookingAt(t *testing.T) {
 		t.Errorf("LookingAt from rotated transform X = %v, want %v", got.X, wantX)
 	}
 }
+
+func TestTranslates(t *testing.T) {
+	got := Transform2D.Translates(Vector2.New(5, 6))
+	want := Transform2D.OriginXY{X: Vector2.New(1, 0), Y: Vector2.New(0, 1), Origin: Vector2.New(5, 6)}
+	if got != want {
+		t.Errorf("Translates((5,6)) = %v, want %v", got, want)
+	}
+}

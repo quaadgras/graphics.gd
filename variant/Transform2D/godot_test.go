@@ -68,16 +68,18 @@ func identity() Transform2D.OriginXY { return Transform2D.New() }
 
 // [Transform2D] Default constructor
 func TestTransform2DDefault(t *testing.T) {
-	checkT(t, Transform2D.New(), tm(v2(1, 0), v2(0, 1), v2(0, 0)))
+	if Transform2D.New() != tm(v2(1, 0), v2(0, 1), v2(0, 0)) {
+		t.Errorf("default constructor = %v", Transform2D.New())
+	}
 	// Omitted: copy constructor (Go value semantics).
 }
 
 // [Transform2D] Constructor from angle and position
 func TestTransform2DAnglePosition(t *testing.T) {
 	// Transform2D(rot, pos) is RotationScaleSkewPosition(rot, One, 0, pos).
-	checkT(t,
-		Transform2D.RotationScaleSkewPosition(Angle.Radians(math.Pi/4), Vector2.One, 0, v2(20, -20)),
-		Transform2D.Translated(Transform2D.Rotated(Transform2D.New(), Angle.Radians(math.Pi/4)), v2(20, -20)))
+	if got := Transform2D.RotationScaleSkewPosition(Angle.Radians(math.Pi/4), Vector2.One, 0, v2(20, -20)); got != Transform2D.Translated(Transform2D.Rotated(Transform2D.New(), Angle.Radians(math.Pi/4)), v2(20, -20)) {
+		t.Errorf("angle/position constructor = %v", got)
+	}
 }
 
 // [Transform2D] Constructor from angle, scale, skew and position
@@ -156,8 +158,9 @@ func TestTransform2DTranslation(t *testing.T) {
 	}
 	orig := dummy()
 	T := Transform2D.Translated(identity(), offset)
-	checkT(t, Transform2D.Translated(orig, offset), Transform2D.Mul(T, orig))
-	checkT(t, Transform2D.TranslatedLocal(orig, offset), Transform2D.Mul(orig, T))
+	if Transform2D.Translated(orig, offset) != Transform2D.Mul(T, orig) || Transform2D.TranslatedLocal(orig, offset) != Transform2D.Mul(orig, T) {
+		t.Errorf("translation vs multiplication mismatch")
+	}
 }
 
 // [Transform2D] scaling
@@ -168,8 +171,9 @@ func TestTransform2DScaling(t *testing.T) {
 	}
 	orig := dummy()
 	S := Transform2D.Scaled(identity(), scaling)
-	checkT(t, Transform2D.Scaled(orig, scaling), Transform2D.Mul(S, orig))
-	checkT(t, Transform2D.ScaledLocal(orig, scaling), Transform2D.Mul(orig, S))
+	if Transform2D.Scaled(orig, scaling) != Transform2D.Mul(S, orig) || Transform2D.ScaledLocal(orig, scaling) != Transform2D.Mul(orig, S) {
+		t.Errorf("scaling vs multiplication mismatch")
+	}
 }
 
 // [Transform2D] rotation
@@ -180,8 +184,9 @@ func TestTransform2DRotation(t *testing.T) {
 	}
 	orig := dummy()
 	R := Transform2D.Rotated(identity(), phi)
-	checkT(t, Transform2D.Rotated(orig, phi), Transform2D.Mul(R, orig))
-	checkT(t, Transform2D.RotatedLocal(orig, phi), Transform2D.Mul(orig, R))
+	if Transform2D.Rotated(orig, phi) != Transform2D.Mul(R, orig) || Transform2D.RotatedLocal(orig, phi) != Transform2D.Mul(orig, R) {
+		t.Errorf("rotation vs multiplication mismatch")
+	}
 }
 
 // [Transform2D] Interpolation
@@ -223,7 +228,7 @@ func TestTransform2DFinite(t *testing.T) {
 // [Transform2D] Is conformal checks
 func TestTransform2DIsConformal(t *testing.T) {
 	if !Transform2D.IsConformal(Transform2D.New()) ||
-		!Transform2D.IsConformal(Transform2D.RotationScaleSkewPosition(1.2, Vector2.Zero, 0, Vector2.Zero)) ||
+		!Transform2D.IsConformal(Transform2D.RotationScaleSkewPosition(1.2, Vector2.One, 0, Vector2.Zero)) ||
 		!Transform2D.IsConformal(tm(v2(1, 0), v2(0, -1), Vector2.Zero)) ||
 		!Transform2D.IsConformal(tm(v2(1.2, 0), v2(0, 1.2), Vector2.Zero)) ||
 		!Transform2D.IsConformal(tm(v2(1.2, 3.4), v2(3.4, -1.2), Vector2.Zero)) {

@@ -65,8 +65,9 @@ func TestTransform3DTranslation(t *testing.T) {
 	}
 	orig := dummy()
 	T := Transform3D.Translated(Transform3D.New(), offset)
-	checkT(t, Transform3D.Translated(orig, offset), Transform3D.Mul(T, orig))
-	checkT(t, Transform3D.TranslatedLocal(orig, offset), Transform3D.Mul(orig, T))
+	if Transform3D.Translated(orig, offset) != Transform3D.Mul(T, orig) || Transform3D.TranslatedLocal(orig, offset) != Transform3D.Mul(orig, T) {
+		t.Errorf("translation vs multiplication mismatch")
+	}
 }
 
 // [Transform3D] scaling
@@ -77,8 +78,9 @@ func TestTransform3DScaling(t *testing.T) {
 	}
 	orig := dummy()
 	S := Transform3D.Scaled(Transform3D.New(), scaling)
-	checkT(t, Transform3D.Scaled(orig, scaling), Transform3D.Mul(S, orig))
-	checkT(t, Transform3D.ScaledLocal(orig, scaling), Transform3D.Mul(orig, S))
+	if Transform3D.Scaled(orig, scaling) != Transform3D.Mul(S, orig) || Transform3D.ScaledLocal(orig, scaling) != Transform3D.Mul(orig, S) {
+		t.Errorf("scaling vs multiplication mismatch")
+	}
 }
 
 // [Transform3D] rotation
@@ -90,8 +92,9 @@ func TestTransform3DRotation(t *testing.T) {
 	}
 	orig := dummy()
 	R := Transform3D.Rotated(Transform3D.New(), axis, phi)
-	checkT(t, Transform3D.Rotated(orig, axis, phi), Transform3D.Mul(R, orig))
-	checkT(t, Transform3D.RotatedLocal(orig, axis, phi), Transform3D.Mul(orig, R))
+	if Transform3D.Rotated(orig, axis, phi) != Transform3D.Mul(R, orig) || Transform3D.RotatedLocal(orig, axis, phi) != Transform3D.Mul(orig, R) {
+		t.Errorf("rotation vs multiplication mismatch")
+	}
 }
 
 // [Transform3D] Finite number checks

@@ -195,8 +195,9 @@ func TestAABBIntersectsRay(t *testing.T) {
 			t.Errorf("intersects_ray(%v, %v) = %v, want %v", c.from, c.dir, ok, c.want)
 		}
 	}
-	// Omitted: find_intersects_ray (inside flag + point/normal out-params)
-	// has no Go equivalent; Go IntersectsRay returns clip/normal/ok only.
+	// The find_intersects_ray point/normal checks are ported in
+	// TestAABBIntersectsRayPointNormal; only its `inside` flag has no
+	// Go equivalent.
 }
 
 // [AABB] Merging
@@ -301,5 +302,43 @@ func TestAABBFinite(t *testing.T) {
 		AABB.IsFinite(AABB.PositionSize{Position: x, Size: nan}) ||
 		AABB.IsFinite(AABB.PositionSize{Position: nan, Size: nan}) {
 		t.Errorf("expected not finite")
+	}
+}
+
+// Ported from the find_intersects_ray checks in [AABB] Intersection: only
+// the `inside` out-flag has no Go equivalent. Go IntersectsRay returns
+// (clip, normal, ok); for a ray starting on the border, Godot's bound
+// intersects_ray reports the ray origin as the point and ok=true.
+func TestAABBIntersectsRayPointNormal(t *testing.T) {
+	simple := mkbox(0, 0, 0, 1, 1, 1)
+	for _, c := range []struct {
+		from, dir, wantClip, wantNormal Vector3.XYZ
+	}{
+		{v3(0.5, 0, 0.5), v3(0, 1, 0), v3(0.5, 0, 0.5), v3(0, -1, 0)},
+		{v3(0.5, 1, 0.5), v3(0, -1, 0), v3(0.5, 1, 0.5), v3(0, 1, 0)},
+	} {
+		clip, normal, ok := AABB.IntersectsRay(simple, c.from, c.dir)
+		if !ok || !Vector3.IsApproximatelyEqual(clip, c.wantClip) || !Vector3.IsApproximatelyEqual(normal, c.wantNormal) {
+			t.Errorf("IntersectsRay(%v, %v) = (%v, %v, %v), want (%v, %v, true)", c.from, c.dir, clip, normal, ok, c.wantClip, c.wantNormal)
+		}
+	}
+	// Inside: normal is the entry face, clip is the ray origin.
+	clip, normal, ok := AABB.IntersectsRay(simple, v3(0.5, 0.1, 0.5), v3(0, 1, 0))
+	if !ok || !Vector3.IsApproximatelyEqual(clip, v3(0.5, 0.1, 0.5)) || !Vector3.IsApproximatelyEqual(normal, v3(0, -1, 0)) {
+		t.Errorf("inside ray: clip=%v normal=%v ok=%v", clip, normal, ok)
+	}
+	// Zero-height box: same border behaviour.
+	zero := mkbox(0, 0, 0, 1, 0, 1)
+	for _, c := range []struct {
+		from, dir, wantClip, wantNormal Vector3.XYZ
+	}{
+		{v3(0.5, 0, 0.5), v3(0, 1, 0), v3(0.5, 0, 0.5), v3(0, -1, 0)},
+		{v3(0.5, 0, 0.5), v3(0, -1, 0), v3(0.5, 0, 0.5), v3(0, 1, 0)},
+		{v3(0.5, -1, 0.5), v3(0, 1, 0), v3(0.5, 0, 0.5), v3(0, -1, 0)},
+	} {
+		clip, normal, ok := AABB.IntersectsRay(zero, c.from, c.dir)
+		if !ok || !Vector3.IsApproximatelyEqual(clip, c.wantClip) || !Vector3.IsApproximatelyEqual(normal, c.wantNormal) {
+			t.Errorf("zero-height IntersectsRay(%v, %v) = (%v, %v, %v), want (%v, %v, true)", c.from, c.dir, clip, normal, ok, c.wantClip, c.wantNormal)
+		}
 	}
 }
