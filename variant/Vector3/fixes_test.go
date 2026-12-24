@@ -5,6 +5,9 @@ import (
 
 	"graphics.gd/variant/Vector3"
 	"math"
+
+	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Vector2"
 )
 
 func TestMinMaxAxisFix(t *testing.T) {
@@ -48,4 +51,17 @@ func TestIsNormalizedFix(t *testing.T) {
 	if !Vector3.IsNormalized(Vector3.New(math.Sqrt(1.0005), 0, 0)) {
 		t.Error("length_squared 1.0005 should be normalized")
 	}
+}
+
+func TestOctahedronRoundTripFix(t *testing.T) {
+	for _, d := range []Vector3.XYZ{{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1},
+		{1, 1, 1}, {1, 1, -1}, {1, -1, 1}, {1, -1, -1}, {-1, 1, 1}, {-1, 1, -1}, {-1, -1, 1}, {-1, -1, -1}, {1, 2, -3}} {
+		n := Vector3.Normalized(d)
+		got := Vector3.OctahedronDecode(Vector3.OctahedronEncode(n))
+		if !Vector3.IsApproximatelyEqual(got, n) {
+			t.Errorf("round trip %v: got %v", n, got)
+		}
+	}
+	var _ Vector2.XY
+	var _ Float.X
 }

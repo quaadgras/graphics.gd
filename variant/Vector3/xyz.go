@@ -395,12 +395,12 @@ func OctahedronDecode(uv Vector2.XY) XYZ { //gd:Vector3.octahedron_decode
 	var f = XYZ{uv.X*2.0 - 1.0, uv.Y*2.0 - 1.0, 0}
 	var n = XYZ{f.X, f.Y, 1.0 - Float.Abs(f.X) - Float.Abs(f.Y)}
 	var t = Float.Clamp(-n.Z, 0.0, 1.0)
-	if uv.X >= 0 {
+	if n.X >= 0 {
 		n.X += -t
 	} else {
 		n.X += t
 	}
-	if uv.Y >= 0 {
+	if n.Y >= 0 {
 		n.Y += -t
 	} else {
 		n.Y += t
@@ -426,13 +426,13 @@ func OctahedronEncode(v XYZ) Vector2.XY { //gd:Vector3.octahedron_encode
 		o.X = v.X
 		o.Y = v.Y
 	} else {
-		if v.X > 0 {
+		if v.X >= 0 {
 			o.X = 1.0 - Float.Abs(v.Y)
 		} else {
 			o.X = -(1.0 - Float.Abs(v.Y))
 		}
-		if v.Y > 0 {
-			o.Y = Float.Abs(v.X)
+		if v.Y >= 0 {
+			o.Y = 1.0 - Float.Abs(v.X)
 		} else {
 			o.Y = -(1.0 - Float.Abs(v.X))
 		}
