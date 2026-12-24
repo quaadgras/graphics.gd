@@ -361,7 +361,7 @@ func Mul(a, b IJKX) IJKX { //gd:Quaternion*(right:Quaternion)
 
 func Add(a, b IJKX) IJKX { return IJKX{a.I + b.I, a.J + b.J, a.K + b.K, a.X + b.X} } //gd:Quaternion+(right:Vector4i)
 func Sub(a, b IJKX) IJKX { return IJKX{a.I - b.I, a.J - b.J, a.K - b.K, a.X - b.X} } //gd:Quaternion-(right:Vector4i)
-func Div(a, b IJKX) IJKX { return Mul(a, Neg(b)) }                                   //gd:Quaternion/(right:Vector4i)
+func Div(a, b IJKX) IJKX { return Mul(a, Inverse(b)) }                               //gd:Quaternion/(right:Vector4i)
 
 func AddX[X Int.Any | Float.Any](a IJKX, b X) IJKX { //gd:Quaternion+(right:float)
 	return IJKX{a.I + Float.X(b), a.J + Float.X(b), a.K + Float.X(b), a.X + Float.X(b)}

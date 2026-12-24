@@ -217,3 +217,22 @@ func BenchmarkCosStdlib(b *testing.B) {
 		_ = math.Cos(x)
 	}
 }
+
+func TestCubicInterpolateAngleFix(t *testing.T) {
+	// At weight 0 the cubic interpolation returns the (unwrapped) from value.
+	if got := CubicInterpolate(0, 1, 0, 1, 0); got != 0 {
+		t.Errorf("weight 0: got %v, want 0", got)
+	}
+	// At weight 1 it returns the (unwrapped) to value.
+	if got := CubicInterpolate(0, 1, 0, 1, 1); got != 1 {
+		t.Errorf("weight 1: got %v, want 1", got)
+	}
+}
+
+func TestCubicInterpolateAngleMidpointFix(t *testing.T) {
+	// From Godot's cubic_interpolate on the unwrapped values (0, 1, -0.5, 1.2)
+	// at weight 0.3: 0.28845. Swapping pre/post would give 0.21705.
+	if got := CubicInterpolate(0, 1, -0.5, 1.2, 0.3); got < 0.28845-1e-6 || got > 0.28845+1e-6 {
+		t.Errorf("midpoint: got %v, want 0.28845", got)
+	}
+}

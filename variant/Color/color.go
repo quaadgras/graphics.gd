@@ -32,7 +32,16 @@ type RGB = struct {
 // Note: Colors with NaN elements don't behave the same as other colors. Therefore, the results from this operator may not
 // be accurate if NaNs are included.
 func Less(a, b RGBA) bool { //gd:Color<Color
-	return a.R < b.R && a.G < b.G && a.B < b.B && a.A < b.A
+	if a.R != b.R {
+		return a.R < b.R
+	}
+	if a.G != b.G {
+		return a.G < b.G
+	}
+	if a.B != b.B {
+		return a.B < b.B
+	}
+	return a.A < b.A
 }
 
 // Bytes returns a color represented in RGBA format by a red (r), green

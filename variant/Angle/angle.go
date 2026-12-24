@@ -138,7 +138,7 @@ func CubicInterpolate(from, to, pre, post, weight Radians) Radians { //gd:cubic_
 		post_diff = Float.Mod(post-to_rot, Tau)
 		post_rot  = to_rot + Float.Mod(2.0*post_diff, Tau) - post_diff
 	)
-	return CubicInterpolate(from_rot, to_rot, pre_rot, post_rot, weight)
+	return Float.CubicInterpolate(from_rot, to_rot, pre_rot, post_rot, weight)
 }
 
 // CubicInterpolateAngleInTime cubic interpolates between two rotation values with shortest path

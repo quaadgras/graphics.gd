@@ -109,3 +109,16 @@ func TestIsNormalizedFix(t *testing.T) {
 		t.Errorf("length_squared 1.0005 should be normalized")
 	}
 }
+
+func TestDivFix(t *testing.T) {
+	// Div(Mul(a, b), b) must give back a for unit quaternions.
+	a := Quaternion.IJKX{I: Float.X(0.5), J: Float.X(0.5), K: Float.X(0.5), X: Float.X(0.5)}
+	b := Quaternion.IJKX{I: Float.X(0), J: Float.X(0), K: Float.X(math.Sqrt(2) / 2), X: Float.X(math.Sqrt(2) / 2)}
+	if got := Quaternion.Div(Quaternion.Mul(a, b), b); !Quaternion.IsApproximatelyEqual(got, a) {
+		t.Errorf("Div(Mul(a,b), b): got %v, want %v", got, a)
+	}
+	// Dividing by the identity leaves a unchanged.
+	if got := Quaternion.Div(a, Quaternion.Identity); !Quaternion.IsApproximatelyEqual(got, a) {
+		t.Errorf("Div(a, identity): got %v, want %v", got, a)
+	}
+}

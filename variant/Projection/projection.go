@@ -71,7 +71,7 @@ func DepthCorrection(fliy bool) XYZW { //gd:Projection.create_depth_correction
 	return XYZW{
 		Vector4.XYZW{1, 0, 0, 0},
 		Vector4.XYZW{0, ʕ[Float.X](fliy, -1, 1), 0, 0},
-		Vector4.XYZW{0, 0, 0.5, 0},
+		Vector4.XYZW{0, 0, -0.5, 0},
 		Vector4.XYZW{0, 0, 0.5, 1},
 	}
 }
@@ -82,7 +82,7 @@ func IntoRect2(rect Rect2.PositionSize) XYZW { //gd:Projection.create_light_atla
 		Vector4.XYZW{rect.Size.X, 0, 0, 0},
 		Vector4.XYZW{0, rect.Size.Y, 0, 0},
 		Vector4.XYZW{0, 0, 1, 0},
-		Vector4.XYZW{0, rect.Position.X, rect.Position.Y, 1},
+		Vector4.XYZW{rect.Position.X, rect.Position.Y, 0, 1},
 	}
 }
 
@@ -137,16 +137,19 @@ func HeadMountedDisplay[X Float.Any, I Int.Any](eye I, aspect, intraocular_dist,
 	case 2: // right eye
 		return Frustum(-f1*z_near, f2*z_near, -f3*z_near, f3*z_near, z_near, z_far)
 	}
-	panic("NewProjectionForHeadMountedDisplay(): invalid eye")
+	return Identity
 }
 
 // Frustum creates a new Projection that projects positions in a frustum with the given clipping planes.
 func Frustum[X Float.Any](left, right, bottom, top, z_near, z_far X) XYZW { //gd:Projection.create_frustum
+	if right <= left || top <= bottom || z_far <= z_near {
+		return Identity
+	}
 	return XYZW{
-		Vector4.XYZW{Float.X(2 * z_near / (right - left)), 0, Float.X((right + left) / (right - left)), 0},
-		Vector4.XYZW{0, Float.X(2 * z_near / (top - bottom)), Float.X((top + bottom) / (top - bottom)), 0},
-		Vector4.XYZW{0, 0, Float.X(-(z_far + z_near) / (z_far - z_near)), Float.X(-2 * z_far * z_near / (z_far - z_near))},
-		Vector4.XYZW{0, 0, -1, 0},
+		Vector4.XYZW{Float.X(2 * z_near / (right - left)), 0, 0, 0},
+		Vector4.XYZW{0, Float.X(2 * z_near / (top - bottom)), 0, 0},
+		Vector4.XYZW{Float.X((right + left) / (right - left)), Float.X((top + bottom) / (top - bottom)), Float.X(-(z_far + z_near) / (z_far - z_near)), -1},
+		Vector4.XYZW{0, 0, Float.X(-2 * z_far * z_near / (z_far - z_near)), 0},
 	}
 }
 
@@ -199,14 +202,14 @@ func Perspective[X Float.Any](fovy Angle.Degrees, aspect, z_near, z_far X, flip_
 	deltaZ = Float.X(z_far - z_near)
 	sine = Angle.Sin(radians)
 	if (deltaZ == 0) || (sine == 0) || (aspect == 0) {
-		return Zero
+		return Identity
 	}
 	cotangent = Angle.Cos(radians) / sine
 	return XYZW{
 		Vector4.XYZW{Float.X(cotangent) / Float.X(aspect), 0, 0, 0},
 		Vector4.XYZW{0, Float.X(cotangent), 0, 0},
-		Vector4.XYZW{0, 0, Float.X(-Float.X(z_far+z_near) / deltaZ), Float.X(-Float.X(2*z_near*z_far) / deltaZ)},
-		Vector4.XYZW{0, 0, -1, 1},
+		Vector4.XYZW{0, 0, Float.X(-Float.X(z_far+z_near) / deltaZ), -1},
+		Vector4.XYZW{0, 0, Float.X(-Float.X(2*z_near*z_far) / deltaZ), 0},
 	}
 }
 
@@ -248,7 +251,7 @@ func HeadMountedDisplayPerspective(fovy Angle.Degrees, aspect, z_near, z_far Flo
 	)
 	// translate matrix by (modeltranslation, 0.0, 0.0)
 	var cm = New()
-	cm.Z.X = modeltranslation
+	cm.W.X = modeltranslation
 	return Mul(proj, cm)
 }
 
@@ -286,83 +289,36 @@ func FlippedY(p XYZW) XYZW { //gd:Projection.flipped_y
 
 // AspectRatio returns the X:Y aspect ratio of this Projection's viewport.
 func AspectRatio(p XYZW) Float.X { //gd:Projection.get_aspect
-	vp_he := ViewportHalfExtents(p)
-	return vp_he.X / vp_he.Y
+	return p.Y.Y / p.X.X
 }
 
 // FarPlaneHalfExtents returns the dimensions of the far clipping plane of the projection, divided by two.
 func FarPlaneHalfExtents(p XYZW) Vector2.XY { //gd:Projection.get_far_plane_half_extents
-	m := (*[16]Float.X)(unsafe.Pointer(&p))
-	var far_plane = Plane.Normalized(Plane.NormalD{
-		Normal: Vector3.XYZ{
-			m[3] - m[2],
-			m[7] - m[6],
-			m[11] - m[10],
-		},
-		D: -m[15] + m[14],
-	})
-	var right_plane = Plane.Normalized(Plane.NormalD{
-		Normal: Vector3.XYZ{
-			m[3] - m[0],
-			m[7] - m[4],
-			m[11] - m[8],
-		},
-		D: -m[15] + m[12],
-	})
-	var top_plane = Plane.Normalized(Plane.NormalD{
-		Normal: Vector3.XYZ{
-			m[3] - m[1],
-			m[7] - m[5],
-			m[11] - m[9],
-		},
-		D: -m[15] + m[13],
-	})
-	res, _ := Plane.Intersect3(far_plane, right_plane, top_plane)
-	return Vector2.XY{res.X, res.Y}
+	w := -FarZ(p)*p.Z.W + p.W.W
+	return Vector2.XY{w / p.X.X, w / p.Y.Y}
 }
 
 // FieldOfView returns the horizontal field of view of the projection (in degrees).
 func FieldOfView(p XYZW) Angle.Degrees { //gd:Projection.get_fov
-	m := (*[16]Float.X)(unsafe.Pointer(&p))
-	var right_plane = Plane.Normalized(Plane.NormalD{
-		Normal: Vector3.XYZ{
-			m[3] - m[0],
-			m[7] - m[4],
-			m[11] - m[8],
-		},
-		D: -m[15] + m[12],
-	})
-	if (m[8] == 0) && (m[9] == 0) {
-		return Angle.InDegrees(Angle.Acos(Float.Abs(right_plane.Normal.X))) * 2.0
+	if p.Z.X == 0 {
+		return Angle.InDegrees(2 * Angle.Atan2(1, p.X.X))
 	}
-	// our frustum is asymmetrical need to calculate the left planes angle separately..
-	var left_plane = Plane.Normalized(Plane.NormalD{
-		Normal: Vector3.XYZ{
-			m[3] - m[0],
-			m[7] - m[4],
-			m[11] - m[8],
-		},
-		D: m[15] + m[12],
-	})
-	return Angle.InDegrees(Angle.Acos(Float.Abs(left_plane.Normal.X))) + Angle.InDegrees(Angle.Acos(Float.Abs(right_plane.Normal.X)))
+	right := Angle.Atan2(p.Z.X+1, p.X.X)
+	left := Angle.Atan2(p.Z.X-1, p.X.X)
+	return Angle.InDegrees(right - left)
 }
 
 // LevelOfDetailMultiplier returns the factor by which the visible level of detail is scaled by
 // this Projection.
 func LevelOfDetailMultiplier(p XYZW) Float.X { //gd:Projection.get_lod_multiplier
-	if IsOrthogonal(p) {
-		return ViewportHalfExtents(p).X
-	}
-	var zn = NearZ(p)
-	var width = ViewportHalfExtents(p).X * 2.0
-	return 1.0 / (zn / width)
+	return 2 / p.X.X
 }
 
 // PixelsPerMeter returns the number of pixels with the given pixel width displayed per meter,
 // after this Projection is applied.
 func PixelsPerMeter(p XYZW, pixel_width int) int { //gd:Projection.get_pixels_per_meter
-	var result = Transform(Vector4.XYZW{1, 0, -1, 1}, p)
-	return int((result.X*0.5 + 0.5) * Float.X(pixel_width))
+	width := 2 * (-NearZ(p)*p.Z.W + p.W.W) / p.X.X
+	return int(Float.X(pixel_width) / width)
 }
 
 // For returns the clipping plane of this Projection whose index is given by plane.
@@ -388,7 +344,7 @@ func (index ClippingPlane) For(p XYZW) (new_plane Plane.NormalD) { //gd:Projecti
 				m[7] - m[6],
 				m[11] - m[10],
 			},
-			D: m[15] + m[14],
+			D: m[15] - m[14],
 		}
 	case PlaneLeft:
 		new_plane = Plane.NormalD{
@@ -406,7 +362,7 @@ func (index ClippingPlane) For(p XYZW) (new_plane Plane.NormalD) { //gd:Projecti
 				m[7] - m[5],
 				m[11] - m[9],
 			},
-			D: m[15] + m[13],
+			D: m[15] - m[13],
 		}
 	case PlaneRight:
 		new_plane = Plane.NormalD{
@@ -415,7 +371,7 @@ func (index ClippingPlane) For(p XYZW) (new_plane Plane.NormalD) { //gd:Projecti
 				m[7] - m[4],
 				m[11] - m[8],
 			},
-			D: m[15] + m[12],
+			D: m[15] - m[12],
 		}
 	case PlaneBottom:
 		new_plane = Plane.NormalD{
@@ -434,61 +390,18 @@ func (index ClippingPlane) For(p XYZW) (new_plane Plane.NormalD) { //gd:Projecti
 // ViewportHalfExtents returns the dimensions of the viewport plane that this Projection projects positions onto,
 // divided by two.
 func ViewportHalfExtents(p XYZW) Vector2.XY { //gd:Projection.get_viewport_half_extents
-	m := (*[16]Float.X)(unsafe.Pointer(&p))
-	near_plane := Plane.Normalized(Plane.NormalD{
-		Normal: Vector3.XYZ{
-			m[3] + m[2],
-			m[7] + m[6],
-			m[11] + m[10],
-		},
-		D: -m[15] + m[14],
-	})
-	right_plane := Plane.Normalized(Plane.NormalD{
-		Normal: Vector3.XYZ{
-			m[3] - m[0],
-			m[7] - m[4],
-			m[11] - m[8],
-		},
-		D: m[15] + m[12],
-	})
-	top_plane := Plane.Normalized(Plane.NormalD{
-		Normal: Vector3.XYZ{
-			m[3] - m[1],
-			m[7] - m[5],
-			m[11] - m[9],
-		},
-		D: -m[15] + m[13],
-	})
-	res, _ := Plane.Intersect3(near_plane, right_plane, top_plane)
-	return Vector2.XY{res.X, res.Y}
+	w := -NearZ(p)*p.Z.W + p.W.W
+	return Vector2.XY{w / p.X.X, w / p.Y.Y}
 }
 
 // FarZ returns the distance for this Projection beyond which positions are clipped.
 func FarZ(p XYZW) Float.X { //gd:Projection.get_z_far
-	m := (*[16]Float.X)(unsafe.Pointer(&p))
-	var new_plane = Plane.Normalized(Plane.NormalD{
-		Normal: Vector3.XYZ{
-			m[3] - m[2],
-			m[7] - m[6],
-			m[11] - m[10],
-		},
-		D: m[15] - m[14],
-	})
-	return new_plane.D
+	return (p.W.W - p.W.Z) / (p.Z.W - p.Z.Z)
 }
 
 // NearZ returns the distance for this Projection before which positions are clipped.
 func NearZ(p XYZW) Float.X { //gd:Projection.get_z_near
-	m := (*[16]Float.X)(unsafe.Pointer(&p))
-	var new_plane = Plane.Normalized(Plane.NormalD{
-		Normal: Vector3.XYZ{
-			m[3] + m[2],
-			m[7] + m[6],
-			m[11] + m[10],
-		},
-		D: -m[15] - m[14],
-	})
-	return new_plane.D
+	return (p.W.W + p.W.Z) / (p.Z.W + p.Z.Z)
 }
 
 // Inverse returns a Projection that performs the inverse of this Projection's projective transformation.
@@ -498,7 +411,6 @@ func Inverse(proj XYZW) XYZW { //gd:Projection.inverse
 	var pvt_i, pvt_j [4]int /* Locations of pivot matrix */
 	var pvt_val Float.X     /* Value of current pivot element */
 	var hold Float.X        /* Temporary storage */
-	var determinant Float.X = 1.0
 	for k := range 4 {
 		/** Locate k'th pivot element **/
 		pvt_val = p[k][k] /** Initialize for search **/
@@ -513,9 +425,7 @@ func Inverse(proj XYZW) XYZW { //gd:Projection.inverse
 				}
 			}
 		}
-		/** Product of pivots, gives determinant when finished **/
-		determinant *= pvt_val
-		if Float.IsApproximatelyZero(determinant) {
+		if pvt_val == 0 {
 			return Zero /** Matrix is singular (zero determinant). **/
 		}
 		/** "Interchange" rows (with sign change stuff) **/
@@ -584,13 +494,12 @@ func Inverse(proj XYZW) XYZW { //gd:Projection.inverse
 }
 
 // IsOrthogonal returns true if this Projection performs an orthogonal projection.
-func IsOrthogonal(p XYZW) bool { return p.Z.Z == 1.0 } //gd:Projection.is_orthogonal
-
+func IsOrthogonal(p XYZW) bool { return p.Z.W == 0 } //gd:Projection.is_orthogonal
 // JitterOffseted returns a Projection with the X and Y values from the given Vector2
 // added to the first and second values of the final column respectively.
 func JitterOffseted(p XYZW, jitter Vector2.XY) XYZW { //gd:Projection.jitter_offseted
-	p.Z.X += jitter.X
-	p.Z.Y += jitter.Y
+	p.W.X += jitter.X
+	p.W.Y += jitter.Y
 	return p
 }
 
@@ -602,13 +511,12 @@ func PerspectiveAdjustedNearZ(p XYZW, new_near_z Float.X) XYZW { //gd:Projection
 	var znear = new_near_z
 	var deltaZ = zfar - znear
 	p.Z.Z = -(zfar + znear) / deltaZ
-	p.W.Y = -2 * znear * zfar / deltaZ
+	p.W.Z = -2 * znear * zfar / deltaZ
 	return p
 }
-
 func Mul(a, b XYZW) XYZW { //Projection*Projection
 	var result XYZW
-	new_matrix := (*[4][4]Float.X)(unsafe.Pointer(&a))
+	new_matrix := (*[4][4]Float.X)(unsafe.Pointer(&result))
 	p := (*[4][4]Float.X)(unsafe.Pointer(&a))
 	other := (*[4][4]Float.X)(unsafe.Pointer(&b))
 	for j := range 4 {
