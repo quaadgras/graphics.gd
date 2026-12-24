@@ -87,7 +87,10 @@ func (s ToNode) elementSelectors() []String.Unicode {
 // Element returns the name indicated by idx, starting from 0. Names only:
 // selectors are not counted and a leading slash is not a name.
 func (s ToNode) Element(i int) String.Unicode { //gd:NodePath.get_name
-	return s.elementNames()[i]
+	if names := s.elementNames(); i >= 0 && i < len(names) {
+		return names[i]
+	}
+	return String.New("")
 }
 
 // NumElement returns the number of names in the path. Names only:
@@ -98,7 +101,11 @@ func (s ToNode) NumElement() int { //gd:NodePath.get_name_count
 
 // Name returns the sub-selector indicated by idx, starting from 0.
 func (s ToNode) Name(i int) String.Unicode { //gd:NodePath.get_subname
-	return String.Unicode(slices.Collect(String.Splits(s.Selector(), ":"))[i])
+	parts := slices.Collect(String.Splits(s.Selector(), ":"))
+	if i >= 0 && i < len(parts) {
+		return String.Unicode(parts[i])
+	}
+	return String.New("")
 }
 
 // NumName returns the number of sub-selectors in the path.
