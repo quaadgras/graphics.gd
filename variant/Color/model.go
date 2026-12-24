@@ -126,6 +126,8 @@ func Hex(rgba string) RGBA { //gd:Color.html
 		alpha = true
 	} else if len(color) == 3 {
 		alpha = false
+	} else {
+		return RGBA{}
 	}
 	var r, g, b, a float32 = 1.0, 1.0, 1.0, 1.0
 	if is_shorthand {
@@ -142,6 +144,9 @@ func Hex(rgba string) RGBA { //gd:Color.html
 		if alpha {
 			a = _parse_col8(color, 6) / 255
 		}
+	}
+	if r < 0 || g < 0 || b < 0 || a < 0 {
+		return RGBA{}
 	}
 	return RGBA{r, g, b, a}
 }
