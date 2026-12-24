@@ -1363,6 +1363,10 @@ func ToCamelCase[S Any](s S) S { //gd:String.to_camel_case
 // on the first non-number character, except the first decimal point (.) and the exponent
 // letter (e). See also [IsValidFloat].
 func ToFloat[S Any](s S) Float.X { //gd:String.to_float
+	// Skip leading whitespace, as Godot's to_float does.
+	for Length(s) > 0 && (Index(s, 0) == ' ' || Index(s, 0) == '\t') {
+		s = StartingFrom(s, 1)
+	}
 	l := Length(s)
 	for i := 0; i < l; i++ {
 		chr := Index(s, i)

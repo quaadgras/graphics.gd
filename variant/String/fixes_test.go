@@ -103,3 +103,9 @@ func TestExtractFloatsParsesPrefix(t *testing.T) {
 		t.Errorf("ExtractFloats = %v, want [1.2 2.3]", got)
 	}
 }
+
+func TestToFloatLeadingSpace(t *testing.T) {
+	if got := float64(String.ToFloat(" -0.0001")); got != -0.0001 && got < -0.00011 || got > -0.00009 {
+		t.Errorf("ToFloat(\" -0.0001\") = %v, want about -0.0001", got)
+	}
+}
