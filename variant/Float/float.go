@@ -281,7 +281,10 @@ func Remap[X Any](value, istart, istop, ostart, ostop X) X { //gd:remap
 //	(y) = 3*y^2 - 2*y^3 where y = (x-from) / (to-from).
 func Smoothstep[X Any](from, to, x X) X { //gd:smoothstep
 	if IsApproximatelyEqual(from, to) {
-		return from
+		if from <= to {
+			return ʕ[X](x <= from, 0, 1)
+		}
+		return ʕ[X](x <= to, 1, 0)
 	}
 	var s = Clamp((x-from)/(to-from), 0.0, 1.0)
 	return s * s * (3.0 - 2.0*s)
