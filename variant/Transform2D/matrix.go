@@ -83,8 +83,8 @@ func RotationScaleSkewPosition(rotation Angle.Radians, scale Vector2.XY, skew An
 	k := skew
 	p := position
 	return OriginXY{
-		Vector2.New(s.X*Float.X(Angle.Cos(r)), s.Y*Angle.Sin(r)),
-		Vector2.New(s.X*-Angle.Sin(r+k), s.Y*Angle.Cos(r+k)),
+		Vector2.New(s.X*Float.X(Angle.Cos(r)), s.X*Angle.Sin(r)),
+		Vector2.New(s.Y*-Angle.Sin(r+k), s.Y*Angle.Cos(r+k)),
 		p,
 	}
 }
