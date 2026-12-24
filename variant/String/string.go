@@ -1313,8 +1313,9 @@ func Splits[S Any, B Any](s S, sep B) iter.Seq[S] { //gd:String.split
 func ExtractFloats[S Any, D Any](sep D, s S) []Float.X { //gd:String.split_floats
 	var floats []Float.X
 	for val := range Splits(s, sep) {
-		f, _ := strconv.ParseFloat(As[string](val), 64)
-		floats = append(floats, Float.X(f))
+		// Godot uses to_float, which stops at the first non-number
+		// character rather than requiring the whole part to parse.
+		floats = append(floats, ToFloat(val))
 	}
 	return floats
 }

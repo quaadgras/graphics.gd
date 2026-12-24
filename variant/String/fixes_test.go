@@ -94,3 +94,12 @@ func TestBinaryToIntegerStrict(t *testing.T) {
 		}
 	}
 }
+
+func TestExtractFloatsParsesPrefix(t *testing.T) {
+	// Godot split_floats uses to_float, which stops at the first
+	// non-number character: "2.3 4.5" contributes 2.3.
+	got := String.ExtractFloats(";", "1.2;2.3 4.5")
+	if len(got) != 2 || float64(got[1]) < 2.299 || float64(got[1]) > 2.301 {
+		t.Errorf("ExtractFloats = %v, want [1.2 2.3]", got)
+	}
+}
