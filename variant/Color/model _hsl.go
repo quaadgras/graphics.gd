@@ -10,7 +10,7 @@ func HSL(h, s, l float64) RGBA { //gd:Color.from_ok_hsl
 	if l == 1.0 {
 		return RGBA{1, 1, 1, 1}
 	} else if l == 0 {
-		return RGBA{}
+		return RGBA{0, 0, 0, 1}
 	}
 
 	var a_ = math.Cos(2 * math.Pi * h)

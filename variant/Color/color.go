@@ -146,13 +146,23 @@ func Lightened(c RGBA, amount float32) RGBA { //gd:Color.lightened
 	}
 }
 
+// Godot's linear_to_srgb does the final arithmetic in double ((1.0 + 0.055)
+// and 0.055 are double literals), then casts to float; doing it in float32
+// makes white come out as 0.99999994.
+func toSRGBChannel(x float32) float32 {
+	if x < 0.0031308 {
+		return 12.92 * x
+	}
+	return float32(1.055*float64(Float.Pow(x, 1.0/2.4)) - 0.055)
+}
+
 // ToSRGB returns the color converted to the sRGB color space. This method assumes the original color is
 // in the linear color space. See also [Color.Linear] which performs the opposite operation.
 func ToSRGB(c RGBA) RGBA { //gd:Color.linear_to_srgb
 	return RGBA{
-		ʕ(c.R < 0.0031308, 12.92*c.R, (1.0+0.055)*Float.Pow(c.R, 1.0/2.4)-0.055),
-		ʕ(c.G < 0.0031308, 12.92*c.G, (1.0+0.055)*Float.Pow(c.G, 1.0/2.4)-0.055),
-		ʕ(c.B < 0.0031308, 12.92*c.B, (1.0+0.055)*Float.Pow(c.B, 1.0/2.4)-0.055),
+		toSRGBChannel(c.R),
+		toSRGBChannel(c.G),
+		toSRGBChannel(c.B),
 		c.A,
 	}
 }
@@ -171,52 +181,52 @@ func ToLinear(c RGBA) RGBA { //gd:Color.srgb_to_linear
 // AsABGR32 returns the color converted to a 32-bit integer in ABGR format (each component is 8 bits).
 // ABGR is the reversed version of the default RGBA format.
 func AsABGR32(c RGBA) uint32 { //gd:Color.to_abgr32
-	var u32 = uint32(Float.Round(c.A * 255))
+	var u32 = uint32(Float.Round(c.A*255)) & 0xFF
 	u32 <<= 8
-	u32 |= uint32(Float.Round(c.B * 255.0))
+	u32 |= uint32(Float.Round(c.B*255.0)) & 0xFF
 	u32 <<= 8
-	u32 |= uint32(Float.Round(c.G * 255.0))
+	u32 |= uint32(Float.Round(c.G*255.0)) & 0xFF
 	u32 <<= 8
-	u32 |= uint32(Float.Round(c.R * 255.0))
+	u32 |= uint32(Float.Round(c.R*255.0)) & 0xFF
 	return u32
 }
 
 // AsABGR64 returns the color converted to a 64-bit integer in ABGR format (each component is 16 bits).
 // ABGR is the reversed version of the default RGBA format.
 func AsABGR64(c RGBA) uint64 { //gd:Color.to_abgr64
-	var u64 = uint64(Float.Round(c.A * 65535))
+	var u64 = uint64(Float.Round(c.A*65535)) & 0xFFFF
 	u64 <<= 16
-	u64 |= uint64(Float.Round(float64(c.B) * 65535))
+	u64 |= uint64(Float.Round(float64(c.B)*65535)) & 0xFFFF
 	u64 <<= 16
-	u64 |= uint64(Float.Round(float64(c.G) * 65535))
+	u64 |= uint64(Float.Round(float64(c.G)*65535)) & 0xFFFF
 	u64 <<= 16
-	u64 |= uint64(Float.Round(float64(c.R) * 65535))
+	u64 |= uint64(Float.Round(float64(c.R)*65535)) & 0xFFFF
 	return u64
 }
 
 // AsARGB32 returns the color converted to a 32-bit integer in ARGB format (each component is 8 bits).
 // ARGB is more compatible with DirectX.
 func AsARGB32(c RGBA) uint32 { //gd:Color.to_argb32
-	var u32 = uint32(Float.Round(c.A * 255))
+	var u32 = uint32(Float.Round(c.A*255)) & 0xFF
 	u32 <<= 8
-	u32 |= uint32(Float.Round(c.R * 255.0))
+	u32 |= uint32(Float.Round(c.R*255.0)) & 0xFF
 	u32 <<= 8
-	u32 |= uint32(Float.Round(c.G * 255.0))
+	u32 |= uint32(Float.Round(c.G*255.0)) & 0xFF
 	u32 <<= 8
-	u32 |= uint32(Float.Round(c.B * 255.0))
+	u32 |= uint32(Float.Round(c.B*255.0)) & 0xFF
 	return u32
 }
 
 // AsARGB64 returns the color converted to a 64-bit integer in ARGB format (each component is 16 bits).
 // ARGB is more compatible with DirectX.
 func AsARGB64(c RGBA) uint64 { //gd:Color.to_argb64
-	var u64 = uint64(Float.Round(float64(c.A) * 65535))
+	var u64 = uint64(Float.Round(float64(c.A)*65535)) & 0xFFFF
 	u64 <<= 16
-	u64 |= uint64(Float.Round(float64(c.R) * 65535))
+	u64 |= uint64(Float.Round(float64(c.R)*65535)) & 0xFFFF
 	u64 <<= 16
-	u64 |= uint64(Float.Round(float64(c.G) * 65535))
+	u64 |= uint64(Float.Round(float64(c.G)*65535)) & 0xFFFF
 	u64 <<= 16
-	u64 |= uint64(Float.Round(float64(c.B) * 65535))
+	u64 |= uint64(Float.Round(float64(c.B)*65535)) & 0xFFFF
 	return u64
 }
 
@@ -242,26 +252,26 @@ func _to_hex(val float32) string {
 // AsRGBA32 returns the color converted to a 32-bit integer in RGBA format
 // (each component is 8 bits).
 func AsRGBA32(c RGBA) uint32 { // Color.to_rgba32
-	var u32 = uint32(Float.Round(c.R * 255))
+	var u32 = uint32(Float.Round(c.R*255)) & 0xFF
 	u32 <<= 8
-	u32 |= uint32(Float.Round(c.G * 255.0))
+	u32 |= uint32(Float.Round(c.G*255.0)) & 0xFF
 	u32 <<= 8
-	u32 |= uint32(Float.Round(c.B * 255.0))
+	u32 |= uint32(Float.Round(c.B*255.0)) & 0xFF
 	u32 <<= 8
-	u32 |= uint32(Float.Round(c.A * 255.0))
+	u32 |= uint32(Float.Round(c.A*255.0)) & 0xFF
 	return u32
 }
 
 // AsRGBA64 returns the color converted to a 64-bit integer in RGBA format
 // (each component is 16 bits).
 func AsRGBA64(c RGBA) int64 { //gd:Color.to_rgba64
-	var u64 = int64(Float.Round(c.R * 65535))
+	var u64 = int64(Float.Round(c.R*65535)) & 0xFFFF
 	u64 <<= 16
-	u64 |= int64(Float.Round(c.G * 65535))
+	u64 |= int64(Float.Round(c.G*65535)) & 0xFFFF
 	u64 <<= 16
-	u64 |= int64(Float.Round(c.B * 65535))
+	u64 |= int64(Float.Round(c.B*65535)) & 0xFFFF
 	u64 <<= 16
-	u64 |= int64(Float.Round(c.A * 65535))
+	u64 |= int64(Float.Round(c.A*65535)) & 0xFFFF
 	return u64
 }
 

@@ -77,11 +77,7 @@ func Uint32(hex uint32) RGBA { //gd:Color.hex
 
 // AsUint32 returns the color as a 32-bit RGBA integer.
 func AsUint32(c RGBA) uint32 { //gd:Color.to_rgba32
-	var r = uint32(c.R * 255)
-	var g = uint32(c.G * 255)
-	var b = uint32(c.B * 255)
-	var a = uint32(c.A * 255)
-	return r | g<<8 | b<<16 | a<<24
+	return AsRGBA32(c)
 }
 
 // Uint64 returns the Color associated with the provided hex integer in 64-bit RGBA format (16 bits per channel).

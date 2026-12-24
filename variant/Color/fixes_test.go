@@ -35,3 +35,42 @@ func TestToLinearBoundary(t *testing.T) {
 		t.Errorf("ToLinear(0.04045) = %v, want %v", got.R, want)
 	}
 }
+
+func TestAsUint32RoundTrip(t *testing.T) {
+	green := Color.RGBA{R: 0, G: 1, B: 0, A: 1}
+	if got := Color.AsUint32(green); got != 0x00FF00FF {
+		t.Errorf("AsUint32(green) = %#x, want 0x00FF00FF", got)
+	}
+	if got := Color.Uint32(Color.AsUint32(green)); !Color.IsApproximatelyEqual(got, green) {
+		t.Errorf("Uint32(AsUint32(green)) = %v, want %v", got, green)
+	}
+	if got := Color.AsUint32(Color.RGBA{R: 0.5, G: 0, B: 0, A: 1}); got != 0x800000FF {
+		t.Errorf("AsUint32(0.5,0,0,1) = %#x, want 0x800000FF", got)
+	}
+}
+
+func TestHSLZeroLightness(t *testing.T) {
+	if got := Color.HSL(0.3, 0.5, 0); got != (Color.RGBA{R: 0, G: 0, B: 0, A: 1}) {
+		t.Errorf("HSL(0.3,0.5,0) = %v, want opaque black", got)
+	}
+}
+
+func TestHexInvalidDigits(t *testing.T) {
+	if got := Color.Hex("#ggg"); got != (Color.RGBA{}) {
+		t.Errorf("Hex(#ggg) = %v, want zero Color", got)
+	}
+	if got := Color.Hex("gg0000"); got != (Color.RGBA{}) {
+		t.Errorf("Hex(gg0000) = %v, want zero Color", got)
+	}
+}
+
+func TestIntegerConversionsMaskChannels(t *testing.T) {
+	// Godot casts each channel to uint8/uint16 before packing; B=2.0
+	// wraps to 254 (510 & 0xFF), it must not spill into the next channel.
+	if got := Color.AsRGBA32(Color.RGBA{R: 0, G: 0, B: 2.0, A: 1}); got != 0x0000FEFF {
+		t.Errorf("AsRGBA32(B=2) = %#x, want 0x0000FEFF", got)
+	}
+	if got := Color.AsRGBA64(Color.RGBA{R: 0, G: 0, B: 2.0, A: 1}); got != int64(0x0000FFFEFFFF) {
+		t.Errorf("AsRGBA64(B=2) = %#x, want 0x0000FFFEFFFF", got)
+	}
+}
