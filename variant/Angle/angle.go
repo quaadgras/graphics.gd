@@ -72,8 +72,15 @@ func Asinh[X Float.Any](x X) Radians { //gd:asinh
 // Difference returns the difference between the two angles, in the range of [-Pi, +Pi].
 // When from and to are opposite, returns -Pi if from is smaller than to, or Pi otherwise.
 func Difference(from, to Radians) Radians { //gd:angle_difference
-	diff := Float.Mod(to-from, Tau)
-	return Float.Mod(2*diff, Tau) - diff
+	// Compute in float64, snapping a difference within 2 float32 ulps of
+	// Pi to Pi: the float32 inputs to angles exactly Pi apart can subtract
+	// to 1 ulp below Pi, and 2*diff then stays below Tau, flipping the
+	// result from -Pi to +Pi. Godot returns -Pi when from is smaller.
+	diff := math.Mod(float64(to)-float64(from), float64(Tau))
+	if diff > 0 && math.Abs(diff-float64(Pi)) <= 1e-6 {
+		diff = float64(Pi)
+	}
+	return Radians(math.Mod(2*diff, float64(Tau)) - diff)
 }
 
 // Tan returns the tangent of angle x in radians.

@@ -35,3 +35,17 @@ func TestAtanhBeyondOne(t *testing.T) {
 		}
 	}
 }
+
+func TestDifferenceOpposite(t *testing.T) {
+	// Godot test_math_funcs.cpp: angle_difference(0, PI) == -PI and
+	// angle_difference(0, -PI) == PI; the float32 2*diff rounds below Tau.
+	if got := float64(Angle.Difference(0, Angle.Pi)); got != -float64(Angle.Pi) {
+		t.Errorf("Difference(0, Pi) = %v, want %v", got, -float64(Angle.Pi))
+	}
+	if got := float64(Angle.Difference(0, -Angle.Pi)); got != float64(Angle.Pi) {
+		t.Errorf("Difference(0, -Pi) = %v, want %v", got, float64(Angle.Pi))
+	}
+	if got := float64(Angle.Lerp(Angle.Radians(0.25*float64(Angle.Tau)), Angle.Radians(0.75*float64(Angle.Tau)), 0.5)); math.Abs(got) > 1e-5 {
+		t.Errorf("Lerp(0.25*Tau, 0.75*Tau, 0.5) = %v, want about 0", got)
+	}
+}
