@@ -52,6 +52,9 @@ func Acos[X Float.Any](x X) Radians { //gd:acos
 
 // Acosh returns the hyperbolic arc cosine of x.
 func Acosh[X Float.Any](x X) Radians { //gd:acosh
+	if x < 1 {
+		return 0
+	}
 	return Radians(math.Acosh(float64(x)))
 }
 
