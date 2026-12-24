@@ -18,3 +18,20 @@ func TestAcoshBelowOne(t *testing.T) {
 		t.Errorf("Acosh(2) = %v, want about 1.3169578969", got)
 	}
 }
+
+func TestAtanhBeyondOne(t *testing.T) {
+	// Godot math_funcs.h: atanh returns -INF for p_x <= -1 and +INF for
+	// p_x >= 1, not NaN for |p_x| > 1.
+	for _, x := range []float64{-2, -1, 1, 1.5, 450} {
+		got := float64(Angle.Atanh(x))
+		if !math.IsInf(got, 0) {
+			t.Errorf("Atanh(%v) = %v, want +/-Inf", x, got)
+		}
+		if x < 0 && !math.IsInf(got, -1) {
+			t.Errorf("Atanh(%v) = %v, want -Inf", x, got)
+		}
+		if x > 0 && !math.IsInf(got, 1) {
+			t.Errorf("Atanh(%v) = %v, want +Inf", x, got)
+		}
+	}
+}

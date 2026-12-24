@@ -93,6 +93,12 @@ func Atan[X Float.Any](x X) Radians { //gd:atan
 
 // Atanh returns the hyperbolic arc tangent of x.
 func Atanh[X Float.Any](x X) Radians { //gd:atanh
+	if x <= -1 {
+		return Radians(math.Inf(-1))
+	}
+	if x >= 1 {
+		return Radians(math.Inf(1))
+	}
 	return Radians(math.Atanh(float64(x)))
 }
 
