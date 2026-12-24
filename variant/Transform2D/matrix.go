@@ -220,7 +220,7 @@ func Orthonormalized(t OriginXY) OriginXY { //gd:Transform2D.orthonormalized
 	var x = t.X
 	var y = t.Y
 	x = Vector2.Normalized(x)
-	y = Vector2.SubX(y, Vector2.Dot(Vector2.Mul(x, x), y))
+	y = Vector2.Sub(y, Vector2.MulX(x, Vector2.Dot(x, y)))
 	y = Vector2.Normalized(y)
 	t.X = x
 	t.Y = y
