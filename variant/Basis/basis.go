@@ -239,6 +239,7 @@ func Determinant(m XYZ) Float.X { //gd:Basis.determinant
 // Consider using the [Basis.Quaternion] method instead, which returns a [Quaternion]
 // quaternion instead of [EulerAngles].
 func AsEulerAngles(b XYZ, order Angle.Order) Euler.Radians { //gd:Basis.get_euler
+	const epsilon = 0.00000025
 	// The decompositions below are written against the matrix rows
 	// (as in Godot's Basis::get_euler), whereas X, Y and Z are the
 	// columns; transpose once so that b.X is row 0, b.Y row 1, b.Z
@@ -254,8 +255,8 @@ func AsEulerAngles(b XYZ, order Angle.Order) Euler.Radians { //gd:Basis.get_eule
 		//       -cx*cz*sy+sx*sz  cz*sx+cx*sy*sz  cx*cy
 		var euler Euler.Radians
 		var sy = b.X.Z
-		if sy < (1.0 - Float.Epsilon) {
-			if sy > -(1.0 - Float.Epsilon) {
+		if sy < (1.0 - epsilon) {
+			if sy > -(1.0 - epsilon) {
 				// is this a pure Y rotation?
 				if b.Y.X == 0 && b.X.Y == 0 && b.Y.Z == 0 && b.Z.Y == 0 && b.Y.Y == 1 {
 					// return the simplest form (human friendlier in editor and scripts)
@@ -288,8 +289,8 @@ func AsEulerAngles(b XYZ, order Angle.Order) Euler.Radians { //gd:Basis.get_eule
 
 		var euler Euler.Radians
 		var sz = b.X.Y
-		if sz < (1.0 - Float.Epsilon) {
-			if sz > -(1.0 - Float.Epsilon) {
+		if sz < (1.0 - epsilon) {
+			if sz > -(1.0 - epsilon) {
 				euler.X = Angle.Atan2(b.Z.Y, b.Y.Y)
 				euler.Y = Angle.Atan2(b.X.Z, b.X.X)
 				euler.Z = Angle.Asin(-sz)
@@ -318,8 +319,8 @@ func AsEulerAngles(b XYZ, order Angle.Order) Euler.Radians { //gd:Basis.get_eule
 
 		var m12 = b.Y.Z
 
-		if m12 < (1 - Float.Epsilon) {
-			if m12 > -(1 - Float.Epsilon) {
+		if m12 < (1 - epsilon) {
+			if m12 > -(1 - epsilon) {
 				// is this a pure X rotation?
 				if b.Y.X == 0 && b.X.Y == 0 && b.X.Z == 0 && b.Z.X == 0 && b.X.X == 1 {
 					// return the simplest form (human friendlier in editor and scripts)
@@ -353,8 +354,8 @@ func AsEulerAngles(b XYZ, order Angle.Order) Euler.Radians { //gd:Basis.get_eule
 
 		var euler Euler.Radians
 		var sz = b.Y.X
-		if sz < (1.0 - Float.Epsilon) {
-			if sz > -(1.0 - Float.Epsilon) {
+		if sz < (1.0 - epsilon) {
+			if sz > -(1.0 - epsilon) {
 				euler.X = Angle.Atan2(-b.Y.Z, b.Y.Y)
 				euler.Y = Angle.Atan2(-b.Z.X, b.X.X)
 				euler.Z = Angle.Asin(sz)
@@ -380,8 +381,8 @@ func AsEulerAngles(b XYZ, order Angle.Order) Euler.Radians { //gd:Basis.get_eule
 		//        -cx*sy            sx                    cx*cy
 		var euler Euler.Radians
 		var sx = b.Z.Y
-		if sx < (1.0 - Float.Epsilon) {
-			if sx > -(1.0 - Float.Epsilon) {
+		if sx < (1.0 - epsilon) {
+			if sx > -(1.0 - epsilon) {
 				euler.X = Angle.Asin(sx)
 				euler.Y = Angle.Atan2(-b.Z.X, b.Z.Z)
 				euler.Z = Angle.Atan2(-b.X.Y, b.Y.Y)
@@ -407,8 +408,8 @@ func AsEulerAngles(b XYZ, order Angle.Order) Euler.Radians { //gd:Basis.get_eule
 		//        -sy               cy*sx                 cy*cx
 		var euler Euler.Radians
 		var sy = b.Z.X
-		if sy < (1.0 - Float.Epsilon) {
-			if sy > -(1.0 - Float.Epsilon) {
+		if sy < (1.0 - epsilon) {
+			if sy > -(1.0 - epsilon) {
 				euler.X = Angle.Atan2(b.Z.Y, b.Z.Z)
 				euler.Y = Angle.Asin(-sy)
 				euler.Z = Angle.Atan2(b.Y.X, b.X.X)
