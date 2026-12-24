@@ -176,7 +176,7 @@ func Lerp[X Float.Any](a, b OriginXY, weight X) OriginXY { //gd:Transform2D.inte
 // non-orthonormal transforms (e.g. with scaling).
 func Inverse(t OriginXY) OriginXY { //gd:Transform2D.inverse
 	t.X.Y, t.Y.X = t.Y.X, t.X.Y
-	t.Origin = InverseBasisTransform(t, Vector2.Neg(t.Origin))
+	t.Origin = BasisTransform(t, Vector2.Neg(t.Origin))
 	return t
 }
 
