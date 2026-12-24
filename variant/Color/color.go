@@ -290,7 +290,7 @@ func Div(a, b RGBA) RGBA { //gd:Color/Color
 	return RGBA{a.R / b.R, a.G / b.G, a.B / b.B, a.A / b.A}
 }
 func Neg(a RGBA) RGBA { //gd:-Color
-	return RGBA{-a.R, -a.G, -a.B, -a.A}
+	return RGBA{1 - a.R, 1 - a.G, 1 - a.B, 1 - a.A}
 }
 func AddX[X Float.Any | Int.Any](a RGBA, b X) RGBA { //gd:Color+float
 	return RGBA{a.R + float32(b), a.G + float32(b), a.B + float32(b), a.A + float32(b)}
