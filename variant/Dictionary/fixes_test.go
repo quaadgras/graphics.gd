@@ -19,3 +19,18 @@ func TestAssignReplacesContents(t *testing.T) {
 			dst.Len(), dst.Has("old"), dst.Has("new"))
 	}
 }
+
+func TestRecursivelyEqualToExtraKeys(t *testing.T) {
+	// Equality is symmetric: a dictionary with an extra key is not equal.
+	a := Dictionary.New[int, int]()
+	a.SetIndex(1, 1)
+	b := Dictionary.New[int, int]()
+	b.SetIndex(1, 1)
+	b.SetIndex(2, 2)
+	if b.RecursivelyEqualTo(a) {
+		t.Error("b (extra key) RecursivelyEqualTo(a) = true, want false")
+	}
+	if a.RecursivelyEqualTo(b) {
+		t.Error("a RecursivelyEqualTo(b) = true, want false")
+	}
+}

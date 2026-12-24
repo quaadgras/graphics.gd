@@ -244,6 +244,9 @@ func (m Map[K, V]) RecursivelyEqualTo(other Map[K, V]) bool { //gd:Dictionary.re
 	if m.proxy == nil || other.proxy == nil {
 		return false
 	}
+	if m.Len() != other.Len() {
+		return false
+	}
 	for key, value := range m.Iter() {
 		if !other.Has(key) {
 			return false
