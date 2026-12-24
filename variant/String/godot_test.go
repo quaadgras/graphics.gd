@@ -374,3 +374,12 @@ func TestGodotPart2Omitted(t *testing.T) {
 		t.Skip(`ToInt returns 0 on overflow via strconv.Atoi, Godot clamps to INT64_MAX: CHECK(String("999...").to_int() == INT64_MAX)`)
 	})
 }
+
+func TestGodotPart3Omitted(t *testing.T) {
+	t.Run("omitted: sprintf", func(t *testing.T) {
+		t.Skip(`no sprintf equivalent; Format uses {placeholder} syntax, not percent-d/percent-f/percent-s: CHECK(output == String("fish 5 frog"))`)
+	})
+	t.Run("omitted: is_numeric", func(t *testing.T) {
+		t.Skip(`no IsNumeric equivalent: CHECK(String("1.2").is_numeric())`)
+	})
+}
