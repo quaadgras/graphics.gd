@@ -3,15 +3,12 @@ package Array
 
 import (
 	"cmp"
-	"encoding/binary"
-	"hash"
-	"hash/fnv"
 	"iter"
-	"math"
 	"math/rand"
 	"reflect"
 	"sort"
 
+	"graphics.gd/internal/gdhash"
 	"graphics.gd/variant"
 	"graphics.gd/variant/Int"
 )
@@ -263,6 +260,9 @@ func (array *Contains[T]) Insert(position int, value T) { //gd:Array.insert
 		position += array.Len()
 	}
 	index := position
+	if index < 0 || index > array.Len() {
+		panic("index out of range")
+	}
 	array.Resize(array.Len() + 1)
 	for i := array.Len() - 1; i > index; i-- {
 		array.SetIndex(i, array.Index(i-1))
@@ -325,63 +325,26 @@ func Has[T comparable](value T, array Contains[T]) bool { return Find(array, val
 // of hash collisions. On the countrary, arrays with different hash values are
 // guaranteed to be different.
 func Hash[T any](array Contains[T]) uint32 { //gd:Array.hash
-	h := fnv.New32a()
+	h := gdhash.New()
 	for _, v := range array.Iter() {
-		hashValue(h, v, 0)
+		h.Value(v)
 	}
 	return h.Sum32()
 }
 
-// hashValue mixes v into h. Values with a Hash method (nested arrays and
-// dictionaries) use it; other values are walked by reflect kind. Depth is
-// capped so self-referential arrays terminate.
-func hashValue(h hash.Hash, v any, depth int) {
-	if depth > 32 {
-		return
-	}
-	if hv, ok := v.(interface{ Hash() uint32 }); ok {
-		var buf [4]byte
-		binary.LittleEndian.PutUint32(buf[:], hv.Hash())
-		h.Write(buf[:])
-		return
-	}
-	var buf [8]byte
-	rv := reflect.ValueOf(v)
-	for rv.Kind() == reflect.Interface || rv.Kind() == reflect.Pointer {
-		if rv.IsNil() {
-			return
+func init() {
+	gdhash.Containers = append(gdhash.Containers, func(h gdhash.Hash, v any) bool {
+		array, ok := v.(Interface)
+		if !ok {
+			return false
 		}
-		rv = rv.Elem()
-	}
-	switch rv.Kind() {
-	case reflect.Bool:
-		h.Write([]byte{1})
-		if rv.Bool() {
-			h.Write([]byte{1})
+		elements := array.Any()
+		h.Value(elements.Len())
+		for _, v := range elements.Iter() {
+			h.Value(v)
 		}
-	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
-		binary.LittleEndian.PutUint64(buf[:], uint64(rv.Int()))
-		h.Write(buf[:])
-	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
-		binary.LittleEndian.PutUint64(buf[:], rv.Uint())
-		h.Write(buf[:])
-	case reflect.Float32, reflect.Float64:
-		binary.LittleEndian.PutUint64(buf[:], math.Float64bits(rv.Float()))
-		h.Write(buf[:])
-	case reflect.String:
-		h.Write([]byte(rv.String()))
-	case reflect.Slice, reflect.Array:
-		for i := 0; i < rv.Len(); i++ {
-			hashValue(h, rv.Index(i).Interface(), depth+1)
-		}
-	case reflect.Struct:
-		for i := 0; i < rv.NumField(); i++ {
-			if rv.Type().Field(i).PkgPath != "" {
-				continue
-			}
-			hashValue(h, rv.Field(i).Interface(), depth+1)
-		}
-	}
+		return true
+	})
 }
 
 // IsEmpty returns true if the array is empty ([]). See also [Size].

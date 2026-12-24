@@ -1,14 +1,10 @@
 package Dictionary
 
 import (
-	"encoding/binary"
-	"hash"
-	"hash/fnv"
 	"iter"
-	"math"
-	"reflect"
 	"sort"
 
+	"graphics.gd/internal/gdhash"
 	"graphics.gd/variant"
 )
 
@@ -254,65 +250,30 @@ func (p *localFirst[K, V]) Hash(complex128) uint32 {
 	if p.proxy != nil {
 		return p.proxy.Hash(p.state)
 	}
-	h := fnv.New32a()
+	h := gdhash.New()
 	for _, key := range p.order {
-		hashValue(h, key, 0)
-		hashValue(h, p.value[key], 0)
+		h.Value(key)
+		h.Value(p.value[key])
 	}
 	return h.Sum32()
 }
 
-// hashValue mixes v into h. Values with a Hash method (nested dictionaries
-// and arrays) use it; other values are walked by reflect kind. Depth is
-// capped so self-referential dictionaries terminate, as Godot's hash does
-// with its recursion limit.
-func hashValue(h hash.Hash, v any, depth int) {
-	var buf [8]byte
-	if depth > 32 {
-		return
-	}
-	if hv, ok := v.(interface{ Hash() uint32 }); ok {
-		binary.LittleEndian.PutUint32(buf[:4], hv.Hash())
-		h.Write(buf[:4])
-		return
-	}
-	rv := reflect.ValueOf(v)
-	for rv.Kind() == reflect.Interface || rv.Kind() == reflect.Pointer {
-		if rv.IsNil() {
-			return
+func init() {
+	gdhash.Containers = append(gdhash.Containers, func(h gdhash.Hash, v any) bool {
+		dictionary, ok := v.(interface{ Any() Any })
+		if !ok {
+			return false
 		}
-		rv = rv.Elem()
-	}
-	switch rv.Kind() {
-	case reflect.Bool:
-		h.Write([]byte{1})
-		if rv.Bool() {
-			h.Write([]byte{1})
+		entries := dictionary.Any()
+		h.Value(entries.Len())
+		for key, value := range entries.Iter() {
+			h.Value(key)
+			h.Value(value)
 		}
-	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
-		binary.LittleEndian.PutUint64(buf[:], uint64(rv.Int()))
-		h.Write(buf[:])
-	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
-		binary.LittleEndian.PutUint64(buf[:], rv.Uint())
-		h.Write(buf[:])
-	case reflect.Float32, reflect.Float64:
-		binary.LittleEndian.PutUint64(buf[:], math.Float64bits(rv.Float()))
-		h.Write(buf[:])
-	case reflect.String:
-		h.Write([]byte(rv.String()))
-	case reflect.Slice, reflect.Array:
-		for i := 0; i < rv.Len(); i++ {
-			hashValue(h, rv.Index(i).Interface(), depth+1)
-		}
-	case reflect.Struct:
-		for i := 0; i < rv.NumField(); i++ {
-			if rv.Type().Field(i).PkgPath != "" {
-				continue
-			}
-			hashValue(h, rv.Field(i).Interface(), depth+1)
-		}
-	}
+		return true
+	})
 }
+
 func (p *localFirst[K, V]) Len(complex128) int {
 	if p.proxy != nil {
 		return p.proxy.Len(p.state)
