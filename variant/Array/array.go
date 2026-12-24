@@ -253,7 +253,12 @@ func Fill[T any](array Contains[T], value T) { //gd:Array.fill
 // Note: Every element's index after position needs to be shifted forward, which
 // may have a noticeable performance cost, especially on larger arrays.
 func (array *Contains[T]) Insert(position int, value T) { //gd:Array.insert
-	index := Int.Posmod(position, array.Len())
+	if array.Len() == 0 {
+		position = 0
+	} else if position < 0 {
+		position += array.Len()
+	}
+	index := position
 	array.Resize(array.Len() + 1)
 	for i := array.Len() - 1; i > index; i-- {
 		array.SetIndex(i, array.Index(i-1))
@@ -464,6 +469,9 @@ func Reduce[T, U any](array Contains[T], fn func(U, T) U, accum U) U { //gd:Arra
 // Note: This method shifts every element's index after position back, which may
 // have a noticeable performance cost, especially on larger arrays.
 func Remove[T any](array Contains[T], position int) { //gd:Array.remove_at
+	if array.Len() == 0 {
+		return
+	}
 	index := Int.Posmod(position, array.Len())
 	for i := index; i < array.Len()-1; i++ {
 		array.SetIndex(i, array.Index(i+1))
