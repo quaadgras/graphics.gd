@@ -80,8 +80,8 @@ func CubicInterpolateInTime[X Any](from, to, pre, post, weight, to_t, pre_t, pos
 	t := Lerp(0.0, to_t, weight)
 	a1 := Lerp(pre, from, ʕ(pre_t == 0, 0.0, (t-pre_t)/-pre_t))
 	a2 := Lerp(from, to, ʕ(to_t == 0, 0.5, t/to_t))
-	a3 := Lerp(to, post, post_t-ʕ(to_t == 0, 1.0, (t-to_t)/(post_t-to_t)))
-	b1 := Lerp(a1, a2, to_t-ʕ(pre_t == 0, 0.0, (t-pre_t)/(to_t-pre_t)))
+	a3 := Lerp(to, post, ʕ(post_t-to_t == 0, 1.0, (t-to_t)/(post_t-to_t)))
+	b1 := Lerp(a1, a2, ʕ(to_t-pre_t == 0, 0.0, (t-pre_t)/(to_t-pre_t)))
 	b2 := Lerp(a2, a3, ʕ(post_t == 0, 1.0, t/post_t))
 	return Lerp(b1, b2, ʕ(to_t == 0, 0.5, t/to_t))
 }
