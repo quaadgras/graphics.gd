@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"graphics.gd/variant/Vector3"
+	"math"
 )
 
 func TestMinMaxAxisFix(t *testing.T) {
@@ -41,5 +42,10 @@ func TestLessFix(t *testing.T) {
 	}
 	if !Vector3.Less(Vector3.New(1, 2, 3), Vector3.New(1, 2, 4)) {
 		t.Error("(1,2,3) < (1,2,4) should be true")
+	}
+}
+func TestIsNormalizedFix(t *testing.T) {
+	if !Vector3.IsNormalized(Vector3.New(math.Sqrt(1.0005), 0, 0)) {
+		t.Error("length_squared 1.0005 should be normalized")
 	}
 }

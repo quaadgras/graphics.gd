@@ -102,3 +102,10 @@ func TestSphericalCubicInterpolateInTimeFix(t *testing.T) {
 		t.Errorf("asymmetric uneven times: got %v, want %v", got, want)
 	}
 }
+func TestIsNormalizedFix(t *testing.T) {
+	// length_squared = 1.0005: within UNIT_EPSILON (0.001), outside CMP_EPSILON.
+	q := Quaternion.IJKX{X: Float.X(math.Sqrt(1.0005))}
+	if !Quaternion.IsNormalized(q) {
+		t.Errorf("length_squared 1.0005 should be normalized")
+	}
+}

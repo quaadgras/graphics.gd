@@ -167,7 +167,7 @@ func IsFinite(q IJKX) bool { //gd:Quaternion.is_finite
 }
 
 // IsNormalized returns whether the quaternion is normalized or not.
-func IsNormalized(q IJKX) bool { return Float.IsApproximatelyEqual(LengthSquared(q), 1) } //gd:Quaternion.is_normalized
+func IsNormalized(q IJKX) bool { return Float.Abs(LengthSquared(q)-1) < 0.001 } //gd:Quaternion.is_normalized
 
 // Length returns the length of the quaternion.
 func Length(q IJKX) Float.X { return Float.Sqrt(LengthSquared(q)) } //gd:Quaternion.length

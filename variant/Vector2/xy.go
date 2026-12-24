@@ -205,7 +205,7 @@ func IsApproximatelyEqual(a, b XY) bool { //gd:Vector2.is_equal_approx
 func IsFinite(vec XY) bool { return Float.IsFinite(vec.X) && Float.IsFinite(vec.Y) } //gd:Vector2.is_finite
 
 // IsNormalized returns true if the vector is normalized, i.e. its length is approximately equal to 1.
-func IsNormalized(vec XY) bool { return Float.IsApproximatelyEqual(LengthSquared(vec), 1) } //gd:Vector2.is_normalized
+func IsNormalized(vec XY) bool { return Float.Abs(LengthSquared(vec)-1) < 0.001 } //gd:Vector2.is_normalized
 
 // IsAproximatelyZero returns true if this vector is approximately equal to Vector2.Zero.
 func IsApproximatelyZero(vec XY) bool { return IsApproximatelyEqual(vec, Zero) } //gd:Vector2.is_zero_approx

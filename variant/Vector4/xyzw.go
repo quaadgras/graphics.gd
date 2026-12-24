@@ -203,7 +203,7 @@ func IsFinite(v XYZW) bool { //gd:Vector4.is_finite
 }
 
 // IsNormalized Returns true if the vector is normalized, i.e. its length is approximately equal to 1.
-func IsNormalized(v XYZW) bool { return Float.IsApproximatelyEqual(LengthSquared(v), 1) } //gd:Vector4.is_normalized
+func IsNormalized(v XYZW) bool { return Float.Abs(LengthSquared(v)-1) < 0.001 } //gd:Vector4.is_normalized
 
 // IsApproximatelyZero returns true if this vector is approximately equal to zero, by running
 // [Float.IsApproximatelyZero] on each component.

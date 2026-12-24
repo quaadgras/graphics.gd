@@ -1,6 +1,7 @@
 package Vector4_test
 
 import (
+	"math"
 	"testing"
 
 	"graphics.gd/variant/Vector4"
@@ -21,5 +22,10 @@ func TestLessFix(t *testing.T) {
 	}
 	if !Vector4.Less(Vector4.New(1, 2, 3, 99), Vector4.New(1, 2, 4, 0)) {
 		t.Error("(1,2,3,99) < (1,2,4,0) should be true (Z decides)")
+	}
+}
+func TestIsNormalizedFix(t *testing.T) {
+	if !Vector4.IsNormalized(Vector4.New(math.Sqrt(1.0005), 0, 0, 0)) {
+		t.Error("length_squared 1.0005 should be normalized")
 	}
 }
