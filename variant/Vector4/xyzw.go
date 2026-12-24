@@ -217,6 +217,9 @@ func IsApproximatelyZero(v XYZW) bool { //gd:Vector4.is_zero_approx
 	if !Float.IsApproximatelyZero(v.Z) {
 		return false
 	}
+	if !Float.IsApproximatelyZero(v.W) {
+		return false
+	}
 	return true
 }
 

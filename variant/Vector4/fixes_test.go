@@ -29,3 +29,12 @@ func TestIsNormalizedFix(t *testing.T) {
 		t.Error("length_squared 1.0005 should be normalized")
 	}
 }
+
+func TestIsApproximatelyZeroFix(t *testing.T) {
+	if Vector4.IsApproximatelyZero(Vector4.New(0, 0, 0, 1)) {
+		t.Error("(0,0,0,1) should not be approximately zero")
+	}
+	if !Vector4.IsApproximatelyZero(Vector4.Zero) {
+		t.Error("zero should be approximately zero")
+	}
+}
