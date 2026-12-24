@@ -95,3 +95,10 @@ func TestSphericalCubicInterpolateFix(t *testing.T) {
 		t.Errorf("asymmetric weight 0.3: got %v, want %v", got, want2)
 	}
 }
+
+func TestSphericalCubicInterpolateInTimeFix(t *testing.T) {
+	want := Quaternion.IJKX{I: Float.X(-0.10327824726197878), J: Float.X(0.18419198709308476), K: Float.X(-0.013265752145266416), X: Float.X(0.9773591639480415)}
+	if got := Quaternion.SphericalCubicInterpolateInTime(Quaternion.Identity, axisAngleY(90), axisAngleX(60), axisAngleZ(90), Float.X(0.3), Float.X(1), Float.X(-0.5), Float.X(2.5)); !Quaternion.IsApproximatelyEqual(got, want) {
+		t.Errorf("asymmetric uneven times: got %v, want %v", got, want)
+	}
+}

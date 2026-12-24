@@ -293,19 +293,13 @@ func SphericalCubicInterpolate[X Float.Any](a, b, pre_a, post_b IJKX, weight X) 
 // It can perform smoother interpolation than spherical_cubic_interpolate by the time values.
 func SphericalCubicInterpolateInTime[X Float.Any](a, b, pre_a, post_b IJKX, weight, b_t, pre_a_t, post_b_t X) IJKX { //gd:Quaternion.spherical_cubic_interpolate_in_time
 	var (
-		from_q = a
-		pre_q  = pre_a
-		to_q   = b
-		post_q = post_b
+		from_q = Basis.AsQuaternion(AsBasis(a))
+		pre_q  = Basis.AsQuaternion(AsBasis(pre_a))
+		to_q   = Basis.AsQuaternion(AsBasis(b))
+		post_q = Basis.AsQuaternion(AsBasis(post_b))
 	)
-	// Align flip phases.
-	from_q = Basis.AsQuaternion(AsBasis(from_q))
-	pre_q = Basis.AsQuaternion(AsBasis(pre_q))
-	to_q = Basis.AsQuaternion(AsBasis(to_q))
-	post_q = Basis.AsQuaternion(AsBasis(post_q))
 	// Flip quaternions to shortest path if necessary.
-	var flip1 = math.Signbit(float64(Dot(from_q, pre_q)))
-	if flip1 {
+	if math.Signbit(float64(Dot(from_q, pre_q))) {
 		pre_q = Neg(pre_q)
 	}
 	var flip2 = math.Signbit(float64(Dot(from_q, to_q)))
@@ -313,40 +307,27 @@ func SphericalCubicInterpolateInTime[X Float.Any](a, b, pre_a, post_b IJKX, weig
 		to_q = Neg(to_q)
 	}
 	if flip2 {
-		var flip3 = Dot(to_q, post_q) <= 0
-		if flip3 {
+		if Dot(to_q, post_q) <= 0 {
 			post_q = Neg(post_q)
 		}
-	} else {
-		var flip3 = math.Signbit(float64(Dot(to_q, post_q)))
-		if flip3 {
-			post_q = Neg(post_q)
-		}
+	} else if math.Signbit(float64(Dot(to_q, post_q))) {
+		post_q = Neg(post_q)
 	}
-	// Calc by Expmap in from_q space.
-	var ln_from IJKX
-	var ln_to = Log(Mul(Inverse(from_q), to_q))
-	var ln_pre = Log(Mul(Inverse(from_q), pre_q))
-	var ln_post = Log(Mul(Inverse(from_q), post_q))
-	var ln IJKX
-	ln.I = Float.CubicInterpolateInTime(ln_from.I, ln_to.I, ln_pre.I, ln_post.I, Float.X(weight), Float.X(b_t), Float.X(pre_a_t), Float.X(post_b_t))
-	ln.J = Float.CubicInterpolateInTime(ln_from.J, ln_to.J, ln_pre.J, ln_post.J, Float.X(weight), Float.X(b_t), Float.X(pre_a_t), Float.X(post_b_t))
-	ln.K = Float.CubicInterpolateInTime(ln_from.K, ln_to.K, ln_pre.K, ln_post.K, Float.X(weight), Float.X(b_t), Float.X(pre_a_t), Float.X(post_b_t))
-	var q1 = Mul(from_q, Exponential(ln))
-
-	// Calc by Expmap in to_q space.
-	ln_from = Log(Mul(Inverse(to_q), from_q))
-	ln_to = IJKX{}
-	ln_pre = Log(Mul(Inverse(to_q), pre_q))
-	ln_post = Log(Mul(Inverse(to_q), post_q))
-	ln = IJKX{}
-	ln.I = Float.CubicInterpolateInTime(ln_from.I, ln_to.I, ln_pre.I, ln_post.I, Float.X(weight), Float.X(b_t), Float.X(pre_a_t), Float.X(post_b_t))
-	ln.J = Float.CubicInterpolateInTime(ln_from.J, ln_to.J, ln_pre.J, ln_post.J, Float.X(weight), Float.X(b_t), Float.X(pre_a_t), Float.X(post_b_t))
-	ln.K = Float.CubicInterpolateInTime(ln_from.K, ln_to.K, ln_pre.K, ln_post.K, Float.X(weight), Float.X(b_t), Float.X(pre_a_t), Float.X(post_b_t))
-	var q2 = Mul(to_q, Exponential(ln))
-
-	// To cancel error made by Expmap ambiguity, do blending.
-	return Slerp(q1, q2, weight)
+	// Pre-blend.
+	blend_q := Normalized(Slerp(from_q, to_q, weight))
+	// Calc by Expmap in blend_q space.
+	ln_from := Log(Mul(Inverse(blend_q), from_q))
+	ln_to := Log(Mul(Inverse(blend_q), to_q))
+	ln_pre := Log(Mul(Inverse(blend_q), pre_q))
+	ln_post := Log(Mul(Inverse(blend_q), post_q))
+	w, bt, pat, pbt := Float.X(weight), Float.X(b_t), Float.X(pre_a_t), Float.X(post_b_t)
+	ln := IJKX{
+		Float.CubicInterpolateInTime(ln_from.I, ln_to.I, ln_pre.I, ln_post.I, w, bt, pat, pbt),
+		Float.CubicInterpolateInTime(ln_from.J, ln_to.J, ln_pre.J, ln_post.J, w, bt, pat, pbt),
+		Float.CubicInterpolateInTime(ln_from.K, ln_to.K, ln_pre.K, ln_post.K, w, bt, pat, pbt),
+		0,
+	}
+	return Mul(blend_q, Exponential(ln))
 }
 
 func AsBasis(q IJKX) Basis.XYZ { //gd:Basis(Quaternion)
