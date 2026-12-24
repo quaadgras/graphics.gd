@@ -34,3 +34,25 @@ func TestRecursivelyEqualToExtraKeys(t *testing.T) {
 		t.Error("a RecursivelyEqualTo(b) = true, want false")
 	}
 }
+
+func TestHashIsContentSensitive(t *testing.T) {
+	// Godot's Dictionary::hash changes when entries are added, removed or
+	// modified, and is unchanged by duplicate.
+	d := Dictionary.New[int, int]()
+	d.SetIndex(1, 1)
+	h := d.Hash()
+	if h == 0 {
+		t.Error("Hash of non-empty dictionary is 0")
+	}
+	d.SetIndex(0, 0)
+	if d.Hash() == h {
+		t.Error("Hash unchanged after adding an entry")
+	}
+	d.Erase(0)
+	if d.Hash() != h {
+		t.Error("Hash changed after restoring the original contents")
+	}
+	if Dictionary.Duplicate(d).Hash() != h {
+		t.Error("Duplicate changed the hash")
+	}
+}
