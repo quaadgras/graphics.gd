@@ -603,6 +603,26 @@ func (android Android) Test(args ...string) error {
 	var last string
 	for time.Now().Before(deadline) {
 		last = logs()
+		if androidTestTimedOut(last) {
+			// The suite froze and testing's alarm (see androidTestTimeout)
+			// fired. Its panic kills the process, so no sentinel will
+			// follow; report the freeze now instead of waiting the deadline
+			// out for a relaunch that would mask it. The stacks are still
+			// travelling through the pipe into logcat, so wait until the
+			// log stops growing before printing.
+			for stable, seenAt := 0, time.Now(); stable < 2 && time.Since(seenAt) < 15*time.Second; {
+				time.Sleep(time.Second)
+				next := logs()
+				if len(next) == len(last) {
+					stable++
+				} else {
+					stable = 0
+				}
+				last = next
+			}
+			printAndroidResults(last)
+			return fmt.Errorf("gd test: android suite froze: test timed out after %s (see the goroutine stacks above)", androidTestTimeout)
+		}
 		if code, ok := lastSentinel(last); ok {
 			crashed := printAndroidResults(last)
 			if code == 0 {
@@ -619,8 +639,57 @@ func (android Android) Test(args ...string) error {
 		}
 		time.Sleep(time.Second)
 	}
+	// No sentinel and no test timeout panic: the alarm never fired, so the
+	// freeze is before the test main (engine startup) or the Go scheduler
+	// itself is stuck. Take what the device can still give while the
+	// process is alive — native thread backtraces and the error logs —
+	// before force-stopping it, and say plainly that the Go stacks are
+	// missing for that reason.
 	printAndroidResults(last)
-	return fmt.Errorf("gd test: android suite did not finish within the timeout")
+	if dump := dumpAndroidNative(adb, packageName); dump != "" {
+		fmt.Print(dump)
+	}
+	return fmt.Errorf("gd test: android suite did not finish within the timeout and no test timeout panic was seen: the freeze is before the test main or the Go scheduler is stuck (see the native dump above)")
+}
+
+// androidTestTimeout is the -test.timeout prepareTestOutput sets on-device
+// (see startup/startup_android.go, kept in sync by hand — the two packages
+// cannot share a constant). A good run takes seconds, so a suite still
+// running when it fires is frozen, not slow.
+const androidTestTimeout = "3m"
+
+// androidTestTimedOut reports whether the captured log holds the panic
+// testing's timeout alarm raises, as opposed to a crash or a plain
+// deadline expiry. The "test timed out" wording is the testing package's
+// own (startAlarm), so it cannot be confused with a test's own panic.
+func androidTestTimedOut(log string) bool {
+	return strings.Contains(log, "panic: test timed out after")
+}
+
+// dumpAndroidNative takes the device-side evidence a Go freeze cannot
+// produce for itself: every native thread's backtrace (debuggerd -b, which
+// covers the engine's main thread, which the Go stacks never show) and the
+// most recent error logs from every tag. Best effort: a failure to dump is
+// reported as such rather than hiding the freeze it was meant to explain.
+func dumpAndroidNative(adb, packageName string) string {
+	var out strings.Builder
+	pid := ""
+	if outBytes, err := exec.Command(adb, "shell", "pidof", packageName).Output(); err == nil {
+		if fields := strings.Fields(string(outBytes)); len(fields) > 0 {
+			pid = fields[0]
+		}
+	}
+	if pid == "" {
+		fmt.Fprintf(&out, "gd test: no running process for %s to dump (it may have already exited)\n", packageName)
+	} else if dump, err := exec.Command(adb, "shell", "debuggerd", "-b", pid).CombinedOutput(); err != nil {
+		fmt.Fprintf(&out, "gd test: debuggerd -b %s failed: %v\n%s", pid, err, dump)
+	} else {
+		fmt.Fprintf(&out, "gd test: debuggerd -b %s:\n%s", pid, dump)
+	}
+	if log, err := exec.Command(adb, "logcat", "-d", "-b", "all", "-t", "200", "*:E").CombinedOutput(); err == nil && len(log) > 0 {
+		fmt.Fprintf(&out, "gd test: last 200 error logs (all tags):\n%s", log)
+	}
+	return out.String()
 }
 
 // followAndroidLog starts tailing the test app's logcat output and returns a
@@ -687,11 +756,17 @@ func androidResults(log string) (report string, crashed bool) {
 	var out strings.Builder
 	seen := make(map[string]bool)
 	crash, crashPrinted, crashLines := false, false, 0
+	// A timeout panic dumps every goroutine (testing sets traceback to all),
+	// which routinely runs to hundreds of lines: the line budget that keeps
+	// an ordinary crash report readable would cut off exactly the stacks a
+	// freeze diagnosis needs. Only a timeout report runs uncapped, and only
+	// until the next run's sentinel.
+	timeoutCrash := false
 	for _, line := range strings.Split(log, "\n") {
 		t := strings.TrimSpace(line)
 		if crash {
 			switch {
-			case strings.HasPrefix(t, "GDTEST_DONE") || crashLines >= crashReportMaxLines:
+			case strings.HasPrefix(t, "GDTEST_DONE") || (!timeoutCrash && crashLines >= crashReportMaxLines):
 				crash, crashPrinted = false, true
 			case isTestResultLine(t):
 				// The relaunched suite, spliced into the report: not crash
@@ -704,6 +779,7 @@ func androidResults(log string) (report string, crashed bool) {
 			}
 		}
 		if !crashPrinted && (strings.HasPrefix(t, "panic:") || strings.HasPrefix(t, "fatal error:")) {
+			timeoutCrash = strings.HasPrefix(t, "panic: test timed out")
 			crash, crashed = true, true
 			fmt.Fprintln(&out, t)
 			continue

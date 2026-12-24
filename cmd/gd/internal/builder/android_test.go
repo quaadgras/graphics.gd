@@ -1,6 +1,7 @@
 package builder
 
 import (
+	"fmt"
 	"strings"
 	"testing"
 )
@@ -55,6 +56,43 @@ func TestAndroidResultsKeepsInterleavedCrash(t *testing.T) {
 	}
 	if n := strings.Count(report, "--- PASS: TestBasis"); n != 1 {
 		t.Errorf("--- PASS: TestBasis printed %d times, want 1:\n%s", n, report)
+	}
+}
+
+// A test timeout panic (the freeze diagnostic) dumps every goroutine, far
+// more than an ordinary crash report's line budget. Every goroutine's stack
+// has to survive: that is the evidence the next frozen run exists to give.
+func TestAndroidResultsKeepsFullTimeoutPanic(t *testing.T) {
+	var b strings.Builder
+	b.WriteString("=== RUN   TestStuck\npanic: test timed out after 3m0s\n\trunning tests:\n\t\tTestStuck (3m0s)\n\n")
+	for g := 1; g <= 40; g++ {
+		fmt.Fprintf(&b, "goroutine %d [chan receive]:\n", g)
+		for i := 0; i < 4; i++ {
+			fmt.Fprintf(&b, "graphics.gd/internal/ring.(*MPSC).Run(0xc000000000)\n\t/graphics.gd/internal/ring/mpsc.go:%d +0x10\n", 300+i)
+		}
+		b.WriteString("\n")
+	}
+	b.WriteString("GDTEST_DONE 0\n")
+	report, crashed := androidResults(b.String())
+	if !crashed {
+		t.Fatal("expected the timeout panic to be reported as a crash")
+	}
+	if !strings.Contains(report, "goroutine 40 [chan receive]:") {
+		t.Errorf("timeout report cut off before the last goroutine:\n%s", report)
+	}
+	if !strings.Contains(report, "panic: test timed out after 3m0s") {
+		t.Errorf("timeout report is missing the panic line:\n%s", report)
+	}
+}
+
+func TestAndroidTestTimedOut(t *testing.T) {
+	if !androidTestTimedOut("panic: test timed out after 3m0s\nrunning tests:\n") {
+		t.Error("the timeout panic must be detected")
+	}
+	for _, log := range []string{"", "--- PASS: TestOne (0.01s)\n", "panic: use of an invalid reference [recovered, repanicked]\n"} {
+		if androidTestTimedOut(log) {
+			t.Errorf("androidTestTimedOut(%q) = true, want false", log)
+		}
 	}
 }
 
