@@ -1,6 +1,7 @@
 package Transform2D_test
 
 import (
+	"math"
 	"testing"
 
 	"graphics.gd/internal/gdtests"
@@ -31,7 +32,7 @@ func TestLookingAt(t *testing.T) {
 	t0 := Transform2D.OriginXY{X: Vector2.New(1, 0), Y: Vector2.New(0, 1), Origin: Vector2.New(3, 4)}
 	got := Transform2D.LookingAt(Vector2.New(3, 9), t0)
 	want := Transform2D.OriginXY{X: Vector2.New(0, 1), Y: Vector2.New(-1, 0), Origin: Vector2.New(3, 4)}
-	if got != want {
+	if !Transform2D.IsApproximatelyEqual(got, want) {
 		t.Errorf("LookingAt = %v, want %v", got, want)
 	}
 	// Non-zero initial rotation: rotate 90 degrees, then look at (3,9).
@@ -40,8 +41,10 @@ func TestLookingAt(t *testing.T) {
 	if got.Origin != t1.Origin {
 		t.Errorf("LookingAt changed origin: %v, want %v", got.Origin, t1.Origin)
 	}
-	// After looking, the X axis should point from origin toward target: (0,1).
-	if !Vector2.IsApproximatelyEqual(got.X, Vector2.New(0, 1)) {
-		t.Errorf("LookingAt from rotated transform X = %v, want (0,1)", got.X)
+	// After looking, the X axis should point from the (rotated) origin
+	// toward the target: direction (3-(-4), 9-3) = (7, 6), normalized.
+	wantX := Vector2.New(7.0/math.Sqrt(85), 6.0/math.Sqrt(85))
+	if !Vector2.IsApproximatelyEqual(got.X, wantX) {
+		t.Errorf("LookingAt from rotated transform X = %v, want %v", got.X, wantX)
 	}
 }
