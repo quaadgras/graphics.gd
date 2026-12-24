@@ -209,9 +209,9 @@ func IsFinite(t OriginXY) bool { //gd:Transform2D.is_finite
 //
 // Operations take place in global space.
 func LookingAt(target Vector2.XY, t OriginXY) OriginXY { //gd:Transform2D.looking_at
-	var return_trans = RotationScaleSkewPosition(Rotation(t), Vector2.One, 0, Origin(t))
 	var target_position = Vector(target, AffineInverse(t))
-	return Rotated(return_trans, Rotation(return_trans)+Vector2.AngleRadians(Vector2.Mul(target_position, Scale(t))))
+	var angle = Rotation(t) + Vector2.AngleRadians(Vector2.Mul(target_position, Scale(t)))
+	return RotationScaleSkewPosition(angle, Vector2.One, 0, Origin(t))
 }
 
 // Orthonormalized returns the transform with the basis orthogonal (90 degrees), and normalized axis vectors
