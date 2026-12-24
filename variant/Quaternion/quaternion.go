@@ -99,7 +99,8 @@ func Exponential(q IJKX) IJKX { //gd:Quaternion.exp
 	if theta < Float.Epsilon || !Vector3.IsNormalized(v) {
 		return IJKX{0, 0, 0, 1}
 	}
-	return IJKX{v.X, v.Y, v.Z, theta}
+	sin_half := Angle.Sin(Angle.Radians(theta) * 0.5)
+	return IJKX{v.X * sin_half, v.Y * sin_half, v.Z * sin_half, Angle.Cos(Angle.Radians(theta) * 0.5)}
 }
 
 // AngleInRadians returns the angle of the rotation represented by this quaternion.

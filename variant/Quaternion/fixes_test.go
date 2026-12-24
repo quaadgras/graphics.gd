@@ -42,3 +42,10 @@ func TestSlerpFix(t *testing.T) {
 func Slerp(a, b Quaternion.IJKX, w float64) Quaternion.IJKX {
 	return Quaternion.Slerp(a, b, Float.X(w))
 }
+func TestExponentialFix(t *testing.T) {
+	got := Quaternion.Exponential(Quaternion.IJKX{J: Float.X(math.Pi / 2)})
+	want := Quaternion.IJKX{J: Float.X(math.Sin(math.Pi / 4)), X: Float.X(math.Cos(math.Pi / 4))}
+	if !Quaternion.IsApproximatelyEqual(got, want) {
+		t.Errorf("exp of (0,pi/2,0): got %v, want %v", got, want)
+	}
+}
