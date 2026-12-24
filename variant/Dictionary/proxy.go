@@ -285,9 +285,9 @@ func hashValue(h hash.Hash, v any, depth int) {
 	}
 	switch rv.Kind() {
 	case reflect.Bool:
-		h.WriteByte(1)
+		h.Write([]byte{1})
 		if rv.Bool() {
-			h.WriteByte(1)
+			h.Write([]byte{1})
 		}
 	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
 		binary.LittleEndian.PutUint64(buf[:], uint64(rv.Int()))
