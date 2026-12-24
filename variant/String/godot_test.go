@@ -33,9 +33,11 @@
 package String_test
 
 import (
+	"math"
 	"testing"
 
 	"graphics.gd/internal/gdtests"
+	"graphics.gd/variant/Float"
 	"graphics.gd/variant/String"
 )
 
@@ -190,5 +192,185 @@ func TestGodotPart1Omitted(t *testing.T) {
 	})
 	t.Run("omitted: find/rfind from parameter", func(t *testing.T) {
 		t.Skip(`FindStrict/FindLastStrict have no from parameter: MULTICHECK_STRING_INT_EQ(s, find, "Wo", 9, 13)`)
+	})
+}
+
+func TestGodotFindCaseInsensitive(t *testing.T) {
+	s := "Pretty Whale Whale"
+	gdtests.That(t, String.FindIndex(s, "WHA"), 7)
+	gdtests.That(t, String.FindIndex(s, "Revenge of the Monster SawFish"), -1)
+	gdtests.That(t, String.FindIndex(s, ""), -1)
+	gdtests.That(t, String.FindIndex(s, "wha"), 7)
+	gdtests.That(t, String.FindIndex(s, "Wha"), 7)
+	gdtests.That(t, String.FindLast(s, "WHA"), 13)
+	gdtests.That(t, String.FindLast(s, ""), -1)
+	gdtests.That(t, String.FindLast(s, "wha"), 13)
+}
+
+func TestGodotFindAndReplace(t *testing.T) {
+	gdtests.That(t, String.ReplaceStrict("Happy Birthday, Anna!", "Birthday", "Halloween"), "Happy Halloween, Anna!")
+	gdtests.That(t, String.Replace("HappY BirthdaY, Anna!", "Y", "Y"), "HappY BirthdaY, Anna!")
+}
+
+func TestGodotReplaceChar(t *testing.T) {
+	gdtests.That(t, String.ReplaceRune("Banana", 'n', 'x'), "Baxaxa")
+	gdtests.That(t, String.ReplaceRune("Banana", 0, 'x'), "Banana")
+}
+
+func TestGodotReplaceChars(t *testing.T) {
+	gdtests.That(t, String.ReplaceRunes("Banana", "Bn", 'x'), "xaxaxa")
+	gdtests.That(t, String.ReplaceRunes("Banana", "", 'x'), "Banana")
+}
+
+func TestGodotInsertion(t *testing.T) {
+	gdtests.That(t, String.Insert(" Chopin", "Who is Frederic?", 15), "Who is Frederic Chopin?")
+	gdtests.That(t, String.Insert("X", "foobar", 0), "Xfoobar")
+	gdtests.That(t, String.Insert("X", "foobar", 6), "foobarX")
+	gdtests.That(t, String.Insert("abc", "", 0), "abc")
+	gdtests.That(t, String.Insert("", "foobar", 2), "foobar")
+}
+
+func TestGodotRemoveChar(t *testing.T) {
+	gdtests.That(t, String.RemoveRune("Banana", 'a'), "Bnn")
+	gdtests.That(t, String.RemoveRune("Banana", 'x'), "Banana")
+}
+
+func TestGodotRemoveChars(t *testing.T) {
+	gdtests.That(t, String.RemoveRunes("Banana", "Ba"), "nn")
+	gdtests.That(t, String.RemoveRunes("Banana", ""), "Banana")
+	gdtests.That(t, String.RemoveRunes("Banana", "xy"), "Banana")
+}
+
+func TestGodotNumberToString(t *testing.T) {
+	gdtests.That(t, String.Decimal(0.0), "0.0")
+	gdtests.That(t, String.Decimal(3.141593), "3.141593")
+	gdtests.That(t, String.Decimal(42.100023), "42.100023")
+	gdtests.That(t, String.Integer(3141593), "3141593")
+	gdtests.That(t, String.Integer(-3141593), "-3141593")
+	gdtests.That(t, String.Natural(uint64(4294967295)), "4294967295")
+}
+
+func TestGodotStringToInteger(t *testing.T) {
+	for _, c := range []struct {
+		in   string
+		want int
+	}{{"1237461283", 1237461283}, {"- 22", -22}, {"0", 0}, {" - 1123412", -1123412}, {"", 0}, {"10_000_000", 10000000}, {"-1_2_3_4", -1234}, {"10__000", 10000}, {"  1  2  34 ", 1234}, {"-0", 0}, {"007", 7}, {"--45", 45}, {"---46", -46}, {"-7-2", -72}, {"0b1011", 1011}, {"0x1012", 1012}} {
+		gdtests.That(t, String.ToInt(c.in), c.want)
+	}
+}
+
+func TestGodotHexToInteger(t *testing.T) {
+	for _, c := range []struct {
+		in   string
+		want int
+	}{{"0xFFAE", 0xFFAE}, {"22", 0x22}, {"0", 0}, {"AADDAD", 0xAADDAD}, {"-0xf", -0xf}, {"", 0}, {"000", 0}, {"000f", 0xf}, {"0xaA", 0xaa}, {"-ff", -0xff}, {"-", 0}, {"0XFFAE", 0xFFAE}} {
+		gdtests.That(t, String.HexToInteger(c.in), c.want)
+	}
+	for _, in := range []string{"qwerty", "0xqwerty", "0x00qwerty", "qwerty00", "0x", "0x__", "__", "x12", "+", " ff", "ff ", "f f", "+ff", "--0x78"} {
+		gdtests.That(t, String.HexToInteger(in), 0)
+	}
+}
+
+func TestGodotBinToInteger(t *testing.T) {
+	for _, c := range []struct {
+		in   string
+		want int
+	}{{"", 0}, {"0", 0}, {"0b0", 0}, {"0b1", 1}, {"0b", 0}, {"1", 1}, {"0b1010", 10}, {"-0b11", -3}, {"-1010", -10}, {"0B1010", 10}} {
+		gdtests.That(t, String.BinaryToInteger(c.in), c.want)
+	}
+	for _, in := range []string{"qwerty", "0bqwerty", "0b00qwerty", "qwerty00", "0x__", "0b__", "__", "b12", "+", "-", "0x12ab", " 11", "11 ", "1 1", "--0b11"} {
+		gdtests.That(t, String.BinaryToInteger(in), 0)
+	}
+}
+
+func TestGodotStringToFloat(t *testing.T) {
+	for _, c := range []struct {
+		in   string
+		want float64
+	}{{"-12348298412.2", -12348298412.2}, {"0.05", 0.05}, {"2.0002", 2.0002}, {" -0.0001", -0.0001}, {"0", 0}, {"000", 0}, {"123", 123}, {"0.0", 0}, {"000.000", 0}, {"000.007", 0.007}, {"234__", 234}, {"3..14", 3}} {
+		got := float64(String.ToFloat(c.in))
+		gdtests.That(t, got-c.want < 0.00001*(1+math.Abs(c.want)) && c.want-got < 0.00001*(1+math.Abs(c.want)), true)
+	}
+	for _, in := range []string{"qwerty", "qwerty123", "0xffff", "0b1010", "--3.13", "__345"} {
+		gdtests.That(t, float64(String.ToFloat(in)), 0.0)
+	}
+	t.Run("omitted: 1e308", func(t *testing.T) {
+		t.Skip(`ToFloat returns Float.X (float32), which overflows to +Inf for 1e308: CHECK(String("1e308").to_float() == 1e308)`)
+	})
+	gdtests.That(t, Float.IsInf(String.ToFloat("1e309")), true)
+	gdtests.That(t, Float.IsInf(String.ToFloat("-1e309")), true)
+}
+
+func TestGodotSlicing(t *testing.T) {
+	s := "Mars,Jupiter,Saturn,Uranus"
+	gdtests.That(t, String.Extract(s, ",", 0), "Mars")
+	gdtests.That(t, String.Extract(s, ",", 1), "Jupiter")
+	gdtests.That(t, String.Extract(s, ",", 2), "Saturn")
+	gdtests.That(t, String.Extract(s, ",", 3), "Uranus")
+}
+
+func TestGodotBeginsWith(t *testing.T) {
+	gdtests.That(t, String.HasPrefix("res://foobar", "res://"), true)
+	gdtests.That(t, String.HasPrefix("abc", "abc"), true)
+	gdtests.That(t, String.HasPrefix("abc", ""), true)
+	gdtests.That(t, String.HasPrefix("", ""), true)
+	gdtests.That(t, String.HasPrefix("res", "res://"), false)
+	gdtests.That(t, String.HasPrefix("abcdef", "foo"), false)
+	gdtests.That(t, String.HasPrefix("abc", "ax"), false)
+	gdtests.That(t, String.HasPrefix("", "abc"), false)
+}
+
+func TestGodotEndsWith(t *testing.T) {
+	gdtests.That(t, String.HasSuffix("res://foobar", "foobar"), true)
+	gdtests.That(t, String.HasSuffix("abc", "abc"), true)
+	gdtests.That(t, String.HasSuffix("abc", ""), true)
+	gdtests.That(t, String.HasSuffix("", ""), true)
+	gdtests.That(t, String.HasSuffix("res", "res://"), false)
+	gdtests.That(t, String.HasSuffix("abcdef", "foo"), false)
+	gdtests.That(t, String.HasSuffix("abc", "ax"), false)
+	gdtests.That(t, String.HasSuffix("", "abc"), false)
+}
+
+func TestGodotSplitting(t *testing.T) {
+	var parts []string
+	for p := range String.Splits("test", "") {
+		parts = append(parts, p)
+	}
+	gdtests.That(t, parts, []string{"t", "e", "s", "t"})
+	parts = nil
+	for p := range String.Splits("Mars,Jupiter,Saturn,Uranus", ",") {
+		parts = append(parts, p)
+	}
+	gdtests.That(t, parts, []string{"Mars", "Jupiter", "Saturn", "Uranus"})
+	gdtests.That(t, String.ExtractFloats(";", "1.2;2.3 4.5"), []Float.X{1.2, 2.3})
+}
+
+func TestGodotPart2Omitted(t *testing.T) {
+	t.Run("omitted: find_char/rfind_char", func(t *testing.T) {
+		t.Skip(`no FindChar/FindLastChar equivalent: CHECK_EQ(s.find_char('r'), 0)`)
+	})
+	t.Run("omitted: findmk", func(t *testing.T) {
+		t.Skip(`no findmk equivalent: CHECK(s.findmk(keys, 0, &key) == 3)`)
+	})
+	t.Run("omitted: replace_first", func(t *testing.T) {
+		t.Skip(`ReplaceStrict replaces all occurrences only: MULTICHECK_STRING_STRING_EQ(s, replace_first, "y", "Y", ...)`)
+	})
+	t.Run("omitted: insert out of range", func(t *testing.T) {
+		t.Skip(`Go Insert panics on out-of-range positions; Godot clamps/errors: CHECK(s.insert(-100, "X") == "foobar")`)
+	})
+	t.Run("omitted: erase with count", func(t *testing.T) {
+		t.Skip(`Go Erase removes a single character at position, not a count: s.erase(s.find("cute "), String("cute ").length())`)
+	})
+	t.Run("omitted: num with decimals/base, num_scientific, num_real", func(t *testing.T) {
+		t.Skip(`Decimal/Integer/Natural/Scientific take no decimals or base parameters: CHECK(String::num(3.141593, 3) == "3.142")`)
+	})
+	t.Run("omitted: split max_parts/rsplit/split_spaces/split_ints/split_floats_mk", func(t *testing.T) {
+		t.Skip(`Splits has no max_parts parameter and there is no ReverseSplit/SplitSpaces equivalent: MULTICHECK_SPLIT(s, split, ",", true, 2, ...)`)
+	})
+	t.Run("omitted: format with Dictionary", func(t *testing.T) {
+		t.Skip(`Format takes variadic args, not a Dictionary with a placeholder: value_format.format(value_dictionary, "$_")`)
+	})
+	t.Run("omitted: to_int overflow clamping", func(t *testing.T) {
+		t.Skip(`ToInt returns 0 on overflow via strconv.Atoi, Godot clamps to INT64_MAX: CHECK(String("999...").to_int() == INT64_MAX)`)
 	})
 }
