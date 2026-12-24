@@ -181,6 +181,9 @@ func LengthSquared(q IJKX) Float.X { //gd:Quaternion.length_squared
 // its rotation angle, and stores the result in the returned quaternion's vector part
 // (x, y, and z). The returned quaternion's real part (w) is always 0.0.
 func Log(q IJKX) IJKX { //gd:Quaternion.log
+	if Float.Abs(q.X) > 1-Float.Epsilon {
+		return IJKX{q.I * 2, q.J * 2, q.K * 2, 0}
+	}
 	v := Vector3.MulX(Axis(q), AngleInRadians(q))
 	return IJKX{v.X, v.Y, v.Z, 0}
 }

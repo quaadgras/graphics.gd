@@ -49,3 +49,10 @@ func TestExponentialFix(t *testing.T) {
 		t.Errorf("exp of (0,pi/2,0): got %v, want %v", got, want)
 	}
 }
+func TestLogNearIdentityFix(t *testing.T) {
+	q := Quaternion.IJKX{I: 0.001, X: Float.X(math.Sqrt(1 - 1e-6))}
+	got := Quaternion.Log(q)
+	if Float.Abs(got.I-0.002) > 1e-6 {
+		t.Errorf("log near identity: got %v, want I=0.002", got)
+	}
+}
