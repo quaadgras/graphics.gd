@@ -143,10 +143,26 @@ func (android Android) build(testing, bake bool, args ...string) error {
 		ldflags += bakedEnvFlags()
 	}
 	args = withLinkerFlag(args, ldflags)
+	defer restoreEnv("CGO_LDFLAGS")()
+	if err := os.Setenv("CGO_LDFLAGS", androidLinkFlags(os.Getenv("CGO_LDFLAGS"))); err != nil {
+		return xray.New(err)
+	}
 	if testing {
 		return tooling.Go.Action("test", args, append(fastcbFlags("android", ""), "-c", "-buildmode=c-shared", "-o", out)...)
 	}
 	return tooling.Go.Action("build", packageLast(args, append(fastcbFlags("android", ""), "-buildmode=c-shared", "-o", out)...))
+}
+
+// androidLinkFlags returns the CGO_LDFLAGS to link with, given those of the
+// environment. Without any, go links with "-O2 -g", and that -g comes after the
+// -s that go passes for -ldflags=-s: zig heeds the later of the two, and left
+// the C debug info in the library, most of the size of an APK. Debug info is
+// still kept when -ldflags has no -s or -w.
+func androidLinkFlags(env string) string {
+	if strings.TrimSpace(env) == "" {
+		return "-O2"
+	}
+	return env
 }
 
 // androidBuildToolsVersion is the build-tools directory the faux SDK

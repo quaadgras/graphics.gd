@@ -117,3 +117,13 @@ GDTEST_DONE 0
 		t.Errorf("failure detail lines must be kept, got:\n%s", report)
 	}
 }
+
+// go's own default for CGO_LDFLAGS has a -g, which undoes the -s that strips
+// the library. What the user asks for is left as it is.
+func TestAndroidLinkFlags(t *testing.T) {
+	for env, want := range map[string]string{"": "-O2", " ": "-O2", "-g -L/x": "-g -L/x"} {
+		if got := androidLinkFlags(env); got != want {
+			t.Errorf("androidLinkFlags(%q) = %q, want %q", env, got, want)
+		}
+	}
+}
