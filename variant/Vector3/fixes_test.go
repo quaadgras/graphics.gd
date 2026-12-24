@@ -1,0 +1,31 @@
+package Vector3_test
+
+import (
+	"testing"
+
+	"graphics.gd/variant/Vector3"
+)
+
+func TestMinMaxAxisFix(t *testing.T) {
+	if got := Vector3.MinAxis(Vector3.New(1, 3, 2)); got != Vector3.X {
+		t.Errorf("(1,3,2) MinAxis: got %v want X", got)
+	}
+	if got := Vector3.MinAxis(Vector3.New(2, 1, 3)); got != Vector3.Y {
+		t.Errorf("(2,1,3) MinAxis: got %v want Y", got)
+	}
+	if got := Vector3.MinAxis(Vector3.New(2, 3, 1)); got != Vector3.Z {
+		t.Errorf("(2,3,1) MinAxis: got %v want Z", got)
+	}
+	if got := Vector3.MinAxis(Vector3.New(2, 2, 2)); got != Vector3.Z {
+		t.Errorf("(2,2,2) MinAxis: got %v want Z (Godot tie)", got)
+	}
+	if got := Vector3.MaxAxis(Vector3.New(2, 2, 2)); got != Vector3.X {
+		t.Errorf("(2,2,2) MaxAxis: got %v want X", got)
+	}
+	if got := Vector3.MaxAxis(Vector3.New(1, 3, 2)); got != Vector3.Y {
+		t.Errorf("(1,3,2) MaxAxis: got %v want Y", got)
+	}
+	if got := Vector3.MinAxis(Vector3.New(3, 1, 2)); got != Vector3.Y {
+		t.Errorf("(3,1,2) MinAxis: got %v want Y", got)
+	}
+}

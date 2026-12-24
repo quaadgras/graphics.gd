@@ -151,12 +151,12 @@ func MaxAxis(v XYZ) Axis { //gd:Vector3i.max_axis_index
 // equal, this method returns [Z].
 func MinAxis(v XYZ) Axis { //gd:Vector3i.min_axis_index
 	if v.X < v.Y {
-		if v.Y < v.Z {
+		if v.X < v.Z {
 			return X
 		}
 		return Z
 	}
-	if v.X < v.Z {
+	if v.Y < v.Z {
 		return Y
 	}
 	return Z
