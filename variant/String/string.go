@@ -1153,6 +1153,9 @@ func Reverse[S Any](s S) S { //gd:String.reverse
 // FindLastStrict returns the index of the last occurrence of what in this string, or -1 if there are none.
 // This method is the reverse of [FindStrict].
 func FindLastStrict[S Any](s S, what S) int { //gd:String.rfind
+	if As[string](what) == "" {
+		return -1
+	}
 	return strings.LastIndex(As[string](s), As[string](what))
 }
 
