@@ -161,9 +161,9 @@ func ToSRGB(c RGBA) RGBA { //gd:Color.linear_to_srgb
 // already is in the sRGB color space. See also [SRGB] which performs the opposite operation.
 func ToLinear(c RGBA) RGBA { //gd:Color.srgb_to_linear
 	return RGBA{
-		ʕ(c.R <= 0.04045, c.R/12.92, Float.Pow((c.R+0.055)/1.055, 2.4)),
-		ʕ(c.G <= 0.04045, c.G/12.92, Float.Pow((c.G+0.055)/1.055, 2.4)),
-		ʕ(c.B <= 0.04045, c.B/12.92, Float.Pow((c.B+0.055)/1.055, 2.4)),
+		ʕ(c.R < 0.04045, c.R/12.92, Float.Pow((c.R+0.055)/1.055, 2.4)),
+		ʕ(c.G < 0.04045, c.G/12.92, Float.Pow((c.G+0.055)/1.055, 2.4)),
+		ʕ(c.B < 0.04045, c.B/12.92, Float.Pow((c.B+0.055)/1.055, 2.4)),
 		c.A,
 	}
 }
