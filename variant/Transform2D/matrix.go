@@ -72,7 +72,7 @@ var (
 func New() OriginXY {
 	return OriginXY{
 		X: Vector2.Right,
-		Y: Vector2.Up,
+		Y: Vector2.XY{0, 1},
 	}
 }
 
