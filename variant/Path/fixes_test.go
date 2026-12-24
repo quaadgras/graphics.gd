@@ -41,3 +41,22 @@ func TestPrefixedWithSelectorAbsoluteAndEmpty(t *testing.T) {
 		t.Errorf("PrefixedWithSelector(A/B:prop) = %q, want \":A/B:prop\"", got)
 	}
 }
+
+func TestFileIsAbsolute(t *testing.T) {
+	// Godot String::is_absolute_path: first char '/' or '\', or contains
+	// ":/" or ":\". ToFile.IsAbsolute's doc comment promises the same.
+	for _, c := range []struct {
+		path string
+		want bool
+	}{
+		{"res://foo/bar.gd", true}, {"user://save.dat", true}, {`C:\foo\bar`, true},
+		{"/foo/bar", true}, {`\foo`, true}, {"foo/bar", false}, {"./foo", false}, {"", false}, {"/", true},
+	} {
+		if got := Path.AsFile(c.path).IsAbsolute(); got != c.want {
+			t.Errorf("IsAbsolute(%q) = %v, want %v", c.path, got, c.want)
+		}
+		if got := Path.AsFile(c.path).IsRelative(); got == c.want {
+			t.Errorf("IsRelative(%q) = %v, want %v", c.path, got, !c.want)
+		}
+	}
+}

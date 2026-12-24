@@ -4,6 +4,7 @@ package Path
 import (
 	"path"
 	"path/filepath"
+	"strings"
 
 	"graphics.gd/variant/String"
 )
@@ -52,7 +53,11 @@ func (s ToFile) WithoutExtension() ToFile { //gd:String.get_basename
 //
 // This includes all paths starting with "res://", "user://", "C:\", "/", etc.
 func (s ToFile) IsAbsolute() bool { //gd:String.is_absolute_path
-	return path.IsAbs(s.String())
+	str := s.String()
+	if len(str) > 1 {
+		return str[0] == '/' || str[0] == '\\' || strings.Contains(str, ":/") || strings.Contains(str, ":\\")
+	}
+	return len(str) == 1 && (str[0] == '/' || str[0] == '\\')
 }
 
 // IsRelative returns true if the string is a path, and its starting point is dependent on context.
