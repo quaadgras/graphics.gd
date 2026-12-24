@@ -140,7 +140,7 @@ func InverseBasisTransform(t OriginXY, v Vector2.XY) Vector2.XY { //gd:Transform
 // A negative determinant means the basis was flipped, so one part of the scale is negative. A zero
 // determinant means the basis isn't invertible, and is usually considered invalid.
 func Determinant(t OriginXY) Float.X { //gd:Transform2D.determinant
-	return Float.X(t.X.X*t.Y.Y - t.X.Y*t.X.X)
+	return Float.X(t.X.X*t.Y.Y - t.X.Y*t.Y.X)
 }
 
 // Origin returns the transform's origin (translation).
