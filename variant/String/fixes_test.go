@@ -28,3 +28,13 @@ func TestFileCompareLeadingUnderscore(t *testing.T) {
 		t.Errorf("filenocasecmp _img2.png vs .img10.png = %d, want > 0", got)
 	}
 }
+
+func TestFindEmptyNeedle(t *testing.T) {
+	// Godot String::find returns -1 for an empty needle.
+	if got := String.FindStrict("", "Pretty Woman"); got != -1 {
+		t.Errorf("FindStrict(\"\") = %d, want -1", got)
+	}
+	if got := String.FindIndex("Pretty Woman", ""); got != -1 {
+		t.Errorf("FindIndex(\"\") = %d, want -1", got)
+	}
+}

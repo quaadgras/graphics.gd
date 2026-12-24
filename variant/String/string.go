@@ -636,12 +636,18 @@ func Erase[S Any, I Int.Any](position I, s S) S { //gd:String.erase
 // FindStrict returns the index of the first case-sensitive occurrence of what in this string
 // or -1 if not found.
 func FindStrict[S Any](what S, s S) int { //gd:String.find
+	if As[string](what) == "" {
+		return -1
+	}
 	return strings.Index(As[string](s), As[string](what))
 }
 
 // FindIndex returns the index of the first occurrence of what in this string, ignoring case.
 // Returns -1 if not found.
 func FindIndex[S, V Any](s S, what V) int { //gd:String.findn
+	if As[string](what) == "" {
+		return -1
+	}
 	return strings.Index(strings.ToLower(As[string](s)), strings.ToLower(As[string](what))) // FIXME slow
 }
 
