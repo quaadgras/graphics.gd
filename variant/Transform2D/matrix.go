@@ -93,7 +93,7 @@ func RotationScaleSkewPosition(rotation Angle.Radians, scale Vector2.XY, skew An
 func Translates(offset Vector2.XY) OriginXY {
 	return OriginXY{
 		X:      Vector2.Right,
-		Y:      Vector2.Up,
+		Y:      Vector2.XY{0, 1},
 		Origin: offset,
 	}
 }
