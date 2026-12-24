@@ -1407,11 +1407,14 @@ func UTF8[S Any](s []byte) string { //gd:PackedByteArray.get_string_from_utf8
 
 // ToUTF16 converts the string to a UTF-16.
 func ToUTF16[S Any](s S) []byte { //gd:String.to_utf16_buffer String.to_wchar_buffer String.to_multibyte_char_buffer
-	var result bytes.Buffer
+	var runes []rune
 	for _, r := range Runes(s) {
-		a, b := utf16.EncodeRune(rune(r))
-		result.WriteByte(byte(a))
-		result.WriteByte(byte(b))
+		runes = append(runes, rune(r))
+	}
+	var result bytes.Buffer
+	for _, u := range utf16.Encode(runes) {
+		result.WriteByte(byte(u))
+		result.WriteByte(byte(u >> 8))
 	}
 	return result.Bytes()
 }
