@@ -476,7 +476,7 @@ func importProject(force bool) error {
 	}
 	if _, err := os.Stat(ExtensionFile(".")); IncludesGo && os.IsNotExist(err) {
 		// the importer opens the main scene, which can have nodes of them.
-		fmt.Fprintln(os.Stderr, "gd: importing the project's assets, which comes before its Go code is built the first time: errors here about classes that are missing do not matter")
+		fmt.Fprintln(os.Stderr, "gd: importing the project's assets, which comes before its Go code is built the first time: errors here about classes or scripts that are missing do not matter")
 	}
 	if err := tooling.Godot.Exec("--import", "--headless"); err != nil {
 		return xray.New(err)

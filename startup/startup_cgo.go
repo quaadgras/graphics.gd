@@ -18,6 +18,7 @@ import (
 
 	"graphics.gd/classdb"
 	EngineClass "graphics.gd/classdb/Engine"
+	"graphics.gd/classdb/ProjectSettings"
 	"graphics.gd/classdb/SceneTree"
 	internal "graphics.gd/internal"
 	"graphics.gd/internal/gdreference"
@@ -159,8 +160,33 @@ func call_main_in_steps() iter.Seq[bool] {
 				debug.PrintStack()
 			}
 		}()
-		pause_main = yield
+		started := false
+		pause_main = func(more bool) bool {
+			started = true
+			return yield(more)
+		}
 		main()
+		if !started {
+			mainStartedNothing()
+		}
+	}
+}
+
+// mainStartedNothing follows a main function that returned without a call to
+// [Scene], or to another function that starts the engine. That is fine for the
+// extension of a project with a main loop of its own. In one that has Go's,
+// there is none: the engine waits for nothing.
+func mainStartedNothing() {
+	if reloadsSession != nil {
+		Scene() // the host says so, and has the next build.
+		return
+	}
+	if fmt.Sprint(ProjectSettings.GetSetting("application/run/main_loop_type", "")) != "GoMainLoop" {
+		return
+	}
+	fmt.Fprintln(os.Stderr, "graphics.gd: the project's main function returned without starting the project: end it with a call to startup.Scene()")
+	if !EngineClass.IsEditorHint() {
+		os.Exit(1)
 	}
 }
 
