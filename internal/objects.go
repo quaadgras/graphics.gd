@@ -36,6 +36,10 @@ var ExtensionWithClasses func(gdunsafe.ExtensionImplementation) gdunsafe.Extensi
 // replacement.
 var ExtensionInstanceAdopt func(class uintptr, obj gdunsafe.Object) uintptr
 
+// ExtensionInstanceAdopted is called for each instance that was adopted, once
+// all of them are. Set by package classdb.
+var ExtensionInstanceAdopted func(instance uintptr)
+
 // ScriptInstanceAdopt attaches the class of a script (see
 // graphics.gd/internal/golang) to an object that the script is attached to
 // already, for a module that takes over from another. Installed by the

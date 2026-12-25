@@ -318,6 +318,9 @@ func init() {
 			reloadsInstances[stack[2]] = info
 			reloadsInstanceOf[stack[0]] = stack[2]
 			reloadsStateMu.Unlock()
+			if !known {
+				reloadsForget(stack[0])
+			}
 			// An object handed over from an earlier module still has that
 			// module's instance as its association, which the engine keeps:
 			// it refuses another, and one that is removed first is not found
@@ -653,12 +656,23 @@ func (reloadsExtension) InstanceSet(instance uintptr, property gdunsafe.StringNa
 	}
 	g := reloadsInstanceGuest(instance)
 	if g == nil {
-		return false
+		// between modules: one that was set before can be set again.
+		name := reloadsPropertyName(property)
+		was, ok := reloadsKeptValue(uint64(instance), name)
+		if ok {
+			was.Free()
+			reloadsKeep(uint64(instance), name, value)
+		}
+		return ok
 	}
 	words := gdcast.To[[3]uint64](value)
 	stack := []uint64{uint64(instance), reloadsNameWord(property), words[0], words[1], words[2]}
 	reloadsCall(g.on_instance_set, stack)
-	return uint32(stack[0]) != 0
+	if uint32(stack[0]) == 0 {
+		return false
+	}
+	reloadsKeep(uint64(instance), reloadsPropertyName(property), value)
+	return true
 }
 
 func (reloadsExtension) InstanceGet(instance uintptr, property gdunsafe.StringName) (gdunsafe.Variant, bool) {
@@ -667,12 +681,16 @@ func (reloadsExtension) InstanceGet(instance uintptr, property gdunsafe.StringNa
 	}
 	g := reloadsInstanceGuest(instance)
 	if g == nil {
-		return gdunsafe.Variant{}, false
+		return reloadsKeptValue(uint64(instance), reloadsPropertyName(property))
 	}
 	out := new(gdunsafe.Variant)
 	stack := []uint64{uint64(instance), reloadsNameWord(property), uint64(uintptr(unsafe.Pointer(out)))}
 	reloadsCall(g.on_instance_get, stack)
-	return *out, uint32(stack[0]) != 0
+	ok := uint32(stack[0]) != 0
+	if ok && reloadsHoldsObject(*out) {
+		reloadsKeep(uint64(instance), reloadsPropertyName(property), *out)
+	}
+	return *out, ok
 }
 
 func (reloadsExtension) InstancePropertyList(instance uintptr) gdunsafe.PropertyList {
@@ -779,11 +797,16 @@ func (reloadsExtension) InstanceFree(instance uintptr) {
 	}
 	// Forget the instance now that the engine has released it.
 	reloadsStateMu.Lock()
-	if info, ok := reloadsInstances[uint64(instance)]; ok && reloadsInstanceOf[info.obj] == uint64(instance) {
+	info, ok := reloadsInstances[uint64(instance)]
+	last := ok && reloadsInstanceOf[info.obj] == uint64(instance)
+	if last {
 		delete(reloadsInstanceOf, info.obj)
 	}
 	delete(reloadsInstances, uint64(instance))
 	reloadsStateMu.Unlock()
+	if last {
+		reloadsForget(info.obj)
+	}
 }
 
 func (reloadsExtension) VirtualCall(instance uintptr, function uintptr, args gdunsafe.PointerTo[gdunsafe.Pointer], result gdunsafe.MutablePointer) {

@@ -1276,6 +1276,22 @@ func (instance *instanceImplementation) ready() {
 	if !ok {
 		return
 	}
+	instance.bindChildren(val, parent)
+	if !instance.isEditor {
+		val, ok := instance.Interface()
+		if !ok {
+			return
+		}
+		switch ready := val.(type) {
+		case interface{ Ready() }:
+			ready.Ready()
+		}
+	}
+}
+
+// bindChildren gives the fields of a node that are nodes the child that each
+// is for, which is made if there is none.
+func (instance *instanceImplementation) bindChildren(val gdclass.Pointer, parent Node.Instance) {
 	var rvalue = reflect.ValueOf(val).Elem()
 	var front = true
 	for field := range flatFieldsOf(rvalue.Type()) {
@@ -1301,16 +1317,6 @@ func (instance *instanceImplementation) ready() {
 			}
 		}
 		instance.assertChild(pointer, field, parent, parent, internal)
-	}
-	if !instance.isEditor {
-		val, ok := instance.Interface()
-		if !ok {
-			return
-		}
-		switch ready := val.(type) {
-		case interface{ Ready() }:
-			ready.Ready()
-		}
 	}
 }
 

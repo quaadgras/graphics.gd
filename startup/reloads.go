@@ -93,7 +93,7 @@ var reloadsNeedsStart bool
 
 var reloadsRuntime wazero.Runtime
 
-var reloadsAdoptFn api.Function
+var reloadsAdoptFn, reloadsAdoptedFn api.Function
 
 // reloadsCShared is true when the extension was loaded into a godot
 // process (c-shared): the engine drives the main loop and the guest
@@ -746,8 +746,9 @@ func reloadsInstanceLive(id uint64) bool {
 
 // reloadsAdoptInstances hands engine objects that outlived the previous
 // module over to the current one: each surviving instance is re-bound
-// to a fresh Go instance (zero-valued state) of the same class in the
-// new module, so live objects keep dispatching into live code.
+// to a fresh Go instance of the same class in the new module, so live
+// objects keep dispatching into live code, with the properties that the
+// engine had set (see reloads_keep.go).
 func reloadsAdoptInstances() {
 	if reloadsAdoptFn == nil {
 		return
@@ -772,6 +773,7 @@ func reloadsAdoptInstances() {
 		delete(reloadsInstances, p.id)
 	}
 	reloadsStateMu.Unlock()
+	var adopted []uint64
 	for _, p := range stale {
 		reloadsStateMu.Lock()
 		token, ok := reloadsClassToken(p.info.class)
@@ -795,8 +797,22 @@ func reloadsAdoptInstances() {
 			reloadsInstances[newID] = reloadsInstanceInfo{obj: p.info.obj, class: p.info.class, epoch: current}
 			reloadsInstanceOf[p.info.obj] = newID
 			reloadsStateMu.Unlock()
+			adopted = append(adopted, newID)
 		}
 	}
+	// Only now that there is an instance for each: they can be in the
+	// properties of one another, and be the children of one another.
+	if reloadsAdoptedFn != nil {
+		for _, id := range adopted {
+			entry := reloadsGuestEnter()
+			err := reloadsAdoptedFn.CallWithStack(reloadsCtx, []uint64{id})
+			reloadsGuestLeave(entry)
+			if err != nil {
+				fmt.Fprintln(os.Stderr, "graphics.gd: failed to hand over the children of an instance:", err)
+			}
+		}
+	}
+	reloadsRestoreInstances(adopted)
 	if len(stale) > 0 {
 		fmt.Fprintln(os.Stderr, "graphics.gd: handed", len(stale), "instances over to the new build")
 	}
@@ -953,6 +969,7 @@ func reloadsHostReady(_ context.Context, m api.Module, stack []uint64) {
 	}
 	reloadsUnwindDeadGuest()
 	reloadsAdoptFn = m.ExportedFunction("reloads_adopt")
+	reloadsAdoptedFn = m.ExportedFunction("reloads_adopted")
 	if reloadsNeedsStart {
 		reloadsNeedsStart = false
 		// Static startup path: complete engine scene setup now that the
@@ -997,6 +1014,7 @@ func reloadsHostYield(_ context.Context, m api.Module, stack []uint64) {
 	reloadsUnwindDeadGuest()
 	if code := reloadsExitCode.Load(); code != reloadsKeepRunning {
 		if code == reloadsSwap {
+			reloadsKeepInstances()
 			reloadsKeepScripts() // while the module can still be asked.
 		}
 		stack[0] = uint64(code)
@@ -1008,6 +1026,7 @@ func reloadsHostYield(_ context.Context, m api.Module, stack []uint64) {
 		reloadsPark()
 		reloadsUnwindDeadGuest()
 		if reloadsExitCode.Load() == reloadsSwap {
+			reloadsKeepInstances()
 			reloadsKeepScripts()
 		}
 		stack[0] = uint64(reloadsExitCode.Load())

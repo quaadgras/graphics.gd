@@ -43,6 +43,15 @@ func reloads_adopt(class uint64, obj uint64) uint64 {
 	return uint64(gd.ExtensionInstanceAdopt(uintptr(class), gdcast.To[gdunsafe.Object](obj)))
 }
 
+// reloads_adopted follows for each instance that reloads_adopt returned, once
+// it has been called for every object.
+//
+//go:wasmexport reloads_adopted
+func reloads_adopted(instance uint64) {
+	defer threadcheck.LeaveFrame(threadcheck.EnterFrame())
+	gd.ExtensionInstanceAdopted(uintptr(instance))
+}
+
 // reloads_adopt_script attaches the class of a script to an object that has
 // a script instance of the previous module's: the host gives that instance
 // to this module, in place of a new one (see gd_script_instance_new there).

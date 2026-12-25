@@ -7,14 +7,32 @@ import (
 
 	"graphics.gd/internal/gdcast"
 
+	"graphics.gd/classdb/Node"
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/gdclass"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/pointers"
+	"graphics.gd/variant/Object"
 )
 
 func init() {
 	gd.ExtensionInstanceAdopt = adoptForReload
+	gd.ExtensionInstanceAdopted = adoptedForReload
+}
+
+// adoptedForReload is called for each instance that was adopted, once all of
+// them are: a node that is ready has its children in its fields, as it had in
+// the previous module (its Ready is not called again).
+func adoptedForReload(id uintptr) {
+	defer gd.Recover()
+	instance := instanceOf(id)
+	val, ok := instance.Interface()
+	if !ok {
+		return
+	}
+	if node, ok := Object.As[Node.Instance](Object.Instance(gdclass.GetObjectFromInterface(val))); ok && node.IsNodeReady() {
+		instance.bindChildren(val, node)
+	}
 }
 
 // adoptForReload wraps an existing engine object of the given registered
@@ -23,7 +41,8 @@ func init() {
 // graphics.gd/startup with -tags reloads): after a module swap, engine
 // objects created by the previous module are handed off to the new one
 // so they keep dispatching into live Go code. The Go-side state of the
-// adopted instance starts from the class's zero value.
+// adopted instance starts as the class's constructor has it: the host then
+// sets the properties that the engine had set (see startup/reloads_keep.go).
 func adoptForReload(class uintptr, raw gdunsafe.Object) uintptr {
 	impl := classes.Get(class >> 1) // the engine has twice where the class is
 	if impl == nil {
