@@ -2,9 +2,11 @@ package main
 
 import (
 	"archive/zip"
+	"bytes"
 	"io"
 	"os"
 	"path"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -110,4 +112,39 @@ func TestTemplateSelectiveExtract(t *testing.T) {
 
 	t.Logf(".tpz=%d MB; android selection (%d files): %v; version=%q; icudt=%d MB ok",
 		size>>20, len(selected), selected, strings.TrimSpace(string(data)), n>>20)
+}
+
+// A template whose download fails before its end does not have the name of one
+// that is installed.
+func TestTemplateIncomplete(t *testing.T) {
+	var archive bytes.Buffer
+	w := zip.NewWriter(&archive)
+	entry, err := w.CreateHeader(&zip.FileHeader{Name: "templates/linux_release.x86_64", Method: zip.Store})
+	if err != nil {
+		t.Fatal(err)
+	}
+	entry.Write([]byte("an engine"))
+	w.Close()
+	extract := func(data []byte) (string, error) {
+		zr, err := zip.NewReader(bytes.NewReader(data), int64(len(data)))
+		if err != nil {
+			t.Fatal(err)
+		}
+		dest := filepath.Join(t.TempDir(), "linux_release.x86_64")
+		return dest, extractZipEntry(zr.File[0], dest)
+	}
+	dest, err := extract(archive.Bytes())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if data, err := os.ReadFile(dest); err != nil || string(data) != "an engine" {
+		t.Fatalf("extracted %q, %v", data, err)
+	}
+	dest, err = extract(bytes.Replace(archive.Bytes(), []byte("an engine"), []byte("not whole"), 1))
+	if err == nil {
+		t.Fatal("no error for an entry that is not what the archive says")
+	}
+	if left, _ := os.ReadDir(filepath.Dir(dest)); len(left) != 0 {
+		t.Errorf("%s was left behind", left[0].Name())
+	}
 }

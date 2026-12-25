@@ -2,8 +2,10 @@ package main
 
 import (
 	"archive/zip"
+	"errors"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"os"
 	"path"
@@ -76,6 +78,9 @@ func AssertExportTemplates(version string, goos string) error {
 			return missingTemplates(version, location)
 		}
 		if err := extractTemplatesForPlatform(url, location, spec); err != nil {
+			if offline(err) {
+				return templatesUnreachable(version, location, err)
+			}
 			fmt.Printf("gd: per-platform template fetch failed (%v); falling back to full download\n", err)
 			return fullDownloadTemplates(version, url, location)
 		}
@@ -89,6 +94,18 @@ func AssertExportTemplates(version string, goos string) error {
 		return missingTemplates(version, location)
 	}
 	return fullDownloadTemplates(version, url, location)
+}
+
+// offline reports whether err is that the server could not be reached at all.
+func offline(err error) bool {
+	var op *net.OpError
+	return errors.As(err, &op) && op.Op == "dial"
+}
+
+// templatesUnreachable says what to do when there is no connection to download
+// the export templates over.
+func templatesUnreachable(version, location string, err error) error {
+	return fmt.Errorf("gd: cannot download the Godot export templates, which gd build needs once for each platform: %w\nCheck the internet connection and run gd build again, or install those of Godot %s in %s: https://godotengine.org/download", err, version, location)
 }
 
 // missingTemplates reports that the export templates are not installed, without
@@ -159,16 +176,24 @@ func extractZipEntry(f *zip.File, dest string) error {
 		return err
 	}
 	defer rc.Close()
-	out, err := os.OpenFile(dest, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0o755)
+	// it only has its name once it is whole: a download that is stopped half
+	// way (Ctrl+C) would otherwise leave a template that looks installed, and
+	// every export after it would fail, or be of an engine that does not run.
+	part := dest + ".part"
+	out, err := os.OpenFile(part, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0o755)
 	if err != nil {
 		return err
 	}
-	defer out.Close()
 	bar := progressbar.DefaultBytes(int64(f.UncompressedSize64), "gd: "+path.Base(dest))
-	if _, err := io.Copy(io.MultiWriter(out, bar), rc); err != nil {
+	_, err = io.Copy(io.MultiWriter(out, bar), rc)
+	if closed := out.Close(); err == nil {
+		err = closed
+	}
+	if err != nil {
+		os.Remove(part)
 		return err
 	}
-	return nil
+	return os.Rename(part, dest)
 }
 
 // httpReaderAt is an io.ReaderAt backed by HTTP range requests, so archive/zip
@@ -281,7 +306,7 @@ func fullDownloadTemplates(version, url, location string) error {
 		req.Header.Set("User-Agent", "graphics.gd/cmd/gd")
 		resp, err := http.DefaultClient.Do(req)
 		if err != nil {
-			return xray.New(err)
+			return templatesUnreachable(version, location, err)
 		}
 		defer resp.Body.Close()
 		switch resp.StatusCode {
