@@ -1040,6 +1040,11 @@ func reloadsHostYield(_ context.Context, m api.Module, stack []uint64) {
 	stack[0] = reloadsKeepRunning
 }
 
+// reloadsOpensEditor reports whether the engine was asked for its editor.
+func reloadsOpensEditor() bool {
+	return slices.Contains(os.Args, "-e") || slices.Contains(os.Args, "--editor")
+}
+
 // reloadsHostAlone reports whether this host is gd's own (cmd/gdhost), which
 // has nothing of the project in it: it is what an editor has when the project
 // did not compile as it was opened. There are no classes to fall back on, so
@@ -1212,7 +1217,7 @@ func reloadsRun() {
 				// The editor can open without the project's Go classes
 				// (they hot-add once the project compiles), but a game
 				// run cannot: its main loop class comes from the guest.
-				if slices.Contains(os.Args, "-e") || slices.Contains(os.Args, "--editor") {
+				if reloadsOpensEditor() {
 					reloadsNeedsStart = false
 					startup.Start()
 				} else {
@@ -1234,7 +1239,8 @@ func reloadsRun() {
 			}
 			continue
 		}
-		compiled := *reloadsCompiled.Load()
+		build := reloadsCompiled.Load()
+		compiled := *build
 		config := wazero.NewModuleConfig().
 			WithName(fmt.Sprintf("guest-%d", session)).
 			WithStdout(writerFunc(func(p []byte) (int, error) { return os.Stdout.Write(p) })).
@@ -1267,8 +1273,21 @@ func reloadsRun() {
 		// module is closed.
 		entry := reloadsGuestEnter()
 		mod, err := reloadsRuntime.InstantiateModule(reloadsCtx, compiled, config)
-		if err != nil && !reloadsGuestDead.Load() {
-			if exit, ok := err.(*sys.ExitError); !ok || exit.ExitCode() != 0 {
+		dead := reloadsGuestDead.Load()
+		if !dead {
+			exit, exited := err.(*sys.ExitError)
+			failed := err != nil && (!exited || exit.ExitCode() != 0)
+			switch {
+			case reloadsExitCode.Load() == reloadsKeepRunning && (reloadsCShared || reloadsOpensEditor()):
+				// The project's main ended, and the engine goes on without
+				// it: so does the host, for the next build.
+				dead = true
+				if failed {
+					fmt.Fprintf(os.Stderr, "graphics.gd: the project's main failed (%s), see above for why; the next build that compiles is loaded\n", err)
+				} else {
+					fmt.Fprintln(os.Stderr, "graphics.gd: the project's main returned, or called os.Exit, so its classes are gone: end main with startup.Scene(), which returns when the project is closed; the next build that compiles is loaded")
+				}
+			case failed:
 				fmt.Fprintln(os.Stderr, "graphics.gd: wasm guest failed:", err)
 			}
 		}
@@ -1278,13 +1297,13 @@ func reloadsRun() {
 			mod.Close(reloadsCtx)
 		}
 		reloadsGuestLeave(entry)
-		if reloadsGuestDead.Load() {
+		if dead {
 			// The guest exited on its own (see reloadsGuestDied): its
 			// build would only die again, so drop it and run host-driven
 			// until the watcher's next successful build swaps in.
 			reloadsGuestDead.Store(false)
 			reloadsGuestExit.Store(nil)
-			reloadsCompiled.Store(nil)
+			reloadsCompiled.CompareAndSwap(build, nil) // unless there is a newer one.
 			reloadsMarkSessionStale()
 			continue
 		}
