@@ -169,30 +169,53 @@ func (Browser) AssertExportTemplate() error {
 		return xray.New(err)
 	}
 	template_path := filepath.Join(project.GraphicsDirectory, ".godot", "godot.web.template_release.wasm32.zip")
-	stat, statErr := os.Stat(template_path)
-	resp, err := http.Get("https://release.graphics.gd/godot.web.template_release.wasm32.zip")
-	if err != nil && !os.IsNotExist(err) {
-		return xray.New(err)
-	} else {
-		defer resp.Body.Close()
+	return updateDownload("https://release.graphics.gd/godot.web.template_release.wasm32.zip", template_path)
+}
+
+// updateDownload has the file at the path be what is at the URL, unless it is
+// as new. One that is there already is used as it is if there is no reaching
+// the URL: only the first build needs a connection.
+func updateDownload(url, path string) error {
+	stat, statErr := os.Stat(path)
+	failed := func(err error) error {
+		if statErr == nil {
+			fmt.Fprintf(os.Stderr, "gd: using the %s from before, as there is no checking for a newer one: %v\n", filepath.Base(path), err)
+			return nil
+		}
+		return fmt.Errorf("gd: cannot download %s, which is needed for the web: %w\nCheck the internet connection and run gd again, or put what is at %s in %s yourself", filepath.Base(path), err, url, path)
 	}
-	last_modified, err := time.Parse(http.TimeFormat, resp.Header.Get("Last-Modified"))
+	resp, err := http.Get(url)
+	if err != nil {
+		return failed(err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return failed(fmt.Errorf("%v (is your gd command out of date?)", resp.Status))
+	}
+	if statErr == nil {
+		modified, err := time.Parse(http.TimeFormat, resp.Header.Get("Last-Modified"))
+		if err != nil || !modified.After(stat.ModTime()) {
+			return nil
+		}
+	}
+	fmt.Println("gd: downloading latest", url)
+	// beside it first, so that there is never half of one.
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return xray.New(err)
+	}
+	part, err := os.CreateTemp(filepath.Dir(path), filepath.Base(path)+".*.part")
 	if err != nil {
 		return xray.New(err)
 	}
-	if (os.IsNotExist(statErr) || (statErr == nil && last_modified.After(stat.ModTime()))) && resp.Body != nil {
-		fmt.Println("gd: downloading latest https://release.graphics.gd/godot.web.template_release.wasm32.zip")
-		data, err := io.ReadAll(resp.Body)
-		if err != nil {
-			return xray.New(err)
-		}
-		if err := os.WriteFile(template_path, data, 0o644); err != nil {
-			return xray.New(err)
-		}
-	} else if resp.Body == nil || resp.StatusCode != 200 {
-		return fmt.Errorf("gd: failed to download godot.web.template_release.wasm32.zip: %v (is your gd command out of date?)", resp.Status)
+	defer os.Remove(part.Name())
+	_, err = io.Copy(part, resp.Body)
+	if closing := part.Close(); err == nil {
+		err = closing
 	}
-	return nil
+	if err != nil {
+		return failed(err)
+	}
+	return xray.New(os.Rename(part.Name(), path))
 }
 
 // serviceWorker is written beside the game's index.html, for
