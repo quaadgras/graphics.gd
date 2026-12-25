@@ -648,9 +648,14 @@ func reloadsSourceStamp(dir string) uint64 {
 		}
 		if d.IsDir() {
 			name := d.Name()
-			if name == "graphics" || strings.HasPrefix(name, ".") {
+			if path != dir && strings.HasPrefix(name, ".") {
 				return filepath.SkipDir
 			}
+			return nil
+		}
+		// what is generated from the assets changes with them, as they are
+		// saved: it is built with the next change to the code.
+		if strings.HasSuffix(path, ".gen.go") {
 			return nil
 		}
 		if !strings.HasSuffix(path, ".go") && d.Name() != "go.mod" && d.Name() != "go.sum" {
