@@ -13,6 +13,7 @@ func TestModuleName(t *testing.T) {
 		"...":            "game",
 		"con":            "game", // which is not a directory on Windows.
 		"v1.2":           "v1.2",
+		"image":          "image-game", // which is a package of go's.
 	} {
 		if got := moduleName(directory); got != want {
 			t.Errorf("moduleName(%q) = %q, want %q", directory, got, want)

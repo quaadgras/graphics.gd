@@ -324,8 +324,25 @@ func moduleName(directory string) string {
 	if module.CheckImportPath(path) != nil {
 		return "game"
 	}
+	if goDirectories[path] {
+		return path + "-game"
+	}
 	return path
 }
+
+// goDirectories are the names that a module cannot have, as go has packages
+// of its own there: it would not know which of the two is meant.
+var goDirectories = func() map[string]bool {
+	names := make(map[string]bool)
+	for name := range strings.FieldsSeq(`archive arena bufio builtin bytes cmd cmp compress container
+		context crypto database debug embed encoding errors expvar flag fmt go hash html image index
+		internal io iter log maps math mime net os path plugin reflect regexp runtime simd slices sort
+		strconv strings structs sync syscall testdata testing text time unicode unique unsafe uuid
+		vendor weak`) {
+		names[name] = true
+	}
+	return names
+}()
 
 // applyMainDirectory moves the project's name, graphics and releases under
 // the main package that gd build or gd run was given, when it is inside the
