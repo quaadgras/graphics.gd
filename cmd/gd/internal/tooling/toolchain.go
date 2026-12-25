@@ -144,6 +144,28 @@ func (exe toolchain) PathToCommand() string {
 	return exe.Path
 }
 
+// Failed is the error of a go command, or of the engine running the project,
+// that ran and said that it did not succeed (code that does not compile, a
+// test that fails, a program that calls os.Exit): it has said why itself, and
+// it is not gd that failed.
+type Failed struct{ Status *exec.ExitError }
+
+func (err Failed) Error() string { return err.Status.Error() }
+func (err Failed) Unwrap() error { return err.Status }
+
+// failed returns err, of running the tool, as [Failed] if it is that. A tool
+// that crashed (on a signal, or as Windows reports one) is not.
+func (exe toolchain) failed(err error) error {
+	status, ok := err.(*exec.ExitError)
+	if !ok || (exe.Name != "go" && exe.Name != "godot") {
+		return err
+	}
+	if code := status.ExitCode(); code < 1 || code > 255 || code == 128+6 || code == 128+11 {
+		return err
+	}
+	return Failed{status}
+}
+
 func (exe toolchain) Exec(args ...string) error {
 	var converted []string
 	for _, arg := range args {
@@ -180,7 +202,7 @@ func (exe toolchain) Exec(args ...string) error {
 	cmd.Stderr = os.Stderr
 	cmd.Stdout = os.Stdout
 	cmd.Stdin = os.Stdin
-	return cmd.Run()
+	return exe.failed(cmd.Run())
 }
 
 func (exe toolchain) Action(name string, suffix_args []string, args ...string) error {
@@ -213,7 +235,7 @@ func (exe toolchain) Action(name string, suffix_args []string, args ...string) e
 	cmd.Stderr = os.Stderr
 	cmd.Stdout = os.Stdout
 	cmd.Stdin = os.Stdin
-	return cmd.Run()
+	return exe.failed(cmd.Run())
 }
 
 func (exe toolchain) Output(args ...string) (string, error) {

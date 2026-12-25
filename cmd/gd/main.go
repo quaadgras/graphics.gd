@@ -40,6 +40,10 @@ func main() {
 	shim.Run()       // gd doubles as the compilers of the SDKs an engine build expects.
 	runProjectTool() // the version of gd that the project asks for, if this is not it.
 	if err := gd(os.Args[1:]...); err != nil {
+		var failed tooling.Failed
+		if errors.As(err, &failed) {
+			os.Exit(failed.Status.ExitCode())
+		}
 		fmt.Fprintln(os.Stderr, err)
 		fmt.Fprintln(os.Stderr, "\nis this error unexpected? open an issue! https://github.com/quaadgras/graphics.gd/issues/new/choose")
 		os.Exit(1)

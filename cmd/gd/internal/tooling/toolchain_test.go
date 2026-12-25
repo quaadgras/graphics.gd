@@ -4,6 +4,7 @@ import (
 	"archive/tar"
 	"bytes"
 	"compress/gzip"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -134,5 +135,23 @@ func TestVersionAfterWarning(t *testing.T) {
 	}
 	if got := tool.InstalledVersion(); got != "4.8.1" {
 		t.Errorf("installed version is %q, want 4.8.1", got)
+	}
+}
+
+// Code that does not compile is not a failure of gd, which a crash may be.
+func TestFailed(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("the tools here are shell scripts")
+	}
+	for script, want := range map[string]bool{"exit 1": true, "exit 3": true, "kill -SEGV $$": false} {
+		path := filepath.Join(t.TempDir(), "go")
+		if err := os.WriteFile(path, []byte("#!/bin/sh\n"+script+"\n"), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		err := toolchain{Name: "go", Path: path}.Exec("build")
+		var failed Failed
+		if err == nil || errors.As(err, &failed) != want {
+			t.Errorf("%q: %#v, want Failed: %v", script, err, want)
+		}
 	}
 }

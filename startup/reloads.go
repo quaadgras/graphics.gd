@@ -34,6 +34,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"runtime/debug"
 	"slices"
 	"strings"
 	"sync"
@@ -914,6 +915,7 @@ func reloadsForwardCallbacks() {
 		if reloadsCShared && reloadsParked.Load() && reloadsWakeWanted() {
 			resume_main()
 		}
+		reloadsReportBuild() // of a build in the background, as the source changed.
 		if gd.Linked && EngineClass.IsEditorHint() && reloadsRunsNativelyNow() {
 			reloadsRunLater()
 		}
@@ -1038,6 +1040,16 @@ func reloadsHostYield(_ context.Context, m api.Module, stack []uint64) {
 	stack[0] = reloadsKeepRunning
 }
 
+// reloadsHostAlone reports whether this host is gd's own (cmd/gdhost), which
+// has nothing of the project in it: it is what an editor has when the project
+// did not compile as it was opened. There are no classes to fall back on, so
+// a guest that does not build is waited for: the watcher builds it again once
+// the source is fixed.
+func reloadsHostAlone() bool {
+	info, ok := debug.ReadBuildInfo()
+	return ok && info.Path == "graphics.gd/cmd/gdhost"
+}
+
 // reloadsPrepareRuntime brings up the wasm runtime and builds the first
 // guest, leaving reloadsRuntime closed and nil if anything fails. It
 // touches nothing engine-side, so a failure can still be recovered from
@@ -1066,7 +1078,10 @@ func reloadsPrepareRuntime() error {
 			return fmt.Errorf("failed to instantiate reloads control: %w", err)
 		}
 		fmt.Fprintln(os.Stderr, "graphics.gd: building wasm guest...")
-		return reloadsBuildGuest()
+		if err := reloadsBuildGuest(); err != nil && !reloadsHostAlone() {
+			return err
+		}
+		return nil // with no guest yet, if there is only one to wait for.
 	}
 	if err := prepare(); err != nil {
 		reloadsRuntime.Close(reloadsCtx)
