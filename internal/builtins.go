@@ -26,8 +26,17 @@ func callBuiltinMethod[T any](self unsafe.Pointer, method gdunsafe.DynamicMethod
 		ring.Main.Flush()
 	}
 	var result T
-	gdcast.To[gdunsafe.DynamicMethod](method).CallShaped(self, gdunsafe.Shape(shape), args, unsafe.Pointer(&result))
-	return result
+	switch any(result).(type) {
+	case bool, int64:
+		// a question about the value itself, or a method with no result.
+		if args == nil {
+			gdcast.To[gdunsafe.DynamicMethod](method).CallShaped(self, gdunsafe.Shape(shape), args, unsafe.Pointer(&result))
+			return result
+		}
+	}
+	made := onHeap[T]() // it can count or let go of references first, to Go's objects too.
+	gdcast.To[gdunsafe.DynamicMethod](method).CallShaped(self, gdunsafe.Shape(shape), args, unsafe.Pointer(made))
+	return *made
 }
 
 // builtin methods that are strictly required for graphics.gd to function.

@@ -829,12 +829,41 @@ func (s *String) AppendRune(r rune) { s.raw = gd_string_append_rune(s.raw, r) }
 // It is for the calls in which the engine is done with the pointer before
 // it returns, and runs no Go code that could move the stack meanwhile:
 // making a variant from a value or a value from a variant, the nil variant,
-// freeing a value, and constructing one.
+// freeing a value, and constructing one. Those of them that do run Go code
+// have what the engine writes to on the heap (see [onHeap]).
 //
 //go:nosplit
 func noescape(p unsafe.Pointer) unsafe.Pointer {
 	x := uintptr(p)
 	return unsafe.Pointer(x ^ 0)
+}
+
+// onHeap returns a copy of value that the goroutine's stack does not have,
+// for the engine to write to after it has run Go code, which can move the
+// stack: it counts a reference to an object, or lets go of one, by calling
+// the program if the object is one of the program's classes.
+func onHeap[T any](value T) *T {
+	p := new(T)
+	*p = value
+	if neverSet {
+		heaped = unsafe.Pointer(p)
+	}
+	return p
+}
+
+var (
+	neverSet bool
+	heaped   unsafe.Pointer
+)
+
+// holdsObjects reports whether values of the type can hold the last reference
+// to an object, or take one to it as they are made.
+func holdsObjects(vtype variant.Type) bool {
+	switch vtype {
+	case variant.TypeArray, variant.TypeDictionary, variant.TypeCallable:
+		return true
+	}
+	return false
 }
 
 // Freeable is the types whose values hold something of the engine's, which
@@ -850,6 +879,11 @@ type Freeable interface {
 
 // Free releases a value of type T that the caller owns.
 func Free[T Freeable](value T) {
+	if holdsObjects(variantTypeOf[T]()) {
+		// the engine clears it once what it held is freed.
+		gd_builtin_free(uint32(variantTypeOf[T]()), unsafe.Pointer(onHeap(value)))
+		return
+	}
 	gd_builtin_free(uint32(variantTypeOf[T]()), noescape(unsafe.Pointer(&value)))
 }
 
@@ -868,6 +902,12 @@ func Nil() (v Variant) {
 // NewVariant returns a variant holding value, with its own reference to
 // it: the caller still owns value.
 func NewVariant[T Any](value T) (v Variant) {
+	if variantTypeOf[T]() == variant.TypeObject {
+		// the reference is counted before the variant is written.
+		made := onHeap(v)
+		gd_variant_from(uint32(variantTypeOf[T]()), noescape(unsafe.Pointer(&value)), made)
+		return *made
+	}
 	gd_variant_from(uint32(variantTypeOf[T]()), noescape(unsafe.Pointer(&value)), (*Variant)(noescape(unsafe.Pointer(&v))))
 	return v
 }
@@ -1202,6 +1242,11 @@ func ConstructorFor[T Any](n int) Constructor[T] {
 
 // CallShaped constructs a T from the arguments at args, packed as shape says.
 func (fn Constructor[T]) CallShaped(shape Shape, args unsafe.Pointer) (result T) {
+	if holdsObjects(variantTypeOf[T]()) {
+		made := onHeap(result)
+		gd_builtin_construct(fn.raw, shape, noescape(args), unsafe.Pointer(made))
+		return *made
+	}
 	gd_builtin_construct(fn.raw, shape, noescape(args), noescape(unsafe.Pointer(&result)))
 	return result
 }
@@ -1220,7 +1265,8 @@ func BuiltinMethodFor[T Any](name StringName, hash int64) BuiltinMethod[T] {
 
 // CallShaped calls the method on self, which it may modify in place, with the
 // arguments at args packed as shape says (whose first argument is self's
-// own shape). The result is written to result.
+// own shape). The result is written to result, which is to be on the heap for
+// a method that can run Go code.
 func (fn BuiltinMethod[T]) CallShaped(self *T, shape Shape, args, result unsafe.Pointer) {
 	gd_builtin_call(fn.raw, unsafe.Pointer(self), shape, args, result)
 }
@@ -2034,7 +2080,8 @@ func (t Type) DynamicConstructor(n int) DynamicConstructor {
 }
 
 // CallShaped constructs a value where result points from the arguments at args,
-// packed as shape says.
+// packed as shape says. An array, a dictionary or a callable is to be
+// constructed on the heap, as Go code can run before it is written.
 func (fn DynamicConstructor) CallShaped(shape Shape, args, result unsafe.Pointer) {
 	gd_builtin_construct(fn.raw, shape, noescape(args), noescape(result))
 }
@@ -2053,7 +2100,8 @@ func (t Type) MethodByName(name StringName, hash int64) DynamicMethod {
 
 // CallShaped calls the method on the value at self, which it may modify in
 // place, with the arguments at args packed as shape says (whose first
-// argument is self's own shape). The result is written to result.
+// argument is self's own shape). The result is written to result, which is to
+// be on the heap for a method that can run Go code.
 func (fn DynamicMethod) CallShaped(self unsafe.Pointer, shape Shape, args, result unsafe.Pointer) {
 	gd_builtin_call(fn.raw, self, shape, args, result)
 }

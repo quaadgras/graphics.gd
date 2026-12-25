@@ -14,9 +14,30 @@ import (
 // makeValue constructs a T with a builtin constructor from the arguments at
 // ptr, packed as shape (which includes the result) says.
 func makeValue[T any](constructor gdunsafe.DynamicConstructor, shape gdunsafe.Shape, ptr unsafe.Pointer) (value T) {
+	switch any(value).(type) {
+	case gdunsafe.Array, gdunsafe.Dictionary, gdunsafe.Callable:
+		made := onHeap[T]()
+		constructor.CallShaped(shape, ptr, unsafe.Pointer(made))
+		return *made
+	}
 	constructor.CallShaped(shape, ptr, unsafe.Pointer(&value))
 	return value
 }
+
+// onHeap returns a zero T that the goroutine's stack does not have, for what
+// the engine writes to after it has run Go code, which can move the stack.
+func onHeap[T any]() *T {
+	p := new(T)
+	if neverSet {
+		heaped = unsafe.Pointer(p)
+	}
+	return p
+}
+
+var (
+	neverSet bool
+	heaped   unsafe.Pointer
+)
 
 // free releases value. On a goroutine of the program's own (typically a
 // garbage-collector cleanup), it is released behind the calls that are
