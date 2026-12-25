@@ -96,8 +96,8 @@ func SetOverlay(name string, replace map[string]string) {
 	if os.MkdirAll(filepath.Dir(path), 0o755) != nil || os.WriteFile(path, blob, 0o644) != nil {
 		return
 	}
-	// GOFLAGS is split on spaces, and is not for a flag it has already.
-	if flags := os.Getenv("GOFLAGS"); !strings.ContainsAny(path, " \t") && !strings.Contains(flags, "-overlay") {
-		os.Setenv("GOFLAGS", strings.TrimSpace(flags+" -overlay="+path))
+	// GOFLAGS is not for a flag it has already.
+	if !strings.Contains(os.Getenv("GOFLAGS"), "-overlay") {
+		AddGoFlag("-overlay=" + path)
 	}
 }

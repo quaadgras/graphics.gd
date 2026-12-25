@@ -113,7 +113,7 @@ func (android Android) build(testing, bake bool, args ...string) error {
 		// (outline atomics, which zig cannot be told not to use), are then
 		// left for the device's libraries to provide, which they do not,
 		// and the device refuses to load the library.
-		cc := zig + " cc -target " + target + " -nostdlib -rtlib=compiler-rt -isystem " + sdk.Include + " -isystem " + sdk.IncludeArch + " -L" + sdk.Lib
+		cc := tooling.Words(zig, "cc", "-target", target, "-nostdlib", "-rtlib=compiler-rt", "-isystem", sdk.Include, "-isystem", sdk.IncludeArch, "-L"+sdk.Lib)
 		if err := os.Setenv("CC", cc); err != nil {
 			return xray.New(err)
 		}
@@ -123,7 +123,7 @@ func (android Android) build(testing, bake bool, args ...string) error {
 		// against the platform's libc: so this has no -nostdlib, and finds
 		// libc by ZIG_LIBC, at the API level of the bundled stubs. It is set
 		// for this build alone, as it is no libc for what zig builds next.
-		cxx := zig + " c++ -target " + target + "." + androidAPI + " -rtlib=compiler-rt -L" + sdk.Lib
+		cxx := tooling.Words(zig, "c++", "-target", target+"."+androidAPI, "-rtlib=compiler-rt", "-L"+sdk.Lib)
 		if err := os.Setenv("CXX", cxx); err != nil {
 			return xray.New(err)
 		}

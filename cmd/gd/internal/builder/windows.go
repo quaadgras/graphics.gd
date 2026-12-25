@@ -132,24 +132,24 @@ func windowsCompilers(GOARCH string) error {
 	}
 	switch GOARCH {
 	case "amd64":
-		if err := os.Setenv("CC", zig+" cc -target x86_64-windows-gnu"); err != nil {
+		if err := os.Setenv("CC", tooling.Words(zig, "cc", "-target", "x86_64-windows-gnu")); err != nil {
 			return xray.New(err)
 		}
-		if err := os.Setenv("CXX", zig+" c++ -target x86_64-windows-gnu"); err != nil { // a package's C++ too
+		if err := os.Setenv("CXX", tooling.Words(zig, "c++", "-target", "x86_64-windows-gnu")); err != nil { // a package's C++ too
 			return xray.New(err)
 		}
 	case "arm64":
-		if err := os.Setenv("CC", zig+" cc -target aarch64-windows-gnu"); err != nil {
+		if err := os.Setenv("CC", tooling.Words(zig, "cc", "-target", "aarch64-windows-gnu")); err != nil {
 			return xray.New(err)
 		}
-		if err := os.Setenv("CXX", zig+" c++ -target aarch64-windows-gnu"); err != nil { // a package's C++ too
+		if err := os.Setenv("CXX", tooling.Words(zig, "c++", "-target", "aarch64-windows-gnu")); err != nil { // a package's C++ too
 			return xray.New(err)
 		}
 	case "386":
-		if err := os.Setenv("CC", zig+" cc -target x86-windows-gnu"); err != nil {
+		if err := os.Setenv("CC", tooling.Words(zig, "cc", "-target", "x86-windows-gnu")); err != nil {
 			return xray.New(err)
 		}
-		if err := os.Setenv("CXX", zig+" c++ -target x86-windows-gnu"); err != nil { // a package's C++ too
+		if err := os.Setenv("CXX", tooling.Words(zig, "c++", "-target", "x86-windows-gnu")); err != nil { // a package's C++ too
 			return xray.New(err)
 		}
 	default:

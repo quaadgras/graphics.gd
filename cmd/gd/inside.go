@@ -2,7 +2,6 @@ package main
 
 import (
 	"os"
-	"os/exec"
 	"path/filepath"
 	"runtime"
 	"strings"
@@ -58,22 +57,8 @@ func insideEditor(dir string, play bool) error {
 	}
 	// The extension is linked by a C compiler: the system's when it has one,
 	// and otherwise zig, which gd installs for itself.
-	if os.Getenv("CC") == "" {
-		_, missing := exec.LookPath("cc")
-		switch {
-		case runtime.GOOS == "darwin":
-			os.Setenv("CC", "clang")
-		case runtime.GOOS == "windows" || missing != nil:
-			zig, err := tooling.Zig.Lookup()
-			if err != nil {
-				return xray.New(err)
-			}
-			cc := zig + " cc"
-			if runtime.GOOS == "linux" {
-				cc += map[string]string{"amd64": " -target x86_64-linux-gnu", "arm64": " -target aarch64-linux-gnu"}[runtime.GOARCH]
-			}
-			os.Setenv("CC", cc)
-		}
+	if err := tooling.SetupCompiler(); err != nil {
+		return xray.New(err)
 	}
 	// Some builders make the directory of the project's releases, which
 	// is not left behind in a project that had none (it is empty).

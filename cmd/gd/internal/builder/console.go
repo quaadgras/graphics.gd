@@ -44,9 +44,9 @@ func consoleProgram(GOOS, GOARCH, dir string, args []string) (object, host, modu
 	os.Setenv("GOOS", "godot")
 	os.Setenv("GOARCH", GOARCH)
 	os.Setenv("CGO_ENABLED", "0")
-	os.Setenv("GOFLAGS", strings.Join(slices.DeleteFunc(strings.Fields(os.Getenv("GOFLAGS")), func(flag string) bool {
+	os.Setenv("GOFLAGS", tooling.Words(slices.DeleteFunc(tooling.SplitWords(os.Getenv("GOFLAGS")), func(flag string) bool {
 		return strings.HasPrefix(flag, "-toolexec=")
-	}), " "))
+	})...))
 	args, tags := userTags(mergeTags("godot", ""), args)
 	args = slices.DeleteFunc(args, func(arg string) bool { return strings.HasPrefix(arg, "-ldflags") })
 	if !slices.ContainsFunc(args, func(arg string) bool { return strings.HasPrefix(arg, "-gcflags=all=") }) {

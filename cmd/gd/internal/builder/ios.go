@@ -129,7 +129,7 @@ func (IOS) Build(args ...string) error {
 		// runs xcodebuild (application/export_project_only=true), so nothing
 		// else execs it. cgo splits this string itself, so the inline form
 		// works on every host, Windows included, like every other builder.
-		if err := os.Setenv("CC", zig+" cc -target aarch64-ios -F "+DARWIN_SDK+"/Frameworks -L"+DARWIN_SDK+"/lib -I"+DARWIN_SDK+"/include -I"+ZIG_INCLUDES+" -Wno-nullability-completeness"); err != nil {
+		if err := os.Setenv("CC", tooling.Words(zig, "cc", "-target", "aarch64-ios", "-F", DARWIN_SDK+"/Frameworks", "-L"+DARWIN_SDK+"/lib", "-I"+DARWIN_SDK+"/include", "-I"+ZIG_INCLUDES, "-Wno-nullability-completeness")); err != nil {
 			return xray.New(err)
 		}
 		if err := os.Setenv("GOARCH", "arm64"); err != nil {

@@ -77,7 +77,7 @@ func (custom engine) hostBuild(GOOS, GOARCH, commit string) (engine, string, boo
 			compilers = append(compilers, name+"="+value)
 		}
 	}
-	if cc := strings.Fields(os.Getenv("CC")); GOOS == "windows" && len(cc) > 0 {
+	if cc := tooling.SplitWords(os.Getenv("CC")); GOOS == "windows" && len(cc) > 0 {
 		// the engine's build prefers Microsoft's compiler to any other.
 		name := strings.TrimSuffix(strings.ToLower(filepath.Base(cc[0])), ".exe")
 		if name != "cl" && name != "clang-cl" {

@@ -112,9 +112,9 @@ func (godot Godot) Build(args ...string) error {
 	os.Setenv("GOOS", "godot")
 	os.Setenv("CGO_ENABLED", "0")
 	// (The compiler that gd builds for other targets is of the stock Go.)
-	os.Setenv("GOFLAGS", strings.Join(slices.DeleteFunc(strings.Fields(os.Getenv("GOFLAGS")), func(flag string) bool {
+	os.Setenv("GOFLAGS", tooling.Words(slices.DeleteFunc(tooling.SplitWords(os.Getenv("GOFLAGS")), func(flag string) bool {
 		return strings.HasPrefix(flag, "-toolexec=")
-	}), " "))
+	})...))
 	args, tags := userTags(mergeTags("godot", ""), args)
 	// a c-archive's flags, which an object has no use for.
 	args = slices.DeleteFunc(args, func(arg string) bool { return strings.HasPrefix(arg, "-ldflags") })
@@ -289,9 +289,9 @@ func (godot Godot) translate(args ...string) error {
 	os.Setenv("GOARCH", "thasm")
 	os.Setenv("GOARM64", "v8.1") // atomics are instructions, not calls.
 	os.Setenv("CGO_ENABLED", "0")
-	os.Setenv("GOFLAGS", strings.Join(slices.DeleteFunc(strings.Fields(os.Getenv("GOFLAGS")), func(flag string) bool {
+	os.Setenv("GOFLAGS", tooling.Words(slices.DeleteFunc(tooling.SplitWords(os.Getenv("GOFLAGS")), func(flag string) bool {
 		return strings.HasPrefix(flag, "-toolexec=")
-	}), " "))
+	})...))
 	args, tags := userTags(mergeTags("godot", ""), args)
 	args = slices.DeleteFunc(args, func(arg string) bool { return strings.HasPrefix(arg, "-ldflags") })
 	if !slices.ContainsFunc(args, func(arg string) bool { return strings.HasPrefix(arg, "-gcflags=all=") }) {

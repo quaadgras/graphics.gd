@@ -51,7 +51,7 @@ func (MacOS) Build(args ...string) error {
 		if err != nil {
 			return xray.New(err)
 		}
-		if err := os.Setenv("CC", zig+" cc -target aarch64-macos -F "+DARWIN_SDK+"/Frameworks -L"+DARWIN_SDK+"/lib -I"+DARWIN_SDK+"/include"); err != nil {
+		if err := os.Setenv("CC", tooling.Words(zig, "cc", "-target", "aarch64-macos", "-F", DARWIN_SDK+"/Frameworks", "-L"+DARWIN_SDK+"/lib", "-I"+DARWIN_SDK+"/include")); err != nil {
 			return xray.New(err)
 		}
 	}
@@ -70,7 +70,7 @@ func (MacOS) Build(args ...string) error {
 		if err != nil {
 			return xray.New(err)
 		}
-		if err := os.Setenv("CC", zig+" cc -target x86_64-macos -F "+DARWIN_SDK+"/Frameworks -L"+DARWIN_SDK+"/lib -I"+DARWIN_SDK+"/include"); err != nil {
+		if err := os.Setenv("CC", tooling.Words(zig, "cc", "-target", "x86_64-macos", "-F", DARWIN_SDK+"/Frameworks", "-L"+DARWIN_SDK+"/lib", "-I"+DARWIN_SDK+"/include")); err != nil {
 			return xray.New(err)
 		}
 	}

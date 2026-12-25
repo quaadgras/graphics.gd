@@ -113,12 +113,8 @@ func EnableDedup() {
 		fmt.Fprintf(os.Stderr, "gd: compiling with the stock Go compiler: %v\n", err)
 		return
 	}
-	if strings.ContainsAny(toolexec, " \t") {
-		// GOFLAGS is split on spaces.
-		fmt.Fprintf(os.Stderr, "gd: compiling with the stock Go compiler: its path has a space in it: %v\n", toolexec)
-		return
-	}
-	os.Setenv("GOFLAGS", strings.TrimSpace(os.Getenv("GOFLAGS")+" -toolexec="+toolexec))
+	// (go splits the value of the flag into words too.)
+	tooling.AddGoFlag("-toolexec=" + tooling.Words(toolexec))
 }
 
 // dedupToolexec returns the path of the -toolexec wrapper for the deduplicating

@@ -120,22 +120,22 @@ func (musl Musl) Build(args ...string) (err error) {
 	switch GOARCH {
 	case "amd64":
 		target = "x86_64-linux-musl"
-		if err := os.Setenv("CC", zig+" cc -target x86_64-linux-musl -static"); err != nil {
+		if err := os.Setenv("CC", tooling.Words(zig, "cc", "-target", "x86_64-linux-musl", "-static")); err != nil {
 			return xray.New(err)
 		}
 		// and CXX, for a package's C++ (cgo compiles it with CXX, which is
 		// otherwise the host's, whose libstdc++ the musl link does not have).
-		if err := os.Setenv("CXX", zig+" c++ -target x86_64-linux-musl -static"); err != nil {
+		if err := os.Setenv("CXX", tooling.Words(zig, "c++", "-target", "x86_64-linux-musl", "-static")); err != nil {
 			return xray.New(err)
 		}
 	case "arm64":
 		target = "aarch64-linux-musl"
-		if err := os.Setenv("CC", zig+" cc -target aarch64-linux-musl -static"); err != nil {
+		if err := os.Setenv("CC", tooling.Words(zig, "cc", "-target", "aarch64-linux-musl", "-static")); err != nil {
 			return xray.New(err)
 		}
 		// and CXX, for a package's C++ (cgo compiles it with CXX, which is
 		// otherwise the host's, whose libstdc++ the musl link does not have).
-		if err := os.Setenv("CXX", zig+" c++ -target aarch64-linux-musl -static"); err != nil {
+		if err := os.Setenv("CXX", tooling.Words(zig, "c++", "-target", "aarch64-linux-musl", "-static")); err != nil {
 			return xray.New(err)
 		}
 	default:
@@ -427,12 +427,12 @@ func (musl Musl) Test(args ...string) error {
 	switch GOARCH {
 	case "amd64":
 		target = "x86_64-linux-musl"
-		if err := os.Setenv("CC", zig+" cc -target x86_64-linux-musl"); err != nil {
+		if err := os.Setenv("CC", tooling.Words(zig, "cc", "-target", "x86_64-linux-musl")); err != nil {
 			return xray.New(err)
 		}
 	case "arm64":
 		target = "aarch64-linux-musl"
-		if err := os.Setenv("CC", zig+" cc -target aarch64-linux-musl"); err != nil {
+		if err := os.Setenv("CC", tooling.Words(zig, "cc", "-target", "aarch64-linux-musl")); err != nil {
 			return xray.New(err)
 		}
 	default:

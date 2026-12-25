@@ -453,28 +453,29 @@ func gd(args ...string) error {
 			return xray.New(err)
 		}
 	}
-	if GOOS == "windows" && os.Getenv("CC") == "" {
+	if zig, _ := exec.LookPath("zig"); zig != "" && os.Getenv("CC") == "" && GOOS != "windows" {
+		// On darwin and android the native clang is the working
+		// compiler: zig can't find bionic's libc on-device (Termux)
+		// and fails with LibCRuntimeNotFound.
+		cc := "zig cc"
+		if runtime.GOOS == "darwin" || runtime.GOOS == "android" {
+			cc = "clang"
+		}
+		if err := os.Setenv("CC", cc); err != nil {
+			return xray.New(err)
+		}
+	} else if GOOS == runtime.GOOS && GOARCH == runtime.GOARCH && kind == project.Graphics {
+		// (what is built for any other target has compilers of its own.)
+		if err := tooling.SetupCompiler(); err != nil {
+			return xray.New(err)
+		}
+	} else if GOOS == "windows" && os.Getenv("CC") == "" {
 		zig, err := tooling.Zig.Lookup()
 		if err != nil {
 			return xray.New(err)
 		}
-		if err := os.Setenv("CC", zig+" cc"); err != nil {
+		if err := os.Setenv("CC", tooling.Words(zig, "cc")); err != nil {
 			return xray.New(err)
-		}
-	} else {
-		if zig, _ := exec.LookPath("zig"); zig != "" && os.Getenv("CC") == "" {
-			// On darwin and android the native clang is the working
-			// compiler: zig can't find bionic's libc on-device (Termux)
-			// and fails with LibCRuntimeNotFound.
-			if runtime.GOOS == "darwin" || runtime.GOOS == "android" {
-				if err := os.Setenv("CC", "clang"); err != nil {
-					return xray.New(err)
-				}
-			} else {
-				if err := os.Setenv("CC", "zig cc"); err != nil {
-					return xray.New(err)
-				}
-			}
 		}
 	}
 	if len(args) > 0 && (args[0] == "build" || args[0] == "run") {

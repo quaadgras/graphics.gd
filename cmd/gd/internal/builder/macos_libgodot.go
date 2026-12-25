@@ -179,7 +179,7 @@ func (macos MacOS) linkLibgodot(custom engine, slice macosSlice, args []string) 
 	if err != nil {
 		return "", xray.New(err)
 	}
-	if err := os.Setenv("CC", zig+" cc -target "+slice.target+" -F "+filepath.Join(sdk, "System", "Library", "Frameworks")+" -L"+filepath.Join(sdk, "usr", "lib")+" -isystem "+filepath.Join(sdk, "usr", "include")); err != nil {
+	if err := os.Setenv("CC", tooling.Words(zig, "cc", "-target", slice.target, "-F", filepath.Join(sdk, "System", "Library", "Frameworks"), "-L"+filepath.Join(sdk, "usr", "lib"), "-isystem", filepath.Join(sdk, "usr", "include"))); err != nil {
 		return "", xray.New(err)
 	}
 	if err := os.Setenv("GOARCH", slice.GOARCH); err != nil {

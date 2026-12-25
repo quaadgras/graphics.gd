@@ -48,10 +48,10 @@ func (windows Windows) buildMainLibgodot(GOARCH string, args ...string) error {
 	if err != nil {
 		return xray.New(err)
 	}
-	if err := os.Setenv("CC", zig+" cc -target "+target); err != nil {
+	if err := os.Setenv("CC", tooling.Words(zig, "cc", "-target", target)); err != nil {
 		return xray.New(err)
 	}
-	if err := os.Setenv("CXX", zig+" c++ -target "+target); err != nil { // a package's C++ too
+	if err := os.Setenv("CXX", tooling.Words(zig, "c++", "-target", target)); err != nil { // a package's C++ too
 		return xray.New(err)
 	}
 	args, tags := userTags(mergeTags("windows", "archive"), args)

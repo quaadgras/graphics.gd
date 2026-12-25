@@ -31,15 +31,15 @@ func (Linux) Build(args ...string) error {
 		}
 		switch GOARCH {
 		case "amd64":
-			if err := os.Setenv("CC", zig+" cc -target x86_64-linux-gnu"); err != nil {
+			if err := os.Setenv("CC", tooling.Words(zig, "cc", "-target", "x86_64-linux-gnu")); err != nil {
 				return xray.New(err)
 			}
 		case "arm64":
-			if err := os.Setenv("CC", zig+" cc -target aarch64-linux-gnu"); err != nil {
+			if err := os.Setenv("CC", tooling.Words(zig, "cc", "-target", "aarch64-linux-gnu")); err != nil {
 				return xray.New(err)
 			}
 		case "386":
-			if err := os.Setenv("CC", zig+" cc -target x86-linux-gnu"); err != nil {
+			if err := os.Setenv("CC", tooling.Words(zig, "cc", "-target", "x86-linux-gnu")); err != nil {
 				return xray.New(err)
 			}
 			// zig's linker leaves the places where the Go program finds its
