@@ -284,7 +284,10 @@ static const uint8_t gd_shape_aligns[16] = { 1, 1, 2, 4, 8, 4, 4, 8, 4, 8, 4, 4,
 // What a build can add around the callbacks that are made most often. Each
 // is defined before this file is included, or is nothing.
 //
-// GD_AFTER_CALLBACK() runs when a virtual call or a notification returns.
+// GD_AFTER_CALLBACK() runs when a callback returns that can have run code of
+// the program's own, before what called it goes on: a build that holds calls
+// back makes them there, as the caller can look at the objects that they are
+// of, and can free them.
 // GD_SKIP_NOTIFICATION(what) is true for a notification not worth delivering.
 // GD_VIRTUAL_CALL(instance, name, function, args, result) makes a virtual
 // call, in place of gd_stock_instance_virtual_call with the same arguments.
@@ -1195,6 +1198,7 @@ GD_API void gd_ref_set(gd_addr ref, gd_object object) {
 
 static void gd_trampoline_callable_call(void *p_userdata, const GDExtensionConstVariantPtr *p_args, GDExtensionInt p_argument_count, GDExtensionVariantPtr r_return, GDExtensionCallError *r_error) {
     GD_ON(callable_call)((gd_callable_id)p_userdata, p_argument_count, (const gd_variant *const *)p_args, (gd_variant *)r_return, (gd_call_error *)r_error);
+    GD_AFTER_CALLBACK();
 }
 static GDExtensionBool gd_trampoline_callable_is_valid(void *p_userdata) {
     return GD_ON(callable_is_valid)((gd_callable_id)p_userdata);
@@ -1213,6 +1217,7 @@ static GDExtensionBool gd_trampoline_callable_less_than(void *p_a, void *p_b) {
 }
 static void gd_trampoline_callable_to_string(void *p_userdata, GDExtensionBool *r_is_valid, GDExtensionStringPtr r_out) {
     gd_string s = GD_ON(callable_to_string)((gd_callable_id)p_userdata);
+    GD_AFTER_CALLBACK();
     *r_is_valid = s.opaque != 0;
     if (s.opaque) *(gd_string *)r_out = s; // r_out is an empty string: nothing to release
 }
@@ -1411,9 +1416,11 @@ static inline gd_mlist *gd_mlist_of(gd_method_list list) { return (gd_mlist *)li
 
 static void gd_trampoline_instance_dynamic_call(void *p_method_userdata, GDExtensionClassInstancePtr p_instance, const GDExtensionConstVariantPtr *p_args, GDExtensionInt p_argument_count, GDExtensionVariantPtr r_return, GDExtensionCallError *r_error) {
     GD_ON(instance_dynamic_call)((gd_instance_id)p_instance, (gd_function_id)p_method_userdata, p_argument_count, (const gd_variant *const *)p_args, (gd_variant *)r_return, (gd_call_error *)r_error);
+    GD_AFTER_CALLBACK();
 }
 static void gd_trampoline_instance_checked_call(void *p_method_userdata, GDExtensionClassInstancePtr p_instance, const GDExtensionConstTypePtr *p_args, GDExtensionTypePtr r_ret) {
     GD_ON(instance_checked_call)((gd_instance_id)p_instance, (gd_function_id)p_method_userdata, (const void *const *)p_args, r_ret);
+    GD_AFTER_CALLBACK();
 }
 
 GD_API GD_PURE GD_OWNED gd_method_list gd_method_list_new(int64_t capacity) {
@@ -1473,13 +1480,19 @@ GD_API GD_PURE void gd_method_list_free(gd_method_list list) {
 
 static GDExtensionBool gd_trampoline_instance_set(GDExtensionClassInstancePtr p_instance, GDExtensionConstStringNamePtr p_name, GDExtensionConstVariantPtr p_value) {
     const gd_variant *value = (const gd_variant *)p_value;
-    return GD_ON(instance_set)((gd_instance_id)p_instance, *(const gd_string_name *)p_name, GD_PASS_VARIANT(*value));
+    GDExtensionBool ok = GD_ON(instance_set)((gd_instance_id)p_instance, *(const gd_string_name *)p_name, GD_PASS_VARIANT(*value));
+    GD_AFTER_CALLBACK();
+    return ok;
 }
 static GDExtensionBool gd_trampoline_instance_get(GDExtensionClassInstancePtr p_instance, GDExtensionConstStringNamePtr p_name, GDExtensionVariantPtr r_ret) {
-    return GD_ON(instance_get)((gd_instance_id)p_instance, *(const gd_string_name *)p_name, (gd_variant *)r_ret);
+    GDExtensionBool ok = GD_ON(instance_get)((gd_instance_id)p_instance, *(const gd_string_name *)p_name, (gd_variant *)r_ret);
+    GD_AFTER_CALLBACK();
+    return ok;
 }
 static const GDExtensionPropertyInfo *gd_trampoline_instance_property_list(GDExtensionClassInstancePtr p_instance, uint32_t *r_count) {
-    return gd_plist_release(GD_ON(instance_property_list)((gd_instance_id)p_instance), r_count);
+    gd_property_list list = GD_ON(instance_property_list)((gd_instance_id)p_instance);
+    GD_AFTER_CALLBACK();
+    return gd_plist_release(list, r_count);
 }
 static void gd_trampoline_instance_free_property_list(GDExtensionClassInstancePtr p_instance, const GDExtensionPropertyInfo *p_list, uint32_t p_count) {
     (void)p_instance;
@@ -1487,14 +1500,20 @@ static void gd_trampoline_instance_free_property_list(GDExtensionClassInstancePt
     gd_plist_reclaim(p_list);
 }
 static GDExtensionBool gd_trampoline_instance_property_has_default(GDExtensionClassInstancePtr p_instance, GDExtensionConstStringNamePtr p_name) {
-    return GD_ON(instance_property_has_default)((gd_instance_id)p_instance, *(const gd_string_name *)p_name);
+    GDExtensionBool ok = GD_ON(instance_property_has_default)((gd_instance_id)p_instance, *(const gd_string_name *)p_name);
+    GD_AFTER_CALLBACK();
+    return ok;
 }
 static GDExtensionBool gd_trampoline_instance_property_get_default(GDExtensionClassInstancePtr p_instance, GDExtensionConstStringNamePtr p_name, GDExtensionVariantPtr r_ret) {
-    return GD_ON(instance_property_get_default)((gd_instance_id)p_instance, *(const gd_string_name *)p_name, (gd_variant *)r_ret);
+    GDExtensionBool ok = GD_ON(instance_property_get_default)((gd_instance_id)p_instance, *(const gd_string_name *)p_name, (gd_variant *)r_ret);
+    GD_AFTER_CALLBACK();
+    return ok;
 }
 static GDExtensionBool gd_trampoline_instance_property_validation(GDExtensionClassInstancePtr p_instance, GDExtensionPropertyInfo *p_property) {
     gd_plist one;
-    return GD_ON(instance_property_validation)((gd_instance_id)p_instance, gd_plist_wrap(&one, p_property));
+    GDExtensionBool ok = GD_ON(instance_property_validation)((gd_instance_id)p_instance, gd_plist_wrap(&one, p_property));
+    GD_AFTER_CALLBACK();
+    return ok;
 }
 static void gd_trampoline_instance_notification(GDExtensionClassInstancePtr p_instance, int32_t p_what, GDExtensionBool p_reversed) {
     if (GD_SKIP_NOTIFICATION(p_what)) return;
@@ -1503,6 +1522,7 @@ static void gd_trampoline_instance_notification(GDExtensionClassInstancePtr p_in
 }
 static void gd_trampoline_instance_to_string(GDExtensionClassInstancePtr p_instance, GDExtensionBool *r_is_valid, GDExtensionStringPtr r_out) {
     gd_string s = GD_ON(instance_to_string)((gd_instance_id)p_instance);
+    GD_AFTER_CALLBACK();
     *r_is_valid = s.opaque != 0;
     if (s.opaque) *(gd_string *)r_out = s; // r_out is an empty string: nothing to release
 }
@@ -1513,7 +1533,9 @@ static void gd_trampoline_instance_unreference(GDExtensionClassInstancePtr p_ins
     GD_ON(instance_reference)((gd_instance_id)p_instance, false);
 }
 static GDExtensionObjectPtr gd_trampoline_class_create(void *p_class_userdata, GDExtensionBool p_notify_postinitialize) {
-    return (GDExtensionObjectPtr)GD_ON(class_create)((gd_class_id)p_class_userdata, p_notify_postinitialize).opaque;
+    gd_object object = GD_ON(class_create)((gd_class_id)p_class_userdata, p_notify_postinitialize);
+    GD_AFTER_CALLBACK();
+    return (GDExtensionObjectPtr)object.opaque;
 }
 static void gd_trampoline_instance_free(void *p_class_userdata, GDExtensionClassInstancePtr p_instance) {
     (void)p_class_userdata;
@@ -1670,6 +1692,7 @@ static GDExtensionObjectPtr gd_trampoline_script_get_owner(GDExtensionScriptInst
 static void gd_trampoline_script_get_property_state(GDExtensionScriptInstanceDataPtr p_instance, GDExtensionScriptInstancePropertyStateAdd p_add_func, void *p_userdata) {
     gd_script_property_adder add = { (uintptr_t)p_add_func };
     GD_ON(script_get_property_state)((gd_instance_id)p_instance, add, (gd_addr)p_userdata);
+    GD_AFTER_CALLBACK();
 }
 static GDExtensionVariantType gd_trampoline_script_get_property_type(GDExtensionScriptInstanceDataPtr p_instance, GDExtensionConstStringNamePtr p_name, GDExtensionBool *r_is_valid) {
     bool valid = false;
@@ -1679,10 +1702,14 @@ static GDExtensionVariantType gd_trampoline_script_get_property_type(GDExtension
 }
 static GDExtensionBool gd_trampoline_script_set_fallback(GDExtensionScriptInstanceDataPtr p_instance, GDExtensionConstStringNamePtr p_name, GDExtensionConstVariantPtr p_value) {
     const gd_variant *value = (const gd_variant *)p_value;
-    return GD_ON(script_set_fallback)((gd_instance_id)p_instance, *(const gd_string_name *)p_name, GD_PASS_VARIANT(*value));
+    GDExtensionBool ok = GD_ON(script_set_fallback)((gd_instance_id)p_instance, *(const gd_string_name *)p_name, GD_PASS_VARIANT(*value));
+    GD_AFTER_CALLBACK();
+    return ok;
 }
 static GDExtensionBool gd_trampoline_script_get_fallback(GDExtensionScriptInstanceDataPtr p_instance, GDExtensionConstStringNamePtr p_name, GDExtensionVariantPtr r_ret) {
-    return GD_ON(script_get_fallback)((gd_instance_id)p_instance, *(const gd_string_name *)p_name, (gd_variant *)r_ret);
+    GDExtensionBool ok = GD_ON(script_get_fallback)((gd_instance_id)p_instance, *(const gd_string_name *)p_name, (gd_variant *)r_ret);
+    GD_AFTER_CALLBACK();
+    return ok;
 }
 // The engine wants a script's methods described another way than a class's:
 // they are converted, and the list they came from is kept just before them
@@ -1738,6 +1765,7 @@ static GDExtensionInt gd_trampoline_script_method_argument_count(GDExtensionScri
 }
 static void gd_trampoline_script_call(GDExtensionScriptInstanceDataPtr p_self, GDExtensionConstStringNamePtr p_method, const GDExtensionConstVariantPtr *p_args, GDExtensionInt p_argument_count, GDExtensionVariantPtr r_return, GDExtensionCallError *r_error) {
     GD_ON(script_call)((gd_instance_id)p_self, *(const gd_string_name *)p_method, p_argument_count, (const gd_variant *const *)p_args, (gd_variant *)r_return, (gd_call_error *)r_error);
+    GD_AFTER_CALLBACK();
 }
 static void gd_trampoline_script_refcount_incremented(GDExtensionScriptInstanceDataPtr p_instance) {
     GD_ON(script_reference)((gd_instance_id)p_instance, true);
