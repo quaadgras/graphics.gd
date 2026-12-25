@@ -42,6 +42,7 @@ import (
 
 	"github.com/tetratelabs/wazero"
 	"github.com/tetratelabs/wazero/api"
+	"github.com/tetratelabs/wazero/experimental"
 	"github.com/tetratelabs/wazero/imports/wasi_snapshot_preview1"
 	"github.com/tetratelabs/wazero/sys"
 	gdunsafe "graphics.gd"
@@ -226,7 +227,9 @@ func reloadsBuildGuest() (err error) {
 	if err != nil {
 		return err
 	}
-	compiled, err := reloadsRuntime.CompileModule(reloadsCtx, data)
+	// most of the time a reload takes, on one core.
+	workers := min(runtime.GOMAXPROCS(0), 8)
+	compiled, err := reloadsRuntime.CompileModule(experimental.WithCompilationWorkers(reloadsCtx, workers), data)
 	if err != nil {
 		return err
 	}
