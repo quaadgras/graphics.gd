@@ -1,0 +1,12 @@
+; Engine configuration file.
+
+config_version=5
+
+[application]
+config/name="editortest"
+run/main_scene="res://main.tscn"
+run/main_loop_type="GoMainLoop"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/editortest/plugin.cfg")
