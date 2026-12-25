@@ -149,6 +149,17 @@ func UnsafeSetRefCounted(result gdunsafe.Pointer, obj gdunsafe.Object) {
 	gdunsafe.MutablePointer(result).SetRef(obj)
 }
 
+// Reference takes one more reference to a RefCounted object, and reports
+// whether it could: one that is being freed has none to add to.
+func Reference(raw gdunsafe.Object) bool {
+	ref := objectCast(raw, refCountedClassTag)
+	if ref == (gdunsafe.Object{}) || RefCounted(gdreference.RawObject(ref)).GetReferenceCount() == 0 {
+		return false
+	}
+	RefCounted(gdreference.RawObject(ref)).Reference()
+	return true
+}
+
 // Unreference drops one reference to a RefCounted object, which must not be
 // the last.
 func Unreference(raw gdunsafe.Object) {

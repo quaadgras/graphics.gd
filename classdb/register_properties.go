@@ -169,6 +169,7 @@ func (instance *instanceImplementation) Set(name gd.StringName, value gd.Variant
 	})
 	if value.Type() == variant.TypeNil {
 		nilVal := reflect.Zero(field.Type())
+		releaseProperty(field)
 		field.Set(nilVal)
 		if hasOnSetter {
 			onSetter.OnSet(name.String(), nilVal)
@@ -208,15 +209,6 @@ func (instance *instanceImplementation) Set(name gd.StringName, value gd.Variant
 		}
 	}
 	if converted.Kind() == reflect.Array || isExtensionClass {
-		if !field.IsZero() {
-			// we need to unreference any existing pinned resources (pinned here means that the engine `set` them).
-			if ref, ok := field.Interface().(RefCounted.Any); ok {
-				ref := ref.AsRefCounted()[0]
-				if ref.Unreference() {
-					gdreference.GetObject(gdreference.Object(ref)).Free()
-				}
-			}
-		}
 		obj, ok := converted.Interface().(gd.IsClass)
 		if !ok {
 			return false
@@ -227,12 +219,35 @@ func (instance *instanceImplementation) Set(name gd.StringName, value gd.Variant
 				ref.Reference()
 			}
 		}
+		releaseProperty(field) // after, as it can be the same one.
 	}
 	field.Set(converted)
 	if hasOnSetter {
 		onSetter.OnSet(name.String(), value.ConvenientInterface())
 	}
 	return true
+}
+
+// releaseProperty lets go of the resource in a field that is about to be set,
+// if it is one that Set took a reference to. Any other is Go's, which lets go
+// of it when nothing in Go has it any longer: one that Go made, or one of a Go
+// class (see gd.ExtensionInstanceLookup).
+func releaseProperty(field reflect.Value) {
+	if field.IsZero() || field.Kind() != reflect.Array {
+		return
+	}
+	counted, ok := field.Interface().(RefCounted.Any)
+	if !ok {
+		return
+	}
+	ref := counted.AsRefCounted()[0]
+	raw, held := gdreference.AskObject(gdreference.Object(ref))
+	if held != gdreference.TypeBorrow || raw == (gdunsafe.Object{}) {
+		return
+	}
+	if ref.Unreference() {
+		raw.Free()
+	}
 }
 
 func (instance *instanceImplementation) Get(name gd.StringName) (gd.Variant, bool) {

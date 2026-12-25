@@ -70,6 +70,15 @@ func init() {
 		if val == nil {
 			return nil
 		}
+		// What Go is given it can keep (in a field, or a slice), so it holds
+		// a reference to what is counted, which it lets go of once it has
+		// collected the value (see instanceImplementation.root).
+		if val.refCounted && !val.goOwnsRef.Load() && gd.Reference(val.object) {
+			if val.goOwnsRef.Swap(true) {
+				gd.Unreference(val.object) // another goroutine was given it too.
+			}
+			val.root()
+		}
 		ptr, _ := val.Interface()
 		return ptr
 	}

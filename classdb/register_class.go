@@ -37,7 +37,6 @@ import (
 	"graphics.gd/variant/Float"
 	"graphics.gd/variant/Object"
 	"graphics.gd/variant/Path"
-	"graphics.gd/variant/RefCounted"
 	"graphics.gd/variant/Signal"
 	"graphics.gd/variant/String"
 
@@ -1228,21 +1227,7 @@ func (instance *instanceImplementation) Free() {
 		if !field.IsExported() || field.Name == "Extension" || rvalue.FieldByIndex(field.Index).IsZero() {
 			continue
 		}
-		type isNode interface {
-			AsNode() Node.Instance
-		}
-		nodeType := reflect.TypeFor[isNode]()
-		if field.Type.Implements(nodeType) || reflect.PointerTo(field.Type).Implements(nodeType) {
-			continue
-		}
-		// we need to unreference any pinned resources (pinned here means that the engine `set` them).
-		if field.Type.Implements(reflect.TypeFor[RefCounted.Any]()) {
-			ref := rvalue.FieldByIndex(field.Index).Interface().(RefCounted.Any).AsRefCounted()[0]
-			if ref.Unreference() {
-				gdreference.EndObject(gdreference.Object(ref))
-				gdreference.GetObject(gdreference.Object(ref)).Free()
-			}
-		}
+		releaseProperty(rvalue.FieldByIndex(field.Index))
 	}
 	switch onfree := val.(type) {
 	case interface{ OnFree() }:
