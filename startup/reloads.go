@@ -234,6 +234,9 @@ func reloadsBuildGuest() (err error) {
 	if err != nil {
 		return err
 	}
+	if dir := reloadsCacheDir(); dir != "" {
+		reloadsTrimCache(dir, reloadsCacheKeeps)
+	}
 	reloadsCompiled.Store(&compiled)
 	return nil
 }
@@ -1084,9 +1087,9 @@ func reloadsPrepareRuntime() error {
 	// (see gdunsafe's guestImports), and what it calls can make the guest
 	// grow before it is done with them.
 	runtimeConfig := wazero.NewRuntimeConfig().WithMemoryLimitPages(reloadsGuestPages).WithMemoryCapacityFromMax(true)
-	if dir, err := os.UserCacheDir(); err == nil {
+	if dir := reloadsCacheDir(); dir != "" {
 		// Persist compiled wasm across runs so session startup is fast.
-		if cache, err := wazero.NewCompilationCacheWithDir(filepath.Join(dir, "graphics.gd", "reloads")); err == nil {
+		if cache, err := wazero.NewCompilationCacheWithDir(dir); err == nil {
 			runtimeConfig = runtimeConfig.WithCompilationCache(cache)
 		}
 	}
