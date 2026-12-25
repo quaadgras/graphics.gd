@@ -216,7 +216,7 @@ func (self class) SetStreamPeer(peer [1]gdclass.StreamPeer) { //gd:PacketPeerStr
 }
 func (self class) GetStreamPeer() [1]gdclass.StreamPeer { //gd:PacketPeerStream.get_stream_peer
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_stream_peer, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_stream_peer, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.StreamPeer{gdclass.NewStreamPeer(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

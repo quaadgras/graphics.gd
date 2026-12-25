@@ -863,7 +863,7 @@ func (self class) HasSingleton(name String.Name) bool { //gd:Engine.has_singleto
 func (self class) GetSingleton(name String.Name) [1]gdreference.Object { //gd:Engine.get_singleton
 	once.Do(singleton)
 	r_args := struct{ name gdunsafe.StringName }{pointers.Get(gd.InternalStringName(name))}
-	var r_ret = jumponly.Call[gdunsafe.Object](gdreference.GetObject(self.AsObject()[0]), methods.get_singleton, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Object](methods.get_singleton, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeStringName<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(name)
 	var ret = [1]gdreference.Object{gdreference.LetObject(r_ret)}
 	return ret

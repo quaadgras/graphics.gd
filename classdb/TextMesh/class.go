@@ -515,7 +515,7 @@ func (self class) SetFont(font [1]gdclass.Font) { //gd:TextMesh.set_font
 }
 func (self class) GetFont() [1]gdclass.Font { //gd:TextMesh.get_font
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_font, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_font, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Font{gdclass.NewFont(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

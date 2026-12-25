@@ -270,7 +270,7 @@ func (self class) SetPrimaryInterface(index [1]gdclass.TextServer) { //gd:TextSe
 func (self class) GetPrimaryInterface() [1]gdclass.TextServer { //gd:TextServerManager.get_primary_interface
 	once.Do(singleton)
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[gdunsafe.Object](gdreference.GetObject(self.AsObject()[0]), methods.get_primary_interface, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Object](methods.get_primary_interface, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	var ret = [1]gdclass.TextServer{gdclass.NewTextServer(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
 }

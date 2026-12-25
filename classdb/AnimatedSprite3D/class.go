@@ -405,7 +405,7 @@ func (self class) SetSpriteFrames(sprite_frames [1]gdclass.SpriteFrames) { //gd:
 }
 func (self class) GetSpriteFrames() [1]gdclass.SpriteFrames { //gd:AnimatedSprite3D.get_sprite_frames
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_sprite_frames, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_sprite_frames, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.SpriteFrames{gdclass.NewSpriteFrames(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

@@ -459,7 +459,7 @@ func (self class) SetAuthCallback(callback Callable.Function) { //gd:SceneMultip
 }
 func (self class) GetAuthCallback() Callable.Function { //gd:SceneMultiplayer.get_auth_callback
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[gdunsafe.Callable](gd.ObjectChecked(self.AsObject()), methods.get_auth_callback, gdunsafe.Shape(gdunsafe.ShapeCallable), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Callable](methods.get_auth_callback, gdunsafe.Shape(gdunsafe.ShapeCallable), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Callable.Through(gd.WrapCallable(pointers.New[gd.Callable](r_ret)))
 	return ret

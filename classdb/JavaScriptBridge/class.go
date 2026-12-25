@@ -295,7 +295,7 @@ func (self class) Eval(code String.Readable, use_global_execution_context bool) 
 func (self class) GetInterface(intf String.Readable) [1]gdclass.JavaScriptObject { //gd:JavaScriptBridge.get_interface
 	once.Do(singleton)
 	r_args := struct{ intf gdunsafe.String }{pointers.Get(gd.InternalString(intf))}
-	var r_ret = jumponly.Call[gdunsafe.Object](gdreference.GetObject(self.AsObject()[0]), methods.get_interface, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Object](methods.get_interface, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(intf)
 	var ret = [1]gdclass.JavaScriptObject{gdclass.NewJavaScriptObject(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
@@ -303,7 +303,7 @@ func (self class) GetInterface(intf String.Readable) [1]gdclass.JavaScriptObject
 func (self class) CreateCallback(callable Callable.Function) [1]gdclass.JavaScriptObject { //gd:JavaScriptBridge.create_callback
 	once.Do(singleton)
 	r_args := struct{ callable gdunsafe.Callable }{pointers.Get(gd.InternalCallable(callable))}
-	var r_ret = jumponly.Call[gdunsafe.Object](gdreference.GetObject(self.AsObject()[0]), methods.create_callback, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeCallable<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[gdunsafe.Object](methods.create_callback, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeCallable<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(callable)
 	var ret = [1]gdclass.JavaScriptObject{gdclass.NewJavaScriptObject(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
@@ -311,7 +311,7 @@ func (self class) CreateCallback(callable Callable.Function) [1]gdclass.JavaScri
 func (self class) IsJsBuffer(javascript_object [1]gdclass.JavaScriptObject) bool { //gd:JavaScriptBridge.is_js_buffer
 	once.Do(singleton)
 	r_args := struct{ javascript_object gdunsafe.Object }{gdreference.GetObject(gdclass.GetJavaScriptObject(javascript_object[0])[0])}
-	var r_ret = jumponly.Call[bool](gdreference.GetObject(self.AsObject()[0]), methods.is_js_buffer, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShaped[bool](methods.is_js_buffer, gdunsafe.Shape(gdunsafe.ShapeBool|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(javascript_object[0].Anchor())
 	var ret = r_ret
 	return ret
@@ -359,7 +359,7 @@ func (self class) DownloadBuffer(buffer Packed.Bytes, name String.Readable, mime
 		name   gdunsafe.String
 		mime   gdunsafe.String
 	}{pointers.Get(gd.InternalPacked[gd.PackedByteArray, byte](Packed.Array[byte](buffer.Array))), pointers.Get(gd.InternalString(name)), pointers.Get(gd.InternalString(mime))}
-	jumponly.Call[struct{}](gdreference.GetObject(self.AsObject()[0]), methods.download_buffer, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
+	gdreference.GetObject(self.AsObject()[0]).CallShaped[struct{}](methods.download_buffer, gdunsafe.Shape(0|(gdunsafe.ShapePackedArray<<4)|(gdunsafe.ShapeString<<8)|(gdunsafe.ShapeString<<12)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(buffer)
 	runtime.KeepAlive(name)
 	runtime.KeepAlive(mime)

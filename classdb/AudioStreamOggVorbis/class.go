@@ -332,7 +332,7 @@ func (self class) SetPacketSequence(packet_sequence [1]gdclass.OggPacketSequence
 }
 func (self class) GetPacketSequence() [1]gdclass.OggPacketSequence { //gd:AudioStreamOggVorbis.get_packet_sequence
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_packet_sequence, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_packet_sequence, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.OggPacketSequence{gdclass.NewOggPacketSequence(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

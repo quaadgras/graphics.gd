@@ -375,7 +375,7 @@ func (self class) GetAccessorType() GLTFAccessor.GLTFAccessorType { //gd:GLTFObj
 }
 func (self class) GetGltfToGodotExpression() [1]gdclass.Expression { //gd:GLTFObjectModelProperty.get_gltf_to_godot_expression
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_gltf_to_godot_expression, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_gltf_to_godot_expression, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Expression{gdclass.NewExpression(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret
@@ -388,7 +388,7 @@ func (self class) SetGltfToGodotExpression(gltf_to_godot_expr [1]gdclass.Express
 }
 func (self class) GetGodotToGltfExpression() [1]gdclass.Expression { //gd:GLTFObjectModelProperty.get_godot_to_gltf_expression
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_godot_to_gltf_expression, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_godot_to_gltf_expression, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Expression{gdclass.NewExpression(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

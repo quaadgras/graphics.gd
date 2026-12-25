@@ -252,7 +252,7 @@ func (self class) SetAction(action [1]gdclass.OpenXRAction) { //gd:OpenXRIPBindi
 }
 func (self class) GetAction() [1]gdclass.OpenXRAction { //gd:OpenXRIPBinding.get_action
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_action, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_action, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.OpenXRAction{gdclass.NewOpenXRAction(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

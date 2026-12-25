@@ -197,7 +197,7 @@ func (self class) SetCurve(curve [1]gdclass.Curve2D) { //gd:Path2D.set_curve
 }
 func (self class) GetCurve() [1]gdclass.Curve2D { //gd:Path2D.get_curve
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_curve, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_curve, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Curve2D{gdclass.NewCurve2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

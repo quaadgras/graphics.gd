@@ -228,7 +228,7 @@ func (self class) SetShader(shader [1]gdclass.Shader) { //gd:ShaderMaterial.set_
 }
 func (self class) GetShader() [1]gdclass.Shader { //gd:ShaderMaterial.get_shader
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_shader, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_shader, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.Shader{gdclass.NewShader(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

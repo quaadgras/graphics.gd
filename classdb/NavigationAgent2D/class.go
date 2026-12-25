@@ -1224,7 +1224,7 @@ func (self class) DistanceToTarget() float64 { //gd:NavigationAgent2D.distance_t
 }
 func (self class) GetCurrentNavigationResult() [1]gdclass.NavigationPathQueryResult2D { //gd:NavigationAgent2D.get_current_navigation_result
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[gdunsafe.Object](gd.ObjectChecked(self.AsObject()), methods.get_current_navigation_result, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.get_current_navigation_result, gdunsafe.Shape(gdunsafe.ShapeObject), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = [1]gdclass.NavigationPathQueryResult2D{gdclass.NewNavigationPathQueryResult2D(gd.PointerWithOwnershipTransferredToGo(r_ret))}
 	return ret

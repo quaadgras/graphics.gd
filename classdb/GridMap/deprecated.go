@@ -8,7 +8,6 @@ import "runtime"
 import "graphics.gd/internal/gdreference"
 import "unsafe"
 import gdunsafe "graphics.gd"
-import "graphics.gd/internal/jumponly"
 import gd "graphics.gd/internal"
 import "graphics.gd/internal/gdclass"
 import "graphics.gd/classdb/Resource"
@@ -29,7 +28,7 @@ func (self Instance) ResourceChanged(resource Resource.Instance) { //gd:GridMap.
 // [OnResource.Changed]: https://pkg.go.dev/graphics.gd/classdb/GridMap#Instance.OnResource.Changed
 func (self class) ResourceChanged(resource [1]gdclass.Resource) { //gd:GridMap.resource_changed
 	r_args := struct{ resource gdunsafe.Object }{gdreference.GetObject(gdclass.GetResource(resource[0])[0])}
-	jumponly.Call[struct{}](gd.ObjectChecked(self.AsObject()), methods.resource_changed, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
+	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.resource_changed, gdunsafe.Shape(0|(gdunsafe.ShapeObject<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	runtime.KeepAlive(resource[0].Anchor())
 }

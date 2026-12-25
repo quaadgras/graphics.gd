@@ -356,7 +356,7 @@ func (self class) SetSpawnLimit(limit int64) { //gd:MultiplayerSpawner.set_spawn
 }
 func (self class) GetSpawnFunction() Callable.Function { //gd:MultiplayerSpawner.get_spawn_function
 	r_args := struct{}{}
-	var r_ret = jumponly.Call[gdunsafe.Callable](gd.ObjectChecked(self.AsObject()), methods.get_spawn_function, gdunsafe.Shape(gdunsafe.ShapeCallable), unsafe.Pointer(&r_args))
+	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Callable](methods.get_spawn_function, gdunsafe.Shape(gdunsafe.ShapeCallable), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
 	var ret = Callable.Through(gd.WrapCallable(pointers.New[gd.Callable](r_ret)))
 	return ret

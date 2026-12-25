@@ -86,6 +86,31 @@ var allocatingResults = map[string]bool{
 	"gdunsafe.NodePath":   true,
 	"gdunsafe.Dictionary": true,
 	"gdunsafe.Variant":    true,
+	"gdunsafe.Callable":   true,
+}
+
+// passesCounted reports whether the engine counts a reference to something as
+// a method is passed or returns it. For an object of a class of an extension's
+// (or one that Go has associated something with), it calls back into Go to say
+// so, which it can only do from the stack that cgo makes calls on; for anything
+// else, the last reference may be the one that is dropped, and what frees the
+// value then wants more stack than a goroutine has to spare. The analyzer does
+// not see either, as it is not the method's body that does it.
+func passesCounted(classDB map[string]gdjson.Class, method gdjson.Method) bool {
+	counted := func(name string) bool {
+		for ; name != ""; name = classDB[name].Inherits {
+			if name == "RefCounted" {
+				return true
+			}
+		}
+		return false
+	}
+	for _, arg := range method.Arguments {
+		if _, ok := classDB[arg.Type]; counted(arg.Type) || (!ok && arg.Type != "Object" && anchored(classDB, arg.Type)) {
+			return true
+		}
+	}
+	return counted(method.ReturnValue.Type)
 }
 
 type Type int
@@ -433,7 +458,7 @@ func Generate(w io.Writer, classDB map[string]gdjson.Class, pkg string, class gd
 			}
 			made = "r_made"
 		}
-	} else if TrivialMethods != nil && TrivialMethods[class.Name][method.Name] && !allocatingResults[callResult] && !strings.HasPrefix(callResult, "gdunsafe.PackedArray[") {
+	} else if TrivialMethods != nil && TrivialMethods[class.Name][method.Name] && !allocatingResults[callResult] && !strings.HasPrefix(callResult, "gdunsafe.PackedArray[") && !passesCounted(classDB, method) {
 		made = fmt.Sprintf("jumponly.Call[%s](%s, methods.%v, gdunsafe.Shape(%v), unsafe.Pointer(&r_args))", unsafeResult, callSelf, method.Name, shapeOf(class, method))
 	} else {
 		made = callSelf + "." + call("CallShaped")
