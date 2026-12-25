@@ -22,6 +22,8 @@ import (
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/gdcast"
 	"graphics.gd/internal/pointers"
+	"graphics.gd/internal/ring"
+	"graphics.gd/internal/threadcheck"
 )
 
 var reloadsCtx = context.Background()
@@ -603,6 +605,11 @@ func (reloadsExtension) ClassCreate(class uintptr, notify bool) gdunsafe.Object 
 	}
 	stack := []uint64{id, reloadsBool(notify)}
 	reloadsCall(g.on_class_create, stack)
+	// What the guest asked of the object (that it be told that it was made) is
+	// only written down here, and the engine may free it as soon as it has it.
+	if threadcheck.Main() && ring.Main.Pending() {
+		ring.Main.Flush()
+	}
 	if reloadsTrace {
 		fmt.Fprintf(os.Stderr, "graphics.gd: class create id=%x -> obj=%x\n", id, stack[0])
 	}
