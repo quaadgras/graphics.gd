@@ -264,6 +264,10 @@ func gd(args ...string) error {
 		}
 	} else {
 		builder.EnableDedup()
+		// which a new project, that is not a Go module until it is set up,
+		// has yet to have: its first build would be with the stock compiler,
+		// and the next one would compile everything again.
+		project.ModuleCreated = builder.EnableDedup
 	}
 	// Hot reloading is the default development experience: the editor
 	// flow (plain `gd`, no arguments) builds the project with the

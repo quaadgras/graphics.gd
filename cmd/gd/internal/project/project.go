@@ -11,6 +11,10 @@ import (
 	"runtime"
 	"strings"
 	"time"
+	"unicode"
+	"unicode/utf8"
+
+	"golang.org/x/mod/module"
 
 	"graphics.gd/cmd/gd/internal/tooling"
 
@@ -54,6 +58,10 @@ var (
 	ReleasesDirectory string // Releases directory (Directory + "/releases"
 	Version           string // extracted from project.godot config/version
 
+	// ModuleCreated is called once [Setup] has made the project a Go module,
+	// for what can only be set up for one, before anything of it is built.
+	ModuleCreated func()
+
 	IncludesGo bool
 	Shared     bool // the Go module and the Godot project are the one directory.
 
@@ -73,12 +81,37 @@ func sharedLayout(dir string) bool {
 	return err == nil
 }
 
+// AndroidSafePackageName returns the name as a segment of an Android package
+// name: letters, digits and underscores, of which the first is a letter.
 func AndroidSafePackageName(name string) string {
-	return strings.ReplaceAll(name, "-", "_")
+	return safeSegment(name, '-', '_')
 }
 
+// AppleSafePackageName returns the name as a segment of an Apple bundle
+// identifier: letters, digits and hyphens.
 func AppleSafePackageName(name string) string {
-	return strings.ReplaceAll(name, "_", "")
+	return safeSegment(name, '_', 0)
+}
+
+// safeSegment returns name with every character of from replaced with to (or
+// left out, when that is zero), and every other that is neither a letter nor
+// a digit of ASCII, nor its counterpart, left out. A name that then does not
+// begin with a letter has one put before it.
+func safeSegment(name string, from, to rune) string {
+	var safe strings.Builder
+	for _, r := range name {
+		if r == from {
+			r = to
+		}
+		if r == to && to != 0 || r == '-' && from != '-' || r < utf8.RuneSelf && (unicode.IsLetter(r) || unicode.IsDigit(r)) {
+			safe.WriteRune(r)
+		}
+	}
+	segment := safe.String()
+	if first := strings.TrimLeft(segment, "0123456789_-"); first != segment || first == "" {
+		return "game" + segment
+	}
+	return segment
 }
 
 func SetupVersion() {
@@ -132,7 +165,7 @@ func Setup(build_godot func() error) error {
 		if err := os.Chdir(wd); err != nil {
 			return xray.New(err)
 		}
-		if err := tooling.Go.Exec("mod", "init", filepath.Base(wd)); err != nil {
+		if err := tooling.Go.Exec("mod", "init", moduleName(filepath.Base(wd))); err != nil {
 			return xray.New(err)
 		}
 		if err := tooling.Go.Exec("mod", "tidy"); err != nil {
@@ -145,6 +178,9 @@ func Setup(build_godot func() error) error {
 		// requires: that is the gd that builds the project from now on.
 		if err := tooling.Go.Exec("get", "-tool", "graphics.gd/cmd/gd"); err != nil {
 			return xray.New(err)
+		}
+		if ModuleCreated != nil {
+			ModuleCreated()
 		}
 	}
 	IncludesGo = true
@@ -269,6 +305,26 @@ func Setup(build_godot func() error) error {
 		}
 	}
 	return nil
+}
+
+// moduleName returns the module path for a project in a directory of the name,
+// which has what a module path cannot have left out of it: a new project may
+// well be in "My Game (2)" or "Spiel für Zwei".
+func moduleName(directory string) string {
+	var name strings.Builder
+	for _, r := range directory {
+		switch {
+		case r < utf8.RuneSelf && (r == '-' || r == '_' || r == '.' || r == '~' || unicode.IsLetter(r) || unicode.IsDigit(r)):
+			name.WriteRune(r)
+		case r == ' ':
+			name.WriteByte('-')
+		}
+	}
+	path := strings.Trim(name.String(), "-.~")
+	if module.CheckImportPath(path) != nil {
+		return "game"
+	}
+	return path
 }
 
 // applyMainDirectory moves the project's name, graphics and releases under
