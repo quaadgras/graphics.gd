@@ -76,6 +76,44 @@ const (
 
 var reloadsCompiled atomic.Pointer[wazero.CompiledModule]
 
+// reloadsRunning is the build that has a module, which is closed after it: any
+// other is closed as soon as there is a newer one. Each has 100MB of code.
+var (
+	reloadsBuildsMu sync.Mutex
+	reloadsRunning  *wazero.CompiledModule
+)
+
+// reloadsBuilt has the next module made of the build.
+func reloadsBuilt(build *wazero.CompiledModule) {
+	reloadsBuildsMu.Lock()
+	defer reloadsBuildsMu.Unlock()
+	if old := reloadsCompiled.Swap(build); old != nil && old != reloadsRunning {
+		(*old).Close(reloadsCtx)
+	}
+}
+
+// reloadsTakeBuild returns the build to make a module of.
+func reloadsTakeBuild() *wazero.CompiledModule {
+	reloadsBuildsMu.Lock()
+	defer reloadsBuildsMu.Unlock()
+	reloadsRunning = reloadsCompiled.Load()
+	return reloadsRunning
+}
+
+// reloadsLeaveBuild follows the end of the module that the build had. One
+// that is dead is not to have another.
+func reloadsLeaveBuild(build *wazero.CompiledModule, dead bool) {
+	reloadsBuildsMu.Lock()
+	defer reloadsBuildsMu.Unlock()
+	reloadsRunning = nil
+	if dead {
+		reloadsCompiled.CompareAndSwap(build, nil) // unless there is a newer one.
+	}
+	if reloadsCompiled.Load() != build {
+		(*build).Close(reloadsCtx)
+	}
+}
+
 var (
 	// reloadsStateMu guards reloadsClasses and the session bookkeeping
 	// below (reloadsEngineClasses through reloadsListPushes): the guest
@@ -237,7 +275,7 @@ func reloadsBuildGuest() (err error) {
 	if dir := reloadsCacheDir(); dir != "" {
 		reloadsTrimCache(dir, reloadsCacheKeeps)
 	}
-	reloadsCompiled.Store(&compiled)
+	reloadsBuilt(&compiled)
 	return nil
 }
 
@@ -1212,6 +1250,7 @@ func reloadsRun() {
 
 	go reloadsWatch()
 
+	var memory reloadsMemory
 	for session := 0; ; session++ {
 		reloadsExitCode.Store(reloadsKeepRunning)
 		if reloadsCompiled.Load() == nil {
@@ -1261,7 +1300,7 @@ func reloadsRun() {
 			}
 			continue
 		}
-		build := reloadsCompiled.Load()
+		build := reloadsTakeBuild()
 		compiled := *build
 		config := wazero.NewModuleConfig().
 			WithName(fmt.Sprintf("guest-%d", session)).
@@ -1294,7 +1333,7 @@ func reloadsRun() {
 		// entered here (see reloadsGuestState) and only let go once the
 		// module is closed.
 		entry := reloadsGuestEnter()
-		mod, err := reloadsRuntime.InstantiateModule(reloadsCtx, compiled, config)
+		mod, err := reloadsRuntime.InstantiateModule(experimental.WithMemoryAllocator(reloadsCtx, &memory), compiled, config)
 		dead := reloadsGuestDead.Load()
 		if !dead {
 			exit, exited := err.(*sys.ExitError)
@@ -1319,13 +1358,13 @@ func reloadsRun() {
 			mod.Close(reloadsCtx)
 		}
 		reloadsGuestLeave(entry)
+		reloadsLeaveBuild(build, dead)
 		if dead {
 			// The guest exited on its own (see reloadsGuestDied): its
 			// build would only die again, so drop it and run host-driven
 			// until the watcher's next successful build swaps in.
 			reloadsGuestDead.Store(false)
 			reloadsGuestExit.Store(nil)
-			reloadsCompiled.CompareAndSwap(build, nil) // unless there is a newer one.
 			reloadsMarkSessionStale()
 			continue
 		}
