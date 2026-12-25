@@ -1684,6 +1684,8 @@ GD_API void gd_object_dissociate(gd_object object) {
 
 static GDExtensionBool gd_trampoline_script_is_category(GDExtensionScriptInstanceDataPtr p_instance, GDExtensionPropertyInfo *p_class_category) {
     gd_plist one;
+    // for the answer: the engine has nothing in it, not even zeroes.
+    gd_memset(p_class_category, 0, sizeof *p_class_category);
     return GD_ON(script_is_category)((gd_instance_id)p_instance, gd_plist_wrap(&one, p_class_category));
 }
 static GDExtensionObjectPtr gd_trampoline_script_get_owner(GDExtensionScriptInstanceDataPtr p_instance) {
