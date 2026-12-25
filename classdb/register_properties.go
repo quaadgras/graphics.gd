@@ -102,6 +102,15 @@ func propertyOf(class gd.StringName, field reflect.StructField, push_into gdunsa
 		hint |= PropertyHintRange
 		hintString = rangeHint
 	}
+	if multilineHint, ok := field.Tag.Lookup("multiline"); ok {
+		if vtype == variant.TypePackedStringArray {
+			hint = PropertyHintTypeString
+			hintString = fmt.Sprintf("%d/%d:%s", variant.TypeString, PropertyHintMultilineText, multilineHint) // MAKE_RESOURCE_TYPE_HINT
+		} else if vtype == variant.TypeString {
+			hint = PropertyHintMultilineText
+			hintString = multilineHint
+		}
+	}
 	push_into.Push(gdunsafe.Property{
 		Type:       variant.Type(vtype),
 		Name:       pointers.Get(gd.NewStringName(name)),
