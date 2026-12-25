@@ -97,6 +97,30 @@ func (exe toolchain) probe(path string) *exec.Cmd {
 	return cmd
 }
 
+// reported runs [toolchain.probe], and returns the version that the tool
+// at path reports, and whether that is one that gd can use. The version may be
+// on either output, and only the one that has it counts: Godot, for one, first
+// complains on stderr of a library that the machine does not have (fontconfig
+// is missing in most containers, on servers and in WSL), which it can do
+// without. Read together, its version was not the start of what it printed, and
+// gd downloaded the engine again each time it ran.
+func (exe toolchain) reported(path string) (version string, ok bool, err error) {
+	var stdout, stderr bytes.Buffer
+	cmd := exe.probe(path)
+	cmd.Stdout, cmd.Stderr = &stdout, &stderr
+	err = cmd.Run()
+	for _, out := range []*bytes.Buffer{&stdout, &stderr} {
+		version := strings.TrimSpace(out.String())
+		if (exe.Version != "" && version == exe.Version) || (exe.VersionPrefix != "" && strings.HasPrefix(version, exe.VersionPrefix)) {
+			return version, true, err
+		}
+	}
+	if version = strings.TrimSpace(stdout.String()); version == "" {
+		version = strings.TrimSpace(stderr.String())
+	}
+	return version, false, err
+}
+
 // UseCompiler has every go command from here on be compiler.gd's, for a
 // target that only it compiles.
 func UseCompiler() error {
@@ -248,11 +272,11 @@ func (exe *toolchain) InstalledVersion() string {
 	if err != nil {
 		return exe.Version
 	}
-	out, err := exe.probe(path).CombinedOutput()
+	out, _, err := exe.reported(path)
 	if err != nil {
 		return exe.Version
 	}
-	if version := dottedVersionPrefix(string(out)); version != "" {
+	if version := dottedVersionPrefix(out); version != "" {
 		return version
 	}
 	return exe.Version
@@ -341,13 +365,9 @@ func (exe *toolchain) LookupPlatform(GOOS, GOARCH string) (string, error) {
 			exe.Path = install_path
 			return exe.PathToCommand(), nil
 		}
-		version, err := exe.probe(exe_path).CombinedOutput()
-		version = bytes.TrimSpace(version)
-		if err == nil {
-			if (exe.Version != "" && string(version) == exe.Version) || (exe.VersionPrefix != "" && strings.HasPrefix(string(version), exe.VersionPrefix)) {
-				exe.Path = install_path
-				return exe.PathToCommand(), nil
-			}
+		if _, ok, err := exe.reported(exe_path); ok && err == nil {
+			exe.Path = install_path
+			return exe.PathToCommand(), nil
 		}
 	}
 	// some users (ie. NixOS) don't want things to be automatically installed, they
@@ -356,9 +376,7 @@ func (exe *toolchain) LookupPlatform(GOOS, GOARCH string) (string, error) {
 		path, err := exec.LookPath(found)
 		if err == nil && exe.Alias != "" {
 			// the name is another tool's too (go), which this is not.
-			version, _ := exe.probe(path).CombinedOutput()
-			version = bytes.TrimSpace(version)
-			if !(exe.Version != "" && string(version) == exe.Version) && !strings.HasPrefix(string(version), exe.VersionPrefix) {
+			if _, ok, _ := exe.reported(path); !ok {
 				err = exec.ErrNotFound
 			}
 		}
@@ -375,9 +393,7 @@ func (exe *toolchain) LookupPlatform(GOOS, GOARCH string) (string, error) {
 		// if the expected version of the tool is already installed in $PATH, then we can
 		// just use it.
 		if path, err := exec.LookPath(found); err == nil {
-			version, _ := exe.probe(path).CombinedOutput()
-			version = bytes.TrimSpace(version)
-			if (exe.Version != "" && string(version) == exe.Version) || (exe.VersionPrefix != "" && strings.HasPrefix(string(version), exe.VersionPrefix)) || (exe.Version == "" && exe.VersionPrefix == "") {
+			if _, ok, _ := exe.reported(path); ok || (exe.Version == "" && exe.VersionPrefix == "") {
 				exe.Path = path
 				return exe.PathToCommand(), nil
 			}
@@ -478,7 +494,10 @@ func download(name, version, required, hint, url, dest string) error {
 	req.Header.Set("User-Agent", "graphics.gd/cmd/gd")
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
-		return xray.New(err)
+		if stat.Size() == 0 {
+			os.Remove(dest) // nothing of it to resume.
+		}
+		return fmt.Errorf("gd: cannot download %v %v, which is needed for %v: %w\nCheck the internet connection and run gd again, or install it yourself and have it in $PATH: %v", name, version, required, err, hint)
 	}
 	defer resp.Body.Close()
 	switch resp.StatusCode {
@@ -507,7 +526,7 @@ func download(name, version, required, hint, url, dest string) error {
 			fmt.Sprintf("gd: downloading %s v%s", name, version),
 		)
 		if _, err := io.Copy(io.MultiWriter(out, bar), resp.Body); err != nil {
-			return xray.New(err)
+			return fmt.Errorf("gd: the download of %v %v stopped: %w\nRun gd again to continue it from where it got to", name, version, err)
 		}
 	}
 	return nil

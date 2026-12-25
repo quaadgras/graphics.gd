@@ -99,3 +99,40 @@ func TestAlias(t *testing.T) {
 		t.Fatalf("took %s for the aliased tool", path)
 	}
 }
+
+// A tool that has something to say on stderr before its version, as Godot does
+// on a machine without fontconfig, is still the version that it is: it is not
+// downloaded again, and keeps its export templates.
+func TestVersionAfterWarning(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("the tool here is a shell script")
+	}
+	GDPATH := t.TempDir()
+	bin := filepath.Join(GDPATH, "bin")
+	if err := os.MkdirAll(bin, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	script := "#!/bin/sh\necho 'libfontconfig.so.1: cannot open shared object file' >&2\necho 4.8.1.stable.official.6b1d9928d\n"
+	if err := os.WriteFile(filepath.Join(bin, "engine"), []byte(script), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("GDPATH", GDPATH)
+	t.Setenv("GOTOOLCHAIN", "")
+	t.Setenv("GDTOOLCHAIN", "")
+	tool := toolchain{
+		Name:          "engine",
+		Version:       "4.8",
+		VersionFlags:  []string{"--version"},
+		VersionPrefix: "4.8.",
+	}
+	path, err := tool.Lookup()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := filepath.Join(bin, "engine"); path != want {
+		t.Errorf("found %s, want %s", path, want)
+	}
+	if got := tool.InstalledVersion(); got != "4.8.1" {
+		t.Errorf("installed version is %q, want 4.8.1", got)
+	}
+}
