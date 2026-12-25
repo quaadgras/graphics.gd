@@ -44,7 +44,7 @@ type MyJavaScriptBridge struct {
 	console        Object.Instance
 }
 
-func (n MyJavaScriptBridge) Init() {
+func (n *MyJavaScriptBridge) Init() {
 	n.my_js_callback = JavaScriptBridge.CreateCallback(func(args []any) any {
 		fmt.Println(args)
 		return nil

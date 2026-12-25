@@ -38,7 +38,7 @@ type MyDockPlugin struct {
 	dock EditorDock.Instance
 }
 
-func (plugin MyDockPlugin) EnterTree() {
+func (plugin *MyDockPlugin) EnterTree() {
 	plugin.dock = EditorDock.New()
 	plugin.dock.SetTitle("My Dock")
 	plugin.dock.SetDockIcon(Resource.Load[Texture2D.Instance]("./dock_icon.png"))
@@ -48,7 +48,7 @@ func (plugin MyDockPlugin) EnterTree() {
 	plugin.AsEditorPlugin().AddDock(plugin.dock)
 }
 
-func (plugin MyDockPlugin) ExitTree() {
+func (plugin *MyDockPlugin) ExitTree() {
 	plugin.AsEditorPlugin().RemoveDock(plugin.dock)
 	plugin.dock.AsNode().QueueFree()
 	plugin.dock = EditorDock.Nil

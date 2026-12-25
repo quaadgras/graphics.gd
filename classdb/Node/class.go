@@ -666,12 +666,12 @@ Call [UpdateConfigurationWarnings] when the warnings need to be updated for this
 		energy Float.X
 	}
 
-	func (cn ConfigurableNode) SetEnergy(energy Float.X) {
+	func (cn *ConfigurableNode) SetEnergy(energy Float.X) {
 		cn.energy = energy
 		cn.AsNode().UpdateConfigurationWarnings()
 	}
 
-	func (cn ConfigurableNode) GetConfigurationWarnings() []string {
+	func (cn *ConfigurableNode) GetConfigurationWarnings() []string {
 		if cn.energy < 0 {
 			return []string{"Energy must be 0 or greater."}
 		}

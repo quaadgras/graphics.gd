@@ -21,7 +21,7 @@ You can add a dock by using [EditorPlugin.AddDock]. The dock can be customized b
 		dock EditorDock.Instance
 	}
 
-	func (plugin MyDockPlugin) EnterTree() {
+	func (plugin *MyDockPlugin) EnterTree() {
 		plugin.dock = EditorDock.New()
 		plugin.dock.SetTitle("My Dock")
 		plugin.dock.SetDockIcon(Resource.Load[Texture2D.Instance]("./dock_icon.png"))
@@ -31,7 +31,7 @@ You can add a dock by using [EditorPlugin.AddDock]. The dock can be customized b
 		plugin.AsEditorPlugin().AddDock(plugin.dock)
 	}
 
-	func (plugin MyDockPlugin) ExitTree() {
+	func (plugin *MyDockPlugin) ExitTree() {
 		plugin.AsEditorPlugin().RemoveDock(plugin.dock)
 		plugin.dock.AsNode().QueueFree()
 		plugin.dock = EditorDock.Nil
