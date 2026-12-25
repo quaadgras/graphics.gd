@@ -145,6 +145,26 @@ func builderFor(goos string) Builder {
 	}
 }
 
+// opensEditor reports whether gd, run with the arguments, opens an editor to
+// work in: it does with none, and with flags for the editor, except for those
+// that have it do one thing and exit, which nothing is reloaded in.
+func opensEditor(args []string) bool {
+	if len(args) == 0 {
+		return true
+	}
+	if !strings.HasPrefix(args[0], "-") {
+		return false
+	}
+	return !slices.ContainsFunc(args, func(arg string) bool {
+		for _, once := range []string{"--export", "--import", "--install", "--build", "--script", "--check-only", "--doctool", "--gdextension", "--dump", "--convert", "--validate", "--quit", "--version", "--help", "--test"} {
+			if strings.HasPrefix(arg, once) {
+				return true
+			}
+		}
+		return arg == "-s" || arg == "-h"
+	})
+}
+
 func testArgs(args ...string) []string {
 	converted := []string{}
 	var benchmark bool
@@ -274,7 +294,7 @@ func gd(args ...string) error {
 		project.ModuleCreated = builder.EnableDedup
 	}
 	// Hot reloading is the default development experience: the editor
-	// flow (plain `gd`, no arguments) builds the project with the
+	// flow (plain `gd`, or with flags for the editor) builds the project with the
 	// reloads tag, so code changes swap in live. This covers the
 	// engine-as-library startup path (musl hosts run the
 	// statically-linked editor binary directly) and the c-shared path
@@ -286,7 +306,7 @@ func gd(args ...string) error {
 	// No reload mode on-device (Termux): the reloads host rebuilds the guest
 	// with the Go toolchain, which the Godot Android Editor app that loads
 	// the extension does not have.
-	reloadMode := kind == project.Graphics && len(args) == 0 && os.Getenv("GD_NO_RELOAD") == "" && os.Getenv("GOOS") == "" && runtime.GOOS != "android"
+	reloadMode := kind == project.Graphics && opensEditor(args) && os.Getenv("GD_NO_RELOAD") == "" && os.Getenv("GOOS") == "" && runtime.GOOS != "android"
 	if reloadMode && os.Getenv("GD_RELOAD") == "" && projectDir != "" {
 		// The guest is compiled with CGO_ENABLED=0, where a dependency with
 		// cgo files keeps only its non-cgo ones: go-sqlite3's is a stub that
