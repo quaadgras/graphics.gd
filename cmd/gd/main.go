@@ -660,6 +660,7 @@ func prepareRelease(GOOS, GOARCH string) error {
 	if err := os.MkdirAll(filepath.Join(project.ReleasesDirectory, GOOS, GOARCH), 0755); err != nil {
 		return xray.New(err)
 	}
+	project.BeforeExport()
 	return nil
 }
 
