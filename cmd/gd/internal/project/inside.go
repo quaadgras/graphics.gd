@@ -28,7 +28,7 @@ func SetupInsideEditor(dir string) error {
 		if above, found := findUp(dir, "go.mod"); found {
 			return fmt.Errorf("gd: the Godot project in %s is inside the Go module of %s, which does not use graphics.gd", dir, above)
 		}
-		if err := tooling.Go.Exec("mod", "init", filepath.Base(dir)); err != nil {
+		if err := tooling.Go.Exec("mod", "init", moduleName(filepath.Base(dir))); err != nil {
 			return xray.New(err)
 		}
 	}
