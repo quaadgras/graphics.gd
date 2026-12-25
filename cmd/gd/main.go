@@ -522,10 +522,14 @@ func gd(args ...string) error {
 			if !reloadMode {
 				return xray.New(err)
 			}
-			// A previously built extension (if any) still loads, and
-			// once the source compiles again its watcher swaps the
-			// fixed code in.
-			fmt.Fprintln(os.Stderr, "gd: build failed, launching with the previous build — hot reload picks up fixes:", err)
+			// The editor opens all the same, with an extension that has
+			// nothing of the project in it and so always builds: it has the
+			// project's code as soon as that compiles, and shows what the
+			// compiler says until then.
+			fmt.Fprintln(os.Stderr, "gd: the project does not compile yet (see above): the editor opens without its classes, and loads them once the code is fixed and saved")
+			if err := platform.Build(hostPackage); err != nil {
+				fmt.Fprintln(os.Stderr, "gd: launching with the previous build, if any:", err)
+			}
 		}
 		if err := os.Chdir(project.GraphicsDirectory); err != nil {
 			return xray.New(err)

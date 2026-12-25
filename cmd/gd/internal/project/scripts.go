@@ -229,7 +229,14 @@ func parseScripts(dir, prefix string) scriptPackage {
 		}
 		file, err := parser.ParseFile(token.NewFileSet(), filepath.Join(dir, name), nil, parser.SkipObjectResolution)
 		if err != nil {
-			continue // the build reports it.
+			// the build reports it, and nothing else: a main function that
+			// was generated for want of the one that may be in this file
+			// would have it report that there are two instead.
+			pkg.hasMain = true
+			if file != nil && file.Name != nil && pkg.name == "" {
+				pkg.name = file.Name.Name
+			}
+			continue
 		}
 		if pkg.name == "" {
 			pkg.name = file.Name.Name

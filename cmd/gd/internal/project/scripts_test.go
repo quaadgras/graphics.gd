@@ -143,3 +143,30 @@ func TestGenerateScriptsCopiedProject(t *testing.T) {
 		t.Error("the project's player.go was changed")
 	}
 }
+
+// A main.go that does not parse, as it is being written, still has a main
+// function as far as gd knows: the compiler is to report what is wrong with
+// it, not that a generated one is there too.
+func TestGenerateScriptsBrokenMain(t *testing.T) {
+	dir := t.TempDir()
+	gdpaths.Lib = t.TempDir()
+	for name, content := range map[string]string{
+		"go.mod":  "module example.com/game\n\nrequire graphics.gd v0.0.0\n",
+		"main.go": "package main\n\nfunc main() {\n\tnope(\n}\n",
+	} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	Directory, GraphicsDirectory = dir, filepath.Join(dir, "graphics")
+	if err := os.MkdirAll(GraphicsDirectory, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	replace, err := GenerateScripts()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(replace) != 0 {
+		t.Errorf("generated %v beside a main.go that does not parse", replace)
+	}
+}
