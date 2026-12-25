@@ -3,6 +3,7 @@ package classdb
 import (
 	"fmt"
 	"reflect"
+	"slices"
 	"strings"
 
 	gdunsafe "graphics.gd"
@@ -137,11 +138,13 @@ func manageSignals(instance Object.ID, signals []signalChan) {
 	for {
 		chosen, value, ok := reflect.Select(cases)
 		if !ok {
-			cases[chosen] = cases[len(cases)-1]
-			cases = cases[:len(cases)-1]
+			// closed: there is nothing to emit, then or later.
+			cases = slices.Delete(cases, chosen, chosen+1)
+			signals = slices.Delete(signals, chosen, chosen+1)
 			if len(cases) == 0 {
-				break
+				return
 			}
+			continue
 		}
 		signal := signals[chosen]
 		gd.NewCallable(func() {

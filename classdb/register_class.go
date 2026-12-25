@@ -827,7 +827,7 @@ func (class classImplementation) reloadInstance(value reflect.Value, super *gdre
 			})
 		}
 	}
-	if len(signals) > 0 {
+	if len(chSignals) > 0 {
 		go manageSignals(Object.Instance{*super}.ID(), chSignals)
 	}
 	impl := &instanceImplementation{
