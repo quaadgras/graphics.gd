@@ -31,7 +31,6 @@ import (
 var initDone = false
 var exitDone = false
 var toolUsed = false
-var testMainStarted = false
 
 // importOnly records that the engine was started with --import: it imports
 // the project's resources and quits. A test binary serving as the importer

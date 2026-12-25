@@ -38,6 +38,12 @@ func startingEngine() bool {
 	return true
 }
 
+// testMainStarted is set once the engine is running and the tests of a gd test
+// have been started in it. A test (or a TestMain) that begins as a program
+// does, with [LoadingScene], has what that waits for already, and [Scene] is
+// for it to wait until the tests end the process.
+var testMainStarted bool
+
 // MainLoop uses the given struct as the main loop implementation. This will take care of initialising
 // the Go runtime correctly, blocks until the main loop has shutdown.
 func MainLoop(loop MainLoopClass.Interface) {
@@ -73,6 +79,9 @@ type mainIsOver struct{}
 
 // Scene starts up the SceneTree and blocks until the engine shuts down.
 func Scene() {
+	if testMainStarted {
+		select {}
+	}
 	if reloadsDone {
 		return
 	}
@@ -99,6 +108,9 @@ func Scene() {
 // editor-accessible classes before calling this function if you want them to be
 // available in the editor.
 func LoadingScene() {
+	if testMainStarted {
+		return
+	}
 	if reloadsSession != nil {
 		// A reloads host (-tags reloads) must neither start the engine
 		// nor park on it here: the session owns engine startup, the
@@ -188,6 +200,9 @@ func (loop goMainLoop) Finalize() {
 //			// finalize
 //		}
 func Rendering() iter.Seq[Float.X] {
+	if testMainStarted {
+		panic("startup.Rendering cannot be used in a test: gd test has started the engine and runs its frames, use graphics.gd as it is")
+	}
 	return startup.Rendering()
 }
 
