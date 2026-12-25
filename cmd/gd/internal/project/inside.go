@@ -24,15 +24,17 @@ func SetupInsideEditor(dir string) error {
 	if _, err := os.Stat(filepath.Join(graphics, "project.godot")); err != nil {
 		return fmt.Errorf("gd: %s is not a Godot project (it has no project.godot)", dir)
 	}
-	if _, err := os.Stat(filepath.Join(dir, "go.mod")); err != nil {
-		if above, found := findUp(dir, "go.mod"); found {
-			return fmt.Errorf("gd: the Godot project in %s is inside the Go module of %s, which does not use graphics.gd", dir, above)
-		}
+	module, err := goModule(dir)
+	if err != nil {
+		return err
+	}
+	if module == "" {
+		module = filepath.Join(dir, "go.mod")
 		if err := tooling.Go.Exec("mod", "init", moduleName(filepath.Base(dir))); err != nil {
 			return xray.New(err)
 		}
 	}
-	if !usesGraphics(filepath.Join(dir, "go.mod")) {
+	if !usesGraphics(module) {
 		if err := tooling.Go.Exec("get", "graphics.gd@release"); err != nil {
 			return xray.New(err)
 		}
@@ -56,4 +58,20 @@ func SetupInsideEditor(dir string) error {
 		return xray.New(err)
 	}
 	return setupExtensionList(filepath.Join(graphics, ".godot", "extension_list.cfg"))
+}
+
+// goModule returns the go.mod of the project in dir, "" if it has none yet: a
+// module can have many projects in it, a directory each, that share what it
+// requires. One around the project that does not use graphics.gd is something
+// else's, which is left alone.
+func goModule(dir string) (string, error) {
+	above, found := findUp(dir, "go.mod")
+	switch module := filepath.Join(above, "go.mod"); {
+	case !found:
+		return "", nil
+	case above != dir && !usesGraphics(module):
+		return "", fmt.Errorf("gd: the Godot project in %s is inside the Go module of %s, which does not use graphics.gd: run 'go get graphics.gd@release' there, or move the project out of it", dir, above)
+	default:
+		return module, nil
+	}
 }
