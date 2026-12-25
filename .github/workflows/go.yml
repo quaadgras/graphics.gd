@@ -48,6 +48,47 @@ jobs:
           DEBUG_CMD=1 ../cmd/gd/gd.exe test -v
         shell: bash
 
+  editor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v4
+        with:
+          go-version: "1.27"
+
+      - name: Compute week key
+        id: week
+        shell: bash
+        run: echo "week=$(date +%Y-%W)" >> $GITHUB_OUTPUT
+
+      - name: Cache ~/gd directory
+        uses: actions/cache@v4
+        with:
+          path: ~/gd
+          key: ${{ runner.os }}-gd-weekly-${{ steps.week.outputs.week }}
+          restore-keys: ${{ runner.os }}-gd-weekly-
+
+      # An X server without a screen, and a driver that draws with the CPU.
+      - name: Install Xvfb
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb libgl1-mesa-dri libgl1 libegl1 libxcursor1 libxinerama1 libxi6 libxrandr2 libxkbcommon0 libfontconfig1
+
+      - name: Command Line Tooling
+        run: |
+          cd ./cmd/gd
+          go build -o gd.exe
+
+      # Opens the editor on a small project, without a window and in one: uses
+      # its classes as an editor does, changes the code while it is open, breaks
+      # it and fixes it. See run_editor_tests.sh for details.
+      - name: Test
+        run: |
+          GD="$PWD/cmd/gd/gd.exe" bash startup/internal/editortest/run_editor_tests.sh
+
   web:
     runs-on: ubuntu-latest
     steps:
