@@ -1132,9 +1132,11 @@ func reloadsHostYield(_ context.Context, m api.Module, stack []uint64) {
 	stack[0] = reloadsKeepRunning
 }
 
-// reloadsOpensEditor reports whether the engine was asked for its editor.
+// reloadsOpensEditor reports whether the engine was asked for its editor, which
+// also is what imports the assets of a project: it is to go on without a
+// project that does not compile, or that panics as it starts.
 func reloadsOpensEditor() bool {
-	return slices.Contains(os.Args, "-e") || slices.Contains(os.Args, "--editor")
+	return slices.Contains(os.Args, "-e") || slices.Contains(os.Args, "--editor") || importOnly
 }
 
 // reloadsHostAlone reports whether this host is gd's own (cmd/gdhost), which

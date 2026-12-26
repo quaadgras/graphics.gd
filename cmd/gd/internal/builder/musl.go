@@ -24,6 +24,10 @@ var (
 
 var built_musl bool
 
+// BuildAgain has the next build of a musl editor be made, although there has
+// been one: of something else.
+func BuildAgain() { built_musl = false }
+
 type Musl struct {
 	lib string
 	out string

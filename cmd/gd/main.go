@@ -59,12 +59,30 @@ func main() {
 // endedByProject reports whether err, of an editor that was open for that long,
 // is that the project's own code ended it: with a panic, or log.Fatal.
 func endedByProject(err error, after time.Duration) bool {
+	// In an editor that the project is linked into (on musl), a panic aborts
+	// the process, which a crash of the engine does too: it is the project's
+	// only while that is starting.
+	var status *exec.ExitError
+	if errors.As(err, &status) && strings.HasPrefix(status.Error(), "signal: aborted") {
+		return after < 30*time.Second
+	}
 	var failed tooling.Failed
 	if !errors.As(err, &failed) || after > 2*time.Minute {
 		return false
 	}
 	code := failed.Status.ExitCode()
 	return code == 1 || code == 2
+}
+
+// rootCause returns what err wraps, without the trace of where that was.
+func rootCause(err error) error {
+	for {
+		next := errors.Unwrap(err)
+		if next == nil {
+			return err
+		}
+		err = next
+	}
 }
 
 // trimTarget takes the space off the end of what gd is to build for, which cmd
@@ -539,17 +557,35 @@ func gd(args ...string) error {
 		args = append([]string{args[0]}, builder.AbsolutizePackage(args[1:])...)
 		project.MainDirectory = builder.MainPackage(args[1:])
 	}
+	where, err := os.Getwd()
+	if err != nil {
+		return xray.New(err)
+	}
+	// set when the editor has nothing of the project in it (see hostPackage).
+	var hosted bool
 	if err := project.Setup(build_godot); err != nil {
-		// In reload mode a compile error must not stop the session: fall
-		// back to the previous host build if one exists — its file
-		// watcher rebuilds the wasm guest as soon as the source
-		// compiles again, so fixes hot-swap in as usual.
-		stale := filepath.Join(project.GraphicsDirectory, "musl_"+GOARCH+".editor")
-		if _, statErr := os.Stat(stale); !reloadMode || statErr != nil {
+		// The editor of a musl host is built, and imports the assets, as the
+		// project is set up. In reload mode it opens all the same when the
+		// project does not compile, or panics as it starts, as it does
+		// elsewhere (see below).
+		if !reloadMode || !muslHost || project.GraphicsDirectory == "" {
 			return err
 		}
-		fmt.Fprintln(os.Stderr, "gd: build failed, launching the previous build — hot reload picks up fixes:", err)
-		tooling.Godot.Path = stale
+		fmt.Fprintf(os.Stderr, "gd: the project does not compile or start yet (see above, %v): the editor opens without its classes, and loads them once the code is fixed and saved\n", rootCause(err))
+		if err := os.Chdir(where); err != nil {
+			return xray.New(err)
+		}
+		hosted = true
+		if err := project.Setup(func() error {
+			if err := os.Chdir(project.Directory); err != nil {
+				return xray.New(err)
+			}
+			defer os.Chdir(where)
+			builder.BuildAgain()
+			return builder.Musl{}.Build(hostPackage)
+		}); err != nil {
+			return err
+		}
 	}
 	var editorArgs []string
 	if len(args) > 0 && strings.HasPrefix(args[0], "-") {
@@ -576,7 +612,7 @@ func gd(args ...string) error {
 			if err := platform.Build(hostPackage); err != nil {
 				fmt.Fprintln(os.Stderr, "gd: launching with the previous build, if any:", err)
 			}
-		} else if project.IncludesGo {
+		} else if project.IncludesGo && !hosted {
 			// The editor alone reads it (see classdb's registration). It is
 			// of the types of what was just built, with the flags that it was
 			// built with: with any other, go compiles every package again.
@@ -598,7 +634,7 @@ func gd(args ...string) error {
 		}
 		opened := time.Now()
 		err := tooling.Godot.Exec(append([]string{"-e"}, editorArgs...)...)
-		if !reloadMode || GOOS == "musl" || !endedByProject(err, time.Since(opened)) {
+		if !reloadMode || hosted || !endedByProject(err, time.Since(opened)) {
 			return err
 		}
 		// What the editor loads has the project in it, and runs its main
@@ -610,6 +646,7 @@ func gd(args ...string) error {
 		if err := os.Chdir(project.Directory); err != nil {
 			return xray.New(err)
 		}
+		builder.BuildAgain()
 		if err := platform.Build(hostPackage); err != nil {
 			return xray.New(err)
 		}
