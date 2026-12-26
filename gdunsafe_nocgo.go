@@ -9,7 +9,9 @@ package gdunsafe
 
 import "unsafe"
 
-func noEngine() { panic("gdunsafe: there is no engine in a build without cgo") }
+func noEngine() {
+	panic("gdunsafe: there is no engine in a build without cgo: use gd run in place of go run (go install graphics.gd/cmd/gd@release), gd brings the engine and a C compiler")
+}
 
 func missing(name string) { noEngine() }
 
