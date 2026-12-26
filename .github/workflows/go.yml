@@ -111,7 +111,7 @@ jobs:
       # it and fixes it. See run_editor_tests.sh for details.
       - name: Test
         run: |
-          GD="$PWD/cmd/gd/gd.exe" bash startup/internal/editortest/run_editor_tests.sh
+          GD="$PWD/cmd/gd/gd.exe" bash startup/internal/editortest/run_editor_tests.sh headless window rendering
 
   web:
     runs-on: ubuntu-latest

@@ -18,9 +18,12 @@ import (
 	"iter"
 	"os"
 	"slices"
+	"time"
 
 	gdunsafe "graphics.gd"
+	"graphics.gd/classdb"
 	EngineClass "graphics.gd/classdb/Engine"
+	"graphics.gd/classdb/SceneTree"
 	gd "graphics.gd/internal"
 	internal "graphics.gd/internal"
 	"graphics.gd/internal/gdcast"
@@ -30,6 +33,7 @@ import (
 	"graphics.gd/internal/threadcheck"
 	"graphics.gd/variant/Callable"
 	"graphics.gd/variant/Float"
+	"graphics.gd/variant/Object"
 )
 
 // reloads_adopt hands an engine object that outlived the previous
@@ -79,6 +83,13 @@ func reloads_ready()
 //go:wasmimport reloads yield
 func reloads_yield() uint32
 
+// reloads_frame is reloads_yield, except that it returns after each frame:
+// when the engine runs its own frames (in a godot process), reloads_yield
+// returns once there is something else than frames.
+//
+//go:wasmimport reloads frame
+func reloads_frame() uint32
+
 // reloads_build has the host build the project again if its source has
 // changed, and reports whether the project builds (1) or not (0): what the
 // compiler said is shown by the host.
@@ -114,6 +125,12 @@ func (engine *engineAsSharedLibrary) Scene() {
 	for code == reloadsKeepRunning {
 		code = reloads_yield()
 	}
+	engine.leave(code)
+}
+
+// leave follows the last frame that this module has, for the reason that the
+// host gave.
+func (engine *engineAsSharedLibrary) leave(code uint32) {
 	if code == reloadsSwap {
 		// The module is being swapped out while the engine keeps
 		// running: run NO cleanups — they would unregister classes and
@@ -154,7 +171,28 @@ func reloadsCleanup() {
 }
 
 func (engine *engineAsSharedLibrary) Rendering() iter.Seq[Float.X] {
-	panic("startup.Rendering is not yet supported by the wasip1 reloads guest")
+	classdb.Register[goSceneTree]()
+	startup.Start() // does not return in the editor.
+	return func(yield func(dt Float.X) bool) {
+		last := time.Now()
+		for {
+			if code := reloads_frame(); code != reloadsKeepRunning {
+				engine.leave(code)
+				return
+			}
+			now := time.Now()
+			dt := now.Sub(last)
+			last = now
+			if !yield(Float.X(dt.Seconds())) {
+				break
+			}
+		}
+		// The engine is the host's, and closes as it does for any project.
+		if tree, ok := Object.As[SceneTree.Instance](EngineClass.GetMainLoop()); ok {
+			tree.Quit()
+		}
+		engine.Scene()
+	}
 }
 
 func init() {

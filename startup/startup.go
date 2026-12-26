@@ -3,6 +3,7 @@ package startup
 
 import (
 	"iter"
+	"os"
 	"time"
 
 	"graphics.gd/classdb"
@@ -68,6 +69,10 @@ var reloadsDone bool
 // reloadsFallback): the engine was then started as LoadingScene starts it,
 // for the project's main function to go on with.
 var reloadsLoading, reloadsGaveUp bool
+
+// reloadsRendering is set as well as reloadsLoading when it is [Rendering] that
+// runs the session, which starts the engine itself if the session gives up.
+var reloadsRendering bool
 
 // reloadsLeaveMain ends the reloads host's main function without
 // returning to the project's code.
@@ -159,12 +164,25 @@ type goSceneTree struct {
 // Called once during initialization.
 func (loop goMainLoop) Initialize() {
 	Callable.Cycle()
+	mainloopStarted = true
 	mainloop.Initialize()
+}
+
+// mainloopStarted is false for the main loop of a build that was loaded while
+// the project runs (see reloads.go), which the engine does not initialize: it
+// has initialized the one before it.
+var mainloopStarted bool
+
+func (loop goMainLoop) started() {
+	if !mainloopStarted {
+		loop.Initialize()
+	}
 }
 
 // Called each physics frame with the time since the last physics frame as argument ([param delta], in seconds). Equivalent to [method Node._physics_process].
 // If implemented, the method must return a boolean value. [code]true[/code] ends the main loop, while [code]false[/code] lets it proceed to the next frame.
 func (loop goMainLoop) PhysicsProcess(delta Float.X) bool {
+	loop.started()
 	return mainloop.PhysicsProcess(delta)
 }
 
@@ -180,11 +198,13 @@ var frame_ready = make(chan bool)
 func (loop goMainLoop) Process(delta Float.X) bool {
 	defer Callable.Cycle()
 	defer keep_reachable_instances_alive()
+	loop.started()
 	return mainloop.Process(delta)
 }
 
 // Called before the program exits.
 func (loop goMainLoop) Finalize() {
+	loop.started()
 	mainloop.Finalize()
 }
 
@@ -202,6 +222,20 @@ func (loop goMainLoop) Finalize() {
 func Rendering() iter.Seq[Float.X] {
 	if testMainStarted {
 		panic("startup.Rendering cannot be used in a test: gd test has started the engine and runs its frames, use graphics.gd as it is")
+	}
+	if reloadsSession != nil {
+		// as in LoadingScene: the program, this call included, runs in
+		// the guest, and only that has its classes.
+		reloadsLoading, reloadsRendering = true, true
+		Scene()
+		reloadsLoading, reloadsRendering = false, false
+		if !reloadsGaveUp {
+			reloadsLeaveMain()
+			return func(yield func(Float.X) bool) {}
+		}
+	}
+	if startup == nil {
+		startup = new(engineAsSharedLibrary)
 	}
 	return startup.Rendering()
 }
@@ -260,18 +294,31 @@ func (engine *engineAsLibrary) Rendering() iter.Seq[Float.X] {
 
 	startup.Start()
 	if EngineClass.IsEditorHint() {
+		// The program is not for the editor to run, and what follows this
+		// call is of a program that has frames: it ends with the editor.
 		startup.Scene()
-		return func(yield func(dt Float.X) bool) {}
+		engine.destroyOnce()
+		os.Exit(0)
 	}
 	return func(yield func(dt Float.X) bool) {
-		var dt = time.Now()
+		last := time.Now()
 		for !engine.Library.Iteration() {
-			if !yield(Float.X(time.Since(dt).Seconds())) {
+			now := time.Now()
+			dt := now.Sub(last)
+			last = now
+			if !yield(Float.X(dt.Seconds())) {
 				break
 			}
 		}
-		if engine.destroy != nil {
-			engine.destroy()
-		}
+		engine.destroyOnce()
+	}
+}
+
+// destroyOnce destroys the engine, if it is for this program to do and it has
+// not done so.
+func (engine *engineAsLibrary) destroyOnce() {
+	if destroy := engine.destroy; destroy != nil {
+		engine.destroy = nil
+		destroy()
 	}
 }

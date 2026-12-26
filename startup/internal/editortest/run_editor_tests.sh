@@ -4,7 +4,10 @@
 # then in one, on an X server and a graphics driver of the CPU's, if the machine
 # has Xvfb. Each is given TIMEOUT seconds.
 #
-#   GD=path/to/gd ./run_editor_tests.sh [headless] [window]
+#   GD=path/to/gd ./run_editor_tests.sh [headless] [window] [rendering] [mainloop]
+#
+# The last two are headless, with the project started by startup.Rendering and
+# startup.MainLoop in place of startup.Scene.
 #
 # On Windows it is for Git Bash, and there is only headless.
 set -uo pipefail
@@ -52,6 +55,13 @@ failed=0
 for how in "$@"; do
 	case "$how" in
 	headless) open headless "$gd" --headless || failed=1 ;;
+	rendering | mainloop)
+		edit='s|^\tstartup.Scene()|\tfor range startup.Rendering() {}|'
+		[ "$how" = mainloop ] && edit='s|^\tstartup.Scene()|\tstartup.MainLoop(MainLoop.Implementation{})|; s|^\t"graphics.gd/classdb/Label"|&\n\t"graphics.gd/classdb/MainLoop"|'
+		sed "$edit" "$here/project/main.go" >"$work/main.go"
+		open "$how" "$gd" --headless || failed=1
+		cp "$here/project/main.go" "$work/main.go"
+		;;
 	window)
 		if ! command -v Xvfb >/dev/null; then
 			echo "=== the editor, in a window: skipped, there is no Xvfb"

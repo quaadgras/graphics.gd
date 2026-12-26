@@ -128,9 +128,12 @@ func (program *engineAsPartOfProgram) Rendering() iter.Seq[Float.X] {
 		return func(yield func(dt Float.X) bool) {}
 	}
 	return func(yield func(dt Float.X) bool) {
-		start := time.Now()
+		last := time.Now()
 		for !engineIteration(program.engine) {
-			if !yield(Float.X(time.Since(start).Seconds())) {
+			now := time.Now()
+			dt := now.Sub(last)
+			last = now
+			if !yield(Float.X(dt.Seconds())) {
 				break
 			}
 		}

@@ -144,6 +144,10 @@ var reloadsParked atomic.Bool
 
 var reloadsAwaitingBuild atomic.Bool
 
+// reloadsWantsFrame is set while the guest waits for the next frame, and not
+// for the next event (see reloadsHostFrame). It is the main thread's.
+var reloadsWantsFrame bool
+
 // reloadsFirstFrame records that the engine has reached its first frame:
 // the main loop exists, so the scene tree is there for the project to use.
 var reloadsFirstFrame bool
@@ -166,7 +170,7 @@ func reloadsWakeWanted() bool {
 	if reloadsExitCode.Load() != reloadsKeepRunning || reloadsGuestDead.Load() {
 		return true
 	}
-	return reloadsAwaitingBuild.Load() && reloadsCompiled.Load() != nil
+	return reloadsWantsFrame || reloadsAwaitingBuild.Load() && reloadsCompiled.Load() != nil
 }
 
 func init() {
@@ -995,6 +999,7 @@ func reloadsInstantiateControl() error {
 	_, err := reloadsRuntime.NewHostModuleBuilder("reloads").
 		NewFunctionBuilder().WithGoModuleFunction(reloadsOutsideGuest(reloadsHostReady), nil, nil).Export("ready").
 		NewFunctionBuilder().WithGoModuleFunction(reloadsOutsideGuest(reloadsHostYield), nil, []api.ValueType{api.ValueTypeI32}).Export("yield").
+		NewFunctionBuilder().WithGoModuleFunction(reloadsOutsideGuest(reloadsHostFrame), nil, []api.ValueType{api.ValueTypeI32}).Export("frame").
 		NewFunctionBuilder().WithGoModuleFunction(reloadsOutsideGuest(reloadsHostBuild), nil, []api.ValueType{api.ValueTypeI32}).Export("build").
 		Instantiate(reloadsCtx)
 	return err
@@ -1052,6 +1057,28 @@ func reloadsHostReady(_ context.Context, m api.Module, stack []uint64) {
 			reloadsPark()
 		}
 		reloadsUnwindDeadGuest()
+	}
+}
+
+// reloadsHostFrame is reloadsHostYield for a guest that does something each
+// frame (startup.Rendering): it returns after one, in a godot process too.
+//
+// Such a game is not reloaded as it runs: what it draws with is of the
+// engine's servers, which nothing would free once the module that made it is
+// gone, and the engine crashes as it closes with a viewport left.
+func reloadsHostFrame(ctx context.Context, m api.Module, stack []uint64) {
+	keep := func() {
+		if reloadsExitCode.CompareAndSwap(reloadsSwap, reloadsKeepRunning) {
+			fmt.Fprintln(os.Stderr, "graphics.gd: the source has changed, and builds: a project that uses startup.Rendering is not reloaded as it runs, so run it again")
+		}
+	}
+	keep()
+	reloadsWantsFrame = true
+	defer func() { reloadsWantsFrame = false }()
+	reloadsHostYield(ctx, m, stack)
+	if stack[0] == reloadsSwap {
+		keep()
+		stack[0] = reloadsKeepRunning
 	}
 }
 
@@ -1182,7 +1209,9 @@ func reloadsFallback(reason string, err error) {
 		// the engine started: what it does next (adding nodes to the tree,
 		// say) is part of the project too, and its Scene call runs it.
 		reloadsGaveUp = true
-		LoadingScene()
+		if !reloadsRendering {
+			LoadingScene()
+		}
 		return
 	}
 	Scene()
