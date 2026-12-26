@@ -360,42 +360,58 @@ func Map[S Any](mapping func(Rune) Rune, s S) S {
 	return As[S](buf)
 }
 
+// separateCompoundWords is Godot's _separate_compound_words: split at
+// camel/digit boundaries, turn whitespace, '_' and '-' into spaces, and
+// lowercase the result.
+func separateCompoundWords(s string) string {
+	runes := []rune(s)
+	if len(runes) == 0 {
+		return ""
+	}
+	var out []rune
+	start := 0
+	prevUpper, prevLower, prevDigit := unicode.IsUpper(runes[0]), unicode.IsLower(runes[0]), unicode.IsDigit(runes[0])
+	for i := 1; i < len(runes); i++ {
+		currUpper, currLower, currDigit := unicode.IsUpper(runes[i]), unicode.IsLower(runes[i]), unicode.IsDigit(runes[i])
+		nextLower := i+1 < len(runes) && unicode.IsLower(runes[i+1])
+		if (prevLower && currUpper) || ((prevUpper || prevDigit) && currUpper && nextLower) || (prevDigit && currLower && nextLower) || ((prevUpper || prevLower) && currDigit) {
+			out = append(out, runes[start:i]...)
+			out = append(out, ' ')
+			start = i
+		}
+		prevUpper, prevLower, prevDigit = currUpper, currLower, currDigit
+	}
+	out = append(out, runes[start:]...)
+	for i, r := range out {
+		if r == ' ' || r == '_' || r == '-' || unicode.IsSpace(r) {
+			out[i] = ' '
+		}
+	}
+	return strings.ToLower(string(out))
+}
+
+// caseWords splits separateCompoundWords output on spaces, dropping empties.
+func caseWords(s string) []string {
+	var words []string
+	for _, w := range strings.Split(separateCompoundWords(s), " ") {
+		if w != "" {
+			words = append(words, w)
+		}
+	}
+	return words
+}
+
 // Capitalize changes the appearance of the string: replaces underscores (_) with spaces, adds spaces
 // before uppercase letters in the middle of a word, converts all letters to lowercase, then converts
 // the first one and each one following a space to uppercase.
 func Capitalize[S Any](s S) S { //gd:String.capitalize
-	var (
-		buf      Unicode = builder()
-		prev     Rune    = ' '
-		addSpace         = false
-	)
-	for _, c := range Runes(s) {
-		if c == '_' {
-			c = ' '
-			addSpace = true
-		} else if unicode.IsUpper(rune(c)) && !isSeparator(prev) && prev != ' ' {
-			addSpace = true
-		}
-		if addSpace && !isSeparator(c) {
-			buf = Append(buf, Rune(' '))
-			addSpace = false
-		}
-		if isSeparator(c) {
-			if !addSpace {
-				buf = Append(buf, c)
-			}
-			prev = c
-			continue
-		}
-		if isSeparator(prev) || prev == ' ' || unicode.IsUpper(rune(c)) {
-			c = Rune(unicode.ToUpper(rune(c)))
-		} else {
-			c = Rune(unicode.ToLower(rune(c)))
-		}
-		buf = Append(buf, c)
-		prev = c
+	var out []string
+	for _, w := range caseWords(As[string](s)) {
+		r := []rune(w)
+		r[0] = unicode.ToUpper(r[0])
+		out = append(out, string(r))
 	}
-	return As[S](buf)
+	return As[S](strings.Join(out, " "))
 }
 
 // ComparisonIgnoreCasing performs a case-insensitive comparison to another string. Returns -1
@@ -1228,7 +1244,7 @@ func RemoveRunes[S Any, K Any](s S, what K) S { //gd:String.remove_chars
 
 // ToKebabCase converts a string to kebab-case (also known as lisp-case or dash-case).
 func ToKebabCase[S Any](s S) S { //gd:String.to_kebab_case
-	return Replace(ToSnakeCase(s), "_", "-")
+	return As[S](strings.ReplaceAll(separateCompoundWords(As[string](s)), " ", "-"))
 }
 
 // Reverse returns the copy of this string in reverse order. This operation works on
@@ -1442,7 +1458,17 @@ func ASCII[S Any](s S) string { //gd:PackedByteArray.get_string_from_ascii
 
 // ToCamelCase returns the string converted to camelCase.
 func ToCamelCase[S Any](s S) S { //gd:String.to_camel_case
-	return As[S](strings.ReplaceAll(strings.Title(strings.ToLower(As[string](s))), " ", ""))
+	var b strings.Builder
+	for i, w := range caseWords(As[string](s)) {
+		r := []rune(w)
+		if i == 0 {
+			r[0] = unicode.ToLower(r[0])
+		} else {
+			r[0] = unicode.ToUpper(r[0])
+		}
+		b.WriteString(string(r))
+	}
+	return As[S](b.String())
 }
 
 // ToFloat converts the string representing a decimal number into a float. This method stops
@@ -1505,44 +1531,20 @@ func ToLower[S Any](s S) S { //gd:String.to_lower
 
 // ToPascalCase returns the string converted to PascalCase.
 func ToPascalCase[S Any](s S) S { //gd:String.to_pascal_case
-	if strings.Contains(As[string](s), "_") {
-		var result strings.Builder
-		for word := range strings.SplitSeq(As[string](s), "_") {
-			result.WriteString(Title(strings.ToLower(word)))
-		}
-		return As[S](result.String())
+	var b strings.Builder
+	for _, w := range caseWords(As[string](s)) {
+		r := []rune(w)
+		r[0] = unicode.ToUpper(r[0])
+		b.WriteString(string(r))
 	}
-	return As[S](strings.ReplaceAll(Title(strings.ToLower(As[string](s))), " ", ""))
+	return As[S](b.String())
 }
 
 // ToSnakeCase Returns the string converted to snake_case.
 //
 // Note: Numbers followed by a single letter are not separated in the conversion to keep some words (such as "2D") together.
 func ToSnakeCase[S Any](s S) S { //gd:String.to_snake_case
-	var new_string S
-	var start_index = 0
-	for i := 1; i < Length(s); i++ {
-		var is_prev_upper = unicode.IsUpper(rune(Index(s, i-1)))
-		var is_prev_lower = unicode.IsLower(rune(Index(s, i-1)))
-		var is_prev_digit = unicode.IsDigit(rune(Index(s, i-1)))
-		var is_curr_upper = unicode.IsUpper(rune(Index(s, i)))
-		var is_curr_lower = unicode.IsLower(rune(Index(s, i)))
-		var is_curr_digit = unicode.IsDigit(rune(Index(s, i)))
-		var is_next_lower = false
-		if i+1 < Length(s) {
-			is_next_lower = unicode.IsLower(rune(Index(s, i+1)))
-		}
-		var cond_a = is_prev_lower && is_curr_upper                                     // aA
-		var cond_b = (is_prev_upper || is_prev_digit) && is_curr_upper && is_next_lower // AAa, 2Aa
-		var cond_c = is_prev_digit && is_curr_lower && is_next_lower                    // 2aa
-		var cond_d = (is_prev_upper || is_prev_lower) && is_curr_digit                  // A2, a2
-		if cond_a || cond_b || cond_c || cond_d {
-			new_string = JoinedWith("", new_string, Slice(s, start_index, i), As[S](From("_")))
-			start_index = i
-		}
-	}
-	new_string = JoinedWith("", new_string, Slice(s, start_index, Length(s)))
-	return As[S](strings.Replace(strings.ToLower(As[string](new_string)), " ", "_", -1))
+	return As[S](strings.ReplaceAll(separateCompoundWords(As[string](s)), " ", "_"))
 }
 
 // ToUpper returns the string converted to UPPERCASE.

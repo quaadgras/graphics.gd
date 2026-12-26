@@ -157,3 +157,18 @@ func TestSimplifyPath(t *testing.T) {
 		}
 	}
 }
+
+func TestCaseConversionsCompoundWords(t *testing.T) {
+	if got := String.ToCamelCase("2db"); got != "2Db" {
+		t.Errorf("ToCamelCase(2db) = %q, want \"2Db\"", got)
+	}
+	if got := String.ToSnakeCase("_physics_process"); got != "_physics_process" {
+		t.Errorf("ToSnakeCase(_physics_process) = %q, want \"_physics_process\"", got)
+	}
+	if got := String.Capitalize("2D"); got != "2d" {
+		t.Errorf("Capitalize(2D) = %q, want \"2d\"", got)
+	}
+	if got := String.ToPascalCase("Node2DPosition"); got != "Node2dPosition" {
+		t.Errorf("ToPascalCase(Node2DPosition) = %q, want \"Node2dPosition\"", got)
+	}
+}

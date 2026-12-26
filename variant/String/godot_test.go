@@ -383,3 +383,181 @@ func TestGodotPart3Omitted(t *testing.T) {
 		t.Skip(`no IsNumeric equivalent: CHECK(String("1.2").is_numeric())`)
 	})
 }
+
+func TestGodotPad(t *testing.T) {
+	gdtests.That(t, String.PadDecimals("10.10", 4), "10.1000")
+	gdtests.That(t, String.PadDecimals("10.10", 1), "10.1")
+	gdtests.That(t, String.PadZeros("10.10", 4), "0010.10")
+	gdtests.That(t, String.PadZeros("10.10", 1), "10.10")
+}
+
+func TestGodotIsSubsequenceOf(t *testing.T) {
+	gdtests.That(t, String.IsStrictSubsequenceOf("is subsequence of", "sub"), true)
+	gdtests.That(t, String.IsStrictSubsequenceOf("is subsequence of", "Sub"), false)
+	gdtests.That(t, String.IsSubsequenceOf("is subsequence of", "Sub"), true)
+}
+
+func TestGodotMatch(t *testing.T) {
+	gdtests.That(t, String.MatchStrict("*.png", "img1.png"), true)
+	gdtests.That(t, String.MatchStrict("*.png", "img1.jpeg"), false)
+	gdtests.That(t, String.MatchStrict("*.png", "img1.Png"), false)
+	gdtests.That(t, String.Match("*.png", "img1.Png"), true)
+}
+
+func TestGodotValidIPAddress(t *testing.T) {
+	gdtests.That(t, String.IsValidInternetProtocolAddress("192.168.0.1"), true)
+	gdtests.That(t, String.IsValidInternetProtocolAddress("192.368.0.1"), false)
+	gdtests.That(t, String.IsValidInternetProtocolAddress("2001:0db8:85a3:0000:0000:8a2e:0370:7334"), true)
+	gdtests.That(t, String.IsValidInternetProtocolAddress("2001:0db8:85j3:0000:0000:8a2e:0370:7334"), false)
+	gdtests.That(t, String.IsValidInternetProtocolAddress("2001:0db8:85f345:0000:0000:8a2e:0370:7334"), false)
+	gdtests.That(t, String.IsValidInternetProtocolAddress("2001:0db8::0:8a2e:370:7334"), true)
+	gdtests.That(t, String.IsValidInternetProtocolAddress("::ffff:192.168.0.1"), true)
+}
+
+func TestGodotCapitalize(t *testing.T) {
+	for _, c := range []struct{ in, want string }{
+		{"2D", "2d"}, {"2d", "2d"}, {"2db", "2 Db"}, {"HTML5 Html5 html5 html_5", "Html 5 Html 5 Html 5 Html 5"},
+		{"Node2D Node2d NODE2D NODE_2D node_2d", "Node 2d Node 2d Node 2d Node 2d Node 2d"},
+		{"Node2DPosition", "Node 2d Position"}, {"Number2Digits", "Number 2 Digits"},
+		{"bytes2var", "Bytes 2 Var"}, {"linear2db", "Linear 2 Db"}, {"vector3", "Vector 3"},
+		{"sha256", "Sha 256"}, {"PascalCase", "Pascal Case"}, {"PascalPascalCase", "Pascal Pascal Case"},
+		{"snake_case", "Snake Case"}, {"snake_snake_case", "Snake Snake Case"},
+		{"kebab-case", "Kebab Case"}, {"kebab-kebab-case", "Kebab Kebab Case"},
+		{"sha256sum", "Sha 256 Sum"}, {"cat2dog", "Cat 2 Dog"}, {"function(name)", "Function(name)"},
+		{"snake_case_function(snake_case_arg)", "Snake Case Function(snake Case Arg)"},
+		{"snake_case_function( snake_case_arg )", "Snake Case Function( Snake Case Arg )"},
+		{"kebab-case-function( kebab-case-arg )", "Kebab Case Function( Kebab Case Arg )"},
+		{"kebab_case_function( kebab_case_arg )", "Kebab Case Function( Kebab Case Arg )"},
+	} {
+		gdtests.That(t, String.Capitalize(c.in), c.want)
+	}
+}
+
+func TestGodotCaseConversions(t *testing.T) {
+	for _, c := range []struct{ in, camel, pascal, snake, kebab string }{
+		{"2D", "2d", "2d", "2d", "2d"},
+		{"2d", "2d", "2d", "2d", "2d"},
+		{"2db", "2Db", "2Db", "2_db", "2-db"},
+		{"Vector3", "vector3", "Vector3", "vector_3", "vector-3"},
+		{"sha256", "sha256", "Sha256", "sha_256", "sha-256"},
+		{"Node2D", "node2d", "Node2d", "node_2d", "node-2d"},
+		{"RichTextLabel", "richTextLabel", "RichTextLabel", "rich_text_label", "rich-text-label"},
+		{"HTML5", "html5", "Html5", "html_5", "html-5"},
+		{"Node2DPosition", "node2dPosition", "Node2dPosition", "node_2d_position", "node-2d-position"},
+		{"Number2Digits", "number2Digits", "Number2Digits", "number_2_digits", "number-2-digits"},
+		{"get_property_list", "getPropertyList", "GetPropertyList", "get_property_list", "get-property-list"},
+		{"get_camera_2d", "getCamera2d", "GetCamera2d", "get_camera_2d", "get-camera-2d"},
+		{"_physics_process", "physicsProcess", "PhysicsProcess", "_physics_process", "-physics-process"},
+		{"bytes2var", "bytes2Var", "Bytes2Var", "bytes_2_var", "bytes-2-var"},
+		{"linear2db", "linear2Db", "Linear2Db", "linear_2_db", "linear-2-db"},
+		{"sha256sum", "sha256Sum", "Sha256Sum", "sha_256_sum", "sha-256-sum"},
+		{"camelCase", "camelCase", "CamelCase", "camel_case", "camel-case"},
+		{"PascalCase", "pascalCase", "PascalCase", "pascal_case", "pascal-case"},
+		{"snake_case", "snakeCase", "SnakeCase", "snake_case", "snake-case"},
+		{"kebab-case", "kebabCase", "KebabCase", "kebab_case", "kebab-case"},
+		{"Test TEST test", "testTestTest", "TestTestTest", "test_test_test", "test-test-test"},
+	} {
+		gdtests.That(t, String.ToCamelCase(c.in), c.camel)
+		gdtests.That(t, String.ToPascalCase(c.in), c.pascal)
+		gdtests.That(t, String.ToSnakeCase(c.in), c.snake)
+		gdtests.That(t, String.ToKebabCase(c.in), c.kebab)
+	}
+}
+
+func TestGodotStripPrefixSuffix(t *testing.T) {
+	gdtests.That(t, String.StripPrefix("abc", ""), "abc")
+	gdtests.That(t, String.StripSuffix("abc", ""), "abc")
+	gdtests.That(t, String.StripPrefix("abc", "a"), "bc")
+	gdtests.That(t, String.StripSuffix("abc", "c"), "ab")
+	gdtests.That(t, String.StripPrefix("bababbababccc", "ab"), "ccc")
+	gdtests.That(t, String.StripSuffix("aaabcbcbcbbcbbc", "cb"), "aaa")
+	gdtests.That(t, String.StripPrefix("", ""), "")
+	gdtests.That(t, String.StripSuffix("", ""), "")
+	gdtests.That(t, String.StripPrefix("abcabcabc", "bca"), "")
+	gdtests.That(t, String.StripSuffix("abcabcabc", "bca"), "")
+	gdtests.That(t, String.StripPrefix("abc", "c"), "abc")
+	gdtests.That(t, String.StripPrefix("abca", "a"), "bca")
+	gdtests.That(t, String.StripSuffix("abc", "a"), "abc")
+	gdtests.That(t, String.StripSuffix("abca", "a"), "abc")
+}
+
+func TestGodotToLowerCyrillic(t *testing.T) {
+	gdtests.That(t, String.ToLower("АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ"), "абвгдеёжзийклмнопрстуфхцчшщъыьэюя")
+}
+
+func TestGodotCount(t *testing.T) {
+	gdtests.That(t, String.CountStrict("Test", ""), 0)
+	gdtests.That(t, String.CountStrict("", "Test"), 0)
+	gdtests.That(t, String.CountStrict("Test", "test"), 0)
+	gdtests.That(t, String.CountStrict("TEST", "TEST"), 1)
+	gdtests.That(t, String.CountStrict("Test", "TestTestTest"), 3)
+	gdtests.That(t, String.CountStrict("Test", "TestGodotTestGodotTestGodot"), 3)
+	gdtests.That(t, String.Count("test", "Test"), 1)
+	gdtests.That(t, String.Count("tEst", "testTest-Testatest"), 4)
+}
+
+func TestGodotBigrams(t *testing.T) {
+	var got []string
+	for b := range String.Bigrams("abcd") {
+		got = append(got, b)
+	}
+	gdtests.That(t, got, []string{"ab", "bc", "cd"})
+}
+
+func TestGodotCEscapeRoundTrip(t *testing.T) {
+	s := "\\1\a2\b\f3\n45\r6\t7\v8'9?0\""
+	gdtests.That(t, String.Unescape(String.Escape(s)), s)
+}
+
+func TestGodotIndent(t *testing.T) {
+	gdtests.That(t, String.Indent("", "\t"), "")
+	gdtests.That(t, String.Indent("aaa\nbbb", "\t"), "\taaa\n\tbbb")
+	gdtests.That(t, String.Indent("\tcontains\n\tindent", "\t"), "\t\tcontains\n\t\tindent")
+	gdtests.That(t, String.Indent("empty\n\nline", "\t"), "\tempty\n\n\tline")
+}
+
+func TestGodotDedent(t *testing.T) {
+	gdtests.That(t, String.Dedent("      aaa\n    bbb"), "aaa\nbbb")
+}
+
+func TestGodotSimplifyPath(t *testing.T) {
+	gdtests.That(t, String.SimplifyPath(`C:\Godot\project\test.tscn`), "C:/Godot/project/test.tscn")
+	gdtests.That(t, String.SimplifyPath("res://folder/../folder/../texture.png"), "res://texture.png")
+	gdtests.That(t, String.SimplifyPath("res://folder/sub/../../texture.png"), "res://texture.png")
+	gdtests.That(t, String.SimplifyPath("res://../../texture.png"), "res://../../texture.png")
+}
+
+func TestGodotHash(t *testing.T) {
+	gdtests.That(t, String.Hash("Test") == String.Hash("Test"), true)
+	gdtests.That(t, String.Hash("Test") != String.Hash("West"), true)
+}
+
+func TestGodotPart4Omitted(t *testing.T) {
+	t.Run("omitted: lpad/rpad with fill character", func(t *testing.T) {
+		t.Skip(`PadPrefix/PadSuffix pad with spaces only, no fill character: CHECK(s.lpad(10, "x") == U"xxxxxxtest")`)
+	})
+	t.Run("omitted: is_lowercase", func(t *testing.T) {
+		t.Skip(`no IsLowercase equivalent: CHECK(String("abcd1234 ...").is_lowercase())`)
+	})
+	t.Run("omitted: IPAddress class", func(t *testing.T) {
+		t.Skip(`IPAddress is an engine class; only String.IsValidInternetProtocolAddress is ported`)
+	})
+	t.Run("omitted: non-ASCII capitalize/case conversions", func(t *testing.T) {
+		t.Skip(`byte-indexed implementation; Cyrillic/Greek/Armenian cases omitted: input = U"словоСлово_слово слово"`)
+	})
+	t.Run("omitted: operator[] NUL terminator", func(t *testing.T) {
+		t.Skip(`Go strings have no NUL terminator: success = b[b.size()] == 0`)
+	})
+	t.Run("omitted: non-ASCII lstrip/rstrip", func(t *testing.T) {
+		t.Skip(`byte-indexed cutset; ¿/µ/ÿ byte-collision cases omitted: String::utf8("¿").lstrip(...)`)
+	})
+	t.Run("omitted: count with from/to ranges", func(t *testing.T) {
+		t.Skip(`Count/CountStrict have no from/to parameters: MULTICHECK_STRING_INT_INT_EQ(s, count, "Test", 4, 8, 1)`)
+	})
+	t.Run("omitted: Path functions", func(t *testing.T) {
+		t.Skip(`get_base_dir/get_basename/get_extension/get_file/is_absolute_path live in variant/Path, not String`)
+	})
+	t.Run("omitted: hash64", func(t *testing.T) {
+		t.Skip(`no 64-bit hash equivalent: CHECK(a.hash64() == b.hash64())`)
+	})
+}
