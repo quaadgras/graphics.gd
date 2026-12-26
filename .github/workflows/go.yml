@@ -48,6 +48,30 @@ jobs:
           DEBUG_CMD=1 ../cmd/gd/gd.exe test -v
         shell: bash
 
+      # What somebody new to graphics.gd does on Windows: the Readme's program,
+      # with the line ends of an editor there, in a folder with a space and a
+      # letter that is not ASCII, and then the editor, as Git Bash starts it.
+      - name: A new project
+        if: runner.os == 'Windows'
+        timeout-minutes: 15
+        run: |
+          repo="$(pwd -W)"
+          mkdir -p "$RUNNER_TEMP/my gäme"
+          sed -n '/^```go$/,/^```$/{/^```/!p}' Readme.md | sed '/^package main/,/^}/!d;s/SceneTree.Add(hello)/&; println("hello from Go")/;s/$/\r/' > "$RUNNER_TEMP/my gäme/main.go"
+          cd "$RUNNER_TEMP/my gäme"
+          go mod init mygame
+          go mod edit -replace "graphics.gd=$repo" -require graphics.gd@v0.0.0
+          go get -tool graphics.gd/cmd/gd
+          "$repo/cmd/gd/gd.exe" run --headless --quit-after 100 2>&1 | tee run.log
+          grep -a "hello from Go" run.log
+        shell: bash
+
+      - name: The editor
+        if: runner.os == 'Windows'
+        timeout-minutes: 15
+        run: GD="$(pwd -W)/cmd/gd/gd.exe" bash startup/internal/editortest/run_editor_tests.sh headless
+        shell: bash
+
   editor:
     runs-on: ubuntu-latest
     timeout-minutes: 20

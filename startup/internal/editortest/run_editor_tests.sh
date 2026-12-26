@@ -5,10 +5,12 @@
 # has Xvfb. Each is given TIMEOUT seconds.
 #
 #   GD=path/to/gd ./run_editor_tests.sh [headless] [window]
+#
+# On Windows it is for Git Bash, and there is only headless.
 set -uo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-repo="$(cd "$here/../../.." && pwd)"
+repo="$(cd "$here/../../.." && { pwd -W 2>/dev/null || pwd; })" # (as Windows has it, in Git Bash.)
 gd="${GD:-gd}"
 limit="${TIMEOUT:-300}"
 work="$(mktemp -d)"
