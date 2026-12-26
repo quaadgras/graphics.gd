@@ -109,3 +109,21 @@ func TestToFloatLeadingSpace(t *testing.T) {
 		t.Errorf("ToFloat(\" -0.0001\") = %v, want about -0.0001", got)
 	}
 }
+
+func TestPadDecimals(t *testing.T) {
+	if got := String.PadDecimals("10.10", 4); got != "10.1000" {
+		t.Errorf("PadDecimals(10.10, 4) = %q, want \"10.1000\"", got)
+	}
+	if got := String.PadDecimals("10.10", 1); got != "10.1" {
+		t.Errorf("PadDecimals(10.10, 1) = %q, want \"10.1\"", got)
+	}
+}
+
+func TestCountEmptyNeedle(t *testing.T) {
+	if got := String.CountStrict("", "Test"); got != 0 {
+		t.Errorf("CountStrict(\"\") = %d, want 0", got)
+	}
+	if got := String.Count("", "Test"); got != 0 {
+		t.Errorf("Count(\"\") = %d, want 0", got)
+	}
+}

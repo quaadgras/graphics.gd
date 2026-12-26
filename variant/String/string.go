@@ -626,11 +626,17 @@ func Contains[A, B Any](what A, s B) bool { //gd:String.containsn
 
 // CountStrict returns the number of occurrences of the case-sensitive substring.
 func CountStrict[S Any](what S, s S) int { //gd:String.count
+	if As[string](what) == "" {
+		return 0
+	}
 	return strings.Count(As[string](s), As[string](what))
 }
 
 // Count returns the number of occurrences of the substring, ignoring case.
 func Count[D Any, S Any](what D, s S) int { //gd:String.countn
+	if As[string](what) == "" {
+		return 0
+	}
 	return strings.Count(strings.ToLower(As[string](s)), strings.ToLower(As[string](what)))
 }
 
@@ -1050,10 +1056,26 @@ func PadDecimals[S Any](s S, digits int) S { //gd:String.pad_decimals
 	if !IsValidFloat(s) {
 		return s
 	}
-	var result Unicode = builder()
-	result = Append(result, From(s))
-	result = Append(result, From(strings.Repeat("0", Length(s)-FindIndex(s, ".")+digits+1)))
-	return As[S](result)
+	str := As[string](s)
+	part, frac, hasDot := strings.Cut(str, ".")
+	if digits < 0 {
+		digits = 0
+	}
+	if !hasDot {
+		if digits == 0 {
+			return s
+		}
+		return As[S](part + "." + strings.Repeat("0", digits))
+	}
+	if len(frac) > digits {
+		frac = frac[:digits]
+	} else {
+		frac += strings.Repeat("0", digits-len(frac))
+	}
+	if digits == 0 {
+		return As[S](part)
+	}
+	return As[S](part + "." + frac)
 }
 
 // PadZeros formats the string representing a number to have an exact number of digits before
