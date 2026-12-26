@@ -55,6 +55,21 @@ func main() {
 	}
 }
 
+// editorIsOpen reports whether an editor has the project in the directory open,
+// on Windows: Godot loads a copy of a library that can be reloaded, named with a
+// ~ before it, and nothing can delete that while it is loaded. The next editor
+// cannot write its own copy, for the same reason, and says no more than that.
+// One that is left of an editor that crashed is deleted here.
+func editorIsOpen(graphics string) bool {
+	copies, _ := filepath.Glob(filepath.Join(graphics, "~*.host.dll"))
+	for _, path := range copies {
+		if err := os.Remove(path); err != nil && !os.IsNotExist(err) {
+			return true
+		}
+	}
+	return false
+}
+
 // trimTarget takes the space off the end of what gd is to build for, which cmd
 // puts there: "set GOOS=web && gd run" sets it to "web ".
 func trimTarget() {
@@ -580,6 +595,9 @@ func gd(args ...string) error {
 		}
 		if runtime.GOOS == "android" {
 			return openAndroidEditorApp(editorArgs)
+		}
+		if runtime.GOOS == "windows" && editorIsOpen(".") {
+			fmt.Fprintln(os.Stderr, "gd: this project is already open in an editor, which on Windows has its Go code to itself: this one opens without the project's classes, close both and run gd again")
 		}
 		return tooling.Godot.Exec(append([]string{"-e"}, editorArgs...)...)
 	default:
