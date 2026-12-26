@@ -37,7 +37,8 @@ func main() {
 	if runtime.GOOS != "darwin" {
 		os.Unsetenv("SDKROOT")
 	}
-	shim.Run()       // gd doubles as the compilers of the SDKs an engine build expects.
+	shim.Run() // gd doubles as the compilers of the SDKs an engine build expects.
+	trimTarget()
 	runProjectTool() // the version of gd that the project asks for, if this is not it.
 	if err := gd(os.Args[1:]...); err != nil {
 		var failed tooling.Failed
@@ -47,6 +48,16 @@ func main() {
 		fmt.Fprintln(os.Stderr, err)
 		fmt.Fprintln(os.Stderr, "\nis this error unexpected? open an issue! https://github.com/quaadgras/graphics.gd/issues/new/choose")
 		os.Exit(1)
+	}
+}
+
+// trimTarget takes the space off the end of what gd is to build for, which cmd
+// puts there: "set GOOS=web && gd run" sets it to "web ".
+func trimTarget() {
+	for _, env := range []string{"GOOS", "GOARCH"} {
+		if value := os.Getenv(env); value != strings.TrimSpace(value) {
+			os.Setenv(env, strings.TrimSpace(value))
+		}
 	}
 }
 
@@ -139,7 +150,7 @@ func builderFor(goos string) Builder {
 		os.Setenv("GOARCH", "arm64")
 		return builder.Switch{}
 	default:
-		fmt.Fprint(os.Stderr, "gd: unsupported GOOS '"+goos+"'\n")
+		fmt.Fprint(os.Stderr, "gd: unsupported GOOS '"+goos+"', gd builds for: windows, linux, musl, macos, android, ios, web, metaquest, godot, xbox, ps5, switch\n")
 		os.Exit(1)
 		return nil
 	}
