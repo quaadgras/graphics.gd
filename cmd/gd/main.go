@@ -524,11 +524,6 @@ func gd(args ...string) error {
 		fmt.Fprintln(os.Stderr, "gd: build failed, launching the previous build — hot reload picks up fixes:", err)
 		tooling.Godot.Path = stale
 	}
-	if project.IncludesGo {
-		if err := libdocs.Process(project.Directory, project.GraphicsDirectory); err != nil {
-			return xray.New(err)
-		}
-	}
 	var editorArgs []string
 	if len(args) > 0 && strings.HasPrefix(args[0], "-") {
 		editorArgs = args
@@ -553,6 +548,13 @@ func gd(args ...string) error {
 			fmt.Fprintln(os.Stderr, "gd: the project does not compile yet (see above): the editor opens without its classes, and loads them once the code is fixed and saved")
 			if err := platform.Build(hostPackage); err != nil {
 				fmt.Fprintln(os.Stderr, "gd: launching with the previous build, if any:", err)
+			}
+		} else if project.IncludesGo {
+			// The editor alone reads it (see classdb's registration). It is
+			// of the types of what was just built, with the flags that it was
+			// built with: with any other, go compiles every package again.
+			if err := libdocs.Process(project.Directory, project.GraphicsDirectory, tooling.Built); err != nil {
+				fmt.Fprintln(os.Stderr, "gd: the editor has no documentation of the project's classes:", err)
 			}
 		}
 		if err := os.Chdir(project.GraphicsDirectory); err != nil {

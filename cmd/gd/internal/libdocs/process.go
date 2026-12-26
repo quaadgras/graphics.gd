@@ -10,9 +10,10 @@ import (
 )
 
 // Process writes the documentation of the Go code at packagePath to the
-// library_documentation.xml of its Godot project, at graphicsPath.
-func Process(packagePath, graphicsPath string) error {
-	pkgsDocs, err := parseDocumentation(packagePath)
+// library_documentation.xml of its Godot project, at graphicsPath. The flags
+// are those of go build that the code was built with.
+func Process(packagePath, graphicsPath string, flags []string) error {
+	pkgsDocs, err := parseDocumentation(packagePath, flags)
 	if err != nil {
 		return fmt.Errorf("failed to parse documentation from Go source: %w", err)
 	}

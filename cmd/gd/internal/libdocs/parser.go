@@ -14,10 +14,12 @@ import (
 	"graphics.gd/variant/String"
 )
 
-func parseDocumentation(path string) (docgen.XML, error) {
+func parseDocumentation(path string, flags []string) (docgen.XML, error) {
 	cfg := &packages.Config{
 		Mode: packages.NeedName | packages.NeedFiles | packages.NeedSyntax | packages.NeedTypes | packages.NeedImports,
 		Dir:  path,
+
+		BuildFlags: flags,
 	}
 	if os.Getenv("GOARCH") == "thasm" {
 		// compiler.gd's architecture for arm64's code that an engine

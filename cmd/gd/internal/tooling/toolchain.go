@@ -235,7 +235,13 @@ func (exe toolchain) Action(name string, suffix_args []string, args ...string) e
 	cmd.Stderr = os.Stderr
 	cmd.Stdout = os.Stdout
 	cmd.Stdin = os.Stdin
-	return exe.failed(cmd.Run())
+	if err := exe.failed(cmd.Run()); err != nil {
+		return err
+	}
+	if exe.Name == "go" && name == "build" {
+		Built = buildFlags(cmd.Args[2:])
+	}
+	return nil
 }
 
 func (exe toolchain) Output(args ...string) (string, error) {

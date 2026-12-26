@@ -101,3 +101,34 @@ func SetOverlay(name string, replace map[string]string) {
 		AddGoFlag("-overlay=" + path)
 	}
 }
+
+// Built has the flags of the last go build that succeeded, for a go list that
+// is to find what it compiled in the build cache.
+var Built []string
+
+// buildFlags returns the flags among the arguments of a go build, but for
+// the one that names its output, which is not one of go list's.
+func buildFlags(args []string) []string {
+	var flags []string
+	for i := 0; i < len(args); i++ {
+		name, _, inline := strings.Cut(args[i], "=")
+		if !strings.HasPrefix(name, "-") {
+			continue // the package.
+		}
+		name = "-" + strings.TrimLeft(name, "-")
+		flag := args[i]
+		if !inline {
+			switch name {
+			case "-o", "-tags", "-overlay", "-gcflags", "-ldflags", "-asmflags", "-buildmode", "-mod", "-modfile", "-p", "-pgo", "-pkgdir", "-toolexec":
+				if i++; i == len(args) {
+					return flags
+				}
+				flag += "=" + args[i]
+			}
+		}
+		if name != "-o" {
+			flags = append(flags, flag)
+		}
+	}
+	return flags
+}

@@ -73,6 +73,8 @@ func outsideModuleCache(path string) string {
 	}
 	// what runs this gd may have said where its go is (go tool does).
 	os.Setenv("GOROOT", link)
+	// and what looks for go by itself is to build with the same one.
+	os.Setenv("PATH", filepath.Dir(command)+string(os.PathListSeparator)+os.Getenv("PATH"))
 	return command
 }
 
