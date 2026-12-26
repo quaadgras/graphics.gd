@@ -46,6 +46,10 @@ func main() {
 			os.Exit(failed.Status.ExitCode())
 		}
 		fmt.Fprintln(os.Stderr, err)
+		var none project.NoProject
+		if errors.As(err, &none) {
+			os.Exit(1)
+		}
 		fmt.Fprintln(os.Stderr, "\nis this error unexpected? open an issue! https://github.com/quaadgras/graphics.gd/issues/new/choose")
 		os.Exit(1)
 	}

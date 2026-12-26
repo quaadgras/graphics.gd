@@ -136,6 +136,25 @@ type Builder interface {
 	Test(...string) error      // go test
 }
 
+// NoProject is what [Setup] fails with where there is no project, which is no
+// fault of gd's.
+type NoProject struct{ Directory string }
+
+func (err NoProject) Error() string {
+	return fmt.Sprintf(`gd: there is no project in %s, or in a folder that it is in
+Run gd in the folder of a project: one with Go files that import graphics.gd/startup, or a project.godot.
+To start a new one, save this as main.go in a folder of its own, and run gd there:
+
+	package main
+
+	import "graphics.gd/startup"
+
+	func main() {
+		startup.LoadingScene()
+		startup.Scene()
+	}`, err.Directory)
+}
+
 func Setup(build_godot func() error) error {
 	defer SetupVersion()
 	wd, err := os.Getwd()
@@ -151,7 +170,7 @@ func Setup(build_godot func() error) error {
 	kind, wd := Detect(wd, os.Args[1:])
 	switch kind {
 	case Nothing:
-		return fmt.Errorf("gd requires your project to have either a go.mod file or a project.godot")
+		return NoProject{wd}
 	case Go:
 		return fmt.Errorf("gd: %s is an ordinary Go module, not a graphics.gd project", wd)
 	case Godot:
