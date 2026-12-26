@@ -10,6 +10,7 @@ import (
 
 	"golang.org/x/mod/modfile"
 
+	"graphics.gd/cmd/gd/internal/gdpaths"
 	"graphics.gd/cmd/gd/internal/tooling"
 )
 
@@ -118,6 +119,14 @@ func runProjectTool() {
 	cmd := exec.Command(goPath, append([]string{"tool", toolPackage}, os.Args[1:]...)...)
 	cmd.Env = append(toolEnviron, toolEnv+"="+string(blob))
 	cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr
+	// go says nothing as it builds that gd, which it does the first time.
+	built := filepath.Join(gdpaths.Lib, "tool", required)
+	if _, err := os.Stat(built); err != nil {
+		fmt.Fprintf(os.Stderr, "gd: this project uses gd %s, which is built the first time that it is run\n", required)
+		if os.MkdirAll(filepath.Dir(built), 0o755) == nil {
+			os.WriteFile(built, nil, 0o644)
+		}
+	}
 	if err := cmd.Run(); err != nil {
 		if exit, ok := err.(*exec.ExitError); ok {
 			os.Exit(exit.ExitCode())
