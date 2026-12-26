@@ -39,6 +39,13 @@ var runtimeArmEntryPC uintptr
 //go:linkname runtimeFrameCgoPC
 var runtimeFrameCgoPC uintptr
 
+// runtimeAtExitPC receives (same push mechanism as runtimePCs) the ABIInternal
+// PC of the overlay's fastcbAtExit (see AtExit), 0 when the overlay is absent
+// or older.
+//
+//go:linkname runtimeAtExitPC
+var runtimeAtExitPC uintptr
+
 // Arming state: the overlay publishes its hook PCs only at the first C->Go
 // callback, which is AFTER package init (in a c-shared build, package inits
 // run while the library loads, before the engine makes any call). armEntry

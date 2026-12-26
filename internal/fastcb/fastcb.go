@@ -84,6 +84,21 @@ func FrameCgo(on bool) {
 	}
 }
 
+// AtExit has os.Exit call f before the process ends, on the goroutine that
+// calls os.Exit, with an exit code of 0 or, if onFailure, any. What was added
+// last is called first. It reports false, and does nothing, without the
+// patched runtime.
+func AtExit(f func(), onFailure bool) bool {
+	if runtimeAtExitPC == 0 {
+		return false
+	}
+	fv := funcval{fn: runtimeAtExitPC}
+	fp := unsafe.Pointer(&fv)
+	(*(*func(f func(), onFailure bool))(unsafe.Pointer(&fp)))(f, onFailure)
+	runtime.KeepAlive(&fv)
+	return true
+}
+
 // Resident reports whether resident-callback mode is currently engaged.
 // Main thread only. When true, outbound engine calls should go through CallC
 // (with non-moving staging memory) so callbacks nested inside them take the

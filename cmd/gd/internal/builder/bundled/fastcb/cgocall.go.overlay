@@ -88,6 +88,7 @@ import (
 	"internal/abi"
 	"internal/goarch"
 	"internal/goexperiment"
+	"internal/runtime/exithook"
 	"internal/runtime/sys"
 	"unsafe"
 )
@@ -400,6 +401,20 @@ var graphicsFastcbArmEntryPC uintptr
 //go:linkname graphicsFastcbFrameCgoPC graphics.gd/internal/fastcb.runtimeFrameCgoPC
 var graphicsFastcbFrameCgoPC uintptr
 
+// graphicsAtExitPC aliases graphics.gd/internal/fastcb's runtimeAtExitPC,
+// publishing fastcbAtExit (same push mechanism and skew tolerance as
+// graphicsFastcbArmEntryPC).
+//
+//go:linkname graphicsAtExitPC graphics.gd/internal/fastcb.runtimeAtExitPC
+var graphicsAtExitPC uintptr
+
+// fastcbAtExit has os.Exit run f before the process ends, on the goroutine
+// that called it: a test binary's main function ends in one, and graphics.gd
+// has an engine to close before that.
+func fastcbAtExit(f func(), onFailure bool) {
+	exithook.Add(exithook.Hook{F: f, RunOnFailure: onFailure})
+}
+
 // Direct virtual-call entry state (see fastcb_callc_amd64.s). fastcbEntryFn
 // is the graphics.gd dispatch target; fastcbEntryFallback the stock
 // five-argument virtual entry the thunk tail-jumps to whenever the fast
@@ -654,6 +669,7 @@ func cgocallbackg(fn, frame unsafe.Pointer, ctxt uintptr) {
 		graphicsFastcbCallCFastPC = fastcbCallCFastPC()
 		graphicsFastcbArmEntryPC = abi.FuncPCABIInternal(fastcbArmEntry)
 		graphicsFastcbFrameCgoPC = abi.FuncPCABIInternal(fastcbFrameCgo)
+		graphicsAtExitPC = abi.FuncPCABIInternal(fastcbAtExit)
 		graphicsFastcbPCs[0] = abi.FuncPCABIInternal(fastcbSetResident)
 	}
 

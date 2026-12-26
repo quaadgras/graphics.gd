@@ -273,6 +273,7 @@ func init() {
 			// (android), route the test output somewhere the harness can read
 			// it back. No-op elsewhere. Must run before the test main starts.
 			prepareTestOutput()
+			closeEngineAfterTests()
 			go main()
 		}
 		Callable.Cycle()

@@ -43,3 +43,6 @@ func initCallC() {}
 // the PC stays zero and FrameCgo no-ops (the static Scene loop then runs
 // its frames through the raw asmcgocall path as before).
 var runtimeFrameCgoPC uintptr
+
+// Nor does it carry the one that AtExit calls.
+var runtimeAtExitPC uintptr

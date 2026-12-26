@@ -64,6 +64,11 @@ jobs:
           go get -tool graphics.gd/cmd/gd
           "$repo/cmd/gd/gd.exe" run --headless --quit-after 100 2>&1 | tee run.log
           grep -a "hello from Go" run.log
+          # tests that leak nothing end with no word of a leak from the engine.
+          printf 'package main\n\nimport "testing"\n\nfunc TestIt(t *testing.T) {}\n' > main_test.go
+          "$repo/cmd/gd/gd.exe" test 2>&1 | tee test.log
+          grep -a "^PASS" test.log
+          ! grep -aE "leaked|at exit" test.log
         shell: bash
 
       - name: The editor
