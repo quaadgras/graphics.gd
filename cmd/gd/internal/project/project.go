@@ -523,19 +523,23 @@ func importProject(force bool) error {
 // EditorIsOpen reports whether an editor has the project in the directory open,
 // on Windows: Godot loads a copy of a library that can be reloaded, named with a
 // ~ before it, and nothing can delete that while it is loaded. The next editor
-// cannot write its own copy, for the same reason, and says no more than that.
-// One that is left of an editor that crashed is deleted here.
+// fails to write its own copy, says so, and tries again: Windows then renames the
+// one that is in use (to ~windows_amd64.host.dll~RF1d38a1de.TMP), which nothing
+// deletes afterwards. Those that no editor has loaded any more are deleted here.
 func EditorIsOpen(graphics string) bool {
 	if runtime.GOOS != "windows" {
 		return false
 	}
-	copies, _ := filepath.Glob(filepath.Join(graphics, "~*.host.dll"))
-	for _, path := range copies {
-		if err := os.Remove(path); err != nil && !os.IsNotExist(err) {
-			return true
+	open := false
+	for _, pattern := range []string{"~*.host.dll", "~*.host.dll~RF*.TMP"} {
+		copies, _ := filepath.Glob(filepath.Join(graphics, pattern))
+		for _, path := range copies {
+			if err := os.Remove(path); err != nil && !os.IsNotExist(err) {
+				open = true
+			}
 		}
 	}
-	return false
+	return open
 }
 
 // listExtensionBeforeImport lists the extension of a project that has been
