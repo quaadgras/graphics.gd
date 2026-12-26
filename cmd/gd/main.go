@@ -699,6 +699,13 @@ func release(platform Builder, GOOS, GOARCH string, args ...string) error {
 	if err := prepareRelease(GOOS, GOARCH); err != nil {
 		return err
 	}
+	if (runtime.GOOS == "windows" || runtime.GOOS == "darwin") && project.IncludesGo {
+		// the library for this machine's editor is built by gd run and gd,
+		// and the export has no use of it, but the engine looks for it.
+		if built, _ := filepath.Glob(filepath.Join(project.GraphicsDirectory, "*.editor.*")); len(built) == 0 {
+			fmt.Fprintln(os.Stderr, "gd: errors here about the GDExtension dynamic library of go.gdextension do not matter, the export does not load it")
+		}
+	}
 	return platform.BuildMain(append([]string{"-ldflags=-s -w"}, args...)...)
 }
 
