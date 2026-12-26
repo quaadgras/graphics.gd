@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"strconv"
 	"strings"
 
 	"graphics.gd/cmd/gd/internal/tooling"
@@ -52,6 +53,12 @@ func setupGodot(dir string, build_godot func() error) error {
 // has not. It is what the editor offers to do when such a preset is added.
 func RequireETC2ASTC() error {
 	return setProjectSetting("[rendering]", "textures/vram_compression/import_etc2_astc", "true", true)
+}
+
+// SetSetting gives a setting in a section of project.godot a text, unless it has that
+// already.
+func SetSetting(section, key, value string) error {
+	return setProjectSetting("["+section+"]", key, strconv.Quote(value), false)
 }
 
 // setProjectSetting gives a setting of project.godot the value, written as

@@ -3,8 +3,6 @@ package builder
 import (
 	"bufio"
 	"bytes"
-	"context"
-	"crypto"
 	"crypto/rand"
 	"crypto/rsa"
 	"crypto/x509"
@@ -12,7 +10,6 @@ import (
 	"embed"
 	"errors"
 	"fmt"
-	"io"
 	"math/big"
 	"os"
 	"os/exec"
@@ -22,15 +19,10 @@ import (
 	"strconv"
 	"strings"
 	"sync"
-	"syscall"
 	"time"
 
 	"github.com/pavlo-v-chernykh/keystore-go/v4"
-	"golang.org/x/term"
-	"graphics.gd/cmd/gd/internal/cryptic"
-	"graphics.gd/cmd/gd/internal/cryptic/certloader"
-	"graphics.gd/cmd/gd/internal/cryptic/signjar"
-	"graphics.gd/cmd/gd/internal/cryptic/zipslicer"
+	"graphics.gd/cmd/gd/internal/ask"
 	"graphics.gd/cmd/gd/internal/gdpaths"
 	"graphics.gd/cmd/gd/internal/project"
 	"graphics.gd/cmd/gd/internal/tooling"
@@ -208,7 +200,10 @@ func setupHostExportTools(debug_keystore string) error {
 		// Create self-signed certificate
 		notBefore := time.Now()
 		notAfter := notBefore.Add(10000 * 24 * time.Hour) // 10,000 days
-		serialNumber, _ := rand.Int(rand.Reader, new(big.Int).Lsh(big.NewInt(1), 128))
+		serialNumber, err := rand.Int(rand.Reader, new(big.Int).Lsh(big.NewInt(1), 128))
+		if err != nil {
+			return xray.New(err)
+		}
 
 		certTemplate := x509.Certificate{
 			SerialNumber: serialNumber,
@@ -240,7 +235,7 @@ func setupHostExportTools(debug_keystore string) error {
 
 		// Create keystore
 		ks := keystore.New()
-		ks.SetPrivateKeyEntry("androiddebugkey", keystore.PrivateKeyEntry{
+		if err := ks.SetPrivateKeyEntry("androiddebugkey", keystore.PrivateKeyEntry{
 			PrivateKey:   privateKeyDER,
 			CreationTime: time.Now(),
 			CertificateChain: []keystore.Certificate{
@@ -249,7 +244,9 @@ func setupHostExportTools(debug_keystore string) error {
 					Content: certDER,
 				},
 			},
-		}, []byte("android"))
+		}, []byte("android")); err != nil {
+			return xray.New(err)
+		}
 
 		// Write to file
 		f, err := os.OpenFile(debug_keystore, os.O_CREATE|os.O_WRONLY, 0600)
@@ -1138,63 +1135,7 @@ func (android Android) packageAab(apkPath string) error {
 		return xray.New(err)
 	}
 	fmt.Println("\nBuilt Version", project.Name, project.Version, "("+strconv.Itoa(version_code)+")")
-	fmt.Println("\nFor the .aab to be elligible for upload to Play Console, gd can sign it with an Upload Key derived from a passphrase.")
-	fmt.Println("This means, you don't need to manage any keys and as long as you use Google Play's App Signing and use the same password ")
-	fmt.Println("(and project name) each build. If you forget this or change the project's name, you'll need Google to reset the Upload Key.")
-	fmt.Println("\nLeave the passphrase blank if you would prefer to manage your own Upload Key / App Signing, ie. keystore/jarsigner.")
-	var password string
-	for {
-		fmt.Print("\nProvide passphrase: ")
-		bytePassword, err := term.ReadPassword(int(syscall.Stdin))
-		if err != nil {
-			return nil
-		}
-		fmt.Println()
-		password = string(bytePassword)
-		if password == "" {
-			fmt.Println("\nsigning skipped, you will need to sign the .aab yourself before uploading to Play Console")
-			return nil
-		}
-		fmt.Print("Confirm passphrase: ")
-		bytePassword, err = term.ReadPassword(int(syscall.Stdin))
-		if err != nil {
-			fmt.Println("\nsigning skipped, you will need to sign the .aab yourself before uploading to Play Console")
-			return nil
-		}
-		fmt.Println()
-		if password != string(bytePassword) {
-			fmt.Println("passphrases do not match, please try again")
-			continue
-		}
-		break
-	}
-	key, cert, err := cryptic.DeterministicCertificate(password, project.Name)
-	if err != nil {
-		return xray.New(err)
-	}
-	aab, err := os.Open(filepath.Join(project.ReleasesDirectory, "android", project.Name+".aab"))
-	if err != nil {
-		return xray.New(err)
-	}
-	r, w := io.Pipe()
-	go func() {
-		_ = w.CloseWithError(zipslicer.ZipToTar(aab, w))
-	}()
-	digest, err := signjar.DigestJarStream(r, crypto.SHA256)
-	if err != nil {
-		return xray.New(err)
-	}
-	patch, _, err := digest.Sign(context.Background(), &certloader.Certificate{
-		Leaf:       cert,
-		PrivateKey: key,
-	}, "upload", false, false, false)
-	if _, err := aab.Seek(0, io.SeekStart); err != nil {
-		return xray.New(err)
-	}
-	if err := patch.Apply(aab, filepath.Join(project.ReleasesDirectory, "android", project.Name+".aab")); err != nil {
-		return xray.New(err)
-	}
-	return nil
+	return xray.New(signForUpload(filepath.Join(project.ReleasesDirectory, "android", project.Name+".aab"), project.Name, ask.At(os.Stdin, os.Stdout)))
 }
 
 // buildMainOnDevice exports the android APK on-device (Termux). The static
