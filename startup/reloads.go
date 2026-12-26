@@ -1319,8 +1319,11 @@ func reloadsRun() {
 		config = config.WithFSConfig(fs)
 		for _, env := range os.Environ() {
 			// Windows keeps hidden per-drive working directories in entries
-			// named "=C:" etc, which wazero rejects as an empty key.
-			if k, v, ok := strings.Cut(env, "="); ok && k != "" && !(hostRoot && k == "PWD") {
+			// named "=C:" etc, which wazero rejects as an empty key. PWD is
+			// the guest's working directory, which is not where the shell
+			// was (Git Bash on Windows has a PWD, of the folder that gd was
+			// run in): without one it is the root, the project's own.
+			if k, v, ok := strings.Cut(env, "="); ok && k != "" && k != "PWD" {
 				config = config.WithEnv(k, v)
 			}
 		}
