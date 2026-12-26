@@ -617,7 +617,14 @@ func gd(args ...string) error {
 		}
 		switch args[0] {
 		case "build":
-			return release(platform, GOOS, GOARCH, args[1:]...)
+			path, unknown := builder.ReleasePath(GOOS, GOARCH)
+			if err := release(platform, GOOS, GOARCH, args[1:]...); err != nil {
+				return err
+			}
+			if unknown == nil {
+				fmt.Fprint(os.Stderr, built(path))
+			}
+			return nil
 		case "install":
 			if err := builder.CanInstall(GOOS, GOARCH); err != nil {
 				return err
@@ -676,6 +683,22 @@ func release(platform Builder, GOOS, GOARCH string, args ...string) error {
 		return err
 	}
 	return platform.BuildMain(append([]string{"-ldflags=-s -w"}, args...)...)
+}
+
+// built says where the release at path is, and that it is more than one file, if
+// it is there.
+func built(path string) string {
+	entries, err := os.ReadDir(filepath.Dir(path))
+	if _, missing := os.Stat(path); err != nil || missing != nil {
+		return ""
+	}
+	if abs, err := filepath.Abs(path); err == nil {
+		path = abs
+	}
+	if len(entries) > 1 {
+		return fmt.Sprintf("gd: built %s, which needs the files beside it\n", path)
+	}
+	return fmt.Sprintf("gd: built %s\n", path)
 }
 
 // prepareRelease checks for what a release build for GOOS/GOARCH needs.
