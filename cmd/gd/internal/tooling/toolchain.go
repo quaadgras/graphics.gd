@@ -461,6 +461,14 @@ func (exe *toolchain) LookupPlatform(GOOS, GOARCH string) (string, error) {
 		url = variables.Replace(exe.DownloadURL)
 	}
 	if url == "" || strings.Contains(url, "$(MISSING)") {
+		if exe.Name == "go" {
+			// not one that may get the version that is needed (see newerGo).
+			if path, err := exec.LookPath(found); err == nil {
+				version, _, _ := exe.reported(path)
+				return "", fmt.Errorf("gd: Go %s is needed, and %s is %q, which GOTOOLCHAIN (see go env GOTOOLCHAIN) keeps from downloading a newer one: set that to auto, or install Go %s from %s",
+					exe.Version, path, version, exe.Version, "https://go.dev/dl")
+			}
+		}
 		return "", fmt.Errorf(
 			"'%v' %s not found in $PATH (required for %v) and no automatic-download is available, please install it, ie. %v",
 			name, exe.Version, exe.RequiredFor, exe.DownloadHint,

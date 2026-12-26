@@ -53,6 +53,8 @@ esac
 		if test.want == "" {
 			if err == nil {
 				t.Errorf("GOTOOLCHAIN=%s: found %s", test.setting, path)
+			} else if !strings.Contains(err.Error(), "go1.26.5") || !strings.Contains(err.Error(), "GOTOOLCHAIN") {
+				t.Errorf("GOTOOLCHAIN=%s: does not say why: %v", test.setting, err)
 			}
 			if os.Getenv("GOTOOLCHAIN") != "" {
 				t.Errorf("GOTOOLCHAIN=%s: left as %s", test.setting, os.Getenv("GOTOOLCHAIN"))
