@@ -6,6 +6,7 @@ import (
 	"os"
 	"testing"
 
+	_ "github.com/splizard/godot" // the engine
 	"graphics.gd/startup"
 )
 

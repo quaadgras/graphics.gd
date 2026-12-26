@@ -22,9 +22,15 @@ import (
 	"graphics.gd/internal/threadcheck"
 	"graphics.gd/variant/Callable"
 	"graphics.gd/variant/Float"
-
-	_ "github.com/splizard/godot" // the engine, which cmd/cc translates to Go
 )
+
+// The engine is a package, which cmd/cc translates to Go and the program
+// imports in a file with the cpp tag:
+//
+//	import _ "github.com/splizard/godot"
+//
+// It is not imported here, as go mod tidy and go get do not look at build tags:
+// every program that uses graphics.gd would download the engine's source.
 
 // The engine is part of the program, which starts it.
 
