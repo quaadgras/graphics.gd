@@ -41,6 +41,20 @@ func TestEditorIsOpen(t *testing.T) {
 			t.Fatal(err)
 		}
 		open := EditorIsOpen(dir)
+		if !MakeWayForEditor(dir) {
+			t.Errorf("%s is loaded, and the next editor is not told", name)
+		}
+		// the next editor writes its own, and closes.
+		own := filepath.Join(dir, "~windows_amd64.host.dll")
+		if _, err := os.Stat(own); !os.IsNotExist(err) {
+			t.Errorf("%s is in the way of the next editor: %v", name, err)
+		}
+		if err := os.WriteFile(own, blob, 0o755); err != nil {
+			t.Error(err)
+		}
+		if !EditorIsOpen(dir) {
+			t.Errorf("%s is loaded, and the editor is not seen once its library is renamed", name)
+		}
 		stdin.Close()
 		cmd.Wait()
 		if !open {
@@ -50,8 +64,8 @@ func TestEditorIsOpen(t *testing.T) {
 		if EditorIsOpen(dir) {
 			t.Errorf("%s is left of an editor that is closed, and it is said to be open", name)
 		}
-		if _, err := os.Stat(path); !os.IsNotExist(err) {
-			t.Errorf("%s was not deleted: %v", name, err)
+		if left, _ := os.ReadDir(dir); len(left) != 0 {
+			t.Errorf("%s was not deleted: %v", name, left)
 		}
 	}
 }

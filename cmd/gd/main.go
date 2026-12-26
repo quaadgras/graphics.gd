@@ -629,8 +629,8 @@ func gd(args ...string) error {
 		if runtime.GOOS == "android" {
 			return openAndroidEditorApp(editorArgs)
 		}
-		if project.EditorIsOpen(".") {
-			fmt.Fprintln(os.Stderr, "gd: this project is already open in another editor: errors below about copying or loading its library do not matter, this editor tries again and then has the project's classes")
+		if project.MakeWayForEditor(".") {
+			fmt.Fprintln(os.Stderr, "gd: this project is already open in another editor")
 		}
 		opened := time.Now()
 		err := tooling.Godot.Exec(append([]string{"-e"}, editorArgs...)...)

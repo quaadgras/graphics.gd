@@ -542,6 +542,22 @@ func EditorIsOpen(graphics string) bool {
 	return open
 }
 
+// MakeWayForEditor is called before an editor opens the project in the
+// directory, and reports what [EditorIsOpen] does. The copy of the library that
+// another editor has loaded is renamed here, to a name as Windows would give it,
+// so that this editor can write its own the first time that it tries.
+func MakeWayForEditor(graphics string) bool {
+	if !EditorIsOpen(graphics) {
+		return false
+	}
+	copies, _ := filepath.Glob(filepath.Join(graphics, "~*.host.dll"))
+	for _, path := range copies {
+		// if this fails, the engine says so, and tries again.
+		os.Rename(path, fmt.Sprintf("%s~RF%x.TMP", path, time.Now().UnixNano()))
+	}
+	return true
+}
+
 // listExtensionBeforeImport lists the extension of a project that has been
 // built, but has no .godot directory (it was deleted, or not copied with the
 // rest), for the import that makes a new one. An importer that comes across an
