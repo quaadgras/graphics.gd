@@ -121,6 +121,7 @@ func SetupVersion() {
 		return
 	}
 	for line := range bytes.SplitSeq(project, []byte("\n")) {
+		line = bytes.TrimSpace(line) // git gives a file \r\n on Windows.
 		if bytes.HasPrefix(line, []byte("config/version=\"")) {
 			Version = strings.TrimSuffix(strings.TrimPrefix(string(line), "config/version=\""), "\"")
 			return

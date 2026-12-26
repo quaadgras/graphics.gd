@@ -1,11 +1,13 @@
 .godot
 *.so
 *.dll
+*.dll~
 *.dylib
 *.exe
 *.a
 *.xcframework
 library_documentation.xml
+library.wasm*
 musl_amd64.editor
 musl_arm64.editor
 musl_*.editor.*
