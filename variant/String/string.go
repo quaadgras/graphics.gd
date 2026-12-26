@@ -643,7 +643,30 @@ func Count[D Any, S Any](what D, s S) int { //gd:String.countn
 // Dedent returns a copy of the string with indentation (leading tabs and spaces)
 // removed. See also [Indent] to add indentation.
 func Dedent[S Any](s S) S { //gd:String.dedent
-	return As[S](strings.TrimLeftFunc(As[string](s), unicode.IsSpace))
+	// Godot dedent: the first non-empty line's leading whitespace is the
+	// indent; each later line is stripped of that indent, up to the first
+	// position where it deviates.
+	lines := strings.Split(As[string](s), "\n")
+	indent := ""
+	found := false
+	for _, line := range lines {
+		if strings.Trim(line, " \t") != "" {
+			indent = line[:len(line)-len(strings.TrimLeft(line, " \t"))]
+			found = true
+			break
+		}
+	}
+	if !found {
+		return s
+	}
+	for i, line := range lines {
+		n := 0
+		for n < len(line) && n < len(indent) && line[n] == indent[n] {
+			n++
+		}
+		lines[i] = line[n:]
+	}
+	return As[S](strings.Join(lines, "\n"))
 }
 
 // Erase returns a string with the character erased at position.
@@ -863,7 +886,18 @@ func HumanReadableSize(size int) string { //gd:String.humanize_size
 //
 // For example, the string can be indented with two tabulations using "\t\t", or four spaces using "    ".
 func Indent[S Any](s, prefix S) S { //gd:String.indent
-	return As[S](strings.ReplaceAll(As[string](s), "\n", "\n"+As[string](prefix)))
+	str, pre := As[string](s), As[string](prefix)
+	var b strings.Builder
+	for i, line := range strings.Split(str, "\n") {
+		if i > 0 {
+			b.WriteByte('\n')
+		}
+		if line != "" {
+			b.WriteString(pre)
+		}
+		b.WriteString(line)
+	}
+	return As[S](b.String())
 }
 
 // Insert inserts what at the given position in the string.

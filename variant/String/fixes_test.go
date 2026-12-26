@@ -127,3 +127,18 @@ func TestCountEmptyNeedle(t *testing.T) {
 		t.Errorf("Count(\"\") = %d, want 0", got)
 	}
 }
+
+func TestIndentFirstLine(t *testing.T) {
+	if got := String.Indent("aaa\nbbb", "\t"); got != "\taaa\n\tbbb" {
+		t.Errorf("Indent = %q, want first line prefixed", got)
+	}
+	if got := String.Indent("empty\n\nline", "\t"); got != "\tempty\n\n\tline" {
+		t.Errorf("Indent with empty line = %q, want empty line unprefixed", got)
+	}
+}
+
+func TestDedentCommonIndent(t *testing.T) {
+	if got := String.Dedent("      aaa\n    bbb"); got != "aaa\nbbb" {
+		t.Errorf("Dedent = %q, want \"aaa\\nbbb\"", got)
+	}
+}
