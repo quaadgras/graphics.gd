@@ -498,8 +498,14 @@ func importProject(force bool) error {
 		// the importer opens the main scene, which can have nodes of them.
 		fmt.Fprintln(os.Stderr, "gd: importing the project's assets, which comes before its Go code is built the first time: errors here about classes or scripts that are missing do not matter")
 	}
+	open := EditorIsOpen(".")
 	if err := tooling.Godot.Exec("--import", "--headless"); err != nil {
-		return xray.New(err)
+		if !open {
+			return xray.New(err)
+		}
+		// it had no extension, which the other editor has, and crashed as it
+		// exits (see listExtensionBeforeImport), with the assets imported.
+		fmt.Fprintln(os.Stderr, "gd: the errors above are of importing the project's assets while the project is open in an editor, and do not matter")
 	}
 	// Godot leaves an .import file alone when the asset's content is unchanged
 	// (only its modification time moved, as after a git checkout), so bring the
@@ -512,6 +518,24 @@ func importProject(force bool) error {
 		}
 	}
 	return xray.New(os.Chdir(current))
+}
+
+// EditorIsOpen reports whether an editor has the project in the directory open,
+// on Windows: Godot loads a copy of a library that can be reloaded, named with a
+// ~ before it, and nothing can delete that while it is loaded. The next editor
+// cannot write its own copy, for the same reason, and says no more than that.
+// One that is left of an editor that crashed is deleted here.
+func EditorIsOpen(graphics string) bool {
+	if runtime.GOOS != "windows" {
+		return false
+	}
+	copies, _ := filepath.Glob(filepath.Join(graphics, "~*.host.dll"))
+	for _, path := range copies {
+		if err := os.Remove(path); err != nil && !os.IsNotExist(err) {
+			return true
+		}
+	}
+	return false
 }
 
 // listExtensionBeforeImport lists the extension of a project that has been
