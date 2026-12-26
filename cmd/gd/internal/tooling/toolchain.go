@@ -239,6 +239,9 @@ func (exe toolchain) Action(name string, suffix_args []string, args ...string) e
 	if exe.Name == "go" {
 		// go says nothing as it compiles, which the first time is a lot.
 		if i := slices.Index(args, "-o"); i >= 0 && i+1 < len(args) {
+			if runtime.GOOS == "windows" {
+				freeOutput(args[i+1])
+			}
 			// (an archive is built under a name of its own each time.)
 			if _, err := os.Stat(args[i+1]); os.IsNotExist(err) && filepath.Ext(args[i+1]) != ".a" {
 				fmt.Fprintln(os.Stderr, "gd: compiling "+filepath.Base(args[i+1])+", which can take a few minutes the first time")
