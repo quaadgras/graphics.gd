@@ -19,6 +19,7 @@ import (
 	"runtime/debug"
 	"slices"
 	"strings"
+	"time"
 
 	"graphics.gd/cmd/gd/internal/builder"
 	"graphics.gd/cmd/gd/internal/project"
@@ -68,6 +69,17 @@ func editorIsOpen(graphics string) bool {
 		}
 	}
 	return false
+}
+
+// endedByProject reports whether err, of an editor that was open for that long,
+// is that the project's own code ended it: with a panic, or log.Fatal.
+func endedByProject(err error, after time.Duration) bool {
+	var failed tooling.Failed
+	if !errors.As(err, &failed) || after > 2*time.Minute {
+		return false
+	}
+	code := failed.Status.ExitCode()
+	return code == 1 || code == 2
 }
 
 // trimTarget takes the space off the end of what gd is to build for, which cmd
@@ -598,6 +610,26 @@ func gd(args ...string) error {
 		}
 		if runtime.GOOS == "windows" && editorIsOpen(".") {
 			fmt.Fprintln(os.Stderr, "gd: this project is already open in an editor, which on Windows has its Go code to itself: this one opens without the project's classes, close both and run gd again")
+		}
+		opened := time.Now()
+		err := tooling.Godot.Exec(append([]string{"-e"}, editorArgs...)...)
+		if !reloadMode || GOOS == "musl" || !endedByProject(err, time.Since(opened)) {
+			return err
+		}
+		// What the editor loads has the project in it, and runs its main
+		// until that has the engine started: a program that panics before
+		// then takes the editor with it, which is where it would be fixed.
+		// The extension with nothing of the project in it runs that apart
+		// from the editor, as each reload does.
+		fmt.Fprintln(os.Stderr, "gd: the project ended as it started (see above), and the editor with it: the editor opens again without the project's classes, and loads them once the code is fixed and saved")
+		if err := os.Chdir(project.Directory); err != nil {
+			return xray.New(err)
+		}
+		if err := platform.Build(hostPackage); err != nil {
+			return xray.New(err)
+		}
+		if err := os.Chdir(project.GraphicsDirectory); err != nil {
+			return xray.New(err)
 		}
 		return tooling.Godot.Exec(append([]string{"-e"}, editorArgs...)...)
 	default:
