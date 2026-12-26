@@ -416,8 +416,17 @@ func (exe *toolchain) LookupPlatform(GOOS, GOARCH string) (string, error) {
 		// just use it.
 		if path, err := exec.LookPath(found); err == nil {
 			if _, ok, _ := exe.reported(path); ok || (exe.Version == "" && exe.VersionPrefix == "") {
+				if exe.Name == "go" {
+					path = outsideModuleCache(path)
+				}
 				exe.Path = path
 				return exe.PathToCommand(), nil
+			}
+			if exe.Name == "go" {
+				if newer := exe.newerGo(path); newer != "" {
+					exe.Path = outsideModuleCache(newer)
+					return exe.PathToCommand(), nil
+				}
 			}
 		}
 	}
@@ -461,6 +470,10 @@ func (exe *toolchain) LookupPlatform(GOOS, GOARCH string) (string, error) {
 		kind = "tar.gz"
 	case strings.HasSuffix(url, ".tar.xz"):
 		kind = "tar.xz"
+	}
+	if kind != "" {
+		// (Windows looks into each file as it is written, of which zig has 20000.)
+		fmt.Fprintf(os.Stderr, "\ngd: installing %s v%s, which can take a few minutes\n", name, exe.Version)
 	}
 	switch {
 	case kind != "" && unzip == "" && !exe.IsApp:
