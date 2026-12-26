@@ -12,7 +12,6 @@ import (
 	"net/netip"
 	"net/url"
 	"path"
-	"path/filepath"
 	"reflect"
 	"regexp"
 	"slices"
@@ -1335,7 +1334,37 @@ func Similarity[S Any](a, b S) Float.X { //gd:String.similarity
 // SimplifyPath converts the string into a canonical path if the string is a valid file path. This
 // is the shortest possible path, without "./", and all the unnecessary ".." and "/".
 func SimplifyPath[S Any](s S) S { //gd:String.simplify_path
-	return As[S](filepath.Clean(As[string](s)))
+	str := As[string](s)
+	// Preserve a protocol prefix such as "res://", like Godot.
+	prefix := ""
+	if i := strings.Index(str, "://"); i > 0 && strings.IndexFunc(str[:i], func(r rune) bool {
+		return !(r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9')
+	}) < 0 {
+		prefix, str = str[:i+3], str[i+3:]
+	}
+	absolute := strings.HasPrefix(str, "/") || strings.HasPrefix(str, "\\")
+	str = strings.ReplaceAll(str, "\\", "/")
+	var dirs []string
+	for _, d := range strings.Split(str, "/") {
+		switch d {
+		case "", ".":
+		case "..":
+			if len(dirs) > 0 && dirs[len(dirs)-1] != ".." {
+				dirs = dirs[:len(dirs)-1]
+			} else if absolute && len(dirs) == 0 {
+				// Drop ".." at the root of an absolute path.
+			} else {
+				dirs = append(dirs, d)
+			}
+		default:
+			dirs = append(dirs, d)
+		}
+	}
+	out := strings.Join(dirs, "/")
+	if absolute {
+		out = "/" + out
+	}
+	return As[S](prefix + out)
 }
 
 // Splits returns a sequence of substrings by splitting the string using a delimiter. If the delimiter

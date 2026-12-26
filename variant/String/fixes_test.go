@@ -142,3 +142,18 @@ func TestDedentCommonIndent(t *testing.T) {
 		t.Errorf("Dedent = %q, want \"aaa\\nbbb\"", got)
 	}
 }
+
+func TestSimplifyPath(t *testing.T) {
+	for _, c := range []struct{ in, want string }{
+		{`C:\Godot\project\test.tscn`, "C:/Godot/project/test.tscn"},
+		{"res://folder/../folder/../texture.png", "res://texture.png"},
+		{"res://folder/sub/../../texture.png", "res://texture.png"},
+		{"res://../../texture.png", "res://../../texture.png"},
+		{"/Godot/project/test.xscn", "/Godot/project/test.xscn"},
+		{"../Godot/project/test.scn", "../Godot/project/test.scn"},
+	} {
+		if got := String.SimplifyPath(c.in); got != c.want {
+			t.Errorf("SimplifyPath(%q) = %q, want %q", c.in, got, c.want)
+		}
+	}
+}
