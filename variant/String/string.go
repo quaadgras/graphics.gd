@@ -1117,10 +1117,11 @@ func PadZeros[S Any](s S, digits int) S { //gd:String.pad_zeros
 	if !IsValidFloat(s) {
 		return s
 	}
-	var result Unicode = builder()
-	result = Append(result, From(strings.Repeat("0", FindIndex(s, ".")-digits)))
-	result = Append(result, From(s))
-	return As[S](result)
+	intPart := As[string](s)
+	if i := FindIndex(s, "."); i >= 0 {
+		intPart = intPart[:i]
+	}
+	return As[S](strings.Repeat("0", max(0, digits-len(intPart))) + As[string](s))
 }
 
 // AddPathElement concatenates file at the end of the string as a subpath, adding / if necessary.
