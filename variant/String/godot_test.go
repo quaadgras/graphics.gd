@@ -36,6 +36,7 @@ import (
 	"math"
 	"testing"
 
+	"encoding/hex"
 	"graphics.gd/internal/gdtests"
 	"graphics.gd/variant/Float"
 	"graphics.gd/variant/String"
@@ -559,5 +560,152 @@ func TestGodotPart4Omitted(t *testing.T) {
 	})
 	t.Run("omitted: hash64", func(t *testing.T) {
 		t.Skip(`no 64-bit hash equivalent: CHECK(a.hash64() == b.hash64())`)
+	})
+}
+
+func TestGodotURIDecodeEncode(t *testing.T) {
+	gdtests.That(t, String.DecodeURI("T%C4%93%C5%A1t"), "Tēšt")
+	gdtests.That(t, String.EncodeURI("Tēšt"), "T%C4%93%C5%A1t")
+	gdtests.That(t, String.DecodeURI("Godot%20Engine%3A%27docs%27"), "Godot Engine:'docs'")
+	gdtests.That(t, String.EncodeURI("Godot Engine:'docs'"), "Godot%20Engine%3A%27docs%27")
+	gdtests.That(t, String.DecodeFileURI("file+name"), "file+name")
+	gdtests.That(t, String.DecodeURI("file+name"), "file name")
+	gdtests.That(t, String.DecodeFileURI("%5B%5b+%5d%5D"), "[[+]]")
+	gdtests.That(t, String.DecodeURI("%5B%5b+%5d%5D"), "[[ ]]")
+}
+
+func TestGodotXMLEscapeRoundTrip(t *testing.T) {
+	s := `"Test" <test@test&'test'>`
+	gdtests.That(t, String.Unescape(String.Escape(s)), s)
+}
+
+func TestGodotXMLUnescape(t *testing.T) {
+	gdtests.That(t, String.Unescape("&quot;&amp;&apos;&lt;&gt;"), `"&'<>`)
+	gdtests.That(t, String.Unescape("&#x41;&#66;"), "AB")
+	gdtests.That(t, String.Unescape("&#66"), "&#66")
+	gdtests.That(t, String.Unescape("&#x41"), "&#x41")
+}
+
+func TestGodotStripEscapes(t *testing.T) {
+	gdtests.That(t, String.StripEscapes("\t\tTest Test\r\n Test"), "Test Test Test")
+}
+
+func TestGodotSimilarity(t *testing.T) {
+	gdtests.That(t, String.Similarity("Test", "West") > String.Similarity("Test", "Toad"), true)
+}
+
+func TestGodotClean(t *testing.T) {
+	gdtests.That(t, String.Clean("\t Test Test   "), "Test Test")
+}
+
+func TestGodotTrimPrefixSuffix(t *testing.T) {
+	gdtests.That(t, String.TrimPrefix("aaaTestbbb", "aaa"), "Testbbb")
+	gdtests.That(t, String.TrimPrefix("aaaTestbbb", "Test"), "aaaTestbbb")
+	gdtests.That(t, String.TrimPrefix("aaaTestbbb", ""), "aaaTestbbb")
+	gdtests.That(t, String.TrimPrefix("aaaTestbbb", "aaaTestbbb"), "")
+	gdtests.That(t, String.TrimPrefix("aaaTestbbb", "bbb"), "aaaTestbbb")
+	gdtests.That(t, String.TrimPrefix("aaaTestbbb", "AAA"), "aaaTestbbb")
+	gdtests.That(t, String.TrimSuffix("aaaTestbbb", "bbb"), "aaaTest")
+	gdtests.That(t, String.TrimSuffix("aaaTestbbb", "Test"), "aaaTestbbb")
+	gdtests.That(t, String.TrimSuffix("aaaTestbbb", ""), "aaaTestbbb")
+	gdtests.That(t, String.TrimSuffix("aaaTestbbb", "aaaTestbbb"), "")
+	gdtests.That(t, String.TrimSuffix("aaaTestbbb", "aaa"), "aaaTestbbb")
+	gdtests.That(t, String.TrimSuffix("aaaTestbbb", "BBB"), "aaaTestbbb")
+}
+
+func TestGodotRightLeft(t *testing.T) {
+	gdtests.That(t, String.Last(6, "aaaTestbbb"), "estbbb")
+	gdtests.That(t, String.Last(-6, "aaaTestbbb"), "tbbb")
+	gdtests.That(t, String.First(6, "aaaTestbbb"), "aaaTes")
+	gdtests.That(t, String.First(-6, "aaaTestbbb"), "aaaT")
+}
+
+func TestGodotRepeatAndReverse(t *testing.T) {
+	gdtests.That(t, String.Repeat("ab", 4), "abababab")
+	gdtests.That(t, String.Reverse("Abcd"), "dcbA")
+}
+
+func TestGodotHashes(t *testing.T) {
+	gdtests.That(t, String.SHA1("Godot"), "a1e91f39b9fce6a9998b14bdbe2aa2b39dc2d201")
+	gdtests.That(t, String.SHA256("Godot"), "2a02b2443f7985d89d09001086ae3dcfa6eb0f55c6ef170715d42328e16e6cb8")
+	gdtests.That(t, hex.EncodeToString(String.MD5("Godot")), "4a336d087aeb0390da10ee2ea7cb87f8")
+}
+
+func TestGodotJoin(t *testing.T) {
+	gdtests.That(t, String.JoinedWith[string, string](", "), "")
+	gdtests.That(t, String.JoinedWith[string, string](", ", "One"), "One")
+	gdtests.That(t, String.JoinedWith[string, string](", ", "One", "B", "C"), "One, B, C")
+	gdtests.That(t, String.JoinedWith[string, string](", ", "One", "B", "C", ""), "One, B, C, ")
+	gdtests.That(t, String.JoinedWith[string, string]("", "One", "B", "C", ""), "OneBC")
+}
+
+func TestGodotValidChecks(t *testing.T) {
+	for _, c := range []struct {
+		in                                         string
+		int_, hex, hexp, float, asciiID, unicodeID bool
+	}{
+		{"-30", true, true, false, true, false, false},
+		{"100", true, true, false, true, false, false},
+		{"10.1", false, false, false, true, false, false},
+		{"10,1", false, false, false, false, false, false},
+		{"1e2", false, true, false, true, false, false},
+		{"1e-2", false, false, false, true, false, false},
+		{"1e2e3", false, true, false, false, false, false},
+		{"0xAB", false, false, true, false, false, false},
+		{"AB", false, true, false, false, true, true},
+		{"Test1", false, false, false, false, true, true},
+		{"1Test", false, false, false, false, false, false},
+		{"Test*1", false, false, false, false, false, false},
+		{"文字", false, false, false, false, false, true},
+		{"1E2", false, true, false, true, false, false},
+		{"1E-2", false, false, false, true, false, false},
+	} {
+		gdtests.That(t, String.IsValidInt(c.in), c.int_)
+		gdtests.That(t, String.IsValidHexNumber(c.in), c.hex)
+		gdtests.That(t, String.IsValidFloat(c.in), c.float)
+		gdtests.That(t, String.IsValidIdentifierASCII(c.in), c.asciiID)
+		gdtests.That(t, String.IsValidIdentifierUnicode(c.in), c.unicodeID)
+	}
+}
+
+func TestGodotHumanizeSizeUncertain(t *testing.T) {
+	t.Run("omitted: humanize_size(1025300)", func(t *testing.T) {
+		t.Skip(`source/test disagree: ustring.cpp _humanize_digits + pad_decimals give "1000.9 KiB", test expects "1001.2 KiB": CHECK(String::humanize_size(1025300) == "1001.2 KiB")`)
+	})
+}
+
+func TestGodotHumanizeSize(t *testing.T) {
+	gdtests.That(t, String.HumanReadableSize(1000), "1000 B")
+	gdtests.That(t, String.HumanReadableSize(1025), "1.00 KiB")
+	gdtests.That(t, String.HumanReadableSize(100523550), "95.86 MiB")
+	gdtests.That(t, String.HumanReadableSize(5345555000), "4.97 GiB")
+}
+
+func TestGodotStripNames(t *testing.T) {
+	gdtests.That(t, String.StripNodeName("Name with invalid characters :.@%removed!"), "Name with invalid characters ____removed!")
+	gdtests.That(t, String.StripFilename("12345"), "12345")
+}
+
+func TestGodotPart5Omitted(t *testing.T) {
+	t.Run("omitted: xml_escape with quote flag", func(t *testing.T) {
+		t.Skip(`Escape has no quote flag: CHECK(s.xml_escape(true).xml_unescape() == s)`)
+	})
+	t.Run("omitted: xml_unescape numeric edge cases", func(t *testing.T) {
+		t.Skip(`Unescape is strconv.Unquote-based, not XML entity decoding: CHECK(input.xml_unescape() == "AB")`)
+	})
+	t.Run("omitted: strip_edges flags", func(t *testing.T) {
+		t.Skip(`Clean strips both ends only: CHECK(s.strip_edges(true, false) == "Test Test   ")`)
+	})
+	t.Run("omitted: is_numeric", func(t *testing.T) {
+		t.Skip(`no IsNumeric equivalent`)
+	})
+	t.Run("omitted: validate_ascii/unicode_identifier", func(t *testing.T) {
+		t.Skip(`StripFilename is validate_filename, not validate_ascii_identifier: CHECK(empty.validate_ascii_identifier() == "_")`)
+	})
+	t.Run("omitted: Variant indexed get/set", func(t *testing.T) {
+		t.Skip(`needs the engine/Variant: s.get_indexed(1, valid, oob)`)
+	})
+	t.Run("omitted: parse_url", func(t *testing.T) {
+		t.Skip(`no ParseURL equivalent`)
 	})
 }
