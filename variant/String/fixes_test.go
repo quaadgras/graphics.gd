@@ -172,3 +172,41 @@ func TestCaseConversionsCompoundWords(t *testing.T) {
 		t.Errorf("ToPascalCase(Node2DPosition) = %q, want \"Node2dPosition\"", got)
 	}
 }
+
+func TestEncodeURISpace(t *testing.T) {
+	if got := String.EncodeURI("Godot Engine:'docs'"); got != "Godot%20Engine%3A%27docs%27" {
+		t.Errorf("EncodeURI = %q, want %%20 for space", got)
+	}
+}
+
+func TestReverseASCII(t *testing.T) {
+	if got := String.Reverse("Abcd"); got != "dcbA" {
+		t.Errorf("Reverse = %q, want \"dcbA\"", got)
+	}
+}
+
+func TestIsValidHexNumberFix(t *testing.T) {
+	for _, c := range []struct {
+		in   string
+		want bool
+	}{{"-30", true}, {"1e2", true}, {"1e2e3", true}, {"0xAB", false}, {"AB", true}, {"1E2", true}, {"1E-2", false}} {
+		if got := String.IsValidHexNumber(c.in); got != c.want {
+			t.Errorf("IsValidHexNumber(%q) = %v, want %v", c.in, got, c.want)
+		}
+	}
+}
+
+func TestHumanReadableSizeKiB(t *testing.T) {
+	if got := String.HumanReadableSize(1025); got != "1.00 KiB" {
+		t.Errorf("HumanReadableSize(1025) = %q, want \"1.00 KiB\"", got)
+	}
+}
+
+func TestUnescapeXMLEntities(t *testing.T) {
+	if got := String.Unescape("&quot;&amp;&apos;&lt;&gt;"); got != `"&'<>` {
+		t.Errorf("Unescape entities = %q, want %q", got, `"&'<>`)
+	}
+	if got := String.Unescape("&#x41;&#66;"); got != "AB" {
+		t.Errorf("Unescape numeric entities = %q, want \"AB\"", got)
+	}
+}

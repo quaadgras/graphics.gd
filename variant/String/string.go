@@ -274,8 +274,65 @@ func Escape[S Any](s S) S { //gd:String.c_escape String.json_escape String.xml_e
 
 // Unescape returns a copy of the string with escaped characters replaced by their meanings.
 func Unescape[S Any](s S) S { //gd:String.c_unescape String.xml_unescape
-	unescaped, _ := strconv.Unquote(`"` + As[string](s) + `"`)
+	str := As[string](s)
+	if i := strings.Index(str, "&"); i >= 0 {
+		str = unescapeXMLEntities(str)
+	}
+	if !strings.Contains(str, "\\") {
+		return As[S](str)
+	}
+	unescaped, _ := strconv.Unquote(`"` + str + `"`)
 	return As[S](unescaped)
+}
+
+// unescapeXMLEntities decodes &quot; &amp; &apos; &lt; &gt; and numeric
+// &#...; / &#x...; entities, leaving invalid ones as-is (Godot xml_unescape).
+func unescapeXMLEntities(str string) string {
+	var b strings.Builder
+	for i := 0; i < len(str); {
+		if str[i] != '&' {
+			b.WriteByte(str[i])
+			i++
+			continue
+		}
+		j := strings.IndexByte(str[i:], ';')
+		if j < 0 {
+			b.WriteByte(str[i])
+			i++
+			continue
+		}
+		entity := str[i+1 : i+j]
+		var decoded string
+		switch entity {
+		case "quot":
+			decoded = `"`
+		case "amp":
+			decoded = "&"
+		case "apos":
+			decoded = "'"
+		case "lt":
+			decoded = "<"
+		case "gt":
+			decoded = ">"
+		default:
+			if strings.HasPrefix(entity, "#x") || strings.HasPrefix(entity, "#X") {
+				if v, err := strconv.ParseUint(entity[2:], 16, 32); err == nil && entity[2:] != "" {
+					decoded = string(rune(v))
+				}
+			} else if strings.HasPrefix(entity, "#") {
+				if v, err := strconv.ParseUint(entity[1:], 10, 32); err == nil && entity[1:] != "" {
+					decoded = string(rune(v))
+				}
+			}
+		}
+		if decoded == "" {
+			b.WriteString(str[i : i+j+1])
+		} else {
+			b.WriteString(decoded)
+		}
+		i += j + 1
+	}
+	return b.String()
 }
 
 // Runes returns a sequence of runes in this string and their indices.
@@ -885,15 +942,23 @@ func HexToInteger[S Any](s S) int { //gd:String.hex_to_int
 // The result is in IEC prefix format, which may end in either "B", "KiB", "MiB", "GiB", "TiB", "PiB", or "EiB".
 func HumanReadableSize(size int) string { //gd:String.humanize_size
 	const unit = 1024
-	if size < unit {
+	div, magnitude := int64(1), 0
+	for int64(size) > div*unit && magnitude < 6 {
+		div *= unit
+		magnitude++
+	}
+	if magnitude == 0 {
 		return fmt.Sprintf("%d B", size)
 	}
-	div, exp := int64(unit), 0
-	for n := size; n >= unit && exp < 6; n /= unit {
-		div *= unit
-		exp++
+	quotient := int64(size) / div
+	digits := 2
+	if quotient >= 100 {
+		digits = 1
 	}
-	return fmt.Sprintf("%.1f %ciB", float64(size)/float64(div), "KMGTPE"[exp])
+	if quotient >= unit {
+		digits = 0
+	}
+	return As[string](PadDecimals(From(fmt.Sprintf("%v", float64(size)/float64(div))), digits)) + " " + "KiB MiB GiB TiB PiB EiB"[0:0] + []string{"KiB", "MiB", "GiB", "TiB", "PiB", "EiB"}[magnitude-1]
 }
 
 // Indent indents every line of the string with the given prefix. Empty lines are not indented.
@@ -980,8 +1045,20 @@ func IsValidFloat[S Any](s S) bool { //gd:String.is_valid_float
 // number only contains digits or letters A to F (either uppercase or lowercase), and may be prefixed
 // with a positive (+) or negative (-) sign.
 func IsValidHexNumber[S Any](s S) bool { //gd:String.is_valid_hex_number
-	_, err := strconv.ParseInt(As[string](s), 16, 0)
-	return err == nil
+	str := As[string](s)
+	if strings.HasPrefix(str, "+") || strings.HasPrefix(str, "-") {
+		str = str[1:]
+	}
+	if str == "" {
+		return false
+	}
+	for i := 0; i < len(str); i++ {
+		c := str[i]
+		if !(c >= '0' && c <= '9' || c >= 'a' && c <= 'f' || c >= 'A' && c <= 'F') {
+			return false
+		}
+	}
+	return true
 }
 
 // IsValidHexColor Returns true if this string is a valid color in hexadecimal HTML notation. The string
@@ -1255,7 +1332,7 @@ func Reverse[S Any](s S) S { //gd:String.reverse
 	for i, j := 0, len(runes)-1; i < j; i, j = i+1, j-1 {
 		runes[i], runes[j] = runes[j], runes[i]
 	}
-	return As[S](From(runes))
+	return As[S](string(runes))
 }
 
 // FindLastStrict returns the index of the last occurrence of what in this string, or -1 if there are none.
@@ -1667,7 +1744,7 @@ func Slice[S Any, A, B Int.Any](s S, start A, close B) S { //gd:String.substrn
 // EncodeURI encodes the string to URL-friendly format. This method is meant to properly
 // encode the parameters in a URL when sending an HTTP request. See also [DecodeURI].
 func EncodeURI[S Any](s S) S { //gd:String.uri_encode
-	return As[S](url.QueryEscape(As[string](s)))
+	return As[S](strings.ReplaceAll(url.QueryEscape(As[string](s)), "+", "%20"))
 }
 
 // DecodeURI decodes the string from URL-friendly format. This method is meant to properly
