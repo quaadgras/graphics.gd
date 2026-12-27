@@ -64,10 +64,14 @@ func AssertExportTemplates(version string, goos string) error {
 		}
 		goos = "web"
 	}
-	// musl exports embed gd's own statically-linked engine via the preset's
-	// custom_template, so the stock Godot templates are never read.
-	if goos == "musl" {
+	// these exports are the Go program with gd's own engine linked in, which
+	// the preset has for its custom_template, so the stock Godot templates are
+	// never read. That of GOOS=glibc is the stock one.
+	switch goos {
+	case "linux":
 		return nil
+	case "glibc":
+		goos = "linux"
 	}
 	url := "https://github.com/godotengine/godot/releases/download/" + version + "-stable/Godot_v" + version + "-stable_export_templates.tpz"
 	if spec, selective := templateSpecs[goos]; selective {

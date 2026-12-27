@@ -13,15 +13,24 @@ import (
 	"graphics.gd/cmd/gd/internal/tooling"
 )
 
-// linux builds the engine as a static library for linux, against musl so
-// that the executable gd links it into runs on any distribution.
-func (custom engine) linux(GOARCH string) (string, error) {
-	var arch, triple string
+// glibcSuffix is the extra_suffix of a library of the engine that is built for
+// glibc, which keeps its files apart from those that gd used to build for musl:
+// the build system would not notice that they differ.
+const glibcSuffix = "glibc"
+
+func isGlibcBuild(path string) bool {
+	return strings.Contains(filepath.Base(path), "."+glibcSuffix+".")
+}
+
+// linux builds the engine as a static library for linux, against the libc of
+// the executable that gd links it into.
+func (custom engine) linux(GOARCH string, libc linuxLibc) (string, error) {
+	arch, triple := "", libc.target
 	switch GOARCH {
 	case "amd64":
-		arch, triple = "x86_64", "x86_64-linux-musl"
+		arch = "x86_64"
 	case "arm64":
-		arch, triple = "arm64", "aarch64-linux-musl"
+		arch = "arm64"
 	default:
 		return "", fmt.Errorf("gd: a custom engine cannot be built for linux/%s yet", GOARCH)
 	}
@@ -29,7 +38,8 @@ func (custom engine) linux(GOARCH string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	library, err := custom.artifact(src, commit, "linux", GOARCH, false, "libgodot.a")
+	// not libgodot.a, which gd used to build for musl.
+	library, err := custom.artifact(src, commit, "linux", GOARCH, false, "libgodot.glibc.a")
 	if err != nil {
 		return "", err
 	}
@@ -57,23 +67,25 @@ func (custom engine) linux(GOARCH string) (string, error) {
 	args := []string{
 		"platform=linuxbsd", "arch=" + arch, "target=" + engineTarget(false), "library_type=static_library",
 		"use_llvm=yes", "use_static_cpp=yes", "execinfo=no",
+		"extra_suffix=" + glibcSuffix,
 	}
 	fmt.Printf("gd: building engine %s for linux/%s (%s), this will take a while\n", commit[:12], GOARCH, engineTarget(false))
 	if err := custom.scons(src, []string{"PATH=" + bin + string(os.PathListSeparator) + os.Getenv("PATH")}, args...); err != nil {
 		return "", fmt.Errorf("gd: failed to build the custom engine: %w", err)
 	}
-	return library, custom.combine(zig, src, library, ".linuxbsd."+engineTarget(false)+"."+arch)
+	return library, custom.combine(zig, src, library, ".linuxbsd."+engineTarget(false)+"."+arch, true)
 }
 
 // combine the static libraries that a build left in src/bin into one at
 // library. The build leaves one per part of the engine under bin/obj, and
 // the platform's own in bin, named with the given infix: unless that one
 // is a combination of the parts already (which is what the graphics.gd
-// fork's linux build leaves there, by the same name).
-func (custom engine) combine(zig, src, library, infix string) error {
+// fork's linux build leaves there, by the same name). They are those of the
+// build for glibc or of any other, see [glibcSuffix].
+func (custom engine) combine(zig, src, library, infix string, glibc bool) error {
 	var parts, platform []string
 	if err := filepath.WalkDir(filepath.Join(src, "bin"), func(path string, d os.DirEntry, err error) error {
-		if err != nil || d.IsDir() || !strings.HasSuffix(path, ".a") || !strings.Contains(path, infix) || isTemplateBuild(path) {
+		if err != nil || d.IsDir() || !strings.HasSuffix(path, ".a") || !strings.Contains(path, infix) || isTemplateBuild(path) || isGlibcBuild(path) != glibc {
 			return err
 		}
 		if filepath.Dir(path) == filepath.Join(src, "bin") {

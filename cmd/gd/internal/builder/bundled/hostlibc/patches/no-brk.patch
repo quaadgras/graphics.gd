@@ -1,0 +1,13 @@
+--- a/src/malloc/mallocng/glue.h
++++ b/src/malloc/mallocng/glue.h
+@@ -33,7 +33,9 @@
+ #define assert(x) do { if (!(x)) a_crash(); } while(0)
+ #endif
+ 
+-#define brk(p) ((uintptr_t)__syscall(SYS_brk, p))
++/* graphics.gd: the heap that brk grows is the host's libc's, if that runs beside
++ * this one: each would take what the other has of it. mmap is used instead. */
++#define brk(p) ((uintptr_t)0)
+ 
+ #define mmap __mmap
+ #define madvise __madvise

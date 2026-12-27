@@ -70,7 +70,7 @@ func (custom engine) windows(GOARCH string) (string, error) {
 	// The library appears last, once its resource object is in place.
 	tmp := library + ".tmp"
 	defer os.Remove(tmp)
-	if err := custom.combine(zig, src, tmp, infix); err != nil {
+	if err := custom.combine(zig, src, tmp, infix, false); err != nil {
 		return "", err
 	}
 	return library, os.Rename(tmp, library)

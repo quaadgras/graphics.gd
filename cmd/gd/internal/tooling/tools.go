@@ -176,7 +176,7 @@ var Android = toolchain{
 var LibGodotEditor = toolchain{
 	Name:        "libgodot.$(GOOS).editor.$(GOARCH).$(EXT)",
 	DownloadURL: "https://release.graphics.gd/libgodot.$(GOOS).editor.$(GOARCH).$(EXT)",
-	DownloadEXT: map[string]string{"musl": "a", "linux": "a", "windows": "lib", "darwin": "a"},
+	DownloadEXT: map[string]string{"glibc": "a", "linux": "a", "windows": "lib", "darwin": "a"},
 	RequiredFor: "launching the editor on musl systems",
 	IsLibrary:   true,
 }
@@ -184,7 +184,7 @@ var LibGodotEditor = toolchain{
 var LibGodot = toolchain{
 	Name:        "libgodot.$(GOOS).$(GOARCH).$(EXT)",
 	DownloadURL: "https://release.graphics.gd/libgodot.$(GOOS).$(GOARCH).$(EXT)",
-	DownloadEXT: map[string]string{"musl": "a", "linux": "a", "windows": "lib", "darwin": "a"},
+	DownloadEXT: map[string]string{"glibc": "a", "linux": "a", "windows": "lib", "darwin": "a"},
 	RequiredFor: "musl systems & single binaries",
 	IsLibrary:   true,
 }

@@ -27,11 +27,11 @@ import (
 // with no C of its own and nothing of an operating system in it, which gd
 // links with the engine (as a library) and the host that the engine runs
 // it by (compiler.gd's misc/godot, compiled here against this module's
-// gd.h and gd.c). The result is one executable, as a musl build is: the
+// gd.h and gd.c). The result is one executable, as a GOOS=linux build is: the
 // engine is the process, and the program is its extension.
 //
 // The engine that the program is linked with is the one for this machine's
-// system (linux, against musl).
+// system: that of GOOS=linux, with the libc of that (see [linuxLibc]).
 //
 // GOARCH=thasm is for an engine that cannot have code added to it (an iOS
 // app): the program is compiled to arm64 instructions and translated
@@ -53,20 +53,22 @@ var godotMain []byte
 //go:embed bundled/godot/thasm.c
 var thasmMain []byte
 
-func godotTarget(GOARCH string) (triple, arch string, err error) {
+func godotTarget(GOARCH string) (libc linuxLibc, arch string, err error) {
 	if runtime.GOOS != "linux" {
-		return "", "", fmt.Errorf("gd: GOOS=godot is built for an engine on linux so far, not on %v", runtime.GOOS)
+		return libc, "", fmt.Errorf("gd: GOOS=godot is built for an engine on linux so far, not on %v", runtime.GOOS)
 	}
 	switch GOARCH {
 	case "amd64":
-		return "x86_64-linux-musl", "x86_64", nil
+		arch = "x86_64"
 	case "arm64":
-		return "aarch64-linux-musl", "arm64", nil
+		arch = "arm64"
 	case "thasm":
-		return "", "arm64", nil
+		return libc, "arm64", nil
 	default:
-		return "", "", fmt.Errorf("gd: GOOS=godot has no GOARCH=%v", GOARCH)
+		return libc, "", fmt.Errorf("gd: GOOS=godot has no GOARCH=%v", GOARCH)
 	}
+	libc, err = linuxLibcFor(GOARCH)
+	return libc, arch, err
 }
 
 func (godot Godot) Build(args ...string) error {
@@ -80,10 +82,11 @@ func (godot Godot) Build(args ...string) error {
 	if GOARCH == "thasm" {
 		return godot.translate(args...)
 	}
-	triple, _, err := godotTarget(GOARCH)
+	libc, _, err := godotTarget(GOARCH)
 	if err != nil {
 		return err
 	}
+	triple := libc.target
 	// The host is the Go distribution's, which has to be compiler.gd.
 	GOROOT, err := tooling.Go.Output("env", "GOROOT")
 	if err != nil {
@@ -100,7 +103,7 @@ func (godot Godot) Build(args ...string) error {
 	module = strings.TrimSpace(module)
 	work := project.GraphicsDirectory
 	if godot.lib == "" {
-		if godot.lib, err = tooling.LibGodotEditor.LookupPlatform("musl", GOARCH); err != nil {
+		if godot.lib, err = tooling.LibGodotEditor.LookupPlatform(libc.engine, GOARCH); err != nil {
 			return xray.New(err)
 		}
 	}
@@ -168,7 +171,16 @@ func (godot Godot) Build(args ...string) error {
 		"-I", host, "-o", systemBuilt, filepath.Join(host, "gohost.cpp")); err != nil {
 		return xray.New(err)
 	}
-	zigArgs := append([]string{"c++", "-target", triple, "-static"}, godot.objects...)
+	linkArgs, err := libc.link()
+	if err != nil {
+		return xray.New(err)
+	}
+	loader, err := libc.borrow(module, dir)
+	if err != nil {
+		return err
+	}
+	zigArgs := append([]string{"c++", "-target", triple}, linkArgs...)
+	zigArgs = append(append(zigArgs, loader...), godot.objects...)
 	zigArgs = append(zigArgs, hostObject, systemObject, object, godot.lib, "-lpthread", "-lm")
 	if godot.strip {
 		zigArgs = append(zigArgs, "-s")
@@ -189,6 +201,9 @@ func (godot Godot) Build(args ...string) error {
 	if err := linkStatic(godot.out, object, zigArgs...); err != nil {
 		return xray.New(err)
 	}
+	if err := libc.check(godot.out); err != nil {
+		return err
+	}
 	if runsHere {
 		tooling.Godot.Path = holdExecutable(godot.out)
 	}
@@ -204,7 +219,7 @@ func (godot Godot) BuildMain(args ...string) error {
 	if GOARCH == "thasm" {
 		return godot.pack(args...)
 	}
-	_, arch, err := godotTarget(GOARCH)
+	libc, arch, err := godotTarget(GOARCH)
 	if err != nil {
 		return err
 	}
@@ -212,9 +227,9 @@ func (godot Godot) BuildMain(args ...string) error {
 	name := "godot.godot.template_release." + arch
 	godot.out = filepath.Join(project.GraphicsDirectory, ".godot", name)
 	if custom, ok := customEngine(); ok {
-		godot.lib, err = custom.linux(GOARCH)
+		godot.lib, err = custom.linux(GOARCH, libc)
 	} else {
-		godot.lib, err = tooling.LibGodot.LookupPlatform("musl", GOARCH)
+		godot.lib, err = tooling.LibGodot.LookupPlatform(libc.engine, GOARCH)
 	}
 	if err != nil {
 		return xray.New(err)
@@ -231,9 +246,9 @@ func (godot Godot) BuildMain(args ...string) error {
 	if err := os.Chdir(project.GraphicsDirectory); err != nil {
 		return xray.New(err)
 	}
-	// The export is the musl preset's (the same engine, for the same
+	// The export is the Linux preset's (the same engine, for the same
 	// system), with this executable as its template for the length of it.
-	preset := "Musl " + arch
+	preset := "Linux " + arch
 	was, err := presetOption(preset, template)
 	if err != nil {
 		return xray.New(err)
@@ -245,8 +260,11 @@ func (godot Godot) BuildMain(args ...string) error {
 	if !set {
 		return fmt.Errorf("gd: the export preset %q has a template of its own", preset)
 	}
+	if gdTemplate.MatchString(was) {
+		was = "" // of an export that did not get to put it back.
+	}
 	defer setPresetOption(preset, template, was)
-	restoreExtensions, err := ignoreEnabledExtensions(true)
+	restoreExtensions, err := ignoreEnabledExtensions(true, "")
 	if err != nil {
 		return xray.New(err)
 	}
@@ -394,13 +412,20 @@ func (godot Godot) runThasm(args ...string) error {
 }
 
 // thasmEngine links the project's engine for linux/arm64 (a static
-// library, against musl) as an executable of its own.
+// library) as an executable of its own.
 func thasmEngine(custom engine, out string) error {
-	library, err := custom.linux("arm64")
+	libc, err := linuxLibcFor("arm64")
 	if err != nil {
 		return err
 	}
-	const triple = "aarch64-linux-musl"
+	library, err := custom.linux("arm64", libc)
+	if err != nil {
+		return err
+	}
+	module, err := tooling.Go.Output("list", "-m", "-f", "{{.Dir}}", "graphics.gd")
+	if err != nil {
+		return xray.New(err)
+	}
 	dir := filepath.Join(project.GraphicsDirectory, ".godot")
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
@@ -412,13 +437,25 @@ func thasmEngine(custom engine, out string) error {
 		}
 	}
 	object := filepath.Join(dir, "godot_thasm.o")
-	if err := tooling.Zig.Exec("cc", "-target", triple, "-O2", "-w", "-c", "-o", object, source); err != nil {
+	if err := tooling.Zig.Exec("cc", "-target", libc.target, "-O2", "-w", "-c", "-o", object, source); err != nil {
 		return err
 	}
 	if err := os.MkdirAll(filepath.Dir(out), 0o755); err != nil {
 		return err
 	}
-	return linkStatic(out, library, "c++", "-target", triple, "-static", "-s", object, library, "-lpthread", "-lm")
+	link, err := libc.link()
+	if err != nil {
+		return err
+	}
+	loader, err := libc.borrow(strings.TrimSpace(module), dir)
+	if err != nil {
+		return err
+	}
+	link = append(append([]string{"c++", "-target", libc.target, "-s"}, link...), loader...)
+	if err := linkStatic(out, library, append(link, object, library, "-lpthread", "-lm")...); err != nil {
+		return err
+	}
+	return libc.check(out)
 }
 
 // thasmModule reports whether an engine (its source) built for platform

@@ -13,9 +13,15 @@ import (
 	"runtime.link/api/xray"
 )
 
-type Linux struct{}
+// Linux builds the Go code as a library that the engine's own executable loads, as
+// a GDExtension like any other. It is what a project is run, tested and edited with,
+// on a glibc host, and what a release for GOOS=glibc is: that has the files of an
+// ordinary Godot export, and loads the project's other GDExtensions.
+type Linux struct {
+	release bool // the engine's executable is Godot's export template, for glibc.
+}
 
-func (Linux) Build(args ...string) error {
+func (linux Linux) Build(args ...string) error {
 	if !project.IncludesGo {
 		return nil
 	}
@@ -24,7 +30,7 @@ func (Linux) Build(args ...string) error {
 		GOARCH = goarch
 	}
 	var glibc, fix32 bool
-	if runtime.GOOS != "linux" || runtime.GOARCH != GOARCH {
+	if runtime.GOOS != "linux" || runtime.GOARCH != GOARCH || (linux.release && muslHost()) {
 		zig, err := tooling.Zig.Lookup()
 		if err != nil {
 			return xray.New(err)
@@ -52,38 +58,11 @@ func (Linux) Build(args ...string) error {
 	} else {
 		// Native build: the target libc is the host libc. ldd reports "musl ..." on
 		// musl systems and "ldd (GNU libc) ..." on glibc ones.
-		version, _ := tooling.ListDynamicDependencies.CombinedOutput("--version")
-		glibc = !strings.HasPrefix(strings.TrimSpace(version), "musl")
+		glibc = !muslHost()
 	}
 	if glibc {
-		// The c-shared library references the libgcc unwinder (_Unwind_GetIP and the rest of
-		// the _Unwind_* family, pulled in by cgo / Go's C objects), but the default external
-		// link can record no DT_NEEDED for libgcc_s.so.1 — it then relies on those symbols
-		// already being in the global scope when the host engine dlopen()s the extension. That
-		// holds where libgcc_s.so.1 is loaded eagerly, but on glibc >= 2.34 (Fedora/Nobara,
-		// etc.) it is only loaded lazily on demand, so the extension fails to relocate with
-		// "undefined symbol: _Unwind_GetIP". Force a recorded dependency so the loader pulls
-		// libgcc_s.so.1 in for us: --no-as-needed defeats the linker's as-needed pruning (which
-		// drops the library when no pending undefined reference is visible as it is processed),
-		// then --as-needed restores the default for the libraries that follow. (musl builds
-		// link the unwinder in statically and must not get -lgcc_s; this is gated to glibc.
-		// The zig toolchain links its own unwinder in too, so there the flags are a harmless
-		// no-op — but it rejects -Wl,--push-state, so we use the as-needed pair, not push/pop.)
-		const forceUnwinder = "-Wl,--no-as-needed -lgcc_s -Wl,--as-needed"
-		// Pin the stack non-executable regardless of the input objects. A single
-		// assembly object without a .note.GNU-stack section (an empty cgo .s
-		// file is enough — see issue #318 and discussion #310) makes GNU ld on
-		// distros without the non-exec default (openSUSE, Arch) mark the whole
-		// .so RWE, and glibc >= 2.41 then refuses to dlopen the extension:
-		// "cannot enable executable stack as shared object requires". The
-		// in-tree assembly carries the note now, but this keeps a stray
-		// noteless object in a user's own cgo code from re-breaking every
-		// build. lld (zig cross-compiles) already defaults to noexecstack, so
-		// there the flag is a no-op.
-		const noExecstack = "-Wl,-z,noexecstack"
-		ldflags := strings.TrimSpace(os.Getenv("CGO_LDFLAGS") + " " + forceUnwinder + " " + noExecstack)
-		if err := os.Setenv("CGO_LDFLAGS", ldflags); err != nil {
-			return xray.New(err)
+		if err := setGlibcLinkFlags(); err != nil {
+			return err
 		}
 	}
 	output := filepath.Join(project.GraphicsDirectory, library("linux_"+GOARCH+".so"))
@@ -98,16 +77,46 @@ func (Linux) Build(args ...string) error {
 	return nil
 }
 
-func (linux Linux) BuildMain(args ...string) error {
-	if BuildMode() == "libgodot" {
-		// one executable, the Go program with the engine linked in, which
-		// the musl build has always been.
-		return Musl{}.BuildMain(args...)
+// setGlibcLinkFlags adds what a c-shared library for glibc is linked with.
+func setGlibcLinkFlags() error {
+	// The c-shared library references the libgcc unwinder (_Unwind_GetIP and the rest of
+	// the _Unwind_* family, pulled in by cgo / Go's C objects), but the default external
+	// link can record no DT_NEEDED for libgcc_s.so.1 — it then relies on those symbols
+	// already being in the global scope when the host engine dlopen()s the extension. That
+	// holds where libgcc_s.so.1 is loaded eagerly, but on glibc >= 2.34 (Fedora/Nobara,
+	// etc.) it is only loaded lazily on demand, so the extension fails to relocate with
+	// "undefined symbol: _Unwind_GetIP". Force a recorded dependency so the loader pulls
+	// libgcc_s.so.1 in for us: --no-as-needed defeats the linker's as-needed pruning (which
+	// drops the library when no pending undefined reference is visible as it is processed),
+	// then --as-needed restores the default for the libraries that follow. (musl builds
+	// link the unwinder in statically and must not get -lgcc_s; this is gated to glibc.
+	// The zig toolchain links its own unwinder in too, so there the flags are a harmless
+	// no-op — but it rejects -Wl,--push-state, so we use the as-needed pair, not push/pop.)
+	const forceUnwinder = "-Wl,--no-as-needed -lgcc_s -Wl,--as-needed"
+	// Pin the stack non-executable regardless of the input objects. A single
+	// assembly object without a .note.GNU-stack section (an empty cgo .s
+	// file is enough — see issue #318 and discussion #310) makes GNU ld on
+	// distros without the non-exec default (openSUSE, Arch) mark the whole
+	// .so RWE, and glibc >= 2.41 then refuses to dlopen the extension:
+	// "cannot enable executable stack as shared object requires". The
+	// in-tree assembly carries the note now, but this keeps a stray
+	// noteless object in a user's own cgo code from re-breaking every
+	// build. lld (zig cross-compiles) already defaults to noexecstack, so
+	// there the flag is a no-op.
+	const noExecstack = "-Wl,-z,noexecstack"
+	ldflags := strings.TrimSpace(os.Getenv("CGO_LDFLAGS") + " " + forceUnwinder + " " + noExecstack)
+	if err := os.Setenv("CGO_LDFLAGS", ldflags); err != nil {
+		return xray.New(err)
 	}
+	return nil
+}
+
+func (linux Linux) BuildMain(args ...string) error {
 	var GOARCH = runtime.GOARCH
 	if goarch := os.Getenv("GOARCH"); goarch != "" {
 		GOARCH = goarch
 	}
+	linux.release = true
 	if err := linux.Build(args...); err != nil {
 		return xray.New(err)
 	}
@@ -132,10 +141,35 @@ func (linux Linux) BuildMain(args ...string) error {
 	}); err != nil {
 		return xray.New(err)
 	}
-	if err := tooling.Godot.Exec(export...); err != nil {
+	// The preset's own path is for GOOS=linux, which is one executable.
+	exportPath := glibcReleasePath(GOARCH)
+	if err := os.MkdirAll(filepath.Dir(exportPath), 0755); err != nil {
 		return xray.New(err)
 	}
+	os.Remove(exportPath)
+	if err := tooling.Godot.Exec(append(export, exportPath)...); err != nil {
+		return xray.New(err)
+	}
+	if _, err := os.Stat(exportPath); err != nil {
+		return fmt.Errorf("gd: the export of preset %q did not produce %s", export[2], exportPath)
+	}
 	return nil
+}
+
+// glibcReleasePath is where a release for GOOS=glibc goes. One for GOOS=linux
+// goes where its export preset says.
+func glibcReleasePath(GOARCH string) string {
+	return filepath.Join(project.ReleasesDirectory, "glibc", GOARCH, project.Name)
+}
+
+// muslHost reports whether this is a Linux system with musl for its libc.
+func muslHost() bool {
+	if runtime.GOOS != "linux" {
+		return false
+	}
+	// ldd reports "musl ..." on musl systems and "ldd (GNU libc) ..." on glibc ones.
+	version, _ := tooling.ListDynamicDependencies.CombinedOutput("--version")
+	return strings.HasPrefix(strings.TrimSpace(version), "musl")
 }
 
 func (linux Linux) Run(args ...string) error {
@@ -166,6 +200,11 @@ func (Linux) Test(args ...string) error {
 		return fmt.Errorf("gd test: cannot run linux/%v tests on %v/%v", GOARCH, runtime.GOOS, runtime.GOARCH)
 	}
 	ForEditor = true
+	if !muslHost() {
+		if err := setGlibcLinkFlags(); err != nil {
+			return err
+		}
+	}
 	if err := tooling.Go.Action("test", args, append(fastcbFlags("linux", ""), "-c", "-buildmode=c-shared", "-o", filepath.Join(project.GraphicsDirectory, library("linux_"+GOARCH+".so")))...); err != nil {
 		return xray.New(err)
 	}

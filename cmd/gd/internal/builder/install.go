@@ -17,11 +17,11 @@ import (
 
 // CanInstall reports why `gd install` cannot install a goos/goarch release
 // on this system, or nil when it can: only a release that runs here is
-// installed (GOOS=musl included, on linux, and android on-device, under
+// installed (GOOS=glibc included, on linux, and android on-device, under
 // Termux, where Android.InstallOnDevice does the installing).
 func CanInstall(goos, goarch string) error {
 	host := runtime.GOOS
-	if goos == "musl" {
+	if goos == "glibc" {
 		goos = "linux"
 	}
 	if goos != host || (goarch != runtime.GOARCH && !(goos == "darwin" && os.Getenv("GOARCH") == "")) {
@@ -44,7 +44,7 @@ func Install(goos, release string) error {
 		return fmt.Errorf("gd install: the release build did not produce %s", release)
 	}
 	switch goos {
-	case "linux", "musl":
+	case "linux", "glibc":
 		return installLinux(release)
 	case "darwin":
 		return installMacOS(release)
@@ -67,11 +67,10 @@ func ReleasePath(goos, goarch string) (string, error) {
 		return "", fmt.Errorf("gd install: cannot install %v/%v", goos, goarch)
 	}
 	switch goos {
-	case "linux", "musl":
-		if goos == "musl" || BuildMode() == "libgodot" {
-			return filepath.Join(project.ReleasesDirectory, "musl", goarch, project.Name), nil // see Musl.BuildMain
-		}
+	case "linux":
 		return presetExportPath("Linux " + arch)
+	case "glibc":
+		return glibcReleasePath(goarch), nil
 	case "windows":
 		return presetExportPath("Windows " + arch)
 	case "darwin":

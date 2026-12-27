@@ -77,8 +77,8 @@ func insideEditor(dir string, play bool) error {
 	// of the project's exports are left as they are.
 	if play {
 		builder.ForEditor = true
-		return xray.New(builderFor(runtime.GOOS).Build())
+		return xray.New(builderFor(runtime.GOOS, false).Build())
 	}
 	builder.ForHost = true
-	return xray.New(builderFor(runtime.GOOS).Build(hostPackage))
+	return xray.New(builderFor(runtime.GOOS, false).Build(hostPackage))
 }

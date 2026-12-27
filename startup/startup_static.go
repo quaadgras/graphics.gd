@@ -3,12 +3,29 @@
 package startup
 
 // #include "libgodot.h"
+// #include <signal.h>
 // #include <stdlib.h>
 //
 // GDExtensionBool cgo_extension_init(GDExtensionInterfaceGetProcAddress p_get_proc_address, GDExtensionClassLibraryPtr p_library, GDExtensionInitialization *r_initialization);
 //
 // extern void go_main();
 // extern void go_destroy_engine();
+//
+// // The engine's crash handler, which an engine built on a glibc system has,
+// // takes these signals over from Go, whose own handlers are what makes a nil
+// // pointer a panic that can be recovered from: they are put back.
+// static GDExtensionObjectPtr create_engine(int argc, char *argv[], GDExtensionInitializationFunction init) {
+// #ifdef __linux__
+//		static const int signals[] = {SIGSEGV, SIGFPE, SIGILL};
+//		struct sigaction handlers[3];
+//		for (int i = 0; i < 3; i++) sigaction(signals[i], NULL, &handlers[i]);
+// #endif
+//		GDExtensionObjectPtr engine = libgodot_create_godot_instance(argc, argv, init);
+// #ifdef __linux__
+//		for (int i = 0; i < 3; i++) sigaction(signals[i], &handlers[i], NULL);
+// #endif
+//		return engine;
+// }
 //
 // int main(int argc, char *argv[]) {
 //		go_main();
@@ -44,7 +61,7 @@ func createStaticEngine() {
 		cargs = append(cargs, C.CString(arg))
 	}
 	setMainExtension()
-	ptr := C.libgodot_create_godot_instance(C.int(len(os.Args)), &cargs[0], (C.GDExtensionInitializationFunction)(C.cgo_extension_init))
+	ptr := C.create_engine(C.int(len(os.Args)), &cargs[0], (C.GDExtensionInitializationFunction)(C.cgo_extension_init))
 	if ptr == nil {
 		os.Exit(0)
 		return

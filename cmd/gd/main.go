@@ -130,13 +130,23 @@ type Builder interface {
 	Test(...string) error      // go test
 }
 
-func builderFor(goos string) Builder {
+// builderFor returns what builds for the given GOOS: a release (gd build and gd
+// install), or what is run on this system.
+func builderFor(goos string, release bool) Builder {
 	switch goos {
-	case "linux", "ubuntu", "arch", "debian", "nix", "musl":
-		if goos == "musl" {
-			return &builder.Musl{}
+	case "linux":
+		if release {
+			return builder.Musl{} // one executable, for any distribution.
 		}
 		return builder.Linux{}
+	case "glibc":
+		// Linux, with the engine's own executable, which is for glibc, and the
+		// Go code in a library beside it: it can load other GDExtensions.
+		return builder.Linux{}
+	case "musl":
+		// (gd's own name for what a musl host runs, see [resolveLinux] for the
+		// GOOS: the project with the engine linked in.)
+		return builder.Musl{}
 	case "windows", "win":
 		os.Setenv("GOOS", "windows")
 		return builder.Windows{}
@@ -184,7 +194,7 @@ func builderFor(goos string) Builder {
 		os.Setenv("GOARCH", "arm64")
 		return builder.Switch{}
 	default:
-		fmt.Fprint(os.Stderr, "gd: unsupported GOOS '"+goos+"', gd builds for: windows, linux, musl, macos, android, ios, web, metaquest, godot, xbox, ps5, switch\n")
+		fmt.Fprint(os.Stderr, "gd: unsupported GOOS '"+goos+"', gd builds for: windows, linux, glibc, macos, android, ios, web, metaquest, godot, xbox, ps5, switch\n")
 		os.Exit(1)
 		return nil
 	}
@@ -237,7 +247,32 @@ func testArgs(args ...string) []string {
 	return converted
 }
 
+// resolveLinux returns the GOOS that the given one stands for on a host, with the
+// gd command: "musl", which had a release of its own once, is "linux". That is a
+// target for a release; what runs on this system does so as it does with no GOOS.
+func resolveLinux(host, goos, command string) string {
+	if goos == "musl" {
+		goos = "linux"
+	}
+	release := command == "build" || command == "install"
+	if goos == "linux" && ((host == "linux" && !release) || (host == "android" && command == "test")) {
+		return ""
+	}
+	return goos
+}
+
 func gd(args ...string) error {
+	if goos := os.Getenv("GOOS"); goos != "" {
+		var command string
+		if len(args) > 0 {
+			command = args[0]
+		}
+		if goos = resolveLinux(runtime.GOOS, goos, command); goos == "" {
+			os.Unsetenv("GOOS")
+		} else {
+			os.Setenv("GOOS", goos)
+		}
+	}
 	// An ordinary Go module (one that does not use graphics.gd) is built,
 	// run and tested as go would, with gd's compiler.
 	kind := project.Nothing
@@ -253,6 +288,16 @@ func gd(args ...string) error {
 	// before project.Setup, which on musl hosts runs the tests as it sets up.
 	if kind == project.Godot && len(args) > 0 && args[0] == "test" {
 		return errors.New("cannot run 'gd test' on a project that does not include Go code")
+	}
+	// Names of Linux, which is what go knows them as. That it was glibc decides
+	// what is built, see builderFor.
+	var glibc bool
+	switch os.Getenv("GOOS") {
+	case "glibc":
+		glibc = true
+		fallthrough
+	case "ubuntu", "arch", "debian", "nix":
+		os.Setenv("GOOS", "linux")
 	}
 	if err := setupDeterministicCGO(); err != nil {
 		return xray.New(err)
@@ -432,7 +477,7 @@ func gd(args ...string) error {
 		}
 	} else if runtime.GOOS == "android" && len(args) > 0 {
 		// On-device (Termux) there is no godot binary for android hosts, but
-		// the statically-linked musl arm64 editor runs on the Android kernel,
+		// the arm64 editor with the engine linked in runs on the Android kernel,
 		// so it stands in as the engine tooling: `gd test` runs the suite in
 		// it headless (the musl-host flow) and `gd build` uses it for the
 		// headless android export while the project itself is compiled for
@@ -440,8 +485,9 @@ func gd(args ...string) error {
 		// Editor app: the static editor cannot load the device's bionic GPU
 		// drivers, so it is headless-only.
 		target := os.Getenv("GOOS")
-		muslHost = (args[0] == "test" && (target == "" || target == "musl")) ||
-			((args[0] == "build" || args[0] == "run") && (target == "" || target == "musl" || target == "android" || target == "ios")) ||
+		muslHost = (args[0] == "test" && target == "") ||
+			((args[0] == "build" || args[0] == "run") && (target == "" || target == "android" || target == "ios")) ||
+			(args[0] == "build" && target == "linux" && !glibc) ||
 			(args[0] == "install" && (target == "" || target == "android"))
 	}
 	if muslHost {
@@ -475,7 +521,7 @@ func gd(args ...string) error {
 			// here, so this is the build its go flags are for (by the time
 			// Musl.Run gets them there is nothing left to build). A run that
 			// targets something else only uses the editor as tooling.
-			if target := os.Getenv("GOOS"); len(args) > 0 && runtime.GOOS == "linux" && (target == "" || target == "musl") {
+			if target := os.Getenv("GOOS"); len(args) > 0 && runtime.GOOS == "linux" && (target == "" || target == "linux") {
 				if args[0] == "run" {
 					build, _ := builder.SplitRunArgs(args[1:])
 					hostBuildArgs = append(hostBuildArgs, build...)
@@ -507,6 +553,9 @@ func gd(args ...string) error {
 		}
 		if os.Getenv("GOOS") == "" {
 			GOOS = "musl"
+			if len(args) > 0 && (args[0] == "build" || args[0] == "install") {
+				GOOS = "linux" // a release is the same one on any host.
+			}
 			if runtime.GOOS == "android" && len(args) > 0 && (args[0] == "build" || args[0] == "run" || args[0] == "install") {
 				// The default on-device build/run target is android; musl is
 				// only the tooling that performs the headless export.
@@ -514,8 +563,11 @@ func gd(args ...string) error {
 			}
 		}
 	}
-	var platform = builderFor(GOOS)
-	if goos := os.Getenv("GOOS"); goos != "" {
+	if glibc {
+		GOOS = "glibc"
+	}
+	var platform = builderFor(GOOS, len(args) > 0 && (args[0] == "build" || args[0] == "install"))
+	if goos := os.Getenv("GOOS"); goos != "" && !glibc {
 		GOOS = goos
 	}
 	if arch := os.Getenv("GOARCH"); arch != "" {
@@ -537,7 +589,7 @@ func gd(args ...string) error {
 		if err := os.Setenv("CC", cc); err != nil {
 			return xray.New(err)
 		}
-	} else if GOOS == runtime.GOOS && GOARCH == runtime.GOARCH && kind == project.Graphics {
+	} else if (GOOS == runtime.GOOS || (glibc && runtime.GOOS == "linux")) && GOARCH == runtime.GOARCH && kind == project.Graphics {
 		// (what is built for any other target has compilers of its own.)
 		if err := tooling.SetupCompiler(); err != nil {
 			return xray.New(err)
@@ -657,17 +709,17 @@ func gd(args ...string) error {
 	default:
 		// On-device (Termux) these all need godot to run headless (--import,
 		// --export-*), and the Godot Android Editor app strips command-line
-		// arguments from external intents by design — so the static musl
+		// arguments from external intents by design — so that
 		// editor stands in as the engine tooling: `gd test` runs the suite in
 		// it (GOOS "musl") while `gd build` and `gd run` use it to export the
 		// android project (run then installs the APK through the system
 		// package installer and launches it) or the ios one (run serves the
 		// IPA to SideStore over the local network). Anything else cannot run
 		// on-device.
-		if runtime.GOOS == "android" && GOOS != "musl" &&
+		if runtime.GOOS == "android" && GOOS != "musl" && !(GOOS == "linux" && args[0] == "build") &&
 			!((GOOS == "android" || GOOS == "ios") && (args[0] == "build" || args[0] == "run")) &&
 			!(GOOS == "android" && args[0] == "install") {
-			return fmt.Errorf("gd %[1]s is not supported for GOOS=%[2]s on android (Termux).\nOn-device, gd build and gd run support the android and ios targets (GOOS=ios gd %[1]s), gd install installs the android app, and `gd test` runs the suite in the static musl editor.\nRun 'gd' to open the project in the editor app, or use a desktop for other targets", args[0], GOOS)
+			return fmt.Errorf("gd %[1]s is not supported for GOOS=%[2]s on android (Termux).\nOn-device, gd build and gd run support the android and ios targets (GOOS=ios gd %[1]s), gd install installs the android app, and `gd test` runs the suite in an editor built for it.\nRun 'gd' to open the project in the editor app, or use a desktop for other targets", args[0], GOOS)
 		}
 		switch args[0] {
 		case "build":
@@ -828,8 +880,8 @@ func plainGo(args ...string) error {
 	case "browser", "web", "wasm":
 		os.Setenv("GOOS", "js")
 		os.Setenv("GOARCH", "wasm")
-	case "musl":
-		return errors.New("gd: GOOS=musl is for graphics.gd projects; a Go module that does not use graphics.gd builds for GOOS=linux (with CGO_ENABLED=0 for a static executable)")
+	case "glibc":
+		return errors.New("gd: GOOS=glibc is for graphics.gd projects; a Go module that does not use graphics.gd builds for GOOS=linux (with CGO_ENABLED=0 for a static executable)")
 	}
 	builder.EnableDedup()
 	return tooling.Go.Exec(args...)

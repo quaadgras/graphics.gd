@@ -192,7 +192,7 @@ func consoleExport(custom engine, platform, pack string, options map[string]stri
 	if err := os.Chdir(project.GraphicsDirectory); err != nil {
 		return xray.New(err)
 	}
-	restoreExtensions, err := ignoreEnabledExtensions(true)
+	restoreExtensions, err := ignoreEnabledExtensions(true, "")
 	if err != nil {
 		return xray.New(err)
 	}

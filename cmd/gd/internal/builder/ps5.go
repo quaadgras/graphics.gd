@@ -89,7 +89,7 @@ func (custom engine) ps5() (string, error) {
 	if err := custom.scons(src, nil, args...); err != nil {
 		return "", fmt.Errorf("gd: failed to build the custom engine: %w", err)
 	}
-	return library, custom.combine(zig, src, library, ".ps5."+engineTarget(false)+".x86_64")
+	return library, custom.combine(zig, src, library, ".ps5."+engineTarget(false)+".x86_64", false)
 }
 
 func (PS5) Run(args ...string) error {

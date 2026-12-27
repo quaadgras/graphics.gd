@@ -28,6 +28,9 @@ var built_musl bool
 // been one: of something else.
 func BuildAgain() { built_musl = false }
 
+// Musl builds a Linux program with the engine linked in: one executable for any
+// distribution, whichever libc it has (see [linuxLibc]). It is what a release for
+// GOOS=linux is, and the editor of a musl host, which it is named after.
 type Musl struct {
 	lib string
 	out string
@@ -76,12 +79,16 @@ func (musl Musl) Build(args ...string) (err error) {
 	if goarch := os.Getenv("GOARCH"); goarch != "" {
 		GOARCH = goarch
 	}
+	libc, err := linuxLibcFor(GOARCH)
+	if err != nil {
+		return xray.New(err)
+	}
 	zig, err := tooling.Zig.Lookup()
 	if err != nil {
 		return xray.New(err)
 	}
 	if musl.lib == "" {
-		libgodot, err := tooling.LibGodotEditor.LookupPlatform("musl", GOARCH)
+		libgodot, err := tooling.LibGodotEditor.LookupPlatform(libc.engine, GOARCH)
 		if err != nil {
 			return xray.New(err)
 		}
@@ -90,15 +97,15 @@ func (musl Musl) Build(args ...string) (err error) {
 	var runsHere bool // out is the engine this gd goes on to run.
 	if musl.out == "" {
 		musl.out = filepath.Join(work, "musl_"+GOARCH+".editor")
-		// The static editor is the engine binary on hosts that have no other:
+		// This editor is the engine binary on hosts that have no other:
 		// musl linux systems, and android (Termux), where it runs headless on
 		// the Android kernel.
-		hostRunsStaticEditor := runtime.GOOS == "android"
+		hostRunsEditor := runtime.GOOS == "android"
 		if runtime.GOOS == "linux" {
 			version, _ := tooling.ListDynamicDependencies.CombinedOutput("--version")
-			hostRunsStaticEditor = strings.HasPrefix(version, "musl")
+			hostRunsEditor = strings.HasPrefix(version, "musl")
 		}
-		runsHere = hostRunsStaticEditor
+		runsHere = hostRunsEditor
 	}
 	// setting the project up and linking the editor are done one gd at a
 	// time in a project; compiling the Go code, which is most of a build and
@@ -120,30 +127,12 @@ func (musl Musl) Build(args ...string) (err error) {
 	if err != nil {
 		return xray.New(err)
 	}
-	var target string
-	switch GOARCH {
-	case "amd64":
-		target = "x86_64-linux-musl"
-		if err := os.Setenv("CC", tooling.Words(zig, "cc", "-target", "x86_64-linux-musl", "-static")); err != nil {
+	// and CXX, for a package's C++ (cgo compiles it with CXX, which is
+	// otherwise the host's, whose libstdc++ the link does not have).
+	for name, driver := range map[string]string{"CC": "cc", "CXX": "c++"} {
+		if err := os.Setenv(name, tooling.Words(zig, driver, "-target", libc.target)); err != nil {
 			return xray.New(err)
 		}
-		// and CXX, for a package's C++ (cgo compiles it with CXX, which is
-		// otherwise the host's, whose libstdc++ the musl link does not have).
-		if err := os.Setenv("CXX", tooling.Words(zig, "c++", "-target", "x86_64-linux-musl", "-static")); err != nil {
-			return xray.New(err)
-		}
-	case "arm64":
-		target = "aarch64-linux-musl"
-		if err := os.Setenv("CC", tooling.Words(zig, "cc", "-target", "aarch64-linux-musl", "-static")); err != nil {
-			return xray.New(err)
-		}
-		// and CXX, for a package's C++ (cgo compiles it with CXX, which is
-		// otherwise the host's, whose libstdc++ the musl link does not have).
-		if err := os.Setenv("CXX", tooling.Words(zig, "c++", "-target", "aarch64-linux-musl", "-static")); err != nil {
-			return xray.New(err)
-		}
-	default:
-		return fmt.Errorf("gd build: cannot cross-compile linux %v on %v", GOARCH, runtime.GOOS)
 	}
 	libgo := filepath.Join(work, fmt.Sprintf("musl_%v.a", GOARCH))
 	args, tags := userTags(muslTags(), args)
@@ -167,7 +156,12 @@ func (musl Musl) Build(args ...string) (err error) {
 	// Forward each linked package's linker flags to the final link (see
 	// cgoLinkFlags). -lc++ goes last so libc++ resolves any C++ symbols those
 	// archives pull in.
-	zigArgs := append([]string{"cc", "-target", target}, musl.objects...)
+	linkArgs, err := libc.link()
+	if err != nil {
+		return xray.New(err)
+	}
+	zigArgs := append([]string{"cc", "-target", libc.target}, linkArgs...)
+	zigArgs = append(zigArgs, musl.objects...)
 	zigArgs = append(zigArgs, musl.lib, libgo)
 	cgoFlags, err := cgoLinkFlags(tags)
 	if err != nil {
@@ -188,6 +182,9 @@ func (musl Musl) Build(args ...string) (err error) {
 	}
 	if err := linkStatic(musl.out, libgo, zigArgs...); err != nil {
 		return xray.New(err)
+	}
+	if err := libc.check(musl.out); err != nil {
+		return err
 	}
 	if runsHere {
 		tooling.Godot.Path = holdExecutable(musl.out)
@@ -233,9 +230,9 @@ func restoreEnv(names ...string) func() {
 	}
 }
 
-// ignoreEnabledExtensions disables every GDExtension for the duration of a musl export.
-// A static musl binary can't dlopen a shared library (graphics.gd's loader borrows the
-// host's dynamic loader), so any extension required at runtime must instead be statically
+// ignoreEnabledExtensions disables every GDExtension for the duration of an export with
+// the engine linked in, which is not known to be able to load one (on some hosts it
+// borrows the host's dynamic loader, for a second libc), so any extension required at runtime must instead be statically
 // linked and self-registered — e.g. GDExtensionManager.load_extension_from_function. We
 // rename the project's *.gdextension files aside so Godot's import scan finds none: it then
 // drops extension_list.cfg and the export bundles no extension loaders. The returned func
@@ -245,7 +242,9 @@ func restoreEnv(names ...string) func() {
 // linked into the program, which registers it under that path (LIBGODOT_MAIN_EXTENSION) so
 // that the engine does not load it again, and the export leaves it out (see
 // [excludeFromExport]). An editor open on the project never sees it go.
-func ignoreEnabledExtensions(keepLinked bool) (restore func(), err error) {
+//
+// What the export goes without is said, with the given advice on what to do for it.
+func ignoreEnabledExtensions(keepLinked bool, advice string) (restore func(), err error) {
 	dir := project.GraphicsDirectory
 	var found []string
 	if err := filepath.WalkDir(dir, func(path string, d fs.DirEntry, walkErr error) error {
@@ -265,10 +264,8 @@ func ignoreEnabledExtensions(keepLinked bool) (restore func(), err error) {
 	}); err != nil {
 		return func() {}, xray.New(err)
 	}
-	// in a graphics.gd project these are gd's own (or ones linked into the
-	// Go program), in a Godot project they are the project's.
-	if !project.IncludesGo && len(found) > 0 {
-		fmt.Fprintf(os.Stderr, "gd: warning: a musl export is one static executable, which cannot load GDExtensions: it goes without %q\n", found)
+	if lacking := foreignExtensions(dir, found); len(lacking) > 0 {
+		fmt.Fprintln(os.Stderr, strings.TrimSpace(fmt.Sprintf("gd: warning: this release is one executable, which does not load GDExtensions: it goes without %s (other than what is linked into the Go program). %s", strings.Join(lacking, ", "), advice)))
 	}
 	var disabled []string
 	restore = func() {
@@ -300,13 +297,28 @@ func ignoreEnabledExtensions(keepLinked bool) (restore func(), err error) {
 	return restore, nil
 }
 
+// foreignExtensions returns those of the .gdextension files at the given paths that
+// are not gd's own, relative to dir.
+func foreignExtensions(dir string, paths []string) []string {
+	var foreign []string
+	for _, path := range paths {
+		name, err := filepath.Rel(dir, path)
+		if err != nil {
+			name = path
+		}
+		if project.IncludesGo && (name == project.ExtensionName || name == project.LegacyExtensionName) {
+			continue
+		}
+		foreign = append(foreign, filepath.ToSlash(name))
+	}
+	return foreign
+}
+
 func (musl Musl) BuildMain(args ...string) error {
 	var GOARCH = runtime.GOARCH
 	if goarch := os.Getenv("GOARCH"); goarch != "" {
 		GOARCH = goarch
 	}
-	// The export preset's custom_template/release points at this arch-suffixed
-	// name, so the two must agree (see graphics/export_presets.cfg).
 	var arch string
 	switch GOARCH {
 	case "amd64":
@@ -314,14 +326,35 @@ func (musl Musl) BuildMain(args ...string) error {
 	case "arm64":
 		arch = "arm64"
 	default:
-		return fmt.Errorf("gd export: cannot export musl %v", GOARCH)
+		return fmt.Errorf("gd build: cannot build a linux/%v executable with the engine linked in, GOOS=glibc gd build exports one with the engine's own executable", GOARCH)
 	}
-	var err error
-	musl.out = filepath.Join(project.GraphicsDirectory, ".godot", "godot.musl.template_release."+arch)
+	preset, template := "Linux "+arch, "godot.linux_libgodot.template_release."+arch
+	libc, err := linuxLibcFor(GOARCH)
+	if err != nil {
+		return xray.New(err)
+	}
+	musl.out = filepath.Join(project.GraphicsDirectory, ".godot", template)
+	// asked before anything is built, which may be for nothing. The preset
+	// is what a GOOS=glibc release and the editor export with too, so it
+	// has the template for as long as this takes.
+	const option = "custom_template/release"
+	was, err := presetOption(preset, option)
+	if err != nil {
+		return xray.New(err)
+	}
+	if set, err := presetTemplate(preset, option, ".godot/"+template, ""); err != nil {
+		return xray.New(err)
+	} else if !set {
+		return fmt.Errorf("gd: the export preset %q has a template of its own (%s=%q), which GOOS=linux cannot export with: the Go program is the executable, with the engine in it. GOOS=glibc gd build exports with it, or clear it", preset, option, was)
+	}
+	if gdTemplate.MatchString(was) {
+		was = "" // of an export that did not get to put it back.
+	}
+	defer setPresetOption(preset, option, was)
 	if custom, ok := customEngine(); ok {
-		musl.lib, err = custom.linux(GOARCH)
+		musl.lib, err = custom.linux(GOARCH, libc)
 	} else {
-		musl.lib, err = tooling.LibGodot.LookupPlatform("musl", GOARCH)
+		musl.lib, err = tooling.LibGodot.LookupPlatform(libc.engine, GOARCH)
 	}
 	if err != nil {
 		return xray.New(err)
@@ -336,11 +369,10 @@ func (musl Musl) BuildMain(args ...string) error {
 	if err := musl.Build(args...); err != nil {
 		return xray.New(err)
 	}
-	export := []string{"--headless", "--export-release", "Musl " + arch}
 	if err := os.Chdir(project.GraphicsDirectory); err != nil {
 		return xray.New(err)
 	}
-	restoreExtensions, err := ignoreEnabledExtensions(true)
+	restoreExtensions, err := ignoreEnabledExtensions(true, "GOOS=glibc gd build makes a release that loads them.")
 	if err != nil {
 		return xray.New(err)
 	}
@@ -348,25 +380,29 @@ func (musl Musl) BuildMain(args ...string) error {
 	if project.IncludesGo {
 		// the export template is the Go program, which has graphics.gd's
 		// extension linked in: the export goes without its libraries.
-		restorePreset, err := excludeFromExport("Musl "+arch, project.ExtensionFile(project.GraphicsDirectory))
+		restorePreset, err := excludeFromExport(preset, project.ExtensionFile(project.GraphicsDirectory))
 		if err != nil {
 			return xray.New(err)
 		}
 		defer restorePreset()
 	}
-	// The preset exports into releases/musl (which a GOOS=linux build in
-	// libgodot mode does not create) and Godot exits 0 when an export
-	// fails, so the result is checked for.
-	exportPath := filepath.Join(project.ReleasesDirectory, "musl", GOARCH, project.Name)
+	// Godot exits 0 when an export fails, so the result is checked for.
+	exportPath, err := presetExportPath(preset)
+	if err != nil {
+		return xray.New(err)
+	}
 	if err := os.MkdirAll(filepath.Dir(exportPath), 0755); err != nil {
 		return xray.New(err)
 	}
 	os.Remove(exportPath)
-	if err := tooling.Godot.Exec(export...); err != nil {
+	// and what gd exported beside it when a release for Linux was the engine's
+	// own executable, which this one does not need.
+	os.Remove(filepath.Join(filepath.Dir(exportPath), "linux_"+GOARCH+".so"))
+	if err := tooling.Godot.Exec("--headless", "--export-release", preset, exportPath); err != nil {
 		return xray.New(err)
 	}
 	if _, err := os.Stat(exportPath); err != nil {
-		return fmt.Errorf("gd: the export of preset %q did not produce %s", "Musl "+arch, exportPath)
+		return fmt.Errorf("gd: the export of preset %q did not produce %s", preset, exportPath)
 	}
 	fmt.Println("gd: exported", exportPath)
 	return nil
@@ -408,9 +444,13 @@ func (musl Musl) Test(args ...string) error {
 	if goarch := os.Getenv("GOARCH"); goarch != "" {
 		GOARCH = goarch
 	}
-	// A static musl binary also runs on the Android kernel (Termux), headless.
+	// The program also runs on the Android kernel (Termux), headless.
 	if (runtime.GOOS != "linux" && runtime.GOOS != "android") || runtime.GOARCH != GOARCH {
 		return fmt.Errorf("gd test: cannot run linux/%v tests on %v/%v", GOARCH, runtime.GOOS, runtime.GOARCH)
+	}
+	libc, err := linuxLibcFor(GOARCH)
+	if err != nil {
+		return xray.New(err)
 	}
 	zig, err := tooling.Zig.Lookup()
 	if err != nil {
@@ -427,20 +467,8 @@ func (musl Musl) Test(args ...string) error {
 	if err != nil {
 		return xray.New(err)
 	}
-	var target string
-	switch GOARCH {
-	case "amd64":
-		target = "x86_64-linux-musl"
-		if err := os.Setenv("CC", tooling.Words(zig, "cc", "-target", "x86_64-linux-musl")); err != nil {
-			return xray.New(err)
-		}
-	case "arm64":
-		target = "aarch64-linux-musl"
-		if err := os.Setenv("CC", tooling.Words(zig, "cc", "-target", "aarch64-linux-musl")); err != nil {
-			return xray.New(err)
-		}
-	default:
-		return fmt.Errorf("gd build: cannot cross-compile linux %v on %v", GOARCH, runtime.GOOS)
+	if err := os.Setenv("CC", tooling.Words(zig, "cc", "-target", libc.target)); err != nil {
+		return xray.New(err)
 	}
 	libgo := filepath.Join(project.GraphicsDirectory, fmt.Sprintf("musl_%v.a", GOARCH))
 	// the tests are built into the archive and the editor that a run of the
@@ -459,13 +487,20 @@ func (musl Musl) Test(args ...string) error {
 	if err := tooling.Go.Action("test", args, append(ar, "-c", "-tags", tags, "-buildmode=c-archive", "-overlay="+overlay, "-o", libgo)...); err != nil {
 		return xray.New(err)
 	}
-	libgodot, err := tooling.LibGodotEditor.LookupPlatform("musl", GOARCH)
+	libgodot, err := tooling.LibGodotEditor.LookupPlatform(libc.engine, GOARCH)
 	if err != nil {
 		return xray.New(err)
 	}
 	editor := filepath.Join(project.GraphicsDirectory, "musl_"+GOARCH+".editor")
-	if err := linkStatic(editor, libgo, "c++", "-target", target, libgo, libgodot); err != nil {
+	linkArgs, err := libc.link()
+	if err != nil {
 		return xray.New(err)
+	}
+	if err := linkStatic(editor, libgo, append(append([]string{"c++", "-target", libc.target}, linkArgs...), libgo, libgodot)...); err != nil {
+		return xray.New(err)
+	}
+	if err := libc.check(editor); err != nil {
+		return err
 	}
 	tooling.Godot.Path = holdExecutable(editor)
 	unlock()

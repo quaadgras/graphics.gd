@@ -108,7 +108,7 @@ func (windows Windows) buildMainLibgodot(GOARCH string, args ...string) error {
 	// extension: an engine with the handshake (see handshake.go) is told so
 	// by the program, others need the extension files out of the way.
 	handshake := linkedHandshake(custom.source())
-	restoreExtensions, err := ignoreEnabledExtensions(handshake)
+	restoreExtensions, err := ignoreEnabledExtensions(handshake, "The default build/mode makes a release that loads them.")
 	if err != nil {
 		return xray.New(err)
 	}

@@ -72,7 +72,7 @@ func (custom engine) nx() (string, error) {
 	if err := custom.scons(src, nil, args...); err != nil {
 		return "", fmt.Errorf("gd: failed to build the custom engine: %w", err)
 	}
-	return library, custom.combine(zig, src, library, ".switch."+engineTarget(false)+".arm64")
+	return library, custom.combine(zig, src, library, ".switch."+engineTarget(false)+".arm64", false)
 }
 
 func (Switch) Run(args ...string) error {

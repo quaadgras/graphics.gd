@@ -22,7 +22,7 @@ _Why use graphics.gd?_
 * Neither Java, nor an Android SDK/NDK is needed to build Android apps [Read More](https://github.com/quaadgras/graphics.gd/discussions/177).
 * Neither Xcode nor macOS is needed to build macOS/iOS apps [Read More](https://github.com/quaadgras/graphics.gd/discussions/184).
 * Drop in `gd` command, a cross-platform build tool compatible with `.gd` script projects.
-* Export static `GOOS=musl` binaries that will run on any linux system (no more libc issues).
+* Export a single `GOOS=linux` executable that runs on any distribution, glibc or musl (no more libc issues).
 * Designed for readablity by humans (but your LLM will manage too).
 
 Not just a 1:1 wrapper for gdextension! `graphics.gd` has been designed from the ground up 
@@ -161,9 +161,13 @@ memory.
 * iOS     `GOOS=ios gd run` (requires [SideStore](https://sidestore.io) on the IOS device)
 * Web     `GOOS=web gd run`
 
-Builds are for `amd64` or `arm64` (and `wasm` on the web). 32-bit x86 is supported on 
-Windows and Linux with `GOARCH=386`, for `gd build` only: `gd run` and `gd test` are for 
-the host's own architecture.
+A Linux build is one executable with the engine linked in. `GOOS=glibc gd build` exports 
+the engine's own executable with your Go code in a library beside it instead, use this if 
+your project has other GDExtensions to load.
+
+Builds are for `amd64` or `arm64` (and `wasm` on the web). 32-bit x86 is supported 
+with `GOARCH=386` for `GOOS=windows` and `GOOS=glibc`, for `gd build` only: `gd run` and 
+`gd test` are for the host's own architecture.
 
 ## Console Support
 

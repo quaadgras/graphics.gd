@@ -20,7 +20,7 @@
 /*
  * Foreign function trampoline with TLS switching.
  *
- * A static musl binary calls into dynamically loaded glibc libraries through
+ * A program on a musl of its own calls into dynamically loaded glibc libraries through
  * stubs (see foreign_wrap in dlopen.c) that jump here with the real function
  * pointer in a scratch register. We:
  *
@@ -44,22 +44,25 @@
  * any realistic foreign function (XCreateWindow, glTexImage2D, ...); extra
  * copied words past the real argument count are simply ignored by the callee.
  *
- * This file is only compiled when targeting musl (not glibc).
+ * It is a macro, as there are three of them, which differ in what resolves the TLS
+ * to switch to: foreign_tramp, foreign_tramp_register for a foreign function
+ * that takes callbacks (callbacks.c), and native_tramp, for the callbacks. They
+ * enter on the foreign TLS and run with the native one, or it is all the same.
+ *
+ * This package is only built into programs that have a musl of their own.
  */
-
-#ifndef __GLIBC__
 
 #define STACK_ARG_SLOTS 16
 
 	.text
-	.extern	get_thread_foreign_tls
 
 #ifdef __x86_64__
 
-	.hidden	foreign_tramp
-	.globl	foreign_tramp
-	.type	foreign_tramp, @function
-foreign_tramp:
+	.macro	TRAMPOLINE name, resolve
+	.hidden	\name
+	.globl	\name
+	.type	\name, @function
+\name:
 	/*
 	 * On entry: %r11 = real function pointer; integer args in
 	 * %rdi/%rsi/%rdx/%rcx/%r8/%r9; SSE args in %xmm0-7; %al = number of
@@ -115,8 +118,9 @@ foreign_tramp:
 	mov	%fs:0,%rdi
 	mov	%rdi,-80(%rbp)
 
-	/* foreign_tls = get_thread_foreign_tls(entry_tls) -- no syscall on hot path */
-	call	get_thread_foreign_tls
+	/* foreign_tls = resolve(entry_tls, args) -- no syscall on hot path */
+	lea	-64(%rbp),%rsi		/* r9 .. rdi */
+	call	\resolve
 	mov	%rax,-72(%rbp)
 
 	/* arch_prctl(ARCH_SET_FS, foreign_tls) */
@@ -190,13 +194,20 @@ foreign_tramp:
 	mov	%rbp,%rsp
 	pop	%rbp
 	ret
-	.size	foreign_tramp, . - foreign_tramp
+	.size	\name, . - \name
+	.endm
+
+	TRAMPOLINE foreign_tramp, get_thread_foreign_tls
+	TRAMPOLINE foreign_tramp_register, get_thread_foreign_tls_register
+	TRAMPOLINE native_tramp, get_thread_native_tls
 
 #elif defined(__aarch64__)
 
-	.globl	foreign_tramp
-	.type	foreign_tramp, @function
-foreign_tramp:
+	.macro	TRAMPOLINE name, resolve
+	.hidden	\name
+	.globl	\name
+	.type	\name, @function
+\name:
 	/*
 	 * On entry: x9 = real function pointer; integer args in x0-x7; FP/SIMD
 	 * args in v0-v7; x8 = indirect result location; x30 = return address;
@@ -244,7 +255,8 @@ foreign_tramp:
 
 	mrs	x21,tpidr_el0		/* entry_tls */
 	mov	x0,x21			/* pass entry_tls as the lookup key */
-	bl	get_thread_foreign_tls
+	add	x1,sp,#128		/* x0 .. x7 */
+	bl	\resolve
 	mov	x20,x0			/* foreign_tls */
 	msr	tpidr_el0,x20		/* switch to foreign TLS */
 
@@ -290,11 +302,14 @@ foreign_tramp:
 	ldp	x19,x20,[sp],#16
 	ldp	x29,x30,[sp],#16
 	ret
-	.size	foreign_tramp, . - foreign_tramp
+	.size	\name, . - \name
+	.endm
+
+	TRAMPOLINE foreign_tramp, get_thread_foreign_tls
+	TRAMPOLINE foreign_tramp_register, get_thread_foreign_tls_register
+	TRAMPOLINE native_tramp, get_thread_native_tls
 
 #endif
-
-#endif /* __GLIBC__ */
 
 /* Keep the stack non-executable: hand-written assembly gets no .note.GNU-stack
    automatically, and one noteless object makes GNU ld mark the whole shared
