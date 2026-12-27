@@ -55,6 +55,9 @@ func InstanceIsValid(obj Any) bool { //gd:is_instance_valid
 	if gdreference.BadObject(obj.AsObject()[0]) {
 		return false
 	}
+	if id := gdreference.KnownID(obj.AsObject()[0]); id != 0 {
+		return ID(id).Instance() != Nil
+	}
 	return Instance(obj.AsObject()).ID().Instance() != Nil
 }
 

@@ -303,6 +303,20 @@ func BadObject(obj Object) bool {
 	return obj == Object{} || obj == Object{revision: 1} || GetObject(obj) == (gdunsafe.Object{})
 }
 
+// KnownID returns the instance ID that the reference was made with, 0 if it has
+// none. Unlike [gdunsafe.Object.ID] it does not read it from the engine's object,
+// which may have been freed: the reference that an object of a Go class has to
+// itself is not ended by that.
+func KnownID(obj Object) gdunsafe.ObjectID {
+	if obj.sentinel == nil || obj.revision&deferredBit != 0 {
+		return 0
+	}
+	if obj.assigned.objectID != 0 {
+		return obj.assigned.objectID
+	}
+	return obj.sentinel.objectID
+}
+
 type object struct {
 	objectID gdunsafe.ObjectID
 	inEngine gdunsafe.Object
