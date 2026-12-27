@@ -958,7 +958,7 @@ func HumanReadableSize(size int) string { //gd:String.humanize_size
 	if quotient >= unit {
 		digits = 0
 	}
-	return As[string](PadDecimals(From(fmt.Sprintf("%v", float64(size)/float64(div))), digits)) + " " + "KiB MiB GiB TiB PiB EiB"[0:0] + []string{"KiB", "MiB", "GiB", "TiB", "PiB", "EiB"}[magnitude-1]
+	return As[string](PadDecimals(From(fmt.Sprintf("%v", float64(size)/float64(div))), digits)) + " " + []string{"KiB", "MiB", "GiB", "TiB", "PiB", "EiB"}[magnitude-1]
 }
 
 // Indent indents every line of the string with the given prefix. Empty lines are not indented.
