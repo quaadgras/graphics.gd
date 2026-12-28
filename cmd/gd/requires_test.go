@@ -13,7 +13,7 @@ import (
 	"golang.org/x/mod/modfile"
 )
 
-// What graphics.gd imports, in a file of any build tag, is of a module that
+// What graphics.gd imports, in a file of any build tag, tests too, is of a module that
 // its go.mod requires: go mod tidy and go get have a project that uses
 // graphics.gd download anything else, whatever tags it is built with, and add
 // it to the project's go.mod (Godot's source was, 100MB of it).
@@ -57,7 +57,7 @@ func TestImportsAreRequired(t *testing.T) {
 			}
 			return nil
 		}
-		if !strings.HasSuffix(path, ".go") || strings.HasSuffix(path, "_test.go") {
+		if !strings.HasSuffix(path, ".go") {
 			return nil
 		}
 		file, err := parser.ParseFile(token.NewFileSet(), path, nil, parser.ImportsOnly|parser.ParseComments)
