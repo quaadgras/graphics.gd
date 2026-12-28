@@ -177,6 +177,9 @@ static struct {
 	// GDK, GTK
 	gboolean (*gtk_init_check)(int *argc, char ***argv);
 	void *(*gdk_display_get_default)(void);
+	void *(*gdk_display_open)(const char *name);
+	void *(*gdk_display_manager_get)(void);
+	void (*gdk_display_manager_set_default_display)(void *manager, void *display);
 	void *(*gdk_x11_display_get_xdisplay)(void *display);
 	XWindow (*gdk_x11_window_get_xid)(void *window);
 	int (*gdk_window_get_scale_factor)(void *window);
@@ -381,6 +384,11 @@ static int offscreen_mode; // GTK runs without X11: every view is offscreen
 static char our_display[64];
 static char *their_display, *their_backend, *their_im; // GLib's, or NULL if unset
 static int composited;
+// GTK may already be running on the desktop's display: Godot loads libdecor
+// on Wayland, whose GTK plugin starts it. Then our display is a second one,
+// and GDK's default only while GTK runs for the views. NULL where GTK has
+// only the one.
+static void *our_gdk, *their_gdk;
 static int composited_gpu; // WebKit draws with the GPU there
 
 static void copy(char *dst, int n, const char *src);
@@ -469,6 +477,7 @@ static void ours(void) {
 	gtk.g_setenv("WAYLAND_DISPLAY", our_display, 1);
 	gtk.g_setenv("GDK_BACKEND", "wayland", 1);
 	gtk.g_setenv("GTK_IM_MODULE", "wayland", 1); // input methods are the compositor's, from Godot
+	if (our_gdk) gtk.gdk_display_manager_set_default_display(gtk.gdk_display_manager_get(), our_gdk);
 }
 
 static void theirs(void) {
@@ -479,6 +488,7 @@ static void theirs(void) {
 	else gtk.g_unsetenv("GDK_BACKEND");
 	if (their_im) gtk.g_setenv("GTK_IM_MODULE", their_im, 1);
 	else gtk.g_unsetenv("GTK_IM_MODULE");
+	if (our_gdk) gtk.gdk_display_manager_set_default_display(gtk.gdk_display_manager_get(), their_gdk);
 }
 
 // The event ring, written by callbacks and read by bv_event. The text of
@@ -812,6 +822,9 @@ int bv_init(char *err, int errlen, const char *prgname, const char *data_dir, in
 	SYM(gobject, g_signal_connect_data)
 	SYM(gtk3, gtk_init_check)
 	SYM(gdk, gdk_display_get_default)
+	SYM(gdk, gdk_display_open)
+	SYM(gdk, gdk_display_manager_get)
+	SYM(gdk, gdk_display_manager_set_default_display)
 	if (offscreen) {
 		OPTIONAL(gdk, gdk_x11_display_get_xdisplay)
 		OPTIONAL(gdk, gdk_x11_window_get_xid)
@@ -1011,9 +1024,20 @@ x11_done:
 
 // start opens GTK's display and readies WebKit, for bv_init.
 static int start(char *err, int errlen, const char *data_dir, int offscreen) {
+	void *running = composited ? gtk.gdk_display_get_default() : NULL;
 	if (!gtk.gtk_init_check(NULL, NULL)) {
 		copy(err, errlen, composited ? "Browser: GTK cannot open the Browser's Wayland display" : offscreen ? "Browser: GTK cannot open the display" : "Browser: GTK cannot open the X11 display");
 		return -1;
+	}
+	if (running) { // gtk_init_check did nothing
+		void *display = gtk.gdk_display_open(our_display);
+		if (!display) {
+			copy(err, errlen, "Browser: GTK cannot open the Browser's Wayland display");
+			return -1;
+		}
+		their_gdk = running;
+		our_gdk = display;
+		gtk.gdk_display_manager_set_default_display(gtk.gdk_display_manager_get(), our_gdk);
 	}
 	if (!offscreen) gdk_xdisplay = gtk.gdk_x11_display_get_xdisplay(gtk.gdk_display_get_default());
 
