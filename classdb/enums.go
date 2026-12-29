@@ -141,7 +141,7 @@ const (
 	/*Hints that a property is a [Dictionary] with the stored types specified in the hint string. The hint string contains the key and value types separated by a semicolon (e.g. [code]"int;String"[/code]).*/
 	PropertyHintDictionaryType PropertyHint = 38
 	/*Represents the size of the [enum PropertyHint] enum.*/
-	PropertyHintMax PropertyHint = 39
+	PropertyHintMax PropertyHint = 46
 )
 
 type PropertyUsageFlags int

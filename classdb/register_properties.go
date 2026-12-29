@@ -2,7 +2,9 @@ package classdb
 
 import (
 	"fmt"
+	"iter"
 	"reflect"
+	"strings"
 
 	gdunsafe "graphics.gd"
 	"graphics.gd/variant"
@@ -42,15 +44,7 @@ func propertyOf(class gd.StringName, field reflect.StructField, push_into gdunsa
 		case enum != nil:
 			vtype = variant.TypeInt
 			hint |= PropertyHintEnum
-			hintString = ""
-			var first = true
-			for name, value := range enum {
-				if !first {
-					hintString += ","
-				}
-				hintString += fmt.Sprintf("%s:%d", name, value)
-				first = false
-			}
+			hintString = enumHint(enum)
 		case field.Type.Kind() == reflect.Pointer && field.Type.Implements(reflect.TypeFor[[0]interface{ Super() Resource.Instance }]().Elem()):
 			vtype = variant.TypeObject
 			hint |= PropertyHintResourceType
@@ -87,22 +81,11 @@ func propertyOf(class gd.StringName, field reflect.StructField, push_into gdunsa
 				}
 			}
 			if vtype == variant.TypeDictionary && field.Type.Kind() == reflect.Map {
-				ktype, kok := gd.VariantTypeOf(field.Type.Key())
-				etype, eok := gd.VariantTypeOf(field.Type.Elem())
+				khint, kok := elementHint(field.Type.Key(), "")
+				ehint, eok := elementHint(field.Type.Elem(), field.Tag)
 				if kok && eok {
 					hint = PropertyHintDictionaryType
-					var ehint PropertyHint
-					var ehintValue string
-					if multilineHint, ok := field.Tag.Lookup("multiline"); ok {
-						if etype == variant.TypeString {
-							ehint = PropertyHintMultilineText
-							ehintValue = multilineHint
-						} else if etype == variant.TypePackedStringArray {
-							ehint = PropertyHintTypeString
-							ehintValue = fmt.Sprintf("%d/%d:%s", variant.TypeString, PropertyHintMultilineText, multilineHint)
-						}
-					}
-					hintString = fmt.Sprintf("%d/0:;%d/%d:%s", ktype, etype, ehint, ehintValue)
+					hintString = khint + ";" + ehint
 				}
 			}
 		}
@@ -140,6 +123,49 @@ func propertyOf(class gd.StringName, field reflect.StructField, push_into gdunsa
 		Meta:       0,
 	})
 	return true
+}
+
+// enumHint returns the hint string that lists the values of an enum.
+func enumHint(enum iter.Seq2[string, int]) string {
+	var hint strings.Builder
+	for name, value := range enum {
+		if hint.Len() > 0 {
+			hint.WriteByte(',')
+		}
+		fmt.Fprintf(&hint, "%s:%d", name, value)
+	}
+	return hint.String()
+}
+
+// elementHint returns the hint string for a key or a value of a map, in the
+// type/hint:string format of [PropertyHintTypeString], and false if the type
+// has no variant representation. The tag is that of the map's field.
+func elementHint(rtype reflect.Type, tag reflect.StructTag) (string, bool) {
+	// the enum is not registered: it would belong to the class with the map, and
+	// not to a class that has a field of the enum's own type (registerEnumsFor).
+	if rtype.Implements(reflect.TypeFor[Enum.Any]()) {
+		enum := reflect.New(rtype).Interface().(Enum.Any)
+		return fmt.Sprintf("%d/%d:%s", variant.TypeInt, PropertyHintEnum, enumHint(enum.Enum)), true
+	}
+	vtype, ok := gd.VariantTypeOf(rtype)
+	if !ok {
+		return "", false
+	}
+	var hint PropertyHint
+	var hintString string
+	multiline, isMultiline := tag.Lookup("multiline")
+	switch {
+	case vtype == variant.TypeObject && rtype.Implements(reflect.TypeFor[[0]interface{ AsResource() Resource.Instance }]().Elem()):
+		hint, hintString = PropertyHintResourceType, nameOf(rtype)
+	case vtype == variant.TypeObject && rtype.Implements(reflect.TypeFor[[0]interface{ AsNode() Node.Instance }]().Elem()):
+		hint, hintString = PropertyHintNodeType, nameOf(rtype)
+	case vtype == variant.TypeString && isMultiline:
+		hint, hintString = PropertyHintMultilineText, multiline
+	case vtype == variant.TypePackedStringArray && isMultiline:
+		hint = PropertyHintTypeString
+		hintString = fmt.Sprintf("%d/%d:%s", variant.TypeString, PropertyHintMultilineText, multiline)
+	}
+	return fmt.Sprintf("%d/%d:%s", vtype, hint, hintString), true
 }
 
 // propertyFieldByName returns the field of the struct with the given Go name,
