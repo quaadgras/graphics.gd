@@ -72,3 +72,22 @@ func BenchmarkNewAllocs(b *testing.B) {
 		variant.New(42)
 	}
 }
+
+// An empty string can have a nil pointer to its data, it is a string still.
+func TestEmpty(t *testing.T) {
+	var text = "text"
+	for _, empty := range []string{"", text[:0], text[4:], string([]byte{})} {
+		if got := variant.New(empty).Interface(); got != "" {
+			t.Errorf("an empty string has the interface %T(%v)", got, got)
+		}
+		if got := variant.New(empty).String(); got != "" {
+			t.Errorf("an empty string is the string %q", got)
+		}
+	}
+	if got, ok := variant.New([]int32{}).Interface().([]int32); !ok || len(got) != 0 {
+		t.Errorf("an empty []int32 has the interface %v", got)
+	}
+	if got, ok := variant.New([]string{}).Interface().([]string); !ok || len(got) != 0 {
+		t.Errorf("an empty []string has the interface %v", got)
+	}
+}

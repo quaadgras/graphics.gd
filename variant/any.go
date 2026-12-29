@@ -363,15 +363,18 @@ func (a Any) Interface() any {
 	if proxy, ok := a.value.(API); ok {
 		return proxy.Interface(a.local)
 	}
+	// the pointer of an empty string can be nil, as the pointer of a value that
+	// is stored in local always is.
+	if ptr, ok := a.value.(isString); ok {
+		l := *(*int)(unsafe.Pointer(&a.local))
+		return unsafe.String(ptr, l)
+	}
 	rtype := reflect.TypeOf(a.value)
 	rvalue := reflect.ValueOf(a.value)
 	switch rtype.Kind() {
 	case reflect.Pointer:
 		if rvalue.Pointer() != 0 {
 			switch value := a.value.(type) {
-			case isString:
-				l := *(*int)(unsafe.Pointer(&a.local))
-				return unsafe.String(value, l)
 			case isPacked[byte]:
 				lencap := *(*lencap)(unsafe.Pointer(&a.local))
 				return unsafe.Slice(value, lencap.cap)[:lencap.len:lencap.cap]

@@ -3,7 +3,6 @@
 package gd_test
 
 import (
-	"strings"
 	"testing"
 
 	"graphics.gd/classdb"
@@ -71,10 +70,8 @@ func TestPropertyHints(t *testing.T) {
 				continue
 			}
 			delete(wanted, property.Name)
-			// (An empty string of a property list has a NUL, for any class.)
-			got := strings.TrimRight(property.HintString, "\x00")
-			if int(property.Hint) != want.hint || got != want.string {
-				t.Errorf("%s has the hint %d %q, wanted %d %q", property.Name, int(property.Hint), got, want.hint, want.string)
+			if int(property.Hint) != want.hint || property.HintString != want.string {
+				t.Errorf("%s has the hint %d %q, wanted %d %q", property.Name, int(property.Hint), property.HintString, want.hint, want.string)
 			}
 		}
 		for name := range wanted {
