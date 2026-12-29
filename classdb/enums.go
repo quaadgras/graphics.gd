@@ -138,8 +138,10 @@ const (
 	PropertyHintHideQuaternionEdit PropertyHint = 35
 	/*Hints that a string property is a password, and every character is replaced with the secret character.*/
 	PropertyHintPassword PropertyHint = 36
+	/*Hints that a property is a [Dictionary] with the stored types specified in the hint string. The hint string contains the key and value types separated by a semicolon (e.g. [code]"int;String"[/code]).*/
+	PropertyHintDictionaryType PropertyHint = 38
 	/*Represents the size of the [enum PropertyHint] enum.*/
-	PropertyHintMax PropertyHint = 38
+	PropertyHintMax PropertyHint = 39
 )
 
 type PropertyUsageFlags int
