@@ -168,7 +168,7 @@ Returns a task ID that can be used by other methods.
 
 Warning: Every task must be waited for completion using [WaitForTaskCompletion] or [WaitForGroupTaskCompletion] at some point so that any allocated resources inside the task can be cleaned up.
 */
-func AddTask(action func(int), high_priority bool, description string) int { //gd:WorkerThreadPool.add_task
+func AddTask(action func(), high_priority bool, description string) int { //gd:WorkerThreadPool.add_task
 	return int(int(Advanced().AddTask(Callable.New(action), high_priority, String.From(description))))
 }
 

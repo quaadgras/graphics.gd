@@ -120,7 +120,7 @@ var Callables = map[string][]string{
 	"Tween.tween_method.method":                                          {"void", "Variant value"},
 	"UndoRedo.add_do_method.callable":                                    {"void"},
 	"UndoRedo.add_undo_method.callable":                                  {"void"},
-	"WorkerThreadPool.add_task.action":                                   {"void", "int"},
+	"WorkerThreadPool.add_task.action":                                   {"void"},
 	"WorkerThreadPool.add_group_task.action":                             {"void", "int"},
 	"EditorContextMenuPlugin.add_menu_shortcut.callback":                 {"void", "Variant data"}, // a Dictionary since Godot 4.8, an Array if the deprecated _popup_menu is implemented
 	"EditorContextMenuPlugin.add_context_menu_item.callback":             {"void", "Variant data"}, // a Dictionary since Godot 4.8, an Array if the deprecated _popup_menu is implemented

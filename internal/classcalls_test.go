@@ -6,6 +6,7 @@ import (
 	"bytes"
 	"io"
 	"runtime"
+	"sync/atomic"
 	"testing"
 	"unsafe"
 
@@ -75,6 +76,20 @@ func TestClassCalls(t *testing.T) {
 		done := make(chan struct{})
 		WorkerThreadPool.AddNativeTask(func() { close(done) }, false, "classcalls")
 		<-done
+		ran := false
+		task := WorkerThreadPool.AddTask(func() { ran = true }, false, "classcalls callable")
+		if err := WorkerThreadPool.WaitForTaskCompletion(task); err != nil {
+			t.Fatal(err)
+		}
+		if !ran {
+			t.Fatal("the function of AddTask was not called")
+		}
+		var each [4]int32
+		group := WorkerThreadPool.AddGroupTask(func(index int) { atomic.AddInt32(&each[index], 1) }, len(each), false, "classcalls callable group")
+		WorkerThreadPool.WaitForGroupTaskCompletion(group)
+		if each != [4]int32{1, 1, 1, 1} {
+			t.Fatalf("the function of AddGroupTask was called %v times", each)
+		}
 		indices := make(chan int, 4)
 		WorkerThreadPool.AddNativeGroupTask(func(index int) { indices <- index }, 4, -1, false, "classcalls group")
 		seen := 0
