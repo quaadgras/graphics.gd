@@ -67,9 +67,20 @@ func fastcbEntryFastPC() uintptr {
 // goroutine returns to this m rather than resuming on another.
 func fastcbentrygofast(instance, userdata, args, ret uintptr) {
 	gp := getg()
-	fastcbExtExit(gp.m) // see fastcbExtEnter
+	mp := gp.m
+	fastcbExtExit(mp) // see fastcbExtEnter
 	lockOSThread()
 	fastcbEntryFn(instance, userdata, ret, args)
+	if fastcbYieldFlag == 0 && fastcbM.ptr() == mp && mp.lockedExt != 0 {
+		// Still resident, with nothing asked for, which is how all but the
+		// last callback of a frame return: what follows comes down to this.
+		// The lock that fastcbSetResident requires is still held, so that
+		// unlockOSThread would only count, and a goroutine that has not
+		// yielded is running.
+		mp.lockedInt--
+		fastcbExtEnter(mp)
+		return
+	}
 	unlockOSThread()
 	if fastcbCallCDepth == 0 && (fastcbYieldFlag != 0 || fastcbM == 0) {
 		fastcbYieldFlag = 0

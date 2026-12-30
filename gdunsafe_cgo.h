@@ -254,27 +254,52 @@ static gdu_ring_buffer *gdu_ring_main = NULL;
 static uint32_t *gdu_ring_main_crash_index = NULL;
 static gdu_mpsc_shared *gdu_ring_threads = NULL;
 static gdu_ring_entry *gdu_ring_threads_entries = NULL;
-static __thread int gdu_ring_owner = 0;
+// gdu_ring_owner is the thread that drains the main ring: the main thread.
+// Every callback asks whether it is on it, so it is told by the thread pointer,
+// which is a register, where that is known: a thread-local variable takes a
+// call to find from a library, and always does on Apple's systems.
+#if (defined(__x86_64__) || defined(__aarch64__)) && (defined(__ELF__) || defined(__APPLE__))
+static uintptr_t gdu_ring_owner = 0;
+static inline uintptr_t gdu_this_thread(void) {
+    uintptr_t self;
+#if defined(__x86_64__) && defined(__APPLE__)
+    __asm__("movq %%gs:0, %0" : "=r"(self));
+#elif defined(__x86_64__)
+    __asm__("movq %%fs:0, %0" : "=r"(self));
+#elif defined(__APPLE__)
+    __asm__("mrs %0, tpidrro_el0" : "=r"(self));
+    self &= ~(uintptr_t)7; // older kernels keep the processor's number there
+#else
+    __asm__("mrs %0, tpidr_el0" : "=r"(self));
+#endif
+    return self;
+}
+#else
+static __thread uintptr_t gdu_ring_owner = 0;
+static inline uintptr_t gdu_this_thread(void) { return 1; }
+#endif
 void gdu_ring_adopt(void *ring, uint32_t *crash_index, void *threads_shared, void *threads_entries) {
     gdu_ring_main = (gdu_ring_buffer *)ring;
     gdu_ring_main_crash_index = crash_index;
     gdu_ring_threads = (gdu_mpsc_shared *)threads_shared;
     gdu_ring_threads_entries = (gdu_ring_entry *)threads_entries;
-    gdu_ring_owner = 1;
+    gdu_ring_owner = gdu_this_thread();
 }
 // Drains the published fire-and-forget prefix of the cross-thread ring: runs
 // of kind==0 entries (plain engine calls). Thunks and parked calls (kind!=0)
 // stop the scan — they need the Go drain (Go functions, cond signalling) and
 // FIFO order must hold. Claim-then-execute: cursor advances before the call so
 // a nested drain (from a callback the call triggers) skips the entry.
-static void gdu_ring_drain_threads(void) {
+static inline bool gdu_ring_threads_pending(void) {
+    // Whether anything is published at the cursor: asked after EVERY
+    // engine->Go callback, so it is apart from the drain, which has more to
+    // set up. The acquire load is the check that its loop makes first.
     gdu_mpsc_shared *s = gdu_ring_threads;
-    if (s == NULL || s->draining) return;
-    // Empty fast path: nothing published at the cursor. This runs after
-    // EVERY engine->Go callback (gdu_ring_drain), so skip the draining-flag
-    // stores when there is no work; the acquire load is the same check the
-    // loop below would make first.
-    if (__atomic_load_n(&s->seq[s->cursor & 0xFF], __ATOMIC_ACQUIRE) != s->cursor + 1) return;
+    return __atomic_load_n(&s->seq[s->cursor & 0xFF], __ATOMIC_ACQUIRE) == s->cursor + 1;
+}
+static __attribute__((noinline)) void gdu_ring_drain_threads(void) {
+    gdu_mpsc_shared *s = gdu_ring_threads;
+    if (s->draining) return;
     // Hold the drain flag for the loop, exactly like the Go drain: an entry's
     // engine call can re-enter Go, and neither a nested Go flush nor a nested
     // C drain may execute later entries before this one completes (FIFO).
@@ -303,7 +328,8 @@ static void gdu_ring_drain_threads(void) {
 // until the batch returns, floor keeps the Go side's Buffer off them: it
 // holds at the start of the outermost running batch, and follows tail again
 // once nothing is running. A nested batch hands its slots back when it is
-// done and nothing was buffered behind it.
+// done and nothing was buffered behind it, and a ring that is empty starts
+// over from its first entry, which is still in the processor's cache.
 static void gdu_ring_main_flush(gdu_ring_buffer *r) {
     uint32_t tail = r->tail, head = r->head;
     r->tail = head;
@@ -311,23 +337,45 @@ static void gdu_ring_main_flush(gdu_ring_buffer *r) {
     gdu_ring_flush(r->entries, tail, head, gdu_ring_main_crash_index);
     r->depth--;
     if (r->depth == 0) {
+        if (r->head == r->tail) r->head = r->tail = 0;
         r->floor = r->tail;
     } else if (r->head == r->tail) {
         r->head = tail;
         r->tail = tail;
     }
 }
-void gdu_ring_drain(void) {
-    if (!gdu_ring_owner) return;
-    gdu_ring_buffer *r = gdu_ring_main;
-    if (r != NULL) {
-        while (r->tail != r->head) gdu_ring_main_flush(r);
+static __attribute__((noinline)) void gdu_ring_drain_pending(gdu_ring_buffer *r) {
+    uint32_t tail = r->tail;
+    gdu_ring_entry *e = &r->entries[tail & 0xFF];
+    if (r->head - tail == 1 && r->depth == 0 && (e->shape & ~(uint64_t)0xF0) == 0) {
+        // gdu_ring_main_flush, for the one call that a _process which moves
+        // its node leaves, of a method that takes one argument at most and has
+        // no result: the argument is where it is, with nothing to decode.
+        // (A method can have a result that Go has no use for, and its call says
+        // that there is none: the engine writes it all the same.)
+        const void *points[2] = { e->args, NULL };
+        uint32_t *crash_index = gdu_ring_main_crash_index;
+        r->tail = tail + 1;
+        r->depth = 1;
+        *crash_index = tail & 0xFF;
+        gde_object_method_bind_ptrcall((GDExtensionMethodBindPtr)e->method, (GDExtensionObjectPtr)e->object, (const GDExtensionConstTypePtr *)points, (GDExtensionTypePtr)e->result);
+        *crash_index = 0xFFFFFFFF;
+        r->depth = 0;
+        if (r->head == r->tail) r->head = r->tail = 0;
+        r->floor = r->tail;
     }
+    while (r->tail != r->head) gdu_ring_main_flush(r);
+    if (!gdu_ring_threads_pending()) return;
     gdu_ring_drain_threads();
     // A threads entry can buffer main-ring work via a nested callback whose
     // own trampoline drained it already; this final sweep only catches calls
     // buffered by paths without a drain of their own (cheap when empty).
-    if (r != NULL && r->tail != r->head) gdu_ring_main_flush(r);
+    if (r->tail != r->head) gdu_ring_main_flush(r);
+}
+void gdu_ring_drain(void) {
+    if (gdu_ring_owner != gdu_this_thread()) return; // nor before gdu_ring_adopt
+    gdu_ring_buffer *r = gdu_ring_main;
+    if (r->tail != r->head || gdu_ring_threads_pending()) gdu_ring_drain_pending(r);
 }
 
 // gdu_ring_flush_g0 is gdu_ring_flush behind a single pointer, so that a

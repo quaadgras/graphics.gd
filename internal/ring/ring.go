@@ -75,6 +75,17 @@ func (r *Ring) Buffer(object, method uintptr, shape uint64, args unsafe.Pointer,
 	r.head++
 }
 
+// Next adds an entry to the ring and returns it, for its caller to fill in at
+// once, or nil if there is no room: [Ring.Buffer] makes some.
+func (r *Ring) Next() *Entry {
+	if r.head-r.floor >= Size {
+		return nil
+	}
+	e := &r.Entries[r.head&Mask]
+	r.head++
+	return e
+}
+
 // overflow[d] carries a call made at flush depth d that found no room in the
 // ring. Calls at the same depth run one after another, so they share it.
 var overflow []*Entry
@@ -141,8 +152,14 @@ func copyArgs(dst *[256]byte, args unsafe.Pointer, n int) {
 // A batch is claimed (tail moves past it) before entering the engine, so
 // that a flush from a callback only sees the entries buffered since. The
 // claimed slots are still in use until the batch returns: floor keeps Buffer
-// off them (see Ring.floor). gd.c's gd_ring_main_flush is the same protocol,
-// for the C-side drain.
+// off them (see Ring.floor). gdunsafe_cgo.h's gdu_ring_main_flush is the same
+// protocol, for the C-side drain.
+//
+// An empty ring starts over. A callback mostly makes a call or two, which are
+// drained as it returns: from the first entry each time they are in the
+// processor's nearest cache, where going around the ring has every call write
+// to the entry that was used the longest ago, and all of them together are
+// over 100 KB.
 func (r *Ring) Flush() {
 	for r.head != r.tail {
 		tail := r.tail
@@ -152,7 +169,12 @@ func (r *Ring) Flush() {
 		flush(unsafe.Pointer(&r.Entries[0]), tail, head)
 		r.depth--
 		if r.depth == 0 {
-			// nothing is running any more: only pending entries are in use.
+			// nothing is running any more: only pending entries are in use,
+			// and when there are none, calls are buffered from the first
+			// entry again (see below).
+			if r.head == r.tail {
+				r.head, r.tail = 0, 0
+			}
 			r.floor = r.tail
 		} else if r.head == r.tail {
 			// A nested batch has finished and nothing was buffered behind
