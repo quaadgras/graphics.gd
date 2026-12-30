@@ -177,10 +177,39 @@ typedef struct {
     uintptr_t owner;
     uintptr_t pc;
 } gdu_ring_entry;
+// gdu_ring_look_ahead asks for the memory of a node that is moved a few calls
+// from now, so that it is there by then. Many nodes do not fit in the cache, and
+// the processor can not look past a whole call by itself.
+//
+// It is only for what it was measured to help, which are the methods of 2D nodes
+// that set a vector, on Apple's processors: 20,000 sprites that one _process
+// moves take an M4 39 ns each, and 65 without it. On a Ryzen, and for 3D nodes,
+// it only took time.
+//
+// The offsets are the parts that Node2D::set_position uses of a node of Godot
+// 4.8, in lines of 128 bytes. Wrong ones cost a nanosecond and nothing else: a
+// prefetch can not fault, whatever the address, even if the node has been freed.
+#if defined(__APPLE__) && defined(__aarch64__)
+#define GDU_LOOK_AHEAD 7
+static inline void gdu_ring_look_ahead(const gdu_ring_entry *ring, uint32_t i, uint32_t head) {
+    if (head - i <= GDU_LOOK_AHEAD) return;
+    const gdu_ring_entry *e = &ring[(i + GDU_LOOK_AHEAD) & 0xFF];
+    if (e->shape != (uint64_t)GD_SHAPE_VECTOR2 << 4) return;
+    const char *node = (const char *)e->object;
+    __builtin_prefetch(node + 2 * 128);
+    __builtin_prefetch(node + 3 * 128);
+    __builtin_prefetch(node + 5 * 128);
+    __builtin_prefetch(node + 6 * 128);
+    __builtin_prefetch(node + 8 * 128);
+}
+#else
+static inline void gdu_ring_look_ahead(const gdu_ring_entry *ring, uint32_t i, uint32_t head) {}
+#endif
 void gdu_ring_flush(void *entries, uint32_t tail, uint32_t head, uint32_t *crash_index) {
     gdu_ring_entry *ring = (gdu_ring_entry *)entries;
     for (uint32_t i = tail; i != head; i++) {
         gdu_ring_entry *e = &ring[i & 0xFF];
+        gdu_ring_look_ahead(ring, i, head);
         *crash_index = i & 0xFF;
         const void *points[16];
         gd_frame(1, points, e->shape, e->args, NULL);
