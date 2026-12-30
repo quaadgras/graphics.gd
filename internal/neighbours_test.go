@@ -390,8 +390,6 @@ func TestNeighboursOrder(t *testing.T) {
 				slices.Sort(b)
 				if !slices.Equal(a, b) {
 					kind = "missed, or processed twice"
-				} else if strings.Contains(engine.log[i], "(move ") {
-					continue // see catchUpBefore.
 				}
 				t.Errorf("seed %d, frame %d: "+kind+" (%d taken)\nengine: %s\nhere:   %s\nbefore: %s", seed, i, here.taken, engine.log[i][same:], here.log[i][same:], strings.Join(acts, " "))
 				if os.Getenv("NEIGHBOURS_FULL") != "" {
