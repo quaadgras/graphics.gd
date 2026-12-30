@@ -16,6 +16,10 @@ var mainM = currentm()
 // Init has the caller be on the main thread, which it is locked to.
 func Init() { mainM = currentm() }
 
+// ToldApart is set if a goroutine of the program's own can be told from one that
+// the engine called, on a thread of its own.
+const ToldApart = true
+
 // Main reports whether the caller is on the main thread.
 func Main() bool { return currentm() == mainM }
 

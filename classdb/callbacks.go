@@ -297,9 +297,14 @@ func virtualCall(instance, callData uintptr, result, args gdunsafe.Pointer) {
 	defer gd.Recover()
 	pv := virtualOf(callData)
 	if pv.tick != nil && instance != 0 {
-		if neighbours.active && pv.processes {
-			processNeighbours(pv, instance, Float.X(gd.UnsafeGet[float64](args, 0)))
-			return
+		if neighbours.active {
+			if pv.processes {
+				processNeighbours(pv, instance, Float.X(gd.UnsafeGet[float64](args, 0)))
+				return
+			}
+			if !neighbours.visited && threadcheck.Main() {
+				neighbours.visited = neighbours.passing
+			}
 		}
 		pv.tick(unsafe.Pointer(uintptr(instance)), Float.X(gd.UnsafeGet[float64](args, 0)))
 		gdreference.Barrier()

@@ -21,7 +21,7 @@ type ID uint64
 
 // Instance returns the Object instance identified by this ID.
 func (id ID) Instance() Instance { //gd:instance_from_id is_instance_id_valid
-	if id == 0 {
+	if id == 0 || gd.Held(uint64(id)) {
 		return Nil
 	}
 	instance := gdunsafe.ObjectID(gdunsafe.ObjectID(id)).Object()
@@ -192,9 +192,17 @@ func (obj Instance) SetMessageTranslation(enable bool) { //gd:Object.set_message
 // If a script already exists, its instance is detached, and its property values and state are lost. Built-in
 // property values are still kept.
 func (obj Instance) SetScript(script [1]gdclass.Script) { //gd:Object.set_script
-	gd.ReleaseNodeProcess([1]gdreference.Object{obj[0]})
 	gd.PointerWithOwnershipTransferredToGodot(gdclass.GetScript(script[0])[0])
-	gd.ObjectSetScript(obj[0], gd.NewVariant(gdclass.GetScript(script[0])[0]))
+	value := gd.NewVariant(gdclass.GetScript(script[0])[0])
+	if gd.Elsewhere() {
+		gd.LaterWith(func(objects []gdreference.Object) {
+			gd.ReleaseNodeProcess([1]gdreference.Object{objects[0]})
+			gd.ObjectSetScript(objects[0], value)
+		}, obj.AsObject())
+		return
+	}
+	gd.ReleaseNodeProcess([1]gdreference.Object{obj[0]})
+	gd.ObjectSetScript(obj[0], value)
 }
 
 // String returns a String representing the object. Defaults to "<ClassName#RID>". Override _to_string to

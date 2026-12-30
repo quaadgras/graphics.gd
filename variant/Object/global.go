@@ -18,6 +18,14 @@ type Any interface {
 //
 // Note: property must be in snake_case when referring to built-in Godot properties.
 func Set(object Any, property string, value any) { //gd:Object.set
+	if gd.ProcessingByName(property) && gd.Elsewhere() {
+		value := gd.NewVariant(value)
+		gd.LaterWith(func(objects []gdreference.Object) {
+			gd.ReleaseNodeProcessFor(objects[0], property)
+			gd.ObjectSet(objects[0], gd.NewStringName(property), value)
+		}, object.AsObject())
+		return
+	}
 	gd.ReleaseNodeProcessFor(object.AsObject()[0], property)
 	gd.ObjectSet(object.AsObject()[0], gd.NewStringName(property), gd.NewVariant(value))
 }
@@ -39,10 +47,17 @@ func HasMethod(object Any, method string) bool {
 
 // Call calls the method on the object and returns the result.
 func Call(object Any, method string, args ...any) any { //gd:Object.call Object.callv
-	gd.ReleaseNodeProcessFor(object.AsObject()[0], method)
 	var converted []gd.Variant
 	for _, arg := range args {
 		converted = append(converted, gd.NewVariant(arg))
+	}
+	gd.NodeProcessByCall(method, converted)
+	if !gd.Elsewhere() { // (else ObjectCall does it, as the main thread gets to it)
+		if done, known := gd.SetNodeProcessByName(object.AsObject()[0], method, converted); done {
+			return nil
+		} else if !known {
+			gd.ReleaseNodeProcessFor(object.AsObject()[0], method)
+		}
 	}
 	result, err := gd.ObjectCall(object.AsObject()[0], gd.NewStringName(method), converted...)
 	if err != nil {

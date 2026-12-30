@@ -538,7 +538,8 @@ func Generate(w io.Writer, classDB map[string]gdjson.Class, pkg string, class gd
 
 // nodeProcessing returns what a method that has to do with the processing of a
 // node begins with. The engine is not told of the nodes that classdb processes
-// itself (see gd.NodeProcessing), so classdb is asked first.
+// itself (see gd.NodeProcessing), so classdb is asked first, on the main thread:
+// a goroutine of the program's own has it make the whole call.
 func nodeProcessing(class gdjson.Class, method gdjson.Method) string {
 	if class.Name == "ProjectSettings" && method.Name == "load_resource_pack" {
 		return "gd.LoadedFrom(\"pack://\")\n"
@@ -556,15 +557,26 @@ func nodeProcessing(class gdjson.Class, method gdjson.Method) string {
 	if class.Name != "Node" {
 		return ""
 	}
+	later := func(call, objects string) string {
+		return "if gd.Elsewhere() {\ngd.LaterWith(func(objects []gdreference.Object) {\n" +
+			"class{gdclass.NewNode(objects[0])}." + call + "\n}, self.AsObject()" + objects + ")\nreturn\n}\n"
+	}
 	switch method.Name {
 	case "set_process":
-		return "if gd.SetNodeProcess(self.AsObject(), enable) {\nreturn\n}\n"
+		return later("SetProcess(enable)", "") + "if gd.SetNodeProcess(self.AsObject(), enable) {\nreturn\n}\n"
 	case "is_processing":
-		return "if processing, known := gd.IsNodeProcessing(self.AsObject()); known {\nreturn processing\n}\n"
+		return "if gd.Elsewhere() {\nvar processing bool\ngd.WaitWith(func(objects []gdreference.Object) {\n" +
+			"processing = class{gdclass.NewNode(objects[0])}.IsProcessing()\n}, self.AsObject())\nreturn processing\n}\n" +
+			"if processing, known := gd.IsNodeProcessing(self.AsObject()); known {\nreturn processing\n}\n"
 	case "move_child":
-		return "gd.NodeMoves([1]gdreference.Object{child_node[0].AsObject()[0]})\n"
-	case "set_process_mode", "set_process_priority", "set_process_thread_group":
-		return "gd.ReleaseNodeProcess(self.AsObject())\n"
+		return later("MoveChild([1]gdclass.Node{gdclass.NewNode(objects[1])}, to_index)", ", child_node[0].AsObject()") +
+			"gd.NodeMoves(child_node[0].AsObject())\n"
+	case "set_process_mode":
+		return later("SetProcessMode(mode)", "") + "gd.ReleaseNodeProcess(self.AsObject())\n"
+	case "set_process_priority":
+		return later("SetProcessPriority(priority)", "") + "gd.ReleaseNodeProcess(self.AsObject())\n"
+	case "set_process_thread_group":
+		return later("SetProcessThreadGroup(mode)", "") + "gd.NodeThreads(self.AsObject())\n"
 	}
 	return ""
 }

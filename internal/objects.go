@@ -191,6 +191,9 @@ func Free(raw gdunsafe.Object) {
 	}
 	if threadcheck.Main() {
 		ring.Main.Flush()
+		if NodeProcessing.Hold != nil && NodeProcessing.Hold(raw) {
+			return
+		}
 	} else if !threadcheck.Engine() {
 		// user goroutine: destructors run on the thread that frees (Node's
 		// scene-tree teardown is main-thread-only), so free on the main

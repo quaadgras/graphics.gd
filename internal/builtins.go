@@ -614,6 +614,12 @@ func ObjectCall(o gdreference.Object, method StringName, args ...Variant) (Varia
 		var raw gdunsafe.Variant
 		var err error
 		ring.Threads.Run(func() {
+			name := method.String()
+			if done, known := SetNodeProcessByName(o, name, args); done {
+				return
+			} else if !known {
+				ReleaseNodeProcessFor(o, name)
+			}
 			ring.Main.Flush()
 			raw, err = objectCallRaw(o, method, args)
 		})

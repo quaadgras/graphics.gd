@@ -11,11 +11,13 @@ import (
 	"time"
 	"unsafe"
 
+	gdunsafe "graphics.gd"
 	"graphics.gd/classdb/Engine"
 	"graphics.gd/classdb/Node"
 	"graphics.gd/classdb/SceneTree"
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/gdcast"
+	"graphics.gd/internal/gdclass"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/ring"
 	"graphics.gd/internal/threadcheck"
@@ -44,6 +46,11 @@ import (
 // whoever has it stop processing one of them is not heard. Go goes through
 // [gd.NodeProcessing] for these. A script doesn't, so none of this is done in a
 // project that has any (see neighbours_scripts.go).
+//
+// All of this is up to the main thread, which makes those calls for the program's
+// other goroutines too, whole. The engine has threads of its own that it only lets
+// change nodes that are not in the tree, which are not in a group. What there is
+// to know of such a node is in [instanceImplementation.here], for any thread.
 //
 // Neither is it done under live reload (wasip1): the program that comes next would
 // not know which of the nodes the engine doesn't process.
@@ -80,7 +87,7 @@ var neighbours struct {
 	// list of nodes to process right after begin.
 	pass    uint32
 	passing bool
-	visited bool    // the engine has processed a node in this pass.
+	visited bool    // the engine has processed a node in this pass, of any Go class.
 	at      uintptr // that node, or the last of the pass before.
 	again   bool    // beginAgain is about to be called.
 	delta   Float.X // of this pass
@@ -89,10 +96,17 @@ var neighbours struct {
 	spent   time.Duration  // on forming groups, in this pass.
 	spend   time.Duration  // how much can be.
 	began   time.Time      // this pass
-	altered []uintptr      // instances that have come elsewhere in the order, during this pass.
+	altered []neighbourWas // that have come elsewhere in the order, during this pass.
 	groups  []*neighbourhood
 	orphans int // groups that are orphaned
-	away    int // instances that are to be processed again as they enter a tree.
+
+	// held is the node that the engine is at while others are processed as well,
+	// and ended is whether that was freed in the meantime, see holdNeighbour.
+	held  uintptr
+	ended bool
+
+	away    atomic.Int32 // instances that are hereAway, any thread.
+	unasked atomic.Bool  // neighboursOff was called by a thread of the engine's.
 
 	parents map[Object.ID]*neighbourParent
 
@@ -110,7 +124,53 @@ var (
 	neighboursPace int // each more is half as many.
 
 	neighboursTests uint64
+	neighboursWrong string // what checkNeighbours found first
 )
+
+// checkNeighbours returns what is wrong with the groups as a pass begins, if
+// anything. It is only for the tests.
+func checkNeighbours() string {
+	for _, group := range neighbours.groups {
+		count, taken, anchors := 0, 0, 0
+		for i := range group.nodes {
+			node := &group.nodes[i]
+			if node.state == neighbourGone {
+				continue
+			}
+			count++
+			impl := node.instance()
+			if impl == nil || impl.neighbourly.group != group || impl.neighbourly.index != int32(i) {
+				return "a node is not where its group has it"
+			}
+			processing, here := false, uint32(hereNot)
+			switch node.state {
+			case neighbourTaken:
+				taken++
+				here = hereTaken
+			case neighbourListed:
+				processing = true
+				if node.anchor {
+					anchors++
+				}
+			case neighbourGiven:
+				return "a node was not given to the engine"
+			}
+			if n := node.node(); engineIsProcessing(n) != processing || impl.here.Load() != here {
+				return fmt.Sprintf("the engine has %s as processing: %v, in state %d", n.Name(), !processing, node.state)
+			}
+			if node.leaving {
+				return "a node has not left"
+			}
+		}
+		if count != group.count || taken != group.taken {
+			return fmt.Sprintf("a group has %d nodes and %d taken, not %d and %d", count, taken, group.count, group.taken)
+		}
+		if taken > 0 && anchors == 0 {
+			return fmt.Sprintf("the engine processes none of a group that has %d taken", taken)
+		}
+	}
+	return ""
+}
 
 func neighboursTook(start time.Time) time.Duration {
 	if neighboursTest != nil {
@@ -169,6 +229,16 @@ type neighbour struct {
 	anchor  bool // the engine keeps on processing it
 }
 
+// neighbourWas is where a node was in the order as the pass began, which is what
+// the engine goes by.
+type neighbourWas struct {
+	self     uintptr
+	priority int
+	moved    bool
+	next     Object.ID // the node that was after it and all below it, if it was moved.
+	last     bool      // there was none.
+}
+
 type neighbourState uint8
 
 const (
@@ -176,7 +246,7 @@ const (
 	neighbourListed                        // processed by the engine
 	neighbourTaken                         // processed here
 	neighbourStopped                       // not processed: SetProcess(false)
-	neighbourGiven                         // was taken, and is processed by the engine from the next pass on
+	neighbourGiven                         // up to the engine from the next pass on, and processed here in this one if it's due
 )
 
 // neighbourClasses are the engine's classes that do nothing in a frame of their
@@ -194,26 +264,45 @@ var neighbourClasses = []string{
 	"Control", "ColorRect", "TextureRect", "NinePatchRect", "Panel", "Label",
 }
 
-// neighbourly is what an instance knows of its group.
+// neighbourly is what an instance knows of its group. Main thread only.
 type neighbourly struct {
 	group *neighbourhood
 	index int32
-	away  bool // to be processed again as it enters a tree.
+}
+
+// An instance is one of these (instanceImplementation.here), other than hereNot if
+// it is processing while the engine has been told that it is not.
+const (
+	hereNot   = iota // the engine knows whether it is processing.
+	hereTaken        // it is neighbourTaken
+	hereAway         // it was as it left the tree, and is to be processed again as it enters one.
+)
+
+// back has the instance no longer be away. It returns false if it wasn't.
+func (instance *instanceImplementation) back() bool {
+	if !instance.here.CompareAndSwap(hereAway, hereNot) {
+		return false
+	}
+	neighbours.away.Add(-1)
+	return true
 }
 
 // processNeighbours is what the engine calls the _process of a node with, once
 // neighbours are being looked for.
 func processNeighbours(pv *pinnedVirtualFunc, instance uintptr, delta Float.X) {
-	neighbours.visited, neighbours.at = true, instance
+	main := threadcheck.Main() // else it is a thread group that the engine processes elsewhere.
+	if main {
+		neighbours.visited, neighbours.at = true, instance
+	}
 	if neighbours.listed[listedAs(instance)] == 0 && neighbours.orphans == 0 {
 		pv.tick(unsafe.Pointer(instance), delta)
 		gdreference.Barrier()
-		if neighbours.spent < neighbours.spend && neighbours.pass >= pv.retry && threadcheck.Main() {
+		if main && neighbours.spent < neighbours.spend && neighbours.pass >= pv.retry {
 			neighbours.delta = delta
 			if impl := instances.Get(instance); impl != nil {
 				settleNeighbour(pv, impl)
 			}
-		} else if neighbours.last != nil && threadcheck.Main() {
+		} else if main && neighbours.last != nil {
 			neighbours.last = nil
 		}
 		return
@@ -222,8 +311,12 @@ func processNeighbours(pv *pinnedVirtualFunc, instance uintptr, delta Float.X) {
 	if impl == nil {
 		return
 	}
-	if neighbours.orphans > 0 && neighbours.passing && threadcheck.Main() {
-		catchUpBefore(impl)
+	if main && neighbours.held == 0 {
+		neighbours.held, neighbours.ended = instance, false
+		defer func() { neighbours.held = 0 }()
+	}
+	if main && neighbours.orphans > 0 && neighbours.passing && catchUpBefore(impl) && !impl.due() {
+		return // the engine had looked at whether it is, but that was before these.
 	}
 	if group := impl.neighbourly.group; group != nil {
 		index := int(impl.neighbourly.index)
@@ -241,10 +334,44 @@ func processNeighbours(pv *pinnedVirtualFunc, instance uintptr, delta Float.X) {
 		pv.tick(unsafe.Pointer(instance), delta)
 		gdreference.Barrier()
 	}
-	if threadcheck.Main() {
+	if main && !neighbours.ended {
 		neighbours.delta = delta
 		settleNeighbour(pv, impl)
 	}
+}
+
+// holdNeighbour is called before an object is freed, and returns true if that has
+// to wait. The engine is still in the middle of a call to the node that it is at
+// as those before and after it are processed, any of which may well free it (or
+// one that it is below of), as they could if the engine came to each by itself.
+// It is taken out of the tree right away, and Go's reference to it has ended.
+func holdNeighbour(raw gdunsafe.Object) bool {
+	if neighbours.held == 0 {
+		return false
+	}
+	object := Object.Instance([1]gdreference.Object{gdreference.RawObject(raw)})
+	node, ok := Object.As[Node.Instance](object)
+	if !ok {
+		return false
+	}
+	if objectInstanceID(gdcast.To[uintptr](raw)) == neighbours.held {
+		neighbours.ended = true
+	} else {
+		impl := instances.Get(neighbours.held)
+		if impl == nil || neighbours.ended {
+			return false
+		}
+		val, ok := impl.Interface()
+		if !ok || !node.IsAncestorOf(nodeOf(val)) {
+			return false
+		}
+	}
+	id := object.ID()
+	if parent := node.GetParent(); parent != Node.Nil {
+		parent.RemoveChild(node)
+	}
+	gd.Hold(uint64(id))
+	return true
 }
 
 // process the nodes up to the next one that the engine is going to process,
@@ -270,8 +397,9 @@ func (group *neighbourhood) process(index int, delta Float.X) (done bool) {
 				}
 			case neighbourListed:
 				// The engine comes to each of these by itself, perhaps later
-				// than to this one if they were moved.
-				if node.from > pass || i < index || i > index && node.leaving && !node.due() {
+				// than to this one if they were moved. It has looked at whether
+				// this one is due, but that was before the ones ahead of it.
+				if node.from > pass || i < index || (node.leaving || group.doubt) && !node.due() {
 					group.next++
 					continue
 				}
@@ -279,7 +407,7 @@ func (group *neighbourhood) process(index int, delta Float.X) (done bool) {
 					return true
 				}
 			case neighbourGiven:
-				if !node.due() {
+				if node.from > pass || !node.due() {
 					group.next++
 					continue
 				}
@@ -318,12 +446,18 @@ func nodeOf(val any) Node.Instance {
 }
 
 // due reports whether the engine would process the node.
-func (node *neighbour) due() bool {
-	n := node.node()
+func (node *neighbour) due() bool { return nodeDue(node.node()) }
+
+func (instance *instanceImplementation) due() bool {
+	val, ok := instance.Interface()
+	return ok && !neighbours.ended && nodeDue(nodeOf(val))
+}
+
+func nodeDue(n Node.Instance) bool {
 	return n != Node.Nil && n.IsInsideTree() && engineIsProcessing(n) && n.CanProcess()
 }
 
-// direct is set while it is the engine that is called.
+// neighbourDirect is set while it is the engine that is called. Main thread only.
 var neighbourDirect bool
 
 func engineSetProcess(node Node.Instance, enable bool) {
@@ -372,8 +506,8 @@ func settleNeighbour(pv *pinnedVirtualFunc, impl *instanceImplementation) {
 	if index >= len(group.nodes) || group.nodes[index].state != neighbourListed || group.nodes[index].leaving || group.nodes[index].anchor {
 		return
 	}
-	if len(group.nodes) < neighboursLeast || n.spent >= n.spend {
-		return
+	if len(group.nodes) < neighboursLeast || n.spent >= n.spend || group.anchors {
+		return // (this one may have to be an anchor)
 	}
 	start := time.Now()
 	if !group.watched {
@@ -451,12 +585,14 @@ func (group *neighbourhood) become(node *neighbour, state neighbourState) {
 	switch node.state {
 	case neighbourTaken:
 		group.taken--
+		node.instance().here.Store(hereNot)
 	case neighbourListed:
 		neighbours.listed[listedAs(uintptr(node.self))]--
 	}
 	switch node.state = state; state {
 	case neighbourTaken:
 		group.taken++
+		node.instance().here.Store(hereTaken)
 	case neighbourListed:
 		neighbours.listed[listedAs(uintptr(node.self))]++
 	}
@@ -503,6 +639,9 @@ func (group *neighbourhood) watch() {
 // beginNeighbours is called right before the engine processes all nodes.
 func beginNeighbours() {
 	n := &neighbours
+	if n.unasked.Load() {
+		neighboursAllowed = false
+	}
 	n.pass++
 	n.passing, n.visited, n.at = true, false, 0
 	n.altered = n.altered[:0]
@@ -529,6 +668,9 @@ func beginNeighbours() {
 	}
 	clear(n.groups[len(kept):])
 	n.groups = kept
+	if neighboursTest != nil && neighboursWrong == "" {
+		neighboursWrong = checkNeighbours()
+	}
 	if debugNeighbours && n.pass%128 == 0 {
 		nodes, taken := 0, 0
 		for _, group := range n.groups {
@@ -567,23 +709,32 @@ func beforePass() {
 //
 //go:linkname endNeighbours
 func endNeighbours() {
+	if !threadcheck.Main() {
+		return
+	}
 	n := &neighbours
-	if n.orphans > 0 && threadcheck.Main() {
+	if n.orphans > 0 {
 		catchUpBefore(nil)
 	}
 	if n.passing {
 		n.spend = max(neighboursSpend, (time.Since(n.began)-n.spent)/neighboursShare)
 	}
 	n.passing = false
+	if n.unasked.Load() {
+		neighboursAllowed = false
+	}
 	if !neighboursAllowed {
 		n.active = n.active && len(n.groups) > 0
 		return
 	}
-	if !threadcheck.Main() {
-		return
-	}
 	switch alive := n.alive.Load(); {
 	case !n.active && int(alive) >= neighboursFrom:
+		if !threadcheck.ToldApart {
+			// Goroutines can't be told from the engine's threads here, so they
+			// make their calls themselves rather than have the main thread do it.
+			neighboursAllowed = false
+			return
+		}
 		if !checkForScripts() {
 			return
 		}
@@ -599,11 +750,6 @@ func endNeighbours() {
 			n.hooked = true
 			linkQuietMethods()
 			n.parents = make(map[Object.ID]*neighbourParent)
-			gd.NodeProcessing.Set = setNeighbourProcess
-			gd.NodeProcessing.Is = isNeighbourProcessing
-			gd.NodeProcessing.Release = releaseNeighbour
-			gd.NodeProcessing.Moves = alterNeighbour
-			gd.NodeProcessing.Off = neighboursOff
 		}
 		n.active = true
 	case n.active && int(alive) < neighboursFrom/2 && len(n.groups) == 0:
@@ -613,22 +759,32 @@ func endNeighbours() {
 
 // neighboursOff has the engine process every node again, for good.
 func neighboursOff(because string) {
+	if !threadcheck.Main() {
+		neighbours.unasked.Store(true) // it is done before the next pass, then.
+		logNeighbours("off, because of " + because)
+		return
+	}
 	if !neighboursAllowed {
 		return
 	}
 	neighboursAllowed = false
 	logNeighbours("off, because of " + because)
-	if !threadcheck.Main() {
-		return // which is done before the next pass, then.
-	}
 	for _, group := range neighbours.groups {
 		group.disband()
 	}
 }
 
 func init() {
+	gd.NodeProcessing.Set = setNeighbourProcess
+	gd.NodeProcessing.Is = isNeighbourProcessing
+	gd.NodeProcessing.Release = releaseNeighbour
+	gd.NodeProcessing.Below = releaseNeighboursBelow
+	gd.NodeProcessing.Moves = moveNeighbour
+	gd.NodeProcessing.Off = neighboursOff
 	gd.NodeProcessing.Test = func(allowed bool, from, least, block int) {
 		neighboursAllowed, scripts.finished = allowed, true
+		neighbours.unasked.Store(false)
+		neighboursWrong = ""
 		neighboursFrom, neighboursLeast, neighboursBlock = from, least, block
 		if neighboursTest = nil; allowed {
 			neighboursTests++
@@ -636,6 +792,8 @@ func init() {
 			neighboursPace = 4 + neighboursTest.IntN(5)
 		}
 	}
+	gd.NodeProcessing.Hold = holdNeighbour
+	gd.NodeProcessing.Wrong = func() string { return neighboursWrong }
 	gd.NodeProcessing.Quiet = linkQuietMethods
 	gd.NodeProcessing.Search = func() string {
 		allowed := neighboursAllowed
@@ -859,6 +1017,17 @@ func (group *neighbourhood) give(index int) {
 		engineSetProcess(node.node(), true)
 	case neighbourListed:
 		group.lost()
+	case neighbourStopped:
+		// The engine has it as stopped, and is the one to ask from here on.
+		switch {
+		case !neighbours.passing || node.stopped != neighbours.pass:
+			group.become(node, neighbourGiven)
+			node.from = neighbours.pass + 1
+		case node.was == neighbourTaken:
+			group.become(node, neighbourGiven)
+		default:
+			group.become(node, neighbourListed)
+		}
 	}
 }
 
@@ -912,28 +1081,90 @@ func (group *neighbourhood) passed() bool {
 		return false
 	}
 	at := nodeOf(val)
-	i := slices.IndexFunc(group.nodes, func(node neighbour) bool { return node.state != neighbourGone && node.node().IsInsideTree() })
-	return i >= 0 && at != Node.Nil && at.IsInsideTree() && processedBefore(group.nodes[i].node(), at)
+	if at == Node.Nil || !at.IsInsideTree() {
+		return false
+	}
+	at, priority, known := wasAt(neighbours.at, at)
+	return known && group.before(at, priority)
+}
+
+// before reports whether the engine was to process the nodes of the group before
+// the node, as the pass began. No node is one that was after all of the others with
+// the priority.
+func (group *neighbourhood) before(at Node.Instance, priority int) bool {
+	if int(group.priority) != priority {
+		return int(group.priority) < priority
+	}
+	if at == Node.Nil {
+		return true
+	}
+	// any will do that is where it was, as nothing was in between them.
+	for i := range group.nodes {
+		node := &group.nodes[i]
+		if node.state == neighbourGone || movedNeighbour(uintptr(node.self)) {
+			continue
+		}
+		if node := node.node(); node.IsInsideTree() {
+			return Node.Advanced(at).IsGreaterThan(node.AsNode())
+		}
+	}
+	return false
+}
+
+// movedNeighbour reports whether the instance was moved, in this pass.
+func movedNeighbour(self uintptr) bool {
+	return slices.ContainsFunc(neighbours.altered, func(was neighbourWas) bool { return was.moved && was.self == self })
+}
+
+// wasAt returns a node that was where the instance's was in the order, as the pass
+// began, and the priority that it had: see [neighbourhood.before]. That may not be
+// known, if it was moved.
+func wasAt(self uintptr, node Node.Instance) (at Node.Instance, priority int, known bool) {
+	at, priority = node, node.ProcessPriority()
+	first := true
+	for range len(neighbours.altered) + 1 {
+		i := slices.IndexFunc(neighbours.altered, func(was neighbourWas) bool { return was.self == self })
+		if i < 0 {
+			return at, priority, true
+		}
+		if first {
+			first, priority = false, neighbours.altered[i].priority
+		}
+		i = slices.IndexFunc(neighbours.altered, func(was neighbourWas) bool { return was.self == self && was.moved })
+		if i < 0 {
+			return at, priority, true
+		}
+		if neighbours.altered[i].last {
+			return Node.Nil, priority, true
+		}
+		// It was right before the one that came next, which may have been moved since.
+		next, ok := Object.As[Node.Instance](neighbours.altered[i].next.Instance())
+		if !ok || !next.IsInsideTree() {
+			return Node.Nil, 0, false
+		}
+		at, self = next, uintptr(objectInstanceID(gdcast.To[uintptr](gdreference.GetObject(next.AsObject()[0]))))
+	}
+	return Node.Nil, 0, false
 }
 
 // catchUpBefore processes the nodes of groups that the engine isn't going to come
 // to, as each of the anchors was lost before it did. Those are processed once the
 // engine is at a node that comes after them, or has processed all (nil).
 //
-// Where that is was up to what the order was as the frame began. So a node that
-// was given another priority since, or moved, doesn't tell. The engine may come to
-// nodes that they were to be processed before, until it's at one that does.
-func catchUpBefore(impl *instanceImplementation) {
+// Where that is was up to what the order was as the frame began, for a node that
+// was given another priority since, or moved. If that isn't known, then they are
+// processed once the engine is at the next node that it is known of.
+func catchUpBefore(impl *instanceImplementation) (any bool) {
 	var at Node.Instance
+	var priority int
 	if impl != nil {
-		if slices.Contains(neighbours.altered, impl.id) {
-			return
-		}
 		val, ok := impl.Interface()
 		if !ok {
-			return
+			return false
 		}
-		at = nodeOf(val)
+		if at, priority, ok = wasAt(impl.id, nodeOf(val)); !ok {
+			return false
+		}
 	}
 	for {
 		var next *neighbourhood
@@ -949,29 +1180,22 @@ func catchUpBefore(impl *instanceImplementation) {
 				continue
 			}
 			node := group.nodes[i].node()
-			if (at == Node.Nil || processedBefore(node, at)) && (next == nil || processedBefore(node, first)) {
+			if (impl == nil || group.before(at, priority)) && (next == nil || group.before(first, int(next.priority))) {
 				next, first = group, node
 			}
 		}
 		if next == nil {
-			return
+			return any
 		}
 		next.orphaned = false
 		neighbours.orphans--
-		if at == Node.Nil && next.doubt {
+		if impl == nil && next.doubt {
 			continue // they were paused after the last node that was processed.
 		}
+		any = true
 		for !next.process(len(next.nodes), neighbours.delta) {
 		}
 	}
-}
-
-// processedBefore reports whether the engine processes a before b.
-func processedBefore(a, b Node.Instance) bool {
-	if first, second := a.ProcessPriority(), b.ProcessPriority(); first != second {
-		return first < second
-	}
-	return Node.Advanced(b).IsGreaterThan(a.AsNode())
 }
 
 // notified is called for the notifications of an instance that is a neighbour,
@@ -980,9 +1204,7 @@ func (instance *instanceImplementation) notified(what Object.Notification) {
 	at := &instance.neighbourly
 	switch what {
 	case Node.NotificationEnterTree:
-		if at.away {
-			at.away = false
-			neighbours.away--
+		if instance.back() {
 			if val, ok := instance.Interface(); ok {
 				engineSetProcess(nodeOf(val), true)
 			}
@@ -999,8 +1221,11 @@ func (instance *instanceImplementation) notified(what Object.Notification) {
 		}
 		if val, ok := instance.Interface(); ok && Node.Advanced(nodeOf(val)).GetProcessMode() != Node.ProcessModeInherit {
 			at.group.give(int(at.index)) // it is just this one.
-		} else {
-			at.group.doubt = neighbours.passing
+		} else if neighbours.passing && !at.group.doubt {
+			at.group.doubt = true
+			if at.group.anchors {
+				at.group.lost() // it made no difference while they couldn't be processed.
+			}
 		}
 	}
 }
@@ -1008,9 +1233,8 @@ func (instance *instanceImplementation) notified(what Object.Notification) {
 // leaveNeighbours is called as an instance leaves the tree, or is freed.
 func (instance *instanceImplementation) leaveNeighbours(exits bool) {
 	at := &instance.neighbourly
-	if at.away && !exits {
-		at.away = false
-		neighbours.away--
+	if !exits {
+		instance.back()
 	}
 	group := at.group
 	if group == nil {
@@ -1021,21 +1245,39 @@ func (instance *instanceImplementation) leaveNeighbours(exits bool) {
 	switch state {
 	case neighbourTaken:
 		if exits {
-			at.away = true
-			neighbours.away++
+			instance.here.Store(hereAway)
+			neighbours.away.Add(1)
 		}
 	case neighbourListed:
 		group.lost()
 	}
 }
 
-func neighbourOf(node [1]gdreference.Object) *instanceImplementation {
-	if neighbourDirect || len(neighbours.groups) == 0 && neighbours.away == 0 || !threadcheck.Main() {
+func instanceBehind(object [1]gdreference.Object) *instanceImplementation {
+	return instances.Get(uintptr(objectInstanceID(gdcast.To[uintptr](gdreference.GetObject(object[0])))))
+}
+
+// neighbourOf returns the instance of a node that is in a group, or away. Main
+// thread only.
+func neighbourOf(object [1]gdreference.Object) *instanceImplementation {
+	if neighbourDirect || len(neighbours.groups) == 0 && neighbours.away.Load() == 0 {
 		return nil
 	}
-	raw := gdreference.GetObject(node[0])
-	impl := instances.Get(uintptr(objectInstanceID(gdcast.To[uintptr](raw))))
-	if impl == nil || impl.neighbourly.group == nil && !impl.neighbourly.away {
+	impl := instanceBehind(object)
+	if impl == nil || impl.neighbourly.group == nil && impl.here.Load() != hereAway {
+		return nil
+	}
+	return impl
+}
+
+// awayNeighbour is [neighbourOf] for the engine's threads, which can only change a
+// node that is not in the tree.
+func awayNeighbour(object [1]gdreference.Object) *instanceImplementation {
+	if neighbours.away.Load() == 0 {
+		return nil
+	}
+	impl := instanceBehind(object)
+	if impl == nil || impl.here.Load() != hereAway {
 		return nil
 	}
 	return impl
@@ -1043,18 +1285,22 @@ func neighbourOf(node [1]gdreference.Object) *instanceImplementation {
 
 // setNeighbourProcess is Node.set_process, it returns true if that is all.
 func setNeighbourProcess(object [1]gdreference.Object, enable bool) bool {
-	impl := neighbourOf(object)
+	var impl *instanceImplementation
+	if threadcheck.Main() {
+		impl = neighbourOf(object)
+	} else {
+		impl = awayNeighbour(object)
+	}
 	if impl == nil {
 		return false
 	}
-	if impl.neighbourly.away {
+	group := impl.neighbourly.group
+	if group == nil { // away
 		if !enable {
-			impl.neighbourly.away = false
-			neighbours.away--
+			impl.back()
 		}
 		return true
 	}
-	group := impl.neighbourly.group
 	node := &group.nodes[impl.neighbourly.index]
 	if node.state == neighbourGiven {
 		return false
@@ -1070,6 +1316,8 @@ func setNeighbourProcess(object [1]gdreference.Object, enable bool) bool {
 		}
 		group.become(node, neighbourListed)
 		node.from = neighbours.pass + 1
+		group.anchors = true // there may be none, if all of them were stopped.
+		beforePass()
 		return false
 	}
 	if node.state == neighbourStopped {
@@ -1088,46 +1336,100 @@ func setNeighbourProcess(object [1]gdreference.Object, enable bool) bool {
 	return false
 }
 
+// isNeighbourProcessing is Node.is_processing, if the engine has it wrong. Any
+// thread.
 func isNeighbourProcessing(object [1]gdreference.Object) (processing, known bool) {
-	impl := neighbourOf(object)
-	if impl == nil {
+	if threadcheck.Main() && (neighbourDirect || len(neighbours.groups) == 0 && neighbours.away.Load() == 0) {
 		return false, false
 	}
-	if impl.neighbourly.away {
-		return true, true
-	}
-	switch impl.neighbourly.group.nodes[impl.neighbourly.index].state {
-	case neighbourTaken:
-		return true, true
-	case neighbourStopped:
-		return false, true
-	}
-	return false, false
+	impl := instanceBehind(object)
+	here := impl != nil && impl.here.Load() != hereNot
+	return here, here
 }
 
-// alterNeighbour is called as a node is about to come elsewhere in the order.
-func alterNeighbour(object [1]gdreference.Object) {
-	if !neighbours.passing || neighbourDirect || !threadcheck.Main() {
+// moveNeighbour is called as a node is about to be moved within its parent.
+func moveNeighbour(object [1]gdreference.Object) { alterNeighbour(object, true) }
+
+// alterNeighbour is called as a node is about to come elsewhere in the order. The
+// engine goes by the new one, unless it has begun to process the nodes.
+func alterNeighbour(object [1]gdreference.Object, moved bool) {
+	if !threadcheck.Main() || !neighbours.passing || !neighbours.visited || neighbourDirect {
 		return
 	}
-	if id := uintptr(objectInstanceID(gdcast.To[uintptr](gdreference.GetObject(object[0])))); id != 0 {
-		neighbours.altered = append(neighbours.altered, id)
+	impl := instanceBehind(object)
+	if impl == nil {
+		return
+	}
+	val, ok := impl.Interface()
+	if !ok {
+		return
+	}
+	node := nodeOf(val)
+	if node == Node.Nil {
+		return
+	}
+	was := neighbourWas{self: impl.id, priority: node.ProcessPriority(), moved: moved}
+	if moved {
+		was.next = nextNeighbour(node)
+		was.last = was.next == 0
+	}
+	neighbours.altered = append(neighbours.altered, was)
+}
+
+// nextNeighbour returns the node that comes after one and all of those below it,
+// leaving out those that were moved in this pass. It returns zero if there is none.
+func nextNeighbour(node Node.Instance) Object.ID {
+	for {
+		above := node.GetParent()
+		if above == Node.Nil {
+			return 0
+		}
+		parent := Node.Advanced(above)
+		for index, count := Node.Advanced(node).GetIndex(true)+1, parent.GetChildCount(true); index < count; index++ {
+			next := Object.Instance(gdclass.GetNode(parent.GetChild(index, true)[0]))
+			if len(neighbours.altered) == 0 || !movedNeighbour(uintptr(objectInstanceID(gdcast.To[uintptr](gdreference.GetObject(next[0]))))) {
+				return next.ID()
+			}
+		}
+		node = above
 	}
 }
 
 func releaseNeighbour(object [1]gdreference.Object) {
-	alterNeighbour(object)
-	impl := neighbourOf(object)
+	alterNeighbour(object, false)
+	var impl *instanceImplementation
+	if threadcheck.Main() {
+		impl = neighbourOf(object)
+	} else {
+		impl = awayNeighbour(object)
+	}
 	if impl == nil {
 		return
 	}
-	if impl.neighbourly.away {
-		impl.neighbourly.away = false
-		neighbours.away--
-		if val, ok := impl.Interface(); ok {
-			engineSetProcess(nodeOf(val), true)
-		}
+	if group := impl.neighbourly.group; group != nil {
+		group.give(int(impl.neighbourly.index))
 		return
 	}
-	impl.neighbourly.group.give(int(impl.neighbourly.index))
+	if val, ok := impl.Interface(); impl.back() && ok {
+		nodeOf(val).SetProcess(true) // it isn't away anymore, so this is the engine's.
+	}
+}
+
+// releaseNeighboursBelow releases the nodes of the groups that are below a node.
+func releaseNeighboursBelow(object [1]gdreference.Object) {
+	if !threadcheck.Main() || neighbourDirect || len(neighbours.groups) == 0 {
+		return
+	}
+	above, ok := Object.As[Node.Instance](Object.Instance(object))
+	if !ok {
+		return
+	}
+	id := Object.Instance(object).ID()
+	for _, group := range neighbours.groups {
+		if group.parent.id == id {
+			group.disband()
+		} else if parent := group.parent.node(); parent != (Node.Advanced{}) && above.IsAncestorOf(Node.Instance(parent)) {
+			group.disband()
+		}
+	}
 }

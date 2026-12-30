@@ -14,13 +14,16 @@ import (
 	"testing"
 	"time"
 
+	gdunsafe "graphics.gd"
 	"graphics.gd/classdb"
 	"graphics.gd/classdb/AnimatedSprite2D"
 	"graphics.gd/classdb/DirAccess"
+	"graphics.gd/classdb/Engine"
 	"graphics.gd/classdb/Node"
 	"graphics.gd/classdb/ProjectSettings"
 	"graphics.gd/classdb/SceneTree"
 	gd "graphics.gd/internal"
+	"graphics.gd/internal/ring"
 	"graphics.gd/variant"
 	"graphics.gd/variant/Array"
 	"graphics.gd/variant/Callable"
@@ -50,10 +53,11 @@ func (n *NeighbourNode) Process(delta Float.X) {
 // classdb processing those that it can. The nodes have to be processed in the
 // same order in both.
 type neighbourStory struct {
-	rand  *rand.Rand
-	log   []string
-	seen  []string // of this frame
-	wrong []string
+	rand   *rand.Rand
+	number int // among those that are told at once
+	log    []string
+	seen   []string // of this frame
+	wrong  []string
 
 	driver *NeighbourNode
 	root   *NeighbourNode
@@ -106,6 +110,10 @@ func (s *neighbourStory) processed(n *NeighbourNode, delta Float.X) {
 	}
 }
 
+// elsewhere is how many acts there are for goroutines to do, of all stories, in a
+// frame.
+var elsewhere struct{ frame, acts int }
+
 // begin is called as the first node of all is processed.
 func (s *neighbourStory) begin() {
 	s.frame++
@@ -141,6 +149,29 @@ func (s *neighbourStory) begin() {
 			s.between = false
 		}, Signal.Deferred|Signal.OneShot)
 	}
+	if runtime.GOARCH != "wasm" && s.rand.IntN(2) == 0 {
+		// as the main thread gets to what goroutines have it do, which is once the
+		// frame is over.
+		var acts []func()
+		for range s.rand.IntN(6) + 1 {
+			acts = append(acts, s.actElsewhere())
+		}
+		// It would have to wait if there is no room for more, which there isn't
+		// until the frame is over.
+		if frame := Engine.GetProcessFrames(); elsewhere.frame != frame {
+			elsewhere.frame, elsewhere.acts = frame, 0
+		}
+		if elsewhere.acts += len(acts); elsewhere.acts*20 < ring.Size {
+			queued := make(chan struct{})
+			go func() {
+				defer close(queued)
+				for _, act := range acts {
+					act()
+				}
+			}()
+			<-queued
+		}
+	}
 	// The engine only looks at the order again once one of these happens, and
 	// not as a node is moved, where classdb would have it do so.
 	Callable.Defer(Callable.New(func() {
@@ -158,7 +189,16 @@ func (s *neighbourStory) act() func() {
 	inside := func() bool { return n.GetParent() != Node.Nil }
 	name := ""
 	act := func() {}
-	kinds := 24
+	all := func(enable bool) func() {
+		return func() {
+			for _, node := range s.nodes {
+				if !node.freed() && node.AsNode().GetParent() == parent {
+					node.AsNode().SetProcess(enable)
+				}
+			}
+		}
+	}
+	kinds := 26
 	if os.Getenv("NEIGHBOURS_KINDS") != "" {
 		fmt.Sscan(os.Getenv("NEIGHBOURS_KINDS"), &kinds)
 	}
@@ -253,10 +293,15 @@ func (s *neighbourStory) act() func() {
 			if n.ProcessThreadGroup() == group {
 				group = Node.ProcessThreadGroupInherit
 			}
-			// (the engine has no order for groups of the same one)
-			n.SetProcessThreadGroupOrder(node.id)
+			// (the engine has no order for groups of the same one, which those of
+			// another story are not to have either: it may pause all of them)
+			n.SetProcessThreadGroupOrder(s.number*10000 + node.id)
 			n.SetProcessThreadGroup(group)
 		}
+	case 24:
+		name, act = "stop all", all(false)
+	case 25:
+		name, act = "start all", all(true)
 	case 16:
 		name, act = "remove many", func() {
 			for i, count := number%parent.GetChildCount(), 0; i < parent.GetChildCount() && count < 30 && parent.GetChildCount() > 20; count++ {
@@ -271,6 +316,53 @@ func (s *neighbourStory) act() func() {
 		s.seen = append(s.seen, fmt.Sprintf("(%s %d)", name, node.id))
 		act()
 	}
+}
+
+// actElsewhere returns something for a goroutine to do, none of which has it wait
+// for the main thread: that is waiting for it.
+func (s *neighbourStory) actElsewhere() func() {
+	node := s.alive()
+	number := s.rand.IntN(1 << 20)
+	n := node.AsNode()
+	name := ""
+	act := func() {}
+	switch s.rand.IntN(12) {
+	case 10, 11:
+		enable := number%2 == 0
+		var all []Node.Instance
+		for _, other := range s.nodes {
+			if !other.freed() && other.AsNode().GetParent() == n.GetParent() {
+				all = append(all, other.AsNode())
+			}
+		}
+		all = all[:min(len(all), 20)]
+		name, act = fmt.Sprint("all processing ", enable), func() {
+			for _, n := range all {
+				n.SetProcess(enable)
+			}
+		}
+	case 0, 1:
+		name, act = "stop", func() { n.SetProcess(false) }
+	case 2, 3:
+		name, act = "start", func() { n.SetProcess(true) }
+	case 4:
+		name, act = "stop and start", func() { n.SetProcess(false); n.SetProcess(true) }
+	case 5:
+		name, act = "priority", func() { n.SetProcessPriority(number%3 - 1) }
+	case 6:
+		name, act = "disable", func() { n.SetProcessMode(Node.ProcessModeDisabled) }
+	case 7:
+		name, act = "enable", func() { n.SetProcessMode(Node.ProcessModeInherit) }
+	case 8:
+		name, act = "priority by name", func() { Object.Set(n, "process_priority", number%2) }
+	case 9:
+		if parent := n.GetParent(); parent != Node.Nil {
+			index := number % parent.GetChildCount()
+			name, act = "move", func() { parent.MoveChild(n, index) }
+		}
+	}
+	s.seen = append(s.seen, fmt.Sprintf("(elsewhere: %s %d)", name, node.id))
+	return act
 }
 
 func (s *neighbourStory) alive() *NeighbourNode {
@@ -289,7 +381,7 @@ func (n *NeighbourNode) freed() bool { return n.as.Instance() == Object.Nil }
 func tellNeighbourStories(seed, count uint64, frames int, allowed bool) (stories []*neighbourStory) {
 	for i := range count {
 		stories = append(stories, &neighbourStory{
-			rand: rand.New(rand.NewPCG(seed+i, 0)), frames: frames,
+			rand: rand.New(rand.NewPCG(seed+i, 0)), number: int(i), frames: frames,
 			during: map[int]func(){}, done: make(chan struct{}),
 		})
 	}
@@ -327,6 +419,9 @@ func tellNeighbourStories(seed, count uint64, frames int, allowed bool) (stories
 	end := make(chan struct{})
 	Callable.Defer(Callable.New(func() {
 		defer close(end)
+		if wrong := gd.NodeProcessing.Wrong(); wrong != "" {
+			stories[0].wrong = append(stories[0].wrong, wrong+" (in one of the stories)")
+		}
 		SceneTree.Get(stories[0].root.AsNode()).SetPaused(false)
 		for _, s := range stories {
 			var outside []*NeighbourNode // each may have others, which go with it.
@@ -434,6 +529,15 @@ func TestNeighboursOrphans(t *testing.T) {
 		"nothing":  func(first, second, last Node.Instance) {},
 		"priority": func(first, second, last Node.Instance) { second.SetProcessPriority(0) },
 		"moved":    func(first, second, last Node.Instance) { last.GetParent().MoveChild(last, 0) },
+		"moved and given another priority": func(first, second, last Node.Instance) {
+			last.GetParent().MoveChild(last, 0)
+			last.SetProcessPriority(-3)
+		},
+		"moved to before it, which is moved too": func(first, second, last Node.Instance) {
+			last.GetParent().MoveChild(first, 2)
+			last.GetParent().MoveChild(second, 0)
+			last.GetParent().MoveChild(last, 1)
+		},
 		"disabled": func(first, second, last Node.Instance) { second.SetProcessMode(Node.ProcessModeDisabled) },
 	} {
 		var orders [2]string
@@ -448,7 +552,7 @@ func TestNeighboursOrphans(t *testing.T) {
 				return node
 			}
 			armed := 0 // frame
-			neighbourFrames(func(frame int) bool {
+			wrong := neighbourFrames(func(frame int) bool {
 				switch {
 				case frame == 0:
 					gd.NodeProcessing.Test(allowed, 16, 4, 16)
@@ -465,7 +569,7 @@ func TestNeighboursOrphans(t *testing.T) {
 					first.AsNode().SetProcessPriority(-2)
 					SceneTree.Add(root)
 				case armed == 0:
-					if frame < 60 || allowed && gd.NodeProcessing.Taken() < 8 {
+					if frame < 5 || allowed && gd.NodeProcessing.Taken() < 8 {
 						if frame < 2000 {
 							return true
 						}
@@ -486,12 +590,10 @@ func TestNeighboursOrphans(t *testing.T) {
 				}
 				return true
 			})
+			if wrong != "" {
+				t.Error(wrong)
+			}
 			_ = before
-		}
-		if name == "moved" && orders[1] == strings.Replace(orders[0], "DEFGHIJKLl", "lDEFGHIJKL", 1) {
-			// the one that is after them was moved, so that it may only be at the
-			// end that they are known to have been left out.
-			continue
 		}
 		if orders[0] != orders[1] {
 			t.Errorf("%s: the order is %s, not %s", name, orders[1], orders[0])
@@ -516,10 +618,14 @@ type NeighbourCount struct {
 
 	count int
 	fails bool
+	act   func()
 }
 
 func (n *NeighbourCount) Process(delta Float.X) {
 	n.count++
+	if n.act != nil {
+		n.act()
+	}
 	if n.fails {
 		panic("on purpose, a neighbour's Process fails")
 	}
@@ -536,12 +642,15 @@ func (n *NeighbourAnimated) Process(delta Float.X) { n.count++ }
 
 // neighbourFrames has the function called in each of the next frames, before any
 // of the nodes is processed, until it returns false.
-func neighbourFrames(each func(frame int) bool) {
+//
+// It returns what was wrong with the list in the meantime.
+func neighbourFrames(each func(frame int) bool) (wrong string) {
 	done := make(chan struct{})
 	frame := 0
 	var next func()
 	next = func() {
 		if !each(frame) {
+			wrong = gd.NodeProcessing.Wrong()
 			close(done)
 			return
 		}
@@ -550,6 +659,326 @@ func neighbourFrames(each func(frame int) bool) {
 	}
 	Callable.Defer(Callable.New(next))
 	<-done
+	return wrong
+}
+
+// TestNeighboursBefore changes a node once the list has begun with a frame, but the
+// engine is yet to: it goes by the change in that same frame.
+func TestNeighboursBefore(t *testing.T) {
+	registerNeighbourLetter.Do(func() { classdb.Register[NeighbourLetter]() })
+	defer gd.NodeProcessing.Test(false, 256, 64, 1024)
+	for name, change := range map[string]func(stopped, taken Node.Instance){
+		"start":          func(stopped, taken Node.Instance) { stopped.SetProcess(true) },
+		"start by name":  func(stopped, taken Node.Instance) { Object.Call(stopped, "set_process", true) },
+		"stop":           func(stopped, taken Node.Instance) { taken.SetProcess(false) },
+		"stop and start": func(stopped, taken Node.Instance) { taken.SetProcess(false); taken.SetProcess(true) },
+		"start and stop": func(stopped, taken Node.Instance) { stopped.SetProcess(true); stopped.SetProcess(false) },
+		"start both ways": func(stopped, taken Node.Instance) {
+			stopped.SetProcess(true)
+			stopped.SetProcessPriority(1)
+			taken.SetProcessPriority(-1)
+		},
+		"move": func(stopped, taken Node.Instance) {
+			stopped.SetProcess(true)
+			taken.GetParent().MoveChild(taken, 0)
+		},
+		"disable": func(stopped, taken Node.Instance) {
+			stopped.SetProcess(true)
+			taken.SetProcessMode(Node.ProcessModeDisabled)
+		},
+	} {
+		var orders [2]string
+		for i, allowed := range []bool{false, true} {
+			var to strings.Builder
+			var above *NeighbourLetter
+			stopped, armed := 0, 0 // frames
+			wrong := neighbourFrames(func(frame int) bool {
+				switch {
+				case frame == 0:
+					gd.NodeProcessing.Test(allowed, 16, 4, 64)
+					above = &NeighbourLetter{letter: "a", to: &to}
+					for n := range 24 {
+						above.AsNode().AddChild((&NeighbourLetter{letter: string(rune('A' + n)), to: &to}).AsNode())
+					}
+					SceneTree.Add(above)
+				case stopped == 0:
+					if frame < 5 || allowed && gd.NodeProcessing.Taken() < 20 {
+						if frame < 2000 {
+							return true
+						}
+						t.Errorf("only %d nodes are processed here", gd.NodeProcessing.Taken())
+					}
+					stopped = frame
+					above.AsNode().GetChild(8).SetProcess(false)
+				case armed == 0:
+					if frame < stopped+4 {
+						return true
+					}
+					armed = frame
+					node, taken := above.AsNode().GetChild(8), above.AsNode().GetChild(14)
+					SceneTree.Get(above.AsNode()).OnProcessFrame(func() {
+						to.Reset()
+						change(node, taken)
+					}, Signal.Deferred|Signal.OneShot)
+				case frame < armed+4:
+				default:
+					orders[i] = to.String()
+					Object.Free(above.AsNode())
+					return false
+				}
+				return true
+			})
+			if wrong != "" {
+				t.Error(wrong)
+			}
+		}
+		if orders[0] != orders[1] {
+			t.Errorf("%s: the order is %s, not %s", name, orders[1], orders[0])
+		}
+	}
+}
+
+// TestNeighboursWithin has the engine come to a node with those before it still to be
+// processed, as the ones that it was to do so with are gone. What the first of them
+// does goes for the node as well, though the engine has already looked at it.
+func TestNeighboursWithin(t *testing.T) {
+	registerNeighbourLetter.Do(func() { classdb.Register[NeighbourLetter]() })
+	defer gd.NodeProcessing.Test(false, 256, 64, 1024)
+	for name, change := range map[string]func(at Node.Instance){
+		"nothing":  func(at Node.Instance) {},
+		"stop":     func(at Node.Instance) { at.SetProcess(false) },
+		"remove":   func(at Node.Instance) { at.GetParent().RemoveChild(at) },
+		"disable":  func(at Node.Instance) { at.SetProcessMode(Node.ProcessModeDisabled) },
+		"priority": func(at Node.Instance) { at.SetProcessPriority(-1) },
+		"disable the parent": func(at Node.Instance) {
+			at.GetParent().SetProcessMode(Node.ProcessModeDisabled)
+		},
+		"pause": func(at Node.Instance) {
+			tree := SceneTree.Get(at)
+			tree.SetPaused(true)
+			Callable.Defer(Callable.New(func() { tree.SetPaused(false) }))
+		},
+	} {
+		var orders [2]string
+		for i, allowed := range []bool{false, true} {
+			var to strings.Builder
+			var root, first, above *NeighbourLetter
+			var nodes []*NeighbourLetter
+			var at Node.Instance
+			armed := 0 // frame
+			wrong := neighbourFrames(func(frame int) bool {
+				switch {
+				case frame == 0:
+					gd.NodeProcessing.Test(allowed, 16, 4, 8)
+					root = &NeighbourLetter{letter: "r", to: &to}
+					first = &NeighbourLetter{letter: "1", to: &to}
+					above = &NeighbourLetter{letter: "a", to: &to}
+					root.AsNode().AddChild(first.AsNode())
+					root.AsNode().AddChild(above.AsNode())
+					for n := range 24 {
+						nodes = append(nodes, &NeighbourLetter{letter: string(rune('A' + n)), to: &to})
+						above.AsNode().AddChild(nodes[n].AsNode())
+					}
+					SceneTree.Add(root)
+				case armed == 0:
+					if frame < 5 || allowed && gd.NodeProcessing.Taken() < 20 {
+						if frame < 2000 {
+							return true
+						}
+						t.Errorf("only %d nodes are processed here", gd.NodeProcessing.Taken())
+					}
+					armed = frame
+					to.Reset()
+					first.act = func() {
+						// the engine processes these two, and the ninth.
+						above.AsNode().RemoveChild(nodes[0].AsNode())
+						above.AsNode().RemoveChild(nodes[1].AsNode())
+					}
+					at = nodes[8].AsNode()
+					nodes[4].act = func() { change(at) }
+				case frame < armed+2:
+				default:
+					orders[i] = to.String()
+					for _, node := range nodes {
+						if node.AsNode().GetParent() == Node.Nil {
+							Object.Free(node.AsNode())
+						}
+					}
+					Object.Free(root.AsNode())
+					return false
+				}
+				return true
+			})
+			if wrong != "" {
+				t.Error(wrong)
+			}
+		}
+		if orders[0] != orders[1] {
+			t.Errorf("%s: the order is %s, not %s", name, orders[1], orders[0])
+		}
+	}
+}
+
+// TestNeighboursFreed has a node free the one that the engine is at, or what that is
+// below of. The engine isn't done with it, so it is to remain until that is.
+func TestNeighboursFreed(t *testing.T) {
+	registerNeighbourLetter.Do(func() { classdb.Register[NeighbourLetter]() })
+	defer gd.NodeProcessing.Test(false, 256, 64, 1024)
+	for name, test := range map[string]struct {
+		lose  []int // the nodes that are removed as the frame begins.
+		by    int
+		frees func(nodes []*NeighbourLetter, box, last *NeighbourLetter) *NeighbourLetter
+	}{
+		"by one after it":    {nil, 10, func(nodes []*NeighbourLetter, _, _ *NeighbourLetter) *NeighbourLetter { return nodes[8] }},
+		"by one before it":   {[]int{0, 1}, 4, func(nodes []*NeighbourLetter, _, _ *NeighbourLetter) *NeighbourLetter { return nodes[8] }},
+		"by another group":   {[]int{0, 1, 8, 16}, 4, func(_ []*NeighbourLetter, _, last *NeighbourLetter) *NeighbourLetter { return last }},
+		"with what is above": {[]int{0, 1, 8, 16}, 4, func(_ []*NeighbourLetter, box, _ *NeighbourLetter) *NeighbourLetter { return box }},
+		"not that one":       {nil, 10, func(nodes []*NeighbourLetter, _, _ *NeighbourLetter) *NeighbourLetter { return nodes[7] }},
+	} {
+		var orders [2]string
+		for i, allowed := range []bool{false, true} {
+			var to strings.Builder
+			var root, first, above, box, last *NeighbourLetter
+			var nodes []*NeighbourLetter
+			var id Object.ID
+			armed := 0 // frame
+			wrong := neighbourFrames(func(frame int) bool {
+				switch {
+				case frame == 0:
+					gd.NodeProcessing.Test(allowed, 16, 4, 8)
+					letter := func(name string, parent *NeighbourLetter) *NeighbourLetter {
+						node := &NeighbourLetter{letter: name, to: &to}
+						if parent != nil {
+							parent.AsNode().AddChild(node.AsNode())
+						}
+						return node
+					}
+					root = letter("r", nil)
+					first = letter("1", root)
+					above = letter("a", root)
+					for n := range 24 {
+						nodes = append(nodes, letter(string(rune('A'+n)), above))
+					}
+					box = letter("b", root)
+					box.AsNode().SetProcess(false)
+					last = letter("l", box)
+					letter("z", root)
+					SceneTree.Add(root)
+				case armed == 0:
+					if frame < 5 || allowed && gd.NodeProcessing.Taken() < 20 {
+						if frame < 2000 {
+							return true
+						}
+						t.Errorf("only %d nodes are processed here", gd.NodeProcessing.Taken())
+					}
+					armed = frame
+					box.AsNode().SetProcess(false)
+					to.Reset()
+					first.act = func() {
+						for _, i := range test.lose {
+							above.AsNode().RemoveChild(nodes[i].AsNode())
+						}
+					}
+					nodes[test.by].act = func() {
+						node := test.frees(nodes, box, last)
+						id = Object.Instance(node.AsObject()).ID()
+						Object.Free(node.AsNode())
+						if Object.InstanceIsValid(node.AsNode()) {
+							t.Errorf("%s: the node is valid once it's freed", name)
+						}
+						if id.Instance() != Object.Nil {
+							t.Errorf("%s: there is an instance once it's freed", name)
+						}
+						if held := gdunsafe.ObjectID(id).Object() != (gdunsafe.Object{}); held != (allowed && name != "not that one") {
+							t.Errorf("%s: the engine still has the node: %v (list: %v)", name, held, allowed)
+						}
+					}
+				case frame < armed+3:
+				default:
+					if id == 0 || gdunsafe.ObjectID(id).Object() != (gdunsafe.Object{}) || gd.Held(uint64(id)) {
+						t.Errorf("%s: the node was not freed (list: %v)", name, allowed)
+					}
+					orders[i] = to.String()
+					for _, i := range test.lose {
+						Object.Free(nodes[i].AsNode())
+					}
+					Object.Free(root.AsNode())
+					return false
+				}
+				return true
+			})
+			if wrong != "" {
+				t.Error(wrong)
+			}
+		}
+		if orders[0] != orders[1] {
+			t.Errorf("%s: the order is %s, not %s", name, orders[1], orders[0])
+		}
+	}
+}
+
+// TestNeighboursStopped checks that nodes are processed again once they are told to,
+// after every one of them was stopped, which leaves the engine with none that it
+// would process the others with.
+func TestNeighboursStopped(t *testing.T) {
+	registerNeighbours.Do(func() { classdb.Register[NeighbourNode]() })
+	registerNeighbourCount.Do(func() {
+		classdb.Register[NeighbourCount]()
+		classdb.Register[NeighbourAnimated]()
+	})
+	defer gd.NodeProcessing.Test(false, 256, 64, 1024)
+	const all = 100
+	for _, started := range []int{1, 2, all} { // how many of them
+		var above *NeighbourNode
+		var nodes []*NeighbourCount
+		at, taken := 0, 0
+		wrong := neighbourFrames(func(frame int) bool {
+			switch {
+			case frame == 0:
+				gd.NodeProcessing.Test(true, 16, 4, 16)
+				above = &NeighbourNode{}
+				for range all {
+					nodes = append(nodes, &NeighbourCount{})
+					above.AsNode().AddChild(nodes[len(nodes)-1].AsNode())
+				}
+				SceneTree.Add(above)
+			case at == 0:
+				if gd.NodeProcessing.Taken() < 90 && frame < 5000 {
+					return true
+				}
+				at = frame
+				for _, node := range nodes {
+					node.AsNode().SetProcess(false)
+				}
+			case frame == at+10:
+				for _, node := range nodes {
+					node.count = 0
+				}
+				for _, node := range nodes[all-started:] {
+					node.AsNode().SetProcess(true)
+				}
+			case frame == at+210:
+				taken = gd.NodeProcessing.Taken()
+				for i, node := range nodes {
+					if want := map[bool]int{true: 200}[i >= all-started]; node.count != want {
+						t.Errorf("%d started: node %d was processed %d times, instead of %d", started, i, node.count, want)
+						if i > 3 {
+							break
+						}
+					}
+				}
+				Object.Free(above.AsNode())
+				return false
+			}
+			return true
+		})
+		if wrong != "" {
+			t.Error(wrong)
+		}
+		if started == all && taken < 90 {
+			t.Errorf("only %d nodes were processed here again", taken)
+		}
+	}
 }
 
 // TestNeighboursAll checks that each node is processed once in every frame: next
@@ -582,7 +1011,7 @@ func TestNeighboursAll(t *testing.T) {
 			}
 		}
 	}
-	neighbourFrames(func(frame int) bool {
+	wrong := neighbourFrames(func(frame int) bool {
 		switch {
 		case frame == 0:
 			gd.NodeProcessing.Test(true, 16, 4, 16)
@@ -621,6 +1050,9 @@ func TestNeighboursAll(t *testing.T) {
 		}
 		return frame < 10000
 	})
+	if wrong != "" {
+		t.Error(wrong)
+	}
 	if taken[0] < 90 || taken[0] > 100 {
 		t.Errorf("%d nodes were processed here, of 100 that could have been and 100 that couldn't", taken[0])
 	}
@@ -652,7 +1084,7 @@ func TestNeighboursByName(t *testing.T) {
 		var above *NeighbourNode
 		var nodes []*NeighbourCount
 		taken, before, at := 0, 0, 0
-		neighbourFrames(func(frame int) bool {
+		wrong := neighbourFrames(func(frame int) bool {
 			switch {
 			case frame == 0:
 				gd.NodeProcessing.Test(true, 16, 4, 16)
@@ -682,6 +1114,9 @@ func TestNeighboursByName(t *testing.T) {
 			}
 			return true
 		})
+		if wrong != "" {
+			t.Error(wrong)
+		}
 		if taken < 40 {
 			t.Errorf("%s: only %d nodes were processed here", name, taken)
 		}

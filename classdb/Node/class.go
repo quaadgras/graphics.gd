@@ -3023,7 +3023,13 @@ func (self class) IsInGroup(group String.Name) bool { //gd:Node.is_in_group
 	return ret
 }
 func (self class) MoveChild(child_node [1]gdclass.Node, to_index int64) { //gd:Node.move_child
-	gd.NodeMoves([1]gdreference.Object{child_node[0].AsObject()[0]})
+	if gd.Elsewhere() {
+		gd.LaterWith(func(objects []gdreference.Object) {
+			class{gdclass.NewNode(objects[0])}.MoveChild([1]gdclass.Node{gdclass.NewNode(objects[1])}, to_index)
+		}, self.AsObject(), child_node[0].AsObject())
+		return
+	}
+	gd.NodeMoves(child_node[0].AsObject())
 	r_args := struct {
 		child_node gdunsafe.Object
 		to_index   int64
@@ -3140,6 +3146,12 @@ func (self class) GetProcessDeltaTime() float64 { //gd:Node.get_process_delta_ti
 	return ret
 }
 func (self class) SetProcess(enable bool) { //gd:Node.set_process
+	if gd.Elsewhere() {
+		gd.LaterWith(func(objects []gdreference.Object) {
+			class{gdclass.NewNode(objects[0])}.SetProcess(enable)
+		}, self.AsObject())
+		return
+	}
 	if gd.SetNodeProcess(self.AsObject(), enable) {
 		return
 	}
@@ -3148,6 +3160,12 @@ func (self class) SetProcess(enable bool) { //gd:Node.set_process
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetProcessPriority(priority int64) { //gd:Node.set_process_priority
+	if gd.Elsewhere() {
+		gd.LaterWith(func(objects []gdreference.Object) {
+			class{gdclass.NewNode(objects[0])}.SetProcessPriority(priority)
+		}, self.AsObject())
+		return
+	}
 	gd.ReleaseNodeProcess(self.AsObject())
 	r_args := struct{ priority int64 }{priority}
 	gd.CallSetter(self.AsObject(), methods.set_process_priority, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.priority))
@@ -3173,6 +3191,13 @@ func (self class) GetPhysicsProcessPriority() int64 { //gd:Node.get_physics_proc
 	return ret
 }
 func (self class) IsProcessing() bool { //gd:Node.is_processing
+	if gd.Elsewhere() {
+		var processing bool
+		gd.WaitWith(func(objects []gdreference.Object) {
+			processing = class{gdclass.NewNode(objects[0])}.IsProcessing()
+		}, self.AsObject())
+		return processing
+	}
 	if processing, known := gd.IsNodeProcessing(self.AsObject()); known {
 		return processing
 	}
@@ -3231,6 +3256,12 @@ func (self class) IsProcessingUnhandledKeyInput() bool { //gd:Node.is_processing
 	return ret
 }
 func (self class) SetProcessMode(mode ProcessMode) { //gd:Node.set_process_mode
+	if gd.Elsewhere() {
+		gd.LaterWith(func(objects []gdreference.Object) {
+			class{gdclass.NewNode(objects[0])}.SetProcessMode(mode)
+		}, self.AsObject())
+		return
+	}
 	gd.ReleaseNodeProcess(self.AsObject())
 	r_args := struct{ mode ProcessMode }{mode}
 	gd.CallSetter(self.AsObject(), methods.set_process_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
@@ -3251,7 +3282,13 @@ func (self class) CanProcess() bool { //gd:Node.can_process
 	return ret
 }
 func (self class) SetProcessThreadGroup(mode ProcessThreadGroup) { //gd:Node.set_process_thread_group
-	gd.ReleaseNodeProcess(self.AsObject())
+	if gd.Elsewhere() {
+		gd.LaterWith(func(objects []gdreference.Object) {
+			class{gdclass.NewNode(objects[0])}.SetProcessThreadGroup(mode)
+		}, self.AsObject())
+		return
+	}
+	gd.NodeThreads(self.AsObject())
 	r_args := struct{ mode ProcessThreadGroup }{mode}
 	gd.CallSetter(self.AsObject(), methods.set_process_thread_group, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())

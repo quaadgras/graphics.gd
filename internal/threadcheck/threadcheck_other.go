@@ -4,6 +4,11 @@ package threadcheck
 
 func Init() {}
 
+// ToldApart is set if a goroutine of the program's own can be told from one that
+// the engine called, on a thread of its own.
+// They can't be here: see [Engine].
+const ToldApart = false
+
 // Main falls back to the cgo-based thread check on platforms
 // without assembly support or unsupported Go versions.
 func Main() bool { return IsMain() }

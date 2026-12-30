@@ -30,6 +30,10 @@ func Init() {
 	mainM = currentm()
 }
 
+// ToldApart is set if a goroutine of the program's own can be told from one that
+// the engine called, on a thread of its own.
+const ToldApart = true
+
 // Main reports whether the caller is running on the main OS thread.
 func Main() bool {
 	return currentm() == mainM

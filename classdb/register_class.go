@@ -1013,6 +1013,7 @@ type instanceImplementation struct {
 
 	processes   bool // counted in neighbours.alive
 	neighbourly neighbourly
+	here        atomic.Uint32 // hereNot, hereTaken or hereAway: any thread
 
 	// pinner pins the user's struct while the engine holds its address as
 	// the instance's dispatch word (see instanceID in iface_gc.go). Held
@@ -1104,7 +1105,7 @@ func handlesNotifications(rtype reflect.Type) bool {
 }
 
 func (instance *instanceImplementation) Notification(what Object.Notification, reversed bool) {
-	if instance.neighbourly != (neighbourly{}) {
+	if instance.neighbourly.group != nil || instance.here.Load() != hereNot {
 		instance.notified(what)
 	}
 	val, ok := instance.Interface()

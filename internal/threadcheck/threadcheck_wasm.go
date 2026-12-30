@@ -25,6 +25,11 @@ var frameG uintptr
 
 func Init() {}
 
+// ToldApart is set if a goroutine of the program's own can be told from one that
+// the engine called, on a thread of its own.
+// There is one thread, that all of them are on.
+const ToldApart = true
+
 // Main always returns true on wasm, which is single-threaded: every caller
 // may dispatch directly into the engine.
 func Main() bool { return true }
