@@ -328,6 +328,7 @@ func gd_variant_hash(v Variant, recursion_count int64) int64 {
 	return int64(C.gdv_variant_hash(cVariant(v), C.int64_t(recursion_count)))
 }
 func gd_variant_call(v Variant, method uintptr, args []Variant, result *Variant, err *Error) {
+	flushPending()
 	threadcheck.EnterCall()
 	defer threadcheck.LeaveCall()
 	C.gdv_variant_call(cVariant(v), cName(method), C.int64_t(len(args)), cVariants(args), cVariantPtr(result), cError(err))
@@ -708,6 +709,14 @@ func gd_method_send(method, object uintptr, shape Shape, args unsafe.Pointer) {
 	method_call_8(method, object, shape, args)
 }
 
+// flushPending lets the buffered calls go ahead of one that isn't: what is called
+// can see what they do.
+func flushPending() {
+	if threadcheck.Main() && ring.Main.Pending() {
+		ring.Main.Flush()
+	}
+}
+
 // gd_method_call makes a call that has a result. It first lets the buffered
 // calls go ahead of it, then crosses: without leaving Go's scheduler if the
 // main thread is resident, through cgo otherwise, and by way of the main
@@ -810,6 +819,7 @@ func gd_object_call(method, object uintptr, args []Variant, result *Variant, err
 		ring.Threads.Run(func() { gd_object_call(method, object, args, result, err) })
 		return
 	}
+	flushPending()
 	if threadcheck.Main() && fastcb.Resident() && variantDepth < len(variantPacks) && len(args) <= len(variantPacks[0].args) {
 		p := &variantPacks[variantDepth]
 		variantDepth++
@@ -1041,6 +1051,7 @@ func gd_object_has_script_method(object, method uintptr) bool {
 	return bool(C.gd_object_has_script_method(cObject(object), cName(method)))
 }
 func gd_object_call_script_method(object, method uintptr, args []Variant, result *Variant, err *Error) {
+	flushPending()
 	// A script is what most often calls back into Go: while the main thread
 	// is resident the call is made so that those callbacks are cheap, and
 	// from a pack, as the engine writes the result and the error after Go
