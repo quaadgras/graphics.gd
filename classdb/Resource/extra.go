@@ -91,6 +91,7 @@ func Load[T Any, P string | Path.ToResource](path_to_resource P) T {
 		})
 		return placeholder
 	}
+	gd.LoadedFrom(path.String())
 	resource := Instance(load(String.Unicode(path), String.New(""), 1))
 	if resource == (Instance{}) {
 		return [1]T{}[0]

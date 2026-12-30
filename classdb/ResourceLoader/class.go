@@ -392,6 +392,7 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 
 func (self class) LoadThreadedRequest(path String.Readable, type_hint String.Readable, use_sub_threads bool, cache_mode CacheMode) Error.Code { //gd:ResourceLoader.load_threaded_request
 	once.Do(singleton)
+	gd.LoadedFrom(path.String())
 	r_args := struct {
 		path            gdunsafe.String
 		type_hint       gdunsafe.String
@@ -426,6 +427,7 @@ func (self class) LoadThreadedGet(path String.Readable) [1]gdclass.Resource { //
 }
 func (self class) Load(path String.Readable, type_hint String.Readable, cache_mode CacheMode) [1]gdclass.Resource { //gd:ResourceLoader.load
 	once.Do(singleton)
+	gd.LoadedFrom(path.String())
 	r_args := struct {
 		path       gdunsafe.String
 		type_hint  gdunsafe.String

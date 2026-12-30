@@ -192,6 +192,7 @@ func (obj Instance) SetMessageTranslation(enable bool) { //gd:Object.set_message
 // If a script already exists, its instance is detached, and its property values and state are lost. Built-in
 // property values are still kept.
 func (obj Instance) SetScript(script [1]gdclass.Script) { //gd:Object.set_script
+	gd.ReleaseNodeProcess([1]gdreference.Object{obj[0]})
 	gd.PointerWithOwnershipTransferredToGodot(gdclass.GetScript(script[0])[0])
 	gd.ObjectSetScript(obj[0], gd.NewVariant(gdclass.GetScript(script[0])[0]))
 }

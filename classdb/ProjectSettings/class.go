@@ -573,6 +573,7 @@ func (self class) Save() Error.Code { //gd:ProjectSettings.save
 }
 func (self class) LoadResourcePack(pack String.Readable, replace_files bool, offset int64) bool { //gd:ProjectSettings.load_resource_pack
 	once.Do(singleton)
+	gd.LoadedFrom("pack://")
 	r_args := struct {
 		pack          gdunsafe.String
 		replace_files bool

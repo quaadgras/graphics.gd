@@ -53,6 +53,21 @@ func init() {
 	}
 }
 
+// Head returns the number of the next entry, which is in Entries at that modulo
+// [Size].
+func (r *Ring) Head() uint32 { return r.head }
+
+// Since returns how many entries are pending from the given number on, which is
+// changed to that of the first of them.
+func (r *Ring) Since(from *uint32) uint32 {
+	count := r.head - *from
+	if pending := r.head - r.tail; count > pending {
+		count = pending
+		*from = r.tail
+	}
+	return count
+}
+
 func (r *Ring) Pending() bool {
 	return r.head != r.tail
 }

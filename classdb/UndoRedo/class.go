@@ -543,6 +543,7 @@ func (self class) AddUndoMethod(callable Callable.Function) { //gd:UndoRedo.add_
 	runtime.KeepAlive(callable)
 }
 func (self class) AddDoProperty(obj [1]gdreference.Object, property String.Name, value variant.Any) { //gd:UndoRedo.add_do_property
+	gd.NodeProcessByName(property.String())
 	r_args := struct {
 		obj      gdunsafe.Object
 		property gdunsafe.StringName
@@ -555,6 +556,7 @@ func (self class) AddDoProperty(obj [1]gdreference.Object, property String.Name,
 	runtime.KeepAlive(value)
 }
 func (self class) AddUndoProperty(obj [1]gdreference.Object, property String.Name, value variant.Any) { //gd:UndoRedo.add_undo_property
+	gd.NodeProcessByName(property.String())
 	r_args := struct {
 		obj      gdunsafe.Object
 		property gdunsafe.StringName

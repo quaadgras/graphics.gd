@@ -1012,6 +1012,7 @@ func (self class) QueueDelete(obj [1]gdreference.Object) { //gd:SceneTree.queue_
 	runtime.KeepAlive(obj[0].Anchor())
 }
 func (self class) CallGroupFlags(flags int64, group String.Name, method String.Name, args ...gd.Variant) { //gd:SceneTree.call_group_flags
+	gd.NodeProcessByName(method.String())
 	var fixed = [...]gd.Variant{gd.NewVariant(flags), gd.NewVariant(group), gd.NewVariant(method)}
 	var dynamic []gd.Variant
 	for _, arg := range args {
@@ -1051,6 +1052,7 @@ func (self class) NotifyGroupFlags(call_flags int64, group String.Name, notifica
 	runtime.KeepAlive(group)
 }
 func (self class) SetGroupFlags(call_flags int64, group String.Name, property String.Readable, value variant.Any) { //gd:SceneTree.set_group_flags
+	gd.NodeProcessByName(property.String())
 	r_args := struct {
 		call_flags int64
 		group      gdunsafe.StringName
@@ -1064,6 +1066,7 @@ func (self class) SetGroupFlags(call_flags int64, group String.Name, property St
 	runtime.KeepAlive(value)
 }
 func (self class) CallGroup(group String.Name, method String.Name, args ...gd.Variant) { //gd:SceneTree.call_group
+	gd.NodeProcessByName(method.String())
 	var fixed = [...]gd.Variant{gd.NewVariant(group), gd.NewVariant(method)}
 	var dynamic []gd.Variant
 	for _, arg := range args {
@@ -1102,6 +1105,7 @@ func (self class) NotifyGroup(group String.Name, notification int64) { //gd:Scen
 	runtime.KeepAlive(group)
 }
 func (self class) SetGroup(group String.Name, property String.Readable, value variant.Any) { //gd:SceneTree.set_group
+	gd.NodeProcessByName(property.String())
 	r_args := struct {
 		group    gdunsafe.StringName
 		property gdunsafe.String

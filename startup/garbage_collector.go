@@ -13,6 +13,9 @@ import (
 //go:linkname keep_reachable_instances_alive graphics.gd/classdb.keep_reachable_instances_alive
 func keep_reachable_instances_alive()
 
+//go:linkname end_neighbours graphics.gd/classdb.endNeighbours
+func end_neighbours()
+
 func init() {
 	lifecycle.MainLoop.EveryFrame = func() {
 		// Engage/refresh resident-callback mode for engine-owns-loop builds
@@ -26,6 +29,7 @@ func init() {
 		// before the frame-boundary GC/flush work below (which allocates and
 		// must not run while a P is held sticky). No-op until sticky is armed.
 		stickyEndFrame()
+		end_neighbours() // before anything that is to run in between frames.
 		Callable.Cycle()
 		ring.Main.Flush()
 		// Drain calls queued by user goroutines (cross-thread dispatch),

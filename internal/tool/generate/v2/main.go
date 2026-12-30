@@ -198,6 +198,9 @@ func (classDB ClassDB) generateObjectPackage(class gdjson.Class, singleton bool,
 		generateCasts(&file, classDB, class, singleton)
 		generateVirtuals(&file, classDB, class)
 		fmt.Fprintf(&file, `func init() {`)
+		if class.Name == "GDScript" {
+			fmt.Fprintf(&file, "gd.UsesGDScript = true\n")
+		}
 		fmt.Fprintf(&file, `gdclass.Register("%s", func(ptr gdreference.Object) any { return Instance{gdclass.New%[1]s(ptr)} })`, class.Name)
 		fmt.Fprintf(&file, "}\n")
 		generateClassEnums(&file, classDB, class)

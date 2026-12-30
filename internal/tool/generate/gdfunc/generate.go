@@ -356,6 +356,7 @@ func Generate(w io.Writer, classDB map[string]gdjson.Class, pkg string, class gd
 		// alive across it: unwrapping them straight into the list would leave
 		// the call carrying raw pointers to variants the collector is free to
 		// destroy (see keepalives).
+		fmt.Fprint(w, nodeProcessing(class, method))
 		fmt.Fprintf(w, "var fixed = [...]%sVariant{", prefix)
 		for i, arg := range method.Arguments {
 			if i > 0 {
@@ -440,6 +441,7 @@ func Generate(w io.Writer, classDB map[string]gdjson.Class, pkg string, class gd
 	call := func(fn string) string {
 		return fmt.Sprintf("%s[%s](methods.%v, gdunsafe.Shape(%v), unsafe.Pointer(&r_args))", fn, unsafeResult, method.Name, shapeOf(class, method))
 	}
+	fmt.Fprint(w, nodeProcessing(class, method))
 	fmt.Fprintf(w, "r_args := %s\n", args.String())
 	var made string
 	setter := setterCall(class, method, singleton)
@@ -532,6 +534,39 @@ func Generate(w io.Writer, classDB map[string]gdjson.Class, pkg string, class gd
 		fmt.Fprintf(w, "\treturn ret\n")
 	}*/
 	fmt.Fprintf(w, "}")
+}
+
+// nodeProcessing returns what a method that has to do with the processing of a
+// node begins with. The engine is not told of the nodes that classdb processes
+// itself (see gd.NodeProcessing), so classdb is asked first.
+func nodeProcessing(class gdjson.Class, method gdjson.Method) string {
+	if class.Name == "ProjectSettings" && method.Name == "load_resource_pack" {
+		return "gd.LoadedFrom(\"pack://\")\n"
+	}
+	if class.Name == "ResourceLoader" && (method.Name == "load" || method.Name == "load_threaded_request") {
+		return "gd.LoadedFrom(path.String())\n"
+	}
+	switch class.Name + "." + method.Name {
+	case "SceneTree.call_group", "SceneTree.call_group_flags", "Node.propagate_call", "Node.call_deferred_thread_group", "Node.call_thread_safe":
+		return "gd.NodeProcessByName(method.String())\n"
+	case "SceneTree.set_group", "SceneTree.set_group_flags", "Node.set_deferred_thread_group", "Node.set_thread_safe",
+		"Tween.tween_property", "UndoRedo.add_do_property", "UndoRedo.add_undo_property":
+		return "gd.NodeProcessByName(property.String())\n"
+	}
+	if class.Name != "Node" {
+		return ""
+	}
+	switch method.Name {
+	case "set_process":
+		return "if gd.SetNodeProcess(self.AsObject(), enable) {\nreturn\n}\n"
+	case "is_processing":
+		return "if processing, known := gd.IsNodeProcessing(self.AsObject()); known {\nreturn processing\n}\n"
+	case "move_child":
+		return "gd.NodeMoves([1]gdreference.Object{child_node[0].AsObject()[0]})\n"
+	case "set_process_mode", "set_process_priority", "set_process_thread_group":
+		return "gd.ReleaseNodeProcess(self.AsObject())\n"
+	}
+	return ""
 }
 
 // setterCall returns the call of a method that has no result and takes one

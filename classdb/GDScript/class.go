@@ -242,5 +242,6 @@ func (self Instance) Virtual(name string) reflect.Value {
 	}
 }
 func init() {
+	gd.UsesGDScript = true
 	gdclass.Register("GDScript", func(ptr gdreference.Object) any { return Instance{gdclass.NewGDScript(ptr)} })
 }

@@ -18,6 +18,7 @@ type Any interface {
 //
 // Note: property must be in snake_case when referring to built-in Godot properties.
 func Set(object Any, property string, value any) { //gd:Object.set
+	gd.ReleaseNodeProcessFor(object.AsObject()[0], property)
 	gd.ObjectSet(object.AsObject()[0], gd.NewStringName(property), gd.NewVariant(value))
 }
 
@@ -38,6 +39,7 @@ func HasMethod(object Any, method string) bool {
 
 // Call calls the method on the object and returns the result.
 func Call(object Any, method string, args ...any) any { //gd:Object.call Object.callv
+	gd.ReleaseNodeProcessFor(object.AsObject()[0], method)
 	var converted []gd.Variant
 	for _, arg := range args {
 		converted = append(converted, gd.NewVariant(arg))

@@ -928,6 +928,7 @@ func New() Instance {
 }
 
 func (self class) TweenProperty(obj [1]gdreference.Object, property Path.ToNode, final_val variant.Any, duration float64) [1]gdclass.PropertyTweener { //gd:Tween.tween_property
+	gd.NodeProcessByName(property.String())
 	r_args := struct {
 		obj       gdunsafe.Object
 		property  gdunsafe.NodePath

@@ -3023,6 +3023,7 @@ func (self class) IsInGroup(group String.Name) bool { //gd:Node.is_in_group
 	return ret
 }
 func (self class) MoveChild(child_node [1]gdclass.Node, to_index int64) { //gd:Node.move_child
+	gd.NodeMoves([1]gdreference.Object{child_node[0].AsObject()[0]})
 	r_args := struct {
 		child_node gdunsafe.Object
 		to_index   int64
@@ -3101,6 +3102,7 @@ func (self class) PropagateNotification(what int64) { //gd:Node.propagate_notifi
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) PropagateCall(method String.Name, args Array.Any, parent_first bool) { //gd:Node.propagate_call
+	gd.NodeProcessByName(method.String())
 	r_args := struct {
 		method       gdunsafe.StringName
 		args         gdunsafe.Array
@@ -3138,11 +3140,15 @@ func (self class) GetProcessDeltaTime() float64 { //gd:Node.get_process_delta_ti
 	return ret
 }
 func (self class) SetProcess(enable bool) { //gd:Node.set_process
+	if gd.SetNodeProcess(self.AsObject(), enable) {
+		return
+	}
 	r_args := struct{ enable bool }{enable}
 	gd.CallSetter(self.AsObject(), methods.set_process, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetProcessPriority(priority int64) { //gd:Node.set_process_priority
+	gd.ReleaseNodeProcess(self.AsObject())
 	r_args := struct{ priority int64 }{priority}
 	gd.CallSetter(self.AsObject(), methods.set_process_priority, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.priority))
 	runtime.KeepAlive(self[0].Anchor())
@@ -3167,6 +3173,9 @@ func (self class) GetPhysicsProcessPriority() int64 { //gd:Node.get_physics_proc
 	return ret
 }
 func (self class) IsProcessing() bool { //gd:Node.is_processing
+	if processing, known := gd.IsNodeProcessing(self.AsObject()); known {
+		return processing
+	}
 	r_args := struct{}{}
 	var r_ret = jumponly.Call[bool](gd.ObjectChecked(self.AsObject()), methods.is_processing, gdunsafe.Shape(gdunsafe.ShapeBool), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())
@@ -3222,6 +3231,7 @@ func (self class) IsProcessingUnhandledKeyInput() bool { //gd:Node.is_processing
 	return ret
 }
 func (self class) SetProcessMode(mode ProcessMode) { //gd:Node.set_process_mode
+	gd.ReleaseNodeProcess(self.AsObject())
 	r_args := struct{ mode ProcessMode }{mode}
 	gd.CallSetter(self.AsObject(), methods.set_process_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
@@ -3241,6 +3251,7 @@ func (self class) CanProcess() bool { //gd:Node.can_process
 	return ret
 }
 func (self class) SetProcessThreadGroup(mode ProcessThreadGroup) { //gd:Node.set_process_thread_group
+	gd.ReleaseNodeProcess(self.AsObject())
 	r_args := struct{ mode ProcessThreadGroup }{mode}
 	gd.CallSetter(self.AsObject(), methods.set_process_thread_group, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
@@ -3637,6 +3648,7 @@ func (self class) UpdateConfigurationWarnings() { //gd:Node.update_configuration
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) CallDeferredThreadGroup(method String.Name, args ...gd.Variant) variant.Any { //gd:Node.call_deferred_thread_group
+	gd.NodeProcessByName(method.String())
 	var fixed = [...]gd.Variant{gd.NewVariant(method)}
 	var dynamic []gd.Variant
 	for _, arg := range args {
@@ -3665,6 +3677,7 @@ func (self class) CallDeferredThreadGroup(method String.Name, args ...gd.Variant
 }
 
 func (self class) SetDeferredThreadGroup(property String.Name, value variant.Any) { //gd:Node.set_deferred_thread_group
+	gd.NodeProcessByName(property.String())
 	r_args := struct {
 		property gdunsafe.StringName
 		value    gdunsafe.Variant
@@ -3680,6 +3693,7 @@ func (self class) NotifyDeferredThreadGroup(what int64) { //gd:Node.notify_defer
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) CallThreadSafe(method String.Name, args ...gd.Variant) variant.Any { //gd:Node.call_thread_safe
+	gd.NodeProcessByName(method.String())
 	var fixed = [...]gd.Variant{gd.NewVariant(method)}
 	var dynamic []gd.Variant
 	for _, arg := range args {
@@ -3708,6 +3722,7 @@ func (self class) CallThreadSafe(method String.Name, args ...gd.Variant) variant
 }
 
 func (self class) SetThreadSafe(property String.Name, value variant.Any) { //gd:Node.set_thread_safe
+	gd.NodeProcessByName(property.String())
 	r_args := struct {
 		property gdunsafe.StringName
 		value    gdunsafe.Variant

@@ -52,6 +52,9 @@ func (t *instanceTable) New(instance *instanceImplementation, data reflect.Value
 func (t *instanceTable) Del(id uintptr) {
 	if impl, ok := t.table.Lookup(id); ok && impl != nil {
 		impl.pinner.Unpin()
+		if impl.processes {
+			neighbours.alive.Add(-1)
+		}
 		for _, addr := range impl.engineMemory {
 			gdunsafe.MutablePointer(addr).Free()
 		}

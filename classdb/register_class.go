@@ -13,6 +13,7 @@ import (
 	"reflect"
 	"runtime"
 	"runtime/debug"
+	"slices"
 	"strings"
 	"sync/atomic"
 	"unsafe"
@@ -257,6 +258,7 @@ func Register[T Class](exports ...any) {
 			},
 			virtuals: new(threadsafe.Map[gdunsafe.StringName, resolvedVirtual]),
 		}
+		impl.neighbourly = impl.tickOf("_process") != nil && slices.Contains(neighbourClasses, engineClass.String())
 		for _, field := range reflect.VisibleFields(classType) {
 			if field.Type.Kind() == reflect.Pointer && field.Type.Elem().Kind() == reflect.Struct && field.Type.Elem().NumField() > 0 {
 				check := field.Type.Elem().Field(0)
@@ -660,6 +662,10 @@ type classImplementation struct {
 	// on builds where the interface layout is unknown (iface_portable.go).
 	tab unsafe.Pointer
 
+	// neighbourly is set if classdb can call the Process of more than one of
+	// its nodes at once, see neighbours.go.
+	neighbourly bool
+
 	VirtualMethods func(string) reflect.Value
 	Constructor    func() reflect.Value
 
@@ -841,6 +847,10 @@ func (class classImplementation) reloadInstance(value reflect.Value, super *gdre
 		isMainLoop: class.isMainLoop,
 	}
 	impl.engineMemory = allocateFields(value.Type(), value.Addr().UnsafePointer())
+	if class.neighbourly {
+		impl.processes = true
+		neighbours.alive.Add(1)
+	}
 	return impl
 }
 
@@ -1001,6 +1011,9 @@ type instanceImplementation struct {
 	// FIXME use a bitfield for these booleans.
 	isEditor, isMainLoop, freed bool
 
+	processes   bool // counted in neighbours.alive
+	neighbourly neighbourly
+
 	// pinner pins the user's struct while the engine holds its address as
 	// the instance's dispatch word (see instanceID in iface_gc.go). Held
 	// from creation until the engine frees the instance, released early if
@@ -1091,6 +1104,9 @@ func handlesNotifications(rtype reflect.Type) bool {
 }
 
 func (instance *instanceImplementation) Notification(what Object.Notification, reversed bool) {
+	if instance.neighbourly != (neighbourly{}) {
+		instance.notified(what)
+	}
 	val, ok := instance.Interface()
 	if !ok {
 		return

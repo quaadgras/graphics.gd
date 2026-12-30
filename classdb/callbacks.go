@@ -41,6 +41,13 @@ type pinnedVirtualFunc struct {
 	// method has exactly the func(*T, Float.X) shape [classImplementation.tickOf]
 	// looks for; the generic path handles everything else.
 	tick func(unsafe.Pointer, Float.X)
+
+	// processes is set for a _process that has a tick: classdb may then call it
+	// for more nodes than the one the engine is at (see neighbours.go). failed
+	// counts the nodes that this wasn't possible for, and retry is the pass that
+	// others are looked at from.
+	processes     bool
+	failed, retry uint32
 }
 
 var (
@@ -254,6 +261,7 @@ func (extension) InstanceNotification(instance uintptr, what int32, reverse bool
 func (extension) InstanceFree(instance uintptr) {
 	id := uintptr(instance)
 	if impl := instances.Get(id); impl != nil {
+		impl.leaveNeighbours(false)
 		impl.Free()
 	}
 	instances.Del(id)
@@ -289,6 +297,10 @@ func virtualCall(instance, callData uintptr, result, args gdunsafe.Pointer) {
 	defer gd.Recover()
 	pv := virtualOf(callData)
 	if pv.tick != nil && instance != 0 {
+		if neighbours.active && pv.processes {
+			processNeighbours(pv, instance, Float.X(gd.UnsafeGet[float64](args, 0)))
+			return
+		}
 		pv.tick(unsafe.Pointer(uintptr(instance)), Float.X(gd.UnsafeGet[float64](args, 0)))
 		gdreference.Barrier()
 		return
@@ -353,6 +365,7 @@ func (extension) ClassVirtual(class uintptr, method gdunsafe.StringName, hash ui
 		return 0
 	}
 	pv := &pinnedVirtualFunc{fn: virtual, tab: classImpl.tab, tick: classImpl.tickOf(pointers.Let[gd.StringName](name).String())}
+	pv.processes = classImpl.neighbourly && pointers.Let[gd.StringName](name).String() == "_process"
 	virtualPinner.Pin(pv)
 	pinnedVirtuals = append(pinnedVirtuals, pv)
 	pinnedVirtualCache.Insert(key, virtualWord(pv))
