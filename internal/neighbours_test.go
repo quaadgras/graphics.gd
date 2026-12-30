@@ -17,7 +17,6 @@ import (
 	gdunsafe "graphics.gd"
 	"graphics.gd/classdb"
 	"graphics.gd/classdb/AnimatedSprite2D"
-	"graphics.gd/classdb/DirAccess"
 	"graphics.gd/classdb/Engine"
 	"graphics.gd/classdb/Node"
 	"graphics.gd/classdb/ProjectSettings"
@@ -1138,7 +1137,18 @@ func TestNeighboursScripts(t *testing.T) {
 			}
 			found = gd.NodeProcessing.Search()
 			if file != "" {
-				DirAccess.RemoveAbsolute(file)
+				path := ProjectSettings.GlobalizePath(file)
+				// it can't be removed on Windows, or saved to by an editor.
+				if files, err := os.ReadDir("/proc/self/fd"); err == nil {
+					for _, fd := range files {
+						if open, _ := os.Readlink("/proc/self/fd/" + fd.Name()); open == path {
+							t.Errorf("%s is still open", file)
+						}
+					}
+				}
+				if err := os.Remove(path); err != nil {
+					t.Error(err)
+				}
 			}
 			return false
 		})

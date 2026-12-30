@@ -43,7 +43,8 @@ func checkForScripts() bool {
 	}
 	found := func(what string) bool {
 		neighboursAllowed = false
-		scripts.dirs, scripts.files, scripts.file, scripts.tail = nil, nil, FileAccess.Nil, nil
+		closeScript()
+		scripts.dirs, scripts.files = nil, nil
 		scripts.found = what
 		logNeighbours("off, as there is " + what)
 		return false
@@ -74,7 +75,7 @@ func checkForScripts() bool {
 		case scripts.file != FileAccess.Nil:
 			data := scripts.file.GetBuffer(scriptsRead)
 			if len(data) == 0 {
-				scripts.file, scripts.tail = FileAccess.Nil, nil
+				closeScript()
 				continue
 			}
 			if what := scriptIn(append(scripts.tail, data...)); what != "" {
@@ -114,6 +115,15 @@ func checkForScripts() bool {
 		}
 	}
 	return false
+}
+
+// closeScript closes the file that is being read, which would else be open until
+// Go collects it. Nothing can save or remove the file until then, on Windows.
+func closeScript() {
+	if scripts.file != FileAccess.Nil {
+		FileAccess.Advanced(scripts.file).Close()
+	}
+	scripts.file, scripts.tail = FileAccess.Nil, nil
 }
 
 func gdpath(dir, name string) string {
