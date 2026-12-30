@@ -239,7 +239,7 @@ func (self class) AddSpacer(begin bool) [1]gdclass.Control { //gd:BoxContainer.a
 }
 func (self class) SetAlignment(alignment AlignmentMode) { //gd:BoxContainer.set_alignment
 	r_args := struct{ alignment AlignmentMode }{alignment}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.alignment))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAlignment() AlignmentMode { //gd:BoxContainer.get_alignment
@@ -251,7 +251,7 @@ func (self class) GetAlignment() AlignmentMode { //gd:BoxContainer.get_alignment
 }
 func (self class) SetVertical(vertical bool) { //gd:BoxContainer.set_vertical
 	r_args := struct{ vertical bool }{vertical}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertical, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_vertical, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.vertical))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsVertical() bool { //gd:BoxContainer.is_vertical
@@ -263,7 +263,7 @@ func (self class) IsVertical() bool { //gd:BoxContainer.is_vertical
 }
 func (self class) SetReverseSort(reverse_sort bool) { //gd:BoxContainer.set_reverse_sort
 	r_args := struct{ reverse_sort bool }{reverse_sort}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_reverse_sort, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_reverse_sort, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.reverse_sort))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsReverseSort() bool { //gd:BoxContainer.is_reverse_sort

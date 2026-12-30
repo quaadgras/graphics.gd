@@ -559,7 +559,7 @@ func (self class) GetPointCount() int64 { //gd:Curve3D.get_point_count
 }
 func (self class) SetPointCount(count int64) { //gd:Curve3D.set_point_count
 	r_args := struct{ count int64 }{count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_point_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_point_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddPoint(position Vector3.XYZ, in Vector3.XYZ, out Vector3.XYZ, index int64) { //gd:Curve3D.add_point
@@ -634,7 +634,7 @@ func (self class) GetPointOut(idx int64) Vector3.XYZ { //gd:Curve3D.get_point_ou
 }
 func (self class) RemovePoint(idx int64) { //gd:Curve3D.remove_point
 	r_args := struct{ idx int64 }{idx}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_point, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_point, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.idx))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ClearPoints() { //gd:Curve3D.clear_points
@@ -661,7 +661,7 @@ func (self class) Samplef(fofs float64) Vector3.XYZ { //gd:Curve3D.samplef
 }
 func (self class) SetClosed(closed bool) { //gd:Curve3D.set_closed
 	r_args := struct{ closed bool }{closed}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_closed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_closed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.closed))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsClosed() bool { //gd:Curve3D.is_closed
@@ -673,7 +673,7 @@ func (self class) IsClosed() bool { //gd:Curve3D.is_closed
 }
 func (self class) SetBakeInterval(distance float64) { //gd:Curve3D.set_bake_interval
 	r_args := struct{ distance float64 }{distance}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bake_interval, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bake_interval, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.distance))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBakeInterval() float64 { //gd:Curve3D.get_bake_interval
@@ -685,7 +685,7 @@ func (self class) GetBakeInterval() float64 { //gd:Curve3D.get_bake_interval
 }
 func (self class) SetUpVectorEnabled(enable bool) { //gd:Curve3D.set_up_vector_enabled
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_up_vector_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_up_vector_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUpVectorEnabled() bool { //gd:Curve3D.is_up_vector_enabled

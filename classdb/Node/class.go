@@ -3097,7 +3097,7 @@ func (self class) GetSceneFilePath() String.Readable { //gd:Node.get_scene_file_
 }
 func (self class) PropagateNotification(what int64) { //gd:Node.propagate_notification
 	r_args := struct{ what int64 }{what}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.propagate_notification, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.propagate_notification, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.what))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) PropagateCall(method String.Name, args Array.Any, parent_first bool) { //gd:Node.propagate_call
@@ -3113,7 +3113,7 @@ func (self class) PropagateCall(method String.Name, args Array.Any, parent_first
 }
 func (self class) SetPhysicsProcess(enable bool) { //gd:Node.set_physics_process
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_physics_process, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_physics_process, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPhysicsProcessDeltaTime() float64 { //gd:Node.get_physics_process_delta_time
@@ -3139,12 +3139,12 @@ func (self class) GetProcessDeltaTime() float64 { //gd:Node.get_process_delta_ti
 }
 func (self class) SetProcess(enable bool) { //gd:Node.set_process
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_process, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_process, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetProcessPriority(priority int64) { //gd:Node.set_process_priority
 	r_args := struct{ priority int64 }{priority}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_process_priority, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_process_priority, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.priority))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetProcessPriority() int64 { //gd:Node.get_process_priority
@@ -3156,7 +3156,7 @@ func (self class) GetProcessPriority() int64 { //gd:Node.get_process_priority
 }
 func (self class) SetPhysicsProcessPriority(priority int64) { //gd:Node.set_physics_process_priority
 	r_args := struct{ priority int64 }{priority}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_physics_process_priority, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_physics_process_priority, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.priority))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPhysicsProcessPriority() int64 { //gd:Node.get_physics_process_priority
@@ -3175,7 +3175,7 @@ func (self class) IsProcessing() bool { //gd:Node.is_processing
 }
 func (self class) SetProcessInput(enable bool) { //gd:Node.set_process_input
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_process_input, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_process_input, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsProcessingInput() bool { //gd:Node.is_processing_input
@@ -3187,7 +3187,7 @@ func (self class) IsProcessingInput() bool { //gd:Node.is_processing_input
 }
 func (self class) SetProcessShortcutInput(enable bool) { //gd:Node.set_process_shortcut_input
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_process_shortcut_input, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_process_shortcut_input, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsProcessingShortcutInput() bool { //gd:Node.is_processing_shortcut_input
@@ -3199,7 +3199,7 @@ func (self class) IsProcessingShortcutInput() bool { //gd:Node.is_processing_sho
 }
 func (self class) SetProcessUnhandledInput(enable bool) { //gd:Node.set_process_unhandled_input
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_process_unhandled_input, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_process_unhandled_input, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsProcessingUnhandledInput() bool { //gd:Node.is_processing_unhandled_input
@@ -3211,7 +3211,7 @@ func (self class) IsProcessingUnhandledInput() bool { //gd:Node.is_processing_un
 }
 func (self class) SetProcessUnhandledKeyInput(enable bool) { //gd:Node.set_process_unhandled_key_input
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_process_unhandled_key_input, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_process_unhandled_key_input, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsProcessingUnhandledKeyInput() bool { //gd:Node.is_processing_unhandled_key_input
@@ -3223,7 +3223,7 @@ func (self class) IsProcessingUnhandledKeyInput() bool { //gd:Node.is_processing
 }
 func (self class) SetProcessMode(mode ProcessMode) { //gd:Node.set_process_mode
 	r_args := struct{ mode ProcessMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_process_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_process_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetProcessMode() ProcessMode { //gd:Node.get_process_mode
@@ -3242,7 +3242,7 @@ func (self class) CanProcess() bool { //gd:Node.can_process
 }
 func (self class) SetProcessThreadGroup(mode ProcessThreadGroup) { //gd:Node.set_process_thread_group
 	r_args := struct{ mode ProcessThreadGroup }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_process_thread_group, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_process_thread_group, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetProcessThreadGroup() ProcessThreadGroup { //gd:Node.get_process_thread_group
@@ -3254,7 +3254,7 @@ func (self class) GetProcessThreadGroup() ProcessThreadGroup { //gd:Node.get_pro
 }
 func (self class) SetProcessThreadMessages(flags ProcessThreadMessages) { //gd:Node.set_process_thread_messages
 	r_args := struct{ flags ProcessThreadMessages }{flags}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_process_thread_messages, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_process_thread_messages, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.flags))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetProcessThreadMessages() ProcessThreadMessages { //gd:Node.get_process_thread_messages
@@ -3266,7 +3266,7 @@ func (self class) GetProcessThreadMessages() ProcessThreadMessages { //gd:Node.g
 }
 func (self class) SetProcessThreadGroupOrder(order int64) { //gd:Node.set_process_thread_group_order
 	r_args := struct{ order int64 }{order}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_process_thread_group_order, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_process_thread_group_order, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.order))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetProcessThreadGroupOrder() int64 { //gd:Node.get_process_thread_group_order
@@ -3290,7 +3290,7 @@ func (self class) GetAccessibilityElement() RID.Any { //gd:Node.get_accessibilit
 }
 func (self class) SetDisplayFolded(fold bool) { //gd:Node.set_display_folded
 	r_args := struct{ fold bool }{fold}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_display_folded, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_display_folded, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.fold))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDisplayedFolded() bool { //gd:Node.is_displayed_folded
@@ -3302,7 +3302,7 @@ func (self class) IsDisplayedFolded() bool { //gd:Node.is_displayed_folded
 }
 func (self class) SetProcessInternal(enable bool) { //gd:Node.set_process_internal
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_process_internal, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_process_internal, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsProcessingInternal() bool { //gd:Node.is_processing_internal
@@ -3314,7 +3314,7 @@ func (self class) IsProcessingInternal() bool { //gd:Node.is_processing_internal
 }
 func (self class) SetPhysicsProcessInternal(enable bool) { //gd:Node.set_physics_process_internal
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_physics_process_internal, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_physics_process_internal, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPhysicsProcessingInternal() bool { //gd:Node.is_physics_processing_internal
@@ -3326,7 +3326,7 @@ func (self class) IsPhysicsProcessingInternal() bool { //gd:Node.is_physics_proc
 }
 func (self class) SetPhysicsInterpolationMode(mode PhysicsInterpolationMode) { //gd:Node.set_physics_interpolation_mode
 	r_args := struct{ mode PhysicsInterpolationMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_physics_interpolation_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_physics_interpolation_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPhysicsInterpolationMode() PhysicsInterpolationMode { //gd:Node.get_physics_interpolation_mode
@@ -3357,7 +3357,7 @@ func (self class) ResetPhysicsInterpolation() { //gd:Node.reset_physics_interpol
 }
 func (self class) SetAutoTranslateMode(mode AutoTranslateMode) { //gd:Node.set_auto_translate_mode
 	r_args := struct{ mode AutoTranslateMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_auto_translate_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_auto_translate_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAutoTranslateMode() AutoTranslateMode { //gd:Node.get_auto_translate_mode
@@ -3538,7 +3538,7 @@ func (self class) GetEditorDescription() String.Readable { //gd:Node.get_editor_
 }
 func (self class) SetUniqueNameInOwner(enable bool) { //gd:Node.set_unique_name_in_owner
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_unique_name_in_owner, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_unique_name_in_owner, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUniqueNameInOwner() bool { //gd:Node.is_unique_name_in_owner
@@ -3676,7 +3676,7 @@ func (self class) SetDeferredThreadGroup(property String.Name, value variant.Any
 }
 func (self class) NotifyDeferredThreadGroup(what int64) { //gd:Node.notify_deferred_thread_group
 	r_args := struct{ what int64 }{what}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.notify_deferred_thread_group, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.notify_deferred_thread_group, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.what))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) CallThreadSafe(method String.Name, args ...gd.Variant) variant.Any { //gd:Node.call_thread_safe
@@ -3719,7 +3719,7 @@ func (self class) SetThreadSafe(property String.Name, value variant.Any) { //gd:
 }
 func (self class) NotifyThreadSafe(what int64) { //gd:Node.notify_thread_safe
 	r_args := struct{ what int64 }{what}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.notify_thread_safe, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.notify_thread_safe, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.what))
 	runtime.KeepAlive(self[0].Anchor())
 }
 

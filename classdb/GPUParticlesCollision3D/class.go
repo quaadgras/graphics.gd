@@ -206,7 +206,7 @@ func (self Instance) SetCullMask(value int) Instance { //gd:GPUParticlesCollisio
 
 func (self class) SetCullMask(mask int64) { //gd:GPUParticlesCollision3D.set_cull_mask
 	r_args := struct{ mask int64 }{mask}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cull_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_cull_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mask))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCullMask() int64 { //gd:GPUParticlesCollision3D.get_cull_mask

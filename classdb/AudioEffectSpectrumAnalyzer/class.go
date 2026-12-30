@@ -216,7 +216,7 @@ func (self class) GetBufferLength() float64 { //gd:AudioEffectSpectrumAnalyzer.g
 }
 func (self class) SetFftSize(size FFTSize) { //gd:AudioEffectSpectrumAnalyzer.set_fft_size
 	r_args := struct{ size FFTSize }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fft_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fft_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFftSize() FFTSize { //gd:AudioEffectSpectrumAnalyzer.get_fft_size

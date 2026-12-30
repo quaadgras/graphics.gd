@@ -1146,7 +1146,7 @@ func (self class) ApplyIme() { //gd:LineEdit.apply_ime
 }
 func (self class) SetHorizontalAlignment(alignment GUI.HorizontalAlignment) { //gd:LineEdit.set_horizontal_alignment
 	r_args := struct{ alignment GUI.HorizontalAlignment }{alignment}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_horizontal_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_horizontal_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.alignment))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHorizontalAlignment() GUI.HorizontalAlignment { //gd:LineEdit.get_horizontal_alignment
@@ -1158,7 +1158,7 @@ func (self class) GetHorizontalAlignment() GUI.HorizontalAlignment { //gd:LineEd
 }
 func (self class) Edit(hide_focus bool) { //gd:LineEdit.edit
 	r_args := struct{ hide_focus bool }{hide_focus}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.edit, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.edit, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.hide_focus))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Unedit() { //gd:LineEdit.unedit
@@ -1272,12 +1272,12 @@ func (self class) GetDrawControlChars() bool { //gd:LineEdit.get_draw_control_ch
 }
 func (self class) SetDrawControlChars(enable bool) { //gd:LineEdit.set_draw_control_chars
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_draw_control_chars, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_draw_control_chars, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetTextDirection(direction Control.TextDirection) { //gd:LineEdit.set_text_direction
 	r_args := struct{ direction Control.TextDirection }{direction}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_text_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_text_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.direction))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextDirection() Control.TextDirection { //gd:LineEdit.get_text_direction
@@ -1304,7 +1304,7 @@ func (self class) SetStructuredTextBidiOverride(parser TextServer.StructuredText
 	r_args := struct {
 		parser TextServer.StructuredTextParser
 	}{parser}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_structured_text_bidi_override, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_structured_text_bidi_override, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.parser))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStructuredTextBidiOverride() TextServer.StructuredTextParser { //gd:LineEdit.get_structured_text_bidi_override
@@ -1342,7 +1342,7 @@ func (self class) GetPlaceholder() String.Readable { //gd:LineEdit.get_placehold
 }
 func (self class) SetCaretColumn(position int64) { //gd:LineEdit.set_caret_column
 	r_args := struct{ position int64 }{position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_caret_column, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_caret_column, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.position))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCaretColumn() int64 { //gd:LineEdit.get_caret_column
@@ -1375,7 +1375,7 @@ func (self class) GetScrollOffset() float64 { //gd:LineEdit.get_scroll_offset
 }
 func (self class) SetExpandToTextLengthEnabled(enabled bool) { //gd:LineEdit.set_expand_to_text_length_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_expand_to_text_length_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_expand_to_text_length_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsExpandToTextLengthEnabled() bool { //gd:LineEdit.is_expand_to_text_length_enabled
@@ -1387,7 +1387,7 @@ func (self class) IsExpandToTextLengthEnabled() bool { //gd:LineEdit.is_expand_t
 }
 func (self class) SetCaretBlinkEnabled(enabled bool) { //gd:LineEdit.set_caret_blink_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_caret_blink_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_caret_blink_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCaretBlinkEnabled() bool { //gd:LineEdit.is_caret_blink_enabled
@@ -1411,7 +1411,7 @@ func (self class) IsCaretMidGraphemeEnabled() bool { //gd:LineEdit.is_caret_mid_
 }
 func (self class) SetCaretForceDisplayed(enabled bool) { //gd:LineEdit.set_caret_force_displayed
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_caret_force_displayed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_caret_force_displayed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCaretForceDisplayed() bool { //gd:LineEdit.is_caret_force_displayed
@@ -1423,7 +1423,7 @@ func (self class) IsCaretForceDisplayed() bool { //gd:LineEdit.is_caret_force_di
 }
 func (self class) SetCaretBlinkInterval(interval float64) { //gd:LineEdit.set_caret_blink_interval
 	r_args := struct{ interval float64 }{interval}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_caret_blink_interval, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_caret_blink_interval, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.interval))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCaretBlinkInterval() float64 { //gd:LineEdit.get_caret_blink_interval
@@ -1435,7 +1435,7 @@ func (self class) GetCaretBlinkInterval() float64 { //gd:LineEdit.get_caret_blin
 }
 func (self class) SetMaxLength(chars int64) { //gd:LineEdit.set_max_length
 	r_args := struct{ chars int64 }{chars}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_length, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_max_length, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.chars))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxLength() int64 { //gd:LineEdit.get_max_length
@@ -1466,7 +1466,7 @@ func (self class) DeleteText(from_column int64, to_column int64) { //gd:LineEdit
 }
 func (self class) SetEditable(enabled bool) { //gd:LineEdit.set_editable
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_editable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_editable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEditable() bool { //gd:LineEdit.is_editable
@@ -1478,7 +1478,7 @@ func (self class) IsEditable() bool { //gd:LineEdit.is_editable
 }
 func (self class) SetSecret(enabled bool) { //gd:LineEdit.set_secret
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_secret, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_secret, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSecret() bool { //gd:LineEdit.is_secret
@@ -1503,7 +1503,7 @@ func (self class) GetSecretCharacter() String.Readable { //gd:LineEdit.get_secre
 }
 func (self class) MenuOption(option int64) { //gd:LineEdit.menu_option
 	r_args := struct{ option int64 }{option}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.menu_option, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.menu_option, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.option))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMenu() [1]gdclass.PopupMenu { //gd:LineEdit.get_menu
@@ -1594,7 +1594,7 @@ func (self class) GetVirtualKeyboardType() VirtualKeyboardType { //gd:LineEdit.g
 }
 func (self class) SetClearButtonEnabled(enable bool) { //gd:LineEdit.set_clear_button_enabled
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_clear_button_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_clear_button_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsClearButtonEnabled() bool { //gd:LineEdit.is_clear_button_enabled
@@ -1630,7 +1630,7 @@ func (self class) IsMiddleMousePasteEnabled() bool { //gd:LineEdit.is_middle_mou
 }
 func (self class) SetSelectingEnabled(enable bool) { //gd:LineEdit.set_selecting_enabled
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_selecting_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_selecting_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSelectingEnabled() bool { //gd:LineEdit.is_selecting_enabled
@@ -1642,7 +1642,7 @@ func (self class) IsSelectingEnabled() bool { //gd:LineEdit.is_selecting_enabled
 }
 func (self class) SetDeselectOnFocusLossEnabled(enable bool) { //gd:LineEdit.set_deselect_on_focus_loss_enabled
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_deselect_on_focus_loss_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_deselect_on_focus_loss_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDeselectOnFocusLossEnabled() bool { //gd:LineEdit.is_deselect_on_focus_loss_enabled
@@ -1679,7 +1679,7 @@ func (self class) GetRightIcon() [1]gdclass.Texture2D { //gd:LineEdit.get_right_
 }
 func (self class) SetIconExpandMode(mode ExpandMode) { //gd:LineEdit.set_icon_expand_mode
 	r_args := struct{ mode ExpandMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_icon_expand_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_icon_expand_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetIconExpandMode() ExpandMode { //gd:LineEdit.get_icon_expand_mode
@@ -1691,7 +1691,7 @@ func (self class) GetIconExpandMode() ExpandMode { //gd:LineEdit.get_icon_expand
 }
 func (self class) SetRightIconScale(scale float64) { //gd:LineEdit.set_right_icon_scale
 	r_args := struct{ scale float64 }{scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_right_icon_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_right_icon_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRightIconScale() float64 { //gd:LineEdit.get_right_icon_scale
@@ -1703,7 +1703,7 @@ func (self class) GetRightIconScale() float64 { //gd:LineEdit.get_right_icon_sca
 }
 func (self class) SetFlat(enabled bool) { //gd:LineEdit.set_flat
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flat, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_flat, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFlat() bool { //gd:LineEdit.is_flat

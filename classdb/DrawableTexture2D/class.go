@@ -262,12 +262,12 @@ func New() Instance {
 
 func (self class) SetFormat(format DrawableFormat) { //gd:DrawableTexture2D.set_format
 	r_args := struct{ format DrawableFormat }{format}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_format, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_format, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.format))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetUseMipmaps(mipmaps bool) { //gd:DrawableTexture2D.set_use_mipmaps
 	r_args := struct{ mipmaps bool }{mipmaps}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_mipmaps, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_mipmaps, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.mipmaps))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUseMipmaps() bool { //gd:DrawableTexture2D.get_use_mipmaps

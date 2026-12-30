@@ -1320,27 +1320,27 @@ func (self class) GetScrollOffset() Vector2.XY { //gd:GraphEdit.get_scroll_offse
 }
 func (self class) SetScrollOffset(offset Vector2.XY) { //gd:GraphEdit.set_scroll_offset
 	r_args := struct{ offset Vector2.XY }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scroll_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_scroll_offset, r_args.offset.X, r_args.offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddValidRightDisconnectType(atype int64) { //gd:GraphEdit.add_valid_right_disconnect_type
 	r_args := struct{ atype int64 }{atype}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_valid_right_disconnect_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.add_valid_right_disconnect_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.atype))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveValidRightDisconnectType(atype int64) { //gd:GraphEdit.remove_valid_right_disconnect_type
 	r_args := struct{ atype int64 }{atype}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_valid_right_disconnect_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_valid_right_disconnect_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.atype))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddValidLeftDisconnectType(atype int64) { //gd:GraphEdit.add_valid_left_disconnect_type
 	r_args := struct{ atype int64 }{atype}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_valid_left_disconnect_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.add_valid_left_disconnect_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.atype))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveValidLeftDisconnectType(atype int64) { //gd:GraphEdit.remove_valid_left_disconnect_type
 	r_args := struct{ atype int64 }{atype}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_valid_left_disconnect_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_valid_left_disconnect_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.atype))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddValidConnectionType(from_type int64, to_type int64) { //gd:GraphEdit.add_valid_connection_type
@@ -1413,7 +1413,7 @@ func (self class) GetAttachedNodesOfFrame(frame_ String.Name) Array.Contains[Str
 }
 func (self class) SetPanningScheme(scheme PanningScheme) { //gd:GraphEdit.set_panning_scheme
 	r_args := struct{ scheme PanningScheme }{scheme}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_panning_scheme, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_panning_scheme, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.scheme))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPanningScheme() PanningScheme { //gd:GraphEdit.get_panning_scheme
@@ -1425,7 +1425,7 @@ func (self class) GetPanningScheme() PanningScheme { //gd:GraphEdit.get_panning_
 }
 func (self class) SetZoom(zoom float64) { //gd:GraphEdit.set_zoom
 	r_args := struct{ zoom float64 }{zoom}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_zoom, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_zoom, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.zoom))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetZoom() float64 { //gd:GraphEdit.get_zoom
@@ -1437,7 +1437,7 @@ func (self class) GetZoom() float64 { //gd:GraphEdit.get_zoom
 }
 func (self class) SetZoomMin(zoom_min float64) { //gd:GraphEdit.set_zoom_min
 	r_args := struct{ zoom_min float64 }{zoom_min}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_zoom_min, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_zoom_min, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.zoom_min))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetZoomMin() float64 { //gd:GraphEdit.get_zoom_min
@@ -1449,7 +1449,7 @@ func (self class) GetZoomMin() float64 { //gd:GraphEdit.get_zoom_min
 }
 func (self class) SetZoomMax(zoom_max float64) { //gd:GraphEdit.set_zoom_max
 	r_args := struct{ zoom_max float64 }{zoom_max}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_zoom_max, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_zoom_max, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.zoom_max))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetZoomMax() float64 { //gd:GraphEdit.get_zoom_max
@@ -1461,7 +1461,7 @@ func (self class) GetZoomMax() float64 { //gd:GraphEdit.get_zoom_max
 }
 func (self class) SetZoomStep(zoom_step float64) { //gd:GraphEdit.set_zoom_step
 	r_args := struct{ zoom_step float64 }{zoom_step}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_zoom_step, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_zoom_step, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.zoom_step))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetZoomStep() float64 { //gd:GraphEdit.get_zoom_step
@@ -1473,7 +1473,7 @@ func (self class) GetZoomStep() float64 { //gd:GraphEdit.get_zoom_step
 }
 func (self class) SetShowGrid(enable bool) { //gd:GraphEdit.set_show_grid
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_show_grid, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_show_grid, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsShowingGrid() bool { //gd:GraphEdit.is_showing_grid
@@ -1485,7 +1485,7 @@ func (self class) IsShowingGrid() bool { //gd:GraphEdit.is_showing_grid
 }
 func (self class) SetGridPattern(pattern GridPattern) { //gd:GraphEdit.set_grid_pattern
 	r_args := struct{ pattern GridPattern }{pattern}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_grid_pattern, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_grid_pattern, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.pattern))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGridPattern() GridPattern { //gd:GraphEdit.get_grid_pattern
@@ -1497,7 +1497,7 @@ func (self class) GetGridPattern() GridPattern { //gd:GraphEdit.get_grid_pattern
 }
 func (self class) SetSnappingEnabled(enable bool) { //gd:GraphEdit.set_snapping_enabled
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_snapping_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_snapping_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSnappingEnabled() bool { //gd:GraphEdit.is_snapping_enabled
@@ -1509,7 +1509,7 @@ func (self class) IsSnappingEnabled() bool { //gd:GraphEdit.is_snapping_enabled
 }
 func (self class) SetSnappingDistance(pixels int64) { //gd:GraphEdit.set_snapping_distance
 	r_args := struct{ pixels int64 }{pixels}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_snapping_distance, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_snapping_distance, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.pixels))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSnappingDistance() int64 { //gd:GraphEdit.get_snapping_distance
@@ -1521,7 +1521,7 @@ func (self class) GetSnappingDistance() int64 { //gd:GraphEdit.get_snapping_dist
 }
 func (self class) SetConnectionLinesCurvature(curvature float64) { //gd:GraphEdit.set_connection_lines_curvature
 	r_args := struct{ curvature float64 }{curvature}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_connection_lines_curvature, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_connection_lines_curvature, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.curvature))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetConnectionLinesCurvature() float64 { //gd:GraphEdit.get_connection_lines_curvature
@@ -1533,7 +1533,7 @@ func (self class) GetConnectionLinesCurvature() float64 { //gd:GraphEdit.get_con
 }
 func (self class) SetConnectionLinesThickness(pixels float64) { //gd:GraphEdit.set_connection_lines_thickness
 	r_args := struct{ pixels float64 }{pixels}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_connection_lines_thickness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_connection_lines_thickness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.pixels))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetConnectionLinesThickness() float64 { //gd:GraphEdit.get_connection_lines_thickness
@@ -1545,7 +1545,7 @@ func (self class) GetConnectionLinesThickness() float64 { //gd:GraphEdit.get_con
 }
 func (self class) SetConnectionLinesAntialiased(pixels bool) { //gd:GraphEdit.set_connection_lines_antialiased
 	r_args := struct{ pixels bool }{pixels}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_connection_lines_antialiased, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_connection_lines_antialiased, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.pixels))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsConnectionLinesAntialiased() bool { //gd:GraphEdit.is_connection_lines_antialiased
@@ -1557,7 +1557,7 @@ func (self class) IsConnectionLinesAntialiased() bool { //gd:GraphEdit.is_connec
 }
 func (self class) SetMinimapSize(size Vector2.XY) { //gd:GraphEdit.set_minimap_size
 	r_args := struct{ size Vector2.XY }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_minimap_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_minimap_size, r_args.size.X, r_args.size.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMinimapSize() Vector2.XY { //gd:GraphEdit.get_minimap_size
@@ -1569,7 +1569,7 @@ func (self class) GetMinimapSize() Vector2.XY { //gd:GraphEdit.get_minimap_size
 }
 func (self class) SetMinimapOpacity(opacity float64) { //gd:GraphEdit.set_minimap_opacity
 	r_args := struct{ opacity float64 }{opacity}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_minimap_opacity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_minimap_opacity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.opacity))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMinimapOpacity() float64 { //gd:GraphEdit.get_minimap_opacity
@@ -1581,7 +1581,7 @@ func (self class) GetMinimapOpacity() float64 { //gd:GraphEdit.get_minimap_opaci
 }
 func (self class) SetMinimapEnabled(enable bool) { //gd:GraphEdit.set_minimap_enabled
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_minimap_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_minimap_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsMinimapEnabled() bool { //gd:GraphEdit.is_minimap_enabled
@@ -1593,7 +1593,7 @@ func (self class) IsMinimapEnabled() bool { //gd:GraphEdit.is_minimap_enabled
 }
 func (self class) SetShowMenu(hidden bool) { //gd:GraphEdit.set_show_menu
 	r_args := struct{ hidden bool }{hidden}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_show_menu, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_show_menu, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.hidden))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsShowingMenu() bool { //gd:GraphEdit.is_showing_menu
@@ -1605,7 +1605,7 @@ func (self class) IsShowingMenu() bool { //gd:GraphEdit.is_showing_menu
 }
 func (self class) SetShowZoomLabel(enable bool) { //gd:GraphEdit.set_show_zoom_label
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_show_zoom_label, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_show_zoom_label, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsShowingZoomLabel() bool { //gd:GraphEdit.is_showing_zoom_label
@@ -1617,7 +1617,7 @@ func (self class) IsShowingZoomLabel() bool { //gd:GraphEdit.is_showing_zoom_lab
 }
 func (self class) SetShowGridButtons(hidden bool) { //gd:GraphEdit.set_show_grid_buttons
 	r_args := struct{ hidden bool }{hidden}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_show_grid_buttons, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_show_grid_buttons, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.hidden))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsShowingGridButtons() bool { //gd:GraphEdit.is_showing_grid_buttons
@@ -1629,7 +1629,7 @@ func (self class) IsShowingGridButtons() bool { //gd:GraphEdit.is_showing_grid_b
 }
 func (self class) SetShowZoomButtons(hidden bool) { //gd:GraphEdit.set_show_zoom_buttons
 	r_args := struct{ hidden bool }{hidden}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_show_zoom_buttons, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_show_zoom_buttons, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.hidden))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsShowingZoomButtons() bool { //gd:GraphEdit.is_showing_zoom_buttons
@@ -1641,7 +1641,7 @@ func (self class) IsShowingZoomButtons() bool { //gd:GraphEdit.is_showing_zoom_b
 }
 func (self class) SetShowMinimapButton(hidden bool) { //gd:GraphEdit.set_show_minimap_button
 	r_args := struct{ hidden bool }{hidden}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_show_minimap_button, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_show_minimap_button, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.hidden))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsShowingMinimapButton() bool { //gd:GraphEdit.is_showing_minimap_button
@@ -1653,7 +1653,7 @@ func (self class) IsShowingMinimapButton() bool { //gd:GraphEdit.is_showing_mini
 }
 func (self class) SetShowArrangeButton(hidden bool) { //gd:GraphEdit.set_show_arrange_button
 	r_args := struct{ hidden bool }{hidden}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_show_arrange_button, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_show_arrange_button, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.hidden))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsShowingArrangeButton() bool { //gd:GraphEdit.is_showing_arrange_button

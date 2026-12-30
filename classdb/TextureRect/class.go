@@ -266,7 +266,7 @@ func (self class) GetTexture() [1]gdclass.Texture2D { //gd:TextureRect.get_textu
 }
 func (self class) SetExpandMode(expand_mode ExpandMode) { //gd:TextureRect.set_expand_mode
 	r_args := struct{ expand_mode ExpandMode }{expand_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_expand_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_expand_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.expand_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetExpandMode() ExpandMode { //gd:TextureRect.get_expand_mode
@@ -278,7 +278,7 @@ func (self class) GetExpandMode() ExpandMode { //gd:TextureRect.get_expand_mode
 }
 func (self class) SetFlipH(enable bool) { //gd:TextureRect.set_flip_h
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flip_h, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_flip_h, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFlippedH() bool { //gd:TextureRect.is_flipped_h
@@ -290,7 +290,7 @@ func (self class) IsFlippedH() bool { //gd:TextureRect.is_flipped_h
 }
 func (self class) SetFlipV(enable bool) { //gd:TextureRect.set_flip_v
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flip_v, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_flip_v, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFlippedV() bool { //gd:TextureRect.is_flipped_v
@@ -302,7 +302,7 @@ func (self class) IsFlippedV() bool { //gd:TextureRect.is_flipped_v
 }
 func (self class) SetStretchMode(stretch_mode StretchMode) { //gd:TextureRect.set_stretch_mode
 	r_args := struct{ stretch_mode StretchMode }{stretch_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stretch_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_stretch_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.stretch_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStretchMode() StretchMode { //gd:TextureRect.get_stretch_mode

@@ -190,7 +190,7 @@ func (self Instance) SetDelta(value Vector2.XY) Instance { //gd:InputEventPanGes
 
 func (self class) SetDelta(delta Vector2.XY) { //gd:InputEventPanGesture.set_delta
 	r_args := struct{ delta Vector2.XY }{delta}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_delta, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_delta, r_args.delta.X, r_args.delta.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDelta() Vector2.XY { //gd:InputEventPanGesture.get_delta

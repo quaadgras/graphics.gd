@@ -276,7 +276,7 @@ func (self Instance) SetCollideWithAreas(value bool) Instance { //gd:PhysicsPoin
 
 func (self class) SetPosition(position Vector2.XY) { //gd:PhysicsPointQueryParameters2D.set_position
 	r_args := struct{ position Vector2.XY }{position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_position, r_args.position.X, r_args.position.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPosition() Vector2.XY { //gd:PhysicsPointQueryParameters2D.get_position
@@ -288,7 +288,7 @@ func (self class) GetPosition() Vector2.XY { //gd:PhysicsPointQueryParameters2D.
 }
 func (self class) SetCanvasInstanceId(canvas_instance_id int64) { //gd:PhysicsPointQueryParameters2D.set_canvas_instance_id
 	r_args := struct{ canvas_instance_id int64 }{canvas_instance_id}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_canvas_instance_id, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_canvas_instance_id, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.canvas_instance_id))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCanvasInstanceId() int64 { //gd:PhysicsPointQueryParameters2D.get_canvas_instance_id
@@ -325,7 +325,7 @@ func (self class) GetExclude() Array.Contains[RID.Any] { //gd:PhysicsPointQueryP
 }
 func (self class) SetCollideWithBodies(enable bool) { //gd:PhysicsPointQueryParameters2D.set_collide_with_bodies
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collide_with_bodies, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collide_with_bodies, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCollideWithBodiesEnabled() bool { //gd:PhysicsPointQueryParameters2D.is_collide_with_bodies_enabled

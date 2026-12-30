@@ -618,7 +618,7 @@ func (self class) GetBorderColor() Color.RGBA { //gd:StyleBoxFlat.get_border_col
 }
 func (self class) SetBorderWidthAll(width int64) { //gd:StyleBoxFlat.set_border_width_all
 	r_args := struct{ width int64 }{width}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_border_width_all, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_border_width_all, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.width))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBorderWidthMin() int64 { //gd:StyleBoxFlat.get_border_width_min
@@ -645,7 +645,7 @@ func (self class) GetBorderWidth(margin Rect2.Side) int64 { //gd:StyleBoxFlat.ge
 }
 func (self class) SetBorderBlend(blend bool) { //gd:StyleBoxFlat.set_border_blend
 	r_args := struct{ blend bool }{blend}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_border_blend, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_border_blend, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.blend))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBorderBlend() bool { //gd:StyleBoxFlat.get_border_blend
@@ -657,7 +657,7 @@ func (self class) GetBorderBlend() bool { //gd:StyleBoxFlat.get_border_blend
 }
 func (self class) SetCornerRadiusAll(radius int64) { //gd:StyleBoxFlat.set_corner_radius_all
 	r_args := struct{ radius int64 }{radius}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_corner_radius_all, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_corner_radius_all, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.radius))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetCornerRadius(corner Rect2.Corner, radius int64) { //gd:StyleBoxFlat.set_corner_radius
@@ -685,7 +685,7 @@ func (self class) SetExpandMargin(margin Rect2.Side, size float64) { //gd:StyleB
 }
 func (self class) SetExpandMarginAll(size float64) { //gd:StyleBoxFlat.set_expand_margin_all
 	r_args := struct{ size float64 }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_expand_margin_all, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_expand_margin_all, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetExpandMargin(margin Rect2.Side) float64 { //gd:StyleBoxFlat.get_expand_margin
@@ -697,7 +697,7 @@ func (self class) GetExpandMargin(margin Rect2.Side) float64 { //gd:StyleBoxFlat
 }
 func (self class) SetDrawCenter(draw_center bool) { //gd:StyleBoxFlat.set_draw_center
 	r_args := struct{ draw_center bool }{draw_center}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_draw_center, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_draw_center, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.draw_center))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDrawCenterEnabled() bool { //gd:StyleBoxFlat.is_draw_center_enabled
@@ -709,7 +709,7 @@ func (self class) IsDrawCenterEnabled() bool { //gd:StyleBoxFlat.is_draw_center_
 }
 func (self class) SetSkew(skew Vector2.XY) { //gd:StyleBoxFlat.set_skew
 	r_args := struct{ skew Vector2.XY }{skew}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_skew, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_skew, r_args.skew.X, r_args.skew.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSkew() Vector2.XY { //gd:StyleBoxFlat.get_skew
@@ -733,7 +733,7 @@ func (self class) GetShadowColor() Color.RGBA { //gd:StyleBoxFlat.get_shadow_col
 }
 func (self class) SetShadowSize(size int64) { //gd:StyleBoxFlat.set_shadow_size
 	r_args := struct{ size int64 }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shadow_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_shadow_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetShadowSize() int64 { //gd:StyleBoxFlat.get_shadow_size
@@ -745,7 +745,7 @@ func (self class) GetShadowSize() int64 { //gd:StyleBoxFlat.get_shadow_size
 }
 func (self class) SetShadowOffset(offset Vector2.XY) { //gd:StyleBoxFlat.set_shadow_offset
 	r_args := struct{ offset Vector2.XY }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shadow_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_shadow_offset, r_args.offset.X, r_args.offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetShadowOffset() Vector2.XY { //gd:StyleBoxFlat.get_shadow_offset
@@ -757,7 +757,7 @@ func (self class) GetShadowOffset() Vector2.XY { //gd:StyleBoxFlat.get_shadow_of
 }
 func (self class) SetAntiAliased(anti_aliased bool) { //gd:StyleBoxFlat.set_anti_aliased
 	r_args := struct{ anti_aliased bool }{anti_aliased}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_anti_aliased, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_anti_aliased, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.anti_aliased))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAntiAliased() bool { //gd:StyleBoxFlat.is_anti_aliased
@@ -769,7 +769,7 @@ func (self class) IsAntiAliased() bool { //gd:StyleBoxFlat.is_anti_aliased
 }
 func (self class) SetAaSize(size float64) { //gd:StyleBoxFlat.set_aa_size
 	r_args := struct{ size float64 }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_aa_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_aa_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAaSize() float64 { //gd:StyleBoxFlat.get_aa_size
@@ -781,7 +781,7 @@ func (self class) GetAaSize() float64 { //gd:StyleBoxFlat.get_aa_size
 }
 func (self class) SetCornerDetail(detail int64) { //gd:StyleBoxFlat.set_corner_detail
 	r_args := struct{ detail int64 }{detail}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_corner_detail, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_corner_detail, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.detail))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCornerDetail() int64 { //gd:StyleBoxFlat.get_corner_detail

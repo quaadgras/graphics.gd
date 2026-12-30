@@ -298,7 +298,7 @@ func (self class) GetSize2dOverride() Vector2i.XY { //gd:SubViewport.get_size_2d
 }
 func (self class) SetSize2dOverrideStretch(enable bool) { //gd:SubViewport.set_size_2d_override_stretch
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_size_2d_override_stretch, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_size_2d_override_stretch, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSize2dOverrideStretchEnabled() bool { //gd:SubViewport.is_size_2d_override_stretch_enabled
@@ -310,7 +310,7 @@ func (self class) IsSize2dOverrideStretchEnabled() bool { //gd:SubViewport.is_si
 }
 func (self class) SetViewCount(view_count int64) { //gd:SubViewport.set_view_count
 	r_args := struct{ view_count int64 }{view_count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_view_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_view_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.view_count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetViewCount() int64 { //gd:SubViewport.get_view_count
@@ -322,7 +322,7 @@ func (self class) GetViewCount() int64 { //gd:SubViewport.get_view_count
 }
 func (self class) SetUpdateMode(mode UpdateMode) { //gd:SubViewport.set_update_mode
 	r_args := struct{ mode UpdateMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_update_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_update_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUpdateMode() UpdateMode { //gd:SubViewport.get_update_mode
@@ -334,7 +334,7 @@ func (self class) GetUpdateMode() UpdateMode { //gd:SubViewport.get_update_mode
 }
 func (self class) SetClearMode(mode ClearMode) { //gd:SubViewport.set_clear_mode
 	r_args := struct{ mode ClearMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_clear_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_clear_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetClearMode() ClearMode { //gd:SubViewport.get_clear_mode

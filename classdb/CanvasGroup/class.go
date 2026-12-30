@@ -265,7 +265,7 @@ func (self Instance) SetUseMipmaps(value bool) Instance { //gd:CanvasGroup.use_m
 
 func (self class) SetFitMargin(fit_margin float64) { //gd:CanvasGroup.set_fit_margin
 	r_args := struct{ fit_margin float64 }{fit_margin}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fit_margin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fit_margin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.fit_margin))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFitMargin() float64 { //gd:CanvasGroup.get_fit_margin
@@ -277,7 +277,7 @@ func (self class) GetFitMargin() float64 { //gd:CanvasGroup.get_fit_margin
 }
 func (self class) SetClearMargin(clear_margin float64) { //gd:CanvasGroup.set_clear_margin
 	r_args := struct{ clear_margin float64 }{clear_margin}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_clear_margin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_clear_margin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.clear_margin))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetClearMargin() float64 { //gd:CanvasGroup.get_clear_margin
@@ -289,7 +289,7 @@ func (self class) GetClearMargin() float64 { //gd:CanvasGroup.get_clear_margin
 }
 func (self class) SetUseMipmaps(use_mipmaps bool) { //gd:CanvasGroup.set_use_mipmaps
 	r_args := struct{ use_mipmaps bool }{use_mipmaps}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_mipmaps, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_mipmaps, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.use_mipmaps))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingMipmaps() bool { //gd:CanvasGroup.is_using_mipmaps

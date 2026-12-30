@@ -235,7 +235,7 @@ func (self class) GetTexture() [1]gdclass.Texture2D { //gd:PointLight2D.get_text
 }
 func (self class) SetTextureOffset(texture_offset Vector2.XY) { //gd:PointLight2D.set_texture_offset
 	r_args := struct{ texture_offset Vector2.XY }{texture_offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_texture_offset, r_args.texture_offset.X, r_args.texture_offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureOffset() Vector2.XY { //gd:PointLight2D.get_texture_offset
@@ -247,7 +247,7 @@ func (self class) GetTextureOffset() Vector2.XY { //gd:PointLight2D.get_texture_
 }
 func (self class) SetTextureScale(texture_scale float64) { //gd:PointLight2D.set_texture_scale
 	r_args := struct{ texture_scale float64 }{texture_scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_texture_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.texture_scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureScale() float64 { //gd:PointLight2D.get_texture_scale

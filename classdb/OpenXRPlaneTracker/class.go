@@ -301,7 +301,7 @@ func (self Instance) SetPlaneLabel(value string) Instance { //gd:OpenXRPlaneTrac
 
 func (self class) SetBoundsSize(bounds_size Vector2.XY) { //gd:OpenXRPlaneTracker.set_bounds_size
 	r_args := struct{ bounds_size Vector2.XY }{bounds_size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bounds_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_bounds_size, r_args.bounds_size.X, r_args.bounds_size.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBoundsSize() Vector2.XY { //gd:OpenXRPlaneTracker.get_bounds_size

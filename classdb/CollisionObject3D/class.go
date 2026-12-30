@@ -612,7 +612,7 @@ func (class) _mouse_exit(impl func(ptr gdclass.Receiver)) (cb gd.ExtensionClassC
 
 func (self class) SetCollisionLayer(layer int64) { //gd:CollisionObject3D.set_collision_layer
 	r_args := struct{ layer int64 }{layer}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collision_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.layer))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionLayer() int64 { //gd:CollisionObject3D.get_collision_layer
@@ -624,7 +624,7 @@ func (self class) GetCollisionLayer() int64 { //gd:CollisionObject3D.get_collisi
 }
 func (self class) SetCollisionMask(mask int64) { //gd:CollisionObject3D.set_collision_mask
 	r_args := struct{ mask int64 }{mask}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collision_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mask))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionMask() int64 { //gd:CollisionObject3D.get_collision_mask
@@ -666,7 +666,7 @@ func (self class) GetCollisionMaskValue(layer_number int64) bool { //gd:Collisio
 }
 func (self class) SetCollisionPriority(priority float64) { //gd:CollisionObject3D.set_collision_priority
 	r_args := struct{ priority float64 }{priority}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_priority, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collision_priority, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.priority))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionPriority() float64 { //gd:CollisionObject3D.get_collision_priority
@@ -678,7 +678,7 @@ func (self class) GetCollisionPriority() float64 { //gd:CollisionObject3D.get_co
 }
 func (self class) SetDisableMode(mode DisableMode) { //gd:CollisionObject3D.set_disable_mode
 	r_args := struct{ mode DisableMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_disable_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_disable_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDisableMode() DisableMode { //gd:CollisionObject3D.get_disable_mode
@@ -690,7 +690,7 @@ func (self class) GetDisableMode() DisableMode { //gd:CollisionObject3D.get_disa
 }
 func (self class) SetRayPickable(ray_pickable bool) { //gd:CollisionObject3D.set_ray_pickable
 	r_args := struct{ ray_pickable bool }{ray_pickable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ray_pickable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ray_pickable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.ray_pickable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsRayPickable() bool { //gd:CollisionObject3D.is_ray_pickable
@@ -729,7 +729,7 @@ func (self class) CreateShapeOwner(owner [1]gdreference.Object) int64 { //gd:Col
 }
 func (self class) RemoveShapeOwner(owner_id int64) { //gd:CollisionObject3D.remove_shape_owner
 	r_args := struct{ owner_id int64 }{owner_id}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_shape_owner, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_shape_owner, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.owner_id))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetShapeOwners() Packed.Array[int32] { //gd:CollisionObject3D.get_shape_owners
@@ -822,7 +822,7 @@ func (self class) ShapeOwnerRemoveShape(owner_id int64, shape_id int64) { //gd:C
 }
 func (self class) ShapeOwnerClearShapes(owner_id int64) { //gd:CollisionObject3D.shape_owner_clear_shapes
 	r_args := struct{ owner_id int64 }{owner_id}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.shape_owner_clear_shapes, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.shape_owner_clear_shapes, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.owner_id))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ShapeFindOwner(shape_index int64) int64 { //gd:CollisionObject3D.shape_find_owner

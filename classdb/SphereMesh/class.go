@@ -247,7 +247,7 @@ func (self Instance) SetIsHemisphere(value bool) Instance { //gd:SphereMesh.is_h
 
 func (self class) SetRadius(radius float64) { //gd:SphereMesh.set_radius
 	r_args := struct{ radius float64 }{radius}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.radius))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRadius() float64 { //gd:SphereMesh.get_radius
@@ -259,7 +259,7 @@ func (self class) GetRadius() float64 { //gd:SphereMesh.get_radius
 }
 func (self class) SetHeight(height float64) { //gd:SphereMesh.set_height
 	r_args := struct{ height float64 }{height}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_height, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_height, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.height))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHeight() float64 { //gd:SphereMesh.get_height
@@ -271,7 +271,7 @@ func (self class) GetHeight() float64 { //gd:SphereMesh.get_height
 }
 func (self class) SetRadialSegments(radial_segments int64) { //gd:SphereMesh.set_radial_segments
 	r_args := struct{ radial_segments int64 }{radial_segments}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_radial_segments, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_radial_segments, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.radial_segments))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRadialSegments() int64 { //gd:SphereMesh.get_radial_segments
@@ -283,7 +283,7 @@ func (self class) GetRadialSegments() int64 { //gd:SphereMesh.get_radial_segment
 }
 func (self class) SetRings(rings int64) { //gd:SphereMesh.set_rings
 	r_args := struct{ rings int64 }{rings}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_rings, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_rings, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.rings))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRings() int64 { //gd:SphereMesh.get_rings
@@ -295,7 +295,7 @@ func (self class) GetRings() int64 { //gd:SphereMesh.get_rings
 }
 func (self class) SetIsHemisphere(is_hemisphere bool) { //gd:SphereMesh.set_is_hemisphere
 	r_args := struct{ is_hemisphere bool }{is_hemisphere}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_is_hemisphere, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_is_hemisphere, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.is_hemisphere))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetIsHemisphere() bool { //gd:SphereMesh.get_is_hemisphere

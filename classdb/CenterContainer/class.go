@@ -188,7 +188,7 @@ func (self Instance) SetUseTopLeft(value bool) Instance { //gd:CenterContainer.u
 
 func (self class) SetUseTopLeft(enable bool) { //gd:CenterContainer.set_use_top_left
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_top_left, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_top_left, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingTopLeft() bool { //gd:CenterContainer.is_using_top_left

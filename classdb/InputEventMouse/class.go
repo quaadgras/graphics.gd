@@ -234,7 +234,7 @@ func (self Instance) SetGlobalPosition(value Vector2.XY) Instance { //gd:InputEv
 
 func (self class) SetButtonMask(button_mask Input.MouseButtonMask) { //gd:InputEventMouse.set_button_mask
 	r_args := struct{ button_mask Input.MouseButtonMask }{button_mask}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_button_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_button_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.button_mask))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetButtonMask() Input.MouseButtonMask { //gd:InputEventMouse.get_button_mask
@@ -246,7 +246,7 @@ func (self class) GetButtonMask() Input.MouseButtonMask { //gd:InputEventMouse.g
 }
 func (self class) SetPosition(position Vector2.XY) { //gd:InputEventMouse.set_position
 	r_args := struct{ position Vector2.XY }{position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_position, r_args.position.X, r_args.position.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPosition() Vector2.XY { //gd:InputEventMouse.get_position
@@ -258,7 +258,7 @@ func (self class) GetPosition() Vector2.XY { //gd:InputEventMouse.get_position
 }
 func (self class) SetGlobalPosition(global_position Vector2.XY) { //gd:InputEventMouse.set_global_position
 	r_args := struct{ global_position Vector2.XY }{global_position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_global_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_global_position, r_args.global_position.X, r_args.global_position.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlobalPosition() Vector2.XY { //gd:InputEventMouse.get_global_position

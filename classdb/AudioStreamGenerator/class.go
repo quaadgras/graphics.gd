@@ -294,7 +294,7 @@ func (self class) GetMixRate() float64 { //gd:AudioStreamGenerator.get_mix_rate
 }
 func (self class) SetMixRateMode(mode AudioStreamGeneratorMixRate) { //gd:AudioStreamGenerator.set_mix_rate_mode
 	r_args := struct{ mode AudioStreamGeneratorMixRate }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mix_rate_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_mix_rate_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMixRateMode() AudioStreamGeneratorMixRate { //gd:AudioStreamGenerator.get_mix_rate_mode

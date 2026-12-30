@@ -714,12 +714,12 @@ func (self class) SetItemAutoTranslateMode(idx int64, mode Node.AutoTranslateMod
 }
 func (self class) SetSearchBarEnabled(enabled bool) { //gd:OptionButton.set_search_bar_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_search_bar_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_search_bar_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetSearchBarMinItemCount(count int64) { //gd:OptionButton.set_search_bar_min_item_count
 	r_args := struct{ count int64 }{count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_search_bar_min_item_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_search_bar_min_item_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSearchBarMinItemCount() int64 { //gd:OptionButton.get_search_bar_min_item_count
@@ -731,7 +731,7 @@ func (self class) GetSearchBarMinItemCount() int64 { //gd:OptionButton.get_searc
 }
 func (self class) SetSearchBarFuzzySearchEnabled(enabled bool) { //gd:OptionButton.set_search_bar_fuzzy_search_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_search_bar_fuzzy_search_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_search_bar_fuzzy_search_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSearchBarFuzzySearchEnabled() bool { //gd:OptionButton.is_search_bar_fuzzy_search_enabled
@@ -743,7 +743,7 @@ func (self class) IsSearchBarFuzzySearchEnabled() bool { //gd:OptionButton.is_se
 }
 func (self class) SetSearchBarFuzzySearchMaxMisses(max_misses int64) { //gd:OptionButton.set_search_bar_fuzzy_search_max_misses
 	r_args := struct{ max_misses int64 }{max_misses}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_search_bar_fuzzy_search_max_misses, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_search_bar_fuzzy_search_max_misses, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.max_misses))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSearchBarFuzzySearchMaxMisses() int64 { //gd:OptionButton.get_search_bar_fuzzy_search_max_misses
@@ -836,7 +836,7 @@ func (self class) Clear() { //gd:OptionButton.clear
 }
 func (self class) Select(idx int64) { //gd:OptionButton.select_
 	r_args := struct{ idx int64 }{idx}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.select_, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.select_, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.idx))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSelected() int64 { //gd:OptionButton.get_selected
@@ -862,7 +862,7 @@ func (self class) GetSelectedMetadata() variant.Any { //gd:OptionButton.get_sele
 }
 func (self class) RemoveItem(idx int64) { //gd:OptionButton.remove_item
 	r_args := struct{ idx int64 }{idx}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_item, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_item, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.idx))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPopup() [1]gdclass.PopupMenu { //gd:OptionButton.get_popup
@@ -879,7 +879,7 @@ func (self class) ShowPopup() { //gd:OptionButton.show_popup
 }
 func (self class) SetItemCount(count int64) { //gd:OptionButton.set_item_count
 	r_args := struct{ count int64 }{count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_item_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_item_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetItemCount() int64 { //gd:OptionButton.get_item_count
@@ -905,7 +905,7 @@ func (self class) GetSelectableItem(from_last bool) int64 { //gd:OptionButton.ge
 }
 func (self class) SetFitToLongestItem(fit bool) { //gd:OptionButton.set_fit_to_longest_item
 	r_args := struct{ fit bool }{fit}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fit_to_longest_item, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fit_to_longest_item, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.fit))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFitToLongestItem() bool { //gd:OptionButton.is_fit_to_longest_item

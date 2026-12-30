@@ -337,7 +337,7 @@ func (self class) GetProfile() [1]gdclass.SkeletonProfile { //gd:RetargetModifie
 }
 func (self class) SetCopyBoneSkinScale(enabled bool) { //gd:RetargetModifier3D.set_copy_bone_skin_scale
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_copy_bone_skin_scale, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_copy_bone_skin_scale, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCopyingBoneSkinScale() bool { //gd:RetargetModifier3D.is_copying_bone_skin_scale
@@ -349,7 +349,7 @@ func (self class) IsCopyingBoneSkinScale() bool { //gd:RetargetModifier3D.is_cop
 }
 func (self class) SetUseGlobalPose(use_global_pose bool) { //gd:RetargetModifier3D.set_use_global_pose
 	r_args := struct{ use_global_pose bool }{use_global_pose}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_global_pose, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_global_pose, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.use_global_pose))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingGlobalPose() bool { //gd:RetargetModifier3D.is_using_global_pose
@@ -361,7 +361,7 @@ func (self class) IsUsingGlobalPose() bool { //gd:RetargetModifier3D.is_using_gl
 }
 func (self class) SetEnableFlags(enable_flags TransformFlag) { //gd:RetargetModifier3D.set_enable_flags
 	r_args := struct{ enable_flags TransformFlag }{enable_flags}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_enable_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_enable_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.enable_flags))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEnableFlags() TransformFlag { //gd:RetargetModifier3D.get_enable_flags
@@ -373,7 +373,7 @@ func (self class) GetEnableFlags() TransformFlag { //gd:RetargetModifier3D.get_e
 }
 func (self class) SetPositionEnabled(enabled bool) { //gd:RetargetModifier3D.set_position_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_position_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_position_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPositionEnabled() bool { //gd:RetargetModifier3D.is_position_enabled
@@ -385,7 +385,7 @@ func (self class) IsPositionEnabled() bool { //gd:RetargetModifier3D.is_position
 }
 func (self class) SetRotationEnabled(enabled bool) { //gd:RetargetModifier3D.set_rotation_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_rotation_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_rotation_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsRotationEnabled() bool { //gd:RetargetModifier3D.is_rotation_enabled
@@ -397,7 +397,7 @@ func (self class) IsRotationEnabled() bool { //gd:RetargetModifier3D.is_rotation
 }
 func (self class) SetScaleEnabled(enabled bool) { //gd:RetargetModifier3D.set_scale_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scale_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_scale_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsScaleEnabled() bool { //gd:RetargetModifier3D.is_scale_enabled

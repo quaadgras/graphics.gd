@@ -1178,7 +1178,7 @@ func (self class) GetTileset() [1]gdclass.TileSet { //gd:TileMap.get_tileset
 }
 func (self class) SetRenderingQuadrantSize(size int64) { //gd:TileMap.set_rendering_quadrant_size
 	r_args := struct{ size int64 }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_rendering_quadrant_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_rendering_quadrant_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRenderingQuadrantSize() int64 { //gd:TileMap.get_rendering_quadrant_size
@@ -1197,7 +1197,7 @@ func (self class) GetLayersCount() int64 { //gd:TileMap.get_layers_count
 }
 func (self class) AddLayer(to_position int64) { //gd:TileMap.add_layer
 	r_args := struct{ to_position int64 }{to_position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.add_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.to_position))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MoveLayer(layer int64, to_position int64) { //gd:TileMap.move_layer
@@ -1210,7 +1210,7 @@ func (self class) MoveLayer(layer int64, to_position int64) { //gd:TileMap.move_
 }
 func (self class) RemoveLayer(layer int64) { //gd:TileMap.remove_layer
 	r_args := struct{ layer int64 }{layer}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.layer))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetLayerName(layer int64, name String.Readable) { //gd:TileMap.set_layer_name
@@ -1336,7 +1336,7 @@ func (self class) GetLayerNavigationMap(layer int64) RID.Any { //gd:TileMap.get_
 }
 func (self class) SetCollisionAnimatable(enabled bool) { //gd:TileMap.set_collision_animatable
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_animatable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collision_animatable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCollisionAnimatable() bool { //gd:TileMap.is_collision_animatable
@@ -1348,7 +1348,7 @@ func (self class) IsCollisionAnimatable() bool { //gd:TileMap.is_collision_anima
 }
 func (self class) SetCollisionVisibilityMode(collision_visibility_mode VisibilityMode) { //gd:TileMap.set_collision_visibility_mode
 	r_args := struct{ collision_visibility_mode VisibilityMode }{collision_visibility_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_visibility_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collision_visibility_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.collision_visibility_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionVisibilityMode() VisibilityMode { //gd:TileMap.get_collision_visibility_mode
@@ -1360,7 +1360,7 @@ func (self class) GetCollisionVisibilityMode() VisibilityMode { //gd:TileMap.get
 }
 func (self class) SetNavigationVisibilityMode(navigation_visibility_mode VisibilityMode) { //gd:TileMap.set_navigation_visibility_mode
 	r_args := struct{ navigation_visibility_mode VisibilityMode }{navigation_visibility_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_navigation_visibility_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_navigation_visibility_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.navigation_visibility_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNavigationVisibilityMode() VisibilityMode { //gd:TileMap.get_navigation_visibility_mode
@@ -1544,7 +1544,7 @@ func (self class) FixInvalidTiles() { //gd:TileMap.fix_invalid_tiles
 }
 func (self class) ClearLayer(layer int64) { //gd:TileMap.clear_layer
 	r_args := struct{ layer int64 }{layer}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.clear_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.layer))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Clear() { //gd:TileMap.clear
@@ -1559,7 +1559,7 @@ func (self class) UpdateInternals() { //gd:TileMap.update_internals
 }
 func (self class) NotifyRuntimeTileDataUpdate(layer int64) { //gd:TileMap.notify_runtime_tile_data_update
 	r_args := struct{ layer int64 }{layer}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.notify_runtime_tile_data_update, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.notify_runtime_tile_data_update, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.layer))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSurroundingCells(coords Vector2i.XY) Array.Contains[Vector2i.XY] { //gd:TileMap.get_surrounding_cells

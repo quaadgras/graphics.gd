@@ -906,7 +906,7 @@ func (self class) GetAnimationList() Packed.Strings { //gd:AnimationMixer.get_an
 }
 func (self class) SetActive(active bool) { //gd:AnimationMixer.set_active
 	r_args := struct{ active bool }{active}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_active, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_active, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.active))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsActive() bool { //gd:AnimationMixer.is_active
@@ -918,7 +918,7 @@ func (self class) IsActive() bool { //gd:AnimationMixer.is_active
 }
 func (self class) SetDeterministic(deterministic bool) { //gd:AnimationMixer.set_deterministic
 	r_args := struct{ deterministic bool }{deterministic}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_deterministic, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_deterministic, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.deterministic))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDeterministic() bool { //gd:AnimationMixer.is_deterministic
@@ -943,7 +943,7 @@ func (self class) GetRootNode() Path.ToNode { //gd:AnimationMixer.get_root_node
 }
 func (self class) SetCallbackModeProcess(mode AnimationCallbackModeProcess) { //gd:AnimationMixer.set_callback_mode_process
 	r_args := struct{ mode AnimationCallbackModeProcess }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_callback_mode_process, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_callback_mode_process, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCallbackModeProcess() AnimationCallbackModeProcess { //gd:AnimationMixer.get_callback_mode_process
@@ -955,7 +955,7 @@ func (self class) GetCallbackModeProcess() AnimationCallbackModeProcess { //gd:A
 }
 func (self class) SetCallbackModeMethod(mode AnimationCallbackModeMethod) { //gd:AnimationMixer.set_callback_mode_method
 	r_args := struct{ mode AnimationCallbackModeMethod }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_callback_mode_method, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_callback_mode_method, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCallbackModeMethod() AnimationCallbackModeMethod { //gd:AnimationMixer.get_callback_mode_method
@@ -967,7 +967,7 @@ func (self class) GetCallbackModeMethod() AnimationCallbackModeMethod { //gd:Ani
 }
 func (self class) SetCallbackModeDiscrete(mode AnimationCallbackModeDiscrete) { //gd:AnimationMixer.set_callback_mode_discrete
 	r_args := struct{ mode AnimationCallbackModeDiscrete }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_callback_mode_discrete, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_callback_mode_discrete, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCallbackModeDiscrete() AnimationCallbackModeDiscrete { //gd:AnimationMixer.get_callback_mode_discrete
@@ -979,7 +979,7 @@ func (self class) GetCallbackModeDiscrete() AnimationCallbackModeDiscrete { //gd
 }
 func (self class) SetAudioMaxPolyphony(max_polyphony int64) { //gd:AnimationMixer.set_audio_max_polyphony
 	r_args := struct{ max_polyphony int64 }{max_polyphony}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_audio_max_polyphony, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_audio_max_polyphony, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.max_polyphony))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAudioMaxPolyphony() int64 { //gd:AnimationMixer.get_audio_max_polyphony
@@ -1063,7 +1063,7 @@ func (self class) ClearCaches() { //gd:AnimationMixer.clear_caches
 }
 func (self class) Advance(delta float64) { //gd:AnimationMixer.advance
 	r_args := struct{ delta float64 }{delta}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.advance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.advance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.delta))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Capture(name String.Name, duration float64, trans_type Tween.TransitionType, ease_type Tween.EaseType) { //gd:AnimationMixer.capture

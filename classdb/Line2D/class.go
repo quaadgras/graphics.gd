@@ -532,7 +532,7 @@ func (self class) AddPoint(position Vector2.XY, index int64) { //gd:Line2D.add_p
 }
 func (self class) RemovePoint(index int64) { //gd:Line2D.remove_point
 	r_args := struct{ index int64 }{index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_point, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_point, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ClearPoints() { //gd:Line2D.clear_points
@@ -542,7 +542,7 @@ func (self class) ClearPoints() { //gd:Line2D.clear_points
 }
 func (self class) SetClosed(closed bool) { //gd:Line2D.set_closed
 	r_args := struct{ closed bool }{closed}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_closed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_closed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.closed))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsClosed() bool { //gd:Line2D.is_closed
@@ -554,7 +554,7 @@ func (self class) IsClosed() bool { //gd:Line2D.is_closed
 }
 func (self class) SetWidth(width float64) { //gd:Line2D.set_width
 	r_args := struct{ width float64 }{width}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_width, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_width, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.width))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetWidth() float64 { //gd:Line2D.get_width
@@ -617,7 +617,7 @@ func (self class) GetTexture() [1]gdclass.Texture2D { //gd:Line2D.get_texture
 }
 func (self class) SetTextureMode(mode LineTextureMode) { //gd:Line2D.set_texture_mode
 	r_args := struct{ mode LineTextureMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_texture_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureMode() LineTextureMode { //gd:Line2D.get_texture_mode
@@ -629,7 +629,7 @@ func (self class) GetTextureMode() LineTextureMode { //gd:Line2D.get_texture_mod
 }
 func (self class) SetJointMode(mode LineJointMode) { //gd:Line2D.set_joint_mode
 	r_args := struct{ mode LineJointMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_joint_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_joint_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJointMode() LineJointMode { //gd:Line2D.get_joint_mode
@@ -641,7 +641,7 @@ func (self class) GetJointMode() LineJointMode { //gd:Line2D.get_joint_mode
 }
 func (self class) SetBeginCapMode(mode LineCapMode) { //gd:Line2D.set_begin_cap_mode
 	r_args := struct{ mode LineCapMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_begin_cap_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_begin_cap_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBeginCapMode() LineCapMode { //gd:Line2D.get_begin_cap_mode
@@ -653,7 +653,7 @@ func (self class) GetBeginCapMode() LineCapMode { //gd:Line2D.get_begin_cap_mode
 }
 func (self class) SetEndCapMode(mode LineCapMode) { //gd:Line2D.set_end_cap_mode
 	r_args := struct{ mode LineCapMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_end_cap_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_end_cap_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEndCapMode() LineCapMode { //gd:Line2D.get_end_cap_mode
@@ -665,7 +665,7 @@ func (self class) GetEndCapMode() LineCapMode { //gd:Line2D.get_end_cap_mode
 }
 func (self class) SetSharpLimit(limit float64) { //gd:Line2D.set_sharp_limit
 	r_args := struct{ limit float64 }{limit}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sharp_limit, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sharp_limit, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.limit))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSharpLimit() float64 { //gd:Line2D.get_sharp_limit
@@ -677,7 +677,7 @@ func (self class) GetSharpLimit() float64 { //gd:Line2D.get_sharp_limit
 }
 func (self class) SetRoundPrecision(precision int64) { //gd:Line2D.set_round_precision
 	r_args := struct{ precision int64 }{precision}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_round_precision, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_round_precision, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.precision))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRoundPrecision() int64 { //gd:Line2D.get_round_precision
@@ -689,7 +689,7 @@ func (self class) GetRoundPrecision() int64 { //gd:Line2D.get_round_precision
 }
 func (self class) SetAntialiased(antialiased bool) { //gd:Line2D.set_antialiased
 	r_args := struct{ antialiased bool }{antialiased}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_antialiased, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_antialiased, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.antialiased))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAntialiased() bool { //gd:Line2D.get_antialiased

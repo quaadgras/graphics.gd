@@ -659,7 +659,7 @@ func (self class) GetTabCount() int64 { //gd:TabContainer.get_tab_count
 }
 func (self class) SetCurrentTab(tab_idx int64) { //gd:TabContainer.set_current_tab
 	r_args := struct{ tab_idx int64 }{tab_idx}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_current_tab, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_current_tab, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.tab_idx))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCurrentTab() int64 { //gd:TabContainer.get_current_tab
@@ -713,7 +713,7 @@ func (self class) GetTabControl(tab_idx int64) [1]gdclass.Control { //gd:TabCont
 }
 func (self class) SetTabAlignment(alignment TabBar.AlignmentMode) { //gd:TabContainer.set_tab_alignment
 	r_args := struct{ alignment TabBar.AlignmentMode }{alignment}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tab_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_tab_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.alignment))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTabAlignment() TabBar.AlignmentMode { //gd:TabContainer.get_tab_alignment
@@ -725,7 +725,7 @@ func (self class) GetTabAlignment() TabBar.AlignmentMode { //gd:TabContainer.get
 }
 func (self class) SetTabSizing(tab_sizing TabBar.SizingMode) { //gd:TabContainer.set_tab_sizing
 	r_args := struct{ tab_sizing TabBar.SizingMode }{tab_sizing}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tab_sizing, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_tab_sizing, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.tab_sizing))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTabSizing() TabBar.SizingMode { //gd:TabContainer.get_tab_sizing
@@ -737,7 +737,7 @@ func (self class) GetTabSizing() TabBar.SizingMode { //gd:TabContainer.get_tab_s
 }
 func (self class) SetTabsPosition(tabs_position TabPosition) { //gd:TabContainer.set_tabs_position
 	r_args := struct{ tabs_position TabPosition }{tabs_position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tabs_position, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_tabs_position, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.tabs_position))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTabsPosition() TabPosition { //gd:TabContainer.get_tabs_position
@@ -749,7 +749,7 @@ func (self class) GetTabsPosition() TabPosition { //gd:TabContainer.get_tabs_pos
 }
 func (self class) SetClipTabs(clip_tabs bool) { //gd:TabContainer.set_clip_tabs
 	r_args := struct{ clip_tabs bool }{clip_tabs}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_clip_tabs, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_clip_tabs, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.clip_tabs))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetClipTabs() bool { //gd:TabContainer.get_clip_tabs
@@ -761,7 +761,7 @@ func (self class) GetClipTabs() bool { //gd:TabContainer.get_clip_tabs
 }
 func (self class) SetTabsVisible(visible bool) { //gd:TabContainer.set_tabs_visible
 	r_args := struct{ visible bool }{visible}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tabs_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_tabs_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.visible))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AreTabsVisible() bool { //gd:TabContainer.are_tabs_visible
@@ -773,7 +773,7 @@ func (self class) AreTabsVisible() bool { //gd:TabContainer.are_tabs_visible
 }
 func (self class) SetAllTabsInFront(is_front bool) { //gd:TabContainer.set_all_tabs_in_front
 	r_args := struct{ is_front bool }{is_front}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_all_tabs_in_front, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_all_tabs_in_front, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.is_front))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAllTabsInFront() bool { //gd:TabContainer.is_all_tabs_in_front
@@ -938,7 +938,7 @@ func (self class) GetPopup() [1]gdclass.Popup { //gd:TabContainer.get_popup
 }
 func (self class) SetSwitchOnDragHover(enabled bool) { //gd:TabContainer.set_switch_on_drag_hover
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_switch_on_drag_hover, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_switch_on_drag_hover, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSwitchOnDragHover() bool { //gd:TabContainer.get_switch_on_drag_hover
@@ -962,7 +962,7 @@ func (self class) GetDragToRearrangeEnabled() bool { //gd:TabContainer.get_drag_
 }
 func (self class) SetTabsRearrangeGroup(group_id int64) { //gd:TabContainer.set_tabs_rearrange_group
 	r_args := struct{ group_id int64 }{group_id}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tabs_rearrange_group, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_tabs_rearrange_group, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.group_id))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTabsRearrangeGroup() int64 { //gd:TabContainer.get_tabs_rearrange_group
@@ -974,7 +974,7 @@ func (self class) GetTabsRearrangeGroup() int64 { //gd:TabContainer.get_tabs_rea
 }
 func (self class) SetUseHiddenTabsForMinSize(enabled bool) { //gd:TabContainer.set_use_hidden_tabs_for_min_size
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_hidden_tabs_for_min_size, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_hidden_tabs_for_min_size, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUseHiddenTabsForMinSize() bool { //gd:TabContainer.get_use_hidden_tabs_for_min_size
@@ -986,7 +986,7 @@ func (self class) GetUseHiddenTabsForMinSize() bool { //gd:TabContainer.get_use_
 }
 func (self class) SetTabFocusMode(focus_mode Control.FocusMode) { //gd:TabContainer.set_tab_focus_mode
 	r_args := struct{ focus_mode Control.FocusMode }{focus_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tab_focus_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_tab_focus_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.focus_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTabFocusMode() Control.FocusMode { //gd:TabContainer.get_tab_focus_mode
@@ -998,7 +998,7 @@ func (self class) GetTabFocusMode() Control.FocusMode { //gd:TabContainer.get_ta
 }
 func (self class) SetDeselectEnabled(enabled bool) { //gd:TabContainer.set_deselect_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_deselect_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_deselect_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDeselectEnabled() bool { //gd:TabContainer.get_deselect_enabled

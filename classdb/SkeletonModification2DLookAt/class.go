@@ -332,7 +332,7 @@ func (self class) GetBone2dNode() Path.ToNode { //gd:SkeletonModification2DLookA
 }
 func (self class) SetBoneIndex(bone_idx int64) { //gd:SkeletonModification2DLookAt.set_bone_index
 	r_args := struct{ bone_idx int64 }{bone_idx}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bone_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bone_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.bone_idx))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBoneIndex() int64 { //gd:SkeletonModification2DLookAt.get_bone_index
@@ -369,7 +369,7 @@ func (self class) GetAdditionalRotation() float64 { //gd:SkeletonModification2DL
 }
 func (self class) SetEnableConstraint(enable_constraint bool) { //gd:SkeletonModification2DLookAt.set_enable_constraint
 	r_args := struct{ enable_constraint bool }{enable_constraint}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_enable_constraint, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_enable_constraint, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable_constraint))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEnableConstraint() bool { //gd:SkeletonModification2DLookAt.get_enable_constraint
@@ -381,7 +381,7 @@ func (self class) GetEnableConstraint() bool { //gd:SkeletonModification2DLookAt
 }
 func (self class) SetConstraintAngleMin(angle_min float64) { //gd:SkeletonModification2DLookAt.set_constraint_angle_min
 	r_args := struct{ angle_min float64 }{angle_min}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_constraint_angle_min, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_constraint_angle_min, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.angle_min))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetConstraintAngleMin() float64 { //gd:SkeletonModification2DLookAt.get_constraint_angle_min
@@ -393,7 +393,7 @@ func (self class) GetConstraintAngleMin() float64 { //gd:SkeletonModification2DL
 }
 func (self class) SetConstraintAngleMax(angle_max float64) { //gd:SkeletonModification2DLookAt.set_constraint_angle_max
 	r_args := struct{ angle_max float64 }{angle_max}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_constraint_angle_max, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_constraint_angle_max, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.angle_max))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetConstraintAngleMax() float64 { //gd:SkeletonModification2DLookAt.get_constraint_angle_max
@@ -405,7 +405,7 @@ func (self class) GetConstraintAngleMax() float64 { //gd:SkeletonModification2DL
 }
 func (self class) SetConstraintAngleInvert(invert bool) { //gd:SkeletonModification2DLookAt.set_constraint_angle_invert
 	r_args := struct{ invert bool }{invert}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_constraint_angle_invert, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_constraint_angle_invert, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.invert))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetConstraintAngleInvert() bool { //gd:SkeletonModification2DLookAt.get_constraint_angle_invert

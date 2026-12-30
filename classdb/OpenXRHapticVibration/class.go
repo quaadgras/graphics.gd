@@ -212,7 +212,7 @@ func (self Instance) SetAmplitude(value Float.X) Instance { //gd:OpenXRHapticVib
 
 func (self class) SetDuration(duration int64) { //gd:OpenXRHapticVibration.set_duration
 	r_args := struct{ duration int64 }{duration}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_duration, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_duration, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.duration))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDuration() int64 { //gd:OpenXRHapticVibration.get_duration
@@ -224,7 +224,7 @@ func (self class) GetDuration() int64 { //gd:OpenXRHapticVibration.get_duration
 }
 func (self class) SetFrequency(frequency float64) { //gd:OpenXRHapticVibration.set_frequency
 	r_args := struct{ frequency float64 }{frequency}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_frequency, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_frequency, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.frequency))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFrequency() float64 { //gd:OpenXRHapticVibration.get_frequency
@@ -236,7 +236,7 @@ func (self class) GetFrequency() float64 { //gd:OpenXRHapticVibration.get_freque
 }
 func (self class) SetAmplitude(amplitude float64) { //gd:OpenXRHapticVibration.set_amplitude
 	r_args := struct{ amplitude float64 }{amplitude}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_amplitude, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_amplitude, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.amplitude))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAmplitude() float64 { //gd:OpenXRHapticVibration.get_amplitude

@@ -296,7 +296,7 @@ func (self class) GetThreshold() float64 { //gd:AudioEffectCompressor.get_thresh
 }
 func (self class) SetRatio(ratio float64) { //gd:AudioEffectCompressor.set_ratio
 	r_args := struct{ ratio float64 }{ratio}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.ratio))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRatio() float64 { //gd:AudioEffectCompressor.get_ratio

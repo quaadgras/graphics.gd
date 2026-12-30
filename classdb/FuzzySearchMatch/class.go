@@ -237,7 +237,7 @@ func (self class) GetTarget() String.Readable { //gd:FuzzySearchMatch.get_target
 }
 func (self class) SetScore(score int64) { //gd:FuzzySearchMatch.set_score
 	r_args := struct{ score int64 }{score}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_score, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_score, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.score))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetScore() int64 { //gd:FuzzySearchMatch.get_score
@@ -249,7 +249,7 @@ func (self class) GetScore() int64 { //gd:FuzzySearchMatch.get_score
 }
 func (self class) SetOriginalIndex(original_index int64) { //gd:FuzzySearchMatch.set_original_index
 	r_args := struct{ original_index int64 }{original_index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_original_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_original_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.original_index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOriginalIndex() int64 { //gd:FuzzySearchMatch.get_original_index

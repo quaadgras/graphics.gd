@@ -222,7 +222,7 @@ func (self Instance) SetDirectionalShadowBlendSplits(value bool) Instance { //gd
 
 func (self class) SetShadowMode(mode ShadowMode) { //gd:DirectionalLight3D.set_shadow_mode
 	r_args := struct{ mode ShadowMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shadow_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_shadow_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetShadowMode() ShadowMode { //gd:DirectionalLight3D.get_shadow_mode
@@ -234,7 +234,7 @@ func (self class) GetShadowMode() ShadowMode { //gd:DirectionalLight3D.get_shado
 }
 func (self class) SetBlendSplits(enabled bool) { //gd:DirectionalLight3D.set_blend_splits
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_blend_splits, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_blend_splits, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsBlendSplitsEnabled() bool { //gd:DirectionalLight3D.is_blend_splits_enabled
@@ -246,7 +246,7 @@ func (self class) IsBlendSplitsEnabled() bool { //gd:DirectionalLight3D.is_blend
 }
 func (self class) SetSkyMode(mode SkyMode) { //gd:DirectionalLight3D.set_sky_mode
 	r_args := struct{ mode SkyMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sky_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sky_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSkyMode() SkyMode { //gd:DirectionalLight3D.get_sky_mode

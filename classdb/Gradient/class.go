@@ -336,7 +336,7 @@ func (self class) AddPoint(offset float64, color Color.RGBA) { //gd:Gradient.add
 }
 func (self class) RemovePoint(point int64) { //gd:Gradient.remove_point
 	r_args := struct{ point int64 }{point}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_point, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_point, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.point))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetOffset(point int64, offset float64) { //gd:Gradient.set_offset
@@ -418,7 +418,7 @@ func (self class) GetColors() Packed.Array[Color.RGBA] { //gd:Gradient.get_color
 }
 func (self class) SetInterpolationMode(interpolation_mode InterpolationMode) { //gd:Gradient.set_interpolation_mode
 	r_args := struct{ interpolation_mode InterpolationMode }{interpolation_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_interpolation_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_interpolation_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.interpolation_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInterpolationMode() InterpolationMode { //gd:Gradient.get_interpolation_mode
@@ -430,7 +430,7 @@ func (self class) GetInterpolationMode() InterpolationMode { //gd:Gradient.get_i
 }
 func (self class) SetInterpolationColorSpace(interpolation_color_space ColorSpace) { //gd:Gradient.set_interpolation_color_space
 	r_args := struct{ interpolation_color_space ColorSpace }{interpolation_color_space}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_interpolation_color_space, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_interpolation_color_space, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.interpolation_color_space))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInterpolationColorSpace() ColorSpace { //gd:Gradient.get_interpolation_color_space

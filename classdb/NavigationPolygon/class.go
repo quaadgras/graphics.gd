@@ -626,7 +626,7 @@ func (self class) GetOutline(idx int64) Packed.Array[Vector2.XY] { //gd:Navigati
 }
 func (self class) RemoveOutline(idx int64) { //gd:NavigationPolygon.remove_outline
 	r_args := struct{ idx int64 }{idx}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_outline, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_outline, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.idx))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ClearOutlines() { //gd:NavigationPolygon.clear_outlines
@@ -636,7 +636,7 @@ func (self class) ClearOutlines() { //gd:NavigationPolygon.clear_outlines
 }
 func (self class) SetCellSize(cell_size float64) { //gd:NavigationPolygon.set_cell_size
 	r_args := struct{ cell_size float64 }{cell_size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cell_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_cell_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.cell_size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCellSize() float64 { //gd:NavigationPolygon.get_cell_size
@@ -648,7 +648,7 @@ func (self class) GetCellSize() float64 { //gd:NavigationPolygon.get_cell_size
 }
 func (self class) SetBorderSize(border_size float64) { //gd:NavigationPolygon.set_border_size
 	r_args := struct{ border_size float64 }{border_size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_border_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_border_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.border_size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBorderSize() float64 { //gd:NavigationPolygon.get_border_size
@@ -660,7 +660,7 @@ func (self class) GetBorderSize() float64 { //gd:NavigationPolygon.get_border_si
 }
 func (self class) SetSamplePartitionType(sample_partition_type SamplePartitionType) { //gd:NavigationPolygon.set_sample_partition_type
 	r_args := struct{ sample_partition_type SamplePartitionType }{sample_partition_type}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sample_partition_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sample_partition_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.sample_partition_type))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSamplePartitionType() SamplePartitionType { //gd:NavigationPolygon.get_sample_partition_type
@@ -672,7 +672,7 @@ func (self class) GetSamplePartitionType() SamplePartitionType { //gd:Navigation
 }
 func (self class) SetParsedGeometryType(geometry_type ParsedGeometryType) { //gd:NavigationPolygon.set_parsed_geometry_type
 	r_args := struct{ geometry_type ParsedGeometryType }{geometry_type}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_parsed_geometry_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_parsed_geometry_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.geometry_type))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetParsedGeometryType() ParsedGeometryType { //gd:NavigationPolygon.get_parsed_geometry_type
@@ -711,7 +711,7 @@ func (self class) GetParsedCollisionMaskValue(layer_number int64) bool { //gd:Na
 }
 func (self class) SetSourceGeometryMode(geometry_mode SourceGeometryMode) { //gd:NavigationPolygon.set_source_geometry_mode
 	r_args := struct{ geometry_mode SourceGeometryMode }{geometry_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_source_geometry_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_source_geometry_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.geometry_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSourceGeometryMode() SourceGeometryMode { //gd:NavigationPolygon.get_source_geometry_mode
@@ -736,7 +736,7 @@ func (self class) GetSourceGeometryGroupName() String.Name { //gd:NavigationPoly
 }
 func (self class) SetAgentRadius(agent_radius float64) { //gd:NavigationPolygon.set_agent_radius
 	r_args := struct{ agent_radius float64 }{agent_radius}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_agent_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_agent_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.agent_radius))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAgentRadius() float64 { //gd:NavigationPolygon.get_agent_radius
@@ -760,7 +760,7 @@ func (self class) GetBakingRect() Rect2.PositionSize { //gd:NavigationPolygon.ge
 }
 func (self class) SetBakingRectOffset(rect_offset Vector2.XY) { //gd:NavigationPolygon.set_baking_rect_offset
 	r_args := struct{ rect_offset Vector2.XY }{rect_offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_baking_rect_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_baking_rect_offset, r_args.rect_offset.X, r_args.rect_offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBakingRectOffset() Vector2.XY { //gd:NavigationPolygon.get_baking_rect_offset

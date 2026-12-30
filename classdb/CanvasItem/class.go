@@ -1738,7 +1738,7 @@ func (self class) GetCanvasItem() RID.Any { //gd:CanvasItem.get_canvas_item
 }
 func (self class) SetVisible(visible bool) { //gd:CanvasItem.set_visible
 	r_args := struct{ visible bool }{visible}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.visible))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsVisible() bool { //gd:CanvasItem.is_visible
@@ -1777,7 +1777,7 @@ func (self class) MoveToFront() { //gd:CanvasItem.move_to_front
 }
 func (self class) SetAsTopLevel(enable bool) { //gd:CanvasItem.set_as_top_level
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_as_top_level, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_as_top_level, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSetAsTopLevel() bool { //gd:CanvasItem.is_set_as_top_level
@@ -1789,7 +1789,7 @@ func (self class) IsSetAsTopLevel() bool { //gd:CanvasItem.is_set_as_top_level
 }
 func (self class) SetLightMask(light_mask int64) { //gd:CanvasItem.set_light_mask
 	r_args := struct{ light_mask int64 }{light_mask}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_light_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_light_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.light_mask))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLightMask() int64 { //gd:CanvasItem.get_light_mask
@@ -1825,7 +1825,7 @@ func (self class) GetSelfModulate() Color.RGBA { //gd:CanvasItem.get_self_modula
 }
 func (self class) SetZIndex(z_index int64) { //gd:CanvasItem.set_z_index
 	r_args := struct{ z_index int64 }{z_index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_z_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_z_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.z_index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetZIndex() int64 { //gd:CanvasItem.get_z_index
@@ -1837,7 +1837,7 @@ func (self class) GetZIndex() int64 { //gd:CanvasItem.get_z_index
 }
 func (self class) SetZAsRelative(enable bool) { //gd:CanvasItem.set_z_as_relative
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_z_as_relative, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_z_as_relative, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsZRelative() bool { //gd:CanvasItem.is_z_relative
@@ -1849,7 +1849,7 @@ func (self class) IsZRelative() bool { //gd:CanvasItem.is_z_relative
 }
 func (self class) SetYSortEnabled(enabled bool) { //gd:CanvasItem.set_y_sort_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_y_sort_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_y_sort_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsYSortEnabled() bool { //gd:CanvasItem.is_y_sort_enabled
@@ -1861,7 +1861,7 @@ func (self class) IsYSortEnabled() bool { //gd:CanvasItem.is_y_sort_enabled
 }
 func (self class) SetDrawBehindParent(enable bool) { //gd:CanvasItem.set_draw_behind_parent
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_draw_behind_parent, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_draw_behind_parent, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDrawBehindParentEnabled() bool { //gd:CanvasItem.is_draw_behind_parent_enabled
@@ -2395,7 +2395,7 @@ func (self class) GetInstanceShaderParameter(name String.Name) variant.Any { //g
 }
 func (self class) SetUseParentMaterial(enable bool) { //gd:CanvasItem.set_use_parent_material
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_parent_material, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_parent_material, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUseParentMaterial() bool { //gd:CanvasItem.get_use_parent_material
@@ -2407,7 +2407,7 @@ func (self class) GetUseParentMaterial() bool { //gd:CanvasItem.get_use_parent_m
 }
 func (self class) SetNotifyLocalTransform(enable bool) { //gd:CanvasItem.set_notify_local_transform
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_notify_local_transform, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_notify_local_transform, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsLocalTransformNotificationEnabled() bool { //gd:CanvasItem.is_local_transform_notification_enabled
@@ -2419,7 +2419,7 @@ func (self class) IsLocalTransformNotificationEnabled() bool { //gd:CanvasItem.i
 }
 func (self class) SetNotifyTransform(enable bool) { //gd:CanvasItem.set_notify_transform
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_notify_transform, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_notify_transform, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsTransformNotificationEnabled() bool { //gd:CanvasItem.is_transform_notification_enabled
@@ -2451,7 +2451,7 @@ func (self class) MakeInputLocal(event [1]gdclass.InputEvent) [1]gdclass.InputEv
 }
 func (self class) SetVisibilityLayer(layer int64) { //gd:CanvasItem.set_visibility_layer
 	r_args := struct{ layer int64 }{layer}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visibility_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_visibility_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.layer))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVisibilityLayer() int64 { //gd:CanvasItem.get_visibility_layer
@@ -2478,7 +2478,7 @@ func (self class) GetVisibilityLayerBit(layer int64) bool { //gd:CanvasItem.get_
 }
 func (self class) SetTextureFilter(mode TextureFilter) { //gd:CanvasItem.set_texture_filter
 	r_args := struct{ mode TextureFilter }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_texture_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureFilter() TextureFilter { //gd:CanvasItem.get_texture_filter
@@ -2490,7 +2490,7 @@ func (self class) GetTextureFilter() TextureFilter { //gd:CanvasItem.get_texture
 }
 func (self class) SetTextureRepeat(mode TextureRepeat) { //gd:CanvasItem.set_texture_repeat
 	r_args := struct{ mode TextureRepeat }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_repeat, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_texture_repeat, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureRepeat() TextureRepeat { //gd:CanvasItem.get_texture_repeat
@@ -2502,7 +2502,7 @@ func (self class) GetTextureRepeat() TextureRepeat { //gd:CanvasItem.get_texture
 }
 func (self class) SetClipChildrenMode(mode ClipChildrenMode) { //gd:CanvasItem.set_clip_children_mode
 	r_args := struct{ mode ClipChildrenMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_clip_children_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_clip_children_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetClipChildrenMode() ClipChildrenMode { //gd:CanvasItem.get_clip_children_mode
@@ -2514,7 +2514,7 @@ func (self class) GetClipChildrenMode() ClipChildrenMode { //gd:CanvasItem.get_c
 }
 func (self class) SetOversamplingWithScale(enabled OversamplingWithScale) { //gd:CanvasItem.set_oversampling_with_scale
 	r_args := struct{ enabled OversamplingWithScale }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_oversampling_with_scale, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_oversampling_with_scale, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOversamplingWithScale() OversamplingWithScale { //gd:CanvasItem.get_oversampling_with_scale

@@ -357,7 +357,7 @@ func (self Instance) SetScreenOffset(value Vector2.XY) Instance { //gd:Parallax2
 
 func (self class) SetScrollScale(scale Vector2.XY) { //gd:Parallax2D.set_scroll_scale
 	r_args := struct{ scale Vector2.XY }{scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scroll_scale, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_scroll_scale, r_args.scale.X, r_args.scale.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetScrollScale() Vector2.XY { //gd:Parallax2D.get_scroll_scale
@@ -369,7 +369,7 @@ func (self class) GetScrollScale() Vector2.XY { //gd:Parallax2D.get_scroll_scale
 }
 func (self class) SetRepeatSize(repeat_size Vector2.XY) { //gd:Parallax2D.set_repeat_size
 	r_args := struct{ repeat_size Vector2.XY }{repeat_size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_repeat_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_repeat_size, r_args.repeat_size.X, r_args.repeat_size.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRepeatSize() Vector2.XY { //gd:Parallax2D.get_repeat_size
@@ -381,7 +381,7 @@ func (self class) GetRepeatSize() Vector2.XY { //gd:Parallax2D.get_repeat_size
 }
 func (self class) SetRepeatTimes(repeat_times int64) { //gd:Parallax2D.set_repeat_times
 	r_args := struct{ repeat_times int64 }{repeat_times}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_repeat_times, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_repeat_times, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.repeat_times))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRepeatTimes() int64 { //gd:Parallax2D.get_repeat_times
@@ -393,7 +393,7 @@ func (self class) GetRepeatTimes() int64 { //gd:Parallax2D.get_repeat_times
 }
 func (self class) SetAutoscroll(autoscroll Vector2.XY) { //gd:Parallax2D.set_autoscroll
 	r_args := struct{ autoscroll Vector2.XY }{autoscroll}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_autoscroll, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_autoscroll, r_args.autoscroll.X, r_args.autoscroll.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAutoscroll() Vector2.XY { //gd:Parallax2D.get_autoscroll
@@ -405,7 +405,7 @@ func (self class) GetAutoscroll() Vector2.XY { //gd:Parallax2D.get_autoscroll
 }
 func (self class) SetScrollOffset(offset Vector2.XY) { //gd:Parallax2D.set_scroll_offset
 	r_args := struct{ offset Vector2.XY }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scroll_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_scroll_offset, r_args.offset.X, r_args.offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetScrollOffset() Vector2.XY { //gd:Parallax2D.get_scroll_offset
@@ -417,7 +417,7 @@ func (self class) GetScrollOffset() Vector2.XY { //gd:Parallax2D.get_scroll_offs
 }
 func (self class) SetScreenOffset(offset Vector2.XY) { //gd:Parallax2D.set_screen_offset
 	r_args := struct{ offset Vector2.XY }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_screen_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_screen_offset, r_args.offset.X, r_args.offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetScreenOffset() Vector2.XY { //gd:Parallax2D.get_screen_offset
@@ -429,7 +429,7 @@ func (self class) GetScreenOffset() Vector2.XY { //gd:Parallax2D.get_screen_offs
 }
 func (self class) SetLimitBegin(offset Vector2.XY) { //gd:Parallax2D.set_limit_begin
 	r_args := struct{ offset Vector2.XY }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_limit_begin, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_limit_begin, r_args.offset.X, r_args.offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLimitBegin() Vector2.XY { //gd:Parallax2D.get_limit_begin
@@ -441,7 +441,7 @@ func (self class) GetLimitBegin() Vector2.XY { //gd:Parallax2D.get_limit_begin
 }
 func (self class) SetLimitEnd(offset Vector2.XY) { //gd:Parallax2D.set_limit_end
 	r_args := struct{ offset Vector2.XY }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_limit_end, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_limit_end, r_args.offset.X, r_args.offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLimitEnd() Vector2.XY { //gd:Parallax2D.get_limit_end

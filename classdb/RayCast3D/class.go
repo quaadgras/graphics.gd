@@ -521,7 +521,7 @@ func (self Instance) SetDebugShapeThickness(value int) Instance { //gd:RayCast3D
 
 func (self class) SetEnabled(enabled bool) { //gd:RayCast3D.set_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEnabled() bool { //gd:RayCast3D.is_enabled
@@ -653,7 +653,7 @@ func (self class) GetCollisionMaskValue(layer_number int64) bool { //gd:RayCast3
 }
 func (self class) SetExcludeParentBody(mask bool) { //gd:RayCast3D.set_exclude_parent_body
 	r_args := struct{ mask bool }{mask}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_exclude_parent_body, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_exclude_parent_body, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.mask))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetExcludeParentBody() bool { //gd:RayCast3D.get_exclude_parent_body
@@ -725,7 +725,7 @@ func (self class) GetDebugShapeCustomColor() Color.RGBA { //gd:RayCast3D.get_deb
 }
 func (self class) SetDebugShapeThickness(debug_shape_thickness int64) { //gd:RayCast3D.set_debug_shape_thickness
 	r_args := struct{ debug_shape_thickness int64 }{debug_shape_thickness}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_debug_shape_thickness, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_debug_shape_thickness, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.debug_shape_thickness))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDebugShapeThickness() int64 { //gd:RayCast3D.get_debug_shape_thickness

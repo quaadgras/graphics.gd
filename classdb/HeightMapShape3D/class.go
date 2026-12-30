@@ -297,7 +297,7 @@ func (self Instance) SetMapData(value []float32) Instance { //gd:HeightMapShape3
 
 func (self class) SetMapWidth(width int64) { //gd:HeightMapShape3D.set_map_width
 	r_args := struct{ width int64 }{width}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_map_width, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_map_width, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.width))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMapWidth() int64 { //gd:HeightMapShape3D.get_map_width
@@ -309,7 +309,7 @@ func (self class) GetMapWidth() int64 { //gd:HeightMapShape3D.get_map_width
 }
 func (self class) SetMapDepth(height int64) { //gd:HeightMapShape3D.set_map_depth
 	r_args := struct{ height int64 }{height}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_map_depth, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_map_depth, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.height))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMapDepth() int64 { //gd:HeightMapShape3D.get_map_depth

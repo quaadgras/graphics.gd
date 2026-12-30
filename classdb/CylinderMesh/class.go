@@ -293,7 +293,7 @@ func (self Instance) SetCapBottom(value bool) Instance { //gd:CylinderMesh.cap_b
 
 func (self class) SetTopRadius(radius float64) { //gd:CylinderMesh.set_top_radius
 	r_args := struct{ radius float64 }{radius}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_top_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_top_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.radius))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTopRadius() float64 { //gd:CylinderMesh.get_top_radius
@@ -305,7 +305,7 @@ func (self class) GetTopRadius() float64 { //gd:CylinderMesh.get_top_radius
 }
 func (self class) SetBottomRadius(radius float64) { //gd:CylinderMesh.set_bottom_radius
 	r_args := struct{ radius float64 }{radius}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bottom_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bottom_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.radius))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBottomRadius() float64 { //gd:CylinderMesh.get_bottom_radius
@@ -317,7 +317,7 @@ func (self class) GetBottomRadius() float64 { //gd:CylinderMesh.get_bottom_radiu
 }
 func (self class) SetHeight(height float64) { //gd:CylinderMesh.set_height
 	r_args := struct{ height float64 }{height}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_height, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_height, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.height))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHeight() float64 { //gd:CylinderMesh.get_height
@@ -329,7 +329,7 @@ func (self class) GetHeight() float64 { //gd:CylinderMesh.get_height
 }
 func (self class) SetRadialSegments(segments int64) { //gd:CylinderMesh.set_radial_segments
 	r_args := struct{ segments int64 }{segments}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_radial_segments, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_radial_segments, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.segments))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRadialSegments() int64 { //gd:CylinderMesh.get_radial_segments
@@ -341,7 +341,7 @@ func (self class) GetRadialSegments() int64 { //gd:CylinderMesh.get_radial_segme
 }
 func (self class) SetRings(rings int64) { //gd:CylinderMesh.set_rings
 	r_args := struct{ rings int64 }{rings}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_rings, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_rings, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.rings))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRings() int64 { //gd:CylinderMesh.get_rings
@@ -353,7 +353,7 @@ func (self class) GetRings() int64 { //gd:CylinderMesh.get_rings
 }
 func (self class) SetCapTop(cap_top bool) { //gd:CylinderMesh.set_cap_top
 	r_args := struct{ cap_top bool }{cap_top}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cap_top, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_cap_top, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.cap_top))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCapTop() bool { //gd:CylinderMesh.is_cap_top
@@ -365,7 +365,7 @@ func (self class) IsCapTop() bool { //gd:CylinderMesh.is_cap_top
 }
 func (self class) SetCapBottom(cap_bottom bool) { //gd:CylinderMesh.set_cap_bottom
 	r_args := struct{ cap_bottom bool }{cap_bottom}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cap_bottom, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_cap_bottom, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.cap_bottom))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCapBottom() bool { //gd:CylinderMesh.is_cap_bottom

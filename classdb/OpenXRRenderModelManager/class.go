@@ -210,7 +210,7 @@ func (self class) GetTracker() RenderModelTracker { //gd:OpenXRRenderModelManage
 }
 func (self class) SetTracker(tracker RenderModelTracker) { //gd:OpenXRRenderModelManager.set_tracker
 	r_args := struct{ tracker RenderModelTracker }{tracker}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tracker, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_tracker, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.tracker))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMakeLocalToPose() String.Readable { //gd:OpenXRRenderModelManager.get_make_local_to_pose

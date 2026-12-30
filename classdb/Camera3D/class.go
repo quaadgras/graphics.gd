@@ -758,12 +758,12 @@ func (self class) MakeCurrent() { //gd:Camera3D.make_current
 }
 func (self class) ClearCurrent(enable_next bool) { //gd:Camera3D.clear_current
 	r_args := struct{ enable_next bool }{enable_next}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_current, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.clear_current, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable_next))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetCurrent(enabled bool) { //gd:Camera3D.set_current
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_current, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_current, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCurrent() bool { //gd:Camera3D.is_current
@@ -824,27 +824,27 @@ func (self class) GetNear() float64 { //gd:Camera3D.get_near
 }
 func (self class) SetFov(fov float64) { //gd:Camera3D.set_fov
 	r_args := struct{ fov float64 }{fov}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fov, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fov, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.fov))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetFrustumOffset(offset Vector2.XY) { //gd:Camera3D.set_frustum_offset
 	r_args := struct{ offset Vector2.XY }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_frustum_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_frustum_offset, r_args.offset.X, r_args.offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetSize(size float64) { //gd:Camera3D.set_size
 	r_args := struct{ size float64 }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetFar(far float64) { //gd:Camera3D.set_far
 	r_args := struct{ far float64 }{far}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_far, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_far, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.far))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetNear(near float64) { //gd:Camera3D.set_near
 	r_args := struct{ near float64 }{near}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_near, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_near, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.near))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetProjection() ProjectionType { //gd:Camera3D.get_projection
@@ -856,12 +856,12 @@ func (self class) GetProjection() ProjectionType { //gd:Camera3D.get_projection
 }
 func (self class) SetProjection(mode ProjectionType) { //gd:Camera3D.set_projection
 	r_args := struct{ mode ProjectionType }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_projection, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_projection, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetHOffset(offset float64) { //gd:Camera3D.set_h_offset
 	r_args := struct{ offset float64 }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_h_offset, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_h_offset, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.offset))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHOffset() float64 { //gd:Camera3D.get_h_offset
@@ -873,7 +873,7 @@ func (self class) GetHOffset() float64 { //gd:Camera3D.get_h_offset
 }
 func (self class) SetVOffset(offset float64) { //gd:Camera3D.set_v_offset
 	r_args := struct{ offset float64 }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_v_offset, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_v_offset, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.offset))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVOffset() float64 { //gd:Camera3D.get_v_offset
@@ -885,7 +885,7 @@ func (self class) GetVOffset() float64 { //gd:Camera3D.get_v_offset
 }
 func (self class) SetCullMask(mask int64) { //gd:Camera3D.set_cull_mask
 	r_args := struct{ mask int64 }{mask}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cull_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_cull_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mask))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCullMask() int64 { //gd:Camera3D.get_cull_mask
@@ -936,7 +936,7 @@ func (self class) GetCompositor() [1]gdclass.Compositor { //gd:Camera3D.get_comp
 }
 func (self class) SetKeepAspectMode(mode KeepAspect) { //gd:Camera3D.set_keep_aspect_mode
 	r_args := struct{ mode KeepAspect }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_keep_aspect_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_keep_aspect_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetKeepAspectMode() KeepAspect { //gd:Camera3D.get_keep_aspect_mode
@@ -948,7 +948,7 @@ func (self class) GetKeepAspectMode() KeepAspect { //gd:Camera3D.get_keep_aspect
 }
 func (self class) SetDopplerTracking(mode DopplerTracking) { //gd:Camera3D.set_doppler_tracking
 	r_args := struct{ mode DopplerTracking }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_doppler_tracking, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_doppler_tracking, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDopplerTracking() DopplerTracking { //gd:Camera3D.get_doppler_tracking

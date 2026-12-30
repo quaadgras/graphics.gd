@@ -234,7 +234,7 @@ func (self class) GetMesh() [1]gdclass.Mesh { //gd:VisualShaderNodeParticleMeshE
 }
 func (self class) SetUseAllSurfaces(enabled bool) { //gd:VisualShaderNodeParticleMeshEmitter.set_use_all_surfaces
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_all_surfaces, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_all_surfaces, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUseAllSurfaces() bool { //gd:VisualShaderNodeParticleMeshEmitter.is_use_all_surfaces
@@ -246,7 +246,7 @@ func (self class) IsUseAllSurfaces() bool { //gd:VisualShaderNodeParticleMeshEmi
 }
 func (self class) SetSurfaceIndex(surface_index int64) { //gd:VisualShaderNodeParticleMeshEmitter.set_surface_index
 	r_args := struct{ surface_index int64 }{surface_index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_surface_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_surface_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.surface_index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSurfaceIndex() int64 { //gd:VisualShaderNodeParticleMeshEmitter.get_surface_index

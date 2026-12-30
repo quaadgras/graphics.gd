@@ -883,7 +883,7 @@ func (self class) GetConstantTorque() Vector3.XYZ { //gd:PhysicsDirectBodyState3
 }
 func (self class) SetSleepState(enabled bool) { //gd:PhysicsDirectBodyState3D.set_sleep_state
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sleep_state, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sleep_state, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSleeping() bool { //gd:PhysicsDirectBodyState3D.is_sleeping
@@ -895,7 +895,7 @@ func (self class) IsSleeping() bool { //gd:PhysicsDirectBodyState3D.is_sleeping
 }
 func (self class) SetCollisionLayer(layer int64) { //gd:PhysicsDirectBodyState3D.set_collision_layer
 	r_args := struct{ layer int64 }{layer}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collision_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.layer))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionLayer() int64 { //gd:PhysicsDirectBodyState3D.get_collision_layer
@@ -907,7 +907,7 @@ func (self class) GetCollisionLayer() int64 { //gd:PhysicsDirectBodyState3D.get_
 }
 func (self class) SetCollisionMask(mask int64) { //gd:PhysicsDirectBodyState3D.set_collision_mask
 	r_args := struct{ mask int64 }{mask}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collision_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mask))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionMask() int64 { //gd:PhysicsDirectBodyState3D.get_collision_mask

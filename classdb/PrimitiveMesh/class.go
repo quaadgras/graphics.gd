@@ -366,7 +366,7 @@ func (self class) GetCustomAabb() AABB.PositionSize { //gd:PrimitiveMesh.get_cus
 }
 func (self class) SetFlipFaces(flip_faces bool) { //gd:PrimitiveMesh.set_flip_faces
 	r_args := struct{ flip_faces bool }{flip_faces}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flip_faces, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_flip_faces, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.flip_faces))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFlipFaces() bool { //gd:PrimitiveMesh.get_flip_faces
@@ -378,7 +378,7 @@ func (self class) GetFlipFaces() bool { //gd:PrimitiveMesh.get_flip_faces
 }
 func (self class) SetAddUv2(add_uv2 bool) { //gd:PrimitiveMesh.set_add_uv2
 	r_args := struct{ add_uv2 bool }{add_uv2}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_add_uv2, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_add_uv2, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.add_uv2))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAddUv2() bool { //gd:PrimitiveMesh.get_add_uv2
@@ -390,7 +390,7 @@ func (self class) GetAddUv2() bool { //gd:PrimitiveMesh.get_add_uv2
 }
 func (self class) SetUv2Padding(uv2_padding float64) { //gd:PrimitiveMesh.set_uv2_padding
 	r_args := struct{ uv2_padding float64 }{uv2_padding}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_uv2_padding, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_uv2_padding, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.uv2_padding))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUv2Padding() float64 { //gd:PrimitiveMesh.get_uv2_padding

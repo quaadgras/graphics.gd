@@ -282,7 +282,7 @@ func (self class) GetEntity() RID.Any { //gd:OpenXRSpatialEntityTracker.get_enti
 }
 func (self class) SetSpatialTrackingState(spatial_tracking_state EntityTrackingState) { //gd:OpenXRSpatialEntityTracker.set_spatial_tracking_state
 	r_args := struct{ spatial_tracking_state EntityTrackingState }{spatial_tracking_state}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_spatial_tracking_state, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_spatial_tracking_state, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.spatial_tracking_state))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSpatialTrackingState() EntityTrackingState { //gd:OpenXRSpatialEntityTracker.get_spatial_tracking_state

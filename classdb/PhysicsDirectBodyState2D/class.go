@@ -721,7 +721,7 @@ func (self class) GetInverseInertia() float64 { //gd:PhysicsDirectBodyState2D.ge
 }
 func (self class) SetLinearVelocity(velocity Vector2.XY) { //gd:PhysicsDirectBodyState2D.set_linear_velocity
 	r_args := struct{ velocity Vector2.XY }{velocity}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_linear_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_linear_velocity, r_args.velocity.X, r_args.velocity.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLinearVelocity() Vector2.XY { //gd:PhysicsDirectBodyState2D.get_linear_velocity
@@ -733,7 +733,7 @@ func (self class) GetLinearVelocity() Vector2.XY { //gd:PhysicsDirectBodyState2D
 }
 func (self class) SetAngularVelocity(velocity float64) { //gd:PhysicsDirectBodyState2D.set_angular_velocity
 	r_args := struct{ velocity float64 }{velocity}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_angular_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_angular_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.velocity))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAngularVelocity() float64 { //gd:PhysicsDirectBodyState2D.get_angular_velocity
@@ -764,12 +764,12 @@ func (self class) GetVelocityAtLocalPosition(local_position Vector2.XY) Vector2.
 }
 func (self class) ApplyCentralImpulse(impulse Vector2.XY) { //gd:PhysicsDirectBodyState2D.apply_central_impulse
 	r_args := struct{ impulse Vector2.XY }{impulse}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.apply_central_impulse, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.apply_central_impulse, r_args.impulse.X, r_args.impulse.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ApplyTorqueImpulse(impulse float64) { //gd:PhysicsDirectBodyState2D.apply_torque_impulse
 	r_args := struct{ impulse float64 }{impulse}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.apply_torque_impulse, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.apply_torque_impulse, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.impulse))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ApplyImpulse(impulse Vector2.XY, position Vector2.XY) { //gd:PhysicsDirectBodyState2D.apply_impulse
@@ -782,7 +782,7 @@ func (self class) ApplyImpulse(impulse Vector2.XY, position Vector2.XY) { //gd:P
 }
 func (self class) ApplyCentralForce(force Vector2.XY) { //gd:PhysicsDirectBodyState2D.apply_central_force
 	r_args := struct{ force Vector2.XY }{force}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.apply_central_force, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.apply_central_force, r_args.force.X, r_args.force.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ApplyForce(force Vector2.XY, position Vector2.XY) { //gd:PhysicsDirectBodyState2D.apply_force
@@ -795,12 +795,12 @@ func (self class) ApplyForce(force Vector2.XY, position Vector2.XY) { //gd:Physi
 }
 func (self class) ApplyTorque(torque float64) { //gd:PhysicsDirectBodyState2D.apply_torque
 	r_args := struct{ torque float64 }{torque}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.apply_torque, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.apply_torque, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.torque))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddConstantCentralForce(force Vector2.XY) { //gd:PhysicsDirectBodyState2D.add_constant_central_force
 	r_args := struct{ force Vector2.XY }{force}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_constant_central_force, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.add_constant_central_force, r_args.force.X, r_args.force.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddConstantForce(force Vector2.XY, position Vector2.XY) { //gd:PhysicsDirectBodyState2D.add_constant_force
@@ -813,12 +813,12 @@ func (self class) AddConstantForce(force Vector2.XY, position Vector2.XY) { //gd
 }
 func (self class) AddConstantTorque(torque float64) { //gd:PhysicsDirectBodyState2D.add_constant_torque
 	r_args := struct{ torque float64 }{torque}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_constant_torque, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.add_constant_torque, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.torque))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetConstantForce(force Vector2.XY) { //gd:PhysicsDirectBodyState2D.set_constant_force
 	r_args := struct{ force Vector2.XY }{force}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_constant_force, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_constant_force, r_args.force.X, r_args.force.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetConstantForce() Vector2.XY { //gd:PhysicsDirectBodyState2D.get_constant_force
@@ -830,7 +830,7 @@ func (self class) GetConstantForce() Vector2.XY { //gd:PhysicsDirectBodyState2D.
 }
 func (self class) SetConstantTorque(torque float64) { //gd:PhysicsDirectBodyState2D.set_constant_torque
 	r_args := struct{ torque float64 }{torque}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_constant_torque, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_constant_torque, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.torque))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetConstantTorque() float64 { //gd:PhysicsDirectBodyState2D.get_constant_torque
@@ -842,7 +842,7 @@ func (self class) GetConstantTorque() float64 { //gd:PhysicsDirectBodyState2D.ge
 }
 func (self class) SetSleepState(enabled bool) { //gd:PhysicsDirectBodyState2D.set_sleep_state
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sleep_state, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sleep_state, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSleeping() bool { //gd:PhysicsDirectBodyState2D.is_sleeping
@@ -854,7 +854,7 @@ func (self class) IsSleeping() bool { //gd:PhysicsDirectBodyState2D.is_sleeping
 }
 func (self class) SetCollisionLayer(layer int64) { //gd:PhysicsDirectBodyState2D.set_collision_layer
 	r_args := struct{ layer int64 }{layer}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collision_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.layer))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionLayer() int64 { //gd:PhysicsDirectBodyState2D.get_collision_layer
@@ -866,7 +866,7 @@ func (self class) GetCollisionLayer() int64 { //gd:PhysicsDirectBodyState2D.get_
 }
 func (self class) SetCollisionMask(mask int64) { //gd:PhysicsDirectBodyState2D.set_collision_mask
 	r_args := struct{ mask int64 }{mask}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collision_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mask))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionMask() int64 { //gd:PhysicsDirectBodyState2D.get_collision_mask

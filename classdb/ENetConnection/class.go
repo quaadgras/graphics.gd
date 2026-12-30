@@ -492,7 +492,7 @@ func (self class) BandwidthLimit(in_bandwidth int64, out_bandwidth int64) { //gd
 }
 func (self class) ChannelLimit(limit int64) { //gd:ENetConnection.channel_limit
 	r_args := struct{ limit int64 }{limit}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.channel_limit, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.channel_limit, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.limit))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Broadcast(channel int64, packet Packed.Bytes, flags int64) { //gd:ENetConnection.broadcast
@@ -507,7 +507,7 @@ func (self class) Broadcast(channel int64, packet Packed.Bytes, flags int64) { /
 }
 func (self class) Compress(mode CompressionMode) { //gd:ENetConnection.compress
 	r_args := struct{ mode CompressionMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.compress, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.compress, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DtlsServerSetup(server_options [1]gdclass.TLSOptions) Error.Code { //gd:ENetConnection.dtls_server_setup
@@ -532,7 +532,7 @@ func (self class) DtlsClientSetup(hostname String.Readable, client_options [1]gd
 }
 func (self class) RefuseNewConnections(refuse bool) { //gd:ENetConnection.refuse_new_connections
 	r_args := struct{ refuse bool }{refuse}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.refuse_new_connections, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.refuse_new_connections, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.refuse))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) PopStatistic(statistic HostStatistic) float64 { //gd:ENetConnection.pop_statistic

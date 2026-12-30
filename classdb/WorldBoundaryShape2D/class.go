@@ -204,7 +204,7 @@ func (self Instance) SetDistance(value Float.X) Instance { //gd:WorldBoundarySha
 
 func (self class) SetNormal(normal Vector2.XY) { //gd:WorldBoundaryShape2D.set_normal
 	r_args := struct{ normal Vector2.XY }{normal}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_normal, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_normal, r_args.normal.X, r_args.normal.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNormal() Vector2.XY { //gd:WorldBoundaryShape2D.get_normal
@@ -216,7 +216,7 @@ func (self class) GetNormal() Vector2.XY { //gd:WorldBoundaryShape2D.get_normal
 }
 func (self class) SetDistance(distance float64) { //gd:WorldBoundaryShape2D.set_distance
 	r_args := struct{ distance float64 }{distance}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.distance))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDistance() float64 { //gd:WorldBoundaryShape2D.get_distance

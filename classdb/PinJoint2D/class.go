@@ -269,7 +269,7 @@ func (self Instance) SetMotorTargetVelocity(value Float.X) Instance { //gd:PinJo
 
 func (self class) SetSoftness(softness float64) { //gd:PinJoint2D.set_softness
 	r_args := struct{ softness float64 }{softness}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_softness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_softness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.softness))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSoftness() float64 { //gd:PinJoint2D.get_softness
@@ -281,7 +281,7 @@ func (self class) GetSoftness() float64 { //gd:PinJoint2D.get_softness
 }
 func (self class) SetAngularLimitLower(angular_limit_lower float64) { //gd:PinJoint2D.set_angular_limit_lower
 	r_args := struct{ angular_limit_lower float64 }{angular_limit_lower}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_angular_limit_lower, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_angular_limit_lower, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.angular_limit_lower))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAngularLimitLower() float64 { //gd:PinJoint2D.get_angular_limit_lower
@@ -293,7 +293,7 @@ func (self class) GetAngularLimitLower() float64 { //gd:PinJoint2D.get_angular_l
 }
 func (self class) SetAngularLimitUpper(angular_limit_upper float64) { //gd:PinJoint2D.set_angular_limit_upper
 	r_args := struct{ angular_limit_upper float64 }{angular_limit_upper}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_angular_limit_upper, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_angular_limit_upper, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.angular_limit_upper))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAngularLimitUpper() float64 { //gd:PinJoint2D.get_angular_limit_upper
@@ -305,7 +305,7 @@ func (self class) GetAngularLimitUpper() float64 { //gd:PinJoint2D.get_angular_l
 }
 func (self class) SetMotorTargetVelocity(motor_target_velocity float64) { //gd:PinJoint2D.set_motor_target_velocity
 	r_args := struct{ motor_target_velocity float64 }{motor_target_velocity}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_motor_target_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_motor_target_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.motor_target_velocity))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMotorTargetVelocity() float64 { //gd:PinJoint2D.get_motor_target_velocity
@@ -317,7 +317,7 @@ func (self class) GetMotorTargetVelocity() float64 { //gd:PinJoint2D.get_motor_t
 }
 func (self class) SetMotorEnabled(enabled bool) { //gd:PinJoint2D.set_motor_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_motor_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_motor_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsMotorEnabled() bool { //gd:PinJoint2D.is_motor_enabled
@@ -329,7 +329,7 @@ func (self class) IsMotorEnabled() bool { //gd:PinJoint2D.is_motor_enabled
 }
 func (self class) SetAngularLimitEnabled(enabled bool) { //gd:PinJoint2D.set_angular_limit_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_angular_limit_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_angular_limit_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAngularLimitEnabled() bool { //gd:PinJoint2D.is_angular_limit_enabled

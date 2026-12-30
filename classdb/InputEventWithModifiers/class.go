@@ -270,7 +270,7 @@ func (self Instance) SetMetaPressed(value bool) Instance { //gd:InputEventWithMo
 
 func (self class) SetCommandOrControlAutoremap(enable bool) { //gd:InputEventWithModifiers.set_command_or_control_autoremap
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_command_or_control_autoremap, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_command_or_control_autoremap, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCommandOrControlAutoremap() bool { //gd:InputEventWithModifiers.is_command_or_control_autoremap
@@ -289,7 +289,7 @@ func (self class) IsCommandOrControlPressed() bool { //gd:InputEventWithModifier
 }
 func (self class) SetAltPressed(pressed bool) { //gd:InputEventWithModifiers.set_alt_pressed
 	r_args := struct{ pressed bool }{pressed}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_alt_pressed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_alt_pressed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.pressed))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAltPressed() bool { //gd:InputEventWithModifiers.is_alt_pressed
@@ -301,7 +301,7 @@ func (self class) IsAltPressed() bool { //gd:InputEventWithModifiers.is_alt_pres
 }
 func (self class) SetShiftPressed(pressed bool) { //gd:InputEventWithModifiers.set_shift_pressed
 	r_args := struct{ pressed bool }{pressed}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shift_pressed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_shift_pressed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.pressed))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsShiftPressed() bool { //gd:InputEventWithModifiers.is_shift_pressed
@@ -313,7 +313,7 @@ func (self class) IsShiftPressed() bool { //gd:InputEventWithModifiers.is_shift_
 }
 func (self class) SetCtrlPressed(pressed bool) { //gd:InputEventWithModifiers.set_ctrl_pressed
 	r_args := struct{ pressed bool }{pressed}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ctrl_pressed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ctrl_pressed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.pressed))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCtrlPressed() bool { //gd:InputEventWithModifiers.is_ctrl_pressed
@@ -325,7 +325,7 @@ func (self class) IsCtrlPressed() bool { //gd:InputEventWithModifiers.is_ctrl_pr
 }
 func (self class) SetMetaPressed(pressed bool) { //gd:InputEventWithModifiers.set_meta_pressed
 	r_args := struct{ pressed bool }{pressed}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_meta_pressed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_meta_pressed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.pressed))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsMetaPressed() bool { //gd:InputEventWithModifiers.is_meta_pressed

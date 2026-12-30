@@ -254,7 +254,7 @@ func (self class) GetListenerTransform() Transform3D.BasisOrigin { //gd:AudioLis
 }
 func (self class) SetDopplerTracking(mode DopplerTracking) { //gd:AudioListener3D.set_doppler_tracking
 	r_args := struct{ mode DopplerTracking }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_doppler_tracking, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_doppler_tracking, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDopplerTracking() DopplerTracking { //gd:AudioListener3D.get_doppler_tracking

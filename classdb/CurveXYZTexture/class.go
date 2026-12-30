@@ -237,7 +237,7 @@ func (self Instance) SetCurveZ(value Curve.Instance) Instance { //gd:CurveXYZTex
 
 func (self class) SetWidth(width int64) { //gd:CurveXYZTexture.set_width
 	r_args := struct{ width int64 }{width}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_width, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_width, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.width))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetCurveX(curve [1]gdclass.Curve) { //gd:CurveXYZTexture.set_curve_x

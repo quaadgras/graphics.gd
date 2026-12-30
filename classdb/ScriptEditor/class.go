@@ -387,7 +387,7 @@ func (self class) UnregisterSyntaxHighlighter(syntax_highlighter [1]gdclass.Edit
 }
 func (self class) GotoLine(line_number int64) { //gd:ScriptEditor.goto_line
 	r_args := struct{ line_number int64 }{line_number}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.goto_line, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.goto_line, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.line_number))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCurrentScript() [1]gdclass.Script { //gd:ScriptEditor.get_current_script

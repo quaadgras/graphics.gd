@@ -189,7 +189,7 @@ func (self Instance) SetPosition(value Vector2.XY) Instance { //gd:InputEventGes
 
 func (self class) SetPosition(position Vector2.XY) { //gd:InputEventGesture.set_position
 	r_args := struct{ position Vector2.XY }{position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_position, r_args.position.X, r_args.position.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPosition() Vector2.XY { //gd:InputEventGesture.get_position

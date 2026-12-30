@@ -630,7 +630,7 @@ func (self class) GetRequestedUrl() String.Readable { //gd:WebSocketPeer.get_req
 }
 func (self class) SetNoDelay(enabled bool) { //gd:WebSocketPeer.set_no_delay
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_no_delay, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_no_delay, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCurrentOutboundBufferedAmount() int64 { //gd:WebSocketPeer.get_current_outbound_buffered_amount
@@ -729,7 +729,7 @@ func (self class) GetMaxQueuedPackets() int64 { //gd:WebSocketPeer.get_max_queue
 }
 func (self class) SetHeartbeatInterval(interval float64) { //gd:WebSocketPeer.set_heartbeat_interval
 	r_args := struct{ interval float64 }{interval}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_heartbeat_interval, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_heartbeat_interval, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.interval))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHeartbeatInterval() float64 { //gd:WebSocketPeer.get_heartbeat_interval

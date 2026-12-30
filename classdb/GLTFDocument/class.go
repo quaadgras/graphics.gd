@@ -543,7 +543,7 @@ func (self class) GetRootNodeMode() RootNodeMode { //gd:GLTFDocument.get_root_no
 }
 func (self class) SetTextureMapMode(texture_map_mode TextureMapMode) { //gd:GLTFDocument.set_texture_map_mode
 	r_args := struct{ texture_map_mode TextureMapMode }{texture_map_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_map_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_texture_map_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.texture_map_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureMapMode() TextureMapMode { //gd:GLTFDocument.get_texture_map_mode

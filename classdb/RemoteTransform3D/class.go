@@ -276,7 +276,7 @@ func (self class) ForceUpdateCache() { //gd:RemoteTransform3D.force_update_cache
 }
 func (self class) SetUseGlobalCoordinates(use_global_coordinates bool) { //gd:RemoteTransform3D.set_use_global_coordinates
 	r_args := struct{ use_global_coordinates bool }{use_global_coordinates}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_global_coordinates, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_global_coordinates, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.use_global_coordinates))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUseGlobalCoordinates() bool { //gd:RemoteTransform3D.get_use_global_coordinates
@@ -288,7 +288,7 @@ func (self class) GetUseGlobalCoordinates() bool { //gd:RemoteTransform3D.get_us
 }
 func (self class) SetUpdatePosition(update_remote_position bool) { //gd:RemoteTransform3D.set_update_position
 	r_args := struct{ update_remote_position bool }{update_remote_position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_update_position, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_update_position, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.update_remote_position))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUpdatePosition() bool { //gd:RemoteTransform3D.get_update_position
@@ -300,7 +300,7 @@ func (self class) GetUpdatePosition() bool { //gd:RemoteTransform3D.get_update_p
 }
 func (self class) SetUpdateRotation(update_remote_rotation bool) { //gd:RemoteTransform3D.set_update_rotation
 	r_args := struct{ update_remote_rotation bool }{update_remote_rotation}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_update_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_update_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.update_remote_rotation))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUpdateRotation() bool { //gd:RemoteTransform3D.get_update_rotation
@@ -312,7 +312,7 @@ func (self class) GetUpdateRotation() bool { //gd:RemoteTransform3D.get_update_r
 }
 func (self class) SetUpdateScale(update_remote_scale bool) { //gd:RemoteTransform3D.set_update_scale
 	r_args := struct{ update_remote_scale bool }{update_remote_scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_update_scale, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_update_scale, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.update_remote_scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUpdateScale() bool { //gd:RemoteTransform3D.get_update_scale

@@ -544,7 +544,7 @@ func (self class) GetLabel() String.Readable { //gd:EditorProperty.get_label
 }
 func (self class) SetReadOnly(read_only bool) { //gd:EditorProperty.set_read_only
 	r_args := struct{ read_only bool }{read_only}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_read_only, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_read_only, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.read_only))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsReadOnly() bool { //gd:EditorProperty.is_read_only
@@ -556,7 +556,7 @@ func (self class) IsReadOnly() bool { //gd:EditorProperty.is_read_only
 }
 func (self class) SetDrawLabel(draw_label bool) { //gd:EditorProperty.set_draw_label
 	r_args := struct{ draw_label bool }{draw_label}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_draw_label, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_draw_label, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.draw_label))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDrawLabel() bool { //gd:EditorProperty.is_draw_label
@@ -568,7 +568,7 @@ func (self class) IsDrawLabel() bool { //gd:EditorProperty.is_draw_label
 }
 func (self class) SetDrawBackground(draw_background bool) { //gd:EditorProperty.set_draw_background
 	r_args := struct{ draw_background bool }{draw_background}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_draw_background, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_draw_background, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.draw_background))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDrawBackground() bool { //gd:EditorProperty.is_draw_background
@@ -580,7 +580,7 @@ func (self class) IsDrawBackground() bool { //gd:EditorProperty.is_draw_backgrou
 }
 func (self class) SetCheckable(checkable bool) { //gd:EditorProperty.set_checkable
 	r_args := struct{ checkable bool }{checkable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_checkable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_checkable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.checkable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCheckable() bool { //gd:EditorProperty.is_checkable
@@ -592,7 +592,7 @@ func (self class) IsCheckable() bool { //gd:EditorProperty.is_checkable
 }
 func (self class) SetChecked(checked bool) { //gd:EditorProperty.set_checked
 	r_args := struct{ checked bool }{checked}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_checked, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_checked, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.checked))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsChecked() bool { //gd:EditorProperty.is_checked
@@ -604,7 +604,7 @@ func (self class) IsChecked() bool { //gd:EditorProperty.is_checked
 }
 func (self class) SetDrawWarning(draw_warning bool) { //gd:EditorProperty.set_draw_warning
 	r_args := struct{ draw_warning bool }{draw_warning}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_draw_warning, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_draw_warning, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.draw_warning))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDrawWarning() bool { //gd:EditorProperty.is_draw_warning
@@ -616,7 +616,7 @@ func (self class) IsDrawWarning() bool { //gd:EditorProperty.is_draw_warning
 }
 func (self class) SetKeying(keying bool) { //gd:EditorProperty.set_keying
 	r_args := struct{ keying bool }{keying}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_keying, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_keying, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.keying))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsKeying() bool { //gd:EditorProperty.is_keying
@@ -628,7 +628,7 @@ func (self class) IsKeying() bool { //gd:EditorProperty.is_keying
 }
 func (self class) SetDeletable(deletable bool) { //gd:EditorProperty.set_deletable
 	r_args := struct{ deletable bool }{deletable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_deletable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_deletable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.deletable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDeletable() bool { //gd:EditorProperty.is_deletable
@@ -719,7 +719,7 @@ func (self class) IsSelected() bool { //gd:EditorProperty.is_selected
 }
 func (self class) Select(focusable int64) { //gd:EditorProperty.select_
 	r_args := struct{ focusable int64 }{focusable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.select_, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.select_, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.focusable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetObjectAndProperty(obj [1]gdreference.Object, property String.Name) { //gd:EditorProperty.set_object_and_property

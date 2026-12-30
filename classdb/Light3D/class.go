@@ -699,7 +699,7 @@ func (self Instance) SetEditorOnly(value bool) Instance { //gd:Light3D.editor_on
 
 func (self class) SetEditorOnly(editor_only bool) { //gd:Light3D.set_editor_only
 	r_args := struct{ editor_only bool }{editor_only}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_editor_only, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_editor_only, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.editor_only))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEditorOnly() bool { //gd:Light3D.is_editor_only
@@ -726,7 +726,7 @@ func (self class) GetParam(param Param) float64 { //gd:Light3D.get_param
 }
 func (self class) SetShadow(enabled bool) { //gd:Light3D.set_shadow
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shadow, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_shadow, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HasShadow() bool { //gd:Light3D.has_shadow
@@ -738,7 +738,7 @@ func (self class) HasShadow() bool { //gd:Light3D.has_shadow
 }
 func (self class) SetNegative(enabled bool) { //gd:Light3D.set_negative
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_negative, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_negative, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsNegative() bool { //gd:Light3D.is_negative
@@ -750,7 +750,7 @@ func (self class) IsNegative() bool { //gd:Light3D.is_negative
 }
 func (self class) SetCullMask(cull_mask int64) { //gd:Light3D.set_cull_mask
 	r_args := struct{ cull_mask int64 }{cull_mask}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cull_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_cull_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.cull_mask))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCullMask() int64 { //gd:Light3D.get_cull_mask
@@ -762,7 +762,7 @@ func (self class) GetCullMask() int64 { //gd:Light3D.get_cull_mask
 }
 func (self class) SetEnableDistanceFade(enable bool) { //gd:Light3D.set_enable_distance_fade
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_enable_distance_fade, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_enable_distance_fade, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDistanceFadeEnabled() bool { //gd:Light3D.is_distance_fade_enabled
@@ -774,7 +774,7 @@ func (self class) IsDistanceFadeEnabled() bool { //gd:Light3D.is_distance_fade_e
 }
 func (self class) SetDistanceFadeBegin(distance float64) { //gd:Light3D.set_distance_fade_begin
 	r_args := struct{ distance float64 }{distance}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_distance_fade_begin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_distance_fade_begin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.distance))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDistanceFadeBegin() float64 { //gd:Light3D.get_distance_fade_begin
@@ -786,7 +786,7 @@ func (self class) GetDistanceFadeBegin() float64 { //gd:Light3D.get_distance_fad
 }
 func (self class) SetDistanceFadeShadow(distance float64) { //gd:Light3D.set_distance_fade_shadow
 	r_args := struct{ distance float64 }{distance}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_distance_fade_shadow, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_distance_fade_shadow, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.distance))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDistanceFadeShadow() float64 { //gd:Light3D.get_distance_fade_shadow
@@ -798,7 +798,7 @@ func (self class) GetDistanceFadeShadow() float64 { //gd:Light3D.get_distance_fa
 }
 func (self class) SetDistanceFadeLength(distance float64) { //gd:Light3D.set_distance_fade_length
 	r_args := struct{ distance float64 }{distance}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_distance_fade_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_distance_fade_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.distance))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDistanceFadeLength() float64 { //gd:Light3D.get_distance_fade_length
@@ -822,7 +822,7 @@ func (self class) GetColor() Color.RGBA { //gd:Light3D.get_color
 }
 func (self class) SetShadowReverseCullFace(enable bool) { //gd:Light3D.set_shadow_reverse_cull_face
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shadow_reverse_cull_face, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_shadow_reverse_cull_face, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetShadowReverseCullFace() bool { //gd:Light3D.get_shadow_reverse_cull_face
@@ -834,7 +834,7 @@ func (self class) GetShadowReverseCullFace() bool { //gd:Light3D.get_shadow_reve
 }
 func (self class) SetShadowCasterMask(caster_mask int64) { //gd:Light3D.set_shadow_caster_mask
 	r_args := struct{ caster_mask int64 }{caster_mask}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shadow_caster_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_shadow_caster_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.caster_mask))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetShadowCasterMask() int64 { //gd:Light3D.get_shadow_caster_mask
@@ -846,7 +846,7 @@ func (self class) GetShadowCasterMask() int64 { //gd:Light3D.get_shadow_caster_m
 }
 func (self class) SetAllowContactShadows(enabled bool) { //gd:Light3D.set_allow_contact_shadows
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_allow_contact_shadows, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_allow_contact_shadows, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAllowContactShadows() bool { //gd:Light3D.get_allow_contact_shadows
@@ -858,7 +858,7 @@ func (self class) GetAllowContactShadows() bool { //gd:Light3D.get_allow_contact
 }
 func (self class) SetBakeMode(bake_mode BakeMode) { //gd:Light3D.set_bake_mode
 	r_args := struct{ bake_mode BakeMode }{bake_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bake_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bake_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.bake_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBakeMode() BakeMode { //gd:Light3D.get_bake_mode
@@ -883,7 +883,7 @@ func (self class) GetProjector() [1]gdclass.Texture2D { //gd:Light3D.get_project
 }
 func (self class) SetTemperature(temperature float64) { //gd:Light3D.set_temperature
 	r_args := struct{ temperature float64 }{temperature}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_temperature, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_temperature, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.temperature))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTemperature() float64 { //gd:Light3D.get_temperature

@@ -433,7 +433,7 @@ func (self class) GetInboundBufferSize() int64 { //gd:WebSocketMultiplayerPeer.g
 }
 func (self class) SetInboundBufferSize(buffer_size int64) { //gd:WebSocketMultiplayerPeer.set_inbound_buffer_size
 	r_args := struct{ buffer_size int64 }{buffer_size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_inbound_buffer_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_inbound_buffer_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.buffer_size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOutboundBufferSize() int64 { //gd:WebSocketMultiplayerPeer.get_outbound_buffer_size
@@ -445,7 +445,7 @@ func (self class) GetOutboundBufferSize() int64 { //gd:WebSocketMultiplayerPeer.
 }
 func (self class) SetOutboundBufferSize(buffer_size int64) { //gd:WebSocketMultiplayerPeer.set_outbound_buffer_size
 	r_args := struct{ buffer_size int64 }{buffer_size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_outbound_buffer_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_outbound_buffer_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.buffer_size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHandshakeTimeout() float64 { //gd:WebSocketMultiplayerPeer.get_handshake_timeout
@@ -457,12 +457,12 @@ func (self class) GetHandshakeTimeout() float64 { //gd:WebSocketMultiplayerPeer.
 }
 func (self class) SetHandshakeTimeout(timeout float64) { //gd:WebSocketMultiplayerPeer.set_handshake_timeout
 	r_args := struct{ timeout float64 }{timeout}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_handshake_timeout, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_handshake_timeout, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.timeout))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetMaxQueuedPackets(max_queued_packets int64) { //gd:WebSocketMultiplayerPeer.set_max_queued_packets
 	r_args := struct{ max_queued_packets int64 }{max_queued_packets}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_queued_packets, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_max_queued_packets, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.max_queued_packets))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxQueuedPackets() int64 { //gd:WebSocketMultiplayerPeer.get_max_queued_packets

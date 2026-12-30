@@ -322,7 +322,7 @@ func (self class) GetSuffix() String.Readable { //gd:EditorSpinSlider.get_suffix
 }
 func (self class) SetReadOnly(read_only bool) { //gd:EditorSpinSlider.set_read_only
 	r_args := struct{ read_only bool }{read_only}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_read_only, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_read_only, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.read_only))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsReadOnly() bool { //gd:EditorSpinSlider.is_read_only
@@ -334,7 +334,7 @@ func (self class) IsReadOnly() bool { //gd:EditorSpinSlider.is_read_only
 }
 func (self class) SetFlat(flat bool) { //gd:EditorSpinSlider.set_flat
 	r_args := struct{ flat bool }{flat}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flat, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_flat, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.flat))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFlat() bool { //gd:EditorSpinSlider.is_flat
@@ -346,7 +346,7 @@ func (self class) IsFlat() bool { //gd:EditorSpinSlider.is_flat
 }
 func (self class) SetControlState(state ControlState) { //gd:EditorSpinSlider.set_control_state
 	r_args := struct{ state ControlState }{state}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_control_state, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_control_state, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.state))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetControlState() ControlState { //gd:EditorSpinSlider.get_control_state
@@ -358,7 +358,7 @@ func (self class) GetControlState() ControlState { //gd:EditorSpinSlider.get_con
 }
 func (self class) SetHideSlider(hide_slider bool) { //gd:EditorSpinSlider.set_hide_slider
 	r_args := struct{ hide_slider bool }{hide_slider}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_hide_slider, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_hide_slider, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.hide_slider))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsHidingSlider() bool { //gd:EditorSpinSlider.is_hiding_slider
@@ -370,7 +370,7 @@ func (self class) IsHidingSlider() bool { //gd:EditorSpinSlider.is_hiding_slider
 }
 func (self class) SetEditingInteger(editing_integer bool) { //gd:EditorSpinSlider.set_editing_integer
 	r_args := struct{ editing_integer bool }{editing_integer}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_editing_integer, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_editing_integer, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.editing_integer))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEditingInteger() bool { //gd:EditorSpinSlider.is_editing_integer
@@ -382,7 +382,7 @@ func (self class) IsEditingInteger() bool { //gd:EditorSpinSlider.is_editing_int
 }
 func (self class) SetDeferredDragModeEnabled(enabled bool) { //gd:EditorSpinSlider.set_deferred_drag_mode_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_deferred_drag_mode_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_deferred_drag_mode_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDeferredDragModeEnabled() bool { //gd:EditorSpinSlider.is_deferred_drag_mode_enabled

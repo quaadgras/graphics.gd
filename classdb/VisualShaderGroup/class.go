@@ -506,7 +506,7 @@ func (self class) InsertInputPort(id int64, atype VisualShaderNode.PortType, nam
 }
 func (self class) RemoveInputPort(id int64) { //gd:VisualShaderGroup.remove_input_port
 	r_args := struct{ id int64 }{id}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_input_port, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_input_port, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.id))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MoveInputPort(from int64, to int64) { //gd:VisualShaderGroup.move_input_port
@@ -536,7 +536,7 @@ func (self class) SetInputPortType(id int64, atype VisualShaderNode.PortType) { 
 }
 func (self class) SetInputPortCount(count int64) { //gd:VisualShaderGroup.set_input_port_count
 	r_args := struct{ count int64 }{count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_input_port_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_input_port_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInputPortCount() int64 { //gd:VisualShaderGroup.get_input_port_count
@@ -574,7 +574,7 @@ func (self class) InsertOutputPort(id int64, atype VisualShaderNode.PortType, na
 }
 func (self class) RemoveOutputPort(id int64) { //gd:VisualShaderGroup.remove_output_port
 	r_args := struct{ id int64 }{id}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_output_port, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_output_port, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.id))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MoveOutputPort(from int64, to int64) { //gd:VisualShaderGroup.move_output_port
@@ -604,7 +604,7 @@ func (self class) SetOutputPortType(id int64, atype VisualShaderNode.PortType) {
 }
 func (self class) SetOutputPortCount(count int64) { //gd:VisualShaderGroup.set_output_port_count
 	r_args := struct{ count int64 }{count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_output_port_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_output_port_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOutputPortCount() int64 { //gd:VisualShaderGroup.get_output_port_count
@@ -676,7 +676,7 @@ func (self class) GetValidNodeId() int64 { //gd:VisualShaderGroup.get_valid_node
 }
 func (self class) RemoveNode(id int64) { //gd:VisualShaderGroup.remove_node
 	r_args := struct{ id int64 }{id}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_node, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_node, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.id))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ReplaceNode(id int64, new_class String.Name) { //gd:VisualShaderGroup.replace_node
@@ -761,7 +761,7 @@ func (self class) AttachNodeToFrame(id int64, frame_ int64) { //gd:VisualShaderG
 }
 func (self class) DetachNodeFromFrame(id int64) { //gd:VisualShaderGroup.detach_node_from_frame
 	r_args := struct{ id int64 }{id}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.detach_node_from_frame, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.detach_node_from_frame, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.id))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsVisualShaderGroup() Advanced         { return Advanced(o) }

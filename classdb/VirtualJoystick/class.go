@@ -351,7 +351,7 @@ func (self Instance) SetVisibilityMode(value VisibilityMode) Instance { //gd:Vir
 
 func (self class) SetJoystickMode(mode JoystickMode) { //gd:VirtualJoystick.set_joystick_mode
 	r_args := struct{ mode JoystickMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_joystick_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_joystick_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJoystickMode() JoystickMode { //gd:VirtualJoystick.get_joystick_mode
@@ -363,7 +363,7 @@ func (self class) GetJoystickMode() JoystickMode { //gd:VirtualJoystick.get_joys
 }
 func (self class) SetJoystickSize(size float64) { //gd:VirtualJoystick.set_joystick_size
 	r_args := struct{ size float64 }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_joystick_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_joystick_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJoystickSize() float64 { //gd:VirtualJoystick.get_joystick_size
@@ -375,7 +375,7 @@ func (self class) GetJoystickSize() float64 { //gd:VirtualJoystick.get_joystick_
 }
 func (self class) SetTipSize(size float64) { //gd:VirtualJoystick.set_tip_size
 	r_args := struct{ size float64 }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tip_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_tip_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTipSize() float64 { //gd:VirtualJoystick.get_tip_size
@@ -387,7 +387,7 @@ func (self class) GetTipSize() float64 { //gd:VirtualJoystick.get_tip_size
 }
 func (self class) SetDeadzoneRatio(ratio float64) { //gd:VirtualJoystick.set_deadzone_ratio
 	r_args := struct{ ratio float64 }{ratio}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_deadzone_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_deadzone_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.ratio))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDeadzoneRatio() float64 { //gd:VirtualJoystick.get_deadzone_ratio
@@ -399,7 +399,7 @@ func (self class) GetDeadzoneRatio() float64 { //gd:VirtualJoystick.get_deadzone
 }
 func (self class) SetClampzoneRatio(ratio float64) { //gd:VirtualJoystick.set_clampzone_ratio
 	r_args := struct{ ratio float64 }{ratio}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_clampzone_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_clampzone_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.ratio))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetClampzoneRatio() float64 { //gd:VirtualJoystick.get_clampzone_ratio
@@ -411,7 +411,7 @@ func (self class) GetClampzoneRatio() float64 { //gd:VirtualJoystick.get_clampzo
 }
 func (self class) SetInitialOffsetRatio(ratio Vector2.XY) { //gd:VirtualJoystick.set_initial_offset_ratio
 	r_args := struct{ ratio Vector2.XY }{ratio}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_initial_offset_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_initial_offset_ratio, r_args.ratio.X, r_args.ratio.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInitialOffsetRatio() Vector2.XY { //gd:VirtualJoystick.get_initial_offset_ratio
@@ -475,7 +475,7 @@ func (self class) GetActionDown() String.Name { //gd:VirtualJoystick.get_action_
 }
 func (self class) SetVisibilityMode(mode VisibilityMode) { //gd:VirtualJoystick.set_visibility_mode
 	r_args := struct{ mode VisibilityMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visibility_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_visibility_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVisibilityMode() VisibilityMode { //gd:VirtualJoystick.get_visibility_mode

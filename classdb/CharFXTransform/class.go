@@ -464,7 +464,7 @@ func (self class) GetOffset() Vector2.XY { //gd:CharFXTransform.get_offset
 }
 func (self class) SetOffset(offset Vector2.XY) { //gd:CharFXTransform.set_offset
 	r_args := struct{ offset Vector2.XY }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_offset, r_args.offset.X, r_args.offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetColor() Color.RGBA { //gd:CharFXTransform.get_color

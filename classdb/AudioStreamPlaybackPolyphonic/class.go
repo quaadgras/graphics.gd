@@ -303,7 +303,7 @@ func (self class) IsStreamPlaying(stream int64) bool { //gd:AudioStreamPlaybackP
 }
 func (self class) StopStream(stream int64) { //gd:AudioStreamPlaybackPolyphonic.stop_stream
 	r_args := struct{ stream int64 }{stream}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.stop_stream, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.stop_stream, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.stream))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsAudioStreamPlaybackPolyphonic() Advanced         { return Advanced(o) }

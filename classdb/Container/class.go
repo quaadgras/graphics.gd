@@ -301,7 +301,7 @@ func (self class) FitChildInRect(child [1]gdclass.Control, rect Rect2.PositionSi
 }
 func (self class) SetAccessibilityRegion(region bool) { //gd:Container.set_accessibility_region
 	r_args := struct{ region bool }{region}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_accessibility_region, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_accessibility_region, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.region))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAccessibilityRegion() bool { //gd:Container.is_accessibility_region

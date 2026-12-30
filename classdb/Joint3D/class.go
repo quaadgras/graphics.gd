@@ -286,7 +286,7 @@ func (self class) GetNodeB() Path.ToNode { //gd:Joint3D.get_node_b
 }
 func (self class) SetSolverPriority(priority int64) { //gd:Joint3D.set_solver_priority
 	r_args := struct{ priority int64 }{priority}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_solver_priority, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_solver_priority, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.priority))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSolverPriority() int64 { //gd:Joint3D.get_solver_priority
@@ -298,7 +298,7 @@ func (self class) GetSolverPriority() int64 { //gd:Joint3D.get_solver_priority
 }
 func (self class) SetExcludeNodesFromCollision(enable bool) { //gd:Joint3D.set_exclude_nodes_from_collision
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_exclude_nodes_from_collision, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_exclude_nodes_from_collision, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetExcludeNodesFromCollision() bool { //gd:Joint3D.get_exclude_nodes_from_collision

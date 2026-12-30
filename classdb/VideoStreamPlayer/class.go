@@ -448,7 +448,7 @@ func (self class) IsPlaying() bool { //gd:VideoStreamPlayer.is_playing
 }
 func (self class) SetPaused(paused bool) { //gd:VideoStreamPlayer.set_paused
 	r_args := struct{ paused bool }{paused}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_paused, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_paused, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.paused))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPaused() bool { //gd:VideoStreamPlayer.is_paused
@@ -484,7 +484,7 @@ func (self class) GetVolume() float64 { //gd:VideoStreamPlayer.get_volume
 }
 func (self class) SetVolumeDb(db float64) { //gd:VideoStreamPlayer.set_volume_db
 	r_args := struct{ db float64 }{db}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_volume_db, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_volume_db, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.db))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVolumeDb() float64 { //gd:VideoStreamPlayer.get_volume_db
@@ -496,7 +496,7 @@ func (self class) GetVolumeDb() float64 { //gd:VideoStreamPlayer.get_volume_db
 }
 func (self class) SetSpeedScale(speed_scale float64) { //gd:VideoStreamPlayer.set_speed_scale
 	r_args := struct{ speed_scale float64 }{speed_scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_speed_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_speed_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.speed_scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSpeedScale() float64 { //gd:VideoStreamPlayer.get_speed_scale
@@ -508,7 +508,7 @@ func (self class) GetSpeedScale() float64 { //gd:VideoStreamPlayer.get_speed_sca
 }
 func (self class) SetAudioTrack(track int64) { //gd:VideoStreamPlayer.set_audio_track
 	r_args := struct{ track int64 }{track}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_audio_track, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_audio_track, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.track))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAudioTrack() int64 { //gd:VideoStreamPlayer.get_audio_track
@@ -534,7 +534,7 @@ func (self class) GetStreamLength() float64 { //gd:VideoStreamPlayer.get_stream_
 }
 func (self class) SetStreamPosition(position float64) { //gd:VideoStreamPlayer.set_stream_position
 	r_args := struct{ position float64 }{position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stream_position, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_stream_position, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.position))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStreamPosition() float64 { //gd:VideoStreamPlayer.get_stream_position
@@ -558,7 +558,7 @@ func (self class) HasAutoplay() bool { //gd:VideoStreamPlayer.has_autoplay
 }
 func (self class) SetExpand(enable bool) { //gd:VideoStreamPlayer.set_expand
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_expand, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_expand, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HasExpand() bool { //gd:VideoStreamPlayer.has_expand

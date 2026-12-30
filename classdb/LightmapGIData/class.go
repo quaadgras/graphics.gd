@@ -279,7 +279,7 @@ func (self class) GetShadowmaskTextures() Array.Contains[[1]gdclass.TextureLayer
 }
 func (self class) SetUsesSphericalHarmonics(uses_spherical_harmonics bool) { //gd:LightmapGIData.set_uses_spherical_harmonics
 	r_args := struct{ uses_spherical_harmonics bool }{uses_spherical_harmonics}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_uses_spherical_harmonics, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_uses_spherical_harmonics, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.uses_spherical_harmonics))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingSphericalHarmonics() bool { //gd:LightmapGIData.is_using_spherical_harmonics

@@ -1653,7 +1653,7 @@ func (self class) GetVisibleRect() Rect2.PositionSize { //gd:Viewport.get_visibl
 }
 func (self class) SetTransparentBackground(enable bool) { //gd:Viewport.set_transparent_background
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_transparent_background, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_transparent_background, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HasTransparentBackground() bool { //gd:Viewport.has_transparent_background
@@ -1665,7 +1665,7 @@ func (self class) HasTransparentBackground() bool { //gd:Viewport.has_transparen
 }
 func (self class) SetUseHdr2d(enable bool) { //gd:Viewport.set_use_hdr_2d
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_hdr_2d, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_hdr_2d, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingHdr2d() bool { //gd:Viewport.is_using_hdr_2d
@@ -1677,7 +1677,7 @@ func (self class) IsUsingHdr2d() bool { //gd:Viewport.is_using_hdr_2d
 }
 func (self class) SetMsaa2d(msaa MSAA) { //gd:Viewport.set_msaa_2d
 	r_args := struct{ msaa MSAA }{msaa}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_msaa_2d, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_msaa_2d, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.msaa))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMsaa2d() MSAA { //gd:Viewport.get_msaa_2d
@@ -1689,7 +1689,7 @@ func (self class) GetMsaa2d() MSAA { //gd:Viewport.get_msaa_2d
 }
 func (self class) SetMsaa3d(msaa MSAA) { //gd:Viewport.set_msaa_3d
 	r_args := struct{ msaa MSAA }{msaa}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_msaa_3d, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_msaa_3d, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.msaa))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMsaa3d() MSAA { //gd:Viewport.get_msaa_3d
@@ -1701,7 +1701,7 @@ func (self class) GetMsaa3d() MSAA { //gd:Viewport.get_msaa_3d
 }
 func (self class) SetScreenSpaceAa(screen_space_aa ScreenSpaceAA) { //gd:Viewport.set_screen_space_aa
 	r_args := struct{ screen_space_aa ScreenSpaceAA }{screen_space_aa}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_screen_space_aa, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_screen_space_aa, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.screen_space_aa))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetScreenSpaceAa() ScreenSpaceAA { //gd:Viewport.get_screen_space_aa
@@ -1713,7 +1713,7 @@ func (self class) GetScreenSpaceAa() ScreenSpaceAA { //gd:Viewport.get_screen_sp
 }
 func (self class) SetUseTaa(enable bool) { //gd:Viewport.set_use_taa
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_taa, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_taa, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingTaa() bool { //gd:Viewport.is_using_taa
@@ -1725,7 +1725,7 @@ func (self class) IsUsingTaa() bool { //gd:Viewport.is_using_taa
 }
 func (self class) SetUseDebanding(enable bool) { //gd:Viewport.set_use_debanding
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_debanding, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_debanding, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingDebanding() bool { //gd:Viewport.is_using_debanding
@@ -1737,7 +1737,7 @@ func (self class) IsUsingDebanding() bool { //gd:Viewport.is_using_debanding
 }
 func (self class) SetUseOcclusionCulling(enable bool) { //gd:Viewport.set_use_occlusion_culling
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_occlusion_culling, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_occlusion_culling, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingOcclusionCulling() bool { //gd:Viewport.is_using_occlusion_culling
@@ -1749,7 +1749,7 @@ func (self class) IsUsingOcclusionCulling() bool { //gd:Viewport.is_using_occlus
 }
 func (self class) SetDebugDraw(debug_draw DebugDraw) { //gd:Viewport.set_debug_draw
 	r_args := struct{ debug_draw DebugDraw }{debug_draw}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_debug_draw, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_debug_draw, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.debug_draw))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDebugDraw() DebugDraw { //gd:Viewport.get_debug_draw
@@ -1761,7 +1761,7 @@ func (self class) GetDebugDraw() DebugDraw { //gd:Viewport.get_debug_draw
 }
 func (self class) SetUseOversampling(enable bool) { //gd:Viewport.set_use_oversampling
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_oversampling, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_oversampling, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingOversampling() bool { //gd:Viewport.is_using_oversampling
@@ -1773,7 +1773,7 @@ func (self class) IsUsingOversampling() bool { //gd:Viewport.is_using_oversampli
 }
 func (self class) SetOversamplingOverride(oversampling float64) { //gd:Viewport.set_oversampling_override
 	r_args := struct{ oversampling float64 }{oversampling}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_oversampling_override, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_oversampling_override, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.oversampling))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOversamplingOverride() float64 { //gd:Viewport.get_oversampling_override
@@ -1809,7 +1809,7 @@ func (self class) GetTexture() [1]gdclass.ViewportTexture { //gd:Viewport.get_te
 }
 func (self class) SetPhysicsObjectPicking(enable bool) { //gd:Viewport.set_physics_object_picking
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_physics_object_picking, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_physics_object_picking, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPhysicsObjectPicking() bool { //gd:Viewport.get_physics_object_picking
@@ -1821,7 +1821,7 @@ func (self class) GetPhysicsObjectPicking() bool { //gd:Viewport.get_physics_obj
 }
 func (self class) SetPhysicsObjectPickingSort(enable bool) { //gd:Viewport.set_physics_object_picking_sort
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_physics_object_picking_sort, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_physics_object_picking_sort, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPhysicsObjectPickingSort() bool { //gd:Viewport.get_physics_object_picking_sort
@@ -1884,7 +1884,7 @@ func (self class) GetMousePosition() Vector2.XY { //gd:Viewport.get_mouse_positi
 }
 func (self class) WarpMouse(position Vector2.XY) { //gd:Viewport.warp_mouse
 	r_args := struct{ position Vector2.XY }{position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.warp_mouse, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.warp_mouse, r_args.position.X, r_args.position.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) UpdateMouseCursorState() { //gd:Viewport.update_mouse_cursor_state
@@ -1952,7 +1952,7 @@ func (self class) GuiGetHoveredControl() [1]gdclass.Control { //gd:Viewport.gui_
 }
 func (self class) SetDisableInput(disable bool) { //gd:Viewport.set_disable_input
 	r_args := struct{ disable bool }{disable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_disable_input, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_disable_input, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.disable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsInputDisabled() bool { //gd:Viewport.is_input_disabled
@@ -1964,7 +1964,7 @@ func (self class) IsInputDisabled() bool { //gd:Viewport.is_input_disabled
 }
 func (self class) SetPositionalShadowAtlasSize(size int64) { //gd:Viewport.set_positional_shadow_atlas_size
 	r_args := struct{ size int64 }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_positional_shadow_atlas_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_positional_shadow_atlas_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPositionalShadowAtlasSize() int64 { //gd:Viewport.get_positional_shadow_atlas_size
@@ -1976,7 +1976,7 @@ func (self class) GetPositionalShadowAtlasSize() int64 { //gd:Viewport.get_posit
 }
 func (self class) SetPositionalShadowAtlas16Bits(enable bool) { //gd:Viewport.set_positional_shadow_atlas_16_bits
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_positional_shadow_atlas_16_bits, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_positional_shadow_atlas_16_bits, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPositionalShadowAtlas16Bits() bool { //gd:Viewport.get_positional_shadow_atlas_16_bits
@@ -1988,7 +1988,7 @@ func (self class) GetPositionalShadowAtlas16Bits() bool { //gd:Viewport.get_posi
 }
 func (self class) SetSnapControlsToPixels(enabled bool) { //gd:Viewport.set_snap_controls_to_pixels
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_snap_controls_to_pixels, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_snap_controls_to_pixels, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSnapControlsToPixelsEnabled() bool { //gd:Viewport.is_snap_controls_to_pixels_enabled
@@ -2000,7 +2000,7 @@ func (self class) IsSnapControlsToPixelsEnabled() bool { //gd:Viewport.is_snap_c
 }
 func (self class) SetSnap2dTransformsToPixel(enabled bool) { //gd:Viewport.set_snap_2d_transforms_to_pixel
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_snap_2d_transforms_to_pixel, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_snap_2d_transforms_to_pixel, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSnap2dTransformsToPixelEnabled() bool { //gd:Viewport.is_snap_2d_transforms_to_pixel_enabled
@@ -2012,7 +2012,7 @@ func (self class) IsSnap2dTransformsToPixelEnabled() bool { //gd:Viewport.is_sna
 }
 func (self class) SetSnap2dVerticesToPixel(enabled bool) { //gd:Viewport.set_snap_2d_vertices_to_pixel
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_snap_2d_vertices_to_pixel, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_snap_2d_vertices_to_pixel, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSnap2dVerticesToPixelEnabled() bool { //gd:Viewport.is_snap_2d_vertices_to_pixel_enabled
@@ -2051,7 +2051,7 @@ func (self class) IsInputHandled() bool { //gd:Viewport.is_input_handled
 }
 func (self class) SetHandleInputLocally(enable bool) { //gd:Viewport.set_handle_input_locally
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_handle_input_locally, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_handle_input_locally, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsHandlingInputLocally() bool { //gd:Viewport.is_handling_input_locally
@@ -2065,7 +2065,7 @@ func (self class) SetDefaultCanvasItemTextureFilter(mode DefaultCanvasItemTextur
 	r_args := struct {
 		mode DefaultCanvasItemTextureFilter
 	}{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_default_canvas_item_texture_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_default_canvas_item_texture_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDefaultCanvasItemTextureFilter() DefaultCanvasItemTextureFilter { //gd:Viewport.get_default_canvas_item_texture_filter
@@ -2077,7 +2077,7 @@ func (self class) GetDefaultCanvasItemTextureFilter() DefaultCanvasItemTextureFi
 }
 func (self class) SetEmbeddingSubwindows(enable bool) { //gd:Viewport.set_embedding_subwindows
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_embedding_subwindows, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_embedding_subwindows, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEmbeddingSubwindows() bool { //gd:Viewport.is_embedding_subwindows
@@ -2096,7 +2096,7 @@ func (self class) GetEmbeddedSubwindows() Array.Contains[[1]gdclass.Window] { //
 }
 func (self class) SetDragThreshold(threshold int64) { //gd:Viewport.set_drag_threshold
 	r_args := struct{ threshold int64 }{threshold}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_drag_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_drag_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.threshold))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDragThreshold() int64 { //gd:Viewport.get_drag_threshold
@@ -2108,7 +2108,7 @@ func (self class) GetDragThreshold() int64 { //gd:Viewport.get_drag_threshold
 }
 func (self class) SetCanvasCullMask(mask int64) { //gd:Viewport.set_canvas_cull_mask
 	r_args := struct{ mask int64 }{mask}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_canvas_cull_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_canvas_cull_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mask))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCanvasCullMask() int64 { //gd:Viewport.get_canvas_cull_mask
@@ -2137,7 +2137,7 @@ func (self class) SetDefaultCanvasItemTextureRepeat(mode DefaultCanvasItemTextur
 	r_args := struct {
 		mode DefaultCanvasItemTextureRepeat
 	}{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_default_canvas_item_texture_repeat, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_default_canvas_item_texture_repeat, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDefaultCanvasItemTextureRepeat() DefaultCanvasItemTextureRepeat { //gd:Viewport.get_default_canvas_item_texture_repeat
@@ -2149,7 +2149,7 @@ func (self class) GetDefaultCanvasItemTextureRepeat() DefaultCanvasItemTextureRe
 }
 func (self class) SetSdfOversize(oversize SDFOversize) { //gd:Viewport.set_sdf_oversize
 	r_args := struct{ oversize SDFOversize }{oversize}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sdf_oversize, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sdf_oversize, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.oversize))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSdfOversize() SDFOversize { //gd:Viewport.get_sdf_oversize
@@ -2161,7 +2161,7 @@ func (self class) GetSdfOversize() SDFOversize { //gd:Viewport.get_sdf_oversize
 }
 func (self class) SetSdfScale(scale SDFScale) { //gd:Viewport.set_sdf_scale
 	r_args := struct{ scale SDFScale }{scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sdf_scale, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sdf_scale, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSdfScale() SDFScale { //gd:Viewport.get_sdf_scale
@@ -2173,7 +2173,7 @@ func (self class) GetSdfScale() SDFScale { //gd:Viewport.get_sdf_scale
 }
 func (self class) SetMeshLodThreshold(pixels float64) { //gd:Viewport.set_mesh_lod_threshold
 	r_args := struct{ pixels float64 }{pixels}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mesh_lod_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_mesh_lod_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.pixels))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMeshLodThreshold() float64 { //gd:Viewport.get_mesh_lod_threshold
@@ -2185,7 +2185,7 @@ func (self class) GetMeshLodThreshold() float64 { //gd:Viewport.get_mesh_lod_thr
 }
 func (self class) SetAsAudioListener2d(enable bool) { //gd:Viewport.set_as_audio_listener_2d
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_as_audio_listener_2d, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_as_audio_listener_2d, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAudioListener2d() bool { //gd:Viewport.is_audio_listener_2d
@@ -2231,7 +2231,7 @@ func (self class) FindWorld3d() [1]gdclass.World3D { //gd:Viewport.find_world_3d
 }
 func (self class) SetUseOwnWorld3d(enable bool) { //gd:Viewport.set_use_own_world_3d
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_own_world_3d, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_own_world_3d, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingOwnWorld3d() bool { //gd:Viewport.is_using_own_world_3d
@@ -2257,7 +2257,7 @@ func (self class) GetCamera3d() [1]gdclass.Camera3D { //gd:Viewport.get_camera_3
 }
 func (self class) SetAsAudioListener3d(enable bool) { //gd:Viewport.set_as_audio_listener_3d
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_as_audio_listener_3d, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_as_audio_listener_3d, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAudioListener3d() bool { //gd:Viewport.is_audio_listener_3d
@@ -2269,7 +2269,7 @@ func (self class) IsAudioListener3d() bool { //gd:Viewport.is_audio_listener_3d
 }
 func (self class) SetDisable3d(disable bool) { //gd:Viewport.set_disable_3d
 	r_args := struct{ disable bool }{disable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_disable_3d, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_disable_3d, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.disable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Is3dDisabled() bool { //gd:Viewport.is_3d_disabled
@@ -2281,7 +2281,7 @@ func (self class) Is3dDisabled() bool { //gd:Viewport.is_3d_disabled
 }
 func (self class) SetUseXr(use bool) { //gd:Viewport.set_use_xr
 	r_args := struct{ use bool }{use}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_xr, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_xr, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.use))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingXr() bool { //gd:Viewport.is_using_xr
@@ -2293,7 +2293,7 @@ func (self class) IsUsingXr() bool { //gd:Viewport.is_using_xr
 }
 func (self class) SetScaling3dMode(scaling_3d_mode Scaling3DMode) { //gd:Viewport.set_scaling_3d_mode
 	r_args := struct{ scaling_3d_mode Scaling3DMode }{scaling_3d_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scaling_3d_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_scaling_3d_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.scaling_3d_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetScaling3dMode() Scaling3DMode { //gd:Viewport.get_scaling_3d_mode
@@ -2305,7 +2305,7 @@ func (self class) GetScaling3dMode() Scaling3DMode { //gd:Viewport.get_scaling_3
 }
 func (self class) SetScaling3dScale(scale float64) { //gd:Viewport.set_scaling_3d_scale
 	r_args := struct{ scale float64 }{scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scaling_3d_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_scaling_3d_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetScaling3dScale() float64 { //gd:Viewport.get_scaling_3d_scale
@@ -2317,7 +2317,7 @@ func (self class) GetScaling3dScale() float64 { //gd:Viewport.get_scaling_3d_sca
 }
 func (self class) SetFsrSharpness(fsr_sharpness float64) { //gd:Viewport.set_fsr_sharpness
 	r_args := struct{ fsr_sharpness float64 }{fsr_sharpness}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fsr_sharpness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fsr_sharpness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.fsr_sharpness))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFsrSharpness() float64 { //gd:Viewport.get_fsr_sharpness
@@ -2329,7 +2329,7 @@ func (self class) GetFsrSharpness() float64 { //gd:Viewport.get_fsr_sharpness
 }
 func (self class) SetTextureMipmapBias(texture_mipmap_bias float64) { //gd:Viewport.set_texture_mipmap_bias
 	r_args := struct{ texture_mipmap_bias float64 }{texture_mipmap_bias}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_mipmap_bias, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_texture_mipmap_bias, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.texture_mipmap_bias))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureMipmapBias() float64 { //gd:Viewport.get_texture_mipmap_bias
@@ -2341,7 +2341,7 @@ func (self class) GetTextureMipmapBias() float64 { //gd:Viewport.get_texture_mip
 }
 func (self class) SetAnisotropicFilteringLevel(anisotropic_filtering_level AnisotropicFiltering) { //gd:Viewport.set_anisotropic_filtering_level
 	r_args := struct{ anisotropic_filtering_level AnisotropicFiltering }{anisotropic_filtering_level}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_anisotropic_filtering_level, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_anisotropic_filtering_level, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.anisotropic_filtering_level))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAnisotropicFilteringLevel() AnisotropicFiltering { //gd:Viewport.get_anisotropic_filtering_level
@@ -2353,7 +2353,7 @@ func (self class) GetAnisotropicFilteringLevel() AnisotropicFiltering { //gd:Vie
 }
 func (self class) SetVrsMode(mode VRSMode) { //gd:Viewport.set_vrs_mode
 	r_args := struct{ mode VRSMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vrs_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_vrs_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVrsMode() VRSMode { //gd:Viewport.get_vrs_mode
@@ -2365,7 +2365,7 @@ func (self class) GetVrsMode() VRSMode { //gd:Viewport.get_vrs_mode
 }
 func (self class) SetVrsUpdateMode(mode VRSUpdateMode) { //gd:Viewport.set_vrs_update_mode
 	r_args := struct{ mode VRSUpdateMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vrs_update_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_vrs_update_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVrsUpdateMode() VRSUpdateMode { //gd:Viewport.get_vrs_update_mode

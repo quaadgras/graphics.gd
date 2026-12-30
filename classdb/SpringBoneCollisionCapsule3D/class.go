@@ -242,7 +242,7 @@ func (self Instance) SetInside(value bool) Instance { //gd:SpringBoneCollisionCa
 
 func (self class) SetRadius(radius float64) { //gd:SpringBoneCollisionCapsule3D.set_radius
 	r_args := struct{ radius float64 }{radius}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.radius))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRadius() float64 { //gd:SpringBoneCollisionCapsule3D.get_radius
@@ -254,7 +254,7 @@ func (self class) GetRadius() float64 { //gd:SpringBoneCollisionCapsule3D.get_ra
 }
 func (self class) SetHeight(height float64) { //gd:SpringBoneCollisionCapsule3D.set_height
 	r_args := struct{ height float64 }{height}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_height, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_height, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.height))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHeight() float64 { //gd:SpringBoneCollisionCapsule3D.get_height
@@ -266,7 +266,7 @@ func (self class) GetHeight() float64 { //gd:SpringBoneCollisionCapsule3D.get_he
 }
 func (self class) SetMidHeight(mid_height float64) { //gd:SpringBoneCollisionCapsule3D.set_mid_height
 	r_args := struct{ mid_height float64 }{mid_height}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mid_height, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_mid_height, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.mid_height))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMidHeight() float64 { //gd:SpringBoneCollisionCapsule3D.get_mid_height
@@ -278,7 +278,7 @@ func (self class) GetMidHeight() float64 { //gd:SpringBoneCollisionCapsule3D.get
 }
 func (self class) SetInside(enabled bool) { //gd:SpringBoneCollisionCapsule3D.set_inside
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_inside, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_inside, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsInside() bool { //gd:SpringBoneCollisionCapsule3D.is_inside

@@ -224,7 +224,7 @@ func (self Instance) SetCameraIsActive(value bool) Instance { //gd:CameraTexture
 
 func (self class) SetCameraFeedId(feed_id int64) { //gd:CameraTexture.set_camera_feed_id
 	r_args := struct{ feed_id int64 }{feed_id}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_camera_feed_id, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_camera_feed_id, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.feed_id))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCameraFeedId() int64 { //gd:CameraTexture.get_camera_feed_id
@@ -236,7 +236,7 @@ func (self class) GetCameraFeedId() int64 { //gd:CameraTexture.get_camera_feed_i
 }
 func (self class) SetWhichFeed(which_feed CameraFeed.ImageType) { //gd:CameraTexture.set_which_feed
 	r_args := struct{ which_feed CameraFeed.ImageType }{which_feed}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_which_feed, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_which_feed, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.which_feed))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetWhichFeed() CameraFeed.ImageType { //gd:CameraTexture.get_which_feed
@@ -248,7 +248,7 @@ func (self class) GetWhichFeed() CameraFeed.ImageType { //gd:CameraTexture.get_w
 }
 func (self class) SetCameraActive(active bool) { //gd:CameraTexture.set_camera_active
 	r_args := struct{ active bool }{active}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_camera_active, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_camera_active, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.active))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCameraActive() bool { //gd:CameraTexture.get_camera_active

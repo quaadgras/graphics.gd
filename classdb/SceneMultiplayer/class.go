@@ -423,7 +423,7 @@ func (self class) Clear() { //gd:SceneMultiplayer.clear
 }
 func (self class) DisconnectPeer(id int64) { //gd:SceneMultiplayer.disconnect_peer
 	r_args := struct{ id int64 }{id}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.disconnect_peer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.disconnect_peer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.id))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAuthenticatingPeers() Packed.Array[int32] { //gd:SceneMultiplayer.get_authenticating_peers
@@ -466,7 +466,7 @@ func (self class) GetAuthCallback() Callable.Function { //gd:SceneMultiplayer.ge
 }
 func (self class) SetAuthTimeout(timeout float64) { //gd:SceneMultiplayer.set_auth_timeout
 	r_args := struct{ timeout float64 }{timeout}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_auth_timeout, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_auth_timeout, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.timeout))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAuthTimeout() float64 { //gd:SceneMultiplayer.get_auth_timeout
@@ -478,7 +478,7 @@ func (self class) GetAuthTimeout() float64 { //gd:SceneMultiplayer.get_auth_time
 }
 func (self class) SetRefuseNewConnections(refuse bool) { //gd:SceneMultiplayer.set_refuse_new_connections
 	r_args := struct{ refuse bool }{refuse}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_refuse_new_connections, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_refuse_new_connections, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.refuse))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsRefusingNewConnections() bool { //gd:SceneMultiplayer.is_refusing_new_connections
@@ -490,7 +490,7 @@ func (self class) IsRefusingNewConnections() bool { //gd:SceneMultiplayer.is_ref
 }
 func (self class) SetAllowObjectDecoding(enable bool) { //gd:SceneMultiplayer.set_allow_object_decoding
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_allow_object_decoding, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_allow_object_decoding, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsObjectDecodingAllowed() bool { //gd:SceneMultiplayer.is_object_decoding_allowed
@@ -534,7 +534,7 @@ func (self class) GetMaxSyncPacketSize() int64 { //gd:SceneMultiplayer.get_max_s
 }
 func (self class) SetMaxSyncPacketSize(size int64) { //gd:SceneMultiplayer.set_max_sync_packet_size
 	r_args := struct{ size int64 }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_sync_packet_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_max_sync_packet_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxDeltaPacketSize() int64 { //gd:SceneMultiplayer.get_max_delta_packet_size
@@ -546,7 +546,7 @@ func (self class) GetMaxDeltaPacketSize() int64 { //gd:SceneMultiplayer.get_max_
 }
 func (self class) SetMaxDeltaPacketSize(size int64) { //gd:SceneMultiplayer.set_max_delta_packet_size
 	r_args := struct{ size int64 }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_delta_packet_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_max_delta_packet_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 

@@ -492,7 +492,7 @@ func (self class) GetPolygon() Packed.Array[Vector2.XY] { //gd:CSGPolygon3D.get_
 }
 func (self class) SetMode(mode Mode) { //gd:CSGPolygon3D.set_mode
 	r_args := struct{ mode Mode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMode() Mode { //gd:CSGPolygon3D.get_mode
@@ -504,7 +504,7 @@ func (self class) GetMode() Mode { //gd:CSGPolygon3D.get_mode
 }
 func (self class) SetDepth(depth float64) { //gd:CSGPolygon3D.set_depth
 	r_args := struct{ depth float64 }{depth}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_depth, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_depth, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.depth))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDepth() float64 { //gd:CSGPolygon3D.get_depth
@@ -516,7 +516,7 @@ func (self class) GetDepth() float64 { //gd:CSGPolygon3D.get_depth
 }
 func (self class) SetSpinDegrees(degrees float64) { //gd:CSGPolygon3D.set_spin_degrees
 	r_args := struct{ degrees float64 }{degrees}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_spin_degrees, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_spin_degrees, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.degrees))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSpinDegrees() float64 { //gd:CSGPolygon3D.get_spin_degrees
@@ -528,7 +528,7 @@ func (self class) GetSpinDegrees() float64 { //gd:CSGPolygon3D.get_spin_degrees
 }
 func (self class) SetSpinSides(spin_sides int64) { //gd:CSGPolygon3D.set_spin_sides
 	r_args := struct{ spin_sides int64 }{spin_sides}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_spin_sides, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_spin_sides, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.spin_sides))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSpinSides() int64 { //gd:CSGPolygon3D.get_spin_sides
@@ -553,7 +553,7 @@ func (self class) GetPathNode() Path.ToNode { //gd:CSGPolygon3D.get_path_node
 }
 func (self class) SetPathIntervalType(interval_type PathIntervalType) { //gd:CSGPolygon3D.set_path_interval_type
 	r_args := struct{ interval_type PathIntervalType }{interval_type}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_interval_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_path_interval_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.interval_type))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathIntervalType() PathIntervalType { //gd:CSGPolygon3D.get_path_interval_type
@@ -565,7 +565,7 @@ func (self class) GetPathIntervalType() PathIntervalType { //gd:CSGPolygon3D.get
 }
 func (self class) SetPathInterval(interval float64) { //gd:CSGPolygon3D.set_path_interval
 	r_args := struct{ interval float64 }{interval}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_interval, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_path_interval, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.interval))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathInterval() float64 { //gd:CSGPolygon3D.get_path_interval
@@ -577,7 +577,7 @@ func (self class) GetPathInterval() float64 { //gd:CSGPolygon3D.get_path_interva
 }
 func (self class) SetPathSimplifyAngle(degrees float64) { //gd:CSGPolygon3D.set_path_simplify_angle
 	r_args := struct{ degrees float64 }{degrees}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_simplify_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_path_simplify_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.degrees))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathSimplifyAngle() float64 { //gd:CSGPolygon3D.get_path_simplify_angle
@@ -589,7 +589,7 @@ func (self class) GetPathSimplifyAngle() float64 { //gd:CSGPolygon3D.get_path_si
 }
 func (self class) SetPathRotation(path_rotation PathRotation) { //gd:CSGPolygon3D.set_path_rotation
 	r_args := struct{ path_rotation PathRotation }{path_rotation}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_path_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.path_rotation))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathRotation() PathRotation { //gd:CSGPolygon3D.get_path_rotation
@@ -601,7 +601,7 @@ func (self class) GetPathRotation() PathRotation { //gd:CSGPolygon3D.get_path_ro
 }
 func (self class) SetPathRotationAccurate(enable bool) { //gd:CSGPolygon3D.set_path_rotation_accurate
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_rotation_accurate, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_path_rotation_accurate, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathRotationAccurate() bool { //gd:CSGPolygon3D.get_path_rotation_accurate
@@ -613,7 +613,7 @@ func (self class) GetPathRotationAccurate() bool { //gd:CSGPolygon3D.get_path_ro
 }
 func (self class) SetPathLocal(enable bool) { //gd:CSGPolygon3D.set_path_local
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_local, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_path_local, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPathLocal() bool { //gd:CSGPolygon3D.is_path_local
@@ -625,7 +625,7 @@ func (self class) IsPathLocal() bool { //gd:CSGPolygon3D.is_path_local
 }
 func (self class) SetPathContinuousU(enable bool) { //gd:CSGPolygon3D.set_path_continuous_u
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_continuous_u, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_path_continuous_u, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPathContinuousU() bool { //gd:CSGPolygon3D.is_path_continuous_u
@@ -637,7 +637,7 @@ func (self class) IsPathContinuousU() bool { //gd:CSGPolygon3D.is_path_continuou
 }
 func (self class) SetPathUDistance(distance float64) { //gd:CSGPolygon3D.set_path_u_distance
 	r_args := struct{ distance float64 }{distance}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_u_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_path_u_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.distance))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathUDistance() float64 { //gd:CSGPolygon3D.get_path_u_distance
@@ -649,7 +649,7 @@ func (self class) GetPathUDistance() float64 { //gd:CSGPolygon3D.get_path_u_dist
 }
 func (self class) SetPathJoined(enable bool) { //gd:CSGPolygon3D.set_path_joined
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_joined, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_path_joined, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPathJoined() bool { //gd:CSGPolygon3D.is_path_joined
@@ -674,7 +674,7 @@ func (self class) GetMaterial() [1]gdclass.Material { //gd:CSGPolygon3D.get_mate
 }
 func (self class) SetSmoothFaces(smooth_faces bool) { //gd:CSGPolygon3D.set_smooth_faces
 	r_args := struct{ smooth_faces bool }{smooth_faces}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_smooth_faces, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_smooth_faces, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.smooth_faces))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSmoothFaces() bool { //gd:CSGPolygon3D.get_smooth_faces

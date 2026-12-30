@@ -188,7 +188,7 @@ func (self Instance) SetConstant(value Vector2.XY) Instance { //gd:VisualShaderN
 
 func (self class) SetConstant(constant Vector2.XY) { //gd:VisualShaderNodeVec2Constant.set_constant
 	r_args := struct{ constant Vector2.XY }{constant}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_constant, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_constant, r_args.constant.X, r_args.constant.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetConstant() Vector2.XY { //gd:VisualShaderNodeVec2Constant.get_constant

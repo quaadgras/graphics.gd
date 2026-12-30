@@ -643,7 +643,7 @@ func New() Instance {
 
 func (self class) SetSkinWeightCount(count SkinWeightCount) { //gd:SurfaceTool.set_skin_weight_count
 	r_args := struct{ count SkinWeightCount }{count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_skin_weight_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_skin_weight_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSkinWeightCount() SkinWeightCount { //gd:SurfaceTool.get_skin_weight_count
@@ -670,7 +670,7 @@ func (self class) GetCustomFormat(channel_index int64) CustomFormat { //gd:Surfa
 }
 func (self class) Begin(primitive Mesh.PrimitiveType) { //gd:SurfaceTool.begin
 	r_args := struct{ primitive Mesh.PrimitiveType }{primitive}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.begin, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.begin, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.primitive))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddVertex(vertex Vector3.XYZ) { //gd:SurfaceTool.add_vertex
@@ -695,12 +695,12 @@ func (self class) SetTangent(tangent Plane.NormalD) { //gd:SurfaceTool.set_tange
 }
 func (self class) SetUv(uv Vector2.XY) { //gd:SurfaceTool.set_uv
 	r_args := struct{ uv Vector2.XY }{uv}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_uv, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_uv, r_args.uv.X, r_args.uv.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetUv2(uv2 Vector2.XY) { //gd:SurfaceTool.set_uv2
 	r_args := struct{ uv2 Vector2.XY }{uv2}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_uv2, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_uv2, r_args.uv2.X, r_args.uv2.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetBones(bones Packed.Array[int32]) { //gd:SurfaceTool.set_bones
@@ -748,7 +748,7 @@ func (self class) AddTriangleFan(vertices Packed.Array[Vector3.XYZ], uvs Packed.
 }
 func (self class) AddIndex(index int64) { //gd:SurfaceTool.add_index
 	r_args := struct{ index int64 }{index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.add_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Index() { //gd:SurfaceTool.index
@@ -763,7 +763,7 @@ func (self class) Deindex() { //gd:SurfaceTool.deindex
 }
 func (self class) GenerateNormals(flip bool) { //gd:SurfaceTool.generate_normals
 	r_args := struct{ flip bool }{flip}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.generate_normals, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.generate_normals, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.flip))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GenerateTangents() { //gd:SurfaceTool.generate_tangents

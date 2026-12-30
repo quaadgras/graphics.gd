@@ -298,7 +298,7 @@ func (self class) GetBoneName() String.Readable { //gd:BoneAttachment3D.get_bone
 }
 func (self class) SetBoneIdx(bone_idx int64) { //gd:BoneAttachment3D.set_bone_idx
 	r_args := struct{ bone_idx int64 }{bone_idx}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bone_idx, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bone_idx, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.bone_idx))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBoneIdx() int64 { //gd:BoneAttachment3D.get_bone_idx
@@ -315,7 +315,7 @@ func (self class) OnSkeletonUpdate() { //gd:BoneAttachment3D.on_skeleton_update
 }
 func (self class) SetOverridePose(override_pose bool) { //gd:BoneAttachment3D.set_override_pose
 	r_args := struct{ override_pose bool }{override_pose}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_override_pose, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_override_pose, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.override_pose))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOverridePose() bool { //gd:BoneAttachment3D.get_override_pose
@@ -327,7 +327,7 @@ func (self class) GetOverridePose() bool { //gd:BoneAttachment3D.get_override_po
 }
 func (self class) SetUseExternalSkeleton(use_external_skeleton bool) { //gd:BoneAttachment3D.set_use_external_skeleton
 	r_args := struct{ use_external_skeleton bool }{use_external_skeleton}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_external_skeleton, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_external_skeleton, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.use_external_skeleton))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUseExternalSkeleton() bool { //gd:BoneAttachment3D.get_use_external_skeleton

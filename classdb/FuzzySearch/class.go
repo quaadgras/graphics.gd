@@ -332,7 +332,7 @@ func (self Instance) SetFilterCutoff(value Float.X) Instance { //gd:FuzzySearch.
 
 func (self class) SetStartOffset(start_offset int64) { //gd:FuzzySearch.set_start_offset
 	r_args := struct{ start_offset int64 }{start_offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_start_offset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_start_offset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.start_offset))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStartOffset() int64 { //gd:FuzzySearch.get_start_offset
@@ -344,7 +344,7 @@ func (self class) GetStartOffset() int64 { //gd:FuzzySearch.get_start_offset
 }
 func (self class) SetMaxResults(max_results int64) { //gd:FuzzySearch.set_max_results
 	r_args := struct{ max_results int64 }{max_results}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_results, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_max_results, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.max_results))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxResults() int64 { //gd:FuzzySearch.get_max_results
@@ -356,7 +356,7 @@ func (self class) GetMaxResults() int64 { //gd:FuzzySearch.get_max_results
 }
 func (self class) SetMaxMisses(max_misses int64) { //gd:FuzzySearch.set_max_misses
 	r_args := struct{ max_misses int64 }{max_misses}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_misses, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_max_misses, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.max_misses))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxMisses() int64 { //gd:FuzzySearch.get_max_misses
@@ -368,7 +368,7 @@ func (self class) GetMaxMisses() int64 { //gd:FuzzySearch.get_max_misses
 }
 func (self class) SetUseExactTokens(use_exact_tokens bool) { //gd:FuzzySearch.set_use_exact_tokens
 	r_args := struct{ use_exact_tokens bool }{use_exact_tokens}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_exact_tokens, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_exact_tokens, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.use_exact_tokens))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUseExactTokens() bool { //gd:FuzzySearch.get_use_exact_tokens
@@ -380,7 +380,7 @@ func (self class) GetUseExactTokens() bool { //gd:FuzzySearch.get_use_exact_toke
 }
 func (self class) SetCaseSensitive(case_sensitive bool) { //gd:FuzzySearch.set_case_sensitive
 	r_args := struct{ case_sensitive bool }{case_sensitive}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_case_sensitive, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_case_sensitive, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.case_sensitive))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCaseSensitive() bool { //gd:FuzzySearch.get_case_sensitive
@@ -392,7 +392,7 @@ func (self class) GetCaseSensitive() bool { //gd:FuzzySearch.get_case_sensitive
 }
 func (self class) SetFilterLowScores(filter_low_scores bool) { //gd:FuzzySearch.set_filter_low_scores
 	r_args := struct{ filter_low_scores bool }{filter_low_scores}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_filter_low_scores, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_filter_low_scores, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.filter_low_scores))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFilterLowScores() bool { //gd:FuzzySearch.get_filter_low_scores
@@ -404,7 +404,7 @@ func (self class) GetFilterLowScores() bool { //gd:FuzzySearch.get_filter_low_sc
 }
 func (self class) SetFilterFactor(filter_factor float64) { //gd:FuzzySearch.set_filter_factor
 	r_args := struct{ filter_factor float64 }{filter_factor}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_filter_factor, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_filter_factor, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.filter_factor))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFilterFactor() float64 { //gd:FuzzySearch.get_filter_factor
@@ -416,7 +416,7 @@ func (self class) GetFilterFactor() float64 { //gd:FuzzySearch.get_filter_factor
 }
 func (self class) SetFilterCutoff(filter_cutoff float64) { //gd:FuzzySearch.set_filter_cutoff
 	r_args := struct{ filter_cutoff float64 }{filter_cutoff}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_filter_cutoff, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_filter_cutoff, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.filter_cutoff))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFilterCutoff() float64 { //gd:FuzzySearch.get_filter_cutoff

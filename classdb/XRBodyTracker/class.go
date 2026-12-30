@@ -242,7 +242,7 @@ func (self Instance) SetBodyFlags(value BodyFlags) Instance { //gd:XRBodyTracker
 
 func (self class) SetHasTrackingData(has_data bool) { //gd:XRBodyTracker.set_has_tracking_data
 	r_args := struct{ has_data bool }{has_data}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_has_tracking_data, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_has_tracking_data, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.has_data))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHasTrackingData() bool { //gd:XRBodyTracker.get_has_tracking_data
@@ -254,7 +254,7 @@ func (self class) GetHasTrackingData() bool { //gd:XRBodyTracker.get_has_trackin
 }
 func (self class) SetBodyFlags(flags BodyFlags) { //gd:XRBodyTracker.set_body_flags
 	r_args := struct{ flags BodyFlags }{flags}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_body_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_body_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.flags))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBodyFlags() BodyFlags { //gd:XRBodyTracker.get_body_flags

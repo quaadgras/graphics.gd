@@ -539,7 +539,7 @@ func (self class) Duplicate() [1]gdclass.TextLine { //gd:TextLine.duplicate
 }
 func (self class) SetDirection(direction TextServer.Direction) { //gd:TextLine.set_direction
 	r_args := struct{ direction TextServer.Direction }{direction}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.direction))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDirection() TextServer.Direction { //gd:TextLine.get_direction
@@ -558,7 +558,7 @@ func (self class) GetInferredDirection() TextServer.Direction { //gd:TextLine.ge
 }
 func (self class) SetOrientation(orientation TextServer.Orientation) { //gd:TextLine.set_orientation
 	r_args := struct{ orientation TextServer.Orientation }{orientation}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_orientation, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_orientation, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.orientation))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOrientation() TextServer.Orientation { //gd:TextLine.get_orientation
@@ -570,7 +570,7 @@ func (self class) GetOrientation() TextServer.Orientation { //gd:TextLine.get_or
 }
 func (self class) SetPreserveInvalid(enabled bool) { //gd:TextLine.set_preserve_invalid
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_preserve_invalid, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_preserve_invalid, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPreserveInvalid() bool { //gd:TextLine.get_preserve_invalid
@@ -582,7 +582,7 @@ func (self class) GetPreserveInvalid() bool { //gd:TextLine.get_preserve_invalid
 }
 func (self class) SetPreserveControl(enabled bool) { //gd:TextLine.set_preserve_control
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_preserve_control, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_preserve_control, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPreserveControl() bool { //gd:TextLine.get_preserve_control
@@ -682,7 +682,7 @@ func (self class) TabAlign(tab_stops Packed.Array[float32]) { //gd:TextLine.tab_
 }
 func (self class) SetFlags(flags TextServer.JustificationFlag) { //gd:TextLine.set_flags
 	r_args := struct{ flags TextServer.JustificationFlag }{flags}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.flags))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFlags() TextServer.JustificationFlag { //gd:TextLine.get_flags

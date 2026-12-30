@@ -437,7 +437,7 @@ func (self Instance) SetShadowItemCullMask(value int) Instance { //gd:Light2D.sh
 
 func (self class) SetEnabled(enabled bool) { //gd:Light2D.set_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEnabled() bool { //gd:Light2D.is_enabled
@@ -449,7 +449,7 @@ func (self class) IsEnabled() bool { //gd:Light2D.is_enabled
 }
 func (self class) SetEditorOnly(editor_only bool) { //gd:Light2D.set_editor_only
 	r_args := struct{ editor_only bool }{editor_only}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_editor_only, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_editor_only, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.editor_only))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEditorOnly() bool { //gd:Light2D.is_editor_only
@@ -473,7 +473,7 @@ func (self class) GetColor() Color.RGBA { //gd:Light2D.get_color
 }
 func (self class) SetEnergy(energy float64) { //gd:Light2D.set_energy
 	r_args := struct{ energy float64 }{energy}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_energy, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_energy, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.energy))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEnergy() float64 { //gd:Light2D.get_energy
@@ -485,7 +485,7 @@ func (self class) GetEnergy() float64 { //gd:Light2D.get_energy
 }
 func (self class) SetZRangeMin(z int64) { //gd:Light2D.set_z_range_min
 	r_args := struct{ z int64 }{z}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_z_range_min, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_z_range_min, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.z))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetZRangeMin() int64 { //gd:Light2D.get_z_range_min
@@ -497,7 +497,7 @@ func (self class) GetZRangeMin() int64 { //gd:Light2D.get_z_range_min
 }
 func (self class) SetZRangeMax(z int64) { //gd:Light2D.set_z_range_max
 	r_args := struct{ z int64 }{z}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_z_range_max, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_z_range_max, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.z))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetZRangeMax() int64 { //gd:Light2D.get_z_range_max
@@ -509,7 +509,7 @@ func (self class) GetZRangeMax() int64 { //gd:Light2D.get_z_range_max
 }
 func (self class) SetLayerRangeMin(layer int64) { //gd:Light2D.set_layer_range_min
 	r_args := struct{ layer int64 }{layer}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_layer_range_min, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_layer_range_min, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.layer))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLayerRangeMin() int64 { //gd:Light2D.get_layer_range_min
@@ -521,7 +521,7 @@ func (self class) GetLayerRangeMin() int64 { //gd:Light2D.get_layer_range_min
 }
 func (self class) SetLayerRangeMax(layer int64) { //gd:Light2D.set_layer_range_max
 	r_args := struct{ layer int64 }{layer}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_layer_range_max, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_layer_range_max, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.layer))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLayerRangeMax() int64 { //gd:Light2D.get_layer_range_max
@@ -533,7 +533,7 @@ func (self class) GetLayerRangeMax() int64 { //gd:Light2D.get_layer_range_max
 }
 func (self class) SetItemCullMask(item_cull_mask int64) { //gd:Light2D.set_item_cull_mask
 	r_args := struct{ item_cull_mask int64 }{item_cull_mask}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_item_cull_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_item_cull_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.item_cull_mask))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetItemCullMask() int64 { //gd:Light2D.get_item_cull_mask
@@ -545,7 +545,7 @@ func (self class) GetItemCullMask() int64 { //gd:Light2D.get_item_cull_mask
 }
 func (self class) SetItemShadowCullMask(item_shadow_cull_mask int64) { //gd:Light2D.set_item_shadow_cull_mask
 	r_args := struct{ item_shadow_cull_mask int64 }{item_shadow_cull_mask}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_item_shadow_cull_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_item_shadow_cull_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.item_shadow_cull_mask))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetItemShadowCullMask() int64 { //gd:Light2D.get_item_shadow_cull_mask
@@ -557,7 +557,7 @@ func (self class) GetItemShadowCullMask() int64 { //gd:Light2D.get_item_shadow_c
 }
 func (self class) SetShadowEnabled(enabled bool) { //gd:Light2D.set_shadow_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shadow_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_shadow_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsShadowEnabled() bool { //gd:Light2D.is_shadow_enabled
@@ -569,7 +569,7 @@ func (self class) IsShadowEnabled() bool { //gd:Light2D.is_shadow_enabled
 }
 func (self class) SetShadowSmooth(smooth float64) { //gd:Light2D.set_shadow_smooth
 	r_args := struct{ smooth float64 }{smooth}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shadow_smooth, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_shadow_smooth, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.smooth))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetShadowSmooth() float64 { //gd:Light2D.get_shadow_smooth
@@ -581,7 +581,7 @@ func (self class) GetShadowSmooth() float64 { //gd:Light2D.get_shadow_smooth
 }
 func (self class) SetShadowFilter(filter ShadowFilter) { //gd:Light2D.set_shadow_filter
 	r_args := struct{ filter ShadowFilter }{filter}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shadow_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_shadow_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.filter))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetShadowFilter() ShadowFilter { //gd:Light2D.get_shadow_filter
@@ -605,7 +605,7 @@ func (self class) GetShadowColor() Color.RGBA { //gd:Light2D.get_shadow_color
 }
 func (self class) SetBlendMode(mode BlendMode) { //gd:Light2D.set_blend_mode
 	r_args := struct{ mode BlendMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_blend_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_blend_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBlendMode() BlendMode { //gd:Light2D.get_blend_mode
@@ -617,7 +617,7 @@ func (self class) GetBlendMode() BlendMode { //gd:Light2D.get_blend_mode
 }
 func (self class) SetHeight(height float64) { //gd:Light2D.set_height
 	r_args := struct{ height float64 }{height}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_height, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_height, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.height))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHeight() float64 { //gd:Light2D.get_height

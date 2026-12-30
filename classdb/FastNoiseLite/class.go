@@ -491,7 +491,7 @@ func (self Instance) SetDomainWarpFractalGain(value Float.X) Instance { //gd:Fas
 
 func (self class) SetNoiseType(atype NoiseType) { //gd:FastNoiseLite.set_noise_type
 	r_args := struct{ atype NoiseType }{atype}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_noise_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_noise_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.atype))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNoiseType() NoiseType { //gd:FastNoiseLite.get_noise_type
@@ -503,7 +503,7 @@ func (self class) GetNoiseType() NoiseType { //gd:FastNoiseLite.get_noise_type
 }
 func (self class) SetSeed(seed int64) { //gd:FastNoiseLite.set_seed
 	r_args := struct{ seed int64 }{seed}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_seed, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_seed, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.seed))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSeed() int64 { //gd:FastNoiseLite.get_seed
@@ -515,7 +515,7 @@ func (self class) GetSeed() int64 { //gd:FastNoiseLite.get_seed
 }
 func (self class) SetFrequency(freq float64) { //gd:FastNoiseLite.set_frequency
 	r_args := struct{ freq float64 }{freq}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_frequency, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_frequency, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.freq))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFrequency() float64 { //gd:FastNoiseLite.get_frequency
@@ -539,7 +539,7 @@ func (self class) GetOffset() Vector3.XYZ { //gd:FastNoiseLite.get_offset
 }
 func (self class) SetFractalType(atype FractalType) { //gd:FastNoiseLite.set_fractal_type
 	r_args := struct{ atype FractalType }{atype}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fractal_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fractal_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.atype))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFractalType() FractalType { //gd:FastNoiseLite.get_fractal_type
@@ -551,7 +551,7 @@ func (self class) GetFractalType() FractalType { //gd:FastNoiseLite.get_fractal_
 }
 func (self class) SetFractalOctaves(octave_count int64) { //gd:FastNoiseLite.set_fractal_octaves
 	r_args := struct{ octave_count int64 }{octave_count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fractal_octaves, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fractal_octaves, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.octave_count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFractalOctaves() int64 { //gd:FastNoiseLite.get_fractal_octaves
@@ -563,7 +563,7 @@ func (self class) GetFractalOctaves() int64 { //gd:FastNoiseLite.get_fractal_oct
 }
 func (self class) SetFractalLacunarity(lacunarity float64) { //gd:FastNoiseLite.set_fractal_lacunarity
 	r_args := struct{ lacunarity float64 }{lacunarity}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fractal_lacunarity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fractal_lacunarity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.lacunarity))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFractalLacunarity() float64 { //gd:FastNoiseLite.get_fractal_lacunarity
@@ -575,7 +575,7 @@ func (self class) GetFractalLacunarity() float64 { //gd:FastNoiseLite.get_fracta
 }
 func (self class) SetFractalGain(gain float64) { //gd:FastNoiseLite.set_fractal_gain
 	r_args := struct{ gain float64 }{gain}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fractal_gain, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fractal_gain, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.gain))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFractalGain() float64 { //gd:FastNoiseLite.get_fractal_gain
@@ -587,7 +587,7 @@ func (self class) GetFractalGain() float64 { //gd:FastNoiseLite.get_fractal_gain
 }
 func (self class) SetFractalWeightedStrength(weighted_strength float64) { //gd:FastNoiseLite.set_fractal_weighted_strength
 	r_args := struct{ weighted_strength float64 }{weighted_strength}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fractal_weighted_strength, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fractal_weighted_strength, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.weighted_strength))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFractalWeightedStrength() float64 { //gd:FastNoiseLite.get_fractal_weighted_strength
@@ -599,7 +599,7 @@ func (self class) GetFractalWeightedStrength() float64 { //gd:FastNoiseLite.get_
 }
 func (self class) SetFractalPingPongStrength(ping_pong_strength float64) { //gd:FastNoiseLite.set_fractal_ping_pong_strength
 	r_args := struct{ ping_pong_strength float64 }{ping_pong_strength}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fractal_ping_pong_strength, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fractal_ping_pong_strength, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.ping_pong_strength))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFractalPingPongStrength() float64 { //gd:FastNoiseLite.get_fractal_ping_pong_strength
@@ -611,7 +611,7 @@ func (self class) GetFractalPingPongStrength() float64 { //gd:FastNoiseLite.get_
 }
 func (self class) SetCellularDistanceFunction(fn CellularDistanceFunction) { //gd:FastNoiseLite.set_cellular_distance_function
 	r_args := struct{ fn CellularDistanceFunction }{fn}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cellular_distance_function, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_cellular_distance_function, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.fn))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCellularDistanceFunction() CellularDistanceFunction { //gd:FastNoiseLite.get_cellular_distance_function
@@ -623,7 +623,7 @@ func (self class) GetCellularDistanceFunction() CellularDistanceFunction { //gd:
 }
 func (self class) SetCellularJitter(jitter float64) { //gd:FastNoiseLite.set_cellular_jitter
 	r_args := struct{ jitter float64 }{jitter}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cellular_jitter, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_cellular_jitter, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.jitter))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCellularJitter() float64 { //gd:FastNoiseLite.get_cellular_jitter
@@ -635,7 +635,7 @@ func (self class) GetCellularJitter() float64 { //gd:FastNoiseLite.get_cellular_
 }
 func (self class) SetCellularReturnType(ret CellularReturnType) { //gd:FastNoiseLite.set_cellular_return_type
 	r_args := struct{ ret CellularReturnType }{ret}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cellular_return_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_cellular_return_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.ret))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCellularReturnType() CellularReturnType { //gd:FastNoiseLite.get_cellular_return_type
@@ -647,7 +647,7 @@ func (self class) GetCellularReturnType() CellularReturnType { //gd:FastNoiseLit
 }
 func (self class) SetDomainWarpEnabled(domain_warp_enabled bool) { //gd:FastNoiseLite.set_domain_warp_enabled
 	r_args := struct{ domain_warp_enabled bool }{domain_warp_enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_domain_warp_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_domain_warp_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.domain_warp_enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDomainWarpEnabled() bool { //gd:FastNoiseLite.is_domain_warp_enabled
@@ -659,7 +659,7 @@ func (self class) IsDomainWarpEnabled() bool { //gd:FastNoiseLite.is_domain_warp
 }
 func (self class) SetDomainWarpType(domain_warp_type DomainWarpType) { //gd:FastNoiseLite.set_domain_warp_type
 	r_args := struct{ domain_warp_type DomainWarpType }{domain_warp_type}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_domain_warp_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_domain_warp_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.domain_warp_type))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDomainWarpType() DomainWarpType { //gd:FastNoiseLite.get_domain_warp_type
@@ -671,7 +671,7 @@ func (self class) GetDomainWarpType() DomainWarpType { //gd:FastNoiseLite.get_do
 }
 func (self class) SetDomainWarpAmplitude(domain_warp_amplitude float64) { //gd:FastNoiseLite.set_domain_warp_amplitude
 	r_args := struct{ domain_warp_amplitude float64 }{domain_warp_amplitude}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_domain_warp_amplitude, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_domain_warp_amplitude, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.domain_warp_amplitude))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDomainWarpAmplitude() float64 { //gd:FastNoiseLite.get_domain_warp_amplitude
@@ -683,7 +683,7 @@ func (self class) GetDomainWarpAmplitude() float64 { //gd:FastNoiseLite.get_doma
 }
 func (self class) SetDomainWarpFrequency(domain_warp_frequency float64) { //gd:FastNoiseLite.set_domain_warp_frequency
 	r_args := struct{ domain_warp_frequency float64 }{domain_warp_frequency}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_domain_warp_frequency, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_domain_warp_frequency, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.domain_warp_frequency))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDomainWarpFrequency() float64 { //gd:FastNoiseLite.get_domain_warp_frequency
@@ -695,7 +695,7 @@ func (self class) GetDomainWarpFrequency() float64 { //gd:FastNoiseLite.get_doma
 }
 func (self class) SetDomainWarpFractalType(domain_warp_fractal_type DomainWarpFractalType) { //gd:FastNoiseLite.set_domain_warp_fractal_type
 	r_args := struct{ domain_warp_fractal_type DomainWarpFractalType }{domain_warp_fractal_type}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_domain_warp_fractal_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_domain_warp_fractal_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.domain_warp_fractal_type))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDomainWarpFractalType() DomainWarpFractalType { //gd:FastNoiseLite.get_domain_warp_fractal_type
@@ -707,7 +707,7 @@ func (self class) GetDomainWarpFractalType() DomainWarpFractalType { //gd:FastNo
 }
 func (self class) SetDomainWarpFractalOctaves(domain_warp_octave_count int64) { //gd:FastNoiseLite.set_domain_warp_fractal_octaves
 	r_args := struct{ domain_warp_octave_count int64 }{domain_warp_octave_count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_domain_warp_fractal_octaves, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_domain_warp_fractal_octaves, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.domain_warp_octave_count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDomainWarpFractalOctaves() int64 { //gd:FastNoiseLite.get_domain_warp_fractal_octaves
@@ -719,7 +719,7 @@ func (self class) GetDomainWarpFractalOctaves() int64 { //gd:FastNoiseLite.get_d
 }
 func (self class) SetDomainWarpFractalLacunarity(domain_warp_lacunarity float64) { //gd:FastNoiseLite.set_domain_warp_fractal_lacunarity
 	r_args := struct{ domain_warp_lacunarity float64 }{domain_warp_lacunarity}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_domain_warp_fractal_lacunarity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_domain_warp_fractal_lacunarity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.domain_warp_lacunarity))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDomainWarpFractalLacunarity() float64 { //gd:FastNoiseLite.get_domain_warp_fractal_lacunarity
@@ -731,7 +731,7 @@ func (self class) GetDomainWarpFractalLacunarity() float64 { //gd:FastNoiseLite.
 }
 func (self class) SetDomainWarpFractalGain(domain_warp_gain float64) { //gd:FastNoiseLite.set_domain_warp_fractal_gain
 	r_args := struct{ domain_warp_gain float64 }{domain_warp_gain}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_domain_warp_fractal_gain, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_domain_warp_fractal_gain, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.domain_warp_gain))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDomainWarpFractalGain() float64 { //gd:FastNoiseLite.get_domain_warp_fractal_gain

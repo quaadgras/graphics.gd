@@ -246,7 +246,7 @@ func (self class) GetAreaTexture() [1]gdclass.Texture2D { //gd:AreaLight3D.get_a
 }
 func (self class) SetAreaSize(area_size Vector2.XY) { //gd:AreaLight3D.set_area_size
 	r_args := struct{ area_size Vector2.XY }{area_size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_area_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_area_size, r_args.area_size.X, r_args.area_size.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAreaSize() Vector2.XY { //gd:AreaLight3D.get_area_size
@@ -258,7 +258,7 @@ func (self class) GetAreaSize() Vector2.XY { //gd:AreaLight3D.get_area_size
 }
 func (self class) SetAreaNormalizeEnergy(enable bool) { //gd:AreaLight3D.set_area_normalize_energy
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_area_normalize_energy, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_area_normalize_energy, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAreaNormalizingEnergy() bool { //gd:AreaLight3D.is_area_normalizing_energy

@@ -362,7 +362,7 @@ func (self class) AddPeer(peer [1]gdclass.WebRTCPeerConnection, peer_id int64, u
 }
 func (self class) RemovePeer(peer_id int64) { //gd:WebRTCMultiplayerPeer.remove_peer
 	r_args := struct{ peer_id int64 }{peer_id}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_peer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_peer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.peer_id))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HasPeer(peer_id int64) bool { //gd:WebRTCMultiplayerPeer.has_peer

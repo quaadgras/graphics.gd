@@ -326,7 +326,7 @@ func (self class) GetText() String.Readable { //gd:LinkButton.get_text
 }
 func (self class) SetTextOverrunBehavior(overrun_behavior TextServer.OverrunBehavior) { //gd:LinkButton.set_text_overrun_behavior
 	r_args := struct{ overrun_behavior TextServer.OverrunBehavior }{overrun_behavior}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_text_overrun_behavior, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_text_overrun_behavior, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.overrun_behavior))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextOverrunBehavior() TextServer.OverrunBehavior { //gd:LinkButton.get_text_overrun_behavior
@@ -351,7 +351,7 @@ func (self class) GetEllipsisChar() String.Readable { //gd:LinkButton.get_ellips
 }
 func (self class) SetTextDirection(direction Control.TextDirection) { //gd:LinkButton.set_text_direction
 	r_args := struct{ direction Control.TextDirection }{direction}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_text_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_text_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.direction))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextDirection() Control.TextDirection { //gd:LinkButton.get_text_direction
@@ -389,7 +389,7 @@ func (self class) GetUri() String.Readable { //gd:LinkButton.get_uri
 }
 func (self class) SetUnderlineMode(underline_mode UnderlineMode) { //gd:LinkButton.set_underline_mode
 	r_args := struct{ underline_mode UnderlineMode }{underline_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_underline_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_underline_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.underline_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUnderlineMode() UnderlineMode { //gd:LinkButton.get_underline_mode
@@ -403,7 +403,7 @@ func (self class) SetStructuredTextBidiOverride(parser TextServer.StructuredText
 	r_args := struct {
 		parser TextServer.StructuredTextParser
 	}{parser}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_structured_text_bidi_override, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_structured_text_bidi_override, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.parser))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStructuredTextBidiOverride() TextServer.StructuredTextParser { //gd:LinkButton.get_structured_text_bidi_override

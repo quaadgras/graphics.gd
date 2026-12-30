@@ -755,7 +755,7 @@ func (self class) Duplicate() [1]gdclass.TextParagraph { //gd:TextParagraph.dupl
 }
 func (self class) SetDirection(direction TextServer.Direction) { //gd:TextParagraph.set_direction
 	r_args := struct{ direction TextServer.Direction }{direction}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.direction))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDirection() TextServer.Direction { //gd:TextParagraph.get_direction
@@ -787,7 +787,7 @@ func (self class) GetCustomPunctuation() String.Readable { //gd:TextParagraph.ge
 }
 func (self class) SetOrientation(orientation TextServer.Orientation) { //gd:TextParagraph.set_orientation
 	r_args := struct{ orientation TextServer.Orientation }{orientation}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_orientation, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_orientation, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.orientation))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOrientation() TextServer.Orientation { //gd:TextParagraph.get_orientation
@@ -799,7 +799,7 @@ func (self class) GetOrientation() TextServer.Orientation { //gd:TextParagraph.g
 }
 func (self class) SetPreserveInvalid(enabled bool) { //gd:TextParagraph.set_preserve_invalid
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_preserve_invalid, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_preserve_invalid, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPreserveInvalid() bool { //gd:TextParagraph.get_preserve_invalid
@@ -811,7 +811,7 @@ func (self class) GetPreserveInvalid() bool { //gd:TextParagraph.get_preserve_in
 }
 func (self class) SetPreserveControl(enabled bool) { //gd:TextParagraph.set_preserve_control
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_preserve_control, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_preserve_control, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPreserveControl() bool { //gd:TextParagraph.get_preserve_control
@@ -920,7 +920,7 @@ func (self class) TabAlign(tab_stops Packed.Array[float32]) { //gd:TextParagraph
 }
 func (self class) SetBreakFlags(flags TextServer.LineBreakFlag) { //gd:TextParagraph.set_break_flags
 	r_args := struct{ flags TextServer.LineBreakFlag }{flags}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_break_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_break_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.flags))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBreakFlags() TextServer.LineBreakFlag { //gd:TextParagraph.get_break_flags
@@ -932,7 +932,7 @@ func (self class) GetBreakFlags() TextServer.LineBreakFlag { //gd:TextParagraph.
 }
 func (self class) SetJustificationFlags(flags TextServer.JustificationFlag) { //gd:TextParagraph.set_justification_flags
 	r_args := struct{ flags TextServer.JustificationFlag }{flags}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_justification_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_justification_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.flags))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJustificationFlags() TextServer.JustificationFlag { //gd:TextParagraph.get_justification_flags

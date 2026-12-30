@@ -555,7 +555,7 @@ func (self class) GetTransitionCount() int64 { //gd:AnimationNodeStateMachine.ge
 }
 func (self class) RemoveTransitionByIndex(idx int64) { //gd:AnimationNodeStateMachine.remove_transition_by_index
 	r_args := struct{ idx int64 }{idx}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_transition_by_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_transition_by_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.idx))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveTransition(from String.Name, to String.Name) { //gd:AnimationNodeStateMachine.remove_transition
@@ -570,7 +570,7 @@ func (self class) RemoveTransition(from String.Name, to String.Name) { //gd:Anim
 }
 func (self class) SetGraphOffset(offset Vector2.XY) { //gd:AnimationNodeStateMachine.set_graph_offset
 	r_args := struct{ offset Vector2.XY }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_graph_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_graph_offset, r_args.offset.X, r_args.offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGraphOffset() Vector2.XY { //gd:AnimationNodeStateMachine.get_graph_offset
@@ -582,7 +582,7 @@ func (self class) GetGraphOffset() Vector2.XY { //gd:AnimationNodeStateMachine.g
 }
 func (self class) SetStateMachineType(state_machine_type StateMachineType) { //gd:AnimationNodeStateMachine.set_state_machine_type
 	r_args := struct{ state_machine_type StateMachineType }{state_machine_type}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_state_machine_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_state_machine_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.state_machine_type))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStateMachineType() StateMachineType { //gd:AnimationNodeStateMachine.get_state_machine_type

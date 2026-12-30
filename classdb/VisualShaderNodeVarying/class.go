@@ -211,7 +211,7 @@ func (self class) GetVaryingName() String.Readable { //gd:VisualShaderNodeVaryin
 }
 func (self class) SetVaryingType(atype VisualShader.VaryingType) { //gd:VisualShaderNodeVarying.set_varying_type
 	r_args := struct{ atype VisualShader.VaryingType }{atype}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_varying_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_varying_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.atype))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVaryingType() VisualShader.VaryingType { //gd:VisualShaderNodeVarying.get_varying_type

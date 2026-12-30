@@ -252,7 +252,7 @@ func (self Instance) SetMaterial(value Material.Instance) Instance { //gd:CSGSph
 
 func (self class) SetRadius(radius float64) { //gd:CSGSphere3D.set_radius
 	r_args := struct{ radius float64 }{radius}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.radius))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRadius() float64 { //gd:CSGSphere3D.get_radius
@@ -264,7 +264,7 @@ func (self class) GetRadius() float64 { //gd:CSGSphere3D.get_radius
 }
 func (self class) SetRadialSegments(radial_segments int64) { //gd:CSGSphere3D.set_radial_segments
 	r_args := struct{ radial_segments int64 }{radial_segments}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_radial_segments, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_radial_segments, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.radial_segments))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRadialSegments() int64 { //gd:CSGSphere3D.get_radial_segments
@@ -276,7 +276,7 @@ func (self class) GetRadialSegments() int64 { //gd:CSGSphere3D.get_radial_segmen
 }
 func (self class) SetRings(rings int64) { //gd:CSGSphere3D.set_rings
 	r_args := struct{ rings int64 }{rings}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_rings, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_rings, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.rings))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRings() int64 { //gd:CSGSphere3D.get_rings
@@ -288,7 +288,7 @@ func (self class) GetRings() int64 { //gd:CSGSphere3D.get_rings
 }
 func (self class) SetSmoothFaces(smooth_faces bool) { //gd:CSGSphere3D.set_smooth_faces
 	r_args := struct{ smooth_faces bool }{smooth_faces}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_smooth_faces, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_smooth_faces, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.smooth_faces))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSmoothFaces() bool { //gd:CSGSphere3D.get_smooth_faces

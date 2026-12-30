@@ -307,7 +307,7 @@ func (self class) GetTargetNode() Path.ToNode { //gd:SkeletonModification2DFABRI
 }
 func (self class) SetFabrikDataChainLength(length int64) { //gd:SkeletonModification2DFABRIK.set_fabrik_data_chain_length
 	r_args := struct{ length int64 }{length}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fabrik_data_chain_length, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fabrik_data_chain_length, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.length))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFabrikDataChainLength() int64 { //gd:SkeletonModification2DFABRIK.get_fabrik_data_chain_length

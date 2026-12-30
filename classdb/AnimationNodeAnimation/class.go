@@ -361,7 +361,7 @@ func (self class) IsAdvanceOnStart() bool { //gd:AnimationNodeAnimation.is_advan
 }
 func (self class) SetUseCustomTimeline(use_custom_timeline bool) { //gd:AnimationNodeAnimation.set_use_custom_timeline
 	r_args := struct{ use_custom_timeline bool }{use_custom_timeline}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_custom_timeline, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_custom_timeline, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.use_custom_timeline))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingCustomTimeline() bool { //gd:AnimationNodeAnimation.is_using_custom_timeline
@@ -385,7 +385,7 @@ func (self class) GetTimelineLength() float64 { //gd:AnimationNodeAnimation.get_
 }
 func (self class) SetStretchTimeScale(stretch_time_scale bool) { //gd:AnimationNodeAnimation.set_stretch_time_scale
 	r_args := struct{ stretch_time_scale bool }{stretch_time_scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stretch_time_scale, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_stretch_time_scale, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.stretch_time_scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsStretchingTimeScale() bool { //gd:AnimationNodeAnimation.is_stretching_time_scale

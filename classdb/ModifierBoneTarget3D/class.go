@@ -218,7 +218,7 @@ func (self class) GetBoneName() String.Readable { //gd:ModifierBoneTarget3D.get_
 }
 func (self class) SetBone(bone int64) { //gd:ModifierBoneTarget3D.set_bone
 	r_args := struct{ bone int64 }{bone}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bone, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bone, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.bone))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBone() int64 { //gd:ModifierBoneTarget3D.get_bone

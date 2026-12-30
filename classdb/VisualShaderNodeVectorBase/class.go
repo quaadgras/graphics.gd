@@ -182,7 +182,7 @@ func (self Instance) SetOpType(value OpType) Instance { //gd:VisualShaderNodeVec
 
 func (self class) SetOpType(atype OpType) { //gd:VisualShaderNodeVectorBase.set_op_type
 	r_args := struct{ atype OpType }{atype}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_op_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_op_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.atype))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOpType() OpType { //gd:VisualShaderNodeVectorBase.get_op_type

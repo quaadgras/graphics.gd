@@ -231,12 +231,12 @@ func (self Instance) SetConstantAngularVelocity(value Float.X) Instance { //gd:S
 
 func (self class) SetConstantLinearVelocity(vel Vector2.XY) { //gd:StaticBody2D.set_constant_linear_velocity
 	r_args := struct{ vel Vector2.XY }{vel}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_constant_linear_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_constant_linear_velocity, r_args.vel.X, r_args.vel.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetConstantAngularVelocity(vel float64) { //gd:StaticBody2D.set_constant_angular_velocity
 	r_args := struct{ vel float64 }{vel}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_constant_angular_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_constant_angular_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.vel))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetConstantLinearVelocity() Vector2.XY { //gd:StaticBody2D.get_constant_linear_velocity

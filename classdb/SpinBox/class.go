@@ -412,7 +412,7 @@ func (self Instance) SetFormatAutoTranslateMode(value Node.AutoTranslateMode) In
 
 func (self class) SetHorizontalAlignment(alignment GUI.HorizontalAlignment) { //gd:SpinBox.set_horizontal_alignment
 	r_args := struct{ alignment GUI.HorizontalAlignment }{alignment}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_horizontal_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_horizontal_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.alignment))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHorizontalAlignment() GUI.HorizontalAlignment { //gd:SpinBox.get_horizontal_alignment
@@ -450,7 +450,7 @@ func (self class) GetPluralFormat() String.Readable { //gd:SpinBox.get_plural_fo
 }
 func (self class) SetFormatAutoTranslateMode(mode Node.AutoTranslateMode) { //gd:SpinBox.set_format_auto_translate_mode
 	r_args := struct{ mode Node.AutoTranslateMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_format_auto_translate_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_format_auto_translate_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFormatAutoTranslateMode() Node.AutoTranslateMode { //gd:SpinBox.get_format_auto_translate_mode
@@ -488,7 +488,7 @@ func (self class) GetPrefix() String.Readable { //gd:SpinBox.get_prefix
 }
 func (self class) SetEditable(enabled bool) { //gd:SpinBox.set_editable
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_editable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_editable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetCustomArrowStep(arrow_step float64) { //gd:SpinBox.set_custom_arrow_step
@@ -524,7 +524,7 @@ func (self class) IsEditable() bool { //gd:SpinBox.is_editable
 }
 func (self class) SetUpdateOnTextChanged(enabled bool) { //gd:SpinBox.set_update_on_text_changed
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_update_on_text_changed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_update_on_text_changed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUpdateOnTextChanged() bool { //gd:SpinBox.get_update_on_text_changed
@@ -536,7 +536,7 @@ func (self class) GetUpdateOnTextChanged() bool { //gd:SpinBox.get_update_on_tex
 }
 func (self class) SetSelectAllOnFocus(enabled bool) { //gd:SpinBox.set_select_all_on_focus
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_select_all_on_focus, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_select_all_on_focus, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSelectAllOnFocus() bool { //gd:SpinBox.is_select_all_on_focus

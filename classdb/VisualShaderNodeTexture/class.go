@@ -217,7 +217,7 @@ func (self Instance) SetTextureType(value TextureType) Instance { //gd:VisualSha
 
 func (self class) SetSource(value Source) { //gd:VisualShaderNodeTexture.set_source
 	r_args := struct{ value Source }{value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_source, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_source, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSource() Source { //gd:VisualShaderNodeTexture.get_source
@@ -242,7 +242,7 @@ func (self class) GetTexture() [1]gdclass.Texture2D { //gd:VisualShaderNodeTextu
 }
 func (self class) SetTextureType(value TextureType) { //gd:VisualShaderNodeTexture.set_texture_type
 	r_args := struct{ value TextureType }{value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_texture_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureType() TextureType { //gd:VisualShaderNodeTexture.get_texture_type

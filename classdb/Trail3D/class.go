@@ -446,7 +446,7 @@ func (self Instance) SetMinSectionLength(value Float.X) Instance { //gd:Trail3D.
 
 func (self class) SetWidth(width float64) { //gd:Trail3D.set_width
 	r_args := struct{ width float64 }{width}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_width, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_width, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.width))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetWidth() float64 { //gd:Trail3D.get_width
@@ -471,7 +471,7 @@ func (self class) GetWidthCurve() [1]gdclass.Curve { //gd:Trail3D.get_width_curv
 }
 func (self class) SetEmitting(emitting bool) { //gd:Trail3D.set_emitting
 	r_args := struct{ emitting bool }{emitting}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emitting, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_emitting, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.emitting))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEmitting() bool { //gd:Trail3D.is_emitting
@@ -508,7 +508,7 @@ func (self class) GetColorGradient() [1]gdclass.Gradient { //gd:Trail3D.get_colo
 }
 func (self class) SetMaterialMode(material_mode LineBase3D.MaterialMode) { //gd:Trail3D.set_material_mode
 	r_args := struct{ material_mode LineBase3D.MaterialMode }{material_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_material_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_material_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.material_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaterialMode() LineBase3D.MaterialMode { //gd:Trail3D.get_material_mode
@@ -533,7 +533,7 @@ func (self class) GetMaterial() [1]gdclass.ShaderMaterial { //gd:Trail3D.get_mat
 }
 func (self class) SetMeshAlignment(alignment LineBase3D.MeshAlignment) { //gd:Trail3D.set_mesh_alignment
 	r_args := struct{ alignment LineBase3D.MeshAlignment }{alignment}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mesh_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_mesh_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.alignment))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMeshAlignment() LineBase3D.MeshAlignment { //gd:Trail3D.get_mesh_alignment
@@ -545,7 +545,7 @@ func (self class) GetMeshAlignment() LineBase3D.MeshAlignment { //gd:Trail3D.get
 }
 func (self class) SetTilingMultiplier(tiling_multiplier float64) { //gd:Trail3D.set_tiling_multiplier
 	r_args := struct{ tiling_multiplier float64 }{tiling_multiplier}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tiling_multiplier, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_tiling_multiplier, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.tiling_multiplier))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTilingMultiplier() float64 { //gd:Trail3D.get_tiling_multiplier
@@ -557,7 +557,7 @@ func (self class) GetTilingMultiplier() float64 { //gd:Trail3D.get_tiling_multip
 }
 func (self class) SetTilingMode(tiling_mode LineBase3D.TilingMode) { //gd:Trail3D.set_tiling_mode
 	r_args := struct{ tiling_mode LineBase3D.TilingMode }{tiling_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tiling_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_tiling_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.tiling_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTilingMode() LineBase3D.TilingMode { //gd:Trail3D.get_tiling_mode
@@ -574,7 +574,7 @@ func (self class) Clear() { //gd:Trail3D.clear
 }
 func (self class) SetMinSectionLength(min_section_length float64) { //gd:Trail3D.set_min_section_length
 	r_args := struct{ min_section_length float64 }{min_section_length}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_min_section_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_min_section_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.min_section_length))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMinSectionLength() float64 { //gd:Trail3D.get_min_section_length
@@ -586,7 +586,7 @@ func (self class) GetMinSectionLength() float64 { //gd:Trail3D.get_min_section_l
 }
 func (self class) SetLimitMode(limit_mode LimitMode) { //gd:Trail3D.set_limit_mode
 	r_args := struct{ limit_mode LimitMode }{limit_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_limit_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_limit_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.limit_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLimitMode() LimitMode { //gd:Trail3D.get_limit_mode
@@ -598,7 +598,7 @@ func (self class) GetLimitMode() LimitMode { //gd:Trail3D.get_limit_mode
 }
 func (self class) SetLifetime(lifetime float64) { //gd:Trail3D.set_lifetime
 	r_args := struct{ lifetime float64 }{lifetime}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_lifetime, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_lifetime, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.lifetime))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLifetime() float64 { //gd:Trail3D.get_lifetime
@@ -610,7 +610,7 @@ func (self class) GetLifetime() float64 { //gd:Trail3D.get_lifetime
 }
 func (self class) SetMaxLength(max_length float64) { //gd:Trail3D.set_max_length
 	r_args := struct{ max_length float64 }{max_length}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_max_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.max_length))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxLength() float64 { //gd:Trail3D.get_max_length
@@ -622,7 +622,7 @@ func (self class) GetMaxLength() float64 { //gd:Trail3D.get_max_length
 }
 func (self class) SetPinUv(pin_uv bool) { //gd:Trail3D.set_pin_uv
 	r_args := struct{ pin_uv bool }{pin_uv}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_pin_uv, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_pin_uv, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.pin_uv))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPinUv() bool { //gd:Trail3D.get_pin_uv

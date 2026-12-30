@@ -321,12 +321,12 @@ func (self class) IsAutoshrinkEnabled() bool { //gd:VisualShaderNodeFrame.is_aut
 }
 func (self class) AddAttachedNode(node int64) { //gd:VisualShaderNodeFrame.add_attached_node
 	r_args := struct{ node int64 }{node}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_attached_node, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.add_attached_node, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.node))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveAttachedNode(node int64) { //gd:VisualShaderNodeFrame.remove_attached_node
 	r_args := struct{ node int64 }{node}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_attached_node, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_attached_node, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.node))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetAttachedNodes(attached_nodes Packed.Array[int32]) { //gd:VisualShaderNodeFrame.set_attached_nodes

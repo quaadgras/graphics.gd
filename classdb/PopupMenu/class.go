@@ -1545,7 +1545,7 @@ func (self class) ActivateItemByEvent(event [1]gdclass.InputEvent, for_global_on
 }
 func (self class) SetPreferNativeMenu(enabled bool) { //gd:PopupMenu.set_prefer_native_menu
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_prefer_native_menu, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_prefer_native_menu, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPreferNativeMenu() bool { //gd:PopupMenu.is_prefer_native_menu
@@ -1921,12 +1921,12 @@ func (self class) SetItemIndex(index int64, target_index int64) { //gd:PopupMenu
 }
 func (self class) ToggleItemChecked(index int64) { //gd:PopupMenu.toggle_item_checked
 	r_args := struct{ index int64 }{index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.toggle_item_checked, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.toggle_item_checked, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ToggleItemMultistate(index int64) { //gd:PopupMenu.toggle_item_multistate
 	r_args := struct{ index int64 }{index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.toggle_item_multistate, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.toggle_item_multistate, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetItemText(index int64) String.Readable { //gd:PopupMenu.get_item_text
@@ -2099,7 +2099,7 @@ func (self class) GetItemMultistate(index int64) int64 { //gd:PopupMenu.get_item
 }
 func (self class) SetFocusedItem(index int64) { //gd:PopupMenu.set_focused_item
 	r_args := struct{ index int64 }{index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_focused_item, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_focused_item, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFocusedItem() int64 { //gd:PopupMenu.get_focused_item
@@ -2111,7 +2111,7 @@ func (self class) GetFocusedItem() int64 { //gd:PopupMenu.get_focused_item
 }
 func (self class) SetItemCount(count int64) { //gd:PopupMenu.set_item_count
 	r_args := struct{ count int64 }{count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_item_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_item_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetItemCount() int64 { //gd:PopupMenu.get_item_count
@@ -2123,12 +2123,12 @@ func (self class) GetItemCount() int64 { //gd:PopupMenu.get_item_count
 }
 func (self class) ScrollToItem(index int64) { //gd:PopupMenu.scroll_to_item
 	r_args := struct{ index int64 }{index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.scroll_to_item, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.scroll_to_item, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveItem(index int64) { //gd:PopupMenu.remove_item
 	r_args := struct{ index int64 }{index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_item, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_item, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddSeparator(label String.Readable, id int64) { //gd:PopupMenu.add_separator
@@ -2142,7 +2142,7 @@ func (self class) AddSeparator(label String.Readable, id int64) { //gd:PopupMenu
 }
 func (self class) Clear(free_submenus bool) { //gd:PopupMenu.clear
 	r_args := struct{ free_submenus bool }{free_submenus}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.clear, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.free_submenus))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetHideOnItemSelection(enable bool) { //gd:PopupMenu.set_hide_on_item_selection
@@ -2171,7 +2171,7 @@ func (self class) IsHideOnCheckableItemSelection() bool { //gd:PopupMenu.is_hide
 }
 func (self class) SetHideOnStateItemSelection(enable bool) { //gd:PopupMenu.set_hide_on_state_item_selection
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_hide_on_state_item_selection, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_hide_on_state_item_selection, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsHideOnStateItemSelection() bool { //gd:PopupMenu.is_hide_on_state_item_selection
@@ -2183,7 +2183,7 @@ func (self class) IsHideOnStateItemSelection() bool { //gd:PopupMenu.is_hide_on_
 }
 func (self class) SetSubmenuPopupDelay(seconds float64) { //gd:PopupMenu.set_submenu_popup_delay
 	r_args := struct{ seconds float64 }{seconds}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_submenu_popup_delay, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_submenu_popup_delay, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.seconds))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSubmenuPopupDelay() float64 { //gd:PopupMenu.get_submenu_popup_delay
@@ -2214,7 +2214,7 @@ func (self class) IsSystemMenu() bool { //gd:PopupMenu.is_system_menu
 }
 func (self class) SetSystemMenu(system_menu_id NativeMenu.SystemMenus) { //gd:PopupMenu.set_system_menu
 	r_args := struct{ system_menu_id NativeMenu.SystemMenus }{system_menu_id}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_system_menu, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_system_menu, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.system_menu_id))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSystemMenu() NativeMenu.SystemMenus { //gd:PopupMenu.get_system_menu
@@ -2226,7 +2226,7 @@ func (self class) GetSystemMenu() NativeMenu.SystemMenus { //gd:PopupMenu.get_sy
 }
 func (self class) SetSearchBarEnabled(enabled bool) { //gd:PopupMenu.set_search_bar_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_search_bar_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_search_bar_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSearchBarEnabled() bool { //gd:PopupMenu.is_search_bar_enabled
@@ -2238,7 +2238,7 @@ func (self class) IsSearchBarEnabled() bool { //gd:PopupMenu.is_search_bar_enabl
 }
 func (self class) SetSearchBarMinItemCount(count int64) { //gd:PopupMenu.set_search_bar_min_item_count
 	r_args := struct{ count int64 }{count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_search_bar_min_item_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_search_bar_min_item_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSearchBarMinItemCount() int64 { //gd:PopupMenu.get_search_bar_min_item_count
@@ -2250,7 +2250,7 @@ func (self class) GetSearchBarMinItemCount() int64 { //gd:PopupMenu.get_search_b
 }
 func (self class) SetSearchBarFuzzySearchEnabled(enabled bool) { //gd:PopupMenu.set_search_bar_fuzzy_search_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_search_bar_fuzzy_search_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_search_bar_fuzzy_search_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSearchBarFuzzySearchEnabled() bool { //gd:PopupMenu.is_search_bar_fuzzy_search_enabled
@@ -2262,7 +2262,7 @@ func (self class) IsSearchBarFuzzySearchEnabled() bool { //gd:PopupMenu.is_searc
 }
 func (self class) SetSearchBarFuzzySearchMaxMisses(max_misses int64) { //gd:PopupMenu.set_search_bar_fuzzy_search_max_misses
 	r_args := struct{ max_misses int64 }{max_misses}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_search_bar_fuzzy_search_max_misses, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_search_bar_fuzzy_search_max_misses, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.max_misses))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSearchBarFuzzySearchMaxMisses() int64 { //gd:PopupMenu.get_search_bar_fuzzy_search_max_misses

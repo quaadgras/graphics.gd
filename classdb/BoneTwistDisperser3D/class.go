@@ -535,7 +535,7 @@ func (self Instance) SetSettingCount(value int) Instance { //gd:BoneTwistDispers
 
 func (self class) SetSettingCount(count int64) { //gd:BoneTwistDisperser3D.set_setting_count
 	r_args := struct{ count int64 }{count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_setting_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_setting_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSettingCount() int64 { //gd:BoneTwistDisperser3D.get_setting_count

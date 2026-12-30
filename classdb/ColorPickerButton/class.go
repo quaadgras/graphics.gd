@@ -282,7 +282,7 @@ func (self class) GetPopup() [1]gdclass.PopupPanel { //gd:ColorPickerButton.get_
 }
 func (self class) SetEditAlpha(show bool) { //gd:ColorPickerButton.set_edit_alpha
 	r_args := struct{ show bool }{show}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_edit_alpha, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_edit_alpha, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.show))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEditingAlpha() bool { //gd:ColorPickerButton.is_editing_alpha
@@ -294,7 +294,7 @@ func (self class) IsEditingAlpha() bool { //gd:ColorPickerButton.is_editing_alph
 }
 func (self class) SetEditIntensity(show bool) { //gd:ColorPickerButton.set_edit_intensity
 	r_args := struct{ show bool }{show}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_edit_intensity, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_edit_intensity, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.show))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEditingIntensity() bool { //gd:ColorPickerButton.is_editing_intensity

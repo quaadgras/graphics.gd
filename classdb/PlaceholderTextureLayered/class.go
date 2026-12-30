@@ -214,7 +214,7 @@ func (self class) GetSize() Vector2i.XY { //gd:PlaceholderTextureLayered.get_siz
 }
 func (self class) SetLayers(layers int64) { //gd:PlaceholderTextureLayered.set_layers
 	r_args := struct{ layers int64 }{layers}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_layers, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_layers, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.layers))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsPlaceholderTextureLayered() Advanced         { return Advanced(o) }

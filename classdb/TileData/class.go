@@ -661,7 +661,7 @@ func (self Instance) SetProbability(value Float.X) Instance { //gd:TileData.prob
 
 func (self class) SetFlipH(flip_h bool) { //gd:TileData.set_flip_h
 	r_args := struct{ flip_h bool }{flip_h}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flip_h, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_flip_h, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.flip_h))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFlipH() bool { //gd:TileData.get_flip_h
@@ -673,7 +673,7 @@ func (self class) GetFlipH() bool { //gd:TileData.get_flip_h
 }
 func (self class) SetFlipV(flip_v bool) { //gd:TileData.set_flip_v
 	r_args := struct{ flip_v bool }{flip_v}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flip_v, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_flip_v, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.flip_v))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFlipV() bool { //gd:TileData.get_flip_v
@@ -685,7 +685,7 @@ func (self class) GetFlipV() bool { //gd:TileData.get_flip_v
 }
 func (self class) SetTranspose(transpose bool) { //gd:TileData.set_transpose
 	r_args := struct{ transpose bool }{transpose}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_transpose, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_transpose, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.transpose))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTranspose() bool { //gd:TileData.get_transpose
@@ -734,7 +734,7 @@ func (self class) GetModulate() Color.RGBA { //gd:TileData.get_modulate
 }
 func (self class) SetZIndex(z_index int64) { //gd:TileData.set_z_index
 	r_args := struct{ z_index int64 }{z_index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_z_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_z_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.z_index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetZIndex() int64 { //gd:TileData.get_z_index
@@ -746,7 +746,7 @@ func (self class) GetZIndex() int64 { //gd:TileData.get_z_index
 }
 func (self class) SetYSortOrigin(y_sort_origin int64) { //gd:TileData.set_y_sort_origin
 	r_args := struct{ y_sort_origin int64 }{y_sort_origin}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_y_sort_origin, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_y_sort_origin, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.y_sort_origin))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetYSortOrigin() int64 { //gd:TileData.get_y_sort_origin
@@ -773,7 +773,7 @@ func (self class) GetOccluderPolygonsCount(layer_id int64) int64 { //gd:TileData
 }
 func (self class) AddOccluderPolygon(layer_id int64) { //gd:TileData.add_occluder_polygon
 	r_args := struct{ layer_id int64 }{layer_id}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_occluder_polygon, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.add_occluder_polygon, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.layer_id))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveOccluderPolygon(layer_id int64, polygon_index int64) { //gd:TileData.remove_occluder_polygon
@@ -854,7 +854,7 @@ func (self class) GetCollisionPolygonsCount(layer_id int64) int64 { //gd:TileDat
 }
 func (self class) AddCollisionPolygon(layer_id int64) { //gd:TileData.add_collision_polygon
 	r_args := struct{ layer_id int64 }{layer_id}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_collision_polygon, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.add_collision_polygon, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.layer_id))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveCollisionPolygon(layer_id int64, polygon_index int64) { //gd:TileData.remove_collision_polygon
@@ -925,7 +925,7 @@ func (self class) GetCollisionPolygonOneWayMargin(layer_id int64, polygon_index 
 }
 func (self class) SetTerrainSet(terrain_set int64) { //gd:TileData.set_terrain_set
 	r_args := struct{ terrain_set int64 }{terrain_set}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_terrain_set, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_terrain_set, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.terrain_set))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTerrainSet() int64 { //gd:TileData.get_terrain_set
@@ -937,7 +937,7 @@ func (self class) GetTerrainSet() int64 { //gd:TileData.get_terrain_set
 }
 func (self class) SetTerrain(terrain int64) { //gd:TileData.set_terrain
 	r_args := struct{ terrain int64 }{terrain}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_terrain, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_terrain, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.terrain))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTerrain() int64 { //gd:TileData.get_terrain
@@ -992,7 +992,7 @@ func (self class) GetNavigationPolygon(layer_id int64, flip_h bool, flip_v bool,
 }
 func (self class) SetProbability(probability float64) { //gd:TileData.set_probability
 	r_args := struct{ probability float64 }{probability}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_probability, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_probability, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.probability))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetProbability() float64 { //gd:TileData.get_probability

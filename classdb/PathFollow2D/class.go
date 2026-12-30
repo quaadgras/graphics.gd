@@ -291,7 +291,7 @@ func (self Instance) SetLoop(value bool) Instance { //gd:PathFollow2D.loop
 
 func (self class) SetProgress(progress float64) { //gd:PathFollow2D.set_progress
 	r_args := struct{ progress float64 }{progress}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_progress, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_progress, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.progress))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetProgress() float64 { //gd:PathFollow2D.get_progress
@@ -303,7 +303,7 @@ func (self class) GetProgress() float64 { //gd:PathFollow2D.get_progress
 }
 func (self class) SetHOffset(h_offset float64) { //gd:PathFollow2D.set_h_offset
 	r_args := struct{ h_offset float64 }{h_offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_h_offset, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_h_offset, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.h_offset))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHOffset() float64 { //gd:PathFollow2D.get_h_offset
@@ -315,7 +315,7 @@ func (self class) GetHOffset() float64 { //gd:PathFollow2D.get_h_offset
 }
 func (self class) SetVOffset(v_offset float64) { //gd:PathFollow2D.set_v_offset
 	r_args := struct{ v_offset float64 }{v_offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_v_offset, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_v_offset, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.v_offset))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVOffset() float64 { //gd:PathFollow2D.get_v_offset
@@ -327,7 +327,7 @@ func (self class) GetVOffset() float64 { //gd:PathFollow2D.get_v_offset
 }
 func (self class) SetProgressRatio(ratio float64) { //gd:PathFollow2D.set_progress_ratio
 	r_args := struct{ ratio float64 }{ratio}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_progress_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_progress_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.ratio))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetProgressRatio() float64 { //gd:PathFollow2D.get_progress_ratio
@@ -339,7 +339,7 @@ func (self class) GetProgressRatio() float64 { //gd:PathFollow2D.get_progress_ra
 }
 func (self class) SetRotates(enabled bool) { //gd:PathFollow2D.set_rotates
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_rotates, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_rotates, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsRotating() bool { //gd:PathFollow2D.is_rotating
@@ -351,7 +351,7 @@ func (self class) IsRotating() bool { //gd:PathFollow2D.is_rotating
 }
 func (self class) SetCubicInterpolation(enabled bool) { //gd:PathFollow2D.set_cubic_interpolation
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cubic_interpolation, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_cubic_interpolation, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCubicInterpolation() bool { //gd:PathFollow2D.get_cubic_interpolation

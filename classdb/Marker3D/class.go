@@ -184,7 +184,7 @@ func (self Instance) SetGizmoExtents(value Float.X) Instance { //gd:Marker3D.giz
 
 func (self class) SetGizmoExtents(extents float64) { //gd:Marker3D.set_gizmo_extents
 	r_args := struct{ extents float64 }{extents}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_gizmo_extents, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_gizmo_extents, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.extents))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGizmoExtents() float64 { //gd:Marker3D.get_gizmo_extents

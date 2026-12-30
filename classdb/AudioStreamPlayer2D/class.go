@@ -495,7 +495,7 @@ func (self class) GetStream() [1]gdclass.AudioStream { //gd:AudioStreamPlayer2D.
 }
 func (self class) SetVolumeDb(volume_db float64) { //gd:AudioStreamPlayer2D.set_volume_db
 	r_args := struct{ volume_db float64 }{volume_db}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_volume_db, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_volume_db, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.volume_db))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVolumeDb() float64 { //gd:AudioStreamPlayer2D.get_volume_db
@@ -507,7 +507,7 @@ func (self class) GetVolumeDb() float64 { //gd:AudioStreamPlayer2D.get_volume_db
 }
 func (self class) SetVolumeLinear(volume_linear float64) { //gd:AudioStreamPlayer2D.set_volume_linear
 	r_args := struct{ volume_linear float64 }{volume_linear}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_volume_linear, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_volume_linear, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.volume_linear))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVolumeLinear() float64 { //gd:AudioStreamPlayer2D.get_volume_linear
@@ -519,7 +519,7 @@ func (self class) GetVolumeLinear() float64 { //gd:AudioStreamPlayer2D.get_volum
 }
 func (self class) SetPitchScale(pitch_scale float64) { //gd:AudioStreamPlayer2D.set_pitch_scale
 	r_args := struct{ pitch_scale float64 }{pitch_scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_pitch_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_pitch_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.pitch_scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPitchScale() float64 { //gd:AudioStreamPlayer2D.get_pitch_scale
@@ -531,12 +531,12 @@ func (self class) GetPitchScale() float64 { //gd:AudioStreamPlayer2D.get_pitch_s
 }
 func (self class) Play(from_position float64) { //gd:AudioStreamPlayer2D.play
 	r_args := struct{ from_position float64 }{from_position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.play, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.play, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.from_position))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SeekTo(to_position float64) { //gd:AudioStreamPlayer2D.seek
 	r_args := struct{ to_position float64 }{to_position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.seek, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.seek, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.to_position))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Stop() { //gd:AudioStreamPlayer2D.stop
@@ -585,12 +585,12 @@ func (self class) IsAutoplayEnabled() bool { //gd:AudioStreamPlayer2D.is_autopla
 }
 func (self class) SetPlaying(enable bool) { //gd:AudioStreamPlayer2D.set_playing
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_playing, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_playing, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetMaxDistance(pixels float64) { //gd:AudioStreamPlayer2D.set_max_distance
 	r_args := struct{ pixels float64 }{pixels}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_max_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.pixels))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxDistance() float64 { //gd:AudioStreamPlayer2D.get_max_distance
@@ -626,7 +626,7 @@ func (self class) GetAreaMask() int64 { //gd:AudioStreamPlayer2D.get_area_mask
 }
 func (self class) SetStreamPaused(pause bool) { //gd:AudioStreamPlayer2D.set_stream_paused
 	r_args := struct{ pause bool }{pause}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stream_paused, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_stream_paused, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.pause))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStreamPaused() bool { //gd:AudioStreamPlayer2D.get_stream_paused
@@ -638,7 +638,7 @@ func (self class) GetStreamPaused() bool { //gd:AudioStreamPlayer2D.get_stream_p
 }
 func (self class) SetMaxPolyphony(max_polyphony int64) { //gd:AudioStreamPlayer2D.set_max_polyphony
 	r_args := struct{ max_polyphony int64 }{max_polyphony}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_polyphony, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_max_polyphony, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.max_polyphony))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxPolyphony() int64 { //gd:AudioStreamPlayer2D.get_max_polyphony
@@ -650,7 +650,7 @@ func (self class) GetMaxPolyphony() int64 { //gd:AudioStreamPlayer2D.get_max_pol
 }
 func (self class) SetPanningStrength(panning_strength float64) { //gd:AudioStreamPlayer2D.set_panning_strength
 	r_args := struct{ panning_strength float64 }{panning_strength}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_panning_strength, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_panning_strength, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.panning_strength))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPanningStrength() float64 { //gd:AudioStreamPlayer2D.get_panning_strength
@@ -676,7 +676,7 @@ func (self class) GetStreamPlayback() [1]gdclass.AudioStreamPlayback { //gd:Audi
 }
 func (self class) SetPlaybackType(playback_type AudioServer.PlaybackType) { //gd:AudioStreamPlayer2D.set_playback_type
 	r_args := struct{ playback_type AudioServer.PlaybackType }{playback_type}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_playback_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_playback_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.playback_type))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPlaybackType() AudioServer.PlaybackType { //gd:AudioStreamPlayer2D.get_playback_type

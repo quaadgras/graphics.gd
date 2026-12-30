@@ -243,7 +243,7 @@ func (self Instance) SetSteering(value Float.X) Instance { //gd:VehicleBody3D.st
 
 func (self class) SetEngineForce(engine_force float64) { //gd:VehicleBody3D.set_engine_force
 	r_args := struct{ engine_force float64 }{engine_force}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_engine_force, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_engine_force, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.engine_force))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEngineForce() float64 { //gd:VehicleBody3D.get_engine_force
@@ -255,7 +255,7 @@ func (self class) GetEngineForce() float64 { //gd:VehicleBody3D.get_engine_force
 }
 func (self class) SetBrake(brake float64) { //gd:VehicleBody3D.set_brake
 	r_args := struct{ brake float64 }{brake}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_brake, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_brake, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.brake))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBrake() float64 { //gd:VehicleBody3D.get_brake
@@ -267,7 +267,7 @@ func (self class) GetBrake() float64 { //gd:VehicleBody3D.get_brake
 }
 func (self class) SetSteering(steering float64) { //gd:VehicleBody3D.set_steering
 	r_args := struct{ steering float64 }{steering}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_steering, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_steering, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.steering))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSteering() float64 { //gd:VehicleBody3D.get_steering

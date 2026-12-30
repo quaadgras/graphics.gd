@@ -508,7 +508,7 @@ func (self class) GetOverTexture() [1]gdclass.Texture2D { //gd:TextureProgressBa
 }
 func (self class) SetFillMode(mode int64) { //gd:TextureProgressBar.set_fill_mode
 	r_args := struct{ mode int64 }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fill_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fill_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFillMode() int64 { //gd:TextureProgressBar.get_fill_mode
@@ -556,7 +556,7 @@ func (self class) GetTintOver() Color.RGBA { //gd:TextureProgressBar.get_tint_ov
 }
 func (self class) SetTextureProgressOffset(offset Vector2.XY) { //gd:TextureProgressBar.set_texture_progress_offset
 	r_args := struct{ offset Vector2.XY }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_progress_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_texture_progress_offset, r_args.offset.X, r_args.offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureProgressOffset() Vector2.XY { //gd:TextureProgressBar.get_texture_progress_offset
@@ -568,7 +568,7 @@ func (self class) GetTextureProgressOffset() Vector2.XY { //gd:TextureProgressBa
 }
 func (self class) SetRadialInitialAngle(mode float64) { //gd:TextureProgressBar.set_radial_initial_angle
 	r_args := struct{ mode float64 }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_radial_initial_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_radial_initial_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRadialInitialAngle() float64 { //gd:TextureProgressBar.get_radial_initial_angle
@@ -580,7 +580,7 @@ func (self class) GetRadialInitialAngle() float64 { //gd:TextureProgressBar.get_
 }
 func (self class) SetRadialCenterOffset(mode Vector2.XY) { //gd:TextureProgressBar.set_radial_center_offset
 	r_args := struct{ mode Vector2.XY }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_radial_center_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_radial_center_offset, r_args.mode.X, r_args.mode.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRadialCenterOffset() Vector2.XY { //gd:TextureProgressBar.get_radial_center_offset
@@ -592,7 +592,7 @@ func (self class) GetRadialCenterOffset() Vector2.XY { //gd:TextureProgressBar.g
 }
 func (self class) SetFillDegrees(mode float64) { //gd:TextureProgressBar.set_fill_degrees
 	r_args := struct{ mode float64 }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fill_degrees, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fill_degrees, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFillDegrees() float64 { //gd:TextureProgressBar.get_fill_degrees
@@ -619,7 +619,7 @@ func (self class) GetStretchMargin(margin Rect2.Side) int64 { //gd:TextureProgre
 }
 func (self class) SetNinePatchStretch(stretch bool) { //gd:TextureProgressBar.set_nine_patch_stretch
 	r_args := struct{ stretch bool }{stretch}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_nine_patch_stretch, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_nine_patch_stretch, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.stretch))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNinePatchStretch() bool { //gd:TextureProgressBar.get_nine_patch_stretch

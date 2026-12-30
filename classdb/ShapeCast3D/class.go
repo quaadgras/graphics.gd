@@ -528,7 +528,7 @@ func (self Instance) SetDebugShapeCustomColor(value Color.RGBA) Instance { //gd:
 
 func (self class) SetEnabled(enabled bool) { //gd:ShapeCast3D.set_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEnabled() bool { //gd:ShapeCast3D.is_enabled
@@ -711,7 +711,7 @@ func (self class) GetCollisionMaskValue(layer_number int64) bool { //gd:ShapeCas
 }
 func (self class) SetExcludeParentBody(mask bool) { //gd:ShapeCast3D.set_exclude_parent_body
 	r_args := struct{ mask bool }{mask}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_exclude_parent_body, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_exclude_parent_body, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.mask))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetExcludeParentBody() bool { //gd:ShapeCast3D.get_exclude_parent_body

@@ -747,37 +747,37 @@ func (self Instance) SetProcessMaterial(value Material.Instance) Instance { //gd
 
 func (self class) SetEmitting(emitting bool) { //gd:GPUParticles2D.set_emitting
 	r_args := struct{ emitting bool }{emitting}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emitting, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_emitting, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.emitting))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetAmount(amount int64) { //gd:GPUParticles2D.set_amount
 	r_args := struct{ amount int64 }{amount}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_amount, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_amount, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.amount))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetLifetime(secs float64) { //gd:GPUParticles2D.set_lifetime
 	r_args := struct{ secs float64 }{secs}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_lifetime, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_lifetime, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.secs))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetOneShot(secs bool) { //gd:GPUParticles2D.set_one_shot
 	r_args := struct{ secs bool }{secs}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_one_shot, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_one_shot, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.secs))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetPreProcessTime(secs float64) { //gd:GPUParticles2D.set_pre_process_time
 	r_args := struct{ secs float64 }{secs}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_pre_process_time, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_pre_process_time, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.secs))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetExplosivenessRatio(ratio float64) { //gd:GPUParticles2D.set_explosiveness_ratio
 	r_args := struct{ ratio float64 }{ratio}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_explosiveness_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_explosiveness_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.ratio))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetRandomnessRatio(ratio float64) { //gd:GPUParticles2D.set_randomness_ratio
 	r_args := struct{ ratio float64 }{ratio}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_randomness_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_randomness_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.ratio))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetVisibilityRect(visibility_rect Rect2.PositionSize) { //gd:GPUParticles2D.set_visibility_rect
@@ -787,22 +787,22 @@ func (self class) SetVisibilityRect(visibility_rect Rect2.PositionSize) { //gd:G
 }
 func (self class) SetUseLocalCoordinates(enable bool) { //gd:GPUParticles2D.set_use_local_coordinates
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_local_coordinates, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_local_coordinates, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetFixedFps(fps int64) { //gd:GPUParticles2D.set_fixed_fps
 	r_args := struct{ fps int64 }{fps}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fixed_fps, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fixed_fps, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.fps))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetFractionalDelta(enable bool) { //gd:GPUParticles2D.set_fractional_delta
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fractional_delta, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fractional_delta, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetInterpolate(enable bool) { //gd:GPUParticles2D.set_interpolate
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_interpolate, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_interpolate, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetProcessMaterial(material [1]gdclass.Material) { //gd:GPUParticles2D.set_process_material
@@ -813,17 +813,17 @@ func (self class) SetProcessMaterial(material [1]gdclass.Material) { //gd:GPUPar
 }
 func (self class) SetSpeedScale(scale float64) { //gd:GPUParticles2D.set_speed_scale
 	r_args := struct{ scale float64 }{scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_speed_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_speed_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetCollisionBaseSize(size float64) { //gd:GPUParticles2D.set_collision_base_size
 	r_args := struct{ size float64 }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_base_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collision_base_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetInterpToEnd(interp float64) { //gd:GPUParticles2D.set_interp_to_end
 	r_args := struct{ interp float64 }{interp}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_interp_to_end, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_interp_to_end, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.interp))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RequestParticlesProcess(process_time float64, process_time_residual float64) { //gd:GPUParticles2D.request_particles_process
@@ -948,7 +948,7 @@ func (self class) GetInterpToEnd() float64 { //gd:GPUParticles2D.get_interp_to_e
 }
 func (self class) SetDrawOrder(order DrawOrder) { //gd:GPUParticles2D.set_draw_order
 	r_args := struct{ order DrawOrder }{order}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_draw_order, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_draw_order, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.order))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDrawOrder() DrawOrder { //gd:GPUParticles2D.get_draw_order
@@ -980,7 +980,7 @@ func (self class) CaptureRect() Rect2.PositionSize { //gd:GPUParticles2D.capture
 }
 func (self class) Restart(keep_seed bool) { //gd:GPUParticles2D.restart
 	r_args := struct{ keep_seed bool }{keep_seed}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.restart, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.restart, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.keep_seed))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetSubEmitter(path Path.ToNode) { //gd:GPUParticles2D.set_sub_emitter
@@ -1009,12 +1009,12 @@ func (self class) EmitParticle(xform Transform2D.OriginXY, velocity Vector2.XY, 
 }
 func (self class) SetTrailEnabled(enabled bool) { //gd:GPUParticles2D.set_trail_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_trail_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_trail_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetTrailLifetime(secs float64) { //gd:GPUParticles2D.set_trail_lifetime
 	r_args := struct{ secs float64 }{secs}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_trail_lifetime, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_trail_lifetime, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.secs))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsTrailEnabled() bool { //gd:GPUParticles2D.is_trail_enabled
@@ -1033,7 +1033,7 @@ func (self class) GetTrailLifetime() float64 { //gd:GPUParticles2D.get_trail_lif
 }
 func (self class) SetTrailSections(sections int64) { //gd:GPUParticles2D.set_trail_sections
 	r_args := struct{ sections int64 }{sections}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_trail_sections, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_trail_sections, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.sections))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTrailSections() int64 { //gd:GPUParticles2D.get_trail_sections
@@ -1045,7 +1045,7 @@ func (self class) GetTrailSections() int64 { //gd:GPUParticles2D.get_trail_secti
 }
 func (self class) SetTrailSectionSubdivisions(subdivisions int64) { //gd:GPUParticles2D.set_trail_section_subdivisions
 	r_args := struct{ subdivisions int64 }{subdivisions}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_trail_section_subdivisions, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_trail_section_subdivisions, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.subdivisions))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTrailSectionSubdivisions() int64 { //gd:GPUParticles2D.get_trail_section_subdivisions
@@ -1063,7 +1063,7 @@ func (self class) ConvertFromParticles(particles [1]gdclass.Node) { //gd:GPUPart
 }
 func (self class) SetAmountRatio(ratio float64) { //gd:GPUParticles2D.set_amount_ratio
 	r_args := struct{ ratio float64 }{ratio}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_amount_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_amount_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.ratio))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAmountRatio() float64 { //gd:GPUParticles2D.get_amount_ratio
@@ -1075,7 +1075,7 @@ func (self class) GetAmountRatio() float64 { //gd:GPUParticles2D.get_amount_rati
 }
 func (self class) SetUseFixedSeed(use_fixed_seed bool) { //gd:GPUParticles2D.set_use_fixed_seed
 	r_args := struct{ use_fixed_seed bool }{use_fixed_seed}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_fixed_seed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_fixed_seed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.use_fixed_seed))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUseFixedSeed() bool { //gd:GPUParticles2D.get_use_fixed_seed
@@ -1087,7 +1087,7 @@ func (self class) GetUseFixedSeed() bool { //gd:GPUParticles2D.get_use_fixed_see
 }
 func (self class) SetSeed(seed int64) { //gd:GPUParticles2D.set_seed
 	r_args := struct{ seed int64 }{seed}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_seed, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_seed, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.seed))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSeed() int64 { //gd:GPUParticles2D.get_seed

@@ -184,7 +184,7 @@ func (self Instance) SetWindowId(value int) Instance { //gd:InputEventFromWindow
 
 func (self class) SetWindowId(id int64) { //gd:InputEventFromWindow.set_window_id
 	r_args := struct{ id int64 }{id}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_window_id, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_window_id, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.id))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetWindowId() int64 { //gd:InputEventFromWindow.get_window_id

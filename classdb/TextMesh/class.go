@@ -472,7 +472,7 @@ func (self Instance) SetStructuredTextBidiOverrideOptions(value []any) Instance 
 
 func (self class) SetHorizontalAlignment(alignment GUI.HorizontalAlignment) { //gd:TextMesh.set_horizontal_alignment
 	r_args := struct{ alignment GUI.HorizontalAlignment }{alignment}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_horizontal_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_horizontal_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.alignment))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHorizontalAlignment() GUI.HorizontalAlignment { //gd:TextMesh.get_horizontal_alignment
@@ -484,7 +484,7 @@ func (self class) GetHorizontalAlignment() GUI.HorizontalAlignment { //gd:TextMe
 }
 func (self class) SetVerticalAlignment(alignment GUI.VerticalAlignment) { //gd:TextMesh.set_vertical_alignment
 	r_args := struct{ alignment GUI.VerticalAlignment }{alignment}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertical_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_vertical_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.alignment))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVerticalAlignment() GUI.VerticalAlignment { //gd:TextMesh.get_vertical_alignment
@@ -522,7 +522,7 @@ func (self class) GetFont() [1]gdclass.Font { //gd:TextMesh.get_font
 }
 func (self class) SetFontSize(font_size int64) { //gd:TextMesh.set_font_size
 	r_args := struct{ font_size int64 }{font_size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_font_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_font_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.font_size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFontSize() int64 { //gd:TextMesh.get_font_size
@@ -534,7 +534,7 @@ func (self class) GetFontSize() int64 { //gd:TextMesh.get_font_size
 }
 func (self class) SetLineSpacing(line_spacing float64) { //gd:TextMesh.set_line_spacing
 	r_args := struct{ line_spacing float64 }{line_spacing}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_line_spacing, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_line_spacing, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.line_spacing))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLineSpacing() float64 { //gd:TextMesh.get_line_spacing
@@ -546,7 +546,7 @@ func (self class) GetLineSpacing() float64 { //gd:TextMesh.get_line_spacing
 }
 func (self class) SetAutowrapMode(autowrap_mode TextServer.AutowrapMode) { //gd:TextMesh.set_autowrap_mode
 	r_args := struct{ autowrap_mode TextServer.AutowrapMode }{autowrap_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_autowrap_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_autowrap_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.autowrap_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAutowrapMode() TextServer.AutowrapMode { //gd:TextMesh.get_autowrap_mode
@@ -558,7 +558,7 @@ func (self class) GetAutowrapMode() TextServer.AutowrapMode { //gd:TextMesh.get_
 }
 func (self class) SetJustificationFlags(justification_flags TextServer.JustificationFlag) { //gd:TextMesh.set_justification_flags
 	r_args := struct{ justification_flags TextServer.JustificationFlag }{justification_flags}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_justification_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_justification_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.justification_flags))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJustificationFlags() TextServer.JustificationFlag { //gd:TextMesh.get_justification_flags
@@ -570,7 +570,7 @@ func (self class) GetJustificationFlags() TextServer.JustificationFlag { //gd:Te
 }
 func (self class) SetDepth(depth float64) { //gd:TextMesh.set_depth
 	r_args := struct{ depth float64 }{depth}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_depth, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_depth, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.depth))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDepth() float64 { //gd:TextMesh.get_depth
@@ -582,7 +582,7 @@ func (self class) GetDepth() float64 { //gd:TextMesh.get_depth
 }
 func (self class) SetWidth(width float64) { //gd:TextMesh.set_width
 	r_args := struct{ width float64 }{width}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_width, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_width, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.width))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetWidth() float64 { //gd:TextMesh.get_width
@@ -594,7 +594,7 @@ func (self class) GetWidth() float64 { //gd:TextMesh.get_width
 }
 func (self class) SetPixelSize(pixel_size float64) { //gd:TextMesh.set_pixel_size
 	r_args := struct{ pixel_size float64 }{pixel_size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_pixel_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_pixel_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.pixel_size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPixelSize() float64 { //gd:TextMesh.get_pixel_size
@@ -606,7 +606,7 @@ func (self class) GetPixelSize() float64 { //gd:TextMesh.get_pixel_size
 }
 func (self class) SetOffset(offset Vector2.XY) { //gd:TextMesh.set_offset
 	r_args := struct{ offset Vector2.XY }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_offset, r_args.offset.X, r_args.offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffset() Vector2.XY { //gd:TextMesh.get_offset
@@ -618,7 +618,7 @@ func (self class) GetOffset() Vector2.XY { //gd:TextMesh.get_offset
 }
 func (self class) SetCurveStep(curve_step float64) { //gd:TextMesh.set_curve_step
 	r_args := struct{ curve_step float64 }{curve_step}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_curve_step, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_curve_step, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.curve_step))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCurveStep() float64 { //gd:TextMesh.get_curve_step
@@ -630,7 +630,7 @@ func (self class) GetCurveStep() float64 { //gd:TextMesh.get_curve_step
 }
 func (self class) SetTextDirection(direction TextServer.Direction) { //gd:TextMesh.set_text_direction
 	r_args := struct{ direction TextServer.Direction }{direction}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_text_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_text_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.direction))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextDirection() TextServer.Direction { //gd:TextMesh.get_text_direction
@@ -657,7 +657,7 @@ func (self class) SetStructuredTextBidiOverride(parser TextServer.StructuredText
 	r_args := struct {
 		parser TextServer.StructuredTextParser
 	}{parser}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_structured_text_bidi_override, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_structured_text_bidi_override, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.parser))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStructuredTextBidiOverride() TextServer.StructuredTextParser { //gd:TextMesh.get_structured_text_bidi_override
@@ -682,7 +682,7 @@ func (self class) GetStructuredTextBidiOverrideOptions() Array.Any { //gd:TextMe
 }
 func (self class) SetUppercase(enable bool) { //gd:TextMesh.set_uppercase
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_uppercase, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_uppercase, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUppercase() bool { //gd:TextMesh.is_uppercase

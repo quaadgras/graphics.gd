@@ -217,7 +217,7 @@ func (self Instance) SetCondition(value Condition) Instance { //gd:VisualShaderN
 
 func (self class) SetComparisonType(atype ComparisonType) { //gd:VisualShaderNodeCompare.set_comparison_type
 	r_args := struct{ atype ComparisonType }{atype}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_comparison_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_comparison_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.atype))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetComparisonType() ComparisonType { //gd:VisualShaderNodeCompare.get_comparison_type
@@ -229,7 +229,7 @@ func (self class) GetComparisonType() ComparisonType { //gd:VisualShaderNodeComp
 }
 func (self class) SetFunction(fn Function) { //gd:VisualShaderNodeCompare.set_function
 	r_args := struct{ fn Function }{fn}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_function, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_function, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.fn))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFunction() Function { //gd:VisualShaderNodeCompare.get_function
@@ -241,7 +241,7 @@ func (self class) GetFunction() Function { //gd:VisualShaderNodeCompare.get_func
 }
 func (self class) SetCondition(condition Condition) { //gd:VisualShaderNodeCompare.set_condition
 	r_args := struct{ condition Condition }{condition}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_condition, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_condition, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.condition))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCondition() Condition { //gd:VisualShaderNodeCompare.get_condition

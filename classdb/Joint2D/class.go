@@ -279,7 +279,7 @@ func (self class) GetNodeB() Path.ToNode { //gd:Joint2D.get_node_b
 }
 func (self class) SetBias(bias float64) { //gd:Joint2D.set_bias
 	r_args := struct{ bias float64 }{bias}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bias, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bias, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.bias))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBias() float64 { //gd:Joint2D.get_bias
@@ -291,7 +291,7 @@ func (self class) GetBias() float64 { //gd:Joint2D.get_bias
 }
 func (self class) SetExcludeNodesFromCollision(enable bool) { //gd:Joint2D.set_exclude_nodes_from_collision
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_exclude_nodes_from_collision, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_exclude_nodes_from_collision, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetExcludeNodesFromCollision() bool { //gd:Joint2D.get_exclude_nodes_from_collision

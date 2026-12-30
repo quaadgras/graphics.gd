@@ -213,7 +213,7 @@ func (self Instance) SetMargin(value Float.X) Instance { //gd:Shape3D.margin
 
 func (self class) SetCustomSolverBias(bias float64) { //gd:Shape3D.set_custom_solver_bias
 	r_args := struct{ bias float64 }{bias}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_custom_solver_bias, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_custom_solver_bias, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.bias))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCustomSolverBias() float64 { //gd:Shape3D.get_custom_solver_bias
@@ -225,7 +225,7 @@ func (self class) GetCustomSolverBias() float64 { //gd:Shape3D.get_custom_solver
 }
 func (self class) SetMargin(margin float64) { //gd:Shape3D.set_margin
 	r_args := struct{ margin float64 }{margin}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_margin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_margin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.margin))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMargin() float64 { //gd:Shape3D.get_margin

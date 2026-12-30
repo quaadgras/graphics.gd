@@ -184,7 +184,7 @@ func (self Instance) SetOperator(value Operator) Instance { //gd:VisualShaderNod
 
 func (self class) SetOperator(op Operator) { //gd:VisualShaderNodeIntOp.set_operator
 	r_args := struct{ op Operator }{op}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_operator, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_operator, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.op))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOperator() Operator { //gd:VisualShaderNodeIntOp.get_operator

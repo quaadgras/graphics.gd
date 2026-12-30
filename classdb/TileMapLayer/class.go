@@ -1216,7 +1216,7 @@ func (self class) GetTileMapDataAsArray() Packed.Bytes { //gd:TileMapLayer.get_t
 }
 func (self class) SetEnabled(enabled bool) { //gd:TileMapLayer.set_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEnabled() bool { //gd:TileMapLayer.is_enabled
@@ -1241,7 +1241,7 @@ func (self class) GetTileSet() [1]gdclass.TileSet { //gd:TileMapLayer.get_tile_s
 }
 func (self class) SetYSortOrigin(y_sort_origin int64) { //gd:TileMapLayer.set_y_sort_origin
 	r_args := struct{ y_sort_origin int64 }{y_sort_origin}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_y_sort_origin, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_y_sort_origin, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.y_sort_origin))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetYSortOrigin() int64 { //gd:TileMapLayer.get_y_sort_origin
@@ -1253,7 +1253,7 @@ func (self class) GetYSortOrigin() int64 { //gd:TileMapLayer.get_y_sort_origin
 }
 func (self class) SetXDrawOrderReversed(x_draw_order_reversed bool) { //gd:TileMapLayer.set_x_draw_order_reversed
 	r_args := struct{ x_draw_order_reversed bool }{x_draw_order_reversed}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_x_draw_order_reversed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_x_draw_order_reversed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.x_draw_order_reversed))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsXDrawOrderReversed() bool { //gd:TileMapLayer.is_x_draw_order_reversed
@@ -1265,7 +1265,7 @@ func (self class) IsXDrawOrderReversed() bool { //gd:TileMapLayer.is_x_draw_orde
 }
 func (self class) SetRenderingQuadrantSize(size int64) { //gd:TileMapLayer.set_rendering_quadrant_size
 	r_args := struct{ size int64 }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_rendering_quadrant_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_rendering_quadrant_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRenderingQuadrantSize() int64 { //gd:TileMapLayer.get_rendering_quadrant_size
@@ -1277,7 +1277,7 @@ func (self class) GetRenderingQuadrantSize() int64 { //gd:TileMapLayer.get_rende
 }
 func (self class) SetCollisionEnabled(enabled bool) { //gd:TileMapLayer.set_collision_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collision_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCollisionEnabled() bool { //gd:TileMapLayer.is_collision_enabled
@@ -1289,7 +1289,7 @@ func (self class) IsCollisionEnabled() bool { //gd:TileMapLayer.is_collision_ena
 }
 func (self class) SetUseKinematicBodies(use_kinematic_bodies bool) { //gd:TileMapLayer.set_use_kinematic_bodies
 	r_args := struct{ use_kinematic_bodies bool }{use_kinematic_bodies}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_kinematic_bodies, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_kinematic_bodies, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.use_kinematic_bodies))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingKinematicBodies() bool { //gd:TileMapLayer.is_using_kinematic_bodies
@@ -1301,7 +1301,7 @@ func (self class) IsUsingKinematicBodies() bool { //gd:TileMapLayer.is_using_kin
 }
 func (self class) SetCollisionVisibilityMode(visibility_mode DebugVisibilityMode) { //gd:TileMapLayer.set_collision_visibility_mode
 	r_args := struct{ visibility_mode DebugVisibilityMode }{visibility_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_visibility_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collision_visibility_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.visibility_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionVisibilityMode() DebugVisibilityMode { //gd:TileMapLayer.get_collision_visibility_mode
@@ -1313,7 +1313,7 @@ func (self class) GetCollisionVisibilityMode() DebugVisibilityMode { //gd:TileMa
 }
 func (self class) SetPhysicsQuadrantSize(size int64) { //gd:TileMapLayer.set_physics_quadrant_size
 	r_args := struct{ size int64 }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_physics_quadrant_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_physics_quadrant_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPhysicsQuadrantSize() int64 { //gd:TileMapLayer.get_physics_quadrant_size
@@ -1325,7 +1325,7 @@ func (self class) GetPhysicsQuadrantSize() int64 { //gd:TileMapLayer.get_physics
 }
 func (self class) SetOcclusionEnabled(enabled bool) { //gd:TileMapLayer.set_occlusion_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_occlusion_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_occlusion_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsOcclusionEnabled() bool { //gd:TileMapLayer.is_occlusion_enabled
@@ -1337,7 +1337,7 @@ func (self class) IsOcclusionEnabled() bool { //gd:TileMapLayer.is_occlusion_ena
 }
 func (self class) SetNavigationEnabled(enabled bool) { //gd:TileMapLayer.set_navigation_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_navigation_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_navigation_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsNavigationEnabled() bool { //gd:TileMapLayer.is_navigation_enabled
@@ -1361,7 +1361,7 @@ func (self class) GetNavigationMap() RID.Any { //gd:TileMapLayer.get_navigation_
 }
 func (self class) SetNavigationVisibilityMode(show_navigation DebugVisibilityMode) { //gd:TileMapLayer.set_navigation_visibility_mode
 	r_args := struct{ show_navigation DebugVisibilityMode }{show_navigation}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_navigation_visibility_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_navigation_visibility_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.show_navigation))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNavigationVisibilityMode() DebugVisibilityMode { //gd:TileMapLayer.get_navigation_visibility_mode

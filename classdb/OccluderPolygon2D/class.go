@@ -216,7 +216,7 @@ func (self Instance) SetPolygon(value []Vector2.XY) Instance { //gd:OccluderPoly
 
 func (self class) SetClosed(closed bool) { //gd:OccluderPolygon2D.set_closed
 	r_args := struct{ closed bool }{closed}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_closed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_closed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.closed))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsClosed() bool { //gd:OccluderPolygon2D.is_closed
@@ -228,7 +228,7 @@ func (self class) IsClosed() bool { //gd:OccluderPolygon2D.is_closed
 }
 func (self class) SetCullMode(cull_mode CullMode) { //gd:OccluderPolygon2D.set_cull_mode
 	r_args := struct{ cull_mode CullMode }{cull_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cull_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_cull_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.cull_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCullMode() CullMode { //gd:OccluderPolygon2D.get_cull_mode

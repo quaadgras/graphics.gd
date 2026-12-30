@@ -628,7 +628,7 @@ func (self class) GetHttpClientStatus() HTTPClient.Status { //gd:HTTPRequest.get
 }
 func (self class) SetUseThreads(enable bool) { //gd:HTTPRequest.set_use_threads
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_threads, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_threads, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingThreads() bool { //gd:HTTPRequest.is_using_threads
@@ -652,7 +652,7 @@ func (self class) IsAcceptingGzip() bool { //gd:HTTPRequest.is_accepting_gzip
 }
 func (self class) SetBodySizeLimit(bytes int64) { //gd:HTTPRequest.set_body_size_limit
 	r_args := struct{ bytes int64 }{bytes}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_body_size_limit, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_body_size_limit, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.bytes))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBodySizeLimit() int64 { //gd:HTTPRequest.get_body_size_limit
@@ -689,7 +689,7 @@ func (self class) GetDownloadFile() String.Readable { //gd:HTTPRequest.get_downl
 }
 func (self class) SetKeepPartialDownload(enabled bool) { //gd:HTTPRequest.set_keep_partial_download
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_keep_partial_download, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_keep_partial_download, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsKeepingPartialDownload() bool { //gd:HTTPRequest.is_keeping_partial_download
@@ -701,7 +701,7 @@ func (self class) IsKeepingPartialDownload() bool { //gd:HTTPRequest.is_keeping_
 }
 func (self class) SetAppendToDownloadFile(enabled bool) { //gd:HTTPRequest.set_append_to_download_file
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_append_to_download_file, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_append_to_download_file, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAppendingToDownloadFile() bool { //gd:HTTPRequest.is_appending_to_download_file
@@ -727,7 +727,7 @@ func (self class) GetBodySize() int64 { //gd:HTTPRequest.get_body_size
 }
 func (self class) SetTimeout(timeout float64) { //gd:HTTPRequest.set_timeout
 	r_args := struct{ timeout float64 }{timeout}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_timeout, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_timeout, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.timeout))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTimeout() float64 { //gd:HTTPRequest.get_timeout
@@ -739,7 +739,7 @@ func (self class) GetTimeout() float64 { //gd:HTTPRequest.get_timeout
 }
 func (self class) SetDownloadChunkSize(chunk_size int64) { //gd:HTTPRequest.set_download_chunk_size
 	r_args := struct{ chunk_size int64 }{chunk_size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_download_chunk_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_download_chunk_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.chunk_size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDownloadChunkSize() int64 { //gd:HTTPRequest.get_download_chunk_size

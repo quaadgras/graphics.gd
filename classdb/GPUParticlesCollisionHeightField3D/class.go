@@ -315,7 +315,7 @@ func (self class) GetSize() Vector3.XYZ { //gd:GPUParticlesCollisionHeightField3
 }
 func (self class) SetResolution(resolution Resolution) { //gd:GPUParticlesCollisionHeightField3D.set_resolution
 	r_args := struct{ resolution Resolution }{resolution}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_resolution, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_resolution, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.resolution))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetResolution() Resolution { //gd:GPUParticlesCollisionHeightField3D.get_resolution
@@ -327,7 +327,7 @@ func (self class) GetResolution() Resolution { //gd:GPUParticlesCollisionHeightF
 }
 func (self class) SetUpdateMode(update_mode UpdateMode) { //gd:GPUParticlesCollisionHeightField3D.set_update_mode
 	r_args := struct{ update_mode UpdateMode }{update_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_update_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_update_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.update_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUpdateMode() UpdateMode { //gd:GPUParticlesCollisionHeightField3D.get_update_mode
@@ -339,7 +339,7 @@ func (self class) GetUpdateMode() UpdateMode { //gd:GPUParticlesCollisionHeightF
 }
 func (self class) SetHeightfieldMask(heightfield_mask int64) { //gd:GPUParticlesCollisionHeightField3D.set_heightfield_mask
 	r_args := struct{ heightfield_mask int64 }{heightfield_mask}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_heightfield_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_heightfield_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.heightfield_mask))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHeightfieldMask() int64 { //gd:GPUParticlesCollisionHeightField3D.get_heightfield_mask
@@ -366,7 +366,7 @@ func (self class) GetHeightfieldMaskValue(layer_number int64) bool { //gd:GPUPar
 }
 func (self class) SetFollowCameraEnabled(enabled bool) { //gd:GPUParticlesCollisionHeightField3D.set_follow_camera_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_follow_camera_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_follow_camera_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFollowCameraEnabled() bool { //gd:GPUParticlesCollisionHeightField3D.is_follow_camera_enabled

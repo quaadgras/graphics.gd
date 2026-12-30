@@ -275,7 +275,7 @@ func (self Instance) SetDebugFill(value bool) Instance { //gd:CollisionPolygon3D
 
 func (self class) SetDepth(depth float64) { //gd:CollisionPolygon3D.set_depth
 	r_args := struct{ depth float64 }{depth}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_depth, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_depth, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.depth))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDepth() float64 { //gd:CollisionPolygon3D.get_depth
@@ -302,7 +302,7 @@ func (self class) GetPolygon() Packed.Array[Vector2.XY] { //gd:CollisionPolygon3
 }
 func (self class) SetDisabled(disabled bool) { //gd:CollisionPolygon3D.set_disabled
 	r_args := struct{ disabled bool }{disabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_disabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_disabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.disabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDisabled() bool { //gd:CollisionPolygon3D.is_disabled
@@ -326,7 +326,7 @@ func (self class) GetDebugColor() Color.RGBA { //gd:CollisionPolygon3D.get_debug
 }
 func (self class) SetEnableDebugFill(enable bool) { //gd:CollisionPolygon3D.set_enable_debug_fill
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_enable_debug_fill, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_enable_debug_fill, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEnableDebugFill() bool { //gd:CollisionPolygon3D.get_enable_debug_fill
@@ -338,7 +338,7 @@ func (self class) GetEnableDebugFill() bool { //gd:CollisionPolygon3D.get_enable
 }
 func (self class) SetMargin(margin float64) { //gd:CollisionPolygon3D.set_margin
 	r_args := struct{ margin float64 }{margin}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_margin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_margin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.margin))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMargin() float64 { //gd:CollisionPolygon3D.get_margin

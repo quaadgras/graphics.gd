@@ -201,7 +201,7 @@ func (self Instance) SetAxisValue(value Float.X) Instance { //gd:InputEventJoypa
 
 func (self class) SetAxis(axis Input.JoyAxis) { //gd:InputEventJoypadMotion.set_axis
 	r_args := struct{ axis Input.JoyAxis }{axis}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_axis, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_axis, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.axis))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAxis() Input.JoyAxis { //gd:InputEventJoypadMotion.get_axis
@@ -213,7 +213,7 @@ func (self class) GetAxis() Input.JoyAxis { //gd:InputEventJoypadMotion.get_axis
 }
 func (self class) SetAxisValue(axis_value float64) { //gd:InputEventJoypadMotion.set_axis_value
 	r_args := struct{ axis_value float64 }{axis_value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_axis_value, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_axis_value, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.axis_value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAxisValue() float64 { //gd:InputEventJoypadMotion.get_axis_value

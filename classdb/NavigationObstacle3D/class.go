@@ -395,7 +395,7 @@ func (self class) GetRid() RID.Any { //gd:NavigationObstacle3D.get_rid
 }
 func (self class) SetAvoidanceEnabled(enabled bool) { //gd:NavigationObstacle3D.set_avoidance_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_avoidance_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_avoidance_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAvoidanceEnabled() bool { //gd:NavigationObstacle3D.get_avoidance_enabled
@@ -419,7 +419,7 @@ func (self class) GetNavigationMap() RID.Any { //gd:NavigationObstacle3D.get_nav
 }
 func (self class) SetRadius(radius float64) { //gd:NavigationObstacle3D.set_radius
 	r_args := struct{ radius float64 }{radius}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.radius))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRadius() float64 { //gd:NavigationObstacle3D.get_radius
@@ -431,7 +431,7 @@ func (self class) GetRadius() float64 { //gd:NavigationObstacle3D.get_radius
 }
 func (self class) SetHeight(height float64) { //gd:NavigationObstacle3D.set_height
 	r_args := struct{ height float64 }{height}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_height, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_height, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.height))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHeight() float64 { //gd:NavigationObstacle3D.get_height
@@ -470,7 +470,7 @@ func (self class) GetVertices() Packed.Array[Vector3.XYZ] { //gd:NavigationObsta
 }
 func (self class) SetAvoidanceLayers(layers int64) { //gd:NavigationObstacle3D.set_avoidance_layers
 	r_args := struct{ layers int64 }{layers}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_avoidance_layers, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_avoidance_layers, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.layers))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAvoidanceLayers() int64 { //gd:NavigationObstacle3D.get_avoidance_layers
@@ -497,7 +497,7 @@ func (self class) GetAvoidanceLayerValue(layer_number int64) bool { //gd:Navigat
 }
 func (self class) SetUse3dAvoidance(enabled bool) { //gd:NavigationObstacle3D.set_use_3d_avoidance
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_3d_avoidance, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_3d_avoidance, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUse3dAvoidance() bool { //gd:NavigationObstacle3D.get_use_3d_avoidance

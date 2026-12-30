@@ -226,7 +226,7 @@ func (self Instance) SetMutableBoneAxes(value bool) Instance { //gd:IKModifier3D
 
 func (self class) SetSettingCount(count int64) { //gd:IKModifier3D.set_setting_count
 	r_args := struct{ count int64 }{count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_setting_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_setting_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSettingCount() int64 { //gd:IKModifier3D.get_setting_count
@@ -243,7 +243,7 @@ func (self class) ClearSettings() { //gd:IKModifier3D.clear_settings
 }
 func (self class) SetMutableBoneAxes(enabled bool) { //gd:IKModifier3D.set_mutable_bone_axes
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mutable_bone_axes, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_mutable_bone_axes, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AreBoneAxesMutable() bool { //gd:IKModifier3D.are_bone_axes_mutable

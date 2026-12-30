@@ -388,17 +388,17 @@ func (self class) SetClickMask(mask [1]gdclass.BitMap) { //gd:TextureButton.set_
 }
 func (self class) SetIgnoreTextureSize(ignore bool) { //gd:TextureButton.set_ignore_texture_size
 	r_args := struct{ ignore bool }{ignore}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ignore_texture_size, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ignore_texture_size, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.ignore))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetStretchMode(mode StretchMode) { //gd:TextureButton.set_stretch_mode
 	r_args := struct{ mode StretchMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stretch_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_stretch_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetFlipH(enable bool) { //gd:TextureButton.set_flip_h
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flip_h, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_flip_h, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFlippedH() bool { //gd:TextureButton.is_flipped_h
@@ -410,7 +410,7 @@ func (self class) IsFlippedH() bool { //gd:TextureButton.is_flipped_h
 }
 func (self class) SetFlipV(enable bool) { //gd:TextureButton.set_flip_v
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flip_v, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_flip_v, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFlippedV() bool { //gd:TextureButton.is_flipped_v

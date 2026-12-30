@@ -515,27 +515,27 @@ func (self Instance) SetGlobalTransform(value Transform2D.OriginXY) Instance { /
 
 func (self class) SetPosition(position Vector2.XY) { //gd:Node2D.set_position
 	r_args := struct{ position Vector2.XY }{position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_position, r_args.position.X, r_args.position.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetRotation(radians float64) { //gd:Node2D.set_rotation
 	r_args := struct{ radians float64 }{radians}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.radians))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetRotationDegrees(degrees float64) { //gd:Node2D.set_rotation_degrees
 	r_args := struct{ degrees float64 }{degrees}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_rotation_degrees, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_rotation_degrees, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.degrees))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetSkew(radians float64) { //gd:Node2D.set_skew
 	r_args := struct{ radians float64 }{radians}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_skew, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_skew, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.radians))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetScale(scale Vector2.XY) { //gd:Node2D.set_scale
 	r_args := struct{ scale Vector2.XY }{scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scale, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_scale, r_args.scale.X, r_args.scale.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPosition() Vector2.XY { //gd:Node2D.get_position
@@ -575,7 +575,7 @@ func (self class) GetScale() Vector2.XY { //gd:Node2D.get_scale
 }
 func (self class) Rotate(radians float64) { //gd:Node2D.rotate
 	r_args := struct{ radians float64 }{radians}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.rotate, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.rotate, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.radians))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MoveLocalX(delta float64, scaled bool) { //gd:Node2D.move_local_x
@@ -596,22 +596,22 @@ func (self class) MoveLocalY(delta float64, scaled bool) { //gd:Node2D.move_loca
 }
 func (self class) Translate(offset Vector2.XY) { //gd:Node2D.translate
 	r_args := struct{ offset Vector2.XY }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.translate, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.translate, r_args.offset.X, r_args.offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GlobalTranslate(offset Vector2.XY) { //gd:Node2D.global_translate
 	r_args := struct{ offset Vector2.XY }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.global_translate, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.global_translate, r_args.offset.X, r_args.offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ApplyScale(ratio Vector2.XY) { //gd:Node2D.apply_scale
 	r_args := struct{ ratio Vector2.XY }{ratio}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.apply_scale, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.apply_scale, r_args.ratio.X, r_args.ratio.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetGlobalPosition(position Vector2.XY) { //gd:Node2D.set_global_position
 	r_args := struct{ position Vector2.XY }{position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_global_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_global_position, r_args.position.X, r_args.position.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlobalPosition() Vector2.XY { //gd:Node2D.get_global_position
@@ -623,12 +623,12 @@ func (self class) GetGlobalPosition() Vector2.XY { //gd:Node2D.get_global_positi
 }
 func (self class) SetGlobalRotation(radians float64) { //gd:Node2D.set_global_rotation
 	r_args := struct{ radians float64 }{radians}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_global_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_global_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.radians))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetGlobalRotationDegrees(degrees float64) { //gd:Node2D.set_global_rotation_degrees
 	r_args := struct{ degrees float64 }{degrees}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_global_rotation_degrees, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_global_rotation_degrees, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.degrees))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlobalRotation() float64 { //gd:Node2D.get_global_rotation
@@ -647,7 +647,7 @@ func (self class) GetGlobalRotationDegrees() float64 { //gd:Node2D.get_global_ro
 }
 func (self class) SetGlobalSkew(radians float64) { //gd:Node2D.set_global_skew
 	r_args := struct{ radians float64 }{radians}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_global_skew, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_global_skew, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.radians))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlobalSkew() float64 { //gd:Node2D.get_global_skew
@@ -659,7 +659,7 @@ func (self class) GetGlobalSkew() float64 { //gd:Node2D.get_global_skew
 }
 func (self class) SetGlobalScale(scale Vector2.XY) { //gd:Node2D.set_global_scale
 	r_args := struct{ scale Vector2.XY }{scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_global_scale, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_global_scale, r_args.scale.X, r_args.scale.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlobalScale() Vector2.XY { //gd:Node2D.get_global_scale
@@ -681,7 +681,7 @@ func (self class) SetGlobalTransform(xform Transform2D.OriginXY) { //gd:Node2D.s
 }
 func (self class) LookAt(point Vector2.XY) { //gd:Node2D.look_at
 	r_args := struct{ point Vector2.XY }{point}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.look_at, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.look_at, r_args.point.X, r_args.point.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAngleTo(point Vector2.XY) float64 { //gd:Node2D.get_angle_to

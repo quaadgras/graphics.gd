@@ -432,7 +432,7 @@ func (self Instance) SetInitialClip(value Clip) Instance { //gd:AudioStreamInter
 
 func (self class) SetClipCount(clip_count int64) { //gd:AudioStreamInteractive.set_clip_count
 	r_args := struct{ clip_count int64 }{clip_count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_clip_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_clip_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.clip_count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetClipCount() int64 { //gd:AudioStreamInteractive.get_clip_count
@@ -444,7 +444,7 @@ func (self class) GetClipCount() int64 { //gd:AudioStreamInteractive.get_clip_co
 }
 func (self class) SetInitialClip(clip_index int64) { //gd:AudioStreamInteractive.set_initial_clip
 	r_args := struct{ clip_index int64 }{clip_index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_initial_clip, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_initial_clip, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.clip_index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInitialClip() int64 { //gd:AudioStreamInteractive.get_initial_clip

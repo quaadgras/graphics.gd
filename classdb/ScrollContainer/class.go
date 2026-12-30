@@ -421,7 +421,7 @@ func (self Instance) SetTileScrollHint(value bool) Instance { //gd:ScrollContain
 
 func (self class) SetHScroll(value int64) { //gd:ScrollContainer.set_h_scroll
 	r_args := struct{ value int64 }{value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_h_scroll, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_h_scroll, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHScroll() int64 { //gd:ScrollContainer.get_h_scroll
@@ -433,7 +433,7 @@ func (self class) GetHScroll() int64 { //gd:ScrollContainer.get_h_scroll
 }
 func (self class) SetVScroll(value int64) { //gd:ScrollContainer.set_v_scroll
 	r_args := struct{ value int64 }{value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_v_scroll, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_v_scroll, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVScroll() int64 { //gd:ScrollContainer.get_v_scroll
@@ -445,7 +445,7 @@ func (self class) GetVScroll() int64 { //gd:ScrollContainer.get_v_scroll
 }
 func (self class) SetHorizontalCustomStep(value float64) { //gd:ScrollContainer.set_horizontal_custom_step
 	r_args := struct{ value float64 }{value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_horizontal_custom_step, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_horizontal_custom_step, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHorizontalCustomStep() float64 { //gd:ScrollContainer.get_horizontal_custom_step
@@ -457,7 +457,7 @@ func (self class) GetHorizontalCustomStep() float64 { //gd:ScrollContainer.get_h
 }
 func (self class) SetVerticalCustomStep(value float64) { //gd:ScrollContainer.set_vertical_custom_step
 	r_args := struct{ value float64 }{value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertical_custom_step, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_vertical_custom_step, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVerticalCustomStep() float64 { //gd:ScrollContainer.get_vertical_custom_step
@@ -469,7 +469,7 @@ func (self class) GetVerticalCustomStep() float64 { //gd:ScrollContainer.get_ver
 }
 func (self class) SetHorizontalScrollMode(enable ScrollMode) { //gd:ScrollContainer.set_horizontal_scroll_mode
 	r_args := struct{ enable ScrollMode }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_horizontal_scroll_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_horizontal_scroll_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHorizontalScrollMode() ScrollMode { //gd:ScrollContainer.get_horizontal_scroll_mode
@@ -481,7 +481,7 @@ func (self class) GetHorizontalScrollMode() ScrollMode { //gd:ScrollContainer.ge
 }
 func (self class) SetVerticalScrollMode(enable ScrollMode) { //gd:ScrollContainer.set_vertical_scroll_mode
 	r_args := struct{ enable ScrollMode }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertical_scroll_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_vertical_scroll_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVerticalScrollMode() ScrollMode { //gd:ScrollContainer.get_vertical_scroll_mode
@@ -493,7 +493,7 @@ func (self class) GetVerticalScrollMode() ScrollMode { //gd:ScrollContainer.get_
 }
 func (self class) SetScrollHorizontalByDefault(enable bool) { //gd:ScrollContainer.set_scroll_horizontal_by_default
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scroll_horizontal_by_default, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_scroll_horizontal_by_default, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsScrollHorizontalByDefault() bool { //gd:ScrollContainer.is_scroll_horizontal_by_default
@@ -517,7 +517,7 @@ func (self class) GetDeadzone() int64 { //gd:ScrollContainer.get_deadzone
 }
 func (self class) SetScrollHintMode(scroll_hint_mode ScrollHintMode) { //gd:ScrollContainer.set_scroll_hint_mode
 	r_args := struct{ scroll_hint_mode ScrollHintMode }{scroll_hint_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scroll_hint_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_scroll_hint_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.scroll_hint_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetScrollHintMode() ScrollHintMode { //gd:ScrollContainer.get_scroll_hint_mode
@@ -529,7 +529,7 @@ func (self class) GetScrollHintMode() ScrollHintMode { //gd:ScrollContainer.get_
 }
 func (self class) SetTileScrollHint(tile_scroll_hint bool) { //gd:ScrollContainer.set_tile_scroll_hint
 	r_args := struct{ tile_scroll_hint bool }{tile_scroll_hint}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tile_scroll_hint, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_tile_scroll_hint, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.tile_scroll_hint))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsScrollHintTiled() bool { //gd:ScrollContainer.is_scroll_hint_tiled
@@ -573,7 +573,7 @@ func (self class) EnsureControlVisible(control [1]gdclass.Control) { //gd:Scroll
 }
 func (self class) SetDrawFocusBorder(draw bool) { //gd:ScrollContainer.set_draw_focus_border
 	r_args := struct{ draw bool }{draw}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_draw_focus_border, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_draw_focus_border, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.draw))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDrawFocusBorder() bool { //gd:ScrollContainer.get_draw_focus_border

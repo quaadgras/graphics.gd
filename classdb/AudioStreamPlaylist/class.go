@@ -880,7 +880,7 @@ func (self Instance) SetStream63(value AudioStream.Instance) Instance { //gd:Aud
 
 func (self class) SetStreamCount(stream_count int64) { //gd:AudioStreamPlaylist.set_stream_count
 	r_args := struct{ stream_count int64 }{stream_count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stream_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_stream_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.stream_count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStreamCount() int64 { //gd:AudioStreamPlaylist.get_stream_count

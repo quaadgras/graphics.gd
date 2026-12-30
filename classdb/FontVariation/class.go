@@ -405,7 +405,7 @@ func (self class) GetVariationOpentype() Dictionary.Any { //gd:FontVariation.get
 }
 func (self class) SetVariationEmbolden(strength float64) { //gd:FontVariation.set_variation_embolden
 	r_args := struct{ strength float64 }{strength}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_variation_embolden, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_variation_embolden, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.strength))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVariationEmbolden() float64 { //gd:FontVariation.get_variation_embolden
@@ -417,7 +417,7 @@ func (self class) GetVariationEmbolden() float64 { //gd:FontVariation.get_variat
 }
 func (self class) SetVariationFaceIndex(face_index int64) { //gd:FontVariation.set_variation_face_index
 	r_args := struct{ face_index int64 }{face_index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_variation_face_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_variation_face_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.face_index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVariationFaceIndex() int64 { //gd:FontVariation.get_variation_face_index
@@ -455,7 +455,7 @@ func (self class) SetSpacing(spacing TextServer.SpacingType, value int64) { //gd
 }
 func (self class) SetBaselineOffset(baseline_offset float64) { //gd:FontVariation.set_baseline_offset
 	r_args := struct{ baseline_offset float64 }{baseline_offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_baseline_offset, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_baseline_offset, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.baseline_offset))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBaselineOffset() float64 { //gd:FontVariation.get_baseline_offset
@@ -474,7 +474,7 @@ func (self class) GetPaletteIndex() int64 { //gd:FontVariation.get_palette_index
 }
 func (self class) SetPaletteIndex(palette_index int64) { //gd:FontVariation.set_palette_index
 	r_args := struct{ palette_index int64 }{palette_index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_palette_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_palette_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.palette_index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPaletteCustomColors() Packed.Array[Color.RGBA] { //gd:FontVariation.get_palette_custom_colors

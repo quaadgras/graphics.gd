@@ -1601,7 +1601,7 @@ func (self class) GetSoundTypeList() Packed.Strings { //gd:Theme.get_sound_type_
 }
 func (self class) SetDefaultBaseScale(base_scale float64) { //gd:Theme.set_default_base_scale
 	r_args := struct{ base_scale float64 }{base_scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_default_base_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_default_base_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.base_scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDefaultBaseScale() float64 { //gd:Theme.get_default_base_scale
@@ -1640,7 +1640,7 @@ func (self class) HasDefaultFont() bool { //gd:Theme.has_default_font
 }
 func (self class) SetDefaultFontSize(font_size int64) { //gd:Theme.set_default_font_size
 	r_args := struct{ font_size int64 }{font_size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_default_font_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_default_font_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.font_size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDefaultFontSize() int64 { //gd:Theme.get_default_font_size

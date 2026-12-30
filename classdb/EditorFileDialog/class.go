@@ -192,7 +192,7 @@ func New() Instance {
 
 func (self class) SetDisableOverwriteWarning(disable bool) { //gd:EditorFileDialog.set_disable_overwrite_warning
 	r_args := struct{ disable bool }{disable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_disable_overwrite_warning, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_disable_overwrite_warning, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.disable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsOverwriteWarningDisabled() bool { //gd:EditorFileDialog.is_overwrite_warning_disabled

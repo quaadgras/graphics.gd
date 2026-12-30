@@ -228,7 +228,7 @@ func (self class) GetMesh() [1]gdclass.Mesh { //gd:MeshTexture.get_mesh
 }
 func (self class) SetImageSize(size Vector2.XY) { //gd:MeshTexture.set_image_size
 	r_args := struct{ size Vector2.XY }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_image_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_image_size, r_args.size.X, r_args.size.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetImageSize() Vector2.XY { //gd:MeshTexture.get_image_size

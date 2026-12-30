@@ -286,7 +286,7 @@ func (self Instance) SetParticlesAnimLoop(value bool) Instance { //gd:CanvasItem
 
 func (self class) SetBlendMode(blend_mode BlendMode) { //gd:CanvasItemMaterial.set_blend_mode
 	r_args := struct{ blend_mode BlendMode }{blend_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_blend_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_blend_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.blend_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBlendMode() BlendMode { //gd:CanvasItemMaterial.get_blend_mode
@@ -298,7 +298,7 @@ func (self class) GetBlendMode() BlendMode { //gd:CanvasItemMaterial.get_blend_m
 }
 func (self class) SetLightMode(light_mode LightMode) { //gd:CanvasItemMaterial.set_light_mode
 	r_args := struct{ light_mode LightMode }{light_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_light_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_light_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.light_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLightMode() LightMode { //gd:CanvasItemMaterial.get_light_mode
@@ -310,7 +310,7 @@ func (self class) GetLightMode() LightMode { //gd:CanvasItemMaterial.get_light_m
 }
 func (self class) SetParticlesAnimation(particles_anim bool) { //gd:CanvasItemMaterial.set_particles_animation
 	r_args := struct{ particles_anim bool }{particles_anim}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_particles_animation, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_particles_animation, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.particles_anim))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetParticlesAnimation() bool { //gd:CanvasItemMaterial.get_particles_animation
@@ -322,7 +322,7 @@ func (self class) GetParticlesAnimation() bool { //gd:CanvasItemMaterial.get_par
 }
 func (self class) SetParticlesAnimHFrames(frames int64) { //gd:CanvasItemMaterial.set_particles_anim_h_frames
 	r_args := struct{ frames int64 }{frames}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_particles_anim_h_frames, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_particles_anim_h_frames, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.frames))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetParticlesAnimHFrames() int64 { //gd:CanvasItemMaterial.get_particles_anim_h_frames
@@ -334,7 +334,7 @@ func (self class) GetParticlesAnimHFrames() int64 { //gd:CanvasItemMaterial.get_
 }
 func (self class) SetParticlesAnimVFrames(frames int64) { //gd:CanvasItemMaterial.set_particles_anim_v_frames
 	r_args := struct{ frames int64 }{frames}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_particles_anim_v_frames, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_particles_anim_v_frames, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.frames))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetParticlesAnimVFrames() int64 { //gd:CanvasItemMaterial.get_particles_anim_v_frames
@@ -346,7 +346,7 @@ func (self class) GetParticlesAnimVFrames() int64 { //gd:CanvasItemMaterial.get_
 }
 func (self class) SetParticlesAnimLoop(loop bool) { //gd:CanvasItemMaterial.set_particles_anim_loop
 	r_args := struct{ loop bool }{loop}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_particles_anim_loop, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_particles_anim_loop, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.loop))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetParticlesAnimLoop() bool { //gd:CanvasItemMaterial.get_particles_anim_loop

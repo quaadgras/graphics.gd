@@ -483,7 +483,7 @@ func (self class) GetPointCount() int64 { //gd:Curve2D.get_point_count
 }
 func (self class) SetPointCount(count int64) { //gd:Curve2D.set_point_count
 	r_args := struct{ count int64 }{count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_point_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_point_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddPoint(position Vector2.XY, in Vector2.XY, out Vector2.XY, index int64) { //gd:Curve2D.add_point
@@ -543,7 +543,7 @@ func (self class) GetPointOut(idx int64) Vector2.XY { //gd:Curve2D.get_point_out
 }
 func (self class) RemovePoint(idx int64) { //gd:Curve2D.remove_point
 	r_args := struct{ idx int64 }{idx}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_point, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_point, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.idx))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ClearPoints() { //gd:Curve2D.clear_points
@@ -570,7 +570,7 @@ func (self class) Samplef(fofs float64) Vector2.XY { //gd:Curve2D.samplef
 }
 func (self class) SetBakeInterval(distance float64) { //gd:Curve2D.set_bake_interval
 	r_args := struct{ distance float64 }{distance}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bake_interval, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bake_interval, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.distance))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBakeInterval() float64 { //gd:Curve2D.get_bake_interval

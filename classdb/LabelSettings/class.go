@@ -521,7 +521,7 @@ func (self Instance) SetStackedShadowCount(value int) Instance { //gd:LabelSetti
 
 func (self class) SetLineSpacing(spacing float64) { //gd:LabelSettings.set_line_spacing
 	r_args := struct{ spacing float64 }{spacing}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_line_spacing, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_line_spacing, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.spacing))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLineSpacing() float64 { //gd:LabelSettings.get_line_spacing
@@ -533,7 +533,7 @@ func (self class) GetLineSpacing() float64 { //gd:LabelSettings.get_line_spacing
 }
 func (self class) SetParagraphSpacing(spacing float64) { //gd:LabelSettings.set_paragraph_spacing
 	r_args := struct{ spacing float64 }{spacing}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_paragraph_spacing, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_paragraph_spacing, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.spacing))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetParagraphSpacing() float64 { //gd:LabelSettings.get_paragraph_spacing
@@ -558,7 +558,7 @@ func (self class) GetFont() [1]gdclass.Font { //gd:LabelSettings.get_font
 }
 func (self class) SetFontSize(size int64) { //gd:LabelSettings.set_font_size
 	r_args := struct{ size int64 }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_font_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_font_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFontSize() int64 { //gd:LabelSettings.get_font_size
@@ -582,7 +582,7 @@ func (self class) GetFontColor() Color.RGBA { //gd:LabelSettings.get_font_color
 }
 func (self class) SetOutlineSize(size int64) { //gd:LabelSettings.set_outline_size
 	r_args := struct{ size int64 }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_outline_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_outline_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOutlineSize() int64 { //gd:LabelSettings.get_outline_size
@@ -606,7 +606,7 @@ func (self class) GetOutlineColor() Color.RGBA { //gd:LabelSettings.get_outline_
 }
 func (self class) SetShadowSize(size int64) { //gd:LabelSettings.set_shadow_size
 	r_args := struct{ size int64 }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shadow_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_shadow_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetShadowSize() int64 { //gd:LabelSettings.get_shadow_size
@@ -630,7 +630,7 @@ func (self class) GetShadowColor() Color.RGBA { //gd:LabelSettings.get_shadow_co
 }
 func (self class) SetShadowOffset(offset Vector2.XY) { //gd:LabelSettings.set_shadow_offset
 	r_args := struct{ offset Vector2.XY }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shadow_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_shadow_offset, r_args.offset.X, r_args.offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetShadowOffset() Vector2.XY { //gd:LabelSettings.get_shadow_offset
@@ -649,12 +649,12 @@ func (self class) GetStackedOutlineCount() int64 { //gd:LabelSettings.get_stacke
 }
 func (self class) SetStackedOutlineCount(count int64) { //gd:LabelSettings.set_stacked_outline_count
 	r_args := struct{ count int64 }{count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stacked_outline_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_stacked_outline_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddStackedOutline(index int64) { //gd:LabelSettings.add_stacked_outline
 	r_args := struct{ index int64 }{index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_stacked_outline, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.add_stacked_outline, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MoveStackedOutline(from_index int64, to_position int64) { //gd:LabelSettings.move_stacked_outline
@@ -667,7 +667,7 @@ func (self class) MoveStackedOutline(from_index int64, to_position int64) { //gd
 }
 func (self class) RemoveStackedOutline(index int64) { //gd:LabelSettings.remove_stacked_outline
 	r_args := struct{ index int64 }{index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_stacked_outline, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_stacked_outline, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetStackedOutlineSize(index int64, size int64) { //gd:LabelSettings.set_stacked_outline_size
@@ -709,12 +709,12 @@ func (self class) GetStackedShadowCount() int64 { //gd:LabelSettings.get_stacked
 }
 func (self class) SetStackedShadowCount(count int64) { //gd:LabelSettings.set_stacked_shadow_count
 	r_args := struct{ count int64 }{count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stacked_shadow_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_stacked_shadow_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddStackedShadow(index int64) { //gd:LabelSettings.add_stacked_shadow
 	r_args := struct{ index int64 }{index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_stacked_shadow, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.add_stacked_shadow, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MoveStackedShadow(from_index int64, to_position int64) { //gd:LabelSettings.move_stacked_shadow
@@ -727,7 +727,7 @@ func (self class) MoveStackedShadow(from_index int64, to_position int64) { //gd:
 }
 func (self class) RemoveStackedShadow(index int64) { //gd:LabelSettings.remove_stacked_shadow
 	r_args := struct{ index int64 }{index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_stacked_shadow, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_stacked_shadow, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetStackedShadowOffset(index int64, offset Vector2.XY) { //gd:LabelSettings.set_stacked_shadow_offset

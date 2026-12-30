@@ -333,7 +333,7 @@ func (self class) GetEncodeBufferMaxSize() int64 { //gd:PacketPeer.get_encode_bu
 }
 func (self class) SetEncodeBufferMaxSize(max_size int64) { //gd:PacketPeer.set_encode_buffer_max_size
 	r_args := struct{ max_size int64 }{max_size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_encode_buffer_max_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_encode_buffer_max_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.max_size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsPacketPeer() Advanced         { return Advanced(o) }

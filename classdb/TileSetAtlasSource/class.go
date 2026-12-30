@@ -666,7 +666,7 @@ func (self class) GetTextureRegionSize() Vector2i.XY { //gd:TileSetAtlasSource.g
 }
 func (self class) SetUseTexturePadding(use_texture_padding bool) { //gd:TileSetAtlasSource.set_use_texture_padding
 	r_args := struct{ use_texture_padding bool }{use_texture_padding}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_texture_padding, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_texture_padding, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.use_texture_padding))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUseTexturePadding() bool { //gd:TileSetAtlasSource.get_use_texture_padding

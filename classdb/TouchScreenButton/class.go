@@ -382,7 +382,7 @@ func (self class) GetShape() [1]gdclass.Shape2D { //gd:TouchScreenButton.get_sha
 }
 func (self class) SetShapeCentered(b bool) { //gd:TouchScreenButton.set_shape_centered
 	r_args := struct{ b bool }{b}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shape_centered, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_shape_centered, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.b))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsShapeCentered() bool { //gd:TouchScreenButton.is_shape_centered
@@ -394,7 +394,7 @@ func (self class) IsShapeCentered() bool { //gd:TouchScreenButton.is_shape_cente
 }
 func (self class) SetShapeVisible(b bool) { //gd:TouchScreenButton.set_shape_visible
 	r_args := struct{ b bool }{b}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shape_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_shape_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.b))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsShapeVisible() bool { //gd:TouchScreenButton.is_shape_visible
@@ -419,7 +419,7 @@ func (self class) GetAction() String.Readable { //gd:TouchScreenButton.get_actio
 }
 func (self class) SetVisibilityMode(mode VisibilityMode) { //gd:TouchScreenButton.set_visibility_mode
 	r_args := struct{ mode VisibilityMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visibility_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_visibility_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVisibilityMode() VisibilityMode { //gd:TouchScreenButton.get_visibility_mode

@@ -427,7 +427,7 @@ func (self class) GetIgdOurAddr() String.Readable { //gd:UPNPDevice.get_igd_our_
 }
 func (self class) SetIgdStatus(status IGDStatus) { //gd:UPNPDevice.set_igd_status
 	r_args := struct{ status IGDStatus }{status}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_igd_status, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_igd_status, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.status))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetIgdStatus() IGDStatus { //gd:UPNPDevice.get_igd_status

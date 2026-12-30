@@ -556,7 +556,7 @@ func (self class) GetLayerViewport() [1]gdclass.SubViewport { //gd:OpenXRComposi
 }
 func (self class) SetUseAndroidSurface(enable bool) { //gd:OpenXRCompositionLayer.set_use_android_surface
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_android_surface, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_android_surface, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUseAndroidSurface() bool { //gd:OpenXRCompositionLayer.get_use_android_surface
@@ -580,7 +580,7 @@ func (self class) GetAndroidSurfaceSize() Vector2i.XY { //gd:OpenXRCompositionLa
 }
 func (self class) SetEnableHolePunch(enable bool) { //gd:OpenXRCompositionLayer.set_enable_hole_punch
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_enable_hole_punch, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_enable_hole_punch, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEnableHolePunch() bool { //gd:OpenXRCompositionLayer.get_enable_hole_punch
@@ -592,7 +592,7 @@ func (self class) GetEnableHolePunch() bool { //gd:OpenXRCompositionLayer.get_en
 }
 func (self class) SetSortOrder(order int64) { //gd:OpenXRCompositionLayer.set_sort_order
 	r_args := struct{ order int64 }{order}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sort_order, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sort_order, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.order))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSortOrder() int64 { //gd:OpenXRCompositionLayer.get_sort_order
@@ -604,7 +604,7 @@ func (self class) GetSortOrder() int64 { //gd:OpenXRCompositionLayer.get_sort_or
 }
 func (self class) SetAlphaBlend(enabled bool) { //gd:OpenXRCompositionLayer.set_alpha_blend
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_alpha_blend, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_alpha_blend, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAlphaBlend() bool { //gd:OpenXRCompositionLayer.get_alpha_blend
@@ -637,12 +637,12 @@ func (self class) IsProtectedContent() bool { //gd:OpenXRCompositionLayer.is_pro
 }
 func (self class) SetProtectedContent(protected_content bool) { //gd:OpenXRCompositionLayer.set_protected_content
 	r_args := struct{ protected_content bool }{protected_content}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_protected_content, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_protected_content, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.protected_content))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetMinFilter(mode Filter) { //gd:OpenXRCompositionLayer.set_min_filter
 	r_args := struct{ mode Filter }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_min_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_min_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMinFilter() Filter { //gd:OpenXRCompositionLayer.get_min_filter
@@ -654,7 +654,7 @@ func (self class) GetMinFilter() Filter { //gd:OpenXRCompositionLayer.get_min_fi
 }
 func (self class) SetMagFilter(mode Filter) { //gd:OpenXRCompositionLayer.set_mag_filter
 	r_args := struct{ mode Filter }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mag_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_mag_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMagFilter() Filter { //gd:OpenXRCompositionLayer.get_mag_filter
@@ -666,7 +666,7 @@ func (self class) GetMagFilter() Filter { //gd:OpenXRCompositionLayer.get_mag_fi
 }
 func (self class) SetMipmapMode(mode MipmapMode) { //gd:OpenXRCompositionLayer.set_mipmap_mode
 	r_args := struct{ mode MipmapMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mipmap_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_mipmap_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMipmapMode() MipmapMode { //gd:OpenXRCompositionLayer.get_mipmap_mode
@@ -678,7 +678,7 @@ func (self class) GetMipmapMode() MipmapMode { //gd:OpenXRCompositionLayer.get_m
 }
 func (self class) SetHorizontalWrap(mode Wrap) { //gd:OpenXRCompositionLayer.set_horizontal_wrap
 	r_args := struct{ mode Wrap }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_horizontal_wrap, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_horizontal_wrap, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHorizontalWrap() Wrap { //gd:OpenXRCompositionLayer.get_horizontal_wrap
@@ -690,7 +690,7 @@ func (self class) GetHorizontalWrap() Wrap { //gd:OpenXRCompositionLayer.get_hor
 }
 func (self class) SetVerticalWrap(mode Wrap) { //gd:OpenXRCompositionLayer.set_vertical_wrap
 	r_args := struct{ mode Wrap }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertical_wrap, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_vertical_wrap, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVerticalWrap() Wrap { //gd:OpenXRCompositionLayer.get_vertical_wrap
@@ -702,7 +702,7 @@ func (self class) GetVerticalWrap() Wrap { //gd:OpenXRCompositionLayer.get_verti
 }
 func (self class) SetRedSwizzle(mode Swizzle) { //gd:OpenXRCompositionLayer.set_red_swizzle
 	r_args := struct{ mode Swizzle }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_red_swizzle, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_red_swizzle, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRedSwizzle() Swizzle { //gd:OpenXRCompositionLayer.get_red_swizzle
@@ -714,7 +714,7 @@ func (self class) GetRedSwizzle() Swizzle { //gd:OpenXRCompositionLayer.get_red_
 }
 func (self class) SetGreenSwizzle(mode Swizzle) { //gd:OpenXRCompositionLayer.set_green_swizzle
 	r_args := struct{ mode Swizzle }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_green_swizzle, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_green_swizzle, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGreenSwizzle() Swizzle { //gd:OpenXRCompositionLayer.get_green_swizzle
@@ -726,7 +726,7 @@ func (self class) GetGreenSwizzle() Swizzle { //gd:OpenXRCompositionLayer.get_gr
 }
 func (self class) SetBlueSwizzle(mode Swizzle) { //gd:OpenXRCompositionLayer.set_blue_swizzle
 	r_args := struct{ mode Swizzle }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_blue_swizzle, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_blue_swizzle, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBlueSwizzle() Swizzle { //gd:OpenXRCompositionLayer.get_blue_swizzle
@@ -738,7 +738,7 @@ func (self class) GetBlueSwizzle() Swizzle { //gd:OpenXRCompositionLayer.get_blu
 }
 func (self class) SetAlphaSwizzle(mode Swizzle) { //gd:OpenXRCompositionLayer.set_alpha_swizzle
 	r_args := struct{ mode Swizzle }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_alpha_swizzle, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_alpha_swizzle, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAlphaSwizzle() Swizzle { //gd:OpenXRCompositionLayer.get_alpha_swizzle
@@ -750,7 +750,7 @@ func (self class) GetAlphaSwizzle() Swizzle { //gd:OpenXRCompositionLayer.get_al
 }
 func (self class) SetMaxAnisotropy(value float64) { //gd:OpenXRCompositionLayer.set_max_anisotropy
 	r_args := struct{ value float64 }{value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_anisotropy, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_max_anisotropy, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxAnisotropy() float64 { //gd:OpenXRCompositionLayer.get_max_anisotropy
@@ -774,7 +774,7 @@ func (self class) GetBorderColor() Color.RGBA { //gd:OpenXRCompositionLayer.get_
 }
 func (self class) SetEyeVisibility(eye_visibility EyeVisibility) { //gd:OpenXRCompositionLayer.set_eye_visibility
 	r_args := struct{ eye_visibility EyeVisibility }{eye_visibility}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_eye_visibility, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_eye_visibility, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.eye_visibility))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEyeVisibility() EyeVisibility { //gd:OpenXRCompositionLayer.get_eye_visibility

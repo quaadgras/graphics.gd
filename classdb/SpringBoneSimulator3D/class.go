@@ -1438,7 +1438,7 @@ func (self class) GetGravityDirection(index int64) Vector3.XYZ { //gd:SpringBone
 }
 func (self class) SetSettingCount(count int64) { //gd:SpringBoneSimulator3D.set_setting_count
 	r_args := struct{ count int64 }{count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_setting_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_setting_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSettingCount() int64 { //gd:SpringBoneSimulator3D.get_setting_count
@@ -1680,7 +1680,7 @@ func (self class) GetExcludeCollisionCount(index int64) int64 { //gd:SpringBoneS
 }
 func (self class) ClearExcludeCollisions(index int64) { //gd:SpringBoneSimulator3D.clear_exclude_collisions
 	r_args := struct{ index int64 }{index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_exclude_collisions, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.clear_exclude_collisions, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetCollisionPath(index int64, collision int64, node_path Path.ToNode) { //gd:SpringBoneSimulator3D.set_collision_path
@@ -1720,7 +1720,7 @@ func (self class) GetCollisionCount(index int64) int64 { //gd:SpringBoneSimulato
 }
 func (self class) ClearCollisions(index int64) { //gd:SpringBoneSimulator3D.clear_collisions
 	r_args := struct{ index int64 }{index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_collisions, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.clear_collisions, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetExternalForce(force Vector3.XYZ) { //gd:SpringBoneSimulator3D.set_external_force

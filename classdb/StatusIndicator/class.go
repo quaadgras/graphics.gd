@@ -272,7 +272,7 @@ func (self class) GetIcon() [1]gdclass.Texture2D { //gd:StatusIndicator.get_icon
 }
 func (self class) SetVisible(visible bool) { //gd:StatusIndicator.set_visible
 	r_args := struct{ visible bool }{visible}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.visible))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsVisible() bool { //gd:StatusIndicator.is_visible

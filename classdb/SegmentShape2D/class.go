@@ -200,7 +200,7 @@ func (self Instance) SetB(value Vector2.XY) Instance { //gd:SegmentShape2D.b
 
 func (self class) SetA(a Vector2.XY) { //gd:SegmentShape2D.set_a
 	r_args := struct{ a Vector2.XY }{a}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_a, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_a, r_args.a.X, r_args.a.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetA() Vector2.XY { //gd:SegmentShape2D.get_a
@@ -212,7 +212,7 @@ func (self class) GetA() Vector2.XY { //gd:SegmentShape2D.get_a
 }
 func (self class) SetB(b Vector2.XY) { //gd:SegmentShape2D.set_b
 	r_args := struct{ b Vector2.XY }{b}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_b, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_b, r_args.b.X, r_args.b.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetB() Vector2.XY { //gd:SegmentShape2D.get_b

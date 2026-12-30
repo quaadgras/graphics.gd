@@ -368,7 +368,7 @@ func (self class) GetSource() String.Readable { //gd:DPITexture.get_source
 }
 func (self class) SetFixAlphaBorder(fix_alpha_border bool) { //gd:DPITexture.set_fix_alpha_border
 	r_args := struct{ fix_alpha_border bool }{fix_alpha_border}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fix_alpha_border, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fix_alpha_border, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.fix_alpha_border))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFixAlphaBorder() bool { //gd:DPITexture.get_fix_alpha_border
@@ -380,7 +380,7 @@ func (self class) GetFixAlphaBorder() bool { //gd:DPITexture.get_fix_alpha_borde
 }
 func (self class) SetPremultAlpha(premult_alpha bool) { //gd:DPITexture.set_premult_alpha
 	r_args := struct{ premult_alpha bool }{premult_alpha}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_premult_alpha, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_premult_alpha, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.premult_alpha))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPremultAlpha() bool { //gd:DPITexture.get_premult_alpha
@@ -392,7 +392,7 @@ func (self class) GetPremultAlpha() bool { //gd:DPITexture.get_premult_alpha
 }
 func (self class) SetBaseScale(base_scale float64) { //gd:DPITexture.set_base_scale
 	r_args := struct{ base_scale float64 }{base_scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_base_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_base_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.base_scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBaseScale() float64 { //gd:DPITexture.get_base_scale
@@ -404,7 +404,7 @@ func (self class) GetBaseScale() float64 { //gd:DPITexture.get_base_scale
 }
 func (self class) SetSaturation(saturation float64) { //gd:DPITexture.set_saturation
 	r_args := struct{ saturation float64 }{saturation}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_saturation, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_saturation, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.saturation))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSaturation() float64 { //gd:DPITexture.get_saturation

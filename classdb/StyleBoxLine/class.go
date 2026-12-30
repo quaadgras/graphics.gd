@@ -261,7 +261,7 @@ func (self class) GetColor() Color.RGBA { //gd:StyleBoxLine.get_color
 }
 func (self class) SetThickness(thickness int64) { //gd:StyleBoxLine.set_thickness
 	r_args := struct{ thickness int64 }{thickness}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_thickness, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_thickness, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.thickness))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetThickness() int64 { //gd:StyleBoxLine.get_thickness
@@ -273,7 +273,7 @@ func (self class) GetThickness() int64 { //gd:StyleBoxLine.get_thickness
 }
 func (self class) SetGrowBegin(offset float64) { //gd:StyleBoxLine.set_grow_begin
 	r_args := struct{ offset float64 }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_grow_begin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_grow_begin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.offset))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGrowBegin() float64 { //gd:StyleBoxLine.get_grow_begin
@@ -285,7 +285,7 @@ func (self class) GetGrowBegin() float64 { //gd:StyleBoxLine.get_grow_begin
 }
 func (self class) SetGrowEnd(offset float64) { //gd:StyleBoxLine.set_grow_end
 	r_args := struct{ offset float64 }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_grow_end, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_grow_end, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.offset))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGrowEnd() float64 { //gd:StyleBoxLine.get_grow_end
@@ -297,7 +297,7 @@ func (self class) GetGrowEnd() float64 { //gd:StyleBoxLine.get_grow_end
 }
 func (self class) SetVertical(vertical bool) { //gd:StyleBoxLine.set_vertical
 	r_args := struct{ vertical bool }{vertical}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertical, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_vertical, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.vertical))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsVertical() bool { //gd:StyleBoxLine.is_vertical

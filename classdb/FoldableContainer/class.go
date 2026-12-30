@@ -362,7 +362,7 @@ func (self class) Expand() { //gd:FoldableContainer.expand
 }
 func (self class) SetFolded(folded bool) { //gd:FoldableContainer.set_folded
 	r_args := struct{ folded bool }{folded}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_folded, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_folded, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.folded))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFolded() bool { //gd:FoldableContainer.is_folded
@@ -400,7 +400,7 @@ func (self class) GetTitle() String.Readable { //gd:FoldableContainer.get_title
 }
 func (self class) SetTitleAlignment(alignment GUI.HorizontalAlignment) { //gd:FoldableContainer.set_title_alignment
 	r_args := struct{ alignment GUI.HorizontalAlignment }{alignment}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_title_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_title_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.alignment))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTitleAlignment() GUI.HorizontalAlignment { //gd:FoldableContainer.get_title_alignment
@@ -425,7 +425,7 @@ func (self class) GetLanguage() String.Readable { //gd:FoldableContainer.get_lan
 }
 func (self class) SetTitleTextDirection(text_direction Control.TextDirection) { //gd:FoldableContainer.set_title_text_direction
 	r_args := struct{ text_direction Control.TextDirection }{text_direction}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_title_text_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_title_text_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.text_direction))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTitleTextDirection() Control.TextDirection { //gd:FoldableContainer.get_title_text_direction
@@ -437,7 +437,7 @@ func (self class) GetTitleTextDirection() Control.TextDirection { //gd:FoldableC
 }
 func (self class) SetTitleTextOverrunBehavior(overrun_behavior TextServer.OverrunBehavior) { //gd:FoldableContainer.set_title_text_overrun_behavior
 	r_args := struct{ overrun_behavior TextServer.OverrunBehavior }{overrun_behavior}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_title_text_overrun_behavior, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_title_text_overrun_behavior, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.overrun_behavior))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTitleTextOverrunBehavior() TextServer.OverrunBehavior { //gd:FoldableContainer.get_title_text_overrun_behavior
@@ -449,7 +449,7 @@ func (self class) GetTitleTextOverrunBehavior() TextServer.OverrunBehavior { //g
 }
 func (self class) SetTitlePosition(title_position TitlePosition) { //gd:FoldableContainer.set_title_position
 	r_args := struct{ title_position TitlePosition }{title_position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_title_position, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_title_position, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.title_position))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTitlePosition() TitlePosition { //gd:FoldableContainer.get_title_position

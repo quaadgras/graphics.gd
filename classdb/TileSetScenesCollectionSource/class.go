@@ -394,7 +394,7 @@ func (self class) GetSceneTileDisplayPlaceholder(id int64) bool { //gd:TileSetSc
 }
 func (self class) RemoveSceneTile(id int64) { //gd:TileSetScenesCollectionSource.remove_scene_tile
 	r_args := struct{ id int64 }{id}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_scene_tile, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_scene_tile, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.id))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNextSceneTileId() int64 { //gd:TileSetScenesCollectionSource.get_next_scene_tile_id

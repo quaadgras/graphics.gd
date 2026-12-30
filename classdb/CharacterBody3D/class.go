@@ -807,7 +807,7 @@ func (self class) GetMaxSlides() int64 { //gd:CharacterBody3D.get_max_slides
 }
 func (self class) SetMaxSlides(max_slides int64) { //gd:CharacterBody3D.set_max_slides
 	r_args := struct{ max_slides int64 }{max_slides}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_slides, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_max_slides, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.max_slides))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFloorMaxAngle() float64 { //gd:CharacterBody3D.get_floor_max_angle
@@ -831,7 +831,7 @@ func (self class) GetFloorSnapLength() float64 { //gd:CharacterBody3D.get_floor_
 }
 func (self class) SetFloorSnapLength(floor_snap_length float64) { //gd:CharacterBody3D.set_floor_snap_length
 	r_args := struct{ floor_snap_length float64 }{floor_snap_length}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_floor_snap_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_floor_snap_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.floor_snap_length))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetWallMinSlideAngle() float64 { //gd:CharacterBody3D.get_wall_min_slide_angle

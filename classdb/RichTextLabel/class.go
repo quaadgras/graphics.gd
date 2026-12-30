@@ -1931,7 +1931,7 @@ func (self class) PushFont(font [1]gdclass.Font, font_size int64) { //gd:RichTex
 }
 func (self class) PushFontSize(font_size int64) { //gd:RichTextLabel.push_font_size
 	r_args := struct{ font_size int64 }{font_size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.push_font_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.push_font_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.font_size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) PushNormal() { //gd:RichTextLabel.push_normal
@@ -1966,7 +1966,7 @@ func (self class) PushColor(color Color.RGBA) { //gd:RichTextLabel.push_color
 }
 func (self class) PushOutlineSize(outline_size int64) { //gd:RichTextLabel.push_outline_size
 	r_args := struct{ outline_size int64 }{outline_size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.push_outline_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.push_outline_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.outline_size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) PushOutlineColor(color Color.RGBA) { //gd:RichTextLabel.push_outline_color
@@ -1990,7 +1990,7 @@ func (self class) PushParagraph(alignment GUI.HorizontalAlignment, base_directio
 }
 func (self class) PushIndent(level int64) { //gd:RichTextLabel.push_indent
 	r_args := struct{ level int64 }{level}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.push_indent, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.push_indent, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.level))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) PushList(level int64, atype ListType, capitalize bool, bullet String.Readable) { //gd:RichTextLabel.push_list
@@ -2162,7 +2162,7 @@ func (self class) SetStructuredTextBidiOverride(parser TextServer.StructuredText
 	r_args := struct {
 		parser TextServer.StructuredTextParser
 	}{parser}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_structured_text_bidi_override, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_structured_text_bidi_override, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.parser))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStructuredTextBidiOverride() TextServer.StructuredTextParser { //gd:RichTextLabel.get_structured_text_bidi_override
@@ -2187,7 +2187,7 @@ func (self class) GetStructuredTextBidiOverrideOptions() Array.Any { //gd:RichTe
 }
 func (self class) SetTextDirection(direction Control.TextDirection) { //gd:RichTextLabel.set_text_direction
 	r_args := struct{ direction Control.TextDirection }{direction}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_text_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_text_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.direction))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextDirection() Control.TextDirection { //gd:RichTextLabel.get_text_direction
@@ -2212,7 +2212,7 @@ func (self class) GetLanguage() String.Readable { //gd:RichTextLabel.get_languag
 }
 func (self class) SetHorizontalAlignment(alignment GUI.HorizontalAlignment) { //gd:RichTextLabel.set_horizontal_alignment
 	r_args := struct{ alignment GUI.HorizontalAlignment }{alignment}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_horizontal_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_horizontal_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.alignment))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHorizontalAlignment() GUI.HorizontalAlignment { //gd:RichTextLabel.get_horizontal_alignment
@@ -2224,7 +2224,7 @@ func (self class) GetHorizontalAlignment() GUI.HorizontalAlignment { //gd:RichTe
 }
 func (self class) SetVerticalAlignment(alignment GUI.VerticalAlignment) { //gd:RichTextLabel.set_vertical_alignment
 	r_args := struct{ alignment GUI.VerticalAlignment }{alignment}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertical_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_vertical_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.alignment))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVerticalAlignment() GUI.VerticalAlignment { //gd:RichTextLabel.get_vertical_alignment
@@ -2236,7 +2236,7 @@ func (self class) GetVerticalAlignment() GUI.VerticalAlignment { //gd:RichTextLa
 }
 func (self class) SetJustificationFlags(justification_flags TextServer.JustificationFlag) { //gd:RichTextLabel.set_justification_flags
 	r_args := struct{ justification_flags TextServer.JustificationFlag }{justification_flags}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_justification_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_justification_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.justification_flags))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJustificationFlags() TextServer.JustificationFlag { //gd:RichTextLabel.get_justification_flags
@@ -2261,7 +2261,7 @@ func (self class) GetTabStops() Packed.Array[float32] { //gd:RichTextLabel.get_t
 }
 func (self class) SetAutowrapMode(autowrap_mode TextServer.AutowrapMode) { //gd:RichTextLabel.set_autowrap_mode
 	r_args := struct{ autowrap_mode TextServer.AutowrapMode }{autowrap_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_autowrap_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_autowrap_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.autowrap_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAutowrapMode() TextServer.AutowrapMode { //gd:RichTextLabel.get_autowrap_mode
@@ -2273,7 +2273,7 @@ func (self class) GetAutowrapMode() TextServer.AutowrapMode { //gd:RichTextLabel
 }
 func (self class) SetAutowrapTrimFlags(autowrap_trim_flags TextServer.LineBreakFlag) { //gd:RichTextLabel.set_autowrap_trim_flags
 	r_args := struct{ autowrap_trim_flags TextServer.LineBreakFlag }{autowrap_trim_flags}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_autowrap_trim_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_autowrap_trim_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.autowrap_trim_flags))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAutowrapTrimFlags() TextServer.LineBreakFlag { //gd:RichTextLabel.get_autowrap_trim_flags
@@ -2285,7 +2285,7 @@ func (self class) GetAutowrapTrimFlags() TextServer.LineBreakFlag { //gd:RichTex
 }
 func (self class) SetMetaUnderline(enable bool) { //gd:RichTextLabel.set_meta_underline
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_meta_underline, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_meta_underline, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsMetaUnderlined() bool { //gd:RichTextLabel.is_meta_underlined
@@ -2297,7 +2297,7 @@ func (self class) IsMetaUnderlined() bool { //gd:RichTextLabel.is_meta_underline
 }
 func (self class) SetHintUnderline(enable bool) { //gd:RichTextLabel.set_hint_underline
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_hint_underline, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_hint_underline, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsHintUnderlined() bool { //gd:RichTextLabel.is_hint_underlined
@@ -2309,7 +2309,7 @@ func (self class) IsHintUnderlined() bool { //gd:RichTextLabel.is_hint_underline
 }
 func (self class) SetScrollActive(active bool) { //gd:RichTextLabel.set_scroll_active
 	r_args := struct{ active bool }{active}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scroll_active, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_scroll_active, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.active))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsScrollActive() bool { //gd:RichTextLabel.is_scroll_active
@@ -2321,7 +2321,7 @@ func (self class) IsScrollActive() bool { //gd:RichTextLabel.is_scroll_active
 }
 func (self class) SetScrollFollowVisibleCharacters(follow bool) { //gd:RichTextLabel.set_scroll_follow_visible_characters
 	r_args := struct{ follow bool }{follow}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scroll_follow_visible_characters, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_scroll_follow_visible_characters, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.follow))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsScrollFollowingVisibleCharacters() bool { //gd:RichTextLabel.is_scroll_following_visible_characters
@@ -2333,7 +2333,7 @@ func (self class) IsScrollFollowingVisibleCharacters() bool { //gd:RichTextLabel
 }
 func (self class) SetScrollFollow(follow bool) { //gd:RichTextLabel.set_scroll_follow
 	r_args := struct{ follow bool }{follow}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scroll_follow, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_scroll_follow, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.follow))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsScrollFollowing() bool { //gd:RichTextLabel.is_scroll_following
@@ -2352,12 +2352,12 @@ func (self class) GetVScrollBar() [1]gdclass.VScrollBar { //gd:RichTextLabel.get
 }
 func (self class) ScrollToLine(line int64) { //gd:RichTextLabel.scroll_to_line
 	r_args := struct{ line int64 }{line}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.scroll_to_line, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.scroll_to_line, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.line))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ScrollToParagraph(paragraph int64) { //gd:RichTextLabel.scroll_to_paragraph
 	r_args := struct{ paragraph int64 }{paragraph}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.scroll_to_paragraph, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.scroll_to_paragraph, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.paragraph))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ScrollToSelection() { //gd:RichTextLabel.scroll_to_selection
@@ -2367,7 +2367,7 @@ func (self class) ScrollToSelection() { //gd:RichTextLabel.scroll_to_selection
 }
 func (self class) SetTabSize(spaces int64) { //gd:RichTextLabel.set_tab_size
 	r_args := struct{ spaces int64 }{spaces}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tab_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_tab_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.spaces))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTabSize() int64 { //gd:RichTextLabel.get_tab_size
@@ -2379,7 +2379,7 @@ func (self class) GetTabSize() int64 { //gd:RichTextLabel.get_tab_size
 }
 func (self class) SetFitContent(enabled bool) { //gd:RichTextLabel.set_fit_content
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fit_content, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fit_content, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFitContentEnabled() bool { //gd:RichTextLabel.is_fit_content_enabled
@@ -2391,7 +2391,7 @@ func (self class) IsFitContentEnabled() bool { //gd:RichTextLabel.is_fit_content
 }
 func (self class) SetResizeFontToFit(enabled bool) { //gd:RichTextLabel.set_resize_font_to_fit
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_resize_font_to_fit, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_resize_font_to_fit, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsResizeFontToFitEnabled() bool { //gd:RichTextLabel.is_resize_font_to_fit_enabled
@@ -2403,7 +2403,7 @@ func (self class) IsResizeFontToFitEnabled() bool { //gd:RichTextLabel.is_resize
 }
 func (self class) SetMinimumFontSize(size int64) { //gd:RichTextLabel.set_minimum_font_size
 	r_args := struct{ size int64 }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_minimum_font_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_minimum_font_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMinimumFontSize() int64 { //gd:RichTextLabel.get_minimum_font_size
@@ -2415,7 +2415,7 @@ func (self class) GetMinimumFontSize() int64 { //gd:RichTextLabel.get_minimum_fo
 }
 func (self class) SetMaximumFontSize(size int64) { //gd:RichTextLabel.set_maximum_font_size
 	r_args := struct{ size int64 }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_maximum_font_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_maximum_font_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaximumFontSize() int64 { //gd:RichTextLabel.get_maximum_font_size
@@ -2434,7 +2434,7 @@ func (self class) GetRenderedFontSize() int64 { //gd:RichTextLabel.get_rendered_
 }
 func (self class) SetSelectionEnabled(enabled bool) { //gd:RichTextLabel.set_selection_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_selection_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_selection_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSelectionEnabled() bool { //gd:RichTextLabel.is_selection_enabled
@@ -2470,7 +2470,7 @@ func (self class) IsShortcutKeysEnabled() bool { //gd:RichTextLabel.is_shortcut_
 }
 func (self class) SetDeselectOnFocusLossEnabled(enable bool) { //gd:RichTextLabel.set_deselect_on_focus_loss_enabled
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_deselect_on_focus_loss_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_deselect_on_focus_loss_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDeselectOnFocusLossEnabled() bool { //gd:RichTextLabel.is_deselect_on_focus_loss_enabled
@@ -2558,7 +2558,7 @@ func (self class) IsFinished() bool { //gd:RichTextLabel.is_finished
 }
 func (self class) SetThreaded(threaded bool) { //gd:RichTextLabel.set_threaded
 	r_args := struct{ threaded bool }{threaded}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_threaded, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_threaded, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.threaded))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsThreaded() bool { //gd:RichTextLabel.is_threaded
@@ -2582,7 +2582,7 @@ func (self class) GetProgressBarDelay() int64 { //gd:RichTextLabel.get_progress_
 }
 func (self class) SetVisibleCharacters(amount int64) { //gd:RichTextLabel.set_visible_characters
 	r_args := struct{ amount int64 }{amount}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visible_characters, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_visible_characters, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.amount))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVisibleCharacters() int64 { //gd:RichTextLabel.get_visible_characters
@@ -2603,12 +2603,12 @@ func (self class) SetVisibleCharactersBehavior(behavior TextServer.VisibleCharac
 	r_args := struct {
 		behavior TextServer.VisibleCharactersBehavior
 	}{behavior}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visible_characters_behavior, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_visible_characters_behavior, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.behavior))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetVisibleRatio(ratio float64) { //gd:RichTextLabel.set_visible_ratio
 	r_args := struct{ ratio float64 }{ratio}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visible_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_visible_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.ratio))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVisibleRatio() float64 { //gd:RichTextLabel.get_visible_ratio
@@ -2641,7 +2641,7 @@ func (self class) GetTotalCharacterCount() int64 { //gd:RichTextLabel.get_total_
 }
 func (self class) SetUseBbcode(enable bool) { //gd:RichTextLabel.set_use_bbcode
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_bbcode, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_bbcode, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingBbcode() bool { //gd:RichTextLabel.is_using_bbcode
@@ -2785,7 +2785,7 @@ func (self class) IsMenuVisible() bool { //gd:RichTextLabel.is_menu_visible
 }
 func (self class) MenuOption(option int64) { //gd:RichTextLabel.menu_option
 	r_args := struct{ option int64 }{option}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.menu_option, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.menu_option, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.option))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetResourceAccessFlags() ResourceAccessFlag { //gd:RichTextLabel.get_resource_access_flags
@@ -2797,7 +2797,7 @@ func (self class) GetResourceAccessFlags() ResourceAccessFlag { //gd:RichTextLab
 }
 func (self class) SetResourceAccessFlags(flags ResourceAccessFlag) { //gd:RichTextLabel.set_resource_access_flags
 	r_args := struct{ flags ResourceAccessFlag }{flags}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_resource_access_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_resource_access_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.flags))
 	runtime.KeepAlive(self[0].Anchor())
 }
 

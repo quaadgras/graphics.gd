@@ -293,7 +293,7 @@ func (self class) GetHitLength() float64 { //gd:SpringArm3D.get_hit_length
 }
 func (self class) SetLength(length float64) { //gd:SpringArm3D.set_length
 	r_args := struct{ length float64 }{length}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.length))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLength() float64 { //gd:SpringArm3D.get_length
@@ -335,7 +335,7 @@ func (self class) ClearExcludedObjects() { //gd:SpringArm3D.clear_excluded_objec
 }
 func (self class) SetCollisionMask(mask int64) { //gd:SpringArm3D.set_collision_mask
 	r_args := struct{ mask int64 }{mask}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collision_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mask))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionMask() int64 { //gd:SpringArm3D.get_collision_mask

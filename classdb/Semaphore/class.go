@@ -233,7 +233,7 @@ func (self class) TryWait() bool { //gd:Semaphore.try_wait
 }
 func (self class) Post(count int64) { //gd:Semaphore.post
 	r_args := struct{ count int64 }{count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.post, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.post, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsSemaphore() Advanced         { return Advanced(o) }

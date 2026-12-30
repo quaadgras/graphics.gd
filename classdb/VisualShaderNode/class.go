@@ -305,7 +305,7 @@ func (self class) GetInputPortDefaultValue(port int64) variant.Any { //gd:Visual
 }
 func (self class) RemoveInputPortDefaultValue(port int64) { //gd:VisualShaderNode.remove_input_port_default_value
 	r_args := struct{ port int64 }{port}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_input_port_default_value, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_input_port_default_value, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.port))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ClearDefaultInputValues() { //gd:VisualShaderNode.clear_default_input_values

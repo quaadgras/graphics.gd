@@ -93,7 +93,7 @@ func (self Instance) GetRoot() string { //gd:AnimationPlayer.get_root
 // [AnimationMixer.CallbackModeProcess]: https://pkg.go.dev/graphics.gd/classdb/AnimationMixer#Instance.CallbackModeProcess
 func (self class) SetProcessCallback(mode AnimationProcessCallback) { //gd:AnimationPlayer.set_process_callback
 	r_args := struct{ mode AnimationProcessCallback }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_process_callback, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_process_callback, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 
@@ -113,7 +113,7 @@ func (self class) GetProcessCallback() AnimationProcessCallback { //gd:Animation
 // [AnimationMixer.CallbackModeMethod]: https://pkg.go.dev/graphics.gd/classdb/AnimationMixer#Instance.CallbackModeMethod
 func (self class) SetMethodCallMode(mode AnimationMethodCallMode) { //gd:AnimationPlayer.set_method_call_mode
 	r_args := struct{ mode AnimationMethodCallMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_method_call_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_method_call_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 

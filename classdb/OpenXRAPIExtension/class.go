@@ -985,7 +985,7 @@ func (self class) OpenxrSwapchainCreate(create_flags int64, usage_flags int64, s
 }
 func (self class) OpenxrSwapchainFree(swapchain int64) { //gd:OpenXRAPIExtension.openxr_swapchain_free
 	r_args := struct{ swapchain int64 }{swapchain}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.openxr_swapchain_free, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.openxr_swapchain_free, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.swapchain))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) OpenxrSwapchainGetSwapchain(swapchain int64) int64 { //gd:OpenXRAPIExtension.openxr_swapchain_get_swapchain
@@ -997,7 +997,7 @@ func (self class) OpenxrSwapchainGetSwapchain(swapchain int64) int64 { //gd:Open
 }
 func (self class) OpenxrSwapchainAcquire(swapchain int64) { //gd:OpenXRAPIExtension.openxr_swapchain_acquire
 	r_args := struct{ swapchain int64 }{swapchain}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.openxr_swapchain_acquire, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.openxr_swapchain_acquire, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.swapchain))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) OpenxrSwapchainGetImage(swapchain int64) RID.Any { //gd:OpenXRAPIExtension.openxr_swapchain_get_image
@@ -1009,7 +1009,7 @@ func (self class) OpenxrSwapchainGetImage(swapchain int64) RID.Any { //gd:OpenXR
 }
 func (self class) OpenxrSwapchainRelease(swapchain int64) { //gd:OpenXRAPIExtension.openxr_swapchain_release
 	r_args := struct{ swapchain int64 }{swapchain}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.openxr_swapchain_release, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.openxr_swapchain_release, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.swapchain))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetProjectionLayer() int64 { //gd:OpenXRAPIExtension.get_projection_layer
@@ -1026,7 +1026,7 @@ func (self class) SetRenderRegion(render_region Rect2i.PositionSize) { //gd:Open
 }
 func (self class) SetEmulateEnvironmentBlendModeAlphaBlend(enabled bool) { //gd:OpenXRAPIExtension.set_emulate_environment_blend_mode_alpha_blend
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emulate_environment_blend_mode_alpha_blend, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_emulate_environment_blend_mode_alpha_blend, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEnvironmentBlendModeAlphaSupported() OpenXRAlphaBlendModeSupport { //gd:OpenXRAPIExtension.is_environment_blend_mode_alpha_supported

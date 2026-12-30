@@ -303,7 +303,7 @@ func (self Instance) SetCurve(value Curve.Instance) Instance { //gd:TubeTrailMes
 
 func (self class) SetRadius(radius float64) { //gd:TubeTrailMesh.set_radius
 	r_args := struct{ radius float64 }{radius}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.radius))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRadius() float64 { //gd:TubeTrailMesh.get_radius
@@ -315,7 +315,7 @@ func (self class) GetRadius() float64 { //gd:TubeTrailMesh.get_radius
 }
 func (self class) SetRadialSteps(radial_steps int64) { //gd:TubeTrailMesh.set_radial_steps
 	r_args := struct{ radial_steps int64 }{radial_steps}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_radial_steps, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_radial_steps, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.radial_steps))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRadialSteps() int64 { //gd:TubeTrailMesh.get_radial_steps
@@ -327,7 +327,7 @@ func (self class) GetRadialSteps() int64 { //gd:TubeTrailMesh.get_radial_steps
 }
 func (self class) SetSections(sections int64) { //gd:TubeTrailMesh.set_sections
 	r_args := struct{ sections int64 }{sections}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sections, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sections, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.sections))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSections() int64 { //gd:TubeTrailMesh.get_sections
@@ -339,7 +339,7 @@ func (self class) GetSections() int64 { //gd:TubeTrailMesh.get_sections
 }
 func (self class) SetSectionLength(section_length float64) { //gd:TubeTrailMesh.set_section_length
 	r_args := struct{ section_length float64 }{section_length}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_section_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_section_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.section_length))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSectionLength() float64 { //gd:TubeTrailMesh.get_section_length
@@ -351,7 +351,7 @@ func (self class) GetSectionLength() float64 { //gd:TubeTrailMesh.get_section_le
 }
 func (self class) SetSectionRings(section_rings int64) { //gd:TubeTrailMesh.set_section_rings
 	r_args := struct{ section_rings int64 }{section_rings}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_section_rings, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_section_rings, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.section_rings))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSectionRings() int64 { //gd:TubeTrailMesh.get_section_rings
@@ -363,7 +363,7 @@ func (self class) GetSectionRings() int64 { //gd:TubeTrailMesh.get_section_rings
 }
 func (self class) SetCapTop(cap_top bool) { //gd:TubeTrailMesh.set_cap_top
 	r_args := struct{ cap_top bool }{cap_top}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cap_top, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_cap_top, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.cap_top))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCapTop() bool { //gd:TubeTrailMesh.is_cap_top
@@ -375,7 +375,7 @@ func (self class) IsCapTop() bool { //gd:TubeTrailMesh.is_cap_top
 }
 func (self class) SetCapBottom(cap_bottom bool) { //gd:TubeTrailMesh.set_cap_bottom
 	r_args := struct{ cap_bottom bool }{cap_bottom}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cap_bottom, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_cap_bottom, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.cap_bottom))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCapBottom() bool { //gd:TubeTrailMesh.is_cap_bottom

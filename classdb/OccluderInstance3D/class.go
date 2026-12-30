@@ -278,7 +278,7 @@ func (self Instance) SetBakeSimplificationDistance(value Float.X) Instance { //g
 
 func (self class) SetBakeMask(mask int64) { //gd:OccluderInstance3D.set_bake_mask
 	r_args := struct{ mask int64 }{mask}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bake_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bake_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mask))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBakeMask() int64 { //gd:OccluderInstance3D.get_bake_mask
@@ -305,7 +305,7 @@ func (self class) GetBakeMaskValue(layer_number int64) bool { //gd:OccluderInsta
 }
 func (self class) SetBakeSimplificationDistance(simplification_distance float64) { //gd:OccluderInstance3D.set_bake_simplification_distance
 	r_args := struct{ simplification_distance float64 }{simplification_distance}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bake_simplification_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bake_simplification_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.simplification_distance))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBakeSimplificationDistance() float64 { //gd:OccluderInstance3D.get_bake_simplification_distance

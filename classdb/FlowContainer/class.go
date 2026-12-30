@@ -255,7 +255,7 @@ func (self class) GetLineCount() int64 { //gd:FlowContainer.get_line_count
 }
 func (self class) SetAlignment(alignment AlignmentMode) { //gd:FlowContainer.set_alignment
 	r_args := struct{ alignment AlignmentMode }{alignment}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.alignment))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAlignment() AlignmentMode { //gd:FlowContainer.get_alignment
@@ -267,7 +267,7 @@ func (self class) GetAlignment() AlignmentMode { //gd:FlowContainer.get_alignmen
 }
 func (self class) SetLastWrapAlignment(last_wrap_alignment LastWrapAlignmentMode) { //gd:FlowContainer.set_last_wrap_alignment
 	r_args := struct{ last_wrap_alignment LastWrapAlignmentMode }{last_wrap_alignment}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_last_wrap_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_last_wrap_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.last_wrap_alignment))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLastWrapAlignment() LastWrapAlignmentMode { //gd:FlowContainer.get_last_wrap_alignment
@@ -279,7 +279,7 @@ func (self class) GetLastWrapAlignment() LastWrapAlignmentMode { //gd:FlowContai
 }
 func (self class) SetVertical(vertical bool) { //gd:FlowContainer.set_vertical
 	r_args := struct{ vertical bool }{vertical}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertical, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_vertical, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.vertical))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsVertical() bool { //gd:FlowContainer.is_vertical
@@ -291,7 +291,7 @@ func (self class) IsVertical() bool { //gd:FlowContainer.is_vertical
 }
 func (self class) SetReverseFill(reverse_fill bool) { //gd:FlowContainer.set_reverse_fill
 	r_args := struct{ reverse_fill bool }{reverse_fill}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_reverse_fill, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_reverse_fill, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.reverse_fill))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsReverseFill() bool { //gd:FlowContainer.is_reverse_fill

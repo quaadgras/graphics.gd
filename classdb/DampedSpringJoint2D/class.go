@@ -231,7 +231,7 @@ func (self Instance) SetDamping(value Float.X) Instance { //gd:DampedSpringJoint
 
 func (self class) SetLength(length float64) { //gd:DampedSpringJoint2D.set_length
 	r_args := struct{ length float64 }{length}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.length))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLength() float64 { //gd:DampedSpringJoint2D.get_length
@@ -243,7 +243,7 @@ func (self class) GetLength() float64 { //gd:DampedSpringJoint2D.get_length
 }
 func (self class) SetRestLength(rest_length float64) { //gd:DampedSpringJoint2D.set_rest_length
 	r_args := struct{ rest_length float64 }{rest_length}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_rest_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_rest_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.rest_length))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRestLength() float64 { //gd:DampedSpringJoint2D.get_rest_length
@@ -255,7 +255,7 @@ func (self class) GetRestLength() float64 { //gd:DampedSpringJoint2D.get_rest_le
 }
 func (self class) SetStiffness(stiffness float64) { //gd:DampedSpringJoint2D.set_stiffness
 	r_args := struct{ stiffness float64 }{stiffness}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stiffness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_stiffness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.stiffness))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStiffness() float64 { //gd:DampedSpringJoint2D.get_stiffness
@@ -267,7 +267,7 @@ func (self class) GetStiffness() float64 { //gd:DampedSpringJoint2D.get_stiffnes
 }
 func (self class) SetDamping(damping float64) { //gd:DampedSpringJoint2D.set_damping
 	r_args := struct{ damping float64 }{damping}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_damping, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_damping, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.damping))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDamping() float64 { //gd:DampedSpringJoint2D.get_damping

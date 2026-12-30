@@ -199,7 +199,7 @@ func (self Instance) SetKeepScale(value bool) Instance { //gd:VisualShaderNodeBi
 
 func (self class) SetBillboardType(billboard_type BillboardType) { //gd:VisualShaderNodeBillboard.set_billboard_type
 	r_args := struct{ billboard_type BillboardType }{billboard_type}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_billboard_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_billboard_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.billboard_type))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBillboardType() BillboardType { //gd:VisualShaderNodeBillboard.get_billboard_type
@@ -211,7 +211,7 @@ func (self class) GetBillboardType() BillboardType { //gd:VisualShaderNodeBillbo
 }
 func (self class) SetKeepScaleEnabled(enabled bool) { //gd:VisualShaderNodeBillboard.set_keep_scale_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_keep_scale_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_keep_scale_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsKeepScaleEnabled() bool { //gd:VisualShaderNodeBillboard.is_keep_scale_enabled

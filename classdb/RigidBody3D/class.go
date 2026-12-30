@@ -875,7 +875,7 @@ func (class) _integrate_forces(impl func(ptr gdclass.Receiver, state [1]gdclass.
 
 func (self class) SetMass(mass float64) { //gd:RigidBody3D.set_mass
 	r_args := struct{ mass float64 }{mass}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mass, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_mass, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.mass))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMass() float64 { //gd:RigidBody3D.get_mass
@@ -899,7 +899,7 @@ func (self class) GetInertia() Vector3.XYZ { //gd:RigidBody3D.get_inertia
 }
 func (self class) SetCenterOfMassMode(mode CenterOfMassMode) { //gd:RigidBody3D.set_center_of_mass_mode
 	r_args := struct{ mode CenterOfMassMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_center_of_mass_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_center_of_mass_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCenterOfMassMode() CenterOfMassMode { //gd:RigidBody3D.get_center_of_mass_mode
@@ -967,7 +967,7 @@ func (self class) GetInverseInertiaTensor() Basis.XYZ { //gd:RigidBody3D.get_inv
 }
 func (self class) SetGravityScale(gravity_scale float64) { //gd:RigidBody3D.set_gravity_scale
 	r_args := struct{ gravity_scale float64 }{gravity_scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_gravity_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_gravity_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.gravity_scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGravityScale() float64 { //gd:RigidBody3D.get_gravity_scale
@@ -979,7 +979,7 @@ func (self class) GetGravityScale() float64 { //gd:RigidBody3D.get_gravity_scale
 }
 func (self class) SetLinearDampMode(linear_damp_mode DampMode) { //gd:RigidBody3D.set_linear_damp_mode
 	r_args := struct{ linear_damp_mode DampMode }{linear_damp_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_linear_damp_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_linear_damp_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.linear_damp_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLinearDampMode() DampMode { //gd:RigidBody3D.get_linear_damp_mode
@@ -991,7 +991,7 @@ func (self class) GetLinearDampMode() DampMode { //gd:RigidBody3D.get_linear_dam
 }
 func (self class) SetAngularDampMode(angular_damp_mode DampMode) { //gd:RigidBody3D.set_angular_damp_mode
 	r_args := struct{ angular_damp_mode DampMode }{angular_damp_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_angular_damp_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_angular_damp_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.angular_damp_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAngularDampMode() DampMode { //gd:RigidBody3D.get_angular_damp_mode
@@ -1003,7 +1003,7 @@ func (self class) GetAngularDampMode() DampMode { //gd:RigidBody3D.get_angular_d
 }
 func (self class) SetLinearDamp(linear_damp float64) { //gd:RigidBody3D.set_linear_damp
 	r_args := struct{ linear_damp float64 }{linear_damp}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_linear_damp, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_linear_damp, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.linear_damp))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLinearDamp() float64 { //gd:RigidBody3D.get_linear_damp
@@ -1015,7 +1015,7 @@ func (self class) GetLinearDamp() float64 { //gd:RigidBody3D.get_linear_damp
 }
 func (self class) SetAngularDamp(angular_damp float64) { //gd:RigidBody3D.set_angular_damp
 	r_args := struct{ angular_damp float64 }{angular_damp}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_angular_damp, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_angular_damp, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.angular_damp))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAngularDamp() float64 { //gd:RigidBody3D.get_angular_damp
@@ -1027,7 +1027,7 @@ func (self class) GetAngularDamp() float64 { //gd:RigidBody3D.get_angular_damp
 }
 func (self class) SetMaxContactsReported(amount int64) { //gd:RigidBody3D.set_max_contacts_reported
 	r_args := struct{ amount int64 }{amount}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_contacts_reported, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_max_contacts_reported, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.amount))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxContactsReported() int64 { //gd:RigidBody3D.get_max_contacts_reported
@@ -1046,7 +1046,7 @@ func (self class) GetContactCount() int64 { //gd:RigidBody3D.get_contact_count
 }
 func (self class) SetUseCustomIntegrator(enable bool) { //gd:RigidBody3D.set_use_custom_integrator
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_custom_integrator, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_custom_integrator, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingCustomIntegrator() bool { //gd:RigidBody3D.is_using_custom_integrator
@@ -1058,7 +1058,7 @@ func (self class) IsUsingCustomIntegrator() bool { //gd:RigidBody3D.is_using_cus
 }
 func (self class) SetContactMonitor(enabled bool) { //gd:RigidBody3D.set_contact_monitor
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_contact_monitor, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_contact_monitor, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsContactMonitorEnabled() bool { //gd:RigidBody3D.is_contact_monitor_enabled
@@ -1070,7 +1070,7 @@ func (self class) IsContactMonitorEnabled() bool { //gd:RigidBody3D.is_contact_m
 }
 func (self class) SetUseContinuousCollisionDetection(enable bool) { //gd:RigidBody3D.set_use_continuous_collision_detection
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_continuous_collision_detection, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_continuous_collision_detection, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingContinuousCollisionDetection() bool { //gd:RigidBody3D.is_using_continuous_collision_detection
@@ -1179,7 +1179,7 @@ func (self class) GetConstantTorque() Vector3.XYZ { //gd:RigidBody3D.get_constan
 }
 func (self class) SetSleeping(sleeping bool) { //gd:RigidBody3D.set_sleeping
 	r_args := struct{ sleeping bool }{sleeping}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sleeping, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sleeping, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.sleeping))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSleeping() bool { //gd:RigidBody3D.is_sleeping
@@ -1191,7 +1191,7 @@ func (self class) IsSleeping() bool { //gd:RigidBody3D.is_sleeping
 }
 func (self class) SetCanSleep(able_to_sleep bool) { //gd:RigidBody3D.set_can_sleep
 	r_args := struct{ able_to_sleep bool }{able_to_sleep}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_can_sleep, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_can_sleep, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.able_to_sleep))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAbleToSleep() bool { //gd:RigidBody3D.is_able_to_sleep
@@ -1203,7 +1203,7 @@ func (self class) IsAbleToSleep() bool { //gd:RigidBody3D.is_able_to_sleep
 }
 func (self class) SetLockRotationEnabled(lock_rotation bool) { //gd:RigidBody3D.set_lock_rotation_enabled
 	r_args := struct{ lock_rotation bool }{lock_rotation}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_lock_rotation_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_lock_rotation_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.lock_rotation))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsLockRotationEnabled() bool { //gd:RigidBody3D.is_lock_rotation_enabled
@@ -1215,7 +1215,7 @@ func (self class) IsLockRotationEnabled() bool { //gd:RigidBody3D.is_lock_rotati
 }
 func (self class) SetFreezeEnabled(freeze_mode bool) { //gd:RigidBody3D.set_freeze_enabled
 	r_args := struct{ freeze_mode bool }{freeze_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_freeze_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_freeze_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.freeze_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFreezeEnabled() bool { //gd:RigidBody3D.is_freeze_enabled
@@ -1227,7 +1227,7 @@ func (self class) IsFreezeEnabled() bool { //gd:RigidBody3D.is_freeze_enabled
 }
 func (self class) SetFreezeMode(freeze_mode FreezeMode) { //gd:RigidBody3D.set_freeze_mode
 	r_args := struct{ freeze_mode FreezeMode }{freeze_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_freeze_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_freeze_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.freeze_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFreezeMode() FreezeMode { //gd:RigidBody3D.get_freeze_mode

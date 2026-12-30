@@ -267,7 +267,7 @@ func (self Instance) SetMaterial(value Material.Instance) Instance { //gd:CSGTor
 
 func (self class) SetInnerRadius(radius float64) { //gd:CSGTorus3D.set_inner_radius
 	r_args := struct{ radius float64 }{radius}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_inner_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_inner_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.radius))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInnerRadius() float64 { //gd:CSGTorus3D.get_inner_radius
@@ -279,7 +279,7 @@ func (self class) GetInnerRadius() float64 { //gd:CSGTorus3D.get_inner_radius
 }
 func (self class) SetOuterRadius(radius float64) { //gd:CSGTorus3D.set_outer_radius
 	r_args := struct{ radius float64 }{radius}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_outer_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_outer_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.radius))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOuterRadius() float64 { //gd:CSGTorus3D.get_outer_radius
@@ -291,7 +291,7 @@ func (self class) GetOuterRadius() float64 { //gd:CSGTorus3D.get_outer_radius
 }
 func (self class) SetSides(sides int64) { //gd:CSGTorus3D.set_sides
 	r_args := struct{ sides int64 }{sides}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sides, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sides, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.sides))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSides() int64 { //gd:CSGTorus3D.get_sides
@@ -303,7 +303,7 @@ func (self class) GetSides() int64 { //gd:CSGTorus3D.get_sides
 }
 func (self class) SetRingSides(sides int64) { //gd:CSGTorus3D.set_ring_sides
 	r_args := struct{ sides int64 }{sides}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ring_sides, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ring_sides, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.sides))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRingSides() int64 { //gd:CSGTorus3D.get_ring_sides
@@ -328,7 +328,7 @@ func (self class) GetMaterial() [1]gdclass.Material { //gd:CSGTorus3D.get_materi
 }
 func (self class) SetSmoothFaces(smooth_faces bool) { //gd:CSGTorus3D.set_smooth_faces
 	r_args := struct{ smooth_faces bool }{smooth_faces}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_smooth_faces, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_smooth_faces, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.smooth_faces))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSmoothFaces() bool { //gd:CSGTorus3D.get_smooth_faces

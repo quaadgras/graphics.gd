@@ -1204,22 +1204,22 @@ func (self class) SetFontStyleName(name String.Readable) { //gd:FontFile.set_fon
 }
 func (self class) SetFontStyle(style TextServer.FontStyle) { //gd:FontFile.set_font_style
 	r_args := struct{ style TextServer.FontStyle }{style}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_font_style, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_font_style, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.style))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetFontWeight(weight int64) { //gd:FontFile.set_font_weight
 	r_args := struct{ weight int64 }{weight}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_font_weight, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_font_weight, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.weight))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetFontStretch(stretch int64) { //gd:FontFile.set_font_stretch
 	r_args := struct{ stretch int64 }{stretch}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_font_stretch, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_font_stretch, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.stretch))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetAntialiasing(antialiasing TextServer.FontAntialiasing) { //gd:FontFile.set_antialiasing
 	r_args := struct{ antialiasing TextServer.FontAntialiasing }{antialiasing}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_antialiasing, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_antialiasing, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.antialiasing))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAntialiasing() TextServer.FontAntialiasing { //gd:FontFile.get_antialiasing
@@ -1231,7 +1231,7 @@ func (self class) GetAntialiasing() TextServer.FontAntialiasing { //gd:FontFile.
 }
 func (self class) SetDisableEmbeddedBitmaps(disable_embedded_bitmaps bool) { //gd:FontFile.set_disable_embedded_bitmaps
 	r_args := struct{ disable_embedded_bitmaps bool }{disable_embedded_bitmaps}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_disable_embedded_bitmaps, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_disable_embedded_bitmaps, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.disable_embedded_bitmaps))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDisableEmbeddedBitmaps() bool { //gd:FontFile.get_disable_embedded_bitmaps
@@ -1243,7 +1243,7 @@ func (self class) GetDisableEmbeddedBitmaps() bool { //gd:FontFile.get_disable_e
 }
 func (self class) SetGenerateMipmaps(generate_mipmaps bool) { //gd:FontFile.set_generate_mipmaps
 	r_args := struct{ generate_mipmaps bool }{generate_mipmaps}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_generate_mipmaps, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_generate_mipmaps, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.generate_mipmaps))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGenerateMipmaps() bool { //gd:FontFile.get_generate_mipmaps
@@ -1255,7 +1255,7 @@ func (self class) GetGenerateMipmaps() bool { //gd:FontFile.get_generate_mipmaps
 }
 func (self class) SetMultichannelSignedDistanceField(msdf bool) { //gd:FontFile.set_multichannel_signed_distance_field
 	r_args := struct{ msdf bool }{msdf}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_multichannel_signed_distance_field, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_multichannel_signed_distance_field, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.msdf))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsMultichannelSignedDistanceField() bool { //gd:FontFile.is_multichannel_signed_distance_field
@@ -1267,7 +1267,7 @@ func (self class) IsMultichannelSignedDistanceField() bool { //gd:FontFile.is_mu
 }
 func (self class) SetMsdfPixelRange(msdf_pixel_range int64) { //gd:FontFile.set_msdf_pixel_range
 	r_args := struct{ msdf_pixel_range int64 }{msdf_pixel_range}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_msdf_pixel_range, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_msdf_pixel_range, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.msdf_pixel_range))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMsdfPixelRange() int64 { //gd:FontFile.get_msdf_pixel_range
@@ -1279,7 +1279,7 @@ func (self class) GetMsdfPixelRange() int64 { //gd:FontFile.get_msdf_pixel_range
 }
 func (self class) SetMsdfSize(msdf_size int64) { //gd:FontFile.set_msdf_size
 	r_args := struct{ msdf_size int64 }{msdf_size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_msdf_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_msdf_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.msdf_size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMsdfSize() int64 { //gd:FontFile.get_msdf_size
@@ -1291,7 +1291,7 @@ func (self class) GetMsdfSize() int64 { //gd:FontFile.get_msdf_size
 }
 func (self class) SetFixedSize(fixed_size int64) { //gd:FontFile.set_fixed_size
 	r_args := struct{ fixed_size int64 }{fixed_size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fixed_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fixed_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.fixed_size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFixedSize() int64 { //gd:FontFile.get_fixed_size
@@ -1303,7 +1303,7 @@ func (self class) GetFixedSize() int64 { //gd:FontFile.get_fixed_size
 }
 func (self class) SetFixedSizeScaleMode(fixed_size_scale_mode TextServer.FixedSizeScaleMode) { //gd:FontFile.set_fixed_size_scale_mode
 	r_args := struct{ fixed_size_scale_mode TextServer.FixedSizeScaleMode }{fixed_size_scale_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fixed_size_scale_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fixed_size_scale_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.fixed_size_scale_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFixedSizeScaleMode() TextServer.FixedSizeScaleMode { //gd:FontFile.get_fixed_size_scale_mode
@@ -1315,7 +1315,7 @@ func (self class) GetFixedSizeScaleMode() TextServer.FixedSizeScaleMode { //gd:F
 }
 func (self class) SetAllowSystemFallback(allow_system_fallback bool) { //gd:FontFile.set_allow_system_fallback
 	r_args := struct{ allow_system_fallback bool }{allow_system_fallback}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_allow_system_fallback, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_allow_system_fallback, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.allow_system_fallback))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAllowSystemFallback() bool { //gd:FontFile.is_allow_system_fallback
@@ -1327,7 +1327,7 @@ func (self class) IsAllowSystemFallback() bool { //gd:FontFile.is_allow_system_f
 }
 func (self class) SetForceAutohinter(force_autohinter bool) { //gd:FontFile.set_force_autohinter
 	r_args := struct{ force_autohinter bool }{force_autohinter}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_force_autohinter, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_force_autohinter, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.force_autohinter))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsForceAutohinter() bool { //gd:FontFile.is_force_autohinter
@@ -1339,7 +1339,7 @@ func (self class) IsForceAutohinter() bool { //gd:FontFile.is_force_autohinter
 }
 func (self class) SetModulateColorGlyphs(modulate bool) { //gd:FontFile.set_modulate_color_glyphs
 	r_args := struct{ modulate bool }{modulate}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_modulate_color_glyphs, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_modulate_color_glyphs, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.modulate))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsModulateColorGlyphs() bool { //gd:FontFile.is_modulate_color_glyphs
@@ -1351,7 +1351,7 @@ func (self class) IsModulateColorGlyphs() bool { //gd:FontFile.is_modulate_color
 }
 func (self class) SetHinting(hinting TextServer.Hinting) { //gd:FontFile.set_hinting
 	r_args := struct{ hinting TextServer.Hinting }{hinting}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_hinting, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_hinting, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.hinting))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHinting() TextServer.Hinting { //gd:FontFile.get_hinting
@@ -1365,7 +1365,7 @@ func (self class) SetSubpixelPositioning(subpixel_positioning TextServer.Subpixe
 	r_args := struct {
 		subpixel_positioning TextServer.SubpixelPositioning
 	}{subpixel_positioning}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_subpixel_positioning, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_subpixel_positioning, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.subpixel_positioning))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSubpixelPositioning() TextServer.SubpixelPositioning { //gd:FontFile.get_subpixel_positioning
@@ -1377,7 +1377,7 @@ func (self class) GetSubpixelPositioning() TextServer.SubpixelPositioning { //gd
 }
 func (self class) SetKeepRoundingRemainders(keep_rounding_remainders bool) { //gd:FontFile.set_keep_rounding_remainders
 	r_args := struct{ keep_rounding_remainders bool }{keep_rounding_remainders}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_keep_rounding_remainders, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_keep_rounding_remainders, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.keep_rounding_remainders))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetKeepRoundingRemainders() bool { //gd:FontFile.get_keep_rounding_remainders
@@ -1389,7 +1389,7 @@ func (self class) GetKeepRoundingRemainders() bool { //gd:FontFile.get_keep_roun
 }
 func (self class) SetOversampling(oversampling float64) { //gd:FontFile.set_oversampling
 	r_args := struct{ oversampling float64 }{oversampling}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_oversampling, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_oversampling, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.oversampling))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOversampling() float64 { //gd:FontFile.get_oversampling
@@ -1413,7 +1413,7 @@ func (self class) ClearCache() { //gd:FontFile.clear_cache
 }
 func (self class) RemoveCache(cache_index int64) { //gd:FontFile.remove_cache
 	r_args := struct{ cache_index int64 }{cache_index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_cache, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_cache, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.cache_index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSizeCacheList(cache_index int64) Array.Contains[Vector2i.XY] { //gd:FontFile.get_size_cache_list
@@ -1425,7 +1425,7 @@ func (self class) GetSizeCacheList(cache_index int64) Array.Contains[Vector2i.XY
 }
 func (self class) ClearSizeCache(cache_index int64) { //gd:FontFile.clear_size_cache
 	r_args := struct{ cache_index int64 }{cache_index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_size_cache, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.clear_size_cache, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.cache_index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveSizeCache(cache_index int64, size Vector2i.XY) { //gd:FontFile.remove_size_cache

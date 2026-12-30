@@ -183,7 +183,7 @@ func (self Instance) SetConstant(value Float.X) Instance { //gd:VisualShaderNode
 
 func (self class) SetConstant(constant float64) { //gd:VisualShaderNodeFloatConstant.set_constant
 	r_args := struct{ constant float64 }{constant}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_constant, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_constant, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.constant))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetConstant() float64 { //gd:VisualShaderNodeFloatConstant.get_constant

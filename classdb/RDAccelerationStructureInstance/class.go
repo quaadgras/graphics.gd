@@ -272,7 +272,7 @@ func (self class) GetTransform() Transform3D.BasisOrigin { //gd:RDAccelerationSt
 }
 func (self class) SetId(p_member int64) { //gd:RDAccelerationStructureInstance.set_id
 	r_args := struct{ p_member int64 }{p_member}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_id, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_id, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.p_member))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetId() int64 { //gd:RDAccelerationStructureInstance.get_id
@@ -284,7 +284,7 @@ func (self class) GetId() int64 { //gd:RDAccelerationStructureInstance.get_id
 }
 func (self class) SetMask(p_member int64) { //gd:RDAccelerationStructureInstance.set_mask
 	r_args := struct{ p_member int64 }{p_member}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.p_member))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMask() int64 { //gd:RDAccelerationStructureInstance.get_mask
@@ -296,7 +296,7 @@ func (self class) GetMask() int64 { //gd:RDAccelerationStructureInstance.get_mas
 }
 func (self class) SetHitSbtRange(p_member int64) { //gd:RDAccelerationStructureInstance.set_hit_sbt_range
 	r_args := struct{ p_member int64 }{p_member}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_hit_sbt_range, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_hit_sbt_range, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.p_member))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHitSbtRange() int64 { //gd:RDAccelerationStructureInstance.get_hit_sbt_range
@@ -310,7 +310,7 @@ func (self class) SetFlags(p_member Rendering.AccelerationStructureInstanceFlagB
 	r_args := struct {
 		p_member Rendering.AccelerationStructureInstanceFlagBits
 	}{p_member}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.p_member))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFlags() Rendering.AccelerationStructureInstanceFlagBits { //gd:RDAccelerationStructureInstance.get_flags

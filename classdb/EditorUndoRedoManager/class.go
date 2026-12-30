@@ -412,7 +412,7 @@ func (self class) CreateAction(name String.Readable, merge_mode UndoRedo.MergeMo
 }
 func (self class) CommitAction(execute bool) { //gd:EditorUndoRedoManager.commit_action
 	r_args := struct{ execute bool }{execute}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.commit_action, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.commit_action, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.execute))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCommittingAction() bool { //gd:EditorUndoRedoManager.is_committing_action

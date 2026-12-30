@@ -1832,7 +1832,7 @@ func (self Instance) SetAdjustmentColorCorrection(value Texture.Instance) Instan
 
 func (self class) SetBackground(mode BGMode) { //gd:Environment.set_background
 	r_args := struct{ mode BGMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_background, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_background, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBackground() BGMode { //gd:Environment.get_background
@@ -1857,7 +1857,7 @@ func (self class) GetSky() [1]gdclass.Sky { //gd:Environment.get_sky
 }
 func (self class) SetSkyCustomFov(scale float64) { //gd:Environment.set_sky_custom_fov
 	r_args := struct{ scale float64 }{scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sky_custom_fov, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sky_custom_fov, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSkyCustomFov() float64 { //gd:Environment.get_sky_custom_fov
@@ -1893,7 +1893,7 @@ func (self class) GetBgColor() Color.RGBA { //gd:Environment.get_bg_color
 }
 func (self class) SetBgEnergyMultiplier(energy float64) { //gd:Environment.set_bg_energy_multiplier
 	r_args := struct{ energy float64 }{energy}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bg_energy_multiplier, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bg_energy_multiplier, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.energy))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBgEnergyMultiplier() float64 { //gd:Environment.get_bg_energy_multiplier
@@ -1905,7 +1905,7 @@ func (self class) GetBgEnergyMultiplier() float64 { //gd:Environment.get_bg_ener
 }
 func (self class) SetBgIntensity(energy float64) { //gd:Environment.set_bg_intensity
 	r_args := struct{ energy float64 }{energy}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bg_intensity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bg_intensity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.energy))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBgIntensity() float64 { //gd:Environment.get_bg_intensity
@@ -1917,7 +1917,7 @@ func (self class) GetBgIntensity() float64 { //gd:Environment.get_bg_intensity
 }
 func (self class) SetCanvasMaxLayer(layer int64) { //gd:Environment.set_canvas_max_layer
 	r_args := struct{ layer int64 }{layer}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_canvas_max_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_canvas_max_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.layer))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCanvasMaxLayer() int64 { //gd:Environment.get_canvas_max_layer
@@ -1929,7 +1929,7 @@ func (self class) GetCanvasMaxLayer() int64 { //gd:Environment.get_canvas_max_la
 }
 func (self class) SetCameraFeedId(id int64) { //gd:Environment.set_camera_feed_id
 	r_args := struct{ id int64 }{id}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_camera_feed_id, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_camera_feed_id, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.id))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCameraFeedId() int64 { //gd:Environment.get_camera_feed_id
@@ -1953,7 +1953,7 @@ func (self class) GetAmbientLightColor() Color.RGBA { //gd:Environment.get_ambie
 }
 func (self class) SetAmbientSource(source AmbientSource) { //gd:Environment.set_ambient_source
 	r_args := struct{ source AmbientSource }{source}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ambient_source, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ambient_source, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.source))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAmbientSource() AmbientSource { //gd:Environment.get_ambient_source
@@ -1965,7 +1965,7 @@ func (self class) GetAmbientSource() AmbientSource { //gd:Environment.get_ambien
 }
 func (self class) SetAmbientLightEnergy(energy float64) { //gd:Environment.set_ambient_light_energy
 	r_args := struct{ energy float64 }{energy}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ambient_light_energy, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ambient_light_energy, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.energy))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAmbientLightEnergy() float64 { //gd:Environment.get_ambient_light_energy
@@ -1977,7 +1977,7 @@ func (self class) GetAmbientLightEnergy() float64 { //gd:Environment.get_ambient
 }
 func (self class) SetAmbientLightSkyContribution(ratio float64) { //gd:Environment.set_ambient_light_sky_contribution
 	r_args := struct{ ratio float64 }{ratio}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ambient_light_sky_contribution, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ambient_light_sky_contribution, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.ratio))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAmbientLightSkyContribution() float64 { //gd:Environment.get_ambient_light_sky_contribution
@@ -1989,7 +1989,7 @@ func (self class) GetAmbientLightSkyContribution() float64 { //gd:Environment.ge
 }
 func (self class) SetReflectionSource(source ReflectionSource) { //gd:Environment.set_reflection_source
 	r_args := struct{ source ReflectionSource }{source}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_reflection_source, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_reflection_source, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.source))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetReflectionSource() ReflectionSource { //gd:Environment.get_reflection_source
@@ -2001,7 +2001,7 @@ func (self class) GetReflectionSource() ReflectionSource { //gd:Environment.get_
 }
 func (self class) SetTonemapper(mode ToneMapper) { //gd:Environment.set_tonemapper
 	r_args := struct{ mode ToneMapper }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tonemapper, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_tonemapper, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTonemapper() ToneMapper { //gd:Environment.get_tonemapper
@@ -2013,7 +2013,7 @@ func (self class) GetTonemapper() ToneMapper { //gd:Environment.get_tonemapper
 }
 func (self class) SetTonemapExposure(exposure float64) { //gd:Environment.set_tonemap_exposure
 	r_args := struct{ exposure float64 }{exposure}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tonemap_exposure, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_tonemap_exposure, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.exposure))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTonemapExposure() float64 { //gd:Environment.get_tonemap_exposure
@@ -2025,7 +2025,7 @@ func (self class) GetTonemapExposure() float64 { //gd:Environment.get_tonemap_ex
 }
 func (self class) SetTonemapWhite(white float64) { //gd:Environment.set_tonemap_white
 	r_args := struct{ white float64 }{white}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tonemap_white, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_tonemap_white, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.white))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTonemapWhite() float64 { //gd:Environment.get_tonemap_white
@@ -2037,7 +2037,7 @@ func (self class) GetTonemapWhite() float64 { //gd:Environment.get_tonemap_white
 }
 func (self class) SetTonemapAgxWhite(white float64) { //gd:Environment.set_tonemap_agx_white
 	r_args := struct{ white float64 }{white}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tonemap_agx_white, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_tonemap_agx_white, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.white))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTonemapAgxWhite() float64 { //gd:Environment.get_tonemap_agx_white
@@ -2049,7 +2049,7 @@ func (self class) GetTonemapAgxWhite() float64 { //gd:Environment.get_tonemap_ag
 }
 func (self class) SetTonemapAgxContrast(contrast float64) { //gd:Environment.set_tonemap_agx_contrast
 	r_args := struct{ contrast float64 }{contrast}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tonemap_agx_contrast, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_tonemap_agx_contrast, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.contrast))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTonemapAgxContrast() float64 { //gd:Environment.get_tonemap_agx_contrast
@@ -2061,7 +2061,7 @@ func (self class) GetTonemapAgxContrast() float64 { //gd:Environment.get_tonemap
 }
 func (self class) SetSsrEnabled(enabled bool) { //gd:Environment.set_ssr_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ssr_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ssr_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSsrEnabled() bool { //gd:Environment.is_ssr_enabled
@@ -2073,7 +2073,7 @@ func (self class) IsSsrEnabled() bool { //gd:Environment.is_ssr_enabled
 }
 func (self class) SetSsrMaxSteps(max_steps int64) { //gd:Environment.set_ssr_max_steps
 	r_args := struct{ max_steps int64 }{max_steps}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ssr_max_steps, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ssr_max_steps, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.max_steps))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSsrMaxSteps() int64 { //gd:Environment.get_ssr_max_steps
@@ -2085,7 +2085,7 @@ func (self class) GetSsrMaxSteps() int64 { //gd:Environment.get_ssr_max_steps
 }
 func (self class) SetSsrFadeIn(fade_in float64) { //gd:Environment.set_ssr_fade_in
 	r_args := struct{ fade_in float64 }{fade_in}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ssr_fade_in, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ssr_fade_in, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.fade_in))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSsrFadeIn() float64 { //gd:Environment.get_ssr_fade_in
@@ -2097,7 +2097,7 @@ func (self class) GetSsrFadeIn() float64 { //gd:Environment.get_ssr_fade_in
 }
 func (self class) SetSsrFadeOut(fade_out float64) { //gd:Environment.set_ssr_fade_out
 	r_args := struct{ fade_out float64 }{fade_out}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ssr_fade_out, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ssr_fade_out, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.fade_out))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSsrFadeOut() float64 { //gd:Environment.get_ssr_fade_out
@@ -2109,7 +2109,7 @@ func (self class) GetSsrFadeOut() float64 { //gd:Environment.get_ssr_fade_out
 }
 func (self class) SetSsrDepthTolerance(depth_tolerance float64) { //gd:Environment.set_ssr_depth_tolerance
 	r_args := struct{ depth_tolerance float64 }{depth_tolerance}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ssr_depth_tolerance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ssr_depth_tolerance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.depth_tolerance))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSsrDepthTolerance() float64 { //gd:Environment.get_ssr_depth_tolerance
@@ -2121,7 +2121,7 @@ func (self class) GetSsrDepthTolerance() float64 { //gd:Environment.get_ssr_dept
 }
 func (self class) SetSsaoEnabled(enabled bool) { //gd:Environment.set_ssao_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ssao_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ssao_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSsaoEnabled() bool { //gd:Environment.is_ssao_enabled
@@ -2133,7 +2133,7 @@ func (self class) IsSsaoEnabled() bool { //gd:Environment.is_ssao_enabled
 }
 func (self class) SetSsaoRadius(radius float64) { //gd:Environment.set_ssao_radius
 	r_args := struct{ radius float64 }{radius}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ssao_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ssao_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.radius))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSsaoRadius() float64 { //gd:Environment.get_ssao_radius
@@ -2145,7 +2145,7 @@ func (self class) GetSsaoRadius() float64 { //gd:Environment.get_ssao_radius
 }
 func (self class) SetSsaoIntensity(intensity float64) { //gd:Environment.set_ssao_intensity
 	r_args := struct{ intensity float64 }{intensity}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ssao_intensity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ssao_intensity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.intensity))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSsaoIntensity() float64 { //gd:Environment.get_ssao_intensity
@@ -2157,7 +2157,7 @@ func (self class) GetSsaoIntensity() float64 { //gd:Environment.get_ssao_intensi
 }
 func (self class) SetSsaoPower(power float64) { //gd:Environment.set_ssao_power
 	r_args := struct{ power float64 }{power}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ssao_power, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ssao_power, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.power))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSsaoPower() float64 { //gd:Environment.get_ssao_power
@@ -2169,7 +2169,7 @@ func (self class) GetSsaoPower() float64 { //gd:Environment.get_ssao_power
 }
 func (self class) SetSsaoDetail(detail float64) { //gd:Environment.set_ssao_detail
 	r_args := struct{ detail float64 }{detail}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ssao_detail, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ssao_detail, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.detail))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSsaoDetail() float64 { //gd:Environment.get_ssao_detail
@@ -2181,7 +2181,7 @@ func (self class) GetSsaoDetail() float64 { //gd:Environment.get_ssao_detail
 }
 func (self class) SetSsaoHorizon(horizon float64) { //gd:Environment.set_ssao_horizon
 	r_args := struct{ horizon float64 }{horizon}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ssao_horizon, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ssao_horizon, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.horizon))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSsaoHorizon() float64 { //gd:Environment.get_ssao_horizon
@@ -2193,7 +2193,7 @@ func (self class) GetSsaoHorizon() float64 { //gd:Environment.get_ssao_horizon
 }
 func (self class) SetSsaoSharpness(sharpness float64) { //gd:Environment.set_ssao_sharpness
 	r_args := struct{ sharpness float64 }{sharpness}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ssao_sharpness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ssao_sharpness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.sharpness))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSsaoSharpness() float64 { //gd:Environment.get_ssao_sharpness
@@ -2205,7 +2205,7 @@ func (self class) GetSsaoSharpness() float64 { //gd:Environment.get_ssao_sharpne
 }
 func (self class) SetSsaoDirectLightAffect(amount float64) { //gd:Environment.set_ssao_direct_light_affect
 	r_args := struct{ amount float64 }{amount}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ssao_direct_light_affect, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ssao_direct_light_affect, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.amount))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSsaoDirectLightAffect() float64 { //gd:Environment.get_ssao_direct_light_affect
@@ -2217,7 +2217,7 @@ func (self class) GetSsaoDirectLightAffect() float64 { //gd:Environment.get_ssao
 }
 func (self class) SetSsaoAoChannelAffect(amount float64) { //gd:Environment.set_ssao_ao_channel_affect
 	r_args := struct{ amount float64 }{amount}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ssao_ao_channel_affect, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ssao_ao_channel_affect, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.amount))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSsaoAoChannelAffect() float64 { //gd:Environment.get_ssao_ao_channel_affect
@@ -2229,7 +2229,7 @@ func (self class) GetSsaoAoChannelAffect() float64 { //gd:Environment.get_ssao_a
 }
 func (self class) SetSsilEnabled(enabled bool) { //gd:Environment.set_ssil_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ssil_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ssil_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSsilEnabled() bool { //gd:Environment.is_ssil_enabled
@@ -2241,7 +2241,7 @@ func (self class) IsSsilEnabled() bool { //gd:Environment.is_ssil_enabled
 }
 func (self class) SetSsilRadius(radius float64) { //gd:Environment.set_ssil_radius
 	r_args := struct{ radius float64 }{radius}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ssil_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ssil_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.radius))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSsilRadius() float64 { //gd:Environment.get_ssil_radius
@@ -2253,7 +2253,7 @@ func (self class) GetSsilRadius() float64 { //gd:Environment.get_ssil_radius
 }
 func (self class) SetSsilIntensity(intensity float64) { //gd:Environment.set_ssil_intensity
 	r_args := struct{ intensity float64 }{intensity}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ssil_intensity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ssil_intensity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.intensity))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSsilIntensity() float64 { //gd:Environment.get_ssil_intensity
@@ -2265,7 +2265,7 @@ func (self class) GetSsilIntensity() float64 { //gd:Environment.get_ssil_intensi
 }
 func (self class) SetSsilSharpness(sharpness float64) { //gd:Environment.set_ssil_sharpness
 	r_args := struct{ sharpness float64 }{sharpness}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ssil_sharpness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ssil_sharpness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.sharpness))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSsilSharpness() float64 { //gd:Environment.get_ssil_sharpness
@@ -2277,7 +2277,7 @@ func (self class) GetSsilSharpness() float64 { //gd:Environment.get_ssil_sharpne
 }
 func (self class) SetSsilNormalRejection(normal_rejection float64) { //gd:Environment.set_ssil_normal_rejection
 	r_args := struct{ normal_rejection float64 }{normal_rejection}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ssil_normal_rejection, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ssil_normal_rejection, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.normal_rejection))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSsilNormalRejection() float64 { //gd:Environment.get_ssil_normal_rejection
@@ -2289,7 +2289,7 @@ func (self class) GetSsilNormalRejection() float64 { //gd:Environment.get_ssil_n
 }
 func (self class) SetSdfgiEnabled(enabled bool) { //gd:Environment.set_sdfgi_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sdfgi_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sdfgi_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSdfgiEnabled() bool { //gd:Environment.is_sdfgi_enabled
@@ -2301,7 +2301,7 @@ func (self class) IsSdfgiEnabled() bool { //gd:Environment.is_sdfgi_enabled
 }
 func (self class) SetSdfgiCascades(amount int64) { //gd:Environment.set_sdfgi_cascades
 	r_args := struct{ amount int64 }{amount}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sdfgi_cascades, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sdfgi_cascades, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.amount))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSdfgiCascades() int64 { //gd:Environment.get_sdfgi_cascades
@@ -2313,7 +2313,7 @@ func (self class) GetSdfgiCascades() int64 { //gd:Environment.get_sdfgi_cascades
 }
 func (self class) SetSdfgiMinCellSize(size float64) { //gd:Environment.set_sdfgi_min_cell_size
 	r_args := struct{ size float64 }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sdfgi_min_cell_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sdfgi_min_cell_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSdfgiMinCellSize() float64 { //gd:Environment.get_sdfgi_min_cell_size
@@ -2325,7 +2325,7 @@ func (self class) GetSdfgiMinCellSize() float64 { //gd:Environment.get_sdfgi_min
 }
 func (self class) SetSdfgiMaxDistance(distance float64) { //gd:Environment.set_sdfgi_max_distance
 	r_args := struct{ distance float64 }{distance}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sdfgi_max_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sdfgi_max_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.distance))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSdfgiMaxDistance() float64 { //gd:Environment.get_sdfgi_max_distance
@@ -2337,7 +2337,7 @@ func (self class) GetSdfgiMaxDistance() float64 { //gd:Environment.get_sdfgi_max
 }
 func (self class) SetSdfgiCascade0Distance(distance float64) { //gd:Environment.set_sdfgi_cascade0_distance
 	r_args := struct{ distance float64 }{distance}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sdfgi_cascade0_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sdfgi_cascade0_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.distance))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSdfgiCascade0Distance() float64 { //gd:Environment.get_sdfgi_cascade0_distance
@@ -2349,7 +2349,7 @@ func (self class) GetSdfgiCascade0Distance() float64 { //gd:Environment.get_sdfg
 }
 func (self class) SetSdfgiYScale(scale SDFGIYScale) { //gd:Environment.set_sdfgi_y_scale
 	r_args := struct{ scale SDFGIYScale }{scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sdfgi_y_scale, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sdfgi_y_scale, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSdfgiYScale() SDFGIYScale { //gd:Environment.get_sdfgi_y_scale
@@ -2361,7 +2361,7 @@ func (self class) GetSdfgiYScale() SDFGIYScale { //gd:Environment.get_sdfgi_y_sc
 }
 func (self class) SetSdfgiUseOcclusion(enable bool) { //gd:Environment.set_sdfgi_use_occlusion
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sdfgi_use_occlusion, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sdfgi_use_occlusion, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSdfgiUsingOcclusion() bool { //gd:Environment.is_sdfgi_using_occlusion
@@ -2373,7 +2373,7 @@ func (self class) IsSdfgiUsingOcclusion() bool { //gd:Environment.is_sdfgi_using
 }
 func (self class) SetSdfgiBounceFeedback(amount float64) { //gd:Environment.set_sdfgi_bounce_feedback
 	r_args := struct{ amount float64 }{amount}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sdfgi_bounce_feedback, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sdfgi_bounce_feedback, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.amount))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSdfgiBounceFeedback() float64 { //gd:Environment.get_sdfgi_bounce_feedback
@@ -2385,7 +2385,7 @@ func (self class) GetSdfgiBounceFeedback() float64 { //gd:Environment.get_sdfgi_
 }
 func (self class) SetSdfgiReadSkyLight(enable bool) { //gd:Environment.set_sdfgi_read_sky_light
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sdfgi_read_sky_light, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sdfgi_read_sky_light, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSdfgiReadingSkyLight() bool { //gd:Environment.is_sdfgi_reading_sky_light
@@ -2397,7 +2397,7 @@ func (self class) IsSdfgiReadingSkyLight() bool { //gd:Environment.is_sdfgi_read
 }
 func (self class) SetSdfgiEnergy(amount float64) { //gd:Environment.set_sdfgi_energy
 	r_args := struct{ amount float64 }{amount}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sdfgi_energy, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sdfgi_energy, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.amount))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSdfgiEnergy() float64 { //gd:Environment.get_sdfgi_energy
@@ -2409,7 +2409,7 @@ func (self class) GetSdfgiEnergy() float64 { //gd:Environment.get_sdfgi_energy
 }
 func (self class) SetSdfgiNormalBias(bias float64) { //gd:Environment.set_sdfgi_normal_bias
 	r_args := struct{ bias float64 }{bias}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sdfgi_normal_bias, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sdfgi_normal_bias, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.bias))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSdfgiNormalBias() float64 { //gd:Environment.get_sdfgi_normal_bias
@@ -2421,7 +2421,7 @@ func (self class) GetSdfgiNormalBias() float64 { //gd:Environment.get_sdfgi_norm
 }
 func (self class) SetSdfgiProbeBias(bias float64) { //gd:Environment.set_sdfgi_probe_bias
 	r_args := struct{ bias float64 }{bias}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sdfgi_probe_bias, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sdfgi_probe_bias, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.bias))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSdfgiProbeBias() float64 { //gd:Environment.get_sdfgi_probe_bias
@@ -2433,7 +2433,7 @@ func (self class) GetSdfgiProbeBias() float64 { //gd:Environment.get_sdfgi_probe
 }
 func (self class) SetGlowEnabled(enabled bool) { //gd:Environment.set_glow_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_glow_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_glow_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsGlowEnabled() bool { //gd:Environment.is_glow_enabled
@@ -2460,7 +2460,7 @@ func (self class) GetGlowLevel(idx int64) float64 { //gd:Environment.get_glow_le
 }
 func (self class) SetGlowNormalized(normalize bool) { //gd:Environment.set_glow_normalized
 	r_args := struct{ normalize bool }{normalize}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_glow_normalized, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_glow_normalized, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.normalize))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsGlowNormalized() bool { //gd:Environment.is_glow_normalized
@@ -2472,7 +2472,7 @@ func (self class) IsGlowNormalized() bool { //gd:Environment.is_glow_normalized
 }
 func (self class) SetGlowIntensity(intensity float64) { //gd:Environment.set_glow_intensity
 	r_args := struct{ intensity float64 }{intensity}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_glow_intensity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_glow_intensity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.intensity))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlowIntensity() float64 { //gd:Environment.get_glow_intensity
@@ -2484,7 +2484,7 @@ func (self class) GetGlowIntensity() float64 { //gd:Environment.get_glow_intensi
 }
 func (self class) SetGlowStrength(strength float64) { //gd:Environment.set_glow_strength
 	r_args := struct{ strength float64 }{strength}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_glow_strength, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_glow_strength, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.strength))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlowStrength() float64 { //gd:Environment.get_glow_strength
@@ -2496,7 +2496,7 @@ func (self class) GetGlowStrength() float64 { //gd:Environment.get_glow_strength
 }
 func (self class) SetGlowMix(mix float64) { //gd:Environment.set_glow_mix
 	r_args := struct{ mix float64 }{mix}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_glow_mix, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_glow_mix, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.mix))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlowMix() float64 { //gd:Environment.get_glow_mix
@@ -2508,7 +2508,7 @@ func (self class) GetGlowMix() float64 { //gd:Environment.get_glow_mix
 }
 func (self class) SetGlowBloom(amount float64) { //gd:Environment.set_glow_bloom
 	r_args := struct{ amount float64 }{amount}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_glow_bloom, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_glow_bloom, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.amount))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlowBloom() float64 { //gd:Environment.get_glow_bloom
@@ -2520,7 +2520,7 @@ func (self class) GetGlowBloom() float64 { //gd:Environment.get_glow_bloom
 }
 func (self class) SetGlowBlendMode(mode GlowBlendMode) { //gd:Environment.set_glow_blend_mode
 	r_args := struct{ mode GlowBlendMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_glow_blend_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_glow_blend_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlowBlendMode() GlowBlendMode { //gd:Environment.get_glow_blend_mode
@@ -2532,7 +2532,7 @@ func (self class) GetGlowBlendMode() GlowBlendMode { //gd:Environment.get_glow_b
 }
 func (self class) SetGlowHdrBleedThreshold(threshold float64) { //gd:Environment.set_glow_hdr_bleed_threshold
 	r_args := struct{ threshold float64 }{threshold}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_glow_hdr_bleed_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_glow_hdr_bleed_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.threshold))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlowHdrBleedThreshold() float64 { //gd:Environment.get_glow_hdr_bleed_threshold
@@ -2544,7 +2544,7 @@ func (self class) GetGlowHdrBleedThreshold() float64 { //gd:Environment.get_glow
 }
 func (self class) SetGlowHdrBleedScale(scale float64) { //gd:Environment.set_glow_hdr_bleed_scale
 	r_args := struct{ scale float64 }{scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_glow_hdr_bleed_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_glow_hdr_bleed_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlowHdrBleedScale() float64 { //gd:Environment.get_glow_hdr_bleed_scale
@@ -2556,7 +2556,7 @@ func (self class) GetGlowHdrBleedScale() float64 { //gd:Environment.get_glow_hdr
 }
 func (self class) SetGlowHdrLuminanceCap(amount float64) { //gd:Environment.set_glow_hdr_luminance_cap
 	r_args := struct{ amount float64 }{amount}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_glow_hdr_luminance_cap, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_glow_hdr_luminance_cap, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.amount))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlowHdrLuminanceCap() float64 { //gd:Environment.get_glow_hdr_luminance_cap
@@ -2568,7 +2568,7 @@ func (self class) GetGlowHdrLuminanceCap() float64 { //gd:Environment.get_glow_h
 }
 func (self class) SetGlowMapStrength(strength float64) { //gd:Environment.set_glow_map_strength
 	r_args := struct{ strength float64 }{strength}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_glow_map_strength, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_glow_map_strength, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.strength))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlowMapStrength() float64 { //gd:Environment.get_glow_map_strength
@@ -2593,7 +2593,7 @@ func (self class) GetGlowMap() [1]gdclass.Texture { //gd:Environment.get_glow_ma
 }
 func (self class) SetFogEnabled(enabled bool) { //gd:Environment.set_fog_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fog_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fog_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFogEnabled() bool { //gd:Environment.is_fog_enabled
@@ -2605,7 +2605,7 @@ func (self class) IsFogEnabled() bool { //gd:Environment.is_fog_enabled
 }
 func (self class) SetFogMode(mode FogMode) { //gd:Environment.set_fog_mode
 	r_args := struct{ mode FogMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fog_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fog_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFogMode() FogMode { //gd:Environment.get_fog_mode
@@ -2629,7 +2629,7 @@ func (self class) GetFogLightColor() Color.RGBA { //gd:Environment.get_fog_light
 }
 func (self class) SetFogLightEnergy(light_energy float64) { //gd:Environment.set_fog_light_energy
 	r_args := struct{ light_energy float64 }{light_energy}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fog_light_energy, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fog_light_energy, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.light_energy))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFogLightEnergy() float64 { //gd:Environment.get_fog_light_energy
@@ -2641,7 +2641,7 @@ func (self class) GetFogLightEnergy() float64 { //gd:Environment.get_fog_light_e
 }
 func (self class) SetFogSunScatter(sun_scatter float64) { //gd:Environment.set_fog_sun_scatter
 	r_args := struct{ sun_scatter float64 }{sun_scatter}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fog_sun_scatter, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fog_sun_scatter, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.sun_scatter))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFogSunScatter() float64 { //gd:Environment.get_fog_sun_scatter
@@ -2653,7 +2653,7 @@ func (self class) GetFogSunScatter() float64 { //gd:Environment.get_fog_sun_scat
 }
 func (self class) SetFogDensity(density float64) { //gd:Environment.set_fog_density
 	r_args := struct{ density float64 }{density}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fog_density, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fog_density, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.density))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFogDensity() float64 { //gd:Environment.get_fog_density
@@ -2665,7 +2665,7 @@ func (self class) GetFogDensity() float64 { //gd:Environment.get_fog_density
 }
 func (self class) SetFogHeight(height float64) { //gd:Environment.set_fog_height
 	r_args := struct{ height float64 }{height}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fog_height, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fog_height, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.height))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFogHeight() float64 { //gd:Environment.get_fog_height
@@ -2677,7 +2677,7 @@ func (self class) GetFogHeight() float64 { //gd:Environment.get_fog_height
 }
 func (self class) SetFogHeightDensity(height_density float64) { //gd:Environment.set_fog_height_density
 	r_args := struct{ height_density float64 }{height_density}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fog_height_density, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fog_height_density, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.height_density))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFogHeightDensity() float64 { //gd:Environment.get_fog_height_density
@@ -2689,7 +2689,7 @@ func (self class) GetFogHeightDensity() float64 { //gd:Environment.get_fog_heigh
 }
 func (self class) SetFogAerialPerspective(aerial_perspective float64) { //gd:Environment.set_fog_aerial_perspective
 	r_args := struct{ aerial_perspective float64 }{aerial_perspective}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fog_aerial_perspective, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fog_aerial_perspective, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.aerial_perspective))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFogAerialPerspective() float64 { //gd:Environment.get_fog_aerial_perspective
@@ -2701,7 +2701,7 @@ func (self class) GetFogAerialPerspective() float64 { //gd:Environment.get_fog_a
 }
 func (self class) SetFogSkyAffect(sky_affect float64) { //gd:Environment.set_fog_sky_affect
 	r_args := struct{ sky_affect float64 }{sky_affect}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fog_sky_affect, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fog_sky_affect, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.sky_affect))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFogSkyAffect() float64 { //gd:Environment.get_fog_sky_affect
@@ -2713,7 +2713,7 @@ func (self class) GetFogSkyAffect() float64 { //gd:Environment.get_fog_sky_affec
 }
 func (self class) SetFogDepthCurve(curve float64) { //gd:Environment.set_fog_depth_curve
 	r_args := struct{ curve float64 }{curve}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fog_depth_curve, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fog_depth_curve, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.curve))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFogDepthCurve() float64 { //gd:Environment.get_fog_depth_curve
@@ -2725,7 +2725,7 @@ func (self class) GetFogDepthCurve() float64 { //gd:Environment.get_fog_depth_cu
 }
 func (self class) SetFogDepthBegin(begin float64) { //gd:Environment.set_fog_depth_begin
 	r_args := struct{ begin float64 }{begin}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fog_depth_begin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fog_depth_begin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.begin))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFogDepthBegin() float64 { //gd:Environment.get_fog_depth_begin
@@ -2737,7 +2737,7 @@ func (self class) GetFogDepthBegin() float64 { //gd:Environment.get_fog_depth_be
 }
 func (self class) SetFogDepthEnd(end float64) { //gd:Environment.set_fog_depth_end
 	r_args := struct{ end float64 }{end}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fog_depth_end, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fog_depth_end, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.end))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFogDepthEnd() float64 { //gd:Environment.get_fog_depth_end
@@ -2749,7 +2749,7 @@ func (self class) GetFogDepthEnd() float64 { //gd:Environment.get_fog_depth_end
 }
 func (self class) SetVolumetricFogEnabled(enabled bool) { //gd:Environment.set_volumetric_fog_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_volumetric_fog_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_volumetric_fog_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsVolumetricFogEnabled() bool { //gd:Environment.is_volumetric_fog_enabled
@@ -2785,7 +2785,7 @@ func (self class) GetVolumetricFogAlbedo() Color.RGBA { //gd:Environment.get_vol
 }
 func (self class) SetVolumetricFogDensity(density float64) { //gd:Environment.set_volumetric_fog_density
 	r_args := struct{ density float64 }{density}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_volumetric_fog_density, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_volumetric_fog_density, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.density))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVolumetricFogDensity() float64 { //gd:Environment.get_volumetric_fog_density
@@ -2797,7 +2797,7 @@ func (self class) GetVolumetricFogDensity() float64 { //gd:Environment.get_volum
 }
 func (self class) SetVolumetricFogEmissionEnergy(begin float64) { //gd:Environment.set_volumetric_fog_emission_energy
 	r_args := struct{ begin float64 }{begin}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_volumetric_fog_emission_energy, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_volumetric_fog_emission_energy, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.begin))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVolumetricFogEmissionEnergy() float64 { //gd:Environment.get_volumetric_fog_emission_energy
@@ -2809,7 +2809,7 @@ func (self class) GetVolumetricFogEmissionEnergy() float64 { //gd:Environment.ge
 }
 func (self class) SetVolumetricFogAnisotropy(anisotropy float64) { //gd:Environment.set_volumetric_fog_anisotropy
 	r_args := struct{ anisotropy float64 }{anisotropy}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_volumetric_fog_anisotropy, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_volumetric_fog_anisotropy, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.anisotropy))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVolumetricFogAnisotropy() float64 { //gd:Environment.get_volumetric_fog_anisotropy
@@ -2821,7 +2821,7 @@ func (self class) GetVolumetricFogAnisotropy() float64 { //gd:Environment.get_vo
 }
 func (self class) SetVolumetricFogLength(length float64) { //gd:Environment.set_volumetric_fog_length
 	r_args := struct{ length float64 }{length}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_volumetric_fog_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_volumetric_fog_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.length))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVolumetricFogLength() float64 { //gd:Environment.get_volumetric_fog_length
@@ -2833,7 +2833,7 @@ func (self class) GetVolumetricFogLength() float64 { //gd:Environment.get_volume
 }
 func (self class) SetVolumetricFogDetailSpread(detail_spread float64) { //gd:Environment.set_volumetric_fog_detail_spread
 	r_args := struct{ detail_spread float64 }{detail_spread}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_volumetric_fog_detail_spread, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_volumetric_fog_detail_spread, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.detail_spread))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVolumetricFogDetailSpread() float64 { //gd:Environment.get_volumetric_fog_detail_spread
@@ -2845,7 +2845,7 @@ func (self class) GetVolumetricFogDetailSpread() float64 { //gd:Environment.get_
 }
 func (self class) SetVolumetricFogGiInject(gi_inject float64) { //gd:Environment.set_volumetric_fog_gi_inject
 	r_args := struct{ gi_inject float64 }{gi_inject}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_volumetric_fog_gi_inject, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_volumetric_fog_gi_inject, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.gi_inject))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVolumetricFogGiInject() float64 { //gd:Environment.get_volumetric_fog_gi_inject
@@ -2857,7 +2857,7 @@ func (self class) GetVolumetricFogGiInject() float64 { //gd:Environment.get_volu
 }
 func (self class) SetVolumetricFogAmbientInject(enabled float64) { //gd:Environment.set_volumetric_fog_ambient_inject
 	r_args := struct{ enabled float64 }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_volumetric_fog_ambient_inject, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_volumetric_fog_ambient_inject, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVolumetricFogAmbientInject() float64 { //gd:Environment.get_volumetric_fog_ambient_inject
@@ -2869,7 +2869,7 @@ func (self class) GetVolumetricFogAmbientInject() float64 { //gd:Environment.get
 }
 func (self class) SetVolumetricFogSkyAffect(sky_affect float64) { //gd:Environment.set_volumetric_fog_sky_affect
 	r_args := struct{ sky_affect float64 }{sky_affect}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_volumetric_fog_sky_affect, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_volumetric_fog_sky_affect, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.sky_affect))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVolumetricFogSkyAffect() float64 { //gd:Environment.get_volumetric_fog_sky_affect
@@ -2881,7 +2881,7 @@ func (self class) GetVolumetricFogSkyAffect() float64 { //gd:Environment.get_vol
 }
 func (self class) SetVolumetricFogTemporalReprojectionEnabled(enabled bool) { //gd:Environment.set_volumetric_fog_temporal_reprojection_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_volumetric_fog_temporal_reprojection_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_volumetric_fog_temporal_reprojection_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsVolumetricFogTemporalReprojectionEnabled() bool { //gd:Environment.is_volumetric_fog_temporal_reprojection_enabled
@@ -2893,7 +2893,7 @@ func (self class) IsVolumetricFogTemporalReprojectionEnabled() bool { //gd:Envir
 }
 func (self class) SetVolumetricFogTemporalReprojectionAmount(temporal_reprojection_amount float64) { //gd:Environment.set_volumetric_fog_temporal_reprojection_amount
 	r_args := struct{ temporal_reprojection_amount float64 }{temporal_reprojection_amount}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_volumetric_fog_temporal_reprojection_amount, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_volumetric_fog_temporal_reprojection_amount, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.temporal_reprojection_amount))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVolumetricFogTemporalReprojectionAmount() float64 { //gd:Environment.get_volumetric_fog_temporal_reprojection_amount
@@ -2905,7 +2905,7 @@ func (self class) GetVolumetricFogTemporalReprojectionAmount() float64 { //gd:En
 }
 func (self class) SetAdjustmentEnabled(enabled bool) { //gd:Environment.set_adjustment_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_adjustment_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_adjustment_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAdjustmentEnabled() bool { //gd:Environment.is_adjustment_enabled
@@ -2917,7 +2917,7 @@ func (self class) IsAdjustmentEnabled() bool { //gd:Environment.is_adjustment_en
 }
 func (self class) SetAdjustmentBrightness(brightness float64) { //gd:Environment.set_adjustment_brightness
 	r_args := struct{ brightness float64 }{brightness}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_adjustment_brightness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_adjustment_brightness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.brightness))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAdjustmentBrightness() float64 { //gd:Environment.get_adjustment_brightness
@@ -2929,7 +2929,7 @@ func (self class) GetAdjustmentBrightness() float64 { //gd:Environment.get_adjus
 }
 func (self class) SetAdjustmentContrast(contrast float64) { //gd:Environment.set_adjustment_contrast
 	r_args := struct{ contrast float64 }{contrast}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_adjustment_contrast, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_adjustment_contrast, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.contrast))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAdjustmentContrast() float64 { //gd:Environment.get_adjustment_contrast
@@ -2941,7 +2941,7 @@ func (self class) GetAdjustmentContrast() float64 { //gd:Environment.get_adjustm
 }
 func (self class) SetAdjustmentSaturation(saturation float64) { //gd:Environment.set_adjustment_saturation
 	r_args := struct{ saturation float64 }{saturation}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_adjustment_saturation, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_adjustment_saturation, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.saturation))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAdjustmentSaturation() float64 { //gd:Environment.get_adjustment_saturation

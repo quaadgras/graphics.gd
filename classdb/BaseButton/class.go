@@ -448,12 +448,12 @@ func (self class) Press() { //gd:BaseButton.press
 }
 func (self class) SetPressed(pressed bool) { //gd:BaseButton.set_pressed
 	r_args := struct{ pressed bool }{pressed}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_pressed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_pressed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.pressed))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetPressedNoSignal(pressed bool) { //gd:BaseButton.set_pressed_no_signal
 	r_args := struct{ pressed bool }{pressed}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_pressed_no_signal, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_pressed_no_signal, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.pressed))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPressed() bool { //gd:BaseButton.is_pressed
@@ -472,7 +472,7 @@ func (self class) IsHovered() bool { //gd:BaseButton.is_hovered
 }
 func (self class) SetToggleMode(enabled bool) { //gd:BaseButton.set_toggle_mode
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_toggle_mode, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_toggle_mode, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsToggleMode() bool { //gd:BaseButton.is_toggle_mode
@@ -484,7 +484,7 @@ func (self class) IsToggleMode() bool { //gd:BaseButton.is_toggle_mode
 }
 func (self class) SetShortcutInTooltip(enabled bool) { //gd:BaseButton.set_shortcut_in_tooltip
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shortcut_in_tooltip, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_shortcut_in_tooltip, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsShortcutInTooltipEnabled() bool { //gd:BaseButton.is_shortcut_in_tooltip_enabled
@@ -496,7 +496,7 @@ func (self class) IsShortcutInTooltipEnabled() bool { //gd:BaseButton.is_shortcu
 }
 func (self class) SetDisabled(disabled bool) { //gd:BaseButton.set_disabled
 	r_args := struct{ disabled bool }{disabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_disabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_disabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.disabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDisabled() bool { //gd:BaseButton.is_disabled
@@ -520,7 +520,7 @@ func (self class) GetActionMode() ActionMode { //gd:BaseButton.get_action_mode
 }
 func (self class) SetButtonMask(mask Input.MouseButtonMask) { //gd:BaseButton.set_button_mask
 	r_args := struct{ mask Input.MouseButtonMask }{mask}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_button_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_button_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mask))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetButtonMask() Input.MouseButtonMask { //gd:BaseButton.get_button_mask

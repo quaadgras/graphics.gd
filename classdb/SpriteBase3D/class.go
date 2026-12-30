@@ -523,7 +523,7 @@ func (self Instance) SetRenderPriority(value int) Instance { //gd:SpriteBase3D.r
 
 func (self class) SetCentered(centered bool) { //gd:SpriteBase3D.set_centered
 	r_args := struct{ centered bool }{centered}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_centered, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_centered, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.centered))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCentered() bool { //gd:SpriteBase3D.is_centered
@@ -535,7 +535,7 @@ func (self class) IsCentered() bool { //gd:SpriteBase3D.is_centered
 }
 func (self class) SetOffset(offset Vector2.XY) { //gd:SpriteBase3D.set_offset
 	r_args := struct{ offset Vector2.XY }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_offset, r_args.offset.X, r_args.offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffset() Vector2.XY { //gd:SpriteBase3D.get_offset
@@ -547,7 +547,7 @@ func (self class) GetOffset() Vector2.XY { //gd:SpriteBase3D.get_offset
 }
 func (self class) SetFlipH(flip_h bool) { //gd:SpriteBase3D.set_flip_h
 	r_args := struct{ flip_h bool }{flip_h}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flip_h, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_flip_h, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.flip_h))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFlippedH() bool { //gd:SpriteBase3D.is_flipped_h
@@ -559,7 +559,7 @@ func (self class) IsFlippedH() bool { //gd:SpriteBase3D.is_flipped_h
 }
 func (self class) SetFlipV(flip_v bool) { //gd:SpriteBase3D.set_flip_v
 	r_args := struct{ flip_v bool }{flip_v}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flip_v, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_flip_v, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.flip_v))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFlippedV() bool { //gd:SpriteBase3D.is_flipped_v
@@ -583,7 +583,7 @@ func (self class) GetModulate() Color.RGBA { //gd:SpriteBase3D.get_modulate
 }
 func (self class) SetRenderPriority(priority int64) { //gd:SpriteBase3D.set_render_priority
 	r_args := struct{ priority int64 }{priority}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_render_priority, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_render_priority, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.priority))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRenderPriority() int64 { //gd:SpriteBase3D.get_render_priority
@@ -595,7 +595,7 @@ func (self class) GetRenderPriority() int64 { //gd:SpriteBase3D.get_render_prior
 }
 func (self class) SetPixelSize(pixel_size float64) { //gd:SpriteBase3D.set_pixel_size
 	r_args := struct{ pixel_size float64 }{pixel_size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_pixel_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_pixel_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.pixel_size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPixelSize() float64 { //gd:SpriteBase3D.get_pixel_size
@@ -607,7 +607,7 @@ func (self class) GetPixelSize() float64 { //gd:SpriteBase3D.get_pixel_size
 }
 func (self class) SetAxis(axis Vector3.Axis) { //gd:SpriteBase3D.set_axis
 	r_args := struct{ axis Vector3.Axis }{axis}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_axis, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_axis, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.axis))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAxis() Vector3.Axis { //gd:SpriteBase3D.get_axis
@@ -634,7 +634,7 @@ func (self class) GetDrawFlag(flag DrawFlags) bool { //gd:SpriteBase3D.get_draw_
 }
 func (self class) SetAlphaCutMode(mode AlphaCutMode) { //gd:SpriteBase3D.set_alpha_cut_mode
 	r_args := struct{ mode AlphaCutMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_alpha_cut_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_alpha_cut_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAlphaCutMode() AlphaCutMode { //gd:SpriteBase3D.get_alpha_cut_mode
@@ -646,7 +646,7 @@ func (self class) GetAlphaCutMode() AlphaCutMode { //gd:SpriteBase3D.get_alpha_c
 }
 func (self class) SetAlphaScissorThreshold(threshold float64) { //gd:SpriteBase3D.set_alpha_scissor_threshold
 	r_args := struct{ threshold float64 }{threshold}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_alpha_scissor_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_alpha_scissor_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.threshold))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAlphaScissorThreshold() float64 { //gd:SpriteBase3D.get_alpha_scissor_threshold
@@ -658,7 +658,7 @@ func (self class) GetAlphaScissorThreshold() float64 { //gd:SpriteBase3D.get_alp
 }
 func (self class) SetAlphaHashScale(threshold float64) { //gd:SpriteBase3D.set_alpha_hash_scale
 	r_args := struct{ threshold float64 }{threshold}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_alpha_hash_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_alpha_hash_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.threshold))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAlphaHashScale() float64 { //gd:SpriteBase3D.get_alpha_hash_scale
@@ -672,7 +672,7 @@ func (self class) SetAlphaAntialiasing(alpha_aa BaseMaterial3D.AlphaAntiAliasing
 	r_args := struct {
 		alpha_aa BaseMaterial3D.AlphaAntiAliasing
 	}{alpha_aa}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_alpha_antialiasing, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_alpha_antialiasing, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.alpha_aa))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAlphaAntialiasing() BaseMaterial3D.AlphaAntiAliasing { //gd:SpriteBase3D.get_alpha_antialiasing
@@ -684,7 +684,7 @@ func (self class) GetAlphaAntialiasing() BaseMaterial3D.AlphaAntiAliasing { //gd
 }
 func (self class) SetAlphaAntialiasingEdge(edge float64) { //gd:SpriteBase3D.set_alpha_antialiasing_edge
 	r_args := struct{ edge float64 }{edge}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_alpha_antialiasing_edge, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_alpha_antialiasing_edge, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.edge))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAlphaAntialiasingEdge() float64 { //gd:SpriteBase3D.get_alpha_antialiasing_edge
@@ -696,7 +696,7 @@ func (self class) GetAlphaAntialiasingEdge() float64 { //gd:SpriteBase3D.get_alp
 }
 func (self class) SetBillboardMode(mode BaseMaterial3D.BillboardMode) { //gd:SpriteBase3D.set_billboard_mode
 	r_args := struct{ mode BaseMaterial3D.BillboardMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_billboard_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_billboard_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBillboardMode() BaseMaterial3D.BillboardMode { //gd:SpriteBase3D.get_billboard_mode
@@ -708,7 +708,7 @@ func (self class) GetBillboardMode() BaseMaterial3D.BillboardMode { //gd:SpriteB
 }
 func (self class) SetTextureFilter(mode BaseMaterial3D.TextureFilter) { //gd:SpriteBase3D.set_texture_filter
 	r_args := struct{ mode BaseMaterial3D.TextureFilter }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_texture_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureFilter() BaseMaterial3D.TextureFilter { //gd:SpriteBase3D.get_texture_filter

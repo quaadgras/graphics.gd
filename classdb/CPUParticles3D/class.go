@@ -1415,17 +1415,17 @@ func (self Instance) SetAnimOffsetCurve(value Curve.Instance) Instance { //gd:CP
 
 func (self class) SetEmitting(emitting bool) { //gd:CPUParticles3D.set_emitting
 	r_args := struct{ emitting bool }{emitting}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emitting, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_emitting, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.emitting))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetAmount(amount int64) { //gd:CPUParticles3D.set_amount
 	r_args := struct{ amount int64 }{amount}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_amount, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_amount, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.amount))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetLifetime(secs float64) { //gd:CPUParticles3D.set_lifetime
 	r_args := struct{ secs float64 }{secs}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_lifetime, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_lifetime, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.secs))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetOneShot(enable bool) { //gd:CPUParticles3D.set_one_shot
@@ -1571,7 +1571,7 @@ func (self class) GetSpeedScale() float64 { //gd:CPUParticles3D.get_speed_scale
 }
 func (self class) SetDrawOrder(order DrawOrder) { //gd:CPUParticles3D.set_draw_order
 	r_args := struct{ order DrawOrder }{order}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_draw_order, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_draw_order, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.order))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDrawOrder() DrawOrder { //gd:CPUParticles3D.get_draw_order
@@ -1596,7 +1596,7 @@ func (self class) GetMesh() [1]gdclass.Mesh { //gd:CPUParticles3D.get_mesh
 }
 func (self class) SetUseFixedSeed(use_fixed_seed bool) { //gd:CPUParticles3D.set_use_fixed_seed
 	r_args := struct{ use_fixed_seed bool }{use_fixed_seed}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_fixed_seed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_fixed_seed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.use_fixed_seed))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUseFixedSeed() bool { //gd:CPUParticles3D.get_use_fixed_seed
@@ -1620,7 +1620,7 @@ func (self class) GetSeed() int64 { //gd:CPUParticles3D.get_seed
 }
 func (self class) Restart(keep_seed bool) { //gd:CPUParticles3D.restart
 	r_args := struct{ keep_seed bool }{keep_seed}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.restart, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.restart, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.keep_seed))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RequestParticlesProcess(process_time float64, process_time_residual float64) { //gd:CPUParticles3D.request_particles_process
@@ -1775,7 +1775,7 @@ func (self class) GetParticleFlag(particle_flag ParticleFlags) bool { //gd:CPUPa
 }
 func (self class) SetEmissionShape(shape EmissionShape) { //gd:CPUParticles3D.set_emission_shape
 	r_args := struct{ shape EmissionShape }{shape}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_shape, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_emission_shape, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.shape))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmissionShape() EmissionShape { //gd:CPUParticles3D.get_emission_shape
@@ -1787,7 +1787,7 @@ func (self class) GetEmissionShape() EmissionShape { //gd:CPUParticles3D.get_emi
 }
 func (self class) SetEmissionSphereRadius(radius float64) { //gd:CPUParticles3D.set_emission_sphere_radius
 	r_args := struct{ radius float64 }{radius}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_sphere_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_emission_sphere_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.radius))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmissionSphereRadius() float64 { //gd:CPUParticles3D.get_emission_sphere_radius
@@ -1868,7 +1868,7 @@ func (self class) GetEmissionRingAxis() Vector3.XYZ { //gd:CPUParticles3D.get_em
 }
 func (self class) SetEmissionRingHeight(height float64) { //gd:CPUParticles3D.set_emission_ring_height
 	r_args := struct{ height float64 }{height}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_ring_height, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_emission_ring_height, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.height))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmissionRingHeight() float64 { //gd:CPUParticles3D.get_emission_ring_height
@@ -1880,7 +1880,7 @@ func (self class) GetEmissionRingHeight() float64 { //gd:CPUParticles3D.get_emis
 }
 func (self class) SetEmissionRingRadius(radius float64) { //gd:CPUParticles3D.set_emission_ring_radius
 	r_args := struct{ radius float64 }{radius}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_ring_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_emission_ring_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.radius))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmissionRingRadius() float64 { //gd:CPUParticles3D.get_emission_ring_radius
@@ -1892,7 +1892,7 @@ func (self class) GetEmissionRingRadius() float64 { //gd:CPUParticles3D.get_emis
 }
 func (self class) SetEmissionRingInnerRadius(inner_radius float64) { //gd:CPUParticles3D.set_emission_ring_inner_radius
 	r_args := struct{ inner_radius float64 }{inner_radius}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_ring_inner_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_emission_ring_inner_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.inner_radius))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmissionRingInnerRadius() float64 { //gd:CPUParticles3D.get_emission_ring_inner_radius
@@ -1904,7 +1904,7 @@ func (self class) GetEmissionRingInnerRadius() float64 { //gd:CPUParticles3D.get
 }
 func (self class) SetEmissionRingConeAngle(cone_angle float64) { //gd:CPUParticles3D.set_emission_ring_cone_angle
 	r_args := struct{ cone_angle float64 }{cone_angle}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_ring_cone_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_emission_ring_cone_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.cone_angle))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmissionRingConeAngle() float64 { //gd:CPUParticles3D.get_emission_ring_cone_angle
@@ -1935,7 +1935,7 @@ func (self class) GetSplitScale() bool { //gd:CPUParticles3D.get_split_scale
 }
 func (self class) SetSplitScale(split_scale bool) { //gd:CPUParticles3D.set_split_scale
 	r_args := struct{ split_scale bool }{split_scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_split_scale, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_split_scale, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.split_scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetScaleCurveX() [1]gdclass.Curve { //gd:CPUParticles3D.get_scale_curve_x

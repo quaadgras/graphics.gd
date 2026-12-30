@@ -444,7 +444,7 @@ func New() Instance {
 
 func (self class) CreateItem(id int64) { //gd:MeshLibrary.create_item
 	r_args := struct{ id int64 }{id}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.create_item, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.create_item, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.id))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetItemName(id int64, name String.Readable) { //gd:MeshLibrary.set_item_name
@@ -605,7 +605,7 @@ func (self class) GetItemPreview(id int64) [1]gdclass.Texture2D { //gd:MeshLibra
 }
 func (self class) RemoveItem(id int64) { //gd:MeshLibrary.remove_item
 	r_args := struct{ id int64 }{id}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_item, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_item, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.id))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) FindItemByName(name String.Readable) int64 { //gd:MeshLibrary.find_item_by_name

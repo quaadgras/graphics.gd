@@ -458,7 +458,7 @@ func (self Instance) SetDampingRelaxation(value Float.X) Instance { //gd:Vehicle
 
 func (self class) SetRadius(length float64) { //gd:VehicleWheel3D.set_radius
 	r_args := struct{ length float64 }{length}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.length))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRadius() float64 { //gd:VehicleWheel3D.get_radius
@@ -470,7 +470,7 @@ func (self class) GetRadius() float64 { //gd:VehicleWheel3D.get_radius
 }
 func (self class) SetSuspensionRestLength(length float64) { //gd:VehicleWheel3D.set_suspension_rest_length
 	r_args := struct{ length float64 }{length}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_suspension_rest_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_suspension_rest_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.length))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSuspensionRestLength() float64 { //gd:VehicleWheel3D.get_suspension_rest_length

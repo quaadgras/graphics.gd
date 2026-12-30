@@ -225,7 +225,7 @@ func (self Instance) SetRadianceSize(value RadianceSize) Instance { //gd:Sky.rad
 
 func (self class) SetRadianceSize(size RadianceSize) { //gd:Sky.set_radiance_size
 	r_args := struct{ size RadianceSize }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_radiance_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_radiance_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRadianceSize() RadianceSize { //gd:Sky.get_radiance_size
@@ -237,7 +237,7 @@ func (self class) GetRadianceSize() RadianceSize { //gd:Sky.get_radiance_size
 }
 func (self class) SetProcessMode(mode ProcessMode) { //gd:Sky.set_process_mode
 	r_args := struct{ mode ProcessMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_process_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_process_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetProcessMode() ProcessMode { //gd:Sky.get_process_mode

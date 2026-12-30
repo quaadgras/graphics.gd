@@ -345,7 +345,7 @@ func (self Instance) SetTransferChannel(value int) Instance { //gd:MultiplayerPe
 
 func (self class) SetTransferChannel(channel int64) { //gd:MultiplayerPeer.set_transfer_channel
 	r_args := struct{ channel int64 }{channel}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_transfer_channel, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_transfer_channel, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.channel))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTransferChannel() int64 { //gd:MultiplayerPeer.get_transfer_channel
@@ -357,7 +357,7 @@ func (self class) GetTransferChannel() int64 { //gd:MultiplayerPeer.get_transfer
 }
 func (self class) SetTransferMode(mode TransferMode) { //gd:MultiplayerPeer.set_transfer_mode
 	r_args := struct{ mode TransferMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_transfer_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_transfer_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTransferMode() TransferMode { //gd:MultiplayerPeer.get_transfer_mode
@@ -369,7 +369,7 @@ func (self class) GetTransferMode() TransferMode { //gd:MultiplayerPeer.get_tran
 }
 func (self class) SetTargetPeer(id int64) { //gd:MultiplayerPeer.set_target_peer
 	r_args := struct{ id int64 }{id}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_target_peer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_target_peer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.id))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPacketPeer() int64 { //gd:MultiplayerPeer.get_packet_peer
@@ -434,7 +434,7 @@ func (self class) GenerateUniqueId() int64 { //gd:MultiplayerPeer.generate_uniqu
 }
 func (self class) SetRefuseNewConnections(enable bool) { //gd:MultiplayerPeer.set_refuse_new_connections
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_refuse_new_connections, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_refuse_new_connections, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsRefusingNewConnections() bool { //gd:MultiplayerPeer.is_refusing_new_connections

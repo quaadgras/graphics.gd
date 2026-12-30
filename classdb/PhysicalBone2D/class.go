@@ -312,12 +312,12 @@ func (self class) GetAutoConfigureJoint() bool { //gd:PhysicalBone2D.get_auto_co
 }
 func (self class) SetAutoConfigureJoint(auto_configure_joint bool) { //gd:PhysicalBone2D.set_auto_configure_joint
 	r_args := struct{ auto_configure_joint bool }{auto_configure_joint}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_auto_configure_joint, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_auto_configure_joint, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.auto_configure_joint))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetSimulatePhysics(simulate_physics bool) { //gd:PhysicalBone2D.set_simulate_physics
 	r_args := struct{ simulate_physics bool }{simulate_physics}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_simulate_physics, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_simulate_physics, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.simulate_physics))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSimulatePhysics() bool { //gd:PhysicalBone2D.get_simulate_physics
@@ -349,7 +349,7 @@ func (self class) GetBone2dNodepath() Path.ToNode { //gd:PhysicalBone2D.get_bone
 }
 func (self class) SetBone2dIndex(bone_index int64) { //gd:PhysicalBone2D.set_bone2d_index
 	r_args := struct{ bone_index int64 }{bone_index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bone2d_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bone2d_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.bone_index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBone2dIndex() int64 { //gd:PhysicalBone2D.get_bone2d_index
@@ -361,7 +361,7 @@ func (self class) GetBone2dIndex() int64 { //gd:PhysicalBone2D.get_bone2d_index
 }
 func (self class) SetFollowBoneWhenSimulating(follow_bone bool) { //gd:PhysicalBone2D.set_follow_bone_when_simulating
 	r_args := struct{ follow_bone bool }{follow_bone}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_follow_bone_when_simulating, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_follow_bone_when_simulating, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.follow_bone))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFollowBoneWhenSimulating() bool { //gd:PhysicalBone2D.get_follow_bone_when_simulating

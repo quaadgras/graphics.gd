@@ -651,7 +651,7 @@ func (self class) GetBakeQuality() BakeQuality { //gd:LightmapGI.get_bake_qualit
 }
 func (self class) SetBounces(bounces int64) { //gd:LightmapGI.set_bounces
 	r_args := struct{ bounces int64 }{bounces}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bounces, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bounces, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.bounces))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBounces() int64 { //gd:LightmapGI.get_bounces
@@ -663,7 +663,7 @@ func (self class) GetBounces() int64 { //gd:LightmapGI.get_bounces
 }
 func (self class) SetBounceIndirectEnergy(bounce_indirect_energy float64) { //gd:LightmapGI.set_bounce_indirect_energy
 	r_args := struct{ bounce_indirect_energy float64 }{bounce_indirect_energy}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bounce_indirect_energy, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bounce_indirect_energy, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.bounce_indirect_energy))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBounceIndirectEnergy() float64 { //gd:LightmapGI.get_bounce_indirect_energy
@@ -687,7 +687,7 @@ func (self class) GetGenerateProbes() GenerateProbes { //gd:LightmapGI.get_gener
 }
 func (self class) SetBias(bias float64) { //gd:LightmapGI.set_bias
 	r_args := struct{ bias float64 }{bias}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bias, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bias, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.bias))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBias() float64 { //gd:LightmapGI.get_bias
@@ -699,7 +699,7 @@ func (self class) GetBias() float64 { //gd:LightmapGI.get_bias
 }
 func (self class) SetEnvironmentMode(mode EnvironmentMode) { //gd:LightmapGI.set_environment_mode
 	r_args := struct{ mode EnvironmentMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_environment_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_environment_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEnvironmentMode() EnvironmentMode { //gd:LightmapGI.get_environment_mode
@@ -748,7 +748,7 @@ func (self class) GetEnvironmentCustomEnergy() float64 { //gd:LightmapGI.get_env
 }
 func (self class) SetTexelScale(texel_scale float64) { //gd:LightmapGI.set_texel_scale
 	r_args := struct{ texel_scale float64 }{texel_scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texel_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_texel_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.texel_scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTexelScale() float64 { //gd:LightmapGI.get_texel_scale
@@ -760,7 +760,7 @@ func (self class) GetTexelScale() float64 { //gd:LightmapGI.get_texel_scale
 }
 func (self class) SetMaxTextureSize(max_texture_size int64) { //gd:LightmapGI.set_max_texture_size
 	r_args := struct{ max_texture_size int64 }{max_texture_size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_texture_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_max_texture_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.max_texture_size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxTextureSize() int64 { //gd:LightmapGI.get_max_texture_size
@@ -772,7 +772,7 @@ func (self class) GetMaxTextureSize() int64 { //gd:LightmapGI.get_max_texture_si
 }
 func (self class) SetSupersamplingEnabled(enable bool) { //gd:LightmapGI.set_supersampling_enabled
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_supersampling_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_supersampling_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSupersamplingEnabled() bool { //gd:LightmapGI.is_supersampling_enabled
@@ -784,7 +784,7 @@ func (self class) IsSupersamplingEnabled() bool { //gd:LightmapGI.is_supersampli
 }
 func (self class) SetSupersamplingFactor(factor float64) { //gd:LightmapGI.set_supersampling_factor
 	r_args := struct{ factor float64 }{factor}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_supersampling_factor, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_supersampling_factor, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.factor))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSupersamplingFactor() float64 { //gd:LightmapGI.get_supersampling_factor
@@ -796,7 +796,7 @@ func (self class) GetSupersamplingFactor() float64 { //gd:LightmapGI.get_supersa
 }
 func (self class) SetUseDenoiser(use_denoiser bool) { //gd:LightmapGI.set_use_denoiser
 	r_args := struct{ use_denoiser bool }{use_denoiser}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_denoiser, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_denoiser, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.use_denoiser))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingDenoiser() bool { //gd:LightmapGI.is_using_denoiser
@@ -856,7 +856,7 @@ func (self class) IsDirectional() bool { //gd:LightmapGI.is_directional
 }
 func (self class) SetShadowmaskMode(mode LightmapGIData.ShadowmaskMode) { //gd:LightmapGI.set_shadowmask_mode
 	r_args := struct{ mode LightmapGIData.ShadowmaskMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shadowmask_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_shadowmask_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetShadowmaskMode() LightmapGIData.ShadowmaskMode { //gd:LightmapGI.get_shadowmask_mode
@@ -893,7 +893,7 @@ func (self class) GetCameraAttributes() [1]gdclass.CameraAttributes { //gd:Light
 }
 func (self class) SetSpecularIntensity(specular_intensity float64) { //gd:LightmapGI.set_specular_intensity
 	r_args := struct{ specular_intensity float64 }{specular_intensity}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_specular_intensity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_specular_intensity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.specular_intensity))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSpecularIntensity() float64 { //gd:LightmapGI.get_specular_intensity

@@ -182,7 +182,7 @@ func (self Instance) SetSource(value Source) Instance { //gd:VisualShaderNodeSam
 
 func (self class) SetSource(value Source) { //gd:VisualShaderNodeSample3D.set_source
 	r_args := struct{ value Source }{value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_source, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_source, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSource() Source { //gd:VisualShaderNodeSample3D.get_source

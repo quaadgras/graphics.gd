@@ -215,7 +215,7 @@ func (self class) GetVolumeDb() float64 { //gd:AudioEffectAmplify.get_volume_db
 }
 func (self class) SetVolumeLinear(volume float64) { //gd:AudioEffectAmplify.set_volume_linear
 	r_args := struct{ volume float64 }{volume}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_volume_linear, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_volume_linear, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.volume))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVolumeLinear() float64 { //gd:AudioEffectAmplify.get_volume_linear

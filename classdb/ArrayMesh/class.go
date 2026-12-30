@@ -559,7 +559,7 @@ func (self class) ClearBlendShapes() { //gd:ArrayMesh.clear_blend_shapes
 }
 func (self class) SetBlendShapeMode(mode Mesh.BlendShapeMode) { //gd:ArrayMesh.set_blend_shape_mode
 	r_args := struct{ mode Mesh.BlendShapeMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_blend_shape_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_blend_shape_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBlendShapeMode() Mesh.BlendShapeMode { //gd:ArrayMesh.get_blend_shape_mode
@@ -590,7 +590,7 @@ func (self class) ClearSurfaces() { //gd:ArrayMesh.clear_surfaces
 }
 func (self class) SurfaceRemove(surf_idx int64) { //gd:ArrayMesh.surface_remove
 	r_args := struct{ surf_idx int64 }{surf_idx}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.surface_remove, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.surface_remove, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.surf_idx))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SurfaceUpdateVertexRegion(surf_idx int64, offset int64, data Packed.Bytes) { //gd:ArrayMesh.surface_update_vertex_region

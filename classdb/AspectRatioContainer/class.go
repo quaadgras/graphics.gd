@@ -231,7 +231,7 @@ func (self Instance) SetAlignmentVertical(value AlignmentMode) Instance { //gd:A
 
 func (self class) SetRatio(ratio float64) { //gd:AspectRatioContainer.set_ratio
 	r_args := struct{ ratio float64 }{ratio}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.ratio))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRatio() float64 { //gd:AspectRatioContainer.get_ratio
@@ -243,7 +243,7 @@ func (self class) GetRatio() float64 { //gd:AspectRatioContainer.get_ratio
 }
 func (self class) SetStretchMode(stretch_mode StretchMode) { //gd:AspectRatioContainer.set_stretch_mode
 	r_args := struct{ stretch_mode StretchMode }{stretch_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stretch_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_stretch_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.stretch_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStretchMode() StretchMode { //gd:AspectRatioContainer.get_stretch_mode
@@ -255,7 +255,7 @@ func (self class) GetStretchMode() StretchMode { //gd:AspectRatioContainer.get_s
 }
 func (self class) SetAlignmentHorizontal(alignment_horizontal AlignmentMode) { //gd:AspectRatioContainer.set_alignment_horizontal
 	r_args := struct{ alignment_horizontal AlignmentMode }{alignment_horizontal}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_alignment_horizontal, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_alignment_horizontal, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.alignment_horizontal))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAlignmentHorizontal() AlignmentMode { //gd:AspectRatioContainer.get_alignment_horizontal
@@ -267,7 +267,7 @@ func (self class) GetAlignmentHorizontal() AlignmentMode { //gd:AspectRatioConta
 }
 func (self class) SetAlignmentVertical(alignment_vertical AlignmentMode) { //gd:AspectRatioContainer.set_alignment_vertical
 	r_args := struct{ alignment_vertical AlignmentMode }{alignment_vertical}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_alignment_vertical, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_alignment_vertical, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.alignment_vertical))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAlignmentVertical() AlignmentMode { //gd:AspectRatioContainer.get_alignment_vertical

@@ -465,7 +465,7 @@ func (self class) GetLoopEnd() int64 { //gd:AudioStreamWAV.get_loop_end
 }
 func (self class) SetMixRate(mix_rate int64) { //gd:AudioStreamWAV.set_mix_rate
 	r_args := struct{ mix_rate int64 }{mix_rate}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mix_rate, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_mix_rate, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mix_rate))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMixRate() int64 { //gd:AudioStreamWAV.get_mix_rate

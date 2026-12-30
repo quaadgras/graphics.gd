@@ -686,7 +686,7 @@ func (self class) GetSize() Vector2i.XY { //gd:AStarGrid2D.get_size
 }
 func (self class) SetOffset(offset Vector2.XY) { //gd:AStarGrid2D.set_offset
 	r_args := struct{ offset Vector2.XY }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_offset, r_args.offset.X, r_args.offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffset() Vector2.XY { //gd:AStarGrid2D.get_offset
@@ -698,7 +698,7 @@ func (self class) GetOffset() Vector2.XY { //gd:AStarGrid2D.get_offset
 }
 func (self class) SetCellSize(cell_size Vector2.XY) { //gd:AStarGrid2D.set_cell_size
 	r_args := struct{ cell_size Vector2.XY }{cell_size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cell_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_cell_size, r_args.cell_size.X, r_args.cell_size.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCellSize() Vector2.XY { //gd:AStarGrid2D.get_cell_size
@@ -710,7 +710,7 @@ func (self class) GetCellSize() Vector2.XY { //gd:AStarGrid2D.get_cell_size
 }
 func (self class) SetCellShape(cell_shape CellShape) { //gd:AStarGrid2D.set_cell_shape
 	r_args := struct{ cell_shape CellShape }{cell_shape}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cell_shape, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_cell_shape, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.cell_shape))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCellShape() CellShape { //gd:AStarGrid2D.get_cell_shape
@@ -763,7 +763,7 @@ func (self class) IsJumpingEnabled() bool { //gd:AStarGrid2D.is_jumping_enabled
 }
 func (self class) SetDiagonalMode(mode DiagonalMode) { //gd:AStarGrid2D.set_diagonal_mode
 	r_args := struct{ mode DiagonalMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_diagonal_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_diagonal_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDiagonalMode() DiagonalMode { //gd:AStarGrid2D.get_diagonal_mode
@@ -775,7 +775,7 @@ func (self class) GetDiagonalMode() DiagonalMode { //gd:AStarGrid2D.get_diagonal
 }
 func (self class) SetDefaultComputeHeuristic(heuristic Heuristic) { //gd:AStarGrid2D.set_default_compute_heuristic
 	r_args := struct{ heuristic Heuristic }{heuristic}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_default_compute_heuristic, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_default_compute_heuristic, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.heuristic))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDefaultComputeHeuristic() Heuristic { //gd:AStarGrid2D.get_default_compute_heuristic
@@ -787,7 +787,7 @@ func (self class) GetDefaultComputeHeuristic() Heuristic { //gd:AStarGrid2D.get_
 }
 func (self class) SetDefaultEstimateHeuristic(heuristic Heuristic) { //gd:AStarGrid2D.set_default_estimate_heuristic
 	r_args := struct{ heuristic Heuristic }{heuristic}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_default_estimate_heuristic, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_default_estimate_heuristic, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.heuristic))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDefaultEstimateHeuristic() Heuristic { //gd:AStarGrid2D.get_default_estimate_heuristic

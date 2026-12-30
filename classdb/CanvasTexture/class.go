@@ -357,7 +357,7 @@ func (self class) GetSpecularColor() Color.RGBA { //gd:CanvasTexture.get_specula
 }
 func (self class) SetSpecularShininess(shininess float64) { //gd:CanvasTexture.set_specular_shininess
 	r_args := struct{ shininess float64 }{shininess}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_specular_shininess, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_specular_shininess, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.shininess))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSpecularShininess() float64 { //gd:CanvasTexture.get_specular_shininess
@@ -369,7 +369,7 @@ func (self class) GetSpecularShininess() float64 { //gd:CanvasTexture.get_specul
 }
 func (self class) SetTextureFilter(filter CanvasItem.TextureFilter) { //gd:CanvasTexture.set_texture_filter
 	r_args := struct{ filter CanvasItem.TextureFilter }{filter}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_texture_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.filter))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureFilter() CanvasItem.TextureFilter { //gd:CanvasTexture.get_texture_filter
@@ -381,7 +381,7 @@ func (self class) GetTextureFilter() CanvasItem.TextureFilter { //gd:CanvasTextu
 }
 func (self class) SetTextureRepeat(repeat CanvasItem.TextureRepeat) { //gd:CanvasTexture.set_texture_repeat
 	r_args := struct{ repeat CanvasItem.TextureRepeat }{repeat}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_repeat, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_texture_repeat, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.repeat))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureRepeat() CanvasItem.TextureRepeat { //gd:CanvasTexture.get_texture_repeat

@@ -340,7 +340,7 @@ func (self Instance) SetAutoExposureMaxExposureValue(value Float.X) Instance { /
 
 func (self class) SetAperture(aperture float64) { //gd:CameraAttributesPhysical.set_aperture
 	r_args := struct{ aperture float64 }{aperture}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_aperture, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_aperture, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.aperture))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAperture() float64 { //gd:CameraAttributesPhysical.get_aperture
@@ -352,7 +352,7 @@ func (self class) GetAperture() float64 { //gd:CameraAttributesPhysical.get_aper
 }
 func (self class) SetShutterSpeed(shutter_speed float64) { //gd:CameraAttributesPhysical.set_shutter_speed
 	r_args := struct{ shutter_speed float64 }{shutter_speed}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shutter_speed, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_shutter_speed, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.shutter_speed))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetShutterSpeed() float64 { //gd:CameraAttributesPhysical.get_shutter_speed
@@ -364,7 +364,7 @@ func (self class) GetShutterSpeed() float64 { //gd:CameraAttributesPhysical.get_
 }
 func (self class) SetFocalLength(focal_length float64) { //gd:CameraAttributesPhysical.set_focal_length
 	r_args := struct{ focal_length float64 }{focal_length}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_focal_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_focal_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.focal_length))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFocalLength() float64 { //gd:CameraAttributesPhysical.get_focal_length
@@ -376,7 +376,7 @@ func (self class) GetFocalLength() float64 { //gd:CameraAttributesPhysical.get_f
 }
 func (self class) SetFocusDistance(focus_distance float64) { //gd:CameraAttributesPhysical.set_focus_distance
 	r_args := struct{ focus_distance float64 }{focus_distance}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_focus_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_focus_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.focus_distance))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFocusDistance() float64 { //gd:CameraAttributesPhysical.get_focus_distance
@@ -388,7 +388,7 @@ func (self class) GetFocusDistance() float64 { //gd:CameraAttributesPhysical.get
 }
 func (self class) SetNear(near float64) { //gd:CameraAttributesPhysical.set_near
 	r_args := struct{ near float64 }{near}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_near, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_near, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.near))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNear() float64 { //gd:CameraAttributesPhysical.get_near
@@ -400,7 +400,7 @@ func (self class) GetNear() float64 { //gd:CameraAttributesPhysical.get_near
 }
 func (self class) SetFar(far float64) { //gd:CameraAttributesPhysical.set_far
 	r_args := struct{ far float64 }{far}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_far, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_far, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.far))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFar() float64 { //gd:CameraAttributesPhysical.get_far
@@ -419,7 +419,7 @@ func (self class) GetFov() float64 { //gd:CameraAttributesPhysical.get_fov
 }
 func (self class) SetAutoExposureMaxExposureValue(exposure_value_max float64) { //gd:CameraAttributesPhysical.set_auto_exposure_max_exposure_value
 	r_args := struct{ exposure_value_max float64 }{exposure_value_max}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_auto_exposure_max_exposure_value, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_auto_exposure_max_exposure_value, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.exposure_value_max))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAutoExposureMaxExposureValue() float64 { //gd:CameraAttributesPhysical.get_auto_exposure_max_exposure_value
@@ -431,7 +431,7 @@ func (self class) GetAutoExposureMaxExposureValue() float64 { //gd:CameraAttribu
 }
 func (self class) SetAutoExposureMinExposureValue(exposure_value_min float64) { //gd:CameraAttributesPhysical.set_auto_exposure_min_exposure_value
 	r_args := struct{ exposure_value_min float64 }{exposure_value_min}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_auto_exposure_min_exposure_value, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_auto_exposure_min_exposure_value, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.exposure_value_min))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAutoExposureMinExposureValue() float64 { //gd:CameraAttributesPhysical.get_auto_exposure_min_exposure_value

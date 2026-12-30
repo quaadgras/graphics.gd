@@ -465,7 +465,7 @@ func (self class) IsActive() bool { //gd:CameraFeed.is_active
 }
 func (self class) SetActive(active bool) { //gd:CameraFeed.set_active
 	r_args := struct{ active bool }{active}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_active, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_active, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.active))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetName() String.Readable { //gd:CameraFeed.get_name

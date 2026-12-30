@@ -575,7 +575,7 @@ func (self class) GetTexture() [1]gdclass.Texture2D { //gd:Polygon2D.get_texture
 }
 func (self class) SetTextureOffset(texture_offset Vector2.XY) { //gd:Polygon2D.set_texture_offset
 	r_args := struct{ texture_offset Vector2.XY }{texture_offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_texture_offset, r_args.texture_offset.X, r_args.texture_offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureOffset() Vector2.XY { //gd:Polygon2D.get_texture_offset
@@ -587,7 +587,7 @@ func (self class) GetTextureOffset() Vector2.XY { //gd:Polygon2D.get_texture_off
 }
 func (self class) SetTextureRotation(texture_rotation float64) { //gd:Polygon2D.set_texture_rotation
 	r_args := struct{ texture_rotation float64 }{texture_rotation}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_texture_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.texture_rotation))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureRotation() float64 { //gd:Polygon2D.get_texture_rotation
@@ -599,7 +599,7 @@ func (self class) GetTextureRotation() float64 { //gd:Polygon2D.get_texture_rota
 }
 func (self class) SetTextureScale(texture_scale Vector2.XY) { //gd:Polygon2D.set_texture_scale
 	r_args := struct{ texture_scale Vector2.XY }{texture_scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_scale, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_texture_scale, r_args.texture_scale.X, r_args.texture_scale.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureScale() Vector2.XY { //gd:Polygon2D.get_texture_scale
@@ -611,7 +611,7 @@ func (self class) GetTextureScale() Vector2.XY { //gd:Polygon2D.get_texture_scal
 }
 func (self class) SetInvertEnabled(invert bool) { //gd:Polygon2D.set_invert_enabled
 	r_args := struct{ invert bool }{invert}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_invert_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_invert_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.invert))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInvertEnabled() bool { //gd:Polygon2D.get_invert_enabled
@@ -623,7 +623,7 @@ func (self class) GetInvertEnabled() bool { //gd:Polygon2D.get_invert_enabled
 }
 func (self class) SetAntialiased(antialiased bool) { //gd:Polygon2D.set_antialiased
 	r_args := struct{ antialiased bool }{antialiased}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_antialiased, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_antialiased, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.antialiased))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAntialiased() bool { //gd:Polygon2D.get_antialiased
@@ -635,7 +635,7 @@ func (self class) GetAntialiased() bool { //gd:Polygon2D.get_antialiased
 }
 func (self class) SetInvertBorder(invert_border float64) { //gd:Polygon2D.set_invert_border
 	r_args := struct{ invert_border float64 }{invert_border}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_invert_border, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_invert_border, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.invert_border))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInvertBorder() float64 { //gd:Polygon2D.get_invert_border
@@ -647,7 +647,7 @@ func (self class) GetInvertBorder() float64 { //gd:Polygon2D.get_invert_border
 }
 func (self class) SetOffset(offset Vector2.XY) { //gd:Polygon2D.set_offset
 	r_args := struct{ offset Vector2.XY }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_offset, r_args.offset.X, r_args.offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffset() Vector2.XY { //gd:Polygon2D.get_offset
@@ -690,7 +690,7 @@ func (self class) GetBoneWeights(index int64) Packed.Array[float32] { //gd:Polyg
 }
 func (self class) EraseBone(index int64) { //gd:Polygon2D.erase_bone
 	r_args := struct{ index int64 }{index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.erase_bone, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.erase_bone, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ClearBones() { //gd:Polygon2D.clear_bones

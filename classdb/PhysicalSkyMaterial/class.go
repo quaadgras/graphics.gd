@@ -356,7 +356,7 @@ func (self Instance) SetNightSky(value Texture2D.Instance) Instance { //gd:Physi
 
 func (self class) SetRayleighCoefficient(rayleigh float64) { //gd:PhysicalSkyMaterial.set_rayleigh_coefficient
 	r_args := struct{ rayleigh float64 }{rayleigh}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_rayleigh_coefficient, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_rayleigh_coefficient, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.rayleigh))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRayleighCoefficient() float64 { //gd:PhysicalSkyMaterial.get_rayleigh_coefficient
@@ -380,7 +380,7 @@ func (self class) GetRayleighColor() Color.RGBA { //gd:PhysicalSkyMaterial.get_r
 }
 func (self class) SetMieCoefficient(mie float64) { //gd:PhysicalSkyMaterial.set_mie_coefficient
 	r_args := struct{ mie float64 }{mie}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mie_coefficient, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_mie_coefficient, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.mie))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMieCoefficient() float64 { //gd:PhysicalSkyMaterial.get_mie_coefficient
@@ -416,7 +416,7 @@ func (self class) GetMieColor() Color.RGBA { //gd:PhysicalSkyMaterial.get_mie_co
 }
 func (self class) SetTurbidity(turbidity float64) { //gd:PhysicalSkyMaterial.set_turbidity
 	r_args := struct{ turbidity float64 }{turbidity}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_turbidity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_turbidity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.turbidity))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTurbidity() float64 { //gd:PhysicalSkyMaterial.get_turbidity
@@ -428,7 +428,7 @@ func (self class) GetTurbidity() float64 { //gd:PhysicalSkyMaterial.get_turbidit
 }
 func (self class) SetSunDiskScale(scale float64) { //gd:PhysicalSkyMaterial.set_sun_disk_scale
 	r_args := struct{ scale float64 }{scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sun_disk_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sun_disk_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSunDiskScale() float64 { //gd:PhysicalSkyMaterial.get_sun_disk_scale
@@ -452,7 +452,7 @@ func (self class) GetGroundColor() Color.RGBA { //gd:PhysicalSkyMaterial.get_gro
 }
 func (self class) SetEnergyMultiplier(multiplier float64) { //gd:PhysicalSkyMaterial.set_energy_multiplier
 	r_args := struct{ multiplier float64 }{multiplier}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_energy_multiplier, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_energy_multiplier, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.multiplier))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEnergyMultiplier() float64 { //gd:PhysicalSkyMaterial.get_energy_multiplier
@@ -464,7 +464,7 @@ func (self class) GetEnergyMultiplier() float64 { //gd:PhysicalSkyMaterial.get_e
 }
 func (self class) SetUseDebanding(use_debanding bool) { //gd:PhysicalSkyMaterial.set_use_debanding
 	r_args := struct{ use_debanding bool }{use_debanding}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_debanding, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_debanding, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.use_debanding))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUseDebanding() bool { //gd:PhysicalSkyMaterial.get_use_debanding

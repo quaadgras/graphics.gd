@@ -222,7 +222,7 @@ func (self class) GetHandTracker() String.Name { //gd:XRHandModifier3D.get_hand_
 }
 func (self class) SetBoneUpdate(bone_update BoneUpdate) { //gd:XRHandModifier3D.set_bone_update
 	r_args := struct{ bone_update BoneUpdate }{bone_update}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bone_update, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bone_update, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.bone_update))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBoneUpdate() BoneUpdate { //gd:XRHandModifier3D.get_bone_update

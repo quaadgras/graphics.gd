@@ -299,7 +299,7 @@ func (self class) WasStringPacket() bool { //gd:WebRTCDataChannel.was_string_pac
 }
 func (self class) SetWriteMode(write_mode WriteMode) { //gd:WebRTCDataChannel.set_write_mode
 	r_args := struct{ write_mode WriteMode }{write_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_write_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_write_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.write_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetWriteMode() WriteMode { //gd:WebRTCDataChannel.get_write_mode

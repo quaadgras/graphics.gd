@@ -3149,7 +3149,7 @@ func (self class) DrawListEnableScissor(draw_list int64, rect Rect2.PositionSize
 }
 func (self class) DrawListDisableScissor(draw_list int64) { //gd:RenderingDevice.draw_list_disable_scissor
 	r_args := struct{ draw_list int64 }{draw_list}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.draw_list_disable_scissor, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.draw_list_disable_scissor, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.draw_list))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DrawListSwitchToNextPass() int64 { //gd:RenderingDevice.draw_list_switch_to_next_pass
@@ -3219,7 +3219,7 @@ func (self class) ComputeListDispatchIndirect(compute_list int64, buffer RID.Any
 }
 func (self class) ComputeListAddBarrier(compute_list int64) { //gd:RenderingDevice.compute_list_add_barrier
 	r_args := struct{ compute_list int64 }{compute_list}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.compute_list_add_barrier, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.compute_list_add_barrier, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.compute_list))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ComputeListEnd() { //gd:RenderingDevice.compute_list_end

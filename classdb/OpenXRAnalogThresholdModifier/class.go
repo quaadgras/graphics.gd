@@ -235,7 +235,7 @@ func (self Instance) SetOffHaptic(value OpenXRHapticBase.Instance) Instance { //
 
 func (self class) SetOnThreshold(on_threshold float64) { //gd:OpenXRAnalogThresholdModifier.set_on_threshold
 	r_args := struct{ on_threshold float64 }{on_threshold}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_on_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_on_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.on_threshold))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOnThreshold() float64 { //gd:OpenXRAnalogThresholdModifier.get_on_threshold
@@ -247,7 +247,7 @@ func (self class) GetOnThreshold() float64 { //gd:OpenXRAnalogThresholdModifier.
 }
 func (self class) SetOffThreshold(off_threshold float64) { //gd:OpenXRAnalogThresholdModifier.set_off_threshold
 	r_args := struct{ off_threshold float64 }{off_threshold}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_off_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_off_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.off_threshold))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffThreshold() float64 { //gd:OpenXRAnalogThresholdModifier.get_off_threshold

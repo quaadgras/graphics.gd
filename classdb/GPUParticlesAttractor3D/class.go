@@ -255,7 +255,7 @@ func (self Instance) SetCullMask(value int) Instance { //gd:GPUParticlesAttracto
 
 func (self class) SetCullMask(mask int64) { //gd:GPUParticlesAttractor3D.set_cull_mask
 	r_args := struct{ mask int64 }{mask}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cull_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_cull_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mask))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCullMask() int64 { //gd:GPUParticlesAttractor3D.get_cull_mask
@@ -267,7 +267,7 @@ func (self class) GetCullMask() int64 { //gd:GPUParticlesAttractor3D.get_cull_ma
 }
 func (self class) SetStrength(strength float64) { //gd:GPUParticlesAttractor3D.set_strength
 	r_args := struct{ strength float64 }{strength}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_strength, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_strength, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.strength))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStrength() float64 { //gd:GPUParticlesAttractor3D.get_strength
@@ -279,7 +279,7 @@ func (self class) GetStrength() float64 { //gd:GPUParticlesAttractor3D.get_stren
 }
 func (self class) SetAttenuation(attenuation float64) { //gd:GPUParticlesAttractor3D.set_attenuation
 	r_args := struct{ attenuation float64 }{attenuation}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_attenuation, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_attenuation, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.attenuation))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAttenuation() float64 { //gd:GPUParticlesAttractor3D.get_attenuation
@@ -291,7 +291,7 @@ func (self class) GetAttenuation() float64 { //gd:GPUParticlesAttractor3D.get_at
 }
 func (self class) SetDirectionality(amount float64) { //gd:GPUParticlesAttractor3D.set_directionality
 	r_args := struct{ amount float64 }{amount}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_directionality, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_directionality, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.amount))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDirectionality() float64 { //gd:GPUParticlesAttractor3D.get_directionality

@@ -318,7 +318,7 @@ func (self class) SetFlags(p_member Rendering.AccelerationStructureGeometryFlagB
 	r_args := struct {
 		p_member Rendering.AccelerationStructureGeometryFlagBits
 	}{p_member}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.p_member))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFlags() Rendering.AccelerationStructureGeometryFlagBits { //gd:RDAccelerationStructureGeometry.get_flags
@@ -342,7 +342,7 @@ func (self class) GetVertexBuffer() RID.Any { //gd:RDAccelerationStructureGeomet
 }
 func (self class) SetVertexOffset(p_member int64) { //gd:RDAccelerationStructureGeometry.set_vertex_offset
 	r_args := struct{ p_member int64 }{p_member}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertex_offset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_vertex_offset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.p_member))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVertexOffset() int64 { //gd:RDAccelerationStructureGeometry.get_vertex_offset
@@ -354,7 +354,7 @@ func (self class) GetVertexOffset() int64 { //gd:RDAccelerationStructureGeometry
 }
 func (self class) SetVertexStride(p_member int64) { //gd:RDAccelerationStructureGeometry.set_vertex_stride
 	r_args := struct{ p_member int64 }{p_member}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertex_stride, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_vertex_stride, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.p_member))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVertexStride() int64 { //gd:RDAccelerationStructureGeometry.get_vertex_stride
@@ -366,7 +366,7 @@ func (self class) GetVertexStride() int64 { //gd:RDAccelerationStructureGeometry
 }
 func (self class) SetVertexCount(p_member int64) { //gd:RDAccelerationStructureGeometry.set_vertex_count
 	r_args := struct{ p_member int64 }{p_member}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertex_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_vertex_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.p_member))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVertexCount() int64 { //gd:RDAccelerationStructureGeometry.get_vertex_count
@@ -378,7 +378,7 @@ func (self class) GetVertexCount() int64 { //gd:RDAccelerationStructureGeometry.
 }
 func (self class) SetVertexFormat(p_member Rendering.DataFormat) { //gd:RDAccelerationStructureGeometry.set_vertex_format
 	r_args := struct{ p_member Rendering.DataFormat }{p_member}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertex_format, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_vertex_format, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.p_member))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVertexFormat() Rendering.DataFormat { //gd:RDAccelerationStructureGeometry.get_vertex_format
@@ -402,7 +402,7 @@ func (self class) GetIndexBuffer() RID.Any { //gd:RDAccelerationStructureGeometr
 }
 func (self class) SetIndexOffset(p_member int64) { //gd:RDAccelerationStructureGeometry.set_index_offset
 	r_args := struct{ p_member int64 }{p_member}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_index_offset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_index_offset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.p_member))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetIndexOffset() int64 { //gd:RDAccelerationStructureGeometry.get_index_offset
@@ -414,7 +414,7 @@ func (self class) GetIndexOffset() int64 { //gd:RDAccelerationStructureGeometry.
 }
 func (self class) SetIndexCount(p_member int64) { //gd:RDAccelerationStructureGeometry.set_index_count
 	r_args := struct{ p_member int64 }{p_member}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_index_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_index_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.p_member))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetIndexCount() int64 { //gd:RDAccelerationStructureGeometry.get_index_count

@@ -275,7 +275,7 @@ func (self Instance) SetPhysicalBoneChainLength(value int) Instance { //gd:Skele
 
 func (self class) SetPhysicalBoneChainLength(length int64) { //gd:SkeletonModification2DPhysicalBones.set_physical_bone_chain_length
 	r_args := struct{ length int64 }{length}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_physical_bone_chain_length, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_physical_bone_chain_length, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.length))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPhysicalBoneChainLength() int64 { //gd:SkeletonModification2DPhysicalBones.get_physical_bone_chain_length

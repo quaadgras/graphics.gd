@@ -223,12 +223,12 @@ func (self class) GetStreamPeer() [1]gdclass.StreamPeer { //gd:PacketPeerStream.
 }
 func (self class) SetInputBufferMaxSize(max_size_bytes int64) { //gd:PacketPeerStream.set_input_buffer_max_size
 	r_args := struct{ max_size_bytes int64 }{max_size_bytes}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_input_buffer_max_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_input_buffer_max_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.max_size_bytes))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetOutputBufferMaxSize(max_size_bytes int64) { //gd:PacketPeerStream.set_output_buffer_max_size
 	r_args := struct{ max_size_bytes int64 }{max_size_bytes}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_output_buffer_max_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_output_buffer_max_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.max_size_bytes))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInputBufferMaxSize() int64 { //gd:PacketPeerStream.get_input_buffer_max_size

@@ -186,7 +186,7 @@ func (self Instance) SetAngle(value Float.X) Instance { //gd:JointLimitationCone
 
 func (self class) SetAngle(angle float64) { //gd:JointLimitationCone3D.set_angle
 	r_args := struct{ angle float64 }{angle}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.angle))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAngle() float64 { //gd:JointLimitationCone3D.get_angle

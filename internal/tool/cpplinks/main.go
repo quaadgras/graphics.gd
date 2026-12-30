@@ -994,13 +994,18 @@ func (d direction) expression() string {
 
 // anywhere reports whether a call that is shaped is made on the caller's thread.
 func anywhere(call *ast.CallExpr) bool {
-	fn := call.Fun.(*ast.IndexExpr).X.(*ast.SelectorExpr)
-	return fn.Sel.Name == "CallShapedAnywhere"
+	index, ok := call.Fun.(*ast.IndexExpr)
+	return ok && index.X.(*ast.SelectorExpr).Sel.Name == "CallShapedAnywhere"
 }
 
 // shaped returns the object and the result of a call of a method by its shape,
 // if that is what call is.
 func shaped(call *ast.CallExpr, text func(ast.Node) string) (self, result string, ok bool) {
+	if fn, ok := call.Fun.(*ast.SelectorExpr); ok && len(call.Args) == 4 {
+		if name := text(fn); name == "gd.CallSetter" || name == "gd.CallSetterVector2" {
+			return "gd.ObjectChecked(" + text(call.Args[0]) + ")", "struct{}", strings.HasPrefix(text(call.Args[1]), "methods.")
+		}
+	}
 	index, ok := call.Fun.(*ast.IndexExpr)
 	if !ok {
 		return "", "", false

@@ -296,7 +296,7 @@ func (self class) GetPolygon() Packed.Array[Vector2.XY] { //gd:CollisionPolygon2
 }
 func (self class) SetBuildMode(build_mode BuildMode) { //gd:CollisionPolygon2D.set_build_mode
 	r_args := struct{ build_mode BuildMode }{build_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_build_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_build_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.build_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBuildMode() BuildMode { //gd:CollisionPolygon2D.get_build_mode
@@ -308,7 +308,7 @@ func (self class) GetBuildMode() BuildMode { //gd:CollisionPolygon2D.get_build_m
 }
 func (self class) SetDisabled(disabled bool) { //gd:CollisionPolygon2D.set_disabled
 	r_args := struct{ disabled bool }{disabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_disabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_disabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.disabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDisabled() bool { //gd:CollisionPolygon2D.is_disabled
@@ -320,7 +320,7 @@ func (self class) IsDisabled() bool { //gd:CollisionPolygon2D.is_disabled
 }
 func (self class) SetOneWayCollision(enabled bool) { //gd:CollisionPolygon2D.set_one_way_collision
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_one_way_collision, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_one_way_collision, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsOneWayCollisionEnabled() bool { //gd:CollisionPolygon2D.is_one_way_collision_enabled
@@ -332,7 +332,7 @@ func (self class) IsOneWayCollisionEnabled() bool { //gd:CollisionPolygon2D.is_o
 }
 func (self class) SetOneWayCollisionMargin(margin float64) { //gd:CollisionPolygon2D.set_one_way_collision_margin
 	r_args := struct{ margin float64 }{margin}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_one_way_collision_margin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_one_way_collision_margin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.margin))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOneWayCollisionMargin() float64 { //gd:CollisionPolygon2D.get_one_way_collision_margin
@@ -344,7 +344,7 @@ func (self class) GetOneWayCollisionMargin() float64 { //gd:CollisionPolygon2D.g
 }
 func (self class) SetOneWayCollisionDirection(direction Vector2.XY) { //gd:CollisionPolygon2D.set_one_way_collision_direction
 	r_args := struct{ direction Vector2.XY }{direction}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_one_way_collision_direction, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_one_way_collision_direction, r_args.direction.X, r_args.direction.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOneWayCollisionDirection() Vector2.XY { //gd:CollisionPolygon2D.get_one_way_collision_direction

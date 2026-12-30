@@ -301,7 +301,7 @@ func (self class) StartBuiltInTracking() bool { //gd:OpenXRSpatialPlaneTrackingC
 }
 func (self class) StopBuiltInTracking(clear_trackers bool) { //gd:OpenXRSpatialPlaneTrackingCapability.stop_built_in_tracking
 	r_args := struct{ clear_trackers bool }{clear_trackers}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.stop_built_in_tracking, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.stop_built_in_tracking, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.clear_trackers))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsOpenXRSpatialPlaneTrackingCapability() Advanced         { return Advanced(o) }

@@ -291,7 +291,7 @@ func (self class) Execute(delta float64, execution_mode int64) { //gd:SkeletonMo
 }
 func (self class) EnableAllModifications(enabled bool) { //gd:SkeletonModificationStack2D.enable_all_modifications
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.enable_all_modifications, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.enable_all_modifications, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetModification(mod_idx int64) [1]gdclass.SkeletonModification2D { //gd:SkeletonModificationStack2D.get_modification
@@ -309,7 +309,7 @@ func (self class) AddModification(modification [1]gdclass.SkeletonModification2D
 }
 func (self class) DeleteModification(mod_idx int64) { //gd:SkeletonModificationStack2D.delete_modification
 	r_args := struct{ mod_idx int64 }{mod_idx}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.delete_modification, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.delete_modification, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mod_idx))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetModification(mod_idx int64, modification [1]gdclass.SkeletonModification2D) { //gd:SkeletonModificationStack2D.set_modification
@@ -323,7 +323,7 @@ func (self class) SetModification(mod_idx int64, modification [1]gdclass.Skeleto
 }
 func (self class) SetModificationCount(count int64) { //gd:SkeletonModificationStack2D.set_modification_count
 	r_args := struct{ count int64 }{count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_modification_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_modification_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetModificationCount() int64 { //gd:SkeletonModificationStack2D.get_modification_count
@@ -354,7 +354,7 @@ func (self class) GetEnabled() bool { //gd:SkeletonModificationStack2D.get_enabl
 }
 func (self class) SetStrength(strength float64) { //gd:SkeletonModificationStack2D.set_strength
 	r_args := struct{ strength float64 }{strength}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_strength, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_strength, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.strength))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStrength() float64 { //gd:SkeletonModificationStack2D.get_strength

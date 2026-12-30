@@ -366,7 +366,7 @@ func (self class) GetAdvanceCondition() String.Name { //gd:AnimationNodeStateMac
 }
 func (self class) SetXfadeTime(secs float64) { //gd:AnimationNodeStateMachineTransition.set_xfade_time
 	r_args := struct{ secs float64 }{secs}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_xfade_time, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_xfade_time, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.secs))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetXfadeTime() float64 { //gd:AnimationNodeStateMachineTransition.get_xfade_time
@@ -391,7 +391,7 @@ func (self class) GetXfadeCurve() [1]gdclass.Curve { //gd:AnimationNodeStateMach
 }
 func (self class) SetBreakLoopAtEnd(enable bool) { //gd:AnimationNodeStateMachineTransition.set_break_loop_at_end
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_break_loop_at_end, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_break_loop_at_end, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsLoopBrokenAtEnd() bool { //gd:AnimationNodeStateMachineTransition.is_loop_broken_at_end
@@ -403,7 +403,7 @@ func (self class) IsLoopBrokenAtEnd() bool { //gd:AnimationNodeStateMachineTrans
 }
 func (self class) SetReset(reset bool) { //gd:AnimationNodeStateMachineTransition.set_reset
 	r_args := struct{ reset bool }{reset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_reset, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_reset, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.reset))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsReset() bool { //gd:AnimationNodeStateMachineTransition.is_reset
@@ -415,7 +415,7 @@ func (self class) IsReset() bool { //gd:AnimationNodeStateMachineTransition.is_r
 }
 func (self class) SetPriority(priority int64) { //gd:AnimationNodeStateMachineTransition.set_priority
 	r_args := struct{ priority int64 }{priority}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_priority, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_priority, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.priority))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPriority() int64 { //gd:AnimationNodeStateMachineTransition.get_priority

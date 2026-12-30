@@ -302,7 +302,7 @@ func (self class) GetPoseName() String.Name { //gd:XRNode3D.get_pose_name
 }
 func (self class) SetShowWhenTracked(show bool) { //gd:XRNode3D.set_show_when_tracked
 	r_args := struct{ show bool }{show}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_show_when_tracked, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_show_when_tracked, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.show))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetShowWhenTracked() bool { //gd:XRNode3D.get_show_when_tracked

@@ -265,7 +265,7 @@ func (self Instance) SetAutoExposureSpeed(value Float.X) Instance { //gd:CameraA
 
 func (self class) SetExposureMultiplier(multiplier float64) { //gd:CameraAttributes.set_exposure_multiplier
 	r_args := struct{ multiplier float64 }{multiplier}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_exposure_multiplier, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_exposure_multiplier, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.multiplier))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetExposureMultiplier() float64 { //gd:CameraAttributes.get_exposure_multiplier
@@ -277,7 +277,7 @@ func (self class) GetExposureMultiplier() float64 { //gd:CameraAttributes.get_ex
 }
 func (self class) SetExposureSensitivity(sensitivity float64) { //gd:CameraAttributes.set_exposure_sensitivity
 	r_args := struct{ sensitivity float64 }{sensitivity}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_exposure_sensitivity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_exposure_sensitivity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.sensitivity))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetExposureSensitivity() float64 { //gd:CameraAttributes.get_exposure_sensitivity
@@ -289,7 +289,7 @@ func (self class) GetExposureSensitivity() float64 { //gd:CameraAttributes.get_e
 }
 func (self class) SetAutoExposureEnabled(enabled bool) { //gd:CameraAttributes.set_auto_exposure_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_auto_exposure_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_auto_exposure_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAutoExposureEnabled() bool { //gd:CameraAttributes.is_auto_exposure_enabled
@@ -301,7 +301,7 @@ func (self class) IsAutoExposureEnabled() bool { //gd:CameraAttributes.is_auto_e
 }
 func (self class) SetAutoExposureSpeed(exposure_speed float64) { //gd:CameraAttributes.set_auto_exposure_speed
 	r_args := struct{ exposure_speed float64 }{exposure_speed}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_auto_exposure_speed, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_auto_exposure_speed, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.exposure_speed))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAutoExposureSpeed() float64 { //gd:CameraAttributes.get_auto_exposure_speed
@@ -313,7 +313,7 @@ func (self class) GetAutoExposureSpeed() float64 { //gd:CameraAttributes.get_aut
 }
 func (self class) SetAutoExposureScale(exposure_grey float64) { //gd:CameraAttributes.set_auto_exposure_scale
 	r_args := struct{ exposure_grey float64 }{exposure_grey}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_auto_exposure_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_auto_exposure_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.exposure_grey))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAutoExposureScale() float64 { //gd:CameraAttributes.get_auto_exposure_scale

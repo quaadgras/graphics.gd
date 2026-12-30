@@ -180,7 +180,7 @@ func (self Instance) SetBlendMode(value BlendMode) Instance { //gd:BlitMaterial.
 
 func (self class) SetBlendMode(blend_mode BlendMode) { //gd:BlitMaterial.set_blend_mode
 	r_args := struct{ blend_mode BlendMode }{blend_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_blend_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_blend_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.blend_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBlendMode() BlendMode { //gd:BlitMaterial.get_blend_mode

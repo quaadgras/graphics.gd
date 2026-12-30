@@ -216,7 +216,7 @@ func (self class) GetMaxCollisions() int64 { //gd:PhysicsCollideShapeResult3D.ge
 }
 func (self class) SetMaxCollisions(max_collisions int64) { //gd:PhysicsCollideShapeResult3D.set_max_collisions
 	r_args := struct{ max_collisions int64 }{max_collisions}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_collisions, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_max_collisions, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.max_collisions))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionCount() int64 { //gd:PhysicsCollideShapeResult3D.get_collision_count

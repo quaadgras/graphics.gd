@@ -1311,7 +1311,7 @@ func (self class) Select(idx int64, single bool) { //gd:ItemList.select_
 }
 func (self class) Deselect(idx int64) { //gd:ItemList.deselect
 	r_args := struct{ idx int64 }{idx}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.deselect, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.deselect, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.idx))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) DeselectAll() { //gd:ItemList.deselect_all
@@ -1343,7 +1343,7 @@ func (self class) MoveItem(from_idx int64, to_idx int64) { //gd:ItemList.move_it
 }
 func (self class) SetItemCount(count int64) { //gd:ItemList.set_item_count
 	r_args := struct{ count int64 }{count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_item_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_item_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetItemCount() int64 { //gd:ItemList.get_item_count
@@ -1355,7 +1355,7 @@ func (self class) GetItemCount() int64 { //gd:ItemList.get_item_count
 }
 func (self class) RemoveItem(idx int64) { //gd:ItemList.remove_item
 	r_args := struct{ idx int64 }{idx}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_item, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_item, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.idx))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Clear() { //gd:ItemList.clear
@@ -1370,7 +1370,7 @@ func (self class) SortItemsByText() { //gd:ItemList.sort_items_by_text
 }
 func (self class) SetFixedColumnWidth(width int64) { //gd:ItemList.set_fixed_column_width
 	r_args := struct{ width int64 }{width}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fixed_column_width, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fixed_column_width, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.width))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFixedColumnWidth() int64 { //gd:ItemList.get_fixed_column_width
@@ -1382,7 +1382,7 @@ func (self class) GetFixedColumnWidth() int64 { //gd:ItemList.get_fixed_column_w
 }
 func (self class) SetSameColumnWidth(enable bool) { //gd:ItemList.set_same_column_width
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_same_column_width, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_same_column_width, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSameColumnWidth() bool { //gd:ItemList.is_same_column_width
@@ -1394,7 +1394,7 @@ func (self class) IsSameColumnWidth() bool { //gd:ItemList.is_same_column_width
 }
 func (self class) SetMaxTextLines(lines int64) { //gd:ItemList.set_max_text_lines
 	r_args := struct{ lines int64 }{lines}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_text_lines, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_max_text_lines, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.lines))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxTextLines() int64 { //gd:ItemList.get_max_text_lines
@@ -1406,7 +1406,7 @@ func (self class) GetMaxTextLines() int64 { //gd:ItemList.get_max_text_lines
 }
 func (self class) SetMaxColumns(amount int64) { //gd:ItemList.set_max_columns
 	r_args := struct{ amount int64 }{amount}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_columns, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_max_columns, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.amount))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxColumns() int64 { //gd:ItemList.get_max_columns
@@ -1418,7 +1418,7 @@ func (self class) GetMaxColumns() int64 { //gd:ItemList.get_max_columns
 }
 func (self class) SetSelectMode(mode SelectMode) { //gd:ItemList.set_select_mode
 	r_args := struct{ mode SelectMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_select_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_select_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSelectMode() SelectMode { //gd:ItemList.get_select_mode
@@ -1430,7 +1430,7 @@ func (self class) GetSelectMode() SelectMode { //gd:ItemList.get_select_mode
 }
 func (self class) SetIconMode(mode IconMode) { //gd:ItemList.set_icon_mode
 	r_args := struct{ mode IconMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_icon_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_icon_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetIconMode() IconMode { //gd:ItemList.get_icon_mode
@@ -1454,7 +1454,7 @@ func (self class) GetFixedIconSize() Vector2i.XY { //gd:ItemList.get_fixed_icon_
 }
 func (self class) SetIconScale(scale float64) { //gd:ItemList.set_icon_scale
 	r_args := struct{ scale float64 }{scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_icon_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_icon_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetIconScale() float64 { //gd:ItemList.get_icon_scale
@@ -1502,7 +1502,7 @@ func (self class) GetAllowSearch() bool { //gd:ItemList.get_allow_search
 }
 func (self class) SetAutoWidth(enable bool) { //gd:ItemList.set_auto_width
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_auto_width, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_auto_width, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HasAutoWidth() bool { //gd:ItemList.has_auto_width
@@ -1514,7 +1514,7 @@ func (self class) HasAutoWidth() bool { //gd:ItemList.has_auto_width
 }
 func (self class) SetAutoHeight(enable bool) { //gd:ItemList.set_auto_height
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_auto_height, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_auto_height, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HasAutoHeight() bool { //gd:ItemList.has_auto_height
@@ -1570,7 +1570,7 @@ func (self class) GetHScrollBar() [1]gdclass.HScrollBar { //gd:ItemList.get_h_sc
 }
 func (self class) SetScrollHintMode(scroll_hint_mode ScrollHintMode) { //gd:ItemList.set_scroll_hint_mode
 	r_args := struct{ scroll_hint_mode ScrollHintMode }{scroll_hint_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scroll_hint_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_scroll_hint_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.scroll_hint_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetScrollHintMode() ScrollHintMode { //gd:ItemList.get_scroll_hint_mode
@@ -1582,7 +1582,7 @@ func (self class) GetScrollHintMode() ScrollHintMode { //gd:ItemList.get_scroll_
 }
 func (self class) SetTileScrollHint(tile_scroll_hint bool) { //gd:ItemList.set_tile_scroll_hint
 	r_args := struct{ tile_scroll_hint bool }{tile_scroll_hint}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tile_scroll_hint, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_tile_scroll_hint, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.tile_scroll_hint))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsScrollHintTiled() bool { //gd:ItemList.is_scroll_hint_tiled
@@ -1594,7 +1594,7 @@ func (self class) IsScrollHintTiled() bool { //gd:ItemList.is_scroll_hint_tiled
 }
 func (self class) SetTextOverrunBehavior(overrun_behavior TextServer.OverrunBehavior) { //gd:ItemList.set_text_overrun_behavior
 	r_args := struct{ overrun_behavior TextServer.OverrunBehavior }{overrun_behavior}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_text_overrun_behavior, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_text_overrun_behavior, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.overrun_behavior))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextOverrunBehavior() TextServer.OverrunBehavior { //gd:ItemList.get_text_overrun_behavior
@@ -1606,7 +1606,7 @@ func (self class) GetTextOverrunBehavior() TextServer.OverrunBehavior { //gd:Ite
 }
 func (self class) SetWraparoundItems(enable bool) { //gd:ItemList.set_wraparound_items
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_wraparound_items, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_wraparound_items, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HasWraparoundItems() bool { //gd:ItemList.has_wraparound_items

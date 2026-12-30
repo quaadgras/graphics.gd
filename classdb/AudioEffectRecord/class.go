@@ -221,7 +221,7 @@ func (self Instance) SetFormat(value AudioStreamWAV.Format) Instance { //gd:Audi
 
 func (self class) SetRecordingActive(record bool) { //gd:AudioEffectRecord.set_recording_active
 	r_args := struct{ record bool }{record}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_recording_active, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_recording_active, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.record))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsRecordingActive() bool { //gd:AudioEffectRecord.is_recording_active

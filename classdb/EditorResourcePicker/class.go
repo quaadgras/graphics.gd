@@ -378,7 +378,7 @@ func (self class) GetEditedResource() [1]gdclass.Resource { //gd:EditorResourceP
 }
 func (self class) SetToggleMode(enable bool) { //gd:EditorResourcePicker.set_toggle_mode
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_toggle_mode, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_toggle_mode, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsToggleMode() bool { //gd:EditorResourcePicker.is_toggle_mode
@@ -390,12 +390,12 @@ func (self class) IsToggleMode() bool { //gd:EditorResourcePicker.is_toggle_mode
 }
 func (self class) SetTogglePressed(pressed bool) { //gd:EditorResourcePicker.set_toggle_pressed
 	r_args := struct{ pressed bool }{pressed}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_toggle_pressed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_toggle_pressed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.pressed))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetEditable(enable bool) { //gd:EditorResourcePicker.set_editable
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_editable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_editable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEditable() bool { //gd:EditorResourcePicker.is_editable

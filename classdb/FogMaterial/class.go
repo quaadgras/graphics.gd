@@ -287,7 +287,7 @@ func (self Instance) SetDensityTexture(value Texture3D.Instance) Instance { //gd
 
 func (self class) SetDensity(density float64) { //gd:FogMaterial.set_density
 	r_args := struct{ density float64 }{density}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_density, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_density, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.density))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDensity() float64 { //gd:FogMaterial.get_density
@@ -323,7 +323,7 @@ func (self class) GetEmission() Color.RGBA { //gd:FogMaterial.get_emission
 }
 func (self class) SetHeightFalloff(height_falloff float64) { //gd:FogMaterial.set_height_falloff
 	r_args := struct{ height_falloff float64 }{height_falloff}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_height_falloff, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_height_falloff, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.height_falloff))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHeightFalloff() float64 { //gd:FogMaterial.get_height_falloff
@@ -335,7 +335,7 @@ func (self class) GetHeightFalloff() float64 { //gd:FogMaterial.get_height_fallo
 }
 func (self class) SetEdgeFade(edge_fade float64) { //gd:FogMaterial.set_edge_fade
 	r_args := struct{ edge_fade float64 }{edge_fade}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_edge_fade, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_edge_fade, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.edge_fade))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEdgeFade() float64 { //gd:FogMaterial.get_edge_fade

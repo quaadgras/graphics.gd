@@ -378,12 +378,12 @@ func (self Instance) SetEcho(value bool) Instance { //gd:InputEventKey.echo
 
 func (self class) SetPressed(pressed bool) { //gd:InputEventKey.set_pressed
 	r_args := struct{ pressed bool }{pressed}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_pressed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_pressed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.pressed))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetKeycode(keycode Input.Key) { //gd:InputEventKey.set_keycode
 	r_args := struct{ keycode Input.Key }{keycode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_keycode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_keycode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.keycode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetKeycode() Input.Key { //gd:InputEventKey.get_keycode
@@ -395,7 +395,7 @@ func (self class) GetKeycode() Input.Key { //gd:InputEventKey.get_keycode
 }
 func (self class) SetPhysicalKeycode(physical_keycode Input.Key) { //gd:InputEventKey.set_physical_keycode
 	r_args := struct{ physical_keycode Input.Key }{physical_keycode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_physical_keycode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_physical_keycode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.physical_keycode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPhysicalKeycode() Input.Key { //gd:InputEventKey.get_physical_keycode
@@ -407,7 +407,7 @@ func (self class) GetPhysicalKeycode() Input.Key { //gd:InputEventKey.get_physic
 }
 func (self class) SetKeyLabel(key_label Input.Key) { //gd:InputEventKey.set_key_label
 	r_args := struct{ key_label Input.Key }{key_label}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_key_label, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_key_label, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.key_label))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetKeyLabel() Input.Key { //gd:InputEventKey.get_key_label
@@ -419,7 +419,7 @@ func (self class) GetKeyLabel() Input.Key { //gd:InputEventKey.get_key_label
 }
 func (self class) SetUnicode(unicode int64) { //gd:InputEventKey.set_unicode
 	r_args := struct{ unicode int64 }{unicode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_unicode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_unicode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.unicode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUnicode() int64 { //gd:InputEventKey.get_unicode
@@ -431,7 +431,7 @@ func (self class) GetUnicode() int64 { //gd:InputEventKey.get_unicode
 }
 func (self class) SetLocation(location Input.KeyLocation) { //gd:InputEventKey.set_location
 	r_args := struct{ location Input.KeyLocation }{location}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_location, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_location, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.location))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLocation() Input.KeyLocation { //gd:InputEventKey.get_location
@@ -443,7 +443,7 @@ func (self class) GetLocation() Input.KeyLocation { //gd:InputEventKey.get_locat
 }
 func (self class) SetEcho(echo bool) { //gd:InputEventKey.set_echo
 	r_args := struct{ echo bool }{echo}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_echo, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_echo, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.echo))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetKeycodeWithModifiers() Input.Key { //gd:InputEventKey.get_keycode_with_modifiers

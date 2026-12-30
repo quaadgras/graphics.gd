@@ -515,7 +515,7 @@ func (self class) GetTexture(atype DecalTexture) [1]gdclass.Texture2D { //gd:Dec
 }
 func (self class) SetEmissionEnergy(energy float64) { //gd:Decal.set_emission_energy
 	r_args := struct{ energy float64 }{energy}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_energy, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_emission_energy, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.energy))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmissionEnergy() float64 { //gd:Decal.get_emission_energy
@@ -527,7 +527,7 @@ func (self class) GetEmissionEnergy() float64 { //gd:Decal.get_emission_energy
 }
 func (self class) SetAlbedoMix(energy float64) { //gd:Decal.set_albedo_mix
 	r_args := struct{ energy float64 }{energy}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_albedo_mix, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_albedo_mix, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.energy))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAlbedoMix() float64 { //gd:Decal.get_albedo_mix
@@ -551,7 +551,7 @@ func (self class) GetModulate() Color.RGBA { //gd:Decal.get_modulate
 }
 func (self class) SetUpperFade(fade float64) { //gd:Decal.set_upper_fade
 	r_args := struct{ fade float64 }{fade}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_upper_fade, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_upper_fade, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.fade))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUpperFade() float64 { //gd:Decal.get_upper_fade
@@ -563,7 +563,7 @@ func (self class) GetUpperFade() float64 { //gd:Decal.get_upper_fade
 }
 func (self class) SetLowerFade(fade float64) { //gd:Decal.set_lower_fade
 	r_args := struct{ fade float64 }{fade}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_lower_fade, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_lower_fade, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.fade))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLowerFade() float64 { //gd:Decal.get_lower_fade
@@ -575,7 +575,7 @@ func (self class) GetLowerFade() float64 { //gd:Decal.get_lower_fade
 }
 func (self class) SetNormalFade(fade float64) { //gd:Decal.set_normal_fade
 	r_args := struct{ fade float64 }{fade}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_normal_fade, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_normal_fade, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.fade))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNormalFade() float64 { //gd:Decal.get_normal_fade
@@ -587,7 +587,7 @@ func (self class) GetNormalFade() float64 { //gd:Decal.get_normal_fade
 }
 func (self class) SetEnableDistanceFade(enable bool) { //gd:Decal.set_enable_distance_fade
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_enable_distance_fade, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_enable_distance_fade, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDistanceFadeEnabled() bool { //gd:Decal.is_distance_fade_enabled
@@ -599,7 +599,7 @@ func (self class) IsDistanceFadeEnabled() bool { //gd:Decal.is_distance_fade_ena
 }
 func (self class) SetDistanceFadeBegin(distance float64) { //gd:Decal.set_distance_fade_begin
 	r_args := struct{ distance float64 }{distance}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_distance_fade_begin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_distance_fade_begin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.distance))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDistanceFadeBegin() float64 { //gd:Decal.get_distance_fade_begin
@@ -611,7 +611,7 @@ func (self class) GetDistanceFadeBegin() float64 { //gd:Decal.get_distance_fade_
 }
 func (self class) SetDistanceFadeLength(distance float64) { //gd:Decal.set_distance_fade_length
 	r_args := struct{ distance float64 }{distance}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_distance_fade_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_distance_fade_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.distance))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDistanceFadeLength() float64 { //gd:Decal.get_distance_fade_length
@@ -623,7 +623,7 @@ func (self class) GetDistanceFadeLength() float64 { //gd:Decal.get_distance_fade
 }
 func (self class) SetCullMask(mask int64) { //gd:Decal.set_cull_mask
 	r_args := struct{ mask int64 }{mask}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cull_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_cull_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mask))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCullMask() int64 { //gd:Decal.get_cull_mask

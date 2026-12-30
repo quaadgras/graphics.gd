@@ -1425,7 +1425,7 @@ func (class) _filter_code_completion_candidates(impl func(ptr gdclass.Receiver, 
 
 func (self class) SetIndentSize(size int64) { //gd:CodeEdit.set_indent_size
 	r_args := struct{ size int64 }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_indent_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_indent_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetIndentSize() int64 { //gd:CodeEdit.get_indent_size
@@ -1437,7 +1437,7 @@ func (self class) GetIndentSize() int64 { //gd:CodeEdit.get_indent_size
 }
 func (self class) SetIndentUsingSpaces(use_spaces bool) { //gd:CodeEdit.set_indent_using_spaces
 	r_args := struct{ use_spaces bool }{use_spaces}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_indent_using_spaces, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_indent_using_spaces, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.use_spaces))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsIndentUsingSpaces() bool { //gd:CodeEdit.is_indent_using_spaces
@@ -1509,7 +1509,7 @@ func (self class) IsAutoBraceCompletionEnabled() bool { //gd:CodeEdit.is_auto_br
 }
 func (self class) SetHighlightMatchingBracesEnabled(enable bool) { //gd:CodeEdit.set_highlight_matching_braces_enabled
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_highlight_matching_braces_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_highlight_matching_braces_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsHighlightMatchingBracesEnabled() bool { //gd:CodeEdit.is_highlight_matching_braces_enabled
@@ -1568,7 +1568,7 @@ func (self class) GetAutoBraceCompletionCloseKey(open_key String.Readable) Strin
 }
 func (self class) SetDrawBreakpointsGutter(enable bool) { //gd:CodeEdit.set_draw_breakpoints_gutter
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_draw_breakpoints_gutter, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_draw_breakpoints_gutter, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDrawingBreakpointsGutter() bool { //gd:CodeEdit.is_drawing_breakpoints_gutter
@@ -1580,7 +1580,7 @@ func (self class) IsDrawingBreakpointsGutter() bool { //gd:CodeEdit.is_drawing_b
 }
 func (self class) SetDrawBookmarksGutter(enable bool) { //gd:CodeEdit.set_draw_bookmarks_gutter
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_draw_bookmarks_gutter, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_draw_bookmarks_gutter, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDrawingBookmarksGutter() bool { //gd:CodeEdit.is_drawing_bookmarks_gutter
@@ -1592,7 +1592,7 @@ func (self class) IsDrawingBookmarksGutter() bool { //gd:CodeEdit.is_drawing_boo
 }
 func (self class) SetDrawExecutingLinesGutter(enable bool) { //gd:CodeEdit.set_draw_executing_lines_gutter
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_draw_executing_lines_gutter, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_draw_executing_lines_gutter, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDrawingExecutingLinesGutter() bool { //gd:CodeEdit.is_drawing_executing_lines_gutter
@@ -1685,7 +1685,7 @@ func (self class) GetExecutingLines() Packed.Array[int32] { //gd:CodeEdit.get_ex
 }
 func (self class) SetDrawLineNumbers(enable bool) { //gd:CodeEdit.set_draw_line_numbers
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_draw_line_numbers, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_draw_line_numbers, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDrawLineNumbersEnabled() bool { //gd:CodeEdit.is_draw_line_numbers_enabled
@@ -1697,7 +1697,7 @@ func (self class) IsDrawLineNumbersEnabled() bool { //gd:CodeEdit.is_draw_line_n
 }
 func (self class) SetLineNumbersZeroPadded(enable bool) { //gd:CodeEdit.set_line_numbers_zero_padded
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_line_numbers_zero_padded, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_line_numbers_zero_padded, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsLineNumbersZeroPadded() bool { //gd:CodeEdit.is_line_numbers_zero_padded
@@ -1709,7 +1709,7 @@ func (self class) IsLineNumbersZeroPadded() bool { //gd:CodeEdit.is_line_numbers
 }
 func (self class) SetLineNumbersMinDigits(count int64) { //gd:CodeEdit.set_line_numbers_min_digits
 	r_args := struct{ count int64 }{count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_line_numbers_min_digits, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_line_numbers_min_digits, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLineNumbersMinDigits() int64 { //gd:CodeEdit.get_line_numbers_min_digits
@@ -1721,7 +1721,7 @@ func (self class) GetLineNumbersMinDigits() int64 { //gd:CodeEdit.get_line_numbe
 }
 func (self class) SetDrawFoldGutter(enable bool) { //gd:CodeEdit.set_draw_fold_gutter
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_draw_fold_gutter, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_draw_fold_gutter, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDrawingFoldGutter() bool { //gd:CodeEdit.is_drawing_fold_gutter
@@ -1733,7 +1733,7 @@ func (self class) IsDrawingFoldGutter() bool { //gd:CodeEdit.is_drawing_fold_gut
 }
 func (self class) SetLineFoldingEnabled(enabled bool) { //gd:CodeEdit.set_line_folding_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_line_folding_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_line_folding_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsLineFoldingEnabled() bool { //gd:CodeEdit.is_line_folding_enabled
@@ -1752,12 +1752,12 @@ func (self class) CanFoldLine(line int64) bool { //gd:CodeEdit.can_fold_line
 }
 func (self class) FoldLine(line int64) { //gd:CodeEdit.fold_line
 	r_args := struct{ line int64 }{line}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.fold_line, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.fold_line, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.line))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) UnfoldLine(line int64) { //gd:CodeEdit.unfold_line
 	r_args := struct{ line int64 }{line}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.unfold_line, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.unfold_line, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.line))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) FoldAllLines() { //gd:CodeEdit.fold_all_lines
@@ -1772,7 +1772,7 @@ func (self class) UnfoldAllLines() { //gd:CodeEdit.unfold_all_lines
 }
 func (self class) ToggleFoldableLine(line int64) { //gd:CodeEdit.toggle_foldable_line
 	r_args := struct{ line int64 }{line}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.toggle_foldable_line, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.toggle_foldable_line, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.line))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ToggleFoldableLinesAtCarets() { //gd:CodeEdit.toggle_foldable_lines_at_carets
@@ -1985,7 +1985,7 @@ func (self class) SetCodeHint(code_hint String.Readable) { //gd:CodeEdit.set_cod
 }
 func (self class) SetCodeHintDrawBelow(draw_below bool) { //gd:CodeEdit.set_code_hint_draw_below
 	r_args := struct{ draw_below bool }{draw_below}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_code_hint_draw_below, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_code_hint_draw_below, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.draw_below))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextForCodeCompletion() String.Readable { //gd:CodeEdit.get_text_for_code_completion
@@ -1997,7 +1997,7 @@ func (self class) GetTextForCodeCompletion() String.Readable { //gd:CodeEdit.get
 }
 func (self class) RequestCodeCompletion(force bool) { //gd:CodeEdit.request_code_completion
 	r_args := struct{ force bool }{force}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.request_code_completion, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.request_code_completion, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.force))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddCodeCompletionOption(atype CodeCompletionKind, display_text String.Readable, insert_text String.Readable, text_color Color.RGBA, icon [1]gdclass.Resource, value variant.Any, location int64) { //gd:CodeEdit.add_code_completion_option
@@ -2019,7 +2019,7 @@ func (self class) AddCodeCompletionOption(atype CodeCompletionKind, display_text
 }
 func (self class) UpdateCodeCompletionOptions(force bool) { //gd:CodeEdit.update_code_completion_options
 	r_args := struct{ force bool }{force}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.update_code_completion_options, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.update_code_completion_options, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.force))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCodeCompletionOptions() Array.Contains[Dictionary.Any] { //gd:CodeEdit.get_code_completion_options
@@ -2045,12 +2045,12 @@ func (self class) GetCodeCompletionSelectedIndex() int64 { //gd:CodeEdit.get_cod
 }
 func (self class) SetCodeCompletionSelectedIndex(index int64) { //gd:CodeEdit.set_code_completion_selected_index
 	r_args := struct{ index int64 }{index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_code_completion_selected_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_code_completion_selected_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ConfirmCodeCompletion(replace bool) { //gd:CodeEdit.confirm_code_completion
 	r_args := struct{ replace bool }{replace}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.confirm_code_completion, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.confirm_code_completion, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.replace))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) CancelCodeCompletion() { //gd:CodeEdit.cancel_code_completion
@@ -2098,7 +2098,7 @@ func (self class) GetLineLengthGuidelines() Array.Contains[int64] { //gd:CodeEdi
 }
 func (self class) SetSymbolLookupOnClickEnabled(enable bool) { //gd:CodeEdit.set_symbol_lookup_on_click_enabled
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_symbol_lookup_on_click_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_symbol_lookup_on_click_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSymbolLookupOnClickEnabled() bool { //gd:CodeEdit.is_symbol_lookup_on_click_enabled
@@ -2127,12 +2127,12 @@ func (self class) GetTextWithCursorChar(line int64, column int64) String.Readabl
 }
 func (self class) SetSymbolLookupWordAsValid(valid bool) { //gd:CodeEdit.set_symbol_lookup_word_as_valid
 	r_args := struct{ valid bool }{valid}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_symbol_lookup_word_as_valid, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_symbol_lookup_word_as_valid, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.valid))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetSymbolTooltipOnHoverEnabled(enable bool) { //gd:CodeEdit.set_symbol_tooltip_on_hover_enabled
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_symbol_tooltip_on_hover_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_symbol_tooltip_on_hover_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSymbolTooltipOnHoverEnabled() bool { //gd:CodeEdit.is_symbol_tooltip_on_hover_enabled

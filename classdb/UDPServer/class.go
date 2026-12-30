@@ -400,7 +400,7 @@ func (self class) Stop() { //gd:UDPServer.stop
 }
 func (self class) SetMaxPendingConnections(max_pending_connections int64) { //gd:UDPServer.set_max_pending_connections
 	r_args := struct{ max_pending_connections int64 }{max_pending_connections}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_pending_connections, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_max_pending_connections, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.max_pending_connections))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxPendingConnections() int64 { //gd:UDPServer.get_max_pending_connections

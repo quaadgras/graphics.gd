@@ -341,7 +341,7 @@ func (self class) GetInputPath() String.Readable { //gd:OpenXRDpadBindingModifie
 }
 func (self class) SetThreshold(threshold float64) { //gd:OpenXRDpadBindingModifier.set_threshold
 	r_args := struct{ threshold float64 }{threshold}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.threshold))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetThreshold() float64 { //gd:OpenXRDpadBindingModifier.get_threshold
@@ -353,7 +353,7 @@ func (self class) GetThreshold() float64 { //gd:OpenXRDpadBindingModifier.get_th
 }
 func (self class) SetThresholdReleased(threshold_released float64) { //gd:OpenXRDpadBindingModifier.set_threshold_released
 	r_args := struct{ threshold_released float64 }{threshold_released}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_threshold_released, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_threshold_released, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.threshold_released))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetThresholdReleased() float64 { //gd:OpenXRDpadBindingModifier.get_threshold_released
@@ -365,7 +365,7 @@ func (self class) GetThresholdReleased() float64 { //gd:OpenXRDpadBindingModifie
 }
 func (self class) SetCenterRegion(center_region float64) { //gd:OpenXRDpadBindingModifier.set_center_region
 	r_args := struct{ center_region float64 }{center_region}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_center_region, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_center_region, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.center_region))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCenterRegion() float64 { //gd:OpenXRDpadBindingModifier.get_center_region
@@ -377,7 +377,7 @@ func (self class) GetCenterRegion() float64 { //gd:OpenXRDpadBindingModifier.get
 }
 func (self class) SetWedgeAngle(wedge_angle float64) { //gd:OpenXRDpadBindingModifier.set_wedge_angle
 	r_args := struct{ wedge_angle float64 }{wedge_angle}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_wedge_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_wedge_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.wedge_angle))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetWedgeAngle() float64 { //gd:OpenXRDpadBindingModifier.get_wedge_angle
@@ -389,7 +389,7 @@ func (self class) GetWedgeAngle() float64 { //gd:OpenXRDpadBindingModifier.get_w
 }
 func (self class) SetIsSticky(is_sticky bool) { //gd:OpenXRDpadBindingModifier.set_is_sticky
 	r_args := struct{ is_sticky bool }{is_sticky}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_is_sticky, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_is_sticky, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.is_sticky))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetIsSticky() bool { //gd:OpenXRDpadBindingModifier.get_is_sticky

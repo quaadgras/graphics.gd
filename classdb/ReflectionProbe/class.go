@@ -464,7 +464,7 @@ func (self Instance) SetAmbientColorEnergy(value Float.X) Instance { //gd:Reflec
 
 func (self class) SetIntensity(intensity float64) { //gd:ReflectionProbe.set_intensity
 	r_args := struct{ intensity float64 }{intensity}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_intensity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_intensity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.intensity))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetIntensity() float64 { //gd:ReflectionProbe.get_intensity
@@ -476,7 +476,7 @@ func (self class) GetIntensity() float64 { //gd:ReflectionProbe.get_intensity
 }
 func (self class) SetBlendDistance(blend_distance float64) { //gd:ReflectionProbe.set_blend_distance
 	r_args := struct{ blend_distance float64 }{blend_distance}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_blend_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_blend_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.blend_distance))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBlendDistance() float64 { //gd:ReflectionProbe.get_blend_distance
@@ -488,7 +488,7 @@ func (self class) GetBlendDistance() float64 { //gd:ReflectionProbe.get_blend_di
 }
 func (self class) SetAmbientMode(ambient AmbientMode) { //gd:ReflectionProbe.set_ambient_mode
 	r_args := struct{ ambient AmbientMode }{ambient}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ambient_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ambient_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.ambient))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAmbientMode() AmbientMode { //gd:ReflectionProbe.get_ambient_mode
@@ -512,7 +512,7 @@ func (self class) GetAmbientColor() Color.RGBA { //gd:ReflectionProbe.get_ambien
 }
 func (self class) SetAmbientColorEnergy(ambient_energy float64) { //gd:ReflectionProbe.set_ambient_color_energy
 	r_args := struct{ ambient_energy float64 }{ambient_energy}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ambient_color_energy, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ambient_color_energy, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.ambient_energy))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAmbientColorEnergy() float64 { //gd:ReflectionProbe.get_ambient_color_energy
@@ -524,7 +524,7 @@ func (self class) GetAmbientColorEnergy() float64 { //gd:ReflectionProbe.get_amb
 }
 func (self class) SetMaxDistance(max_distance float64) { //gd:ReflectionProbe.set_max_distance
 	r_args := struct{ max_distance float64 }{max_distance}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_max_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.max_distance))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxDistance() float64 { //gd:ReflectionProbe.get_max_distance
@@ -536,7 +536,7 @@ func (self class) GetMaxDistance() float64 { //gd:ReflectionProbe.get_max_distan
 }
 func (self class) SetMeshLodThreshold(ratio float64) { //gd:ReflectionProbe.set_mesh_lod_threshold
 	r_args := struct{ ratio float64 }{ratio}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mesh_lod_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_mesh_lod_threshold, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.ratio))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMeshLodThreshold() float64 { //gd:ReflectionProbe.get_mesh_lod_threshold
@@ -572,7 +572,7 @@ func (self class) GetOriginOffset() Vector3.XYZ { //gd:ReflectionProbe.get_origi
 }
 func (self class) SetAsInterior(enable bool) { //gd:ReflectionProbe.set_as_interior
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_as_interior, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_as_interior, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSetAsInterior() bool { //gd:ReflectionProbe.is_set_as_interior
@@ -584,7 +584,7 @@ func (self class) IsSetAsInterior() bool { //gd:ReflectionProbe.is_set_as_interi
 }
 func (self class) SetEnableBoxProjection(enable bool) { //gd:ReflectionProbe.set_enable_box_projection
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_enable_box_projection, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_enable_box_projection, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsBoxProjectionEnabled() bool { //gd:ReflectionProbe.is_box_projection_enabled
@@ -596,7 +596,7 @@ func (self class) IsBoxProjectionEnabled() bool { //gd:ReflectionProbe.is_box_pr
 }
 func (self class) SetEnableShadows(enable bool) { //gd:ReflectionProbe.set_enable_shadows
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_enable_shadows, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_enable_shadows, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AreShadowsEnabled() bool { //gd:ReflectionProbe.are_shadows_enabled
@@ -608,7 +608,7 @@ func (self class) AreShadowsEnabled() bool { //gd:ReflectionProbe.are_shadows_en
 }
 func (self class) SetCullMask(layers int64) { //gd:ReflectionProbe.set_cull_mask
 	r_args := struct{ layers int64 }{layers}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cull_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_cull_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.layers))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCullMask() int64 { //gd:ReflectionProbe.get_cull_mask
@@ -620,7 +620,7 @@ func (self class) GetCullMask() int64 { //gd:ReflectionProbe.get_cull_mask
 }
 func (self class) SetReflectionMask(layers int64) { //gd:ReflectionProbe.set_reflection_mask
 	r_args := struct{ layers int64 }{layers}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_reflection_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_reflection_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.layers))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetReflectionMask() int64 { //gd:ReflectionProbe.get_reflection_mask
@@ -632,7 +632,7 @@ func (self class) GetReflectionMask() int64 { //gd:ReflectionProbe.get_reflectio
 }
 func (self class) SetUpdateMode(mode UpdateMode) { //gd:ReflectionProbe.set_update_mode
 	r_args := struct{ mode UpdateMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_update_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_update_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUpdateMode() UpdateMode { //gd:ReflectionProbe.get_update_mode

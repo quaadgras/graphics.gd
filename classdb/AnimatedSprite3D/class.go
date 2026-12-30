@@ -471,7 +471,7 @@ func (self class) Stop() { //gd:AnimatedSprite3D.stop
 }
 func (self class) SetFrame(frame_ int64) { //gd:AnimatedSprite3D.set_frame
 	r_args := struct{ frame_ int64 }{frame_}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_frame, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_frame, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.frame_))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFrame() int64 { //gd:AnimatedSprite3D.get_frame

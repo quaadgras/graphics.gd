@@ -230,7 +230,7 @@ func (self Instance) SetFallbackSegments(value int) Instance { //gd:OpenXRCompos
 
 func (self class) SetRadius(radius float64) { //gd:OpenXRCompositionLayerCylinder.set_radius
 	r_args := struct{ radius float64 }{radius}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.radius))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRadius() float64 { //gd:OpenXRCompositionLayerCylinder.get_radius
@@ -242,7 +242,7 @@ func (self class) GetRadius() float64 { //gd:OpenXRCompositionLayerCylinder.get_
 }
 func (self class) SetAspectRatio(aspect_ratio float64) { //gd:OpenXRCompositionLayerCylinder.set_aspect_ratio
 	r_args := struct{ aspect_ratio float64 }{aspect_ratio}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_aspect_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_aspect_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.aspect_ratio))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAspectRatio() float64 { //gd:OpenXRCompositionLayerCylinder.get_aspect_ratio
@@ -254,7 +254,7 @@ func (self class) GetAspectRatio() float64 { //gd:OpenXRCompositionLayerCylinder
 }
 func (self class) SetCentralAngle(angle float64) { //gd:OpenXRCompositionLayerCylinder.set_central_angle
 	r_args := struct{ angle float64 }{angle}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_central_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_central_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.angle))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCentralAngle() float64 { //gd:OpenXRCompositionLayerCylinder.get_central_angle
@@ -266,7 +266,7 @@ func (self class) GetCentralAngle() float64 { //gd:OpenXRCompositionLayerCylinde
 }
 func (self class) SetFallbackSegments(segments int64) { //gd:OpenXRCompositionLayerCylinder.set_fallback_segments
 	r_args := struct{ segments int64 }{segments}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fallback_segments, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fallback_segments, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.segments))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFallbackSegments() int64 { //gd:OpenXRCompositionLayerCylinder.get_fallback_segments

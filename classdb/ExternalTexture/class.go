@@ -207,7 +207,7 @@ func (self Instance) SetSize(value Vector2.XY) Instance { //gd:ExternalTexture.s
 
 func (self class) SetSize(size Vector2.XY) { //gd:ExternalTexture.set_size
 	r_args := struct{ size Vector2.XY }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_size, r_args.size.X, r_args.size.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetExternalTextureId() int64 { //gd:ExternalTexture.get_external_texture_id
@@ -219,7 +219,7 @@ func (self class) GetExternalTextureId() int64 { //gd:ExternalTexture.get_extern
 }
 func (self class) SetExternalBufferId(external_buffer_id int64) { //gd:ExternalTexture.set_external_buffer_id
 	r_args := struct{ external_buffer_id int64 }{external_buffer_id}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_external_buffer_id, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_external_buffer_id, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.external_buffer_id))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsExternalTexture() Advanced             { return Advanced(o) }

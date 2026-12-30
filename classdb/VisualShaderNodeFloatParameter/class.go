@@ -266,7 +266,7 @@ func (self Instance) SetDefaultValue(value Float.X) Instance { //gd:VisualShader
 
 func (self class) SetHint(hint Hint) { //gd:VisualShaderNodeFloatParameter.set_hint
 	r_args := struct{ hint Hint }{hint}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_hint, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_hint, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.hint))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHint() Hint { //gd:VisualShaderNodeFloatParameter.get_hint
@@ -278,7 +278,7 @@ func (self class) GetHint() Hint { //gd:VisualShaderNodeFloatParameter.get_hint
 }
 func (self class) SetMin(value float64) { //gd:VisualShaderNodeFloatParameter.set_min
 	r_args := struct{ value float64 }{value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_min, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_min, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMin() float64 { //gd:VisualShaderNodeFloatParameter.get_min
@@ -290,7 +290,7 @@ func (self class) GetMin() float64 { //gd:VisualShaderNodeFloatParameter.get_min
 }
 func (self class) SetMax(value float64) { //gd:VisualShaderNodeFloatParameter.set_max
 	r_args := struct{ value float64 }{value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_max, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMax() float64 { //gd:VisualShaderNodeFloatParameter.get_max
@@ -302,7 +302,7 @@ func (self class) GetMax() float64 { //gd:VisualShaderNodeFloatParameter.get_max
 }
 func (self class) SetStep(value float64) { //gd:VisualShaderNodeFloatParameter.set_step
 	r_args := struct{ value float64 }{value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_step, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_step, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStep() float64 { //gd:VisualShaderNodeFloatParameter.get_step
@@ -314,7 +314,7 @@ func (self class) GetStep() float64 { //gd:VisualShaderNodeFloatParameter.get_st
 }
 func (self class) SetDefaultValueEnabled(enabled bool) { //gd:VisualShaderNodeFloatParameter.set_default_value_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_default_value_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_default_value_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDefaultValueEnabled() bool { //gd:VisualShaderNodeFloatParameter.is_default_value_enabled
@@ -326,7 +326,7 @@ func (self class) IsDefaultValueEnabled() bool { //gd:VisualShaderNodeFloatParam
 }
 func (self class) SetDefaultValue(value float64) { //gd:VisualShaderNodeFloatParameter.set_default_value
 	r_args := struct{ value float64 }{value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_default_value, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_default_value, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDefaultValue() float64 { //gd:VisualShaderNodeFloatParameter.get_default_value

@@ -534,7 +534,7 @@ func (self class) Stop() { //gd:AnimatedSprite2D.stop
 }
 func (self class) SetCentered(centered bool) { //gd:AnimatedSprite2D.set_centered
 	r_args := struct{ centered bool }{centered}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_centered, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_centered, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.centered))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCentered() bool { //gd:AnimatedSprite2D.is_centered
@@ -546,7 +546,7 @@ func (self class) IsCentered() bool { //gd:AnimatedSprite2D.is_centered
 }
 func (self class) SetOffset(offset Vector2.XY) { //gd:AnimatedSprite2D.set_offset
 	r_args := struct{ offset Vector2.XY }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_offset, r_args.offset.X, r_args.offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffset() Vector2.XY { //gd:AnimatedSprite2D.get_offset
@@ -558,7 +558,7 @@ func (self class) GetOffset() Vector2.XY { //gd:AnimatedSprite2D.get_offset
 }
 func (self class) SetFlipH(flip_h bool) { //gd:AnimatedSprite2D.set_flip_h
 	r_args := struct{ flip_h bool }{flip_h}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flip_h, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_flip_h, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.flip_h))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFlippedH() bool { //gd:AnimatedSprite2D.is_flipped_h
@@ -570,7 +570,7 @@ func (self class) IsFlippedH() bool { //gd:AnimatedSprite2D.is_flipped_h
 }
 func (self class) SetFlipV(flip_v bool) { //gd:AnimatedSprite2D.set_flip_v
 	r_args := struct{ flip_v bool }{flip_v}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flip_v, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_flip_v, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.flip_v))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFlippedV() bool { //gd:AnimatedSprite2D.is_flipped_v
@@ -582,7 +582,7 @@ func (self class) IsFlippedV() bool { //gd:AnimatedSprite2D.is_flipped_v
 }
 func (self class) SetFrame(frame_ int64) { //gd:AnimatedSprite2D.set_frame
 	r_args := struct{ frame_ int64 }{frame_}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_frame, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_frame, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.frame_))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFrame() int64 { //gd:AnimatedSprite2D.get_frame

@@ -291,7 +291,7 @@ func (self class) GetMargin() Rect2.PositionSize { //gd:AtlasTexture.get_margin
 }
 func (self class) SetFilterClip(enable bool) { //gd:AtlasTexture.set_filter_clip
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_filter_clip, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_filter_clip, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HasFilterClip() bool { //gd:AtlasTexture.has_filter_clip

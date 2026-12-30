@@ -184,7 +184,7 @@ func (self Instance) SetFunction(value Function) Instance { //gd:VisualShaderNod
 
 func (self class) SetFunction(fn Function) { //gd:VisualShaderNodeUVFunc.set_function
 	r_args := struct{ fn Function }{fn}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_function, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_function, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.fn))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFunction() Function { //gd:VisualShaderNodeUVFunc.get_function

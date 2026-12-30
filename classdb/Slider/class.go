@@ -246,7 +246,7 @@ func (self Instance) SetTicksPosition(value TickPosition) Instance { //gd:Slider
 
 func (self class) SetTicks(count int64) { //gd:Slider.set_ticks
 	r_args := struct{ count int64 }{count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ticks, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ticks, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTicks() int64 { //gd:Slider.get_ticks
@@ -265,7 +265,7 @@ func (self class) GetTicksOnBorders() bool { //gd:Slider.get_ticks_on_borders
 }
 func (self class) SetTicksOnBorders(ticks_on_border bool) { //gd:Slider.set_ticks_on_borders
 	r_args := struct{ ticks_on_border bool }{ticks_on_border}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ticks_on_borders, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ticks_on_borders, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.ticks_on_border))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTicksPosition() TickPosition { //gd:Slider.get_ticks_position
@@ -277,12 +277,12 @@ func (self class) GetTicksPosition() TickPosition { //gd:Slider.get_ticks_positi
 }
 func (self class) SetTicksPosition(ticks_on_border TickPosition) { //gd:Slider.set_ticks_position
 	r_args := struct{ ticks_on_border TickPosition }{ticks_on_border}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ticks_position, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ticks_position, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.ticks_on_border))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetEditable(editable bool) { //gd:Slider.set_editable
 	r_args := struct{ editable bool }{editable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_editable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_editable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.editable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEditable() bool { //gd:Slider.is_editable

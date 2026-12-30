@@ -436,7 +436,7 @@ func (self class) GetLevelCounts() Packed.Array[int32] { //gd:VoxelGIData.get_le
 }
 func (self class) SetDynamicRange(dynamic_range float64) { //gd:VoxelGIData.set_dynamic_range
 	r_args := struct{ dynamic_range float64 }{dynamic_range}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_dynamic_range, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_dynamic_range, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.dynamic_range))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDynamicRange() float64 { //gd:VoxelGIData.get_dynamic_range
@@ -448,7 +448,7 @@ func (self class) GetDynamicRange() float64 { //gd:VoxelGIData.get_dynamic_range
 }
 func (self class) SetEnergy(energy float64) { //gd:VoxelGIData.set_energy
 	r_args := struct{ energy float64 }{energy}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_energy, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_energy, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.energy))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEnergy() float64 { //gd:VoxelGIData.get_energy
@@ -460,7 +460,7 @@ func (self class) GetEnergy() float64 { //gd:VoxelGIData.get_energy
 }
 func (self class) SetBias(bias float64) { //gd:VoxelGIData.set_bias
 	r_args := struct{ bias float64 }{bias}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bias, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bias, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.bias))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBias() float64 { //gd:VoxelGIData.get_bias
@@ -472,7 +472,7 @@ func (self class) GetBias() float64 { //gd:VoxelGIData.get_bias
 }
 func (self class) SetNormalBias(bias float64) { //gd:VoxelGIData.set_normal_bias
 	r_args := struct{ bias float64 }{bias}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_normal_bias, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_normal_bias, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.bias))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNormalBias() float64 { //gd:VoxelGIData.get_normal_bias
@@ -484,7 +484,7 @@ func (self class) GetNormalBias() float64 { //gd:VoxelGIData.get_normal_bias
 }
 func (self class) SetPropagation(propagation float64) { //gd:VoxelGIData.set_propagation
 	r_args := struct{ propagation float64 }{propagation}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_propagation, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_propagation, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.propagation))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPropagation() float64 { //gd:VoxelGIData.get_propagation
@@ -496,7 +496,7 @@ func (self class) GetPropagation() float64 { //gd:VoxelGIData.get_propagation
 }
 func (self class) SetInterior(interior bool) { //gd:VoxelGIData.set_interior
 	r_args := struct{ interior bool }{interior}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_interior, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_interior, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.interior))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsInterior() bool { //gd:VoxelGIData.is_interior
@@ -508,7 +508,7 @@ func (self class) IsInterior() bool { //gd:VoxelGIData.is_interior
 }
 func (self class) SetUseTwoBounces(enable bool) { //gd:VoxelGIData.set_use_two_bounces
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_two_bounces, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_two_bounces, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingTwoBounces() bool { //gd:VoxelGIData.is_using_two_bounces

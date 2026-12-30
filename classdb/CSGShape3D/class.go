@@ -437,7 +437,7 @@ func (self class) IsRootShape() bool { //gd:CSGShape3D.is_root_shape
 }
 func (self class) SetOperation(operation Operation) { //gd:CSGShape3D.set_operation
 	r_args := struct{ operation Operation }{operation}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_operation, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_operation, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.operation))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOperation() Operation { //gd:CSGShape3D.get_operation
@@ -449,7 +449,7 @@ func (self class) GetOperation() Operation { //gd:CSGShape3D.get_operation
 }
 func (self class) SetSnap(snap float64) { //gd:CSGShape3D.set_snap
 	r_args := struct{ snap float64 }{snap}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_snap, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_snap, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.snap))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSnap() float64 { //gd:CSGShape3D.get_snap
@@ -461,7 +461,7 @@ func (self class) GetSnap() float64 { //gd:CSGShape3D.get_snap
 }
 func (self class) SetUseCollision(operation bool) { //gd:CSGShape3D.set_use_collision
 	r_args := struct{ operation bool }{operation}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_collision, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_collision, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.operation))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingCollision() bool { //gd:CSGShape3D.is_using_collision
@@ -473,7 +473,7 @@ func (self class) IsUsingCollision() bool { //gd:CSGShape3D.is_using_collision
 }
 func (self class) SetCollisionLayer(layer int64) { //gd:CSGShape3D.set_collision_layer
 	r_args := struct{ layer int64 }{layer}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collision_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.layer))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionLayer() int64 { //gd:CSGShape3D.get_collision_layer
@@ -485,7 +485,7 @@ func (self class) GetCollisionLayer() int64 { //gd:CSGShape3D.get_collision_laye
 }
 func (self class) SetCollisionMask(mask int64) { //gd:CSGShape3D.set_collision_mask
 	r_args := struct{ mask int64 }{mask}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collision_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mask))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionMask() int64 { //gd:CSGShape3D.get_collision_mask
@@ -527,7 +527,7 @@ func (self class) GetCollisionLayerValue(layer_number int64) bool { //gd:CSGShap
 }
 func (self class) SetCollisionPriority(priority float64) { //gd:CSGShape3D.set_collision_priority
 	r_args := struct{ priority float64 }{priority}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_priority, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collision_priority, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.priority))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionPriority() float64 { //gd:CSGShape3D.get_collision_priority
@@ -546,7 +546,7 @@ func (self class) BakeCollisionShape() [1]gdclass.ConcavePolygonShape3D { //gd:C
 }
 func (self class) SetCalculateTangents(enabled bool) { //gd:CSGShape3D.set_calculate_tangents
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_calculate_tangents, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_calculate_tangents, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCalculatingTangents() bool { //gd:CSGShape3D.is_calculating_tangents
@@ -572,7 +572,7 @@ func (self class) BakeStaticMesh() [1]gdclass.ArrayMesh { //gd:CSGShape3D.bake_s
 }
 func (self class) SetAutosmooth(autosmooth bool) { //gd:CSGShape3D.set_autosmooth
 	r_args := struct{ autosmooth bool }{autosmooth}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_autosmooth, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_autosmooth, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.autosmooth))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAutosmooth() bool { //gd:CSGShape3D.is_autosmooth
@@ -584,7 +584,7 @@ func (self class) IsAutosmooth() bool { //gd:CSGShape3D.is_autosmooth
 }
 func (self class) SetSmoothingAngle(smoothing_angle float64) { //gd:CSGShape3D.set_smoothing_angle
 	r_args := struct{ smoothing_angle float64 }{smoothing_angle}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_smoothing_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_smoothing_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.smoothing_angle))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSmoothingAngle() float64 { //gd:CSGShape3D.get_smoothing_angle

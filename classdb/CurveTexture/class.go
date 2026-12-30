@@ -220,7 +220,7 @@ func (self Instance) SetCurve(value Curve.Instance) Instance { //gd:CurveTexture
 
 func (self class) SetWidth(width int64) { //gd:CurveTexture.set_width
 	r_args := struct{ width int64 }{width}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_width, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_width, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.width))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetCurve(curve [1]gdclass.Curve) { //gd:CurveTexture.set_curve
@@ -238,7 +238,7 @@ func (self class) GetCurve() [1]gdclass.Curve { //gd:CurveTexture.get_curve
 }
 func (self class) SetTextureMode(texture_mode TextureMode) { //gd:CurveTexture.set_texture_mode
 	r_args := struct{ texture_mode TextureMode }{texture_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_texture_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.texture_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureMode() TextureMode { //gd:CurveTexture.get_texture_mode

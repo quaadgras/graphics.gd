@@ -1087,7 +1087,7 @@ func (self class) GetRotationDegrees() Vector3.XYZ { //gd:Node3D.get_rotation_de
 }
 func (self class) SetRotationOrder(order Angle.Order) { //gd:Node3D.set_rotation_order
 	r_args := struct{ order Angle.Order }{order}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_rotation_order, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_rotation_order, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.order))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRotationOrder() Angle.Order { //gd:Node3D.get_rotation_order
@@ -1099,7 +1099,7 @@ func (self class) GetRotationOrder() Angle.Order { //gd:Node3D.get_rotation_orde
 }
 func (self class) SetRotationEditMode(edit_mode RotationEditMode) { //gd:Node3D.set_rotation_edit_mode
 	r_args := struct{ edit_mode RotationEditMode }{edit_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_rotation_edit_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_rotation_edit_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.edit_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRotationEditMode() RotationEditMode { //gd:Node3D.get_rotation_edit_mode
@@ -1226,7 +1226,7 @@ func (self class) SetIgnoreTransformNotification(enabled bool) { //gd:Node3D.set
 }
 func (self class) SetAsTopLevel(enable bool) { //gd:Node3D.set_as_top_level
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_as_top_level, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_as_top_level, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSetAsTopLevel() bool { //gd:Node3D.is_set_as_top_level
@@ -1238,7 +1238,7 @@ func (self class) IsSetAsTopLevel() bool { //gd:Node3D.is_set_as_top_level
 }
 func (self class) SetDisableScale(disable bool) { //gd:Node3D.set_disable_scale
 	r_args := struct{ disable bool }{disable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_disable_scale, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_disable_scale, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.disable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsScaleDisabled() bool { //gd:Node3D.is_scale_disabled
@@ -1313,7 +1313,7 @@ func (self class) ClearSubgizmoSelection() { //gd:Node3D.clear_subgizmo_selectio
 }
 func (self class) SetVisible(visible bool) { //gd:Node3D.set_visible
 	r_args := struct{ visible bool }{visible}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.visible))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsVisible() bool { //gd:Node3D.is_visible
@@ -1342,7 +1342,7 @@ func (self class) Hide() { //gd:Node3D.hide
 }
 func (self class) SetNotifyLocalTransform(enable bool) { //gd:Node3D.set_notify_local_transform
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_notify_local_transform, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_notify_local_transform, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsLocalTransformNotificationEnabled() bool { //gd:Node3D.is_local_transform_notification_enabled
@@ -1354,7 +1354,7 @@ func (self class) IsLocalTransformNotificationEnabled() bool { //gd:Node3D.is_lo
 }
 func (self class) SetNotifyTransform(enable bool) { //gd:Node3D.set_notify_transform
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_notify_transform, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_notify_transform, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsTransformNotificationEnabled() bool { //gd:Node3D.is_transform_notification_enabled
@@ -1410,17 +1410,17 @@ func (self class) TranslateObjectLocal(offset Vector3.XYZ) { //gd:Node3D.transla
 }
 func (self class) RotateX(angle float64) { //gd:Node3D.rotate_x
 	r_args := struct{ angle float64 }{angle}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.rotate_x, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.rotate_x, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.angle))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RotateY(angle float64) { //gd:Node3D.rotate_y
 	r_args := struct{ angle float64 }{angle}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.rotate_y, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.rotate_y, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.angle))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RotateZ(angle float64) { //gd:Node3D.rotate_z
 	r_args := struct{ angle float64 }{angle}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.rotate_z, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.rotate_z, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.angle))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Translate(offset Vector3.XYZ) { //gd:Node3D.translate

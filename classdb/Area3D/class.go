@@ -642,7 +642,7 @@ func (self Instance) SetReverbBusUniformity(value Float.X) Instance { //gd:Area3
 
 func (self class) SetGravitySpaceOverrideMode(space_override_mode SpaceOverride) { //gd:Area3D.set_gravity_space_override_mode
 	r_args := struct{ space_override_mode SpaceOverride }{space_override_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_gravity_space_override_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_gravity_space_override_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.space_override_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGravitySpaceOverrideMode() SpaceOverride { //gd:Area3D.get_gravity_space_override_mode
@@ -654,7 +654,7 @@ func (self class) GetGravitySpaceOverrideMode() SpaceOverride { //gd:Area3D.get_
 }
 func (self class) SetGravityIsPoint(enable bool) { //gd:Area3D.set_gravity_is_point
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_gravity_is_point, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_gravity_is_point, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsGravityAPoint() bool { //gd:Area3D.is_gravity_a_point
@@ -666,7 +666,7 @@ func (self class) IsGravityAPoint() bool { //gd:Area3D.is_gravity_a_point
 }
 func (self class) SetGravityPointUnitDistance(distance_scale float64) { //gd:Area3D.set_gravity_point_unit_distance
 	r_args := struct{ distance_scale float64 }{distance_scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_gravity_point_unit_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_gravity_point_unit_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.distance_scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGravityPointUnitDistance() float64 { //gd:Area3D.get_gravity_point_unit_distance
@@ -702,7 +702,7 @@ func (self class) GetGravityDirection() Vector3.XYZ { //gd:Area3D.get_gravity_di
 }
 func (self class) SetGravity(gravity float64) { //gd:Area3D.set_gravity
 	r_args := struct{ gravity float64 }{gravity}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_gravity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_gravity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.gravity))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGravity() float64 { //gd:Area3D.get_gravity
@@ -714,7 +714,7 @@ func (self class) GetGravity() float64 { //gd:Area3D.get_gravity
 }
 func (self class) SetLinearDampSpaceOverrideMode(space_override_mode SpaceOverride) { //gd:Area3D.set_linear_damp_space_override_mode
 	r_args := struct{ space_override_mode SpaceOverride }{space_override_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_linear_damp_space_override_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_linear_damp_space_override_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.space_override_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLinearDampSpaceOverrideMode() SpaceOverride { //gd:Area3D.get_linear_damp_space_override_mode
@@ -726,7 +726,7 @@ func (self class) GetLinearDampSpaceOverrideMode() SpaceOverride { //gd:Area3D.g
 }
 func (self class) SetAngularDampSpaceOverrideMode(space_override_mode SpaceOverride) { //gd:Area3D.set_angular_damp_space_override_mode
 	r_args := struct{ space_override_mode SpaceOverride }{space_override_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_angular_damp_space_override_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_angular_damp_space_override_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.space_override_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAngularDampSpaceOverrideMode() SpaceOverride { //gd:Area3D.get_angular_damp_space_override_mode
@@ -738,7 +738,7 @@ func (self class) GetAngularDampSpaceOverrideMode() SpaceOverride { //gd:Area3D.
 }
 func (self class) SetAngularDamp(angular_damp float64) { //gd:Area3D.set_angular_damp
 	r_args := struct{ angular_damp float64 }{angular_damp}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_angular_damp, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_angular_damp, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.angular_damp))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAngularDamp() float64 { //gd:Area3D.get_angular_damp
@@ -750,7 +750,7 @@ func (self class) GetAngularDamp() float64 { //gd:Area3D.get_angular_damp
 }
 func (self class) SetLinearDamp(linear_damp float64) { //gd:Area3D.set_linear_damp
 	r_args := struct{ linear_damp float64 }{linear_damp}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_linear_damp, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_linear_damp, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.linear_damp))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLinearDamp() float64 { //gd:Area3D.get_linear_damp
@@ -762,7 +762,7 @@ func (self class) GetLinearDamp() float64 { //gd:Area3D.get_linear_damp
 }
 func (self class) SetPriority(priority int64) { //gd:Area3D.set_priority
 	r_args := struct{ priority int64 }{priority}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_priority, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_priority, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.priority))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPriority() int64 { //gd:Area3D.get_priority
@@ -774,7 +774,7 @@ func (self class) GetPriority() int64 { //gd:Area3D.get_priority
 }
 func (self class) SetWindForceMagnitude(wind_force_magnitude float64) { //gd:Area3D.set_wind_force_magnitude
 	r_args := struct{ wind_force_magnitude float64 }{wind_force_magnitude}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_wind_force_magnitude, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_wind_force_magnitude, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.wind_force_magnitude))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetWindForceMagnitude() float64 { //gd:Area3D.get_wind_force_magnitude
@@ -786,7 +786,7 @@ func (self class) GetWindForceMagnitude() float64 { //gd:Area3D.get_wind_force_m
 }
 func (self class) SetWindAttenuationFactor(wind_attenuation_factor float64) { //gd:Area3D.set_wind_attenuation_factor
 	r_args := struct{ wind_attenuation_factor float64 }{wind_attenuation_factor}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_wind_attenuation_factor, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_wind_attenuation_factor, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.wind_attenuation_factor))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetWindAttenuationFactor() float64 { //gd:Area3D.get_wind_attenuation_factor
@@ -811,7 +811,7 @@ func (self class) GetWindSourcePath() Path.ToNode { //gd:Area3D.get_wind_source_
 }
 func (self class) SetMonitorable(enable bool) { //gd:Area3D.set_monitorable
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_monitorable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_monitorable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsMonitorable() bool { //gd:Area3D.is_monitorable
@@ -823,7 +823,7 @@ func (self class) IsMonitorable() bool { //gd:Area3D.is_monitorable
 }
 func (self class) SetMonitoring(enable bool) { //gd:Area3D.set_monitoring
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_monitoring, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_monitoring, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsMonitoring() bool { //gd:Area3D.is_monitoring

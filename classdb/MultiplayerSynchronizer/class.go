@@ -361,7 +361,7 @@ func (self class) GetRootPath() Path.ToNode { //gd:MultiplayerSynchronizer.get_r
 }
 func (self class) SetReplicationInterval(milliseconds float64) { //gd:MultiplayerSynchronizer.set_replication_interval
 	r_args := struct{ milliseconds float64 }{milliseconds}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_replication_interval, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_replication_interval, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.milliseconds))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetReplicationInterval() float64 { //gd:MultiplayerSynchronizer.get_replication_interval
@@ -373,7 +373,7 @@ func (self class) GetReplicationInterval() float64 { //gd:MultiplayerSynchronize
 }
 func (self class) SetDeltaInterval(milliseconds float64) { //gd:MultiplayerSynchronizer.set_delta_interval
 	r_args := struct{ milliseconds float64 }{milliseconds}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_delta_interval, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_delta_interval, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.milliseconds))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDeltaInterval() float64 { //gd:MultiplayerSynchronizer.get_delta_interval
@@ -398,7 +398,7 @@ func (self class) GetReplicationConfig() [1]gdclass.SceneReplicationConfig { //g
 }
 func (self class) SetVisibilityUpdateMode(mode VisibilityUpdateMode) { //gd:MultiplayerSynchronizer.set_visibility_update_mode
 	r_args := struct{ mode VisibilityUpdateMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visibility_update_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_visibility_update_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVisibilityUpdateMode() VisibilityUpdateMode { //gd:MultiplayerSynchronizer.get_visibility_update_mode
@@ -410,12 +410,12 @@ func (self class) GetVisibilityUpdateMode() VisibilityUpdateMode { //gd:Multipla
 }
 func (self class) UpdateVisibility(for_peer int64) { //gd:MultiplayerSynchronizer.update_visibility
 	r_args := struct{ for_peer int64 }{for_peer}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.update_visibility, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.update_visibility, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.for_peer))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetVisibilityPublic(visible bool) { //gd:MultiplayerSynchronizer.set_visibility_public
 	r_args := struct{ visible bool }{visible}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visibility_public, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_visibility_public, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.visible))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsVisibilityPublic() bool { //gd:MultiplayerSynchronizer.is_visibility_public

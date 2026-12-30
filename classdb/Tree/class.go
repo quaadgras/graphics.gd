@@ -1062,7 +1062,7 @@ func (self class) GetCustomDrawingCanvasItem() RID.Any { //gd:Tree.get_custom_dr
 }
 func (self class) SetHideRoot(enable bool) { //gd:Tree.set_hide_root
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_hide_root, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_hide_root, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsRootHidden() bool { //gd:Tree.is_root_hidden
@@ -1129,7 +1129,7 @@ func (self class) DeselectAll() { //gd:Tree.deselect_all
 }
 func (self class) SetColumns(amount int64) { //gd:Tree.set_columns
 	r_args := struct{ amount int64 }{amount}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_columns, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_columns, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.amount))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetColumns() int64 { //gd:Tree.get_columns
@@ -1214,7 +1214,7 @@ func (self class) EnsureCursorIsVisible() { //gd:Tree.ensure_cursor_is_visible
 }
 func (self class) SetColumnTitlesVisible(visible bool) { //gd:Tree.set_column_titles_visible
 	r_args := struct{ visible bool }{visible}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_column_titles_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_column_titles_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.visible))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AreColumnTitlesVisible() bool { //gd:Tree.are_column_titles_visible
@@ -1320,7 +1320,7 @@ func (self class) ScrollToItem(item [1]gdclass.TreeItem, center_on_item bool) { 
 }
 func (self class) SetHScrollEnabled(h_scroll bool) { //gd:Tree.set_h_scroll_enabled
 	r_args := struct{ h_scroll bool }{h_scroll}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_h_scroll_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_h_scroll_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.h_scroll))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsHScrollEnabled() bool { //gd:Tree.is_h_scroll_enabled
@@ -1332,7 +1332,7 @@ func (self class) IsHScrollEnabled() bool { //gd:Tree.is_h_scroll_enabled
 }
 func (self class) SetVScrollEnabled(h_scroll bool) { //gd:Tree.set_v_scroll_enabled
 	r_args := struct{ h_scroll bool }{h_scroll}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_v_scroll_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_v_scroll_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.h_scroll))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsVScrollEnabled() bool { //gd:Tree.is_v_scroll_enabled
@@ -1344,7 +1344,7 @@ func (self class) IsVScrollEnabled() bool { //gd:Tree.is_v_scroll_enabled
 }
 func (self class) SetScrollHintMode(scroll_hint_mode ScrollHintMode) { //gd:Tree.set_scroll_hint_mode
 	r_args := struct{ scroll_hint_mode ScrollHintMode }{scroll_hint_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scroll_hint_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_scroll_hint_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.scroll_hint_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetScrollHintMode() ScrollHintMode { //gd:Tree.get_scroll_hint_mode
@@ -1356,7 +1356,7 @@ func (self class) GetScrollHintMode() ScrollHintMode { //gd:Tree.get_scroll_hint
 }
 func (self class) SetTileScrollHint(tile_scroll_hint bool) { //gd:Tree.set_tile_scroll_hint
 	r_args := struct{ tile_scroll_hint bool }{tile_scroll_hint}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tile_scroll_hint, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_tile_scroll_hint, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.tile_scroll_hint))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsScrollHintTiled() bool { //gd:Tree.is_scroll_hint_tiled
@@ -1368,7 +1368,7 @@ func (self class) IsScrollHintTiled() bool { //gd:Tree.is_scroll_hint_tiled
 }
 func (self class) SetHideFolding(hide bool) { //gd:Tree.set_hide_folding
 	r_args := struct{ hide bool }{hide}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_hide_folding, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_hide_folding, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.hide))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFoldingHidden() bool { //gd:Tree.is_folding_hidden
@@ -1392,7 +1392,7 @@ func (self class) IsRecursiveFoldingEnabled() bool { //gd:Tree.is_recursive_fold
 }
 func (self class) SetEnableDragUnfolding(enable bool) { //gd:Tree.set_enable_drag_unfolding
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_enable_drag_unfolding, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_enable_drag_unfolding, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDragUnfoldingEnabled() bool { //gd:Tree.is_drag_unfolding_enabled
@@ -1404,7 +1404,7 @@ func (self class) IsDragUnfoldingEnabled() bool { //gd:Tree.is_drag_unfolding_en
 }
 func (self class) SetDropModeFlags(flags int64) { //gd:Tree.set_drop_mode_flags
 	r_args := struct{ flags int64 }{flags}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_drop_mode_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_drop_mode_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.flags))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDropModeFlags() int64 { //gd:Tree.get_drop_mode_flags

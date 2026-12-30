@@ -664,7 +664,7 @@ func (self Instance) SetStructuredTextBidiOverrideOptions(value []any) Instance 
 
 func (self class) SetHorizontalAlignment(alignment GUI.HorizontalAlignment) { //gd:Label.set_horizontal_alignment
 	r_args := struct{ alignment GUI.HorizontalAlignment }{alignment}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_horizontal_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_horizontal_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.alignment))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHorizontalAlignment() GUI.HorizontalAlignment { //gd:Label.get_horizontal_alignment
@@ -676,7 +676,7 @@ func (self class) GetHorizontalAlignment() GUI.HorizontalAlignment { //gd:Label.
 }
 func (self class) SetVerticalAlignment(alignment GUI.VerticalAlignment) { //gd:Label.set_vertical_alignment
 	r_args := struct{ alignment GUI.VerticalAlignment }{alignment}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertical_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_vertical_alignment, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.alignment))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVerticalAlignment() GUI.VerticalAlignment { //gd:Label.get_vertical_alignment
@@ -714,7 +714,7 @@ func (self class) GetLabelSettings() [1]gdclass.LabelSettings { //gd:Label.get_l
 }
 func (self class) SetTextDirection(direction Control.TextDirection) { //gd:Label.set_text_direction
 	r_args := struct{ direction Control.TextDirection }{direction}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_text_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_text_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.direction))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextDirection() Control.TextDirection { //gd:Label.get_text_direction
@@ -752,7 +752,7 @@ func (self class) GetParagraphSeparator() String.Readable { //gd:Label.get_parag
 }
 func (self class) SetAutowrapMode(autowrap_mode TextServer.AutowrapMode) { //gd:Label.set_autowrap_mode
 	r_args := struct{ autowrap_mode TextServer.AutowrapMode }{autowrap_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_autowrap_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_autowrap_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.autowrap_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAutowrapMode() TextServer.AutowrapMode { //gd:Label.get_autowrap_mode
@@ -764,7 +764,7 @@ func (self class) GetAutowrapMode() TextServer.AutowrapMode { //gd:Label.get_aut
 }
 func (self class) SetAutowrapTrimFlags(autowrap_trim_flags TextServer.LineBreakFlag) { //gd:Label.set_autowrap_trim_flags
 	r_args := struct{ autowrap_trim_flags TextServer.LineBreakFlag }{autowrap_trim_flags}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_autowrap_trim_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_autowrap_trim_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.autowrap_trim_flags))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAutowrapTrimFlags() TextServer.LineBreakFlag { //gd:Label.get_autowrap_trim_flags
@@ -776,7 +776,7 @@ func (self class) GetAutowrapTrimFlags() TextServer.LineBreakFlag { //gd:Label.g
 }
 func (self class) SetJustificationFlags(justification_flags TextServer.JustificationFlag) { //gd:Label.set_justification_flags
 	r_args := struct{ justification_flags TextServer.JustificationFlag }{justification_flags}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_justification_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_justification_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.justification_flags))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJustificationFlags() TextServer.JustificationFlag { //gd:Label.get_justification_flags
@@ -788,7 +788,7 @@ func (self class) GetJustificationFlags() TextServer.JustificationFlag { //gd:La
 }
 func (self class) SetClipText(enable bool) { //gd:Label.set_clip_text
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_clip_text, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_clip_text, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsClippingText() bool { //gd:Label.is_clipping_text
@@ -813,7 +813,7 @@ func (self class) GetTabStops() Packed.Array[float32] { //gd:Label.get_tab_stops
 }
 func (self class) SetTextOverrunBehavior(overrun_behavior TextServer.OverrunBehavior) { //gd:Label.set_text_overrun_behavior
 	r_args := struct{ overrun_behavior TextServer.OverrunBehavior }{overrun_behavior}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_text_overrun_behavior, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_text_overrun_behavior, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.overrun_behavior))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextOverrunBehavior() TextServer.OverrunBehavior { //gd:Label.get_text_overrun_behavior
@@ -838,7 +838,7 @@ func (self class) GetEllipsisChar() String.Readable { //gd:Label.get_ellipsis_ch
 }
 func (self class) SetUppercase(enable bool) { //gd:Label.set_uppercase
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_uppercase, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_uppercase, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUppercase() bool { //gd:Label.is_uppercase
@@ -878,7 +878,7 @@ func (self class) GetTotalCharacterCount() int64 { //gd:Label.get_total_characte
 }
 func (self class) SetVisibleCharacters(amount int64) { //gd:Label.set_visible_characters
 	r_args := struct{ amount int64 }{amount}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visible_characters, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_visible_characters, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.amount))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVisibleCharacters() int64 { //gd:Label.get_visible_characters
@@ -899,12 +899,12 @@ func (self class) SetVisibleCharactersBehavior(behavior TextServer.VisibleCharac
 	r_args := struct {
 		behavior TextServer.VisibleCharactersBehavior
 	}{behavior}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visible_characters_behavior, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_visible_characters_behavior, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.behavior))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetVisibleRatio(ratio float64) { //gd:Label.set_visible_ratio
 	r_args := struct{ ratio float64 }{ratio}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visible_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_visible_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.ratio))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVisibleRatio() float64 { //gd:Label.get_visible_ratio
@@ -916,7 +916,7 @@ func (self class) GetVisibleRatio() float64 { //gd:Label.get_visible_ratio
 }
 func (self class) SetLinesSkipped(lines_skipped int64) { //gd:Label.set_lines_skipped
 	r_args := struct{ lines_skipped int64 }{lines_skipped}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_lines_skipped, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_lines_skipped, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.lines_skipped))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLinesSkipped() int64 { //gd:Label.get_lines_skipped
@@ -928,7 +928,7 @@ func (self class) GetLinesSkipped() int64 { //gd:Label.get_lines_skipped
 }
 func (self class) SetMaxLinesVisible(lines_visible int64) { //gd:Label.set_max_lines_visible
 	r_args := struct{ lines_visible int64 }{lines_visible}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_lines_visible, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_max_lines_visible, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.lines_visible))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxLinesVisible() int64 { //gd:Label.get_max_lines_visible
@@ -942,7 +942,7 @@ func (self class) SetStructuredTextBidiOverride(parser TextServer.StructuredText
 	r_args := struct {
 		parser TextServer.StructuredTextParser
 	}{parser}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_structured_text_bidi_override, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_structured_text_bidi_override, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.parser))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStructuredTextBidiOverride() TextServer.StructuredTextParser { //gd:Label.get_structured_text_bidi_override
@@ -967,7 +967,7 @@ func (self class) GetStructuredTextBidiOverrideOptions() Array.Any { //gd:Label.
 }
 func (self class) SetResizeFontToFit(enabled bool) { //gd:Label.set_resize_font_to_fit
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_resize_font_to_fit, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_resize_font_to_fit, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsResizeFontToFitEnabled() bool { //gd:Label.is_resize_font_to_fit_enabled
@@ -979,7 +979,7 @@ func (self class) IsResizeFontToFitEnabled() bool { //gd:Label.is_resize_font_to
 }
 func (self class) SetMinimumFontSize(size int64) { //gd:Label.set_minimum_font_size
 	r_args := struct{ size int64 }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_minimum_font_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_minimum_font_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMinimumFontSize() int64 { //gd:Label.get_minimum_font_size
@@ -991,7 +991,7 @@ func (self class) GetMinimumFontSize() int64 { //gd:Label.get_minimum_font_size
 }
 func (self class) SetMaximumFontSize(size int64) { //gd:Label.set_maximum_font_size
 	r_args := struct{ size int64 }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_maximum_font_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_maximum_font_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaximumFontSize() int64 { //gd:Label.get_maximum_font_size

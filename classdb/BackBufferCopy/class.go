@@ -221,7 +221,7 @@ func (self class) GetRect() Rect2.PositionSize { //gd:BackBufferCopy.get_rect
 }
 func (self class) SetCopyMode(copy_mode CopyMode) { //gd:BackBufferCopy.set_copy_mode
 	r_args := struct{ copy_mode CopyMode }{copy_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_copy_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_copy_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.copy_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCopyMode() CopyMode { //gd:BackBufferCopy.get_copy_mode

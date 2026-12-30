@@ -464,7 +464,7 @@ func (self class) GetPointCount() int64 { //gd:Curve.get_point_count
 }
 func (self class) SetPointCount(count int64) { //gd:Curve.set_point_count
 	r_args := struct{ count int64 }{count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_point_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_point_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddPoint(position Vector2.XY, left_tangent float64, right_tangent float64, left_mode TangentMode, right_mode TangentMode) int64 { //gd:Curve.add_point
@@ -482,7 +482,7 @@ func (self class) AddPoint(position Vector2.XY, left_tangent float64, right_tang
 }
 func (self class) RemovePoint(index int64) { //gd:Curve.remove_point
 	r_args := struct{ index int64 }{index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_point, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_point, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ClearPoints() { //gd:Curve.clear_points
@@ -598,7 +598,7 @@ func (self class) GetMinValue() float64 { //gd:Curve.get_min_value
 }
 func (self class) SetMinValue(min float64) { //gd:Curve.set_min_value
 	r_args := struct{ min float64 }{min}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_min_value, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_min_value, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.min))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxValue() float64 { //gd:Curve.get_max_value
@@ -610,7 +610,7 @@ func (self class) GetMaxValue() float64 { //gd:Curve.get_max_value
 }
 func (self class) SetMaxValue(max float64) { //gd:Curve.set_max_value
 	r_args := struct{ max float64 }{max}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_value, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_max_value, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.max))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetValueRange() float64 { //gd:Curve.get_value_range
@@ -629,7 +629,7 @@ func (self class) GetMinDomain() float64 { //gd:Curve.get_min_domain
 }
 func (self class) SetMinDomain(min float64) { //gd:Curve.set_min_domain
 	r_args := struct{ min float64 }{min}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_min_domain, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_min_domain, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.min))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxDomain() float64 { //gd:Curve.get_max_domain
@@ -641,7 +641,7 @@ func (self class) GetMaxDomain() float64 { //gd:Curve.get_max_domain
 }
 func (self class) SetMaxDomain(max float64) { //gd:Curve.set_max_domain
 	r_args := struct{ max float64 }{max}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_domain, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_max_domain, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.max))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDomainRange() float64 { //gd:Curve.get_domain_range
@@ -670,7 +670,7 @@ func (self class) GetBakeResolution() int64 { //gd:Curve.get_bake_resolution
 }
 func (self class) SetBakeResolution(resolution int64) { //gd:Curve.set_bake_resolution
 	r_args := struct{ resolution int64 }{resolution}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bake_resolution, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bake_resolution, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.resolution))
 	runtime.KeepAlive(self[0].Anchor())
 }
 

@@ -185,7 +185,7 @@ func (self Instance) SetConstant(value bool) Instance { //gd:VisualShaderNodeBoo
 
 func (self class) SetConstant(constant bool) { //gd:VisualShaderNodeBooleanConstant.set_constant
 	r_args := struct{ constant bool }{constant}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_constant, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_constant, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.constant))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetConstant() bool { //gd:VisualShaderNodeBooleanConstant.get_constant

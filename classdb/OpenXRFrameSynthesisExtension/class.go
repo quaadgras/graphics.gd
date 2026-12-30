@@ -228,7 +228,7 @@ func (self class) IsEnabled() bool { //gd:OpenXRFrameSynthesisExtension.is_enabl
 }
 func (self class) SetEnabled(enable bool) { //gd:OpenXRFrameSynthesisExtension.set_enabled
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRelaxFrameInterval() bool { //gd:OpenXRFrameSynthesisExtension.get_relax_frame_interval
@@ -240,7 +240,7 @@ func (self class) GetRelaxFrameInterval() bool { //gd:OpenXRFrameSynthesisExtens
 }
 func (self class) SetRelaxFrameInterval(relax_frame_interval bool) { //gd:OpenXRFrameSynthesisExtension.set_relax_frame_interval
 	r_args := struct{ relax_frame_interval bool }{relax_frame_interval}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_relax_frame_interval, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_relax_frame_interval, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.relax_frame_interval))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SkipNextFrame() { //gd:OpenXRFrameSynthesisExtension.skip_next_frame

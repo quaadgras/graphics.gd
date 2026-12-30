@@ -182,7 +182,7 @@ func (self Instance) SetMode(value Mode) Instance { //gd:VisualShaderNodeParticl
 
 func (self class) SetMode(mode Mode) { //gd:VisualShaderNodeParticleAccelerator.set_mode
 	r_args := struct{ mode Mode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMode() Mode { //gd:VisualShaderNodeParticleAccelerator.get_mode

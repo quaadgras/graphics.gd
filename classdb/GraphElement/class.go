@@ -274,7 +274,7 @@ func (self Instance) SetScalingMenus(value bool) Instance { //gd:GraphElement.sc
 
 func (self class) SetResizable(resizable bool) { //gd:GraphElement.set_resizable
 	r_args := struct{ resizable bool }{resizable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_resizable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_resizable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.resizable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsResizable() bool { //gd:GraphElement.is_resizable
@@ -298,7 +298,7 @@ func (self class) IsDraggable() bool { //gd:GraphElement.is_draggable
 }
 func (self class) SetSelectable(selectable bool) { //gd:GraphElement.set_selectable
 	r_args := struct{ selectable bool }{selectable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_selectable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_selectable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.selectable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSelectable() bool { //gd:GraphElement.is_selectable
@@ -310,7 +310,7 @@ func (self class) IsSelectable() bool { //gd:GraphElement.is_selectable
 }
 func (self class) SetSelected(selected bool) { //gd:GraphElement.set_selected
 	r_args := struct{ selected bool }{selected}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_selected, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_selected, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.selected))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSelected() bool { //gd:GraphElement.is_selected
@@ -334,7 +334,7 @@ func (self class) IsScalingMenus() bool { //gd:GraphElement.is_scaling_menus
 }
 func (self class) SetPositionOffset(offset Vector2.XY) { //gd:GraphElement.set_position_offset
 	r_args := struct{ offset Vector2.XY }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_position_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_position_offset, r_args.offset.X, r_args.offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPositionOffset() Vector2.XY { //gd:GraphElement.get_position_offset

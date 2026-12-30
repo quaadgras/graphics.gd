@@ -260,7 +260,7 @@ func (self Instance) SetBoneUpdate(value BoneUpdate) Instance { //gd:OpenXRHand.
 
 func (self class) SetHand(hand Hands) { //gd:OpenXRHand.set_hand
 	r_args := struct{ hand Hands }{hand}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_hand, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_hand, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.hand))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHand() Hands { //gd:OpenXRHand.get_hand
@@ -285,7 +285,7 @@ func (self class) GetHandSkeleton() Path.ToNode { //gd:OpenXRHand.get_hand_skele
 }
 func (self class) SetMotionRange(motion_range MotionRange) { //gd:OpenXRHand.set_motion_range
 	r_args := struct{ motion_range MotionRange }{motion_range}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_motion_range, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_motion_range, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.motion_range))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMotionRange() MotionRange { //gd:OpenXRHand.get_motion_range
@@ -297,7 +297,7 @@ func (self class) GetMotionRange() MotionRange { //gd:OpenXRHand.get_motion_rang
 }
 func (self class) SetSkeletonRig(skeleton_rig SkeletonRig) { //gd:OpenXRHand.set_skeleton_rig
 	r_args := struct{ skeleton_rig SkeletonRig }{skeleton_rig}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_skeleton_rig, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_skeleton_rig, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.skeleton_rig))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSkeletonRig() SkeletonRig { //gd:OpenXRHand.get_skeleton_rig
@@ -309,7 +309,7 @@ func (self class) GetSkeletonRig() SkeletonRig { //gd:OpenXRHand.get_skeleton_ri
 }
 func (self class) SetBoneUpdate(bone_update BoneUpdate) { //gd:OpenXRHand.set_bone_update
 	r_args := struct{ bone_update BoneUpdate }{bone_update}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bone_update, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bone_update, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.bone_update))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBoneUpdate() BoneUpdate { //gd:OpenXRHand.get_bone_update

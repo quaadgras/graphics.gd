@@ -913,7 +913,7 @@ func (self class) Clear() { //gd:EditorNode3DGizmo.clear
 }
 func (self class) SetHidden(hidden bool) { //gd:EditorNode3DGizmo.set_hidden
 	r_args := struct{ hidden bool }{hidden}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_hidden, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_hidden, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.hidden))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSubgizmoSelected(id int64) bool { //gd:EditorNode3DGizmo.is_subgizmo_selected

@@ -577,57 +577,57 @@ func (self class) IsBigEndianEnabled() bool { //gd:StreamPeer.is_big_endian_enab
 }
 func (self class) Put8(value int64) { //gd:StreamPeer.put_8
 	r_args := struct{ value int64 }{value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.put_8, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.put_8, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) PutU8(value int64) { //gd:StreamPeer.put_u8
 	r_args := struct{ value int64 }{value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.put_u8, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.put_u8, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Put16(value int64) { //gd:StreamPeer.put_16
 	r_args := struct{ value int64 }{value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.put_16, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.put_16, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) PutU16(value int64) { //gd:StreamPeer.put_u16
 	r_args := struct{ value int64 }{value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.put_u16, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.put_u16, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Put32(value int64) { //gd:StreamPeer.put_32
 	r_args := struct{ value int64 }{value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.put_32, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.put_32, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) PutU32(value int64) { //gd:StreamPeer.put_u32
 	r_args := struct{ value int64 }{value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.put_u32, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.put_u32, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Put64(value int64) { //gd:StreamPeer.put_64
 	r_args := struct{ value int64 }{value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.put_64, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.put_64, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) PutU64(value int64) { //gd:StreamPeer.put_u64
 	r_args := struct{ value int64 }{value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.put_u64, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.put_u64, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) PutHalf(value float64) { //gd:StreamPeer.put_half
 	r_args := struct{ value float64 }{value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.put_half, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.put_half, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) PutFloat(value float64) { //gd:StreamPeer.put_float
 	r_args := struct{ value float64 }{value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.put_float, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.put_float, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) PutDouble(value float64) { //gd:StreamPeer.put_double
 	r_args := struct{ value float64 }{value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.put_double, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.put_double, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) PutString(value String.Readable) { //gd:StreamPeer.put_string

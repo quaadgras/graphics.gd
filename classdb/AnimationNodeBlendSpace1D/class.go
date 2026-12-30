@@ -493,7 +493,7 @@ func (self class) FindBlendPointByName(name String.Name) int64 { //gd:AnimationN
 }
 func (self class) RemoveBlendPoint(point int64) { //gd:AnimationNodeBlendSpace1D.remove_blend_point
 	r_args := struct{ point int64 }{point}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_blend_point, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_blend_point, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.point))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBlendPointCount() int64 { //gd:AnimationNodeBlendSpace1D.get_blend_point_count
@@ -586,7 +586,7 @@ func (self class) IsUsingSync() bool { //gd:AnimationNodeBlendSpace1D.is_using_s
 }
 func (self class) SetSyncMode(sync_mode SyncMode) { //gd:AnimationNodeBlendSpace1D.set_sync_mode
 	r_args := struct{ sync_mode SyncMode }{sync_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sync_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sync_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.sync_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSyncMode() SyncMode { //gd:AnimationNodeBlendSpace1D.get_sync_mode
@@ -598,7 +598,7 @@ func (self class) GetSyncMode() SyncMode { //gd:AnimationNodeBlendSpace1D.get_sy
 }
 func (self class) SetCyclicLength(length float64) { //gd:AnimationNodeBlendSpace1D.set_cyclic_length
 	r_args := struct{ length float64 }{length}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cyclic_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_cyclic_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.length))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCyclicLength() float64 { //gd:AnimationNodeBlendSpace1D.get_cyclic_length

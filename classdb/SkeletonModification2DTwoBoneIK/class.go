@@ -339,7 +339,7 @@ func (self class) GetTargetNode() Path.ToNode { //gd:SkeletonModification2DTwoBo
 }
 func (self class) SetTargetMinimumDistance(minimum_distance float64) { //gd:SkeletonModification2DTwoBoneIK.set_target_minimum_distance
 	r_args := struct{ minimum_distance float64 }{minimum_distance}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_target_minimum_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_target_minimum_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.minimum_distance))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTargetMinimumDistance() float64 { //gd:SkeletonModification2DTwoBoneIK.get_target_minimum_distance
@@ -351,7 +351,7 @@ func (self class) GetTargetMinimumDistance() float64 { //gd:SkeletonModification
 }
 func (self class) SetTargetMaximumDistance(maximum_distance float64) { //gd:SkeletonModification2DTwoBoneIK.set_target_maximum_distance
 	r_args := struct{ maximum_distance float64 }{maximum_distance}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_target_maximum_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_target_maximum_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.maximum_distance))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTargetMaximumDistance() float64 { //gd:SkeletonModification2DTwoBoneIK.get_target_maximum_distance
@@ -363,7 +363,7 @@ func (self class) GetTargetMaximumDistance() float64 { //gd:SkeletonModification
 }
 func (self class) SetFlipBendDirection(flip_direction bool) { //gd:SkeletonModification2DTwoBoneIK.set_flip_bend_direction
 	r_args := struct{ flip_direction bool }{flip_direction}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flip_bend_direction, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_flip_bend_direction, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.flip_direction))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFlipBendDirection() bool { //gd:SkeletonModification2DTwoBoneIK.get_flip_bend_direction
@@ -388,7 +388,7 @@ func (self class) GetJointOneBone2dNode() Path.ToNode { //gd:SkeletonModificatio
 }
 func (self class) SetJointOneBoneIdx(bone_idx int64) { //gd:SkeletonModification2DTwoBoneIK.set_joint_one_bone_idx
 	r_args := struct{ bone_idx int64 }{bone_idx}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_joint_one_bone_idx, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_joint_one_bone_idx, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.bone_idx))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJointOneBoneIdx() int64 { //gd:SkeletonModification2DTwoBoneIK.get_joint_one_bone_idx
@@ -413,7 +413,7 @@ func (self class) GetJointTwoBone2dNode() Path.ToNode { //gd:SkeletonModificatio
 }
 func (self class) SetJointTwoBoneIdx(bone_idx int64) { //gd:SkeletonModification2DTwoBoneIK.set_joint_two_bone_idx
 	r_args := struct{ bone_idx int64 }{bone_idx}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_joint_two_bone_idx, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_joint_two_bone_idx, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.bone_idx))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJointTwoBoneIdx() int64 { //gd:SkeletonModification2DTwoBoneIK.get_joint_two_bone_idx

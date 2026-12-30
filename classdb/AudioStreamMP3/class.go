@@ -343,7 +343,7 @@ func (self class) GetLoopOffset() float64 { //gd:AudioStreamMP3.get_loop_offset
 }
 func (self class) SetBpm(bpm float64) { //gd:AudioStreamMP3.set_bpm
 	r_args := struct{ bpm float64 }{bpm}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bpm, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bpm, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.bpm))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBpm() float64 { //gd:AudioStreamMP3.get_bpm
@@ -355,7 +355,7 @@ func (self class) GetBpm() float64 { //gd:AudioStreamMP3.get_bpm
 }
 func (self class) SetBeatCount(count int64) { //gd:AudioStreamMP3.set_beat_count
 	r_args := struct{ count int64 }{count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_beat_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_beat_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBeatCount() int64 { //gd:AudioStreamMP3.get_beat_count
@@ -367,7 +367,7 @@ func (self class) GetBeatCount() int64 { //gd:AudioStreamMP3.get_beat_count
 }
 func (self class) SetBarBeats(count int64) { //gd:AudioStreamMP3.set_bar_beats
 	r_args := struct{ count int64 }{count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bar_beats, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bar_beats, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBarBeats() int64 { //gd:AudioStreamMP3.get_bar_beats

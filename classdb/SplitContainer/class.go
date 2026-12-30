@@ -427,12 +427,12 @@ func (self class) GetSplitOffsets() Packed.Array[int32] { //gd:SplitContainer.ge
 }
 func (self class) ClampSplitOffset(priority_index int64) { //gd:SplitContainer.clamp_split_offset
 	r_args := struct{ priority_index int64 }{priority_index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clamp_split_offset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.clamp_split_offset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.priority_index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetCollapsed(collapsed bool) { //gd:SplitContainer.set_collapsed
 	r_args := struct{ collapsed bool }{collapsed}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collapsed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collapsed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.collapsed))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCollapsed() bool { //gd:SplitContainer.is_collapsed
@@ -444,7 +444,7 @@ func (self class) IsCollapsed() bool { //gd:SplitContainer.is_collapsed
 }
 func (self class) SetDraggerVisibility(mode DraggerVisibility) { //gd:SplitContainer.set_dragger_visibility
 	r_args := struct{ mode DraggerVisibility }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_dragger_visibility, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_dragger_visibility, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDraggerVisibility() DraggerVisibility { //gd:SplitContainer.get_dragger_visibility
@@ -456,7 +456,7 @@ func (self class) GetDraggerVisibility() DraggerVisibility { //gd:SplitContainer
 }
 func (self class) SetVertical(vertical bool) { //gd:SplitContainer.set_vertical
 	r_args := struct{ vertical bool }{vertical}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertical, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_vertical, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.vertical))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsVertical() bool { //gd:SplitContainer.is_vertical
@@ -468,7 +468,7 @@ func (self class) IsVertical() bool { //gd:SplitContainer.is_vertical
 }
 func (self class) SetDraggingEnabled(dragging_enabled bool) { //gd:SplitContainer.set_dragging_enabled
 	r_args := struct{ dragging_enabled bool }{dragging_enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_dragging_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_dragging_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.dragging_enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDraggingEnabled() bool { //gd:SplitContainer.is_dragging_enabled
@@ -480,7 +480,7 @@ func (self class) IsDraggingEnabled() bool { //gd:SplitContainer.is_dragging_ena
 }
 func (self class) SetDragAreaMarginBegin(margin int64) { //gd:SplitContainer.set_drag_area_margin_begin
 	r_args := struct{ margin int64 }{margin}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_drag_area_margin_begin, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_drag_area_margin_begin, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.margin))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDragAreaMarginBegin() int64 { //gd:SplitContainer.get_drag_area_margin_begin
@@ -492,7 +492,7 @@ func (self class) GetDragAreaMarginBegin() int64 { //gd:SplitContainer.get_drag_
 }
 func (self class) SetDragAreaMarginEnd(margin int64) { //gd:SplitContainer.set_drag_area_margin_end
 	r_args := struct{ margin int64 }{margin}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_drag_area_margin_end, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_drag_area_margin_end, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.margin))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDragAreaMarginEnd() int64 { //gd:SplitContainer.get_drag_area_margin_end
@@ -504,7 +504,7 @@ func (self class) GetDragAreaMarginEnd() int64 { //gd:SplitContainer.get_drag_ar
 }
 func (self class) SetDragAreaOffset(offset int64) { //gd:SplitContainer.set_drag_area_offset
 	r_args := struct{ offset int64 }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_drag_area_offset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_drag_area_offset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.offset))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDragAreaOffset() int64 { //gd:SplitContainer.get_drag_area_offset
@@ -516,7 +516,7 @@ func (self class) GetDragAreaOffset() int64 { //gd:SplitContainer.get_drag_area_
 }
 func (self class) SetDragAreaHighlightInEditor(drag_area_highlight_in_editor bool) { //gd:SplitContainer.set_drag_area_highlight_in_editor
 	r_args := struct{ drag_area_highlight_in_editor bool }{drag_area_highlight_in_editor}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_drag_area_highlight_in_editor, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_drag_area_highlight_in_editor, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.drag_area_highlight_in_editor))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDragAreaHighlightInEditorEnabled() bool { //gd:SplitContainer.is_drag_area_highlight_in_editor_enabled
@@ -535,7 +535,7 @@ func (self class) GetDragAreaControls() Array.Contains[[1]gdclass.Control] { //g
 }
 func (self class) SetTouchDraggerEnabled(enabled bool) { //gd:SplitContainer.set_touch_dragger_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_touch_dragger_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_touch_dragger_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsTouchDraggerEnabled() bool { //gd:SplitContainer.is_touch_dragger_enabled
@@ -547,7 +547,7 @@ func (self class) IsTouchDraggerEnabled() bool { //gd:SplitContainer.is_touch_dr
 }
 func (self class) SetDragNestedIntersections(enabled bool) { //gd:SplitContainer.set_drag_nested_intersections
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_drag_nested_intersections, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_drag_nested_intersections, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDraggingNestedIntersections() bool { //gd:SplitContainer.is_dragging_nested_intersections
@@ -559,7 +559,7 @@ func (self class) IsDraggingNestedIntersections() bool { //gd:SplitContainer.is_
 }
 func (self class) SetSplitOffset(offset int64) { //gd:SplitContainer.set_split_offset
 	r_args := struct{ offset int64 }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_split_offset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_split_offset, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.offset))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSplitOffset() int64 { //gd:SplitContainer.get_split_offset

@@ -392,7 +392,7 @@ func (self class) GetTipNode() Path.ToNode { //gd:SkeletonModification2DCCDIK.ge
 }
 func (self class) SetCcdikDataChainLength(length int64) { //gd:SkeletonModification2DCCDIK.set_ccdik_data_chain_length
 	r_args := struct{ length int64 }{length}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ccdik_data_chain_length, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ccdik_data_chain_length, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.length))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCcdikDataChainLength() int64 { //gd:SkeletonModification2DCCDIK.get_ccdik_data_chain_length

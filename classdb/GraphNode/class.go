@@ -718,7 +718,7 @@ func (self class) SetSlot(slot_index int64, enable_left_port bool, type_left int
 }
 func (self class) ClearSlot(slot_index int64) { //gd:GraphNode.clear_slot
 	r_args := struct{ slot_index int64 }{slot_index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_slot, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.clear_slot, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.slot_index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ClearAllSlots() { //gd:GraphNode.clear_all_slots
@@ -909,7 +909,7 @@ func (self class) IsIgnoringValidConnectionType() bool { //gd:GraphNode.is_ignor
 }
 func (self class) SetSlotsFocusMode(focus_mode Control.FocusMode) { //gd:GraphNode.set_slots_focus_mode
 	r_args := struct{ focus_mode Control.FocusMode }{focus_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_slots_focus_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_slots_focus_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.focus_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSlotsFocusMode() Control.FocusMode { //gd:GraphNode.get_slots_focus_mode

@@ -371,7 +371,7 @@ func (self Instance) SetAutorestartRandomDelay(value Float.X) Instance { //gd:An
 
 func (self class) SetFadeinTime(time float64) { //gd:AnimationNodeOneShot.set_fadein_time
 	r_args := struct{ time float64 }{time}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fadein_time, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fadein_time, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.time))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFadeinTime() float64 { //gd:AnimationNodeOneShot.get_fadein_time
@@ -396,7 +396,7 @@ func (self class) GetFadeinCurve() [1]gdclass.Curve { //gd:AnimationNodeOneShot.
 }
 func (self class) SetFadeoutTime(time float64) { //gd:AnimationNodeOneShot.set_fadeout_time
 	r_args := struct{ time float64 }{time}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fadeout_time, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fadeout_time, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.time))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFadeoutTime() float64 { //gd:AnimationNodeOneShot.get_fadeout_time
@@ -445,7 +445,7 @@ func (self class) IsAbortedOnReset() bool { //gd:AnimationNodeOneShot.is_aborted
 }
 func (self class) SetAutorestart(active bool) { //gd:AnimationNodeOneShot.set_autorestart
 	r_args := struct{ active bool }{active}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_autorestart, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_autorestart, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.active))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HasAutorestart() bool { //gd:AnimationNodeOneShot.has_autorestart
@@ -457,7 +457,7 @@ func (self class) HasAutorestart() bool { //gd:AnimationNodeOneShot.has_autorest
 }
 func (self class) SetAutorestartDelay(time float64) { //gd:AnimationNodeOneShot.set_autorestart_delay
 	r_args := struct{ time float64 }{time}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_autorestart_delay, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_autorestart_delay, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.time))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAutorestartDelay() float64 { //gd:AnimationNodeOneShot.get_autorestart_delay
@@ -469,7 +469,7 @@ func (self class) GetAutorestartDelay() float64 { //gd:AnimationNodeOneShot.get_
 }
 func (self class) SetAutorestartRandomDelay(time float64) { //gd:AnimationNodeOneShot.set_autorestart_random_delay
 	r_args := struct{ time float64 }{time}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_autorestart_random_delay, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_autorestart_random_delay, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.time))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAutorestartRandomDelay() float64 { //gd:AnimationNodeOneShot.get_autorestart_random_delay

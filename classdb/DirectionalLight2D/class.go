@@ -195,7 +195,7 @@ func (self Instance) SetMaxDistance(value Float.X) Instance { //gd:DirectionalLi
 
 func (self class) SetMaxDistance(pixels float64) { //gd:DirectionalLight2D.set_max_distance
 	r_args := struct{ pixels float64 }{pixels}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_max_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.pixels))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxDistance() float64 { //gd:DirectionalLight2D.get_max_distance

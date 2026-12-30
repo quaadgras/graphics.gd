@@ -442,7 +442,10 @@ func Generate(w io.Writer, classDB map[string]gdjson.Class, pkg string, class gd
 	}
 	fmt.Fprintf(w, "r_args := %s\n", args.String())
 	var made string
-	if flag, threadSafe := ThreadSafeSingletons[class.Name]; threadSafe && !method.IsStatic {
+	setter := setterCall(class, method, singleton)
+	if setter != "" {
+		made = setter
+	} else if flag, threadSafe := ThreadSafeSingletons[class.Name]; threadSafe && !method.IsStatic {
 		// thread-safe singleton: cross into the engine directly from any
 		// thread instead of routing through the cross-thread dispatch ring.
 		if flag == "" {
@@ -529,6 +532,37 @@ func Generate(w io.Writer, classDB map[string]gdjson.Class, pkg string, class gd
 		fmt.Fprintf(w, "\treturn ret\n")
 	}*/
 	fmt.Fprintf(w, "}")
+}
+
+// setterCall returns the call of a method that has no result and takes one
+// argument of up to eight bytes, which most of the methods that set something
+// do, or nothing for any other method. It has the call made by gd.CallSetter,
+// which is given the argument in a register: a frame of arguments has to be
+// written to memory, read, and written again.
+func setterCall(class gdjson.Class, method gdjson.Method, singleton bool) string {
+	if singleton || method.IsStatic || method.IsVararg || len(method.Arguments) != 1 || method.ReturnValue.Type != "" || method.ReturnType != "" {
+		return ""
+	}
+	if TrivialMethods != nil && TrivialMethods[class.Name][method.Name] {
+		return "" // does not have to leave the goroutine's stack at all.
+	}
+	if _, threadSafe := ThreadSafeSingletons[class.Name]; threadSafe {
+		return ""
+	}
+	arg := "r_args." + fixReserved(method.Arguments[0].Name)
+	switch shape := sizeOf(class.Name, method.Arguments[0].Meta, method.Arguments[0].Type); shape {
+	case "gdunsafe.ShapeInt":
+		arg = "uint64(" + arg + ")"
+	case "gdunsafe.ShapeBool":
+		arg = "gd.WordOfBool(" + arg + ")"
+	case "gdunsafe.ShapeFloat":
+		arg = "gd.WordOfFloat(" + arg + ")"
+	case "gdunsafe.ShapeVector2":
+		return fmt.Sprintf("gd.CallSetterVector2(self.AsObject(), methods.%v, %s.X, %s.Y)", method.Name, arg, arg)
+	default:
+		return ""
+	}
+	return fmt.Sprintf("gd.CallSetter(self.AsObject(), methods.%v, gdunsafe.Shape(%v), %s)", method.Name, shapeOf(class, method), arg)
 }
 
 func shapeOf(class gdjson.Class, method gdjson.Method) string {

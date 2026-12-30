@@ -251,7 +251,7 @@ func (self class) GetSize() Vector3.XYZ { //gd:BoxMesh.get_size
 }
 func (self class) SetSubdivideWidth(subdivide int64) { //gd:BoxMesh.set_subdivide_width
 	r_args := struct{ subdivide int64 }{subdivide}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_subdivide_width, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_subdivide_width, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.subdivide))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSubdivideWidth() int64 { //gd:BoxMesh.get_subdivide_width
@@ -263,7 +263,7 @@ func (self class) GetSubdivideWidth() int64 { //gd:BoxMesh.get_subdivide_width
 }
 func (self class) SetSubdivideHeight(divisions int64) { //gd:BoxMesh.set_subdivide_height
 	r_args := struct{ divisions int64 }{divisions}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_subdivide_height, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_subdivide_height, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.divisions))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSubdivideHeight() int64 { //gd:BoxMesh.get_subdivide_height
@@ -275,7 +275,7 @@ func (self class) GetSubdivideHeight() int64 { //gd:BoxMesh.get_subdivide_height
 }
 func (self class) SetSubdivideDepth(divisions int64) { //gd:BoxMesh.set_subdivide_depth
 	r_args := struct{ divisions int64 }{divisions}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_subdivide_depth, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_subdivide_depth, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.divisions))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSubdivideDepth() int64 { //gd:BoxMesh.get_subdivide_depth

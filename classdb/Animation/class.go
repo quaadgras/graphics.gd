@@ -1084,7 +1084,7 @@ func (self class) AddTrack(atype TrackType, at_position int64) int64 { //gd:Anim
 }
 func (self class) RemoveTrack(track_idx int64) { //gd:Animation.remove_track
 	r_args := struct{ track_idx int64 }{track_idx}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_track, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_track, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.track_idx))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTrackCount() int64 { //gd:Animation.get_track_count
@@ -1130,12 +1130,12 @@ func (self class) FindTrack(path Path.ToNode, atype TrackType) int64 { //gd:Anim
 }
 func (self class) TrackMoveUp(track_idx int64) { //gd:Animation.track_move_up
 	r_args := struct{ track_idx int64 }{track_idx}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.track_move_up, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.track_move_up, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.track_idx))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) TrackMoveDown(track_idx int64) { //gd:Animation.track_move_down
 	r_args := struct{ track_idx int64 }{track_idx}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.track_move_down, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.track_move_down, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.track_idx))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) TrackMoveTo(track_idx int64, to_idx int64) { //gd:Animation.track_move_to
@@ -1741,7 +1741,7 @@ func (self class) SetMarkerColor(name String.Name, color Color.RGBA) { //gd:Anim
 }
 func (self class) SetLength(time_sec float64) { //gd:Animation.set_length
 	r_args := struct{ time_sec float64 }{time_sec}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.time_sec))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLength() float64 { //gd:Animation.get_length
@@ -1753,7 +1753,7 @@ func (self class) GetLength() float64 { //gd:Animation.get_length
 }
 func (self class) SetLoopMode(loop_mode LoopMode) { //gd:Animation.set_loop_mode
 	r_args := struct{ loop_mode LoopMode }{loop_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_loop_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_loop_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.loop_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLoopMode() LoopMode { //gd:Animation.get_loop_mode
@@ -1765,7 +1765,7 @@ func (self class) GetLoopMode() LoopMode { //gd:Animation.get_loop_mode
 }
 func (self class) SetStep(size_sec float64) { //gd:Animation.set_step
 	r_args := struct{ size_sec float64 }{size_sec}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_step, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_step, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.size_sec))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStep() float64 { //gd:Animation.get_step

@@ -243,7 +243,7 @@ func (self Instance) SetTextureSource(value TextureSource) Instance { //gd:Visua
 
 func (self class) SetTextureType(atype TextureType) { //gd:VisualShaderNodeTextureParameter.set_texture_type
 	r_args := struct{ atype TextureType }{atype}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_texture_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.atype))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureType() TextureType { //gd:VisualShaderNodeTextureParameter.get_texture_type
@@ -255,7 +255,7 @@ func (self class) GetTextureType() TextureType { //gd:VisualShaderNodeTexturePar
 }
 func (self class) SetColorDefault(color ColorDefault) { //gd:VisualShaderNodeTextureParameter.set_color_default
 	r_args := struct{ color ColorDefault }{color}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_color_default, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_color_default, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.color))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetColorDefault() ColorDefault { //gd:VisualShaderNodeTextureParameter.get_color_default
@@ -267,7 +267,7 @@ func (self class) GetColorDefault() ColorDefault { //gd:VisualShaderNodeTextureP
 }
 func (self class) SetTextureFilter(filter TextureFilter) { //gd:VisualShaderNodeTextureParameter.set_texture_filter
 	r_args := struct{ filter TextureFilter }{filter}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_texture_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.filter))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureFilter() TextureFilter { //gd:VisualShaderNodeTextureParameter.get_texture_filter
@@ -279,7 +279,7 @@ func (self class) GetTextureFilter() TextureFilter { //gd:VisualShaderNodeTextur
 }
 func (self class) SetTextureRepeat(repeat TextureRepeat) { //gd:VisualShaderNodeTextureParameter.set_texture_repeat
 	r_args := struct{ repeat TextureRepeat }{repeat}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_repeat, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_texture_repeat, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.repeat))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureRepeat() TextureRepeat { //gd:VisualShaderNodeTextureParameter.get_texture_repeat
@@ -291,7 +291,7 @@ func (self class) GetTextureRepeat() TextureRepeat { //gd:VisualShaderNodeTextur
 }
 func (self class) SetTextureSource(source TextureSource) { //gd:VisualShaderNodeTextureParameter.set_texture_source
 	r_args := struct{ source TextureSource }{source}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_texture_source, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_texture_source, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.source))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextureSource() TextureSource { //gd:VisualShaderNodeTextureParameter.get_texture_source

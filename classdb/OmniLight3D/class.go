@@ -189,7 +189,7 @@ func (self Instance) SetOmniShadowMode(value ShadowMode) Instance { //gd:OmniLig
 
 func (self class) SetShadowMode(mode ShadowMode) { //gd:OmniLight3D.set_shadow_mode
 	r_args := struct{ mode ShadowMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shadow_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_shadow_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetShadowMode() ShadowMode { //gd:OmniLight3D.get_shadow_mode

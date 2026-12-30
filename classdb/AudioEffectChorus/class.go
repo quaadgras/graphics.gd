@@ -332,7 +332,7 @@ func (self Instance) SetWet(value Float.X) Instance { //gd:AudioEffectChorus.wet
 
 func (self class) SetVoiceCount(voices int64) { //gd:AudioEffectChorus.set_voice_count
 	r_args := struct{ voices int64 }{voices}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_voice_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_voice_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.voices))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVoiceCount() int64 { //gd:AudioEffectChorus.get_voice_count

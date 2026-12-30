@@ -487,7 +487,7 @@ func (self class) GetNavigationLayers() int64 { //gd:NavigationPathQueryParamete
 }
 func (self class) SetMetadataFlags(flags PathMetadataFlags) { //gd:NavigationPathQueryParameters3D.set_metadata_flags
 	r_args := struct{ flags PathMetadataFlags }{flags}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_metadata_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_metadata_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.flags))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMetadataFlags() PathMetadataFlags { //gd:NavigationPathQueryParameters3D.get_metadata_flags
@@ -511,7 +511,7 @@ func (self class) GetSimplifyPath() bool { //gd:NavigationPathQueryParameters3D.
 }
 func (self class) SetSimplifyEpsilon(epsilon float64) { //gd:NavigationPathQueryParameters3D.set_simplify_epsilon
 	r_args := struct{ epsilon float64 }{epsilon}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_simplify_epsilon, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_simplify_epsilon, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.epsilon))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSimplifyEpsilon() float64 { //gd:NavigationPathQueryParameters3D.get_simplify_epsilon
@@ -549,7 +549,7 @@ func (self class) GetExcludedRegions() Array.Contains[RID.Any] { //gd:Navigation
 }
 func (self class) SetPathReturnMaxLength(length float64) { //gd:NavigationPathQueryParameters3D.set_path_return_max_length
 	r_args := struct{ length float64 }{length}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_return_max_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_path_return_max_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.length))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathReturnMaxLength() float64 { //gd:NavigationPathQueryParameters3D.get_path_return_max_length
@@ -561,7 +561,7 @@ func (self class) GetPathReturnMaxLength() float64 { //gd:NavigationPathQueryPar
 }
 func (self class) SetPathReturnMaxRadius(radius float64) { //gd:NavigationPathQueryParameters3D.set_path_return_max_radius
 	r_args := struct{ radius float64 }{radius}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_return_max_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_path_return_max_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.radius))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathReturnMaxRadius() float64 { //gd:NavigationPathQueryParameters3D.get_path_return_max_radius
@@ -585,7 +585,7 @@ func (self class) GetPathSearchMaxPolygons() int64 { //gd:NavigationPathQueryPar
 }
 func (self class) SetPathSearchMaxDistance(distance float64) { //gd:NavigationPathQueryParameters3D.set_path_search_max_distance
 	r_args := struct{ distance float64 }{distance}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_path_search_max_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_path_search_max_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.distance))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPathSearchMaxDistance() float64 { //gd:NavigationPathQueryParameters3D.get_path_search_max_distance

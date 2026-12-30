@@ -316,7 +316,7 @@ func (self class) Open(path String.Readable, append ZipAppend) Error.Code { //gd
 }
 func (self class) SetCompressionLevel(compression_level int64) { //gd:ZIPPacker.set_compression_level
 	r_args := struct{ compression_level int64 }{compression_level}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_compression_level, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_compression_level, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.compression_level))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCompressionLevel() int64 { //gd:ZIPPacker.get_compression_level

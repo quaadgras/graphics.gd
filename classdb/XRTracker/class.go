@@ -238,7 +238,7 @@ func (self class) GetTrackerType() Type { //gd:XRTracker.get_tracker_type
 }
 func (self class) SetTrackerType(atype Type) { //gd:XRTracker.set_tracker_type
 	r_args := struct{ atype Type }{atype}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tracker_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_tracker_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.atype))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTrackerName() String.Name { //gd:XRTracker.get_tracker_name

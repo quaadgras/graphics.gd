@@ -318,7 +318,7 @@ func (self Instance) SetInputCount(value int) Instance { //gd:AnimationNodeTrans
 
 func (self class) SetInputCount(input_count int64) { //gd:AnimationNodeTransition.set_input_count
 	r_args := struct{ input_count int64 }{input_count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_input_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_input_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.input_count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetInputAsAutoAdvance(input int64, enable bool) { //gd:AnimationNodeTransition.set_input_as_auto_advance

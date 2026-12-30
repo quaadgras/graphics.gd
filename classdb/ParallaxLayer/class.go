@@ -240,7 +240,7 @@ func (self Instance) SetMotionMirroring(value Vector2.XY) Instance { //gd:Parall
 
 func (self class) SetMotionScale(scale Vector2.XY) { //gd:ParallaxLayer.set_motion_scale
 	r_args := struct{ scale Vector2.XY }{scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_motion_scale, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_motion_scale, r_args.scale.X, r_args.scale.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMotionScale() Vector2.XY { //gd:ParallaxLayer.get_motion_scale
@@ -252,7 +252,7 @@ func (self class) GetMotionScale() Vector2.XY { //gd:ParallaxLayer.get_motion_sc
 }
 func (self class) SetMotionOffset(offset Vector2.XY) { //gd:ParallaxLayer.set_motion_offset
 	r_args := struct{ offset Vector2.XY }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_motion_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_motion_offset, r_args.offset.X, r_args.offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMotionOffset() Vector2.XY { //gd:ParallaxLayer.get_motion_offset
@@ -264,7 +264,7 @@ func (self class) GetMotionOffset() Vector2.XY { //gd:ParallaxLayer.get_motion_o
 }
 func (self class) SetMirroring(mirror Vector2.XY) { //gd:ParallaxLayer.set_mirroring
 	r_args := struct{ mirror Vector2.XY }{mirror}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mirroring, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_mirroring, r_args.mirror.X, r_args.mirror.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMirroring() Vector2.XY { //gd:ParallaxLayer.get_mirroring

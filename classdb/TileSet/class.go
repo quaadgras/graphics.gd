@@ -1109,7 +1109,7 @@ func (self class) AddSource(source [1]gdclass.TileSetSource, atlas_source_id_ove
 }
 func (self class) RemoveSource(source_id int64) { //gd:TileSet.remove_source
 	r_args := struct{ source_id int64 }{source_id}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_source, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_source, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.source_id))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetSourceId(source_id int64, new_source_id int64) { //gd:TileSet.set_source_id
@@ -1150,7 +1150,7 @@ func (self class) GetSource(source_id int64) [1]gdclass.TileSetSource { //gd:Til
 }
 func (self class) SetTileShape(shape TileShape) { //gd:TileSet.set_tile_shape
 	r_args := struct{ shape TileShape }{shape}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tile_shape, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_tile_shape, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.shape))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTileShape() TileShape { //gd:TileSet.get_tile_shape
@@ -1162,7 +1162,7 @@ func (self class) GetTileShape() TileShape { //gd:TileSet.get_tile_shape
 }
 func (self class) SetTileLayout(layout TileLayout) { //gd:TileSet.set_tile_layout
 	r_args := struct{ layout TileLayout }{layout}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tile_layout, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_tile_layout, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.layout))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTileLayout() TileLayout { //gd:TileSet.get_tile_layout
@@ -1174,7 +1174,7 @@ func (self class) GetTileLayout() TileLayout { //gd:TileSet.get_tile_layout
 }
 func (self class) SetTileOffsetAxis(alignment TileOffsetAxis) { //gd:TileSet.set_tile_offset_axis
 	r_args := struct{ alignment TileOffsetAxis }{alignment}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tile_offset_axis, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_tile_offset_axis, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.alignment))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTileOffsetAxis() TileOffsetAxis { //gd:TileSet.get_tile_offset_axis
@@ -1198,7 +1198,7 @@ func (self class) GetTileSize() Vector2i.XY { //gd:TileSet.get_tile_size
 }
 func (self class) SetUvClipping(uv_clipping bool) { //gd:TileSet.set_uv_clipping
 	r_args := struct{ uv_clipping bool }{uv_clipping}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_uv_clipping, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_uv_clipping, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.uv_clipping))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUvClipping() bool { //gd:TileSet.is_uv_clipping
@@ -1217,7 +1217,7 @@ func (self class) GetOcclusionLayersCount() int64 { //gd:TileSet.get_occlusion_l
 }
 func (self class) AddOcclusionLayer(to_position int64) { //gd:TileSet.add_occlusion_layer
 	r_args := struct{ to_position int64 }{to_position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_occlusion_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.add_occlusion_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.to_position))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MoveOcclusionLayer(layer_index int64, to_position int64) { //gd:TileSet.move_occlusion_layer
@@ -1230,7 +1230,7 @@ func (self class) MoveOcclusionLayer(layer_index int64, to_position int64) { //g
 }
 func (self class) RemoveOcclusionLayer(layer_index int64) { //gd:TileSet.remove_occlusion_layer
 	r_args := struct{ layer_index int64 }{layer_index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_occlusion_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_occlusion_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.layer_index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetOcclusionLayerLightMask(layer_index int64, light_mask int64) { //gd:TileSet.set_occlusion_layer_light_mask
@@ -1272,7 +1272,7 @@ func (self class) GetPhysicsLayersCount() int64 { //gd:TileSet.get_physics_layer
 }
 func (self class) AddPhysicsLayer(to_position int64) { //gd:TileSet.add_physics_layer
 	r_args := struct{ to_position int64 }{to_position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_physics_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.add_physics_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.to_position))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MovePhysicsLayer(layer_index int64, to_position int64) { //gd:TileSet.move_physics_layer
@@ -1285,7 +1285,7 @@ func (self class) MovePhysicsLayer(layer_index int64, to_position int64) { //gd:
 }
 func (self class) RemovePhysicsLayer(layer_index int64) { //gd:TileSet.remove_physics_layer
 	r_args := struct{ layer_index int64 }{layer_index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_physics_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_physics_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.layer_index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetPhysicsLayerCollisionLayer(layer_index int64, layer int64) { //gd:TileSet.set_physics_layer_collision_layer
@@ -1358,7 +1358,7 @@ func (self class) GetTerrainSetsCount() int64 { //gd:TileSet.get_terrain_sets_co
 }
 func (self class) AddTerrainSet(to_position int64) { //gd:TileSet.add_terrain_set
 	r_args := struct{ to_position int64 }{to_position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_terrain_set, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.add_terrain_set, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.to_position))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MoveTerrainSet(terrain_set int64, to_position int64) { //gd:TileSet.move_terrain_set
@@ -1371,7 +1371,7 @@ func (self class) MoveTerrainSet(terrain_set int64, to_position int64) { //gd:Ti
 }
 func (self class) RemoveTerrainSet(terrain_set int64) { //gd:TileSet.remove_terrain_set
 	r_args := struct{ terrain_set int64 }{terrain_set}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_terrain_set, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_terrain_set, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.terrain_set))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetTerrainSetMode(terrain_set int64, mode TerrainMode) { //gd:TileSet.set_terrain_set_mode
@@ -1423,7 +1423,7 @@ func (self class) RemoveTerrain(terrain_set int64, terrain_index int64) { //gd:T
 }
 func (self class) ClearTerrains(terrain_set int64) { //gd:TileSet.clear_terrains
 	r_args := struct{ terrain_set int64 }{terrain_set}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_terrains, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.clear_terrains, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.terrain_set))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetTerrainName(terrain_set int64, terrain_index int64, name String.Readable) { //gd:TileSet.set_terrain_name
@@ -1474,7 +1474,7 @@ func (self class) GetNavigationLayersCount() int64 { //gd:TileSet.get_navigation
 }
 func (self class) AddNavigationLayer(to_position int64) { //gd:TileSet.add_navigation_layer
 	r_args := struct{ to_position int64 }{to_position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_navigation_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.add_navigation_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.to_position))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MoveNavigationLayer(layer_index int64, to_position int64) { //gd:TileSet.move_navigation_layer
@@ -1487,7 +1487,7 @@ func (self class) MoveNavigationLayer(layer_index int64, to_position int64) { //
 }
 func (self class) RemoveNavigationLayer(layer_index int64) { //gd:TileSet.remove_navigation_layer
 	r_args := struct{ layer_index int64 }{layer_index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_navigation_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_navigation_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.layer_index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetNavigationLayerLayers(layer_index int64, layers int64) { //gd:TileSet.set_navigation_layer_layers
@@ -1533,7 +1533,7 @@ func (self class) GetCustomDataLayersCount() int64 { //gd:TileSet.get_custom_dat
 }
 func (self class) AddCustomDataLayer(to_position int64) { //gd:TileSet.add_custom_data_layer
 	r_args := struct{ to_position int64 }{to_position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_custom_data_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.add_custom_data_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.to_position))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) MoveCustomDataLayer(layer_index int64, to_position int64) { //gd:TileSet.move_custom_data_layer
@@ -1546,7 +1546,7 @@ func (self class) MoveCustomDataLayer(layer_index int64, to_position int64) { //
 }
 func (self class) RemoveCustomDataLayer(layer_index int64) { //gd:TileSet.remove_custom_data_layer
 	r_args := struct{ layer_index int64 }{layer_index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_custom_data_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_custom_data_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.layer_index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCustomDataLayerByName(layer_name String.Readable) int64 { //gd:TileSet.get_custom_data_layer_by_name
@@ -1620,7 +1620,7 @@ func (self class) HasSourceLevelTileProxy(source_from int64) bool { //gd:TileSet
 }
 func (self class) RemoveSourceLevelTileProxy(source_from int64) { //gd:TileSet.remove_source_level_tile_proxy
 	r_args := struct{ source_from int64 }{source_from}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_source_level_tile_proxy, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_source_level_tile_proxy, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.source_from))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetCoordsLevelTileProxy(source_from int64, coords_from Vector2i.XY, source_to int64, coords_to Vector2i.XY) { //gd:TileSet.set_coords_level_tile_proxy
@@ -1745,7 +1745,7 @@ func (self class) GetPattern(index int64) [1]gdclass.TileMapPattern { //gd:TileS
 }
 func (self class) RemovePattern(index int64) { //gd:TileSet.remove_pattern
 	r_args := struct{ index int64 }{index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_pattern, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_pattern, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPatternsCount() int64 { //gd:TileSet.get_patterns_count

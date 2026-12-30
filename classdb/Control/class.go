@@ -3782,7 +3782,7 @@ func (self class) GetCombinedMinimumSize() Vector2.XY { //gd:Control.get_combine
 }
 func (self class) SetPropagateMaximumSize(enable bool) { //gd:Control.set_propagate_maximum_size
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_propagate_maximum_size, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_propagate_maximum_size, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPropagatingMaximumSize() bool { //gd:Control.is_propagating_maximum_size
@@ -3869,12 +3869,12 @@ func (self class) SetAnchorAndOffset(side Rect2.Side, anchor float64, offset flo
 }
 func (self class) SetBegin(position Vector2.XY) { //gd:Control.set_begin
 	r_args := struct{ position Vector2.XY }{position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_begin, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_begin, r_args.position.X, r_args.position.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetEnd(position Vector2.XY) { //gd:Control.set_end
 	r_args := struct{ position Vector2.XY }{position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_end, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_end, r_args.position.X, r_args.position.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetPosition(position Vector2.XY, keep_offsets bool) { //gd:Control.set_position
@@ -3900,12 +3900,12 @@ func (self class) ResetSize() { //gd:Control.reset_size
 }
 func (self class) SetCustomMaximumSize(size Vector2.XY) { //gd:Control.set_custom_maximum_size
 	r_args := struct{ size Vector2.XY }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_custom_maximum_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_custom_maximum_size, r_args.size.X, r_args.size.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetCustomMinimumSize(size Vector2.XY) { //gd:Control.set_custom_minimum_size
 	r_args := struct{ size Vector2.XY }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_custom_minimum_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_custom_minimum_size, r_args.size.X, r_args.size.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetGlobalPosition(position Vector2.XY, keep_offsets bool) { //gd:Control.set_global_position
@@ -3918,27 +3918,27 @@ func (self class) SetGlobalPosition(position Vector2.XY, keep_offsets bool) { //
 }
 func (self class) SetRotation(radians float64) { //gd:Control.set_rotation
 	r_args := struct{ radians float64 }{radians}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.radians))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetRotationDegrees(degrees float64) { //gd:Control.set_rotation_degrees
 	r_args := struct{ degrees float64 }{degrees}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_rotation_degrees, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_rotation_degrees, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.degrees))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetScale(scale Vector2.XY) { //gd:Control.set_scale
 	r_args := struct{ scale Vector2.XY }{scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_scale, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_scale, r_args.scale.X, r_args.scale.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetPivotOffset(pivot_offset Vector2.XY) { //gd:Control.set_pivot_offset
 	r_args := struct{ pivot_offset Vector2.XY }{pivot_offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_pivot_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_pivot_offset, r_args.pivot_offset.X, r_args.pivot_offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetPivotOffsetRatio(ratio Vector2.XY) { //gd:Control.set_pivot_offset_ratio
 	r_args := struct{ ratio Vector2.XY }{ratio}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_pivot_offset_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_pivot_offset_ratio, r_args.ratio.X, r_args.ratio.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBegin() Vector2.XY { //gd:Control.get_begin
@@ -4062,7 +4062,7 @@ func (self class) GetGlobalRect() Rect2.PositionSize { //gd:Control.get_global_r
 }
 func (self class) SetFocusMode(mode FocusMode) { //gd:Control.set_focus_mode
 	r_args := struct{ mode FocusMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_focus_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_focus_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFocusMode() FocusMode { //gd:Control.get_focus_mode
@@ -4081,7 +4081,7 @@ func (self class) GetFocusModeWithOverride() FocusMode { //gd:Control.get_focus_
 }
 func (self class) SetFocusBehaviorRecursive(focus_behavior_recursive FocusBehaviorRecursive) { //gd:Control.set_focus_behavior_recursive
 	r_args := struct{ focus_behavior_recursive FocusBehaviorRecursive }{focus_behavior_recursive}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_focus_behavior_recursive, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_focus_behavior_recursive, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.focus_behavior_recursive))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFocusBehaviorRecursive() FocusBehaviorRecursive { //gd:Control.get_focus_behavior_recursive
@@ -4100,7 +4100,7 @@ func (self class) HasFocus(ignore_hidden_focus bool) bool { //gd:Control.has_foc
 }
 func (self class) GrabFocus(hide_focus bool) { //gd:Control.grab_focus
 	r_args := struct{ hide_focus bool }{hide_focus}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.grab_focus, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.grab_focus, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.hide_focus))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ReleaseFocus() { //gd:Control.release_focus
@@ -4137,7 +4137,7 @@ func (self class) PlayThemeSound(stream [1]gdclass.AudioStream) { //gd:Control.p
 }
 func (self class) SetHSizeFlags(flags SizeFlags) { //gd:Control.set_h_size_flags
 	r_args := struct{ flags SizeFlags }{flags}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_h_size_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_h_size_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.flags))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHSizeFlags() SizeFlags { //gd:Control.get_h_size_flags
@@ -4149,7 +4149,7 @@ func (self class) GetHSizeFlags() SizeFlags { //gd:Control.get_h_size_flags
 }
 func (self class) SetStretchRatio(ratio float64) { //gd:Control.set_stretch_ratio
 	r_args := struct{ ratio float64 }{ratio}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stretch_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_stretch_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.ratio))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStretchRatio() float64 { //gd:Control.get_stretch_ratio
@@ -4161,7 +4161,7 @@ func (self class) GetStretchRatio() float64 { //gd:Control.get_stretch_ratio
 }
 func (self class) SetVSizeFlags(flags SizeFlags) { //gd:Control.set_v_size_flags
 	r_args := struct{ flags SizeFlags }{flags}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_v_size_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_v_size_flags, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.flags))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVSizeFlags() SizeFlags { //gd:Control.get_v_size_flags
@@ -4173,7 +4173,7 @@ func (self class) GetVSizeFlags() SizeFlags { //gd:Control.get_v_size_flags
 }
 func (self class) SetOffsetTransformEnabled(enabled bool) { //gd:Control.set_offset_transform_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_offset_transform_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_offset_transform_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsOffsetTransformEnabled() bool { //gd:Control.is_offset_transform_enabled
@@ -4185,7 +4185,7 @@ func (self class) IsOffsetTransformEnabled() bool { //gd:Control.is_offset_trans
 }
 func (self class) SetOffsetTransformPosition(offset Vector2.XY) { //gd:Control.set_offset_transform_position
 	r_args := struct{ offset Vector2.XY }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_offset_transform_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_offset_transform_position, r_args.offset.X, r_args.offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffsetTransformPosition() Vector2.XY { //gd:Control.get_offset_transform_position
@@ -4197,7 +4197,7 @@ func (self class) GetOffsetTransformPosition() Vector2.XY { //gd:Control.get_off
 }
 func (self class) SetOffsetTransformPositionRatio(offset Vector2.XY) { //gd:Control.set_offset_transform_position_ratio
 	r_args := struct{ offset Vector2.XY }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_offset_transform_position_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_offset_transform_position_ratio, r_args.offset.X, r_args.offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffsetTransformPositionRatio() Vector2.XY { //gd:Control.get_offset_transform_position_ratio
@@ -4209,7 +4209,7 @@ func (self class) GetOffsetTransformPositionRatio() Vector2.XY { //gd:Control.ge
 }
 func (self class) SetOffsetTransformScale(scale Vector2.XY) { //gd:Control.set_offset_transform_scale
 	r_args := struct{ scale Vector2.XY }{scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_offset_transform_scale, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_offset_transform_scale, r_args.scale.X, r_args.scale.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffsetTransformScale() Vector2.XY { //gd:Control.get_offset_transform_scale
@@ -4221,7 +4221,7 @@ func (self class) GetOffsetTransformScale() Vector2.XY { //gd:Control.get_offset
 }
 func (self class) SetOffsetTransformRotation(rotation float64) { //gd:Control.set_offset_transform_rotation
 	r_args := struct{ rotation float64 }{rotation}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_offset_transform_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_offset_transform_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.rotation))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffsetTransformRotation() float64 { //gd:Control.get_offset_transform_rotation
@@ -4233,7 +4233,7 @@ func (self class) GetOffsetTransformRotation() float64 { //gd:Control.get_offset
 }
 func (self class) SetOffsetTransformPivot(pivot Vector2.XY) { //gd:Control.set_offset_transform_pivot
 	r_args := struct{ pivot Vector2.XY }{pivot}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_offset_transform_pivot, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_offset_transform_pivot, r_args.pivot.X, r_args.pivot.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffsetTransformPivot() Vector2.XY { //gd:Control.get_offset_transform_pivot
@@ -4245,7 +4245,7 @@ func (self class) GetOffsetTransformPivot() Vector2.XY { //gd:Control.get_offset
 }
 func (self class) SetOffsetTransformPivotRatio(pivot Vector2.XY) { //gd:Control.set_offset_transform_pivot_ratio
 	r_args := struct{ pivot Vector2.XY }{pivot}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_offset_transform_pivot_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_offset_transform_pivot_ratio, r_args.pivot.X, r_args.pivot.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffsetTransformPivotRatio() Vector2.XY { //gd:Control.get_offset_transform_pivot_ratio
@@ -4257,7 +4257,7 @@ func (self class) GetOffsetTransformPivotRatio() Vector2.XY { //gd:Control.get_o
 }
 func (self class) SetOffsetTransformVisualOnly(enabled bool) { //gd:Control.set_offset_transform_visual_only
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_offset_transform_visual_only, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_offset_transform_visual_only, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsOffsetTransformVisualOnly() bool { //gd:Control.is_offset_transform_visual_only
@@ -4666,7 +4666,7 @@ func (self class) GetParentControl() [1]gdclass.Control { //gd:Control.get_paren
 }
 func (self class) SetHGrowDirection(direction GrowDirection) { //gd:Control.set_h_grow_direction
 	r_args := struct{ direction GrowDirection }{direction}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_h_grow_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_h_grow_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.direction))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHGrowDirection() GrowDirection { //gd:Control.get_h_grow_direction
@@ -4678,7 +4678,7 @@ func (self class) GetHGrowDirection() GrowDirection { //gd:Control.get_h_grow_di
 }
 func (self class) SetVGrowDirection(direction GrowDirection) { //gd:Control.set_v_grow_direction
 	r_args := struct{ direction GrowDirection }{direction}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_v_grow_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_v_grow_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.direction))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVGrowDirection() GrowDirection { //gd:Control.get_v_grow_direction
@@ -4690,7 +4690,7 @@ func (self class) GetVGrowDirection() GrowDirection { //gd:Control.get_v_grow_di
 }
 func (self class) SetTooltipAutoTranslateMode(mode Node.AutoTranslateMode) { //gd:Control.set_tooltip_auto_translate_mode
 	r_args := struct{ mode Node.AutoTranslateMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tooltip_auto_translate_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_tooltip_auto_translate_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTooltipAutoTranslateMode() Node.AutoTranslateMode { //gd:Control.get_tooltip_auto_translate_mode
@@ -4735,7 +4735,7 @@ func (self class) GetTranslationContext() String.Name { //gd:Control.get_transla
 }
 func (self class) SetDefaultCursorShape(shape CursorShape) { //gd:Control.set_default_cursor_shape
 	r_args := struct{ shape CursorShape }{shape}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_default_cursor_shape, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_default_cursor_shape, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.shape))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDefaultCursorShape() CursorShape { //gd:Control.get_default_cursor_shape
@@ -4844,7 +4844,7 @@ func (self class) SetAccessibilityLive(mode AccessibilityServer.AccessibilityLiv
 	r_args := struct {
 		mode AccessibilityServer.AccessibilityLiveMode
 	}{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_accessibility_live, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_accessibility_live, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAccessibilityLive() AccessibilityServer.AccessibilityLiveMode { //gd:Control.get_accessibility_live
@@ -4908,7 +4908,7 @@ func (self class) GetAccessibilityFlowToNodes() Array.Contains[Path.ToNode] { //
 }
 func (self class) SetMouseFilter(filter MouseFilter) { //gd:Control.set_mouse_filter
 	r_args := struct{ filter MouseFilter }{filter}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mouse_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_mouse_filter, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.filter))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMouseFilter() MouseFilter { //gd:Control.get_mouse_filter
@@ -4927,7 +4927,7 @@ func (self class) GetMouseFilterWithOverride() MouseFilter { //gd:Control.get_mo
 }
 func (self class) SetMouseBehaviorRecursive(mouse_behavior_recursive MouseBehaviorRecursive) { //gd:Control.set_mouse_behavior_recursive
 	r_args := struct{ mouse_behavior_recursive MouseBehaviorRecursive }{mouse_behavior_recursive}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mouse_behavior_recursive, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_mouse_behavior_recursive, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mouse_behavior_recursive))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMouseBehaviorRecursive() MouseBehaviorRecursive { //gd:Control.get_mouse_behavior_recursive
@@ -4939,7 +4939,7 @@ func (self class) GetMouseBehaviorRecursive() MouseBehaviorRecursive { //gd:Cont
 }
 func (self class) SetForcePassScrollEvents(force_pass_scroll_events bool) { //gd:Control.set_force_pass_scroll_events
 	r_args := struct{ force_pass_scroll_events bool }{force_pass_scroll_events}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_force_pass_scroll_events, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_force_pass_scroll_events, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.force_pass_scroll_events))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsForcePassScrollEvents() bool { //gd:Control.is_force_pass_scroll_events
@@ -4951,7 +4951,7 @@ func (self class) IsForcePassScrollEvents() bool { //gd:Control.is_force_pass_sc
 }
 func (self class) SetClipContents(enable bool) { //gd:Control.set_clip_contents
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_clip_contents, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_clip_contents, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsClippingContents() bool { //gd:Control.is_clipping_contents
@@ -4993,7 +4993,7 @@ func (self class) IsDragSuccessful() bool { //gd:Control.is_drag_successful
 }
 func (self class) WarpMouse(position Vector2.XY) { //gd:Control.warp_mouse
 	r_args := struct{ position Vector2.XY }{position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.warp_mouse, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.warp_mouse, r_args.position.X, r_args.position.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetShortcutContext(node [1]gdclass.Node) { //gd:Control.set_shortcut_context
@@ -5021,7 +5021,7 @@ func (self class) UpdateMinimumSize() { //gd:Control.update_minimum_size
 }
 func (self class) SetLayoutDirection(direction LayoutDirection) { //gd:Control.set_layout_direction
 	r_args := struct{ direction LayoutDirection }{direction}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_layout_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_layout_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.direction))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLayoutDirection() LayoutDirection { //gd:Control.get_layout_direction
@@ -5040,7 +5040,7 @@ func (self class) IsLayoutRtl() bool { //gd:Control.is_layout_rtl
 }
 func (self class) SetAutoTranslate(enable bool) { //gd:Control.set_auto_translate
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_auto_translate, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_auto_translate, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAutoTranslating() bool { //gd:Control.is_auto_translating
@@ -5052,7 +5052,7 @@ func (self class) IsAutoTranslating() bool { //gd:Control.is_auto_translating
 }
 func (self class) SetLocalizeNumeralSystem(enable bool) { //gd:Control.set_localize_numeral_system
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_localize_numeral_system, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_localize_numeral_system, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsLocalizingNumeralSystem() bool { //gd:Control.is_localizing_numeral_system

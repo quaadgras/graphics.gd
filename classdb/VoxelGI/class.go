@@ -326,7 +326,7 @@ func (self class) GetProbeData() [1]gdclass.VoxelGIData { //gd:VoxelGI.get_probe
 }
 func (self class) SetSubdiv(subdiv Subdiv) { //gd:VoxelGI.set_subdiv
 	r_args := struct{ subdiv Subdiv }{subdiv}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_subdiv, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_subdiv, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.subdiv))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSubdiv() Subdiv { //gd:VoxelGI.get_subdiv

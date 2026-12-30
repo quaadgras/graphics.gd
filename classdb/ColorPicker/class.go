@@ -433,7 +433,7 @@ func (self class) IsDeferredMode() bool { //gd:ColorPicker.is_deferred_mode
 }
 func (self class) SetColorMode(color_mode ColorModeType) { //gd:ColorPicker.set_color_mode
 	r_args := struct{ color_mode ColorModeType }{color_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_color_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_color_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.color_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetColorMode() ColorModeType { //gd:ColorPicker.get_color_mode
@@ -445,7 +445,7 @@ func (self class) GetColorMode() ColorModeType { //gd:ColorPicker.get_color_mode
 }
 func (self class) SetEditAlpha(show bool) { //gd:ColorPicker.set_edit_alpha
 	r_args := struct{ show bool }{show}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_edit_alpha, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_edit_alpha, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.show))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEditingAlpha() bool { //gd:ColorPicker.is_editing_alpha
@@ -457,7 +457,7 @@ func (self class) IsEditingAlpha() bool { //gd:ColorPicker.is_editing_alpha
 }
 func (self class) SetEditIntensity(show bool) { //gd:ColorPicker.set_edit_intensity
 	r_args := struct{ show bool }{show}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_edit_intensity, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_edit_intensity, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.show))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEditingIntensity() bool { //gd:ColorPicker.is_editing_intensity
@@ -469,7 +469,7 @@ func (self class) IsEditingIntensity() bool { //gd:ColorPicker.is_editing_intens
 }
 func (self class) SetCanAddSwatches(enabled bool) { //gd:ColorPicker.set_can_add_swatches
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_can_add_swatches, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_can_add_swatches, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AreSwatchesEnabled() bool { //gd:ColorPicker.are_swatches_enabled
@@ -481,7 +481,7 @@ func (self class) AreSwatchesEnabled() bool { //gd:ColorPicker.are_swatches_enab
 }
 func (self class) SetPresetsVisible(visible bool) { //gd:ColorPicker.set_presets_visible
 	r_args := struct{ visible bool }{visible}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_presets_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_presets_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.visible))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ArePresetsVisible() bool { //gd:ColorPicker.are_presets_visible
@@ -493,7 +493,7 @@ func (self class) ArePresetsVisible() bool { //gd:ColorPicker.are_presets_visibl
 }
 func (self class) SetModesVisible(visible bool) { //gd:ColorPicker.set_modes_visible
 	r_args := struct{ visible bool }{visible}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_modes_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_modes_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.visible))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AreModesVisible() bool { //gd:ColorPicker.are_modes_visible
@@ -505,7 +505,7 @@ func (self class) AreModesVisible() bool { //gd:ColorPicker.are_modes_visible
 }
 func (self class) SetSamplerVisible(visible bool) { //gd:ColorPicker.set_sampler_visible
 	r_args := struct{ visible bool }{visible}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sampler_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sampler_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.visible))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsSamplerVisible() bool { //gd:ColorPicker.is_sampler_visible
@@ -517,7 +517,7 @@ func (self class) IsSamplerVisible() bool { //gd:ColorPicker.is_sampler_visible
 }
 func (self class) SetSlidersVisible(visible bool) { //gd:ColorPicker.set_sliders_visible
 	r_args := struct{ visible bool }{visible}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sliders_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sliders_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.visible))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AreSlidersVisible() bool { //gd:ColorPicker.are_sliders_visible
@@ -529,7 +529,7 @@ func (self class) AreSlidersVisible() bool { //gd:ColorPicker.are_sliders_visibl
 }
 func (self class) SetHexVisible(visible bool) { //gd:ColorPicker.set_hex_visible
 	r_args := struct{ visible bool }{visible}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_hex_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_hex_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.visible))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsHexVisible() bool { //gd:ColorPicker.is_hex_visible
@@ -575,7 +575,7 @@ func (self class) GetRecentPresets() Packed.Array[Color.RGBA] { //gd:ColorPicker
 }
 func (self class) SetPickerShape(shape PickerShapeType) { //gd:ColorPicker.set_picker_shape
 	r_args := struct{ shape PickerShapeType }{shape}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_picker_shape, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_picker_shape, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.shape))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPickerShape() PickerShapeType { //gd:ColorPicker.get_picker_shape

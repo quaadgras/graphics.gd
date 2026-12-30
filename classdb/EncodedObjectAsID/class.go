@@ -190,7 +190,7 @@ func (self Instance) SetObjectId(value int) Instance { //gd:EncodedObjectAsID.ob
 
 func (self class) SetObjectId(id int64) { //gd:EncodedObjectAsID.set_object_id
 	r_args := struct{ id int64 }{id}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_object_id, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_object_id, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.id))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetObjectId() int64 { //gd:EncodedObjectAsID.get_object_id

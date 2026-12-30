@@ -428,7 +428,7 @@ func (self class) GetTexture() [1]gdclass.Texture2D { //gd:Sprite2D.get_texture
 }
 func (self class) SetCentered(centered bool) { //gd:Sprite2D.set_centered
 	r_args := struct{ centered bool }{centered}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_centered, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_centered, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.centered))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCentered() bool { //gd:Sprite2D.is_centered
@@ -440,7 +440,7 @@ func (self class) IsCentered() bool { //gd:Sprite2D.is_centered
 }
 func (self class) SetOffset(offset Vector2.XY) { //gd:Sprite2D.set_offset
 	r_args := struct{ offset Vector2.XY }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_offset, r_args.offset.X, r_args.offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffset() Vector2.XY { //gd:Sprite2D.get_offset
@@ -452,7 +452,7 @@ func (self class) GetOffset() Vector2.XY { //gd:Sprite2D.get_offset
 }
 func (self class) SetFlipH(flip_h bool) { //gd:Sprite2D.set_flip_h
 	r_args := struct{ flip_h bool }{flip_h}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flip_h, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_flip_h, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.flip_h))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFlippedH() bool { //gd:Sprite2D.is_flipped_h
@@ -464,7 +464,7 @@ func (self class) IsFlippedH() bool { //gd:Sprite2D.is_flipped_h
 }
 func (self class) SetFlipV(flip_v bool) { //gd:Sprite2D.set_flip_v
 	r_args := struct{ flip_v bool }{flip_v}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flip_v, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_flip_v, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.flip_v))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFlippedV() bool { //gd:Sprite2D.is_flipped_v
@@ -476,7 +476,7 @@ func (self class) IsFlippedV() bool { //gd:Sprite2D.is_flipped_v
 }
 func (self class) SetRegionEnabled(enabled bool) { //gd:Sprite2D.set_region_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_region_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_region_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsRegionEnabled() bool { //gd:Sprite2D.is_region_enabled
@@ -507,7 +507,7 @@ func (self class) GetRegionRect() Rect2.PositionSize { //gd:Sprite2D.get_region_
 }
 func (self class) SetRegionFilterClipEnabled(enabled bool) { //gd:Sprite2D.set_region_filter_clip_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_region_filter_clip_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_region_filter_clip_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsRegionFilterClipEnabled() bool { //gd:Sprite2D.is_region_filter_clip_enabled
@@ -519,7 +519,7 @@ func (self class) IsRegionFilterClipEnabled() bool { //gd:Sprite2D.is_region_fil
 }
 func (self class) SetFrame(frame_ int64) { //gd:Sprite2D.set_frame
 	r_args := struct{ frame_ int64 }{frame_}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_frame, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_frame, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.frame_))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFrame() int64 { //gd:Sprite2D.get_frame
@@ -543,7 +543,7 @@ func (self class) GetFrameCoords() Vector2i.XY { //gd:Sprite2D.get_frame_coords
 }
 func (self class) SetVframes(vframes int64) { //gd:Sprite2D.set_vframes
 	r_args := struct{ vframes int64 }{vframes}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vframes, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_vframes, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.vframes))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVframes() int64 { //gd:Sprite2D.get_vframes
@@ -555,7 +555,7 @@ func (self class) GetVframes() int64 { //gd:Sprite2D.get_vframes
 }
 func (self class) SetHframes(hframes int64) { //gd:Sprite2D.set_hframes
 	r_args := struct{ hframes int64 }{hframes}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_hframes, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_hframes, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.hframes))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHframes() int64 { //gd:Sprite2D.get_hframes

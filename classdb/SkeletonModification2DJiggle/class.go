@@ -500,7 +500,7 @@ func (self class) GetTargetNode() Path.ToNode { //gd:SkeletonModification2DJiggl
 }
 func (self class) SetJiggleDataChainLength(length int64) { //gd:SkeletonModification2DJiggle.set_jiggle_data_chain_length
 	r_args := struct{ length int64 }{length}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_jiggle_data_chain_length, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_jiggle_data_chain_length, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.length))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetJiggleDataChainLength() int64 { //gd:SkeletonModification2DJiggle.get_jiggle_data_chain_length
@@ -512,7 +512,7 @@ func (self class) GetJiggleDataChainLength() int64 { //gd:SkeletonModification2D
 }
 func (self class) SetStiffness(stiffness float64) { //gd:SkeletonModification2DJiggle.set_stiffness
 	r_args := struct{ stiffness float64 }{stiffness}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stiffness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_stiffness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.stiffness))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStiffness() float64 { //gd:SkeletonModification2DJiggle.get_stiffness
@@ -524,7 +524,7 @@ func (self class) GetStiffness() float64 { //gd:SkeletonModification2DJiggle.get
 }
 func (self class) SetMass(mass float64) { //gd:SkeletonModification2DJiggle.set_mass
 	r_args := struct{ mass float64 }{mass}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mass, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_mass, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.mass))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMass() float64 { //gd:SkeletonModification2DJiggle.get_mass
@@ -536,7 +536,7 @@ func (self class) GetMass() float64 { //gd:SkeletonModification2DJiggle.get_mass
 }
 func (self class) SetDamping(damping float64) { //gd:SkeletonModification2DJiggle.set_damping
 	r_args := struct{ damping float64 }{damping}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_damping, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_damping, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.damping))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDamping() float64 { //gd:SkeletonModification2DJiggle.get_damping
@@ -548,7 +548,7 @@ func (self class) GetDamping() float64 { //gd:SkeletonModification2DJiggle.get_d
 }
 func (self class) SetUseGravity(use_gravity bool) { //gd:SkeletonModification2DJiggle.set_use_gravity
 	r_args := struct{ use_gravity bool }{use_gravity}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_gravity, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_gravity, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.use_gravity))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUseGravity() bool { //gd:SkeletonModification2DJiggle.get_use_gravity
@@ -560,7 +560,7 @@ func (self class) GetUseGravity() bool { //gd:SkeletonModification2DJiggle.get_u
 }
 func (self class) SetGravity(gravity Vector2.XY) { //gd:SkeletonModification2DJiggle.set_gravity
 	r_args := struct{ gravity Vector2.XY }{gravity}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_gravity, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_gravity, r_args.gravity.X, r_args.gravity.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGravity() Vector2.XY { //gd:SkeletonModification2DJiggle.get_gravity
@@ -572,7 +572,7 @@ func (self class) GetGravity() Vector2.XY { //gd:SkeletonModification2DJiggle.ge
 }
 func (self class) SetUseColliders(use_colliders bool) { //gd:SkeletonModification2DJiggle.set_use_colliders
 	r_args := struct{ use_colliders bool }{use_colliders}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_colliders, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_colliders, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.use_colliders))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUseColliders() bool { //gd:SkeletonModification2DJiggle.get_use_colliders

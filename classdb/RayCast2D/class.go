@@ -458,7 +458,7 @@ func (self Instance) SetCollideWithBodies(value bool) Instance { //gd:RayCast2D.
 
 func (self class) SetEnabled(enabled bool) { //gd:RayCast2D.set_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEnabled() bool { //gd:RayCast2D.is_enabled
@@ -470,7 +470,7 @@ func (self class) IsEnabled() bool { //gd:RayCast2D.is_enabled
 }
 func (self class) SetTargetPosition(local_point Vector2.XY) { //gd:RayCast2D.set_target_position
 	r_args := struct{ local_point Vector2.XY }{local_point}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_target_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_target_position, r_args.local_point.X, r_args.local_point.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTargetPosition() Vector2.XY { //gd:RayCast2D.get_target_position
@@ -583,7 +583,7 @@ func (self class) GetCollisionMaskValue(layer_number int64) bool { //gd:RayCast2
 }
 func (self class) SetExcludeParentBody(mask bool) { //gd:RayCast2D.set_exclude_parent_body
 	r_args := struct{ mask bool }{mask}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_exclude_parent_body, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_exclude_parent_body, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.mask))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetExcludeParentBody() bool { //gd:RayCast2D.get_exclude_parent_body

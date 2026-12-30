@@ -315,7 +315,7 @@ func (self Instance) SetScreenVelocity(value Vector2.XY) Instance { //gd:InputEv
 
 func (self class) SetTilt(tilt Vector2.XY) { //gd:InputEventMouseMotion.set_tilt
 	r_args := struct{ tilt Vector2.XY }{tilt}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tilt, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_tilt, r_args.tilt.X, r_args.tilt.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTilt() Vector2.XY { //gd:InputEventMouseMotion.get_tilt
@@ -351,7 +351,7 @@ func (self class) GetPenInverted() bool { //gd:InputEventMouseMotion.get_pen_inv
 }
 func (self class) SetRelative(relative Vector2.XY) { //gd:InputEventMouseMotion.set_relative
 	r_args := struct{ relative Vector2.XY }{relative}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_relative, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_relative, r_args.relative.X, r_args.relative.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRelative() Vector2.XY { //gd:InputEventMouseMotion.get_relative
@@ -363,7 +363,7 @@ func (self class) GetRelative() Vector2.XY { //gd:InputEventMouseMotion.get_rela
 }
 func (self class) SetScreenRelative(relative Vector2.XY) { //gd:InputEventMouseMotion.set_screen_relative
 	r_args := struct{ relative Vector2.XY }{relative}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_screen_relative, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_screen_relative, r_args.relative.X, r_args.relative.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetScreenRelative() Vector2.XY { //gd:InputEventMouseMotion.get_screen_relative
@@ -375,7 +375,7 @@ func (self class) GetScreenRelative() Vector2.XY { //gd:InputEventMouseMotion.ge
 }
 func (self class) SetVelocity(velocity Vector2.XY) { //gd:InputEventMouseMotion.set_velocity
 	r_args := struct{ velocity Vector2.XY }{velocity}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_velocity, r_args.velocity.X, r_args.velocity.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVelocity() Vector2.XY { //gd:InputEventMouseMotion.get_velocity
@@ -387,7 +387,7 @@ func (self class) GetVelocity() Vector2.XY { //gd:InputEventMouseMotion.get_velo
 }
 func (self class) SetScreenVelocity(velocity Vector2.XY) { //gd:InputEventMouseMotion.set_screen_velocity
 	r_args := struct{ velocity Vector2.XY }{velocity}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_screen_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_screen_velocity, r_args.velocity.X, r_args.velocity.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetScreenVelocity() Vector2.XY { //gd:InputEventMouseMotion.get_screen_velocity

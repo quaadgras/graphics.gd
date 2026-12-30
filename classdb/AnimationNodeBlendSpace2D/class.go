@@ -568,7 +568,7 @@ func (self class) FindBlendPointByName(name String.Name) int64 { //gd:AnimationN
 }
 func (self class) RemoveBlendPoint(point int64) { //gd:AnimationNodeBlendSpace2D.remove_blend_point
 	r_args := struct{ point int64 }{point}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_blend_point, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_blend_point, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.point))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBlendPointCount() int64 { //gd:AnimationNodeBlendSpace2D.get_blend_point_count
@@ -608,7 +608,7 @@ func (self class) GetTrianglePoint(triangle int64, point int64) int64 { //gd:Ani
 }
 func (self class) RemoveTriangle(triangle int64) { //gd:AnimationNodeBlendSpace2D.remove_triangle
 	r_args := struct{ triangle int64 }{triangle}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_triangle, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_triangle, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.triangle))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTriangleCount() int64 { //gd:AnimationNodeBlendSpace2D.get_triangle_count
@@ -620,7 +620,7 @@ func (self class) GetTriangleCount() int64 { //gd:AnimationNodeBlendSpace2D.get_
 }
 func (self class) SetMinSpace(min_space Vector2.XY) { //gd:AnimationNodeBlendSpace2D.set_min_space
 	r_args := struct{ min_space Vector2.XY }{min_space}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_min_space, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_min_space, r_args.min_space.X, r_args.min_space.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMinSpace() Vector2.XY { //gd:AnimationNodeBlendSpace2D.get_min_space
@@ -632,7 +632,7 @@ func (self class) GetMinSpace() Vector2.XY { //gd:AnimationNodeBlendSpace2D.get_
 }
 func (self class) SetMaxSpace(max_space Vector2.XY) { //gd:AnimationNodeBlendSpace2D.set_max_space
 	r_args := struct{ max_space Vector2.XY }{max_space}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_space, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_max_space, r_args.max_space.X, r_args.max_space.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxSpace() Vector2.XY { //gd:AnimationNodeBlendSpace2D.get_max_space
@@ -644,7 +644,7 @@ func (self class) GetMaxSpace() Vector2.XY { //gd:AnimationNodeBlendSpace2D.get_
 }
 func (self class) SetSnap(snap Vector2.XY) { //gd:AnimationNodeBlendSpace2D.set_snap
 	r_args := struct{ snap Vector2.XY }{snap}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_snap, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_snap, r_args.snap.X, r_args.snap.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSnap() Vector2.XY { //gd:AnimationNodeBlendSpace2D.get_snap
@@ -682,7 +682,7 @@ func (self class) GetYLabel() String.Readable { //gd:AnimationNodeBlendSpace2D.g
 }
 func (self class) SetAutoTriangles(enable bool) { //gd:AnimationNodeBlendSpace2D.set_auto_triangles
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_auto_triangles, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_auto_triangles, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAutoTriangles() bool { //gd:AnimationNodeBlendSpace2D.get_auto_triangles
@@ -718,7 +718,7 @@ func (self class) IsUsingSync() bool { //gd:AnimationNodeBlendSpace2D.is_using_s
 }
 func (self class) SetSyncMode(sync_mode SyncMode) { //gd:AnimationNodeBlendSpace2D.set_sync_mode
 	r_args := struct{ sync_mode SyncMode }{sync_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sync_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sync_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.sync_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSyncMode() SyncMode { //gd:AnimationNodeBlendSpace2D.get_sync_mode
@@ -730,7 +730,7 @@ func (self class) GetSyncMode() SyncMode { //gd:AnimationNodeBlendSpace2D.get_sy
 }
 func (self class) SetCyclicLength(length float64) { //gd:AnimationNodeBlendSpace2D.set_cyclic_length
 	r_args := struct{ length float64 }{length}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cyclic_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_cyclic_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.length))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCyclicLength() float64 { //gd:AnimationNodeBlendSpace2D.get_cyclic_length

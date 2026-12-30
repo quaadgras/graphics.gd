@@ -216,7 +216,7 @@ func (self Instance) SetFftSize(value FFTSize) Instance { //gd:AudioEffectPitchS
 
 func (self class) SetPitchScale(rate float64) { //gd:AudioEffectPitchShift.set_pitch_scale
 	r_args := struct{ rate float64 }{rate}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_pitch_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_pitch_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.rate))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPitchScale() float64 { //gd:AudioEffectPitchShift.get_pitch_scale
@@ -228,7 +228,7 @@ func (self class) GetPitchScale() float64 { //gd:AudioEffectPitchShift.get_pitch
 }
 func (self class) SetOversampling(amount int64) { //gd:AudioEffectPitchShift.set_oversampling
 	r_args := struct{ amount int64 }{amount}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_oversampling, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_oversampling, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.amount))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOversampling() int64 { //gd:AudioEffectPitchShift.get_oversampling
@@ -240,7 +240,7 @@ func (self class) GetOversampling() int64 { //gd:AudioEffectPitchShift.get_overs
 }
 func (self class) SetFftSize(size FFTSize) { //gd:AudioEffectPitchShift.set_fft_size
 	r_args := struct{ size FFTSize }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fft_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fft_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFftSize() FFTSize { //gd:AudioEffectPitchShift.get_fft_size

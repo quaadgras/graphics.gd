@@ -326,7 +326,7 @@ func (self class) Create(from Vector2.XY, to Vector2.XY, collision_mask int64, e
 }
 func (self class) SetFrom(from Vector2.XY) { //gd:PhysicsRayQueryParameters2D.set_from
 	r_args := struct{ from Vector2.XY }{from}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_from, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_from, r_args.from.X, r_args.from.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFrom() Vector2.XY { //gd:PhysicsRayQueryParameters2D.get_from
@@ -338,7 +338,7 @@ func (self class) GetFrom() Vector2.XY { //gd:PhysicsRayQueryParameters2D.get_fr
 }
 func (self class) SetTo(to Vector2.XY) { //gd:PhysicsRayQueryParameters2D.set_to
 	r_args := struct{ to Vector2.XY }{to}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_to, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_to, r_args.to.X, r_args.to.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTo() Vector2.XY { //gd:PhysicsRayQueryParameters2D.get_to

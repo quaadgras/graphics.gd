@@ -505,7 +505,7 @@ func (self class) GetScaleBaseBone() String.Name { //gd:SkeletonProfile.get_scal
 }
 func (self class) SetGroupSize(size int64) { //gd:SkeletonProfile.set_group_size
 	r_args := struct{ size int64 }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_group_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_group_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGroupSize() int64 { //gd:SkeletonProfile.get_group_size
@@ -549,7 +549,7 @@ func (self class) SetTexture(group_idx int64, texture [1]gdclass.Texture2D) { //
 }
 func (self class) SetBoneSize(size int64) { //gd:SkeletonProfile.set_bone_size
 	r_args := struct{ size int64 }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bone_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bone_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBoneSize() int64 { //gd:SkeletonProfile.get_bone_size

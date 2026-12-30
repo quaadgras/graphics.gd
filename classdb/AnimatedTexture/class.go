@@ -318,7 +318,7 @@ func (self Instance) SetSpeedScale(value Float.X) Instance { //gd:AnimatedTextur
 
 func (self class) SetFrames(frames int64) { //gd:AnimatedTexture.set_frames
 	r_args := struct{ frames int64 }{frames}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_frames, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_frames, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.frames))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFrames() int64 { //gd:AnimatedTexture.get_frames
@@ -330,7 +330,7 @@ func (self class) GetFrames() int64 { //gd:AnimatedTexture.get_frames
 }
 func (self class) SetCurrentFrame(frame_ int64) { //gd:AnimatedTexture.set_current_frame
 	r_args := struct{ frame_ int64 }{frame_}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_current_frame, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_current_frame, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.frame_))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCurrentFrame() int64 { //gd:AnimatedTexture.get_current_frame
@@ -366,7 +366,7 @@ func (self class) GetOneShot() bool { //gd:AnimatedTexture.get_one_shot
 }
 func (self class) SetSpeedScale(scale float64) { //gd:AnimatedTexture.set_speed_scale
 	r_args := struct{ scale float64 }{scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_speed_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_speed_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSpeedScale() float64 { //gd:AnimatedTexture.get_speed_scale

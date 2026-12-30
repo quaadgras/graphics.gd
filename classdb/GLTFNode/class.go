@@ -599,7 +599,7 @@ func (self class) SetChildren(children Packed.Array[int32]) { //gd:GLTFNode.set_
 }
 func (self class) AppendChildIndex(child_index int64) { //gd:GLTFNode.append_child_index
 	r_args := struct{ child_index int64 }{child_index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.append_child_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.append_child_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.child_index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLight() int64 { //gd:GLTFNode.get_light

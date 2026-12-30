@@ -197,7 +197,7 @@ func (self Instance) SetPressed(value bool) Instance { //gd:InputEventJoypadButt
 
 func (self class) SetButtonIndex(button_index Input.JoyButton) { //gd:InputEventJoypadButton.set_button_index
 	r_args := struct{ button_index Input.JoyButton }{button_index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_button_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_button_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.button_index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetButtonIndex() Input.JoyButton { //gd:InputEventJoypadButton.get_button_index

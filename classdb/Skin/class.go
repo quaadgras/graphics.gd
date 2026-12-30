@@ -272,7 +272,7 @@ func New() Instance {
 
 func (self class) SetBindCount(bind_count int64) { //gd:Skin.set_bind_count
 	r_args := struct{ bind_count int64 }{bind_count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bind_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bind_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.bind_count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBindCount() int64 { //gd:Skin.get_bind_count

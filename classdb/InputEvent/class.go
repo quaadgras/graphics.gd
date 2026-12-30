@@ -472,7 +472,7 @@ func (self Instance) SetDevice(value int) Instance { //gd:InputEvent.device
 
 func (self class) SetDevice(device int64) { //gd:InputEvent.set_device
 	r_args := struct{ device int64 }{device}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_device, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_device, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.device))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDevice() int64 { //gd:InputEvent.get_device

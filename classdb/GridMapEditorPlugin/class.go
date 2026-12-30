@@ -307,7 +307,7 @@ func (self class) GetSelectedCells() Array.Any { //gd:GridMapEditorPlugin.get_se
 }
 func (self class) SetSelectedPaletteItem(item int64) { //gd:GridMapEditorPlugin.set_selected_palette_item
 	r_args := struct{ item int64 }{item}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_selected_palette_item, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_selected_palette_item, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.item))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSelectedPaletteItem() int64 { //gd:GridMapEditorPlugin.get_selected_palette_item

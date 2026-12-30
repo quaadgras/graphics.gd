@@ -206,7 +206,7 @@ func (self Instance) SetInitialOffset(value Float.X) Instance { //gd:GrooveJoint
 
 func (self class) SetLength(length float64) { //gd:GrooveJoint2D.set_length
 	r_args := struct{ length float64 }{length}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.length))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLength() float64 { //gd:GrooveJoint2D.get_length
@@ -218,7 +218,7 @@ func (self class) GetLength() float64 { //gd:GrooveJoint2D.get_length
 }
 func (self class) SetInitialOffset(offset float64) { //gd:GrooveJoint2D.set_initial_offset
 	r_args := struct{ offset float64 }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_initial_offset, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_initial_offset, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.offset))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInitialOffset() float64 { //gd:GrooveJoint2D.get_initial_offset

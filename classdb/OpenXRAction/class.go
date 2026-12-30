@@ -232,7 +232,7 @@ func (self class) GetLocalizedName() String.Readable { //gd:OpenXRAction.get_loc
 }
 func (self class) SetActionType(action_type ActionType) { //gd:OpenXRAction.set_action_type
 	r_args := struct{ action_type ActionType }{action_type}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_action_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_action_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.action_type))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetActionType() ActionType { //gd:OpenXRAction.get_action_type

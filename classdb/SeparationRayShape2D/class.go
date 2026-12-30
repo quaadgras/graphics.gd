@@ -202,7 +202,7 @@ func (self Instance) SetSlideOnSlope(value bool) Instance { //gd:SeparationRaySh
 
 func (self class) SetLength(length float64) { //gd:SeparationRayShape2D.set_length
 	r_args := struct{ length float64 }{length}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.length))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLength() float64 { //gd:SeparationRayShape2D.get_length
@@ -214,7 +214,7 @@ func (self class) GetLength() float64 { //gd:SeparationRayShape2D.get_length
 }
 func (self class) SetSlideOnSlope(active bool) { //gd:SeparationRayShape2D.set_slide_on_slope
 	r_args := struct{ active bool }{active}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_slide_on_slope, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_slide_on_slope, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.active))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSlideOnSlope() bool { //gd:SeparationRayShape2D.get_slide_on_slope

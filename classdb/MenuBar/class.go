@@ -410,7 +410,7 @@ func (self class) SetDisableShortcuts(disabled bool) { //gd:MenuBar.set_disable_
 }
 func (self class) SetPreferGlobalMenu(enabled bool) { //gd:MenuBar.set_prefer_global_menu
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_prefer_global_menu, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_prefer_global_menu, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPreferGlobalMenu() bool { //gd:MenuBar.is_prefer_global_menu
@@ -436,7 +436,7 @@ func (self class) GetMenuCount() int64 { //gd:MenuBar.get_menu_count
 }
 func (self class) SetTextDirection(direction Control.TextDirection) { //gd:MenuBar.set_text_direction
 	r_args := struct{ direction Control.TextDirection }{direction}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_text_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_text_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.direction))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTextDirection() Control.TextDirection { //gd:MenuBar.get_text_direction
@@ -461,7 +461,7 @@ func (self class) GetLanguage() String.Readable { //gd:MenuBar.get_language
 }
 func (self class) SetFlat(enabled bool) { //gd:MenuBar.set_flat
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flat, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_flat, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFlat() bool { //gd:MenuBar.is_flat
@@ -473,7 +473,7 @@ func (self class) IsFlat() bool { //gd:MenuBar.is_flat
 }
 func (self class) SetStartIndex(enabled int64) { //gd:MenuBar.set_start_index
 	r_args := struct{ enabled int64 }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_start_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_start_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStartIndex() int64 { //gd:MenuBar.get_start_index

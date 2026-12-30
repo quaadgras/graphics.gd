@@ -315,7 +315,7 @@ func (self class) GetBuffer() int64 { //gd:GLTFBufferView.get_buffer
 }
 func (self class) SetBuffer(buffer int64) { //gd:GLTFBufferView.set_buffer
 	r_args := struct{ buffer int64 }{buffer}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_buffer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_buffer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.buffer))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetByteOffset() int64 { //gd:GLTFBufferView.get_byte_offset

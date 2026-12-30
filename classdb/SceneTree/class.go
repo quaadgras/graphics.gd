@@ -938,7 +938,7 @@ func (self class) GetEditedSceneRoot() [1]gdclass.Node { //gd:SceneTree.get_edit
 }
 func (self class) SetPause(enable bool) { //gd:SceneTree.set_pause
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_pause, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_pause, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPaused() bool { //gd:SceneTree.is_paused
@@ -990,12 +990,12 @@ func (self class) GetFrame() int64 { //gd:SceneTree.get_frame
 }
 func (self class) Quit(exit_code int64) { //gd:SceneTree.quit
 	r_args := struct{ exit_code int64 }{exit_code}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.quit, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.quit, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.exit_code))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetPhysicsInterpolationEnabled(enabled bool) { //gd:SceneTree.set_physics_interpolation_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_physics_interpolation_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_physics_interpolation_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPhysicsInterpolationEnabled() bool { //gd:SceneTree.is_physics_interpolation_enabled
@@ -1206,7 +1206,7 @@ func (self class) GetMultiplayer(for_path Path.ToNode) [1]gdclass.MultiplayerAPI
 }
 func (self class) SetMultiplayerPollEnabled(enabled bool) { //gd:SceneTree.set_multiplayer_poll_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_multiplayer_poll_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_multiplayer_poll_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsMultiplayerPollEnabled() bool { //gd:SceneTree.is_multiplayer_poll_enabled

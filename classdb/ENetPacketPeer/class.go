@@ -353,17 +353,17 @@ func New() Instance {
 
 func (self class) PeerDisconnect(data int64) { //gd:ENetPacketPeer.peer_disconnect
 	r_args := struct{ data int64 }{data}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.peer_disconnect, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.peer_disconnect, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.data))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) PeerDisconnectLater(data int64) { //gd:ENetPacketPeer.peer_disconnect_later
 	r_args := struct{ data int64 }{data}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.peer_disconnect_later, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.peer_disconnect_later, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.data))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) PeerDisconnectNow(data int64) { //gd:ENetPacketPeer.peer_disconnect_now
 	r_args := struct{ data int64 }{data}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.peer_disconnect_now, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.peer_disconnect_now, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.data))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Ping() { //gd:ENetPacketPeer.ping
@@ -373,7 +373,7 @@ func (self class) Ping() { //gd:ENetPacketPeer.ping
 }
 func (self class) PingInterval(ping_interval int64) { //gd:ENetPacketPeer.ping_interval
 	r_args := struct{ ping_interval int64 }{ping_interval}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.ping_interval, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.ping_interval, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.ping_interval))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Reset() { //gd:ENetPacketPeer.reset

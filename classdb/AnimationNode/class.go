@@ -704,7 +704,7 @@ func (self class) AddInput(name String.Readable) bool { //gd:AnimationNode.add_i
 }
 func (self class) RemoveInput(index int64) { //gd:AnimationNode.remove_input
 	r_args := struct{ index int64 }{index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_input, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_input, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetInputName(input int64, name String.Readable) bool { //gd:AnimationNode.set_input_name

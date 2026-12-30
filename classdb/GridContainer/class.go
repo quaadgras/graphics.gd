@@ -193,7 +193,7 @@ func (self Instance) SetColumns(value int) Instance { //gd:GridContainer.columns
 
 func (self class) SetColumns(columns int64) { //gd:GridContainer.set_columns
 	r_args := struct{ columns int64 }{columns}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_columns, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_columns, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.columns))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetColumns() int64 { //gd:GridContainer.get_columns

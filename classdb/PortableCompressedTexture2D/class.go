@@ -302,7 +302,7 @@ func (self class) GetCompressionMode() CompressionMode { //gd:PortableCompressed
 }
 func (self class) SetSizeOverride(size Vector2.XY) { //gd:PortableCompressedTexture2D.set_size_override
 	r_args := struct{ size Vector2.XY }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_size_override, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_size_override, r_args.size.X, r_args.size.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSizeOverride() Vector2.XY { //gd:PortableCompressedTexture2D.get_size_override
@@ -314,7 +314,7 @@ func (self class) GetSizeOverride() Vector2.XY { //gd:PortableCompressedTexture2
 }
 func (self class) SetKeepCompressedBuffer(keep bool) { //gd:PortableCompressedTexture2D.set_keep_compressed_buffer
 	r_args := struct{ keep bool }{keep}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_keep_compressed_buffer, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_keep_compressed_buffer, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.keep))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsKeepingCompressedBuffer() bool { //gd:PortableCompressedTexture2D.is_keeping_compressed_buffer

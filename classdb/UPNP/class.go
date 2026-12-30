@@ -485,7 +485,7 @@ func (self class) SetDevice(index int64, device [1]gdclass.UPNPDevice) { //gd:UP
 }
 func (self class) RemoveDevice(index int64) { //gd:UPNP.remove_device
 	r_args := struct{ index int64 }{index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_device, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_device, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ClearDevices() { //gd:UPNP.clear_devices
@@ -560,7 +560,7 @@ func (self class) GetDiscoverMulticastIf() String.Readable { //gd:UPNP.get_disco
 }
 func (self class) SetDiscoverLocalPort(port int64) { //gd:UPNP.set_discover_local_port
 	r_args := struct{ port int64 }{port}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_discover_local_port, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_discover_local_port, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.port))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDiscoverLocalPort() int64 { //gd:UPNP.get_discover_local_port
@@ -572,7 +572,7 @@ func (self class) GetDiscoverLocalPort() int64 { //gd:UPNP.get_discover_local_po
 }
 func (self class) SetDiscoverIpv6(ipv6 bool) { //gd:UPNP.set_discover_ipv6
 	r_args := struct{ ipv6 bool }{ipv6}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_discover_ipv6, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_discover_ipv6, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.ipv6))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsDiscoverIpv6() bool { //gd:UPNP.is_discover_ipv6

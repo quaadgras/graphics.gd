@@ -410,7 +410,7 @@ func (self class) GetRid() RID.Any { //gd:NavigationLink2D.get_rid
 }
 func (self class) SetEnabled(enabled bool) { //gd:NavigationLink2D.set_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEnabled() bool { //gd:NavigationLink2D.is_enabled
@@ -434,7 +434,7 @@ func (self class) GetNavigationMap() RID.Any { //gd:NavigationLink2D.get_navigat
 }
 func (self class) SetBidirectional(bidirectional bool) { //gd:NavigationLink2D.set_bidirectional
 	r_args := struct{ bidirectional bool }{bidirectional}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bidirectional, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bidirectional, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.bidirectional))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsBidirectional() bool { //gd:NavigationLink2D.is_bidirectional
@@ -446,7 +446,7 @@ func (self class) IsBidirectional() bool { //gd:NavigationLink2D.is_bidirectiona
 }
 func (self class) SetNavigationLayers(navigation_layers int64) { //gd:NavigationLink2D.set_navigation_layers
 	r_args := struct{ navigation_layers int64 }{navigation_layers}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_navigation_layers, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_navigation_layers, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.navigation_layers))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNavigationLayers() int64 { //gd:NavigationLink2D.get_navigation_layers
@@ -473,7 +473,7 @@ func (self class) GetNavigationLayerValue(layer_number int64) bool { //gd:Naviga
 }
 func (self class) SetStartPosition(position Vector2.XY) { //gd:NavigationLink2D.set_start_position
 	r_args := struct{ position Vector2.XY }{position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_start_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_start_position, r_args.position.X, r_args.position.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStartPosition() Vector2.XY { //gd:NavigationLink2D.get_start_position
@@ -485,7 +485,7 @@ func (self class) GetStartPosition() Vector2.XY { //gd:NavigationLink2D.get_star
 }
 func (self class) SetEndPosition(position Vector2.XY) { //gd:NavigationLink2D.set_end_position
 	r_args := struct{ position Vector2.XY }{position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_end_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_end_position, r_args.position.X, r_args.position.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEndPosition() Vector2.XY { //gd:NavigationLink2D.get_end_position
@@ -497,7 +497,7 @@ func (self class) GetEndPosition() Vector2.XY { //gd:NavigationLink2D.get_end_po
 }
 func (self class) SetGlobalStartPosition(position Vector2.XY) { //gd:NavigationLink2D.set_global_start_position
 	r_args := struct{ position Vector2.XY }{position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_global_start_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_global_start_position, r_args.position.X, r_args.position.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlobalStartPosition() Vector2.XY { //gd:NavigationLink2D.get_global_start_position
@@ -509,7 +509,7 @@ func (self class) GetGlobalStartPosition() Vector2.XY { //gd:NavigationLink2D.ge
 }
 func (self class) SetGlobalEndPosition(position Vector2.XY) { //gd:NavigationLink2D.set_global_end_position
 	r_args := struct{ position Vector2.XY }{position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_global_end_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_global_end_position, r_args.position.X, r_args.position.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGlobalEndPosition() Vector2.XY { //gd:NavigationLink2D.get_global_end_position
@@ -521,7 +521,7 @@ func (self class) GetGlobalEndPosition() Vector2.XY { //gd:NavigationLink2D.get_
 }
 func (self class) SetEnterCost(enter_cost float64) { //gd:NavigationLink2D.set_enter_cost
 	r_args := struct{ enter_cost float64 }{enter_cost}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_enter_cost, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_enter_cost, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.enter_cost))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEnterCost() float64 { //gd:NavigationLink2D.get_enter_cost
@@ -533,7 +533,7 @@ func (self class) GetEnterCost() float64 { //gd:NavigationLink2D.get_enter_cost
 }
 func (self class) SetTravelCost(travel_cost float64) { //gd:NavigationLink2D.set_travel_cost
 	r_args := struct{ travel_cost float64 }{travel_cost}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_travel_cost, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_travel_cost, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.travel_cost))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTravelCost() float64 { //gd:NavigationLink2D.get_travel_cost

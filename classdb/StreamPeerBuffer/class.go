@@ -245,7 +245,7 @@ func (self Instance) SetDataArray(value []byte) Instance { //gd:StreamPeerBuffer
 
 func (self class) SeekTo(position int64) { //gd:StreamPeerBuffer.seek
 	r_args := struct{ position int64 }{position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.seek, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.seek, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.position))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSize() int64 { //gd:StreamPeerBuffer.get_size
@@ -264,7 +264,7 @@ func (self class) GetPosition() int64 { //gd:StreamPeerBuffer.get_position
 }
 func (self class) Resize(size int64) { //gd:StreamPeerBuffer.resize
 	r_args := struct{ size int64 }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.resize, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.resize, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetDataArray(data Packed.Bytes) { //gd:StreamPeerBuffer.set_data_array

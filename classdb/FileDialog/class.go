@@ -967,7 +967,7 @@ func (self class) SetOptionDefault(option int64, default_value_index int64) { //
 }
 func (self class) SetOptionCount(count int64) { //gd:FileDialog.set_option_count
 	r_args := struct{ count int64 }{count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_option_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_option_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOptionCount() int64 { //gd:FileDialog.get_option_count
@@ -1036,7 +1036,7 @@ func (self class) SetCurrentPath(path String.Readable) { //gd:FileDialog.set_cur
 }
 func (self class) SetFileMode(mode FileMode) { //gd:FileDialog.set_file_mode
 	r_args := struct{ mode FileMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_file_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_file_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFileMode() FileMode { //gd:FileDialog.get_file_mode
@@ -1048,7 +1048,7 @@ func (self class) GetFileMode() FileMode { //gd:FileDialog.get_file_mode
 }
 func (self class) SetDisplayMode(mode DisplayMode) { //gd:FileDialog.set_display_mode
 	r_args := struct{ mode DisplayMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_display_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_display_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDisplayMode() DisplayMode { //gd:FileDialog.get_display_mode
@@ -1074,7 +1074,7 @@ func (self class) GetLineEdit() [1]gdclass.LineEdit { //gd:FileDialog.get_line_e
 }
 func (self class) SetAccess(access Access) { //gd:FileDialog.set_access
 	r_args := struct{ access Access }{access}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_access, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_access, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.access))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAccess() Access { //gd:FileDialog.get_access
@@ -1099,7 +1099,7 @@ func (self class) GetRootSubfolder() String.Readable { //gd:FileDialog.get_root_
 }
 func (self class) SetShowHiddenFiles(show bool) { //gd:FileDialog.set_show_hidden_files
 	r_args := struct{ show bool }{show}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_show_hidden_files, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_show_hidden_files, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.show))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsShowingHiddenFiles() bool { //gd:FileDialog.is_showing_hidden_files
@@ -1111,7 +1111,7 @@ func (self class) IsShowingHiddenFiles() bool { //gd:FileDialog.is_showing_hidde
 }
 func (self class) SetUseNativeDialog(native bool) { //gd:FileDialog.set_use_native_dialog
 	r_args := struct{ native bool }{native}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_native_dialog, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_native_dialog, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.native))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUseNativeDialog() bool { //gd:FileDialog.get_use_native_dialog

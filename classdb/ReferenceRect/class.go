@@ -242,7 +242,7 @@ func (self class) GetBorderWidth() float64 { //gd:ReferenceRect.get_border_width
 }
 func (self class) SetBorderWidth(width float64) { //gd:ReferenceRect.set_border_width
 	r_args := struct{ width float64 }{width}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_border_width, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_border_width, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.width))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEditorOnly() bool { //gd:ReferenceRect.get_editor_only
@@ -254,7 +254,7 @@ func (self class) GetEditorOnly() bool { //gd:ReferenceRect.get_editor_only
 }
 func (self class) SetEditorOnly(enabled bool) { //gd:ReferenceRect.set_editor_only
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_editor_only, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_editor_only, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsReferenceRect() Advanced                 { return Advanced(o) }

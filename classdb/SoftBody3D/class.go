@@ -567,7 +567,7 @@ func (self class) GetPhysicsRid() RID.Any { //gd:SoftBody3D.get_physics_rid
 }
 func (self class) SetCollisionMask(collision_mask int64) { //gd:SoftBody3D.set_collision_mask
 	r_args := struct{ collision_mask int64 }{collision_mask}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collision_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.collision_mask))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionMask() int64 { //gd:SoftBody3D.get_collision_mask
@@ -579,7 +579,7 @@ func (self class) GetCollisionMask() int64 { //gd:SoftBody3D.get_collision_mask
 }
 func (self class) SetCollisionLayer(collision_layer int64) { //gd:SoftBody3D.set_collision_layer
 	r_args := struct{ collision_layer int64 }{collision_layer}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collision_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.collision_layer))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionLayer() int64 { //gd:SoftBody3D.get_collision_layer
@@ -634,7 +634,7 @@ func (self class) GetParentCollisionIgnore() Path.ToNode { //gd:SoftBody3D.get_p
 }
 func (self class) SetDisableMode(mode DisableMode) { //gd:SoftBody3D.set_disable_mode
 	r_args := struct{ mode DisableMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_disable_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_disable_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDisableMode() DisableMode { //gd:SoftBody3D.get_disable_mode
@@ -665,7 +665,7 @@ func (self class) RemoveCollisionExceptionWith(body [1]gdclass.Node) { //gd:Soft
 }
 func (self class) SetSimulationPrecision(simulation_precision int64) { //gd:SoftBody3D.set_simulation_precision
 	r_args := struct{ simulation_precision int64 }{simulation_precision}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_simulation_precision, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_simulation_precision, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.simulation_precision))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSimulationPrecision() int64 { //gd:SoftBody3D.get_simulation_precision
@@ -677,7 +677,7 @@ func (self class) GetSimulationPrecision() int64 { //gd:SoftBody3D.get_simulatio
 }
 func (self class) SetTotalMass(mass float64) { //gd:SoftBody3D.set_total_mass
 	r_args := struct{ mass float64 }{mass}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_total_mass, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_total_mass, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.mass))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTotalMass() float64 { //gd:SoftBody3D.get_total_mass
@@ -689,7 +689,7 @@ func (self class) GetTotalMass() float64 { //gd:SoftBody3D.get_total_mass
 }
 func (self class) SetLinearStiffness(linear_stiffness float64) { //gd:SoftBody3D.set_linear_stiffness
 	r_args := struct{ linear_stiffness float64 }{linear_stiffness}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_linear_stiffness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_linear_stiffness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.linear_stiffness))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLinearStiffness() float64 { //gd:SoftBody3D.get_linear_stiffness
@@ -701,7 +701,7 @@ func (self class) GetLinearStiffness() float64 { //gd:SoftBody3D.get_linear_stif
 }
 func (self class) SetShrinkingFactor(shrinking_factor float64) { //gd:SoftBody3D.set_shrinking_factor
 	r_args := struct{ shrinking_factor float64 }{shrinking_factor}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shrinking_factor, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_shrinking_factor, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.shrinking_factor))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetShrinkingFactor() float64 { //gd:SoftBody3D.get_shrinking_factor
@@ -713,7 +713,7 @@ func (self class) GetShrinkingFactor() float64 { //gd:SoftBody3D.get_shrinking_f
 }
 func (self class) SetPressureCoefficient(pressure_coefficient float64) { //gd:SoftBody3D.set_pressure_coefficient
 	r_args := struct{ pressure_coefficient float64 }{pressure_coefficient}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_pressure_coefficient, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_pressure_coefficient, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.pressure_coefficient))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPressureCoefficient() float64 { //gd:SoftBody3D.get_pressure_coefficient
@@ -725,7 +725,7 @@ func (self class) GetPressureCoefficient() float64 { //gd:SoftBody3D.get_pressur
 }
 func (self class) SetDampingCoefficient(damping_coefficient float64) { //gd:SoftBody3D.set_damping_coefficient
 	r_args := struct{ damping_coefficient float64 }{damping_coefficient}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_damping_coefficient, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_damping_coefficient, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.damping_coefficient))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDampingCoefficient() float64 { //gd:SoftBody3D.get_damping_coefficient
@@ -737,7 +737,7 @@ func (self class) GetDampingCoefficient() float64 { //gd:SoftBody3D.get_damping_
 }
 func (self class) SetDragCoefficient(drag_coefficient float64) { //gd:SoftBody3D.set_drag_coefficient
 	r_args := struct{ drag_coefficient float64 }{drag_coefficient}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_drag_coefficient, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_drag_coefficient, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.drag_coefficient))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDragCoefficient() float64 { //gd:SoftBody3D.get_drag_coefficient
@@ -807,7 +807,7 @@ func (self class) GetPointCount() int64 { //gd:SoftBody3D.get_point_count
 }
 func (self class) SetRayPickable(ray_pickable bool) { //gd:SoftBody3D.set_ray_pickable
 	r_args := struct{ ray_pickable bool }{ray_pickable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ray_pickable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ray_pickable, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.ray_pickable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsRayPickable() bool { //gd:SoftBody3D.is_ray_pickable

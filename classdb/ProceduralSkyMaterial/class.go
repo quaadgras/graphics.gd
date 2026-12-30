@@ -435,7 +435,7 @@ func (self class) GetSkyHorizonColor() Color.RGBA { //gd:ProceduralSkyMaterial.g
 }
 func (self class) SetSkyCurve(curve float64) { //gd:ProceduralSkyMaterial.set_sky_curve
 	r_args := struct{ curve float64 }{curve}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sky_curve, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sky_curve, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.curve))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSkyCurve() float64 { //gd:ProceduralSkyMaterial.get_sky_curve
@@ -447,7 +447,7 @@ func (self class) GetSkyCurve() float64 { //gd:ProceduralSkyMaterial.get_sky_cur
 }
 func (self class) SetSkyEnergyMultiplier(multiplier float64) { //gd:ProceduralSkyMaterial.set_sky_energy_multiplier
 	r_args := struct{ multiplier float64 }{multiplier}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sky_energy_multiplier, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sky_energy_multiplier, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.multiplier))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSkyEnergyMultiplier() float64 { //gd:ProceduralSkyMaterial.get_sky_energy_multiplier
@@ -508,7 +508,7 @@ func (self class) GetGroundHorizonColor() Color.RGBA { //gd:ProceduralSkyMateria
 }
 func (self class) SetGroundCurve(curve float64) { //gd:ProceduralSkyMaterial.set_ground_curve
 	r_args := struct{ curve float64 }{curve}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ground_curve, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ground_curve, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.curve))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGroundCurve() float64 { //gd:ProceduralSkyMaterial.get_ground_curve
@@ -520,7 +520,7 @@ func (self class) GetGroundCurve() float64 { //gd:ProceduralSkyMaterial.get_grou
 }
 func (self class) SetGroundEnergyMultiplier(energy float64) { //gd:ProceduralSkyMaterial.set_ground_energy_multiplier
 	r_args := struct{ energy float64 }{energy}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ground_energy_multiplier, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ground_energy_multiplier, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.energy))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGroundEnergyMultiplier() float64 { //gd:ProceduralSkyMaterial.get_ground_energy_multiplier
@@ -532,7 +532,7 @@ func (self class) GetGroundEnergyMultiplier() float64 { //gd:ProceduralSkyMateri
 }
 func (self class) SetSunAngleMax(degrees float64) { //gd:ProceduralSkyMaterial.set_sun_angle_max
 	r_args := struct{ degrees float64 }{degrees}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sun_angle_max, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sun_angle_max, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.degrees))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSunAngleMax() float64 { //gd:ProceduralSkyMaterial.get_sun_angle_max
@@ -544,7 +544,7 @@ func (self class) GetSunAngleMax() float64 { //gd:ProceduralSkyMaterial.get_sun_
 }
 func (self class) SetSunCurve(curve float64) { //gd:ProceduralSkyMaterial.set_sun_curve
 	r_args := struct{ curve float64 }{curve}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sun_curve, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sun_curve, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.curve))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSunCurve() float64 { //gd:ProceduralSkyMaterial.get_sun_curve
@@ -556,7 +556,7 @@ func (self class) GetSunCurve() float64 { //gd:ProceduralSkyMaterial.get_sun_cur
 }
 func (self class) SetUseDebanding(use_debanding bool) { //gd:ProceduralSkyMaterial.set_use_debanding
 	r_args := struct{ use_debanding bool }{use_debanding}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_debanding, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_debanding, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.use_debanding))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUseDebanding() bool { //gd:ProceduralSkyMaterial.get_use_debanding
@@ -568,7 +568,7 @@ func (self class) GetUseDebanding() bool { //gd:ProceduralSkyMaterial.get_use_de
 }
 func (self class) SetEnergyMultiplier(multiplier float64) { //gd:ProceduralSkyMaterial.set_energy_multiplier
 	r_args := struct{ multiplier float64 }{multiplier}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_energy_multiplier, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_energy_multiplier, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.multiplier))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEnergyMultiplier() float64 { //gd:ProceduralSkyMaterial.get_energy_multiplier

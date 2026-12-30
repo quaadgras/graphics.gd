@@ -297,7 +297,7 @@ func (self Instance) SetSettingSize(value int) Instance { //gd:BoneSpaceAdjuster
 
 func (self class) SetUseBoneSkinScaleForAllBones(enabled bool) { //gd:BoneSpaceAdjuster3D.set_use_bone_skin_scale_for_all_bones
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_bone_skin_scale_for_all_bones, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_bone_skin_scale_for_all_bones, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AreAllBonesUsingBoneSkinScale() bool { //gd:BoneSpaceAdjuster3D.are_all_bones_using_bone_skin_scale
@@ -370,7 +370,7 @@ func (self class) GetBoneScale(index int64) Vector3.XYZ { //gd:BoneSpaceAdjuster
 }
 func (self class) SetSettingSize(size int64) { //gd:BoneSpaceAdjuster3D.set_setting_size
 	r_args := struct{ size int64 }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_setting_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_setting_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSettingSize() int64 { //gd:BoneSpaceAdjuster3D.get_setting_size

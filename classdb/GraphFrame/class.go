@@ -306,7 +306,7 @@ func (self class) GetTitlebarHbox() [1]gdclass.HBoxContainer { //gd:GraphFrame.g
 }
 func (self class) SetAutoshrinkEnabled(shrink bool) { //gd:GraphFrame.set_autoshrink_enabled
 	r_args := struct{ shrink bool }{shrink}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_autoshrink_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_autoshrink_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.shrink))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAutoshrinkEnabled() bool { //gd:GraphFrame.is_autoshrink_enabled
@@ -318,7 +318,7 @@ func (self class) IsAutoshrinkEnabled() bool { //gd:GraphFrame.is_autoshrink_ena
 }
 func (self class) SetAutoshrinkMargin(autoshrink_margin int64) { //gd:GraphFrame.set_autoshrink_margin
 	r_args := struct{ autoshrink_margin int64 }{autoshrink_margin}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_autoshrink_margin, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_autoshrink_margin, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.autoshrink_margin))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAutoshrinkMargin() int64 { //gd:GraphFrame.get_autoshrink_margin
@@ -342,7 +342,7 @@ func (self class) GetDragMargin() int64 { //gd:GraphFrame.get_drag_margin
 }
 func (self class) SetTintColorEnabled(enable bool) { //gd:GraphFrame.set_tint_color_enabled
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tint_color_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_tint_color_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsTintColorEnabled() bool { //gd:GraphFrame.is_tint_color_enabled

@@ -412,7 +412,7 @@ func (self class) GetNavigationMesh() [1]gdclass.NavigationMesh { //gd:Navigatio
 }
 func (self class) SetEnabled(enabled bool) { //gd:NavigationRegion3D.set_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEnabled() bool { //gd:NavigationRegion3D.is_enabled
@@ -436,7 +436,7 @@ func (self class) GetNavigationMap() RID.Any { //gd:NavigationRegion3D.get_navig
 }
 func (self class) SetUseEdgeConnections(enabled bool) { //gd:NavigationRegion3D.set_use_edge_connections
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_edge_connections, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_edge_connections, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUseEdgeConnections() bool { //gd:NavigationRegion3D.get_use_edge_connections
@@ -448,7 +448,7 @@ func (self class) GetUseEdgeConnections() bool { //gd:NavigationRegion3D.get_use
 }
 func (self class) SetNavigationLayers(navigation_layers int64) { //gd:NavigationRegion3D.set_navigation_layers
 	r_args := struct{ navigation_layers int64 }{navigation_layers}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_navigation_layers, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_navigation_layers, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.navigation_layers))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetNavigationLayers() int64 { //gd:NavigationRegion3D.get_navigation_layers
@@ -475,7 +475,7 @@ func (self class) GetNavigationLayerValue(layer_number int64) bool { //gd:Naviga
 }
 func (self class) SetEnterCost(enter_cost float64) { //gd:NavigationRegion3D.set_enter_cost
 	r_args := struct{ enter_cost float64 }{enter_cost}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_enter_cost, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_enter_cost, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.enter_cost))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEnterCost() float64 { //gd:NavigationRegion3D.get_enter_cost
@@ -487,7 +487,7 @@ func (self class) GetEnterCost() float64 { //gd:NavigationRegion3D.get_enter_cos
 }
 func (self class) SetTravelCost(travel_cost float64) { //gd:NavigationRegion3D.set_travel_cost
 	r_args := struct{ travel_cost float64 }{travel_cost}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_travel_cost, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_travel_cost, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.travel_cost))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTravelCost() float64 { //gd:NavigationRegion3D.get_travel_cost
@@ -499,7 +499,7 @@ func (self class) GetTravelCost() float64 { //gd:NavigationRegion3D.get_travel_c
 }
 func (self class) BakeNavigationMesh(on_thread bool) { //gd:NavigationRegion3D.bake_navigation_mesh
 	r_args := struct{ on_thread bool }{on_thread}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.bake_navigation_mesh, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.bake_navigation_mesh, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.on_thread))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsBaking() bool { //gd:NavigationRegion3D.is_baking

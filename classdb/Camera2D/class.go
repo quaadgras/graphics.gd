@@ -747,7 +747,7 @@ func (self Instance) SetEditorDrawDragMargin(value bool) Instance { //gd:Camera2
 
 func (self class) SetOffset(offset Vector2.XY) { //gd:Camera2D.set_offset
 	r_args := struct{ offset Vector2.XY }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_offset, r_args.offset.X, r_args.offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOffset() Vector2.XY { //gd:Camera2D.get_offset
@@ -759,7 +759,7 @@ func (self class) GetOffset() Vector2.XY { //gd:Camera2D.get_offset
 }
 func (self class) SetAnchorMode(anchor_mode AnchorMode) { //gd:Camera2D.set_anchor_mode
 	r_args := struct{ anchor_mode AnchorMode }{anchor_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_anchor_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_anchor_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.anchor_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAnchorMode() AnchorMode { //gd:Camera2D.get_anchor_mode
@@ -771,7 +771,7 @@ func (self class) GetAnchorMode() AnchorMode { //gd:Camera2D.get_anchor_mode
 }
 func (self class) SetIgnoreRotation(ignore bool) { //gd:Camera2D.set_ignore_rotation
 	r_args := struct{ ignore bool }{ignore}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ignore_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ignore_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.ignore))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsIgnoringRotation() bool { //gd:Camera2D.is_ignoring_rotation
@@ -783,7 +783,7 @@ func (self class) IsIgnoringRotation() bool { //gd:Camera2D.is_ignoring_rotation
 }
 func (self class) SetProcessCallback(mode Camera2DProcessCallback) { //gd:Camera2D.set_process_callback
 	r_args := struct{ mode Camera2DProcessCallback }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_process_callback, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_process_callback, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetProcessCallback() Camera2DProcessCallback { //gd:Camera2D.get_process_callback
@@ -795,7 +795,7 @@ func (self class) GetProcessCallback() Camera2DProcessCallback { //gd:Camera2D.g
 }
 func (self class) SetEnabled(enabled bool) { //gd:Camera2D.set_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsEnabled() bool { //gd:Camera2D.is_enabled
@@ -819,7 +819,7 @@ func (self class) IsCurrent() bool { //gd:Camera2D.is_current
 }
 func (self class) SetLimitEnabled(limit_enabled bool) { //gd:Camera2D.set_limit_enabled
 	r_args := struct{ limit_enabled bool }{limit_enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_limit_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_limit_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.limit_enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsLimitEnabled() bool { //gd:Camera2D.is_limit_enabled
@@ -846,7 +846,7 @@ func (self class) GetLimit(margin Rect2.Side) int64 { //gd:Camera2D.get_limit
 }
 func (self class) SetLimitSmoothingEnabled(limit_smoothing_enabled bool) { //gd:Camera2D.set_limit_smoothing_enabled
 	r_args := struct{ limit_smoothing_enabled bool }{limit_smoothing_enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_limit_smoothing_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_limit_smoothing_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.limit_smoothing_enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsLimitSmoothingEnabled() bool { //gd:Camera2D.is_limit_smoothing_enabled
@@ -882,7 +882,7 @@ func (self class) IsDragHorizontalEnabled() bool { //gd:Camera2D.is_drag_horizon
 }
 func (self class) SetDragVerticalOffset(offset float64) { //gd:Camera2D.set_drag_vertical_offset
 	r_args := struct{ offset float64 }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_drag_vertical_offset, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_drag_vertical_offset, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.offset))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDragVerticalOffset() float64 { //gd:Camera2D.get_drag_vertical_offset
@@ -942,7 +942,7 @@ func (self class) GetScreenRotation() float64 { //gd:Camera2D.get_screen_rotatio
 }
 func (self class) SetZoom(zoom Vector2.XY) { //gd:Camera2D.set_zoom
 	r_args := struct{ zoom Vector2.XY }{zoom}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_zoom, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_zoom, r_args.zoom.X, r_args.zoom.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetZoom() Vector2.XY { //gd:Camera2D.get_zoom
@@ -967,7 +967,7 @@ func (self class) GetCustomViewport() [1]gdclass.Node { //gd:Camera2D.get_custom
 }
 func (self class) SetPositionSmoothingSpeed(position_smoothing_speed float64) { //gd:Camera2D.set_position_smoothing_speed
 	r_args := struct{ position_smoothing_speed float64 }{position_smoothing_speed}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_position_smoothing_speed, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_position_smoothing_speed, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.position_smoothing_speed))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPositionSmoothingSpeed() float64 { //gd:Camera2D.get_position_smoothing_speed
@@ -1003,7 +1003,7 @@ func (self class) IsRotationSmoothingEnabled() bool { //gd:Camera2D.is_rotation_
 }
 func (self class) SetRotationSmoothingSpeed(speed float64) { //gd:Camera2D.set_rotation_smoothing_speed
 	r_args := struct{ speed float64 }{speed}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_rotation_smoothing_speed, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_rotation_smoothing_speed, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.speed))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRotationSmoothingSpeed() float64 { //gd:Camera2D.get_rotation_smoothing_speed
@@ -1030,7 +1030,7 @@ func (self class) Align() { //gd:Camera2D.align
 }
 func (self class) SetScreenDrawingEnabled(screen_drawing_enabled bool) { //gd:Camera2D.set_screen_drawing_enabled
 	r_args := struct{ screen_drawing_enabled bool }{screen_drawing_enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_screen_drawing_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_screen_drawing_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.screen_drawing_enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsScreenDrawingEnabled() bool { //gd:Camera2D.is_screen_drawing_enabled
@@ -1042,7 +1042,7 @@ func (self class) IsScreenDrawingEnabled() bool { //gd:Camera2D.is_screen_drawin
 }
 func (self class) SetLimitDrawingEnabled(limit_drawing_enabled bool) { //gd:Camera2D.set_limit_drawing_enabled
 	r_args := struct{ limit_drawing_enabled bool }{limit_drawing_enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_limit_drawing_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_limit_drawing_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.limit_drawing_enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsLimitDrawingEnabled() bool { //gd:Camera2D.is_limit_drawing_enabled
@@ -1054,7 +1054,7 @@ func (self class) IsLimitDrawingEnabled() bool { //gd:Camera2D.is_limit_drawing_
 }
 func (self class) SetMarginDrawingEnabled(margin_drawing_enabled bool) { //gd:Camera2D.set_margin_drawing_enabled
 	r_args := struct{ margin_drawing_enabled bool }{margin_drawing_enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_margin_drawing_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_margin_drawing_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.margin_drawing_enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsMarginDrawingEnabled() bool { //gd:Camera2D.is_margin_drawing_enabled

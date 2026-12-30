@@ -251,7 +251,7 @@ func (self class) RegisterFuture(future int64, on_success Callable.Function) [1]
 }
 func (self class) CancelFuture(future int64) { //gd:OpenXRFutureExtension.cancel_future
 	r_args := struct{ future int64 }{future}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.cancel_future, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.cancel_future, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.future))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsOpenXRFutureExtension() Advanced         { return Advanced(o) }

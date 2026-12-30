@@ -190,7 +190,7 @@ func (self Instance) SetPolyphony(value int) Instance { //gd:AudioStreamPolyphon
 
 func (self class) SetPolyphony(voices int64) { //gd:AudioStreamPolyphonic.set_polyphony
 	r_args := struct{ voices int64 }{voices}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_polyphony, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_polyphony, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.voices))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPolyphony() int64 { //gd:AudioStreamPolyphonic.get_polyphony

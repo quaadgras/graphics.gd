@@ -449,7 +449,7 @@ func (self class) GetText() String.Readable { //gd:AcceptDialog.get_text
 }
 func (self class) SetAutowrap(autowrap bool) { //gd:AcceptDialog.set_autowrap
 	r_args := struct{ autowrap bool }{autowrap}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_autowrap, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_autowrap, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.autowrap))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HasAutowrap() bool { //gd:AcceptDialog.has_autowrap

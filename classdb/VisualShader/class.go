@@ -339,7 +339,7 @@ func New() Instance {
 
 func (self class) SetMode(mode Shader.Mode) { //gd:VisualShader.set_mode
 	r_args := struct{ mode Shader.Mode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) AddNode(atype Type, node [1]gdclass.VisualShaderNode, position Vector2.XY, id int64) { //gd:VisualShader.add_node
@@ -525,7 +525,7 @@ func (self class) HasVarying(name String.Readable) bool { //gd:VisualShader.has_
 }
 func (self class) SetGraphOffset(offset Vector2.XY) { //gd:VisualShader.set_graph_offset
 	r_args := struct{ offset Vector2.XY }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_graph_offset, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_graph_offset, r_args.offset.X, r_args.offset.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGraphOffset() Vector2.XY { //gd:VisualShader.get_graph_offset

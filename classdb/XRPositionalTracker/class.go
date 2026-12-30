@@ -270,7 +270,7 @@ func (self class) GetTrackerHand() TrackerHand { //gd:XRPositionalTracker.get_tr
 }
 func (self class) SetTrackerHand(hand TrackerHand) { //gd:XRPositionalTracker.set_tracker_hand
 	r_args := struct{ hand TrackerHand }{hand}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_tracker_hand, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_tracker_hand, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.hand))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HasPose(name String.Name) bool { //gd:XRPositionalTracker.has_pose

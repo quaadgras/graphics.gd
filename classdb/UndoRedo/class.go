@@ -520,7 +520,7 @@ func (self class) CreateAction(name String.Readable, merge_mode MergeMode, backw
 }
 func (self class) CommitAction(execute bool) { //gd:UndoRedo.commit_action
 	r_args := struct{ execute bool }{execute}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.commit_action, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.commit_action, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.execute))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCommittingAction() bool { //gd:UndoRedo.is_committing_action
@@ -611,7 +611,7 @@ func (self class) GetActionName(id int64) String.Readable { //gd:UndoRedo.get_ac
 }
 func (self class) ClearHistory(increase_version bool) { //gd:UndoRedo.clear_history
 	r_args := struct{ increase_version bool }{increase_version}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_history, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.clear_history, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.increase_version))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCurrentActionName() String.Readable { //gd:UndoRedo.get_current_action_name

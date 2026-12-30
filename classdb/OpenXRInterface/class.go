@@ -493,7 +493,7 @@ func (self class) GetDisplayRefreshRate() float64 { //gd:OpenXRInterface.get_dis
 }
 func (self class) SetDisplayRefreshRate(refresh_rate float64) { //gd:OpenXRInterface.set_display_refresh_rate
 	r_args := struct{ refresh_rate float64 }{refresh_rate}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_display_refresh_rate, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_display_refresh_rate, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.refresh_rate))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRecommendedTargetSize() Vector2.XY { //gd:OpenXRInterface.get_recommended_target_size
@@ -512,7 +512,7 @@ func (self class) GetRenderTargetSizeMultiplier() float64 { //gd:OpenXRInterface
 }
 func (self class) SetRenderTargetSizeMultiplier(multiplier float64) { //gd:OpenXRInterface.set_render_target_size_multiplier
 	r_args := struct{ multiplier float64 }{multiplier}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_render_target_size_multiplier, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_render_target_size_multiplier, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.multiplier))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFoveationSupported() bool { //gd:OpenXRInterface.is_foveation_supported
@@ -531,7 +531,7 @@ func (self class) GetFoveationLevel() int64 { //gd:OpenXRInterface.get_foveation
 }
 func (self class) SetFoveationLevel(foveation_level int64) { //gd:OpenXRInterface.set_foveation_level
 	r_args := struct{ foveation_level int64 }{foveation_level}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_foveation_level, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_foveation_level, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.foveation_level))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFoveationDynamic() bool { //gd:OpenXRInterface.get_foveation_dynamic
@@ -543,7 +543,7 @@ func (self class) GetFoveationDynamic() bool { //gd:OpenXRInterface.get_foveatio
 }
 func (self class) SetFoveationDynamic(foveation_dynamic bool) { //gd:OpenXRInterface.set_foveation_dynamic
 	r_args := struct{ foveation_dynamic bool }{foveation_dynamic}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_foveation_dynamic, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_foveation_dynamic, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.foveation_dynamic))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFoveationWithSubsampledImages() bool { //gd:OpenXRInterface.get_foveation_with_subsampled_images
@@ -555,7 +555,7 @@ func (self class) GetFoveationWithSubsampledImages() bool { //gd:OpenXRInterface
 }
 func (self class) SetFoveationWithSubsampledImages(enabled bool) { //gd:OpenXRInterface.set_foveation_with_subsampled_images
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_foveation_with_subsampled_images, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_foveation_with_subsampled_images, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsActionSetActive(name String.Readable) bool { //gd:OpenXRInterface.is_action_set_active
@@ -634,7 +634,7 @@ func (self class) GetVrsMinRadius() float64 { //gd:OpenXRInterface.get_vrs_min_r
 }
 func (self class) SetVrsMinRadius(radius float64) { //gd:OpenXRInterface.set_vrs_min_radius
 	r_args := struct{ radius float64 }{radius}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vrs_min_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_vrs_min_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.radius))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVrsStrength() float64 { //gd:OpenXRInterface.get_vrs_strength
@@ -646,17 +646,17 @@ func (self class) GetVrsStrength() float64 { //gd:OpenXRInterface.get_vrs_streng
 }
 func (self class) SetVrsStrength(strength float64) { //gd:OpenXRInterface.set_vrs_strength
 	r_args := struct{ strength float64 }{strength}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vrs_strength, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_vrs_strength, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.strength))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetCpuLevel(level PerfSettingsLevel) { //gd:OpenXRInterface.set_cpu_level
 	r_args := struct{ level PerfSettingsLevel }{level}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cpu_level, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_cpu_level, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.level))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetGpuLevel(level PerfSettingsLevel) { //gd:OpenXRInterface.set_gpu_level
 	r_args := struct{ level PerfSettingsLevel }{level}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_gpu_level, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_gpu_level, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.level))
 	runtime.KeepAlive(self[0].Anchor())
 }
 

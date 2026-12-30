@@ -229,7 +229,7 @@ func (self class) GetParameterName() String.Readable { //gd:VisualShaderNodePara
 }
 func (self class) SetQualifier(qualifier Qualifier) { //gd:VisualShaderNodeParameter.set_qualifier
 	r_args := struct{ qualifier Qualifier }{qualifier}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_qualifier, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_qualifier, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.qualifier))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetQualifier() Qualifier { //gd:VisualShaderNodeParameter.get_qualifier
@@ -241,7 +241,7 @@ func (self class) GetQualifier() Qualifier { //gd:VisualShaderNodeParameter.get_
 }
 func (self class) SetInstanceIndex(instance_index int64) { //gd:VisualShaderNodeParameter.set_instance_index
 	r_args := struct{ instance_index int64 }{instance_index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_instance_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_instance_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.instance_index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInstanceIndex() int64 { //gd:VisualShaderNodeParameter.get_instance_index

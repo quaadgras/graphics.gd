@@ -2299,7 +2299,7 @@ func (self class) GetTitle() String.Readable { //gd:Window.get_title
 }
 func (self class) SetInitialPosition(initial_position WindowInitialPosition) { //gd:Window.set_initial_position
 	r_args := struct{ initial_position WindowInitialPosition }{initial_position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_initial_position, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_initial_position, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.initial_position))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInitialPosition() WindowInitialPosition { //gd:Window.get_initial_position
@@ -2311,7 +2311,7 @@ func (self class) GetInitialPosition() WindowInitialPosition { //gd:Window.get_i
 }
 func (self class) SetCurrentScreen(index int64) { //gd:Window.set_current_screen
 	r_args := struct{ index int64 }{index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_current_screen, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_current_screen, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCurrentScreen() int64 { //gd:Window.get_current_screen
@@ -2395,7 +2395,7 @@ func (self class) GetMinSize() Vector2i.XY { //gd:Window.get_min_size
 }
 func (self class) SetMode(mode Mode) { //gd:Window.set_mode
 	r_args := struct{ mode Mode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMode() Mode { //gd:Window.get_mode
@@ -2422,7 +2422,7 @@ func (self class) GetFlag(flag Flags) bool { //gd:Window.get_flag
 }
 func (self class) SetHdrOutputRequested(requested bool) { //gd:Window.set_hdr_output_requested
 	r_args := struct{ requested bool }{requested}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_hdr_output_requested, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_hdr_output_requested, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.requested))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsHdrOutputRequested() bool { //gd:Window.is_hdr_output_requested
@@ -2441,7 +2441,7 @@ func (self class) GetOutputMaxLinearValue() float64 { //gd:Window.get_output_max
 }
 func (self class) SetFullscreenShortcutEnabled(enabled bool) { //gd:Window.set_fullscreen_shortcut_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fullscreen_shortcut_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fullscreen_shortcut_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFullscreenShortcutEnabled() bool { //gd:Window.is_fullscreen_shortcut_enabled
@@ -2465,17 +2465,17 @@ func (self class) RequestAttention() { //gd:Window.request_attention
 }
 func (self class) SetTaskbarProgressValue(value float64) { //gd:Window.set_taskbar_progress_value
 	r_args := struct{ value float64 }{value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_taskbar_progress_value, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_taskbar_progress_value, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetTaskbarProgressState(state DisplayServer.ProgressState) { //gd:Window.set_taskbar_progress_state
 	r_args := struct{ state DisplayServer.ProgressState }{state}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_taskbar_progress_state, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_taskbar_progress_state, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.state))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetVisible(visible bool) { //gd:Window.set_visible
 	r_args := struct{ visible bool }{visible}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.visible))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsVisible() bool { //gd:Window.is_visible
@@ -2497,7 +2497,7 @@ func (self class) Show() { //gd:Window.show
 }
 func (self class) SetTransient(transient bool) { //gd:Window.set_transient
 	r_args := struct{ transient bool }{transient}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_transient, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_transient, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.transient))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsTransient() bool { //gd:Window.is_transient
@@ -2509,7 +2509,7 @@ func (self class) IsTransient() bool { //gd:Window.is_transient
 }
 func (self class) SetTransientToFocused(enable bool) { //gd:Window.set_transient_to_focused
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_transient_to_focused, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_transient_to_focused, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsTransientToFocused() bool { //gd:Window.is_transient_to_focused
@@ -2521,7 +2521,7 @@ func (self class) IsTransientToFocused() bool { //gd:Window.is_transient_to_focu
 }
 func (self class) SetExclusive(exclusive bool) { //gd:Window.set_exclusive
 	r_args := struct{ exclusive bool }{exclusive}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_exclusive, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_exclusive, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.exclusive))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsExclusive() bool { //gd:Window.is_exclusive
@@ -2564,12 +2564,12 @@ func (self class) StartResize(edge DisplayServer.WindowResizeEdge) { //gd:Window
 	r_args := struct {
 		edge DisplayServer.WindowResizeEdge
 	}{edge}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.start_resize, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.start_resize, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.edge))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetImeActive(active bool) { //gd:Window.set_ime_active
 	r_args := struct{ active bool }{active}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ime_active, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ime_active, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.active))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetImePosition(position Vector2i.XY) { //gd:Window.set_ime_position
@@ -2598,7 +2598,7 @@ func (self class) GetContentsMinimumSize() Vector2.XY { //gd:Window.get_contents
 }
 func (self class) SetForceNative(force_native bool) { //gd:Window.set_force_native
 	r_args := struct{ force_native bool }{force_native}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_force_native, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_force_native, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.force_native))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetForceNative() bool { //gd:Window.get_force_native
@@ -2622,7 +2622,7 @@ func (self class) GetContentScaleSize() Vector2i.XY { //gd:Window.get_content_sc
 }
 func (self class) SetContentScaleMode(mode ContentScaleMode) { //gd:Window.set_content_scale_mode
 	r_args := struct{ mode ContentScaleMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_content_scale_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_content_scale_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetContentScaleMode() ContentScaleMode { //gd:Window.get_content_scale_mode
@@ -2634,7 +2634,7 @@ func (self class) GetContentScaleMode() ContentScaleMode { //gd:Window.get_conte
 }
 func (self class) SetContentScaleAspect(aspect ContentScaleAspect) { //gd:Window.set_content_scale_aspect
 	r_args := struct{ aspect ContentScaleAspect }{aspect}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_content_scale_aspect, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_content_scale_aspect, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.aspect))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetContentScaleAspect() ContentScaleAspect { //gd:Window.get_content_scale_aspect
@@ -2646,7 +2646,7 @@ func (self class) GetContentScaleAspect() ContentScaleAspect { //gd:Window.get_c
 }
 func (self class) SetContentScaleStretch(stretch ContentScaleStretch) { //gd:Window.set_content_scale_stretch
 	r_args := struct{ stretch ContentScaleStretch }{stretch}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_content_scale_stretch, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_content_scale_stretch, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.stretch))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetContentScaleStretch() ContentScaleStretch { //gd:Window.get_content_scale_stretch
@@ -2670,7 +2670,7 @@ func (self class) GetNonclientArea() Rect2i.PositionSize { //gd:Window.get_noncl
 }
 func (self class) SetKeepTitleVisible(title_visible bool) { //gd:Window.set_keep_title_visible
 	r_args := struct{ title_visible bool }{title_visible}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_keep_title_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_keep_title_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.title_visible))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetKeepTitleVisible() bool { //gd:Window.get_keep_title_visible
@@ -2682,7 +2682,7 @@ func (self class) GetKeepTitleVisible() bool { //gd:Window.get_keep_title_visibl
 }
 func (self class) SetContentScaleFactor(factor float64) { //gd:Window.set_content_scale_factor
 	r_args := struct{ factor float64 }{factor}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_content_scale_factor, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_content_scale_factor, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.factor))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetContentScaleFactor() float64 { //gd:Window.get_content_scale_factor
@@ -2709,7 +2709,7 @@ func (self class) GetMousePassthroughPolygon() Packed.Array[Vector2.XY] { //gd:W
 }
 func (self class) SetWrapControls(enable bool) { //gd:Window.set_wrap_controls
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_wrap_controls, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_wrap_controls, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsWrappingControls() bool { //gd:Window.is_wrapping_controls
@@ -3155,7 +3155,7 @@ func (self class) GetFocusedWindow() [1]gdclass.Window { //gd:Window.get_focused
 }
 func (self class) SetLayoutDirection(direction LayoutDirection) { //gd:Window.set_layout_direction
 	r_args := struct{ direction LayoutDirection }{direction}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_layout_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_layout_direction, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.direction))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLayoutDirection() LayoutDirection { //gd:Window.get_layout_direction
@@ -3174,7 +3174,7 @@ func (self class) IsLayoutRtl() bool { //gd:Window.is_layout_rtl
 }
 func (self class) SetAutoTranslate(enable bool) { //gd:Window.set_auto_translate
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_auto_translate, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_auto_translate, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAutoTranslating() bool { //gd:Window.is_auto_translating
@@ -3186,7 +3186,7 @@ func (self class) IsAutoTranslating() bool { //gd:Window.is_auto_translating
 }
 func (self class) SetUseFontOversampling(enable bool) { //gd:Window.set_use_font_oversampling
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_font_oversampling, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_font_oversampling, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingFontOversampling() bool { //gd:Window.is_using_font_oversampling
@@ -3213,7 +3213,7 @@ func (self class) PopupCentered(minsize Vector2i.XY) { //gd:Window.popup_centere
 }
 func (self class) PopupCenteredRatio(ratio float64) { //gd:Window.popup_centered_ratio
 	r_args := struct{ ratio float64 }{ratio}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.popup_centered_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.popup_centered_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.ratio))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) PopupCenteredClamped(minsize Vector2i.XY, fallback_ratio float64) { //gd:Window.popup_centered_clamped

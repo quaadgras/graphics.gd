@@ -40,7 +40,7 @@ func (self Instance) GetProcessCallback() AnimationProcessCallback { //gd:Animat
 // [AnimationMixer.CallbackModeProcess]: https://pkg.go.dev/graphics.gd/classdb/AnimationMixer#Instance.CallbackModeProcess
 func (self class) SetProcessCallback(mode AnimationProcessCallback) { //gd:AnimationTree.set_process_callback
 	r_args := struct{ mode AnimationProcessCallback }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_process_callback, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_process_callback, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 

@@ -365,7 +365,7 @@ func (self Instance) TimeLeft() Float.X { //gd:Timer.time_left
 
 func (self class) SetWaitTime(time_sec float64) { //gd:Timer.set_wait_time
 	r_args := struct{ time_sec float64 }{time_sec}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_wait_time, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_wait_time, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.time_sec))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetWaitTime() float64 { //gd:Timer.get_wait_time
@@ -401,7 +401,7 @@ func (self class) HasAutostart() bool { //gd:Timer.has_autostart
 }
 func (self class) Start(time_sec float64) { //gd:Timer.start
 	r_args := struct{ time_sec float64 }{time_sec}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.start, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.start, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.time_sec))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Stop() { //gd:Timer.stop
@@ -411,7 +411,7 @@ func (self class) Stop() { //gd:Timer.stop
 }
 func (self class) SetPaused(paused bool) { //gd:Timer.set_paused
 	r_args := struct{ paused bool }{paused}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_paused, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_paused, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.paused))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPaused() bool { //gd:Timer.is_paused
@@ -449,7 +449,7 @@ func (self class) GetTimeLeft() float64 { //gd:Timer.get_time_left
 }
 func (self class) SetTimerProcessCallback(callback TimerProcessCallback) { //gd:Timer.set_timer_process_callback
 	r_args := struct{ callback TimerProcessCallback }{callback}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_timer_process_callback, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_timer_process_callback, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.callback))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTimerProcessCallback() TimerProcessCallback { //gd:Timer.get_timer_process_callback

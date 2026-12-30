@@ -311,7 +311,7 @@ func (self class) GetTexture() [1]gdclass.Texture2D { //gd:Sprite3D.get_texture
 }
 func (self class) SetRegionEnabled(enabled bool) { //gd:Sprite3D.set_region_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_region_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_region_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsRegionEnabled() bool { //gd:Sprite3D.is_region_enabled
@@ -335,7 +335,7 @@ func (self class) GetRegionRect() Rect2.PositionSize { //gd:Sprite3D.get_region_
 }
 func (self class) SetFrame(frame_ int64) { //gd:Sprite3D.set_frame
 	r_args := struct{ frame_ int64 }{frame_}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_frame, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_frame, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.frame_))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFrame() int64 { //gd:Sprite3D.get_frame
@@ -359,7 +359,7 @@ func (self class) GetFrameCoords() Vector2i.XY { //gd:Sprite3D.get_frame_coords
 }
 func (self class) SetVframes(vframes int64) { //gd:Sprite3D.set_vframes
 	r_args := struct{ vframes int64 }{vframes}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vframes, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_vframes, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.vframes))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVframes() int64 { //gd:Sprite3D.get_vframes
@@ -371,7 +371,7 @@ func (self class) GetVframes() int64 { //gd:Sprite3D.get_vframes
 }
 func (self class) SetHframes(hframes int64) { //gd:Sprite3D.set_hframes
 	r_args := struct{ hframes int64 }{hframes}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_hframes, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_hframes, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.hframes))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetHframes() int64 { //gd:Sprite3D.get_hframes

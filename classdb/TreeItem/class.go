@@ -1934,7 +1934,7 @@ func (self class) GetCustomStylebox(column int64) [1]gdclass.StyleBox { //gd:Tre
 }
 func (self class) SetCollapsed(enable bool) { //gd:TreeItem.set_collapsed
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collapsed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collapsed, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCollapsed() bool { //gd:TreeItem.is_collapsed
@@ -1946,7 +1946,7 @@ func (self class) IsCollapsed() bool { //gd:TreeItem.is_collapsed
 }
 func (self class) SetCollapsedRecursive(enable bool) { //gd:TreeItem.set_collapsed_recursive
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collapsed_recursive, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collapsed_recursive, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAnyCollapsed(only_visible bool) bool { //gd:TreeItem.is_any_collapsed
@@ -1958,7 +1958,7 @@ func (self class) IsAnyCollapsed(only_visible bool) bool { //gd:TreeItem.is_any_
 }
 func (self class) SetVisible(enable bool) { //gd:TreeItem.set_visible
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_visible, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsVisible() bool { //gd:TreeItem.is_visible
@@ -1982,7 +1982,7 @@ func (self class) UncollapseTree() { //gd:TreeItem.uncollapse_tree
 }
 func (self class) SetCustomMinimumHeight(height int64) { //gd:TreeItem.set_custom_minimum_height
 	r_args := struct{ height int64 }{height}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_custom_minimum_height, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_custom_minimum_height, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.height))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCustomMinimumHeight() int64 { //gd:TreeItem.get_custom_minimum_height
@@ -2024,7 +2024,7 @@ func (self class) Select(column int64, set_as_cursor bool) { //gd:TreeItem.selec
 }
 func (self class) Deselect(column int64) { //gd:TreeItem.deselect
 	r_args := struct{ column int64 }{column}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.deselect, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.deselect, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.column))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetEditable(column int64, enabled bool) { //gd:TreeItem.set_editable
@@ -2059,7 +2059,7 @@ func (self class) GetCustomColor(column int64) Color.RGBA { //gd:TreeItem.get_cu
 }
 func (self class) ClearCustomColor(column int64) { //gd:TreeItem.clear_custom_color
 	r_args := struct{ column int64 }{column}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_custom_color, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.clear_custom_color, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.column))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetCustomFont(column int64, font [1]gdclass.Font) { //gd:TreeItem.set_custom_font
@@ -2104,7 +2104,7 @@ func (self class) SetCustomBgColor(column int64, color Color.RGBA, just_outline 
 }
 func (self class) ClearCustomBgColor(column int64) { //gd:TreeItem.clear_custom_bg_color
 	r_args := struct{ column int64 }{column}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.clear_custom_bg_color, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.clear_custom_bg_color, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.column))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCustomBgColor(column int64) Color.RGBA { //gd:TreeItem.get_custom_bg_color
@@ -2320,7 +2320,7 @@ func (self class) GetExpandRight(column int64) bool { //gd:TreeItem.get_expand_r
 }
 func (self class) SetDisableFolding(disable bool) { //gd:TreeItem.set_disable_folding
 	r_args := struct{ disable bool }{disable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_disable_folding, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_disable_folding, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.disable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsFoldingDisabled() bool { //gd:TreeItem.is_folding_disabled
@@ -2332,7 +2332,7 @@ func (self class) IsFoldingDisabled() bool { //gd:TreeItem.is_folding_disabled
 }
 func (self class) SetAcceptChildren(allowed bool) { //gd:TreeItem.set_accept_children
 	r_args := struct{ allowed bool }{allowed}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_accept_children, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_accept_children, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.allowed))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAcceptingChildren() bool { //gd:TreeItem.is_accepting_children

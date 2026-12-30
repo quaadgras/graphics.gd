@@ -287,7 +287,7 @@ func (class) _propagate_input_event(impl func(ptr gdclass.Receiver, event [1]gdc
 
 func (self class) SetStretch(enable bool) { //gd:SubViewportContainer.set_stretch
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stretch, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_stretch, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsStretchEnabled() bool { //gd:SubViewportContainer.is_stretch_enabled
@@ -299,7 +299,7 @@ func (self class) IsStretchEnabled() bool { //gd:SubViewportContainer.is_stretch
 }
 func (self class) SetStretchShrink(amount int64) { //gd:SubViewportContainer.set_stretch_shrink
 	r_args := struct{ amount int64 }{amount}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_stretch_shrink, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_stretch_shrink, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.amount))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStretchShrink() int64 { //gd:SubViewportContainer.get_stretch_shrink

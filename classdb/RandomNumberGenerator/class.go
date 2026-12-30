@@ -328,7 +328,7 @@ func (self Instance) SetState(value int) Instance { //gd:RandomNumberGenerator.s
 
 func (self class) SetSeed(seed int64) { //gd:RandomNumberGenerator.set_seed
 	r_args := struct{ seed int64 }{seed}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_seed, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_seed, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.seed))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSeed() int64 { //gd:RandomNumberGenerator.get_seed
@@ -340,7 +340,7 @@ func (self class) GetSeed() int64 { //gd:RandomNumberGenerator.get_seed
 }
 func (self class) SetState(state int64) { //gd:RandomNumberGenerator.set_state
 	r_args := struct{ state int64 }{state}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_state, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_state, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.state))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetState() int64 { //gd:RandomNumberGenerator.get_state

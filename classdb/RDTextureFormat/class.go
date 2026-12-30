@@ -456,7 +456,7 @@ func (self class) GetSamples() Rendering.TextureSamples { //gd:RDTextureFormat.g
 }
 func (self class) SetUsageBits(p_member Rendering.TextureUsageBits) { //gd:RDTextureFormat.set_usage_bits
 	r_args := struct{ p_member Rendering.TextureUsageBits }{p_member}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_usage_bits, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_usage_bits, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.p_member))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetUsageBits() Rendering.TextureUsageBits { //gd:RDTextureFormat.get_usage_bits
@@ -492,12 +492,12 @@ func (self class) GetIsDiscardable() bool { //gd:RDTextureFormat.get_is_discarda
 }
 func (self class) AddShareableFormat(format Rendering.DataFormat) { //gd:RDTextureFormat.add_shareable_format
 	r_args := struct{ format Rendering.DataFormat }{format}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.add_shareable_format, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.add_shareable_format, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.format))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) RemoveShareableFormat(format Rendering.DataFormat) { //gd:RDTextureFormat.remove_shareable_format
 	r_args := struct{ format Rendering.DataFormat }{format}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_shareable_format, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_shareable_format, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.format))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsRDTextureFormat() Advanced         { return Advanced(o) }

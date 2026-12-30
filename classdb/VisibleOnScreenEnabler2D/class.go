@@ -210,7 +210,7 @@ func (self Instance) SetEnableNodePath(value string) Instance { //gd:VisibleOnSc
 
 func (self class) SetEnableMode(mode EnableMode) { //gd:VisibleOnScreenEnabler2D.set_enable_mode
 	r_args := struct{ mode EnableMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_enable_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_enable_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEnableMode() EnableMode { //gd:VisibleOnScreenEnabler2D.get_enable_mode

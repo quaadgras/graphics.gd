@@ -312,17 +312,17 @@ func (self class) GetGradient() [1]gdclass.Gradient { //gd:GradientTexture2D.get
 }
 func (self class) SetWidth(width int64) { //gd:GradientTexture2D.set_width
 	r_args := struct{ width int64 }{width}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_width, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_width, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.width))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetHeight(height int64) { //gd:GradientTexture2D.set_height
 	r_args := struct{ height int64 }{height}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_height, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_height, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.height))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetUseHdr(enabled bool) { //gd:GradientTexture2D.set_use_hdr
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_hdr, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_hdr, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingHdr() bool { //gd:GradientTexture2D.is_using_hdr
@@ -334,7 +334,7 @@ func (self class) IsUsingHdr() bool { //gd:GradientTexture2D.is_using_hdr
 }
 func (self class) SetFill(fill Fill) { //gd:GradientTexture2D.set_fill
 	r_args := struct{ fill Fill }{fill}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fill, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_fill, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.fill))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFill() Fill { //gd:GradientTexture2D.get_fill
@@ -346,7 +346,7 @@ func (self class) GetFill() Fill { //gd:GradientTexture2D.get_fill
 }
 func (self class) SetFillFrom(fill_from Vector2.XY) { //gd:GradientTexture2D.set_fill_from
 	r_args := struct{ fill_from Vector2.XY }{fill_from}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fill_from, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_fill_from, r_args.fill_from.X, r_args.fill_from.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFillFrom() Vector2.XY { //gd:GradientTexture2D.get_fill_from
@@ -358,7 +358,7 @@ func (self class) GetFillFrom() Vector2.XY { //gd:GradientTexture2D.get_fill_fro
 }
 func (self class) SetFillTo(fill_to Vector2.XY) { //gd:GradientTexture2D.set_fill_to
 	r_args := struct{ fill_to Vector2.XY }{fill_to}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_fill_to, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_fill_to, r_args.fill_to.X, r_args.fill_to.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFillTo() Vector2.XY { //gd:GradientTexture2D.get_fill_to
@@ -370,7 +370,7 @@ func (self class) GetFillTo() Vector2.XY { //gd:GradientTexture2D.get_fill_to
 }
 func (self class) SetRepeat(repeat Repeat) { //gd:GradientTexture2D.set_repeat
 	r_args := struct{ repeat Repeat }{repeat}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_repeat, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_repeat, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.repeat))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRepeat() Repeat { //gd:GradientTexture2D.get_repeat

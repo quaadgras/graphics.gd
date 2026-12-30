@@ -362,7 +362,7 @@ func (self class) GetTransform() Transform2D.OriginXY { //gd:PhysicsShapeQueryPa
 }
 func (self class) SetMotion(motion Vector2.XY) { //gd:PhysicsShapeQueryParameters2D.set_motion
 	r_args := struct{ motion Vector2.XY }{motion}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_motion, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_motion, r_args.motion.X, r_args.motion.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMotion() Vector2.XY { //gd:PhysicsShapeQueryParameters2D.get_motion

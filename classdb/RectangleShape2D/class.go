@@ -190,7 +190,7 @@ func (self Instance) SetSize(value Vector2.XY) Instance { //gd:RectangleShape2D.
 
 func (self class) SetSize(size Vector2.XY) { //gd:RectangleShape2D.set_size
 	r_args := struct{ size Vector2.XY }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_size, r_args.size.X, r_args.size.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSize() Vector2.XY { //gd:RectangleShape2D.get_size

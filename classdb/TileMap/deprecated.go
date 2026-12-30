@@ -91,6 +91,6 @@ func (self class) GetNavigationMap(layer int64) RID.Any { //gd:TileMap.get_navig
 // [UpdateInternals]: https://pkg.go.dev/graphics.gd/classdb/TileMap#Instance.UpdateInternals
 func (self class) ForceUpdate(layer int64) { //gd:TileMap.force_update
 	r_args := struct{ layer int64 }{layer}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.force_update, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.force_update, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.layer))
 	runtime.KeepAlive(self[0].Anchor())
 }

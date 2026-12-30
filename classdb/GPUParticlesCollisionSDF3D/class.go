@@ -314,7 +314,7 @@ func (self class) GetSize() Vector3.XYZ { //gd:GPUParticlesCollisionSDF3D.get_si
 }
 func (self class) SetResolution(resolution Resolution) { //gd:GPUParticlesCollisionSDF3D.set_resolution
 	r_args := struct{ resolution Resolution }{resolution}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_resolution, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_resolution, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.resolution))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetResolution() Resolution { //gd:GPUParticlesCollisionSDF3D.get_resolution
@@ -351,7 +351,7 @@ func (self class) GetThickness() float64 { //gd:GPUParticlesCollisionSDF3D.get_t
 }
 func (self class) SetBakeMask(mask int64) { //gd:GPUParticlesCollisionSDF3D.set_bake_mask
 	r_args := struct{ mask int64 }{mask}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bake_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bake_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mask))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBakeMask() int64 { //gd:GPUParticlesCollisionSDF3D.get_bake_mask

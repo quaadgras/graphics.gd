@@ -658,7 +658,7 @@ func (self class) GetLayoutKey() String.Readable { //gd:EditorDock.get_layout_ke
 }
 func (self class) SetGlobal(global bool) { //gd:EditorDock.set_global
 	r_args := struct{ global bool }{global}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_global, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_global, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.global))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsGlobal() bool { //gd:EditorDock.is_global
@@ -694,7 +694,7 @@ func (self class) IsClosable() bool { //gd:EditorDock.is_closable
 }
 func (self class) SetAllowSwitchScreen(allow bool) { //gd:EditorDock.set_allow_switch_screen
 	r_args := struct{ allow bool }{allow}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_allow_switch_screen, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_allow_switch_screen, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.allow))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAllowSwitchScreen() bool { //gd:EditorDock.is_allow_switch_screen
@@ -732,7 +732,7 @@ func (self class) GetDockIcon() [1]gdclass.Texture2D { //gd:EditorDock.get_dock_
 }
 func (self class) SetForceShowIcon(force bool) { //gd:EditorDock.set_force_show_icon
 	r_args := struct{ force bool }{force}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_force_show_icon, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_force_show_icon, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.force))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetForceShowIcon() bool { //gd:EditorDock.get_force_show_icon
@@ -769,7 +769,7 @@ func (self class) GetDockShortcut() [1]gdclass.Shortcut { //gd:EditorDock.get_do
 }
 func (self class) SetDefaultSlot(slot DockSlot) { //gd:EditorDock.set_default_slot
 	r_args := struct{ slot DockSlot }{slot}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_default_slot, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_default_slot, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.slot))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDefaultSlot() DockSlot { //gd:EditorDock.get_default_slot
@@ -781,7 +781,7 @@ func (self class) GetDefaultSlot() DockSlot { //gd:EditorDock.get_default_slot
 }
 func (self class) SetAvailableLayouts(layouts DockLayout) { //gd:EditorDock.set_available_layouts
 	r_args := struct{ layouts DockLayout }{layouts}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_available_layouts, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_available_layouts, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.layouts))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAvailableLayouts() DockLayout { //gd:EditorDock.get_available_layouts

@@ -190,7 +190,7 @@ func (self Instance) SetFlipFaces(value bool) Instance { //gd:CSGPrimitive3D.fli
 
 func (self class) SetFlipFaces(flip_faces bool) { //gd:CSGPrimitive3D.set_flip_faces
 	r_args := struct{ flip_faces bool }{flip_faces}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flip_faces, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_flip_faces, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.flip_faces))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFlipFaces() bool { //gd:CSGPrimitive3D.get_flip_faces

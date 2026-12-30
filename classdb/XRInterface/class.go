@@ -418,7 +418,7 @@ func (self class) IsPrimary() bool { //gd:XRInterface.is_primary
 }
 func (self class) SetPrimary(primary bool) { //gd:XRInterface.set_primary
 	r_args := struct{ primary bool }{primary}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_primary, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_primary, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.primary))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsInitialized() bool { //gd:XRInterface.is_initialized
@@ -519,7 +519,7 @@ func (self class) GetAnchorDetectionIsEnabled() bool { //gd:XRInterface.get_anch
 }
 func (self class) SetAnchorDetectionIsEnabled(enable bool) { //gd:XRInterface.set_anchor_detection_is_enabled
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_anchor_detection_is_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_anchor_detection_is_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCameraFeedId() int64 { //gd:XRInterface.get_camera_feed_id

@@ -778,7 +778,7 @@ func (self class) GetVersion() int64 { //gd:Skeleton3D.get_version
 }
 func (self class) UnparentBoneAndRest(bone_idx int64) { //gd:Skeleton3D.unparent_bone_and_rest
 	r_args := struct{ bone_idx int64 }{bone_idx}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.unparent_bone_and_rest, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.unparent_bone_and_rest, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.bone_idx))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBoneChildren(bone_idx int64) Packed.Array[int32] { //gd:Skeleton3D.get_bone_children
@@ -927,7 +927,7 @@ func (self class) ResetBonePose(bone_idx int64, reset_bone_skin_scale bool) { //
 }
 func (self class) ResetBonePoses(reset_bone_skin_scale bool) { //gd:Skeleton3D.reset_bone_poses
 	r_args := struct{ reset_bone_skin_scale bool }{reset_bone_skin_scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.reset_bone_poses, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.reset_bone_poses, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.reset_bone_skin_scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsBoneEnabled(bone_idx int64) bool { //gd:Skeleton3D.is_bone_enabled
@@ -962,12 +962,12 @@ func (self class) SetBoneGlobalPose(bone_idx int64, pose Transform3D.BasisOrigin
 }
 func (self class) ForceUpdateBoneChildTransform(bone_idx int64) { //gd:Skeleton3D.force_update_bone_child_transform
 	r_args := struct{ bone_idx int64 }{bone_idx}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.force_update_bone_child_transform, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.force_update_bone_child_transform, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.bone_idx))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetMotionScale(motion_scale float64) { //gd:Skeleton3D.set_motion_scale
 	r_args := struct{ motion_scale float64 }{motion_scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_motion_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_motion_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.motion_scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMotionScale() float64 { //gd:Skeleton3D.get_motion_scale
@@ -979,7 +979,7 @@ func (self class) GetMotionScale() float64 { //gd:Skeleton3D.get_motion_scale
 }
 func (self class) SetShowRestOnly(enabled bool) { //gd:Skeleton3D.set_show_rest_only
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_show_rest_only, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_show_rest_only, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsShowRestOnly() bool { //gd:Skeleton3D.is_show_rest_only
@@ -991,7 +991,7 @@ func (self class) IsShowRestOnly() bool { //gd:Skeleton3D.is_show_rest_only
 }
 func (self class) SetModifierCallbackModeProcess(mode ModifierCallbackModeProcess) { //gd:Skeleton3D.set_modifier_callback_mode_process
 	r_args := struct{ mode ModifierCallbackModeProcess }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_modifier_callback_mode_process, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_modifier_callback_mode_process, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetModifierCallbackModeProcess() ModifierCallbackModeProcess { //gd:Skeleton3D.get_modifier_callback_mode_process
@@ -1003,12 +1003,12 @@ func (self class) GetModifierCallbackModeProcess() ModifierCallbackModeProcess {
 }
 func (self class) Advance(delta float64) { //gd:Skeleton3D.advance
 	r_args := struct{ delta float64 }{delta}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.advance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.advance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.delta))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetAnimatePhysicalBones(enabled bool) { //gd:Skeleton3D.set_animate_physical_bones
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_animate_physical_bones, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_animate_physical_bones, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAnimatePhysicalBones() bool { //gd:Skeleton3D.get_animate_physical_bones

@@ -2198,7 +2198,7 @@ func (self class) GetDirection() Vector3.XYZ { //gd:ParticleProcessMaterial.get_
 }
 func (self class) SetInheritVelocityRatio(ratio float64) { //gd:ParticleProcessMaterial.set_inherit_velocity_ratio
 	r_args := struct{ ratio float64 }{ratio}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_inherit_velocity_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_inherit_velocity_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.ratio))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInheritVelocityRatio() float64 { //gd:ParticleProcessMaterial.get_inherit_velocity_ratio
@@ -2210,7 +2210,7 @@ func (self class) GetInheritVelocityRatio() float64 { //gd:ParticleProcessMateri
 }
 func (self class) SetSpread(degrees float64) { //gd:ParticleProcessMaterial.set_spread
 	r_args := struct{ degrees float64 }{degrees}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_spread, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_spread, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.degrees))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSpread() float64 { //gd:ParticleProcessMaterial.get_spread
@@ -2222,7 +2222,7 @@ func (self class) GetSpread() float64 { //gd:ParticleProcessMaterial.get_spread
 }
 func (self class) SetFlatness(amount float64) { //gd:ParticleProcessMaterial.set_flatness
 	r_args := struct{ amount float64 }{amount}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_flatness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_flatness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.amount))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFlatness() float64 { //gd:ParticleProcessMaterial.get_flatness
@@ -2307,7 +2307,7 @@ func (self class) GetColor() Color.RGBA { //gd:ParticleProcessMaterial.get_color
 }
 func (self class) SetUseScale3d(using_scale_3d bool) { //gd:ParticleProcessMaterial.set_use_scale_3d
 	r_args := struct{ using_scale_3d bool }{using_scale_3d}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_scale_3d, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_scale_3d, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.using_scale_3d))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingScale3d() bool { //gd:ParticleProcessMaterial.is_using_scale_3d
@@ -2343,7 +2343,7 @@ func (self class) GetScale3dMax() Vector3.XYZ { //gd:ParticleProcessMaterial.get
 }
 func (self class) SetUseRotation3d(using_rotation_3d bool) { //gd:ParticleProcessMaterial.set_use_rotation_3d
 	r_args := struct{ using_rotation_3d bool }{using_rotation_3d}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_rotation_3d, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_rotation_3d, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.using_rotation_3d))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingRotation3d() bool { //gd:ParticleProcessMaterial.is_using_rotation_3d
@@ -2471,7 +2471,7 @@ func (self class) GetVelocityPivot() Vector3.XYZ { //gd:ParticleProcessMaterial.
 }
 func (self class) SetEmissionShape(shape EmissionShape) { //gd:ParticleProcessMaterial.set_emission_shape
 	r_args := struct{ shape EmissionShape }{shape}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_shape, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_emission_shape, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.shape))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmissionShape() EmissionShape { //gd:ParticleProcessMaterial.get_emission_shape
@@ -2483,7 +2483,7 @@ func (self class) GetEmissionShape() EmissionShape { //gd:ParticleProcessMateria
 }
 func (self class) SetEmissionSphereRadius(radius float64) { //gd:ParticleProcessMaterial.set_emission_sphere_radius
 	r_args := struct{ radius float64 }{radius}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_sphere_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_emission_sphere_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.radius))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmissionSphereRadius() float64 { //gd:ParticleProcessMaterial.get_emission_sphere_radius
@@ -2546,7 +2546,7 @@ func (self class) GetEmissionColorTexture() [1]gdclass.Texture2D { //gd:Particle
 }
 func (self class) SetEmissionPointCount(point_count int64) { //gd:ParticleProcessMaterial.set_emission_point_count
 	r_args := struct{ point_count int64 }{point_count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_point_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_emission_point_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.point_count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmissionPointCount() int64 { //gd:ParticleProcessMaterial.get_emission_point_count
@@ -2570,7 +2570,7 @@ func (self class) GetEmissionRingAxis() Vector3.XYZ { //gd:ParticleProcessMateri
 }
 func (self class) SetEmissionRingHeight(height float64) { //gd:ParticleProcessMaterial.set_emission_ring_height
 	r_args := struct{ height float64 }{height}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_ring_height, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_emission_ring_height, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.height))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmissionRingHeight() float64 { //gd:ParticleProcessMaterial.get_emission_ring_height
@@ -2582,7 +2582,7 @@ func (self class) GetEmissionRingHeight() float64 { //gd:ParticleProcessMaterial
 }
 func (self class) SetEmissionRingRadius(radius float64) { //gd:ParticleProcessMaterial.set_emission_ring_radius
 	r_args := struct{ radius float64 }{radius}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_ring_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_emission_ring_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.radius))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmissionRingRadius() float64 { //gd:ParticleProcessMaterial.get_emission_ring_radius
@@ -2594,7 +2594,7 @@ func (self class) GetEmissionRingRadius() float64 { //gd:ParticleProcessMaterial
 }
 func (self class) SetEmissionRingInnerRadius(inner_radius float64) { //gd:ParticleProcessMaterial.set_emission_ring_inner_radius
 	r_args := struct{ inner_radius float64 }{inner_radius}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_ring_inner_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_emission_ring_inner_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.inner_radius))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmissionRingInnerRadius() float64 { //gd:ParticleProcessMaterial.get_emission_ring_inner_radius
@@ -2606,7 +2606,7 @@ func (self class) GetEmissionRingInnerRadius() float64 { //gd:ParticleProcessMat
 }
 func (self class) SetEmissionRingConeAngle(cone_angle float64) { //gd:ParticleProcessMaterial.set_emission_ring_cone_angle
 	r_args := struct{ cone_angle float64 }{cone_angle}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_emission_ring_cone_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_emission_ring_cone_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.cone_angle))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEmissionRingConeAngle() float64 { //gd:ParticleProcessMaterial.get_emission_ring_cone_angle
@@ -2649,7 +2649,7 @@ func (self class) GetTurbulenceEnabled() bool { //gd:ParticleProcessMaterial.get
 }
 func (self class) SetTurbulenceEnabled(turbulence_enabled bool) { //gd:ParticleProcessMaterial.set_turbulence_enabled
 	r_args := struct{ turbulence_enabled bool }{turbulence_enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_turbulence_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_turbulence_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.turbulence_enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTurbulenceNoiseStrength() float64 { //gd:ParticleProcessMaterial.get_turbulence_noise_strength
@@ -2661,7 +2661,7 @@ func (self class) GetTurbulenceNoiseStrength() float64 { //gd:ParticleProcessMat
 }
 func (self class) SetTurbulenceNoiseStrength(turbulence_noise_strength float64) { //gd:ParticleProcessMaterial.set_turbulence_noise_strength
 	r_args := struct{ turbulence_noise_strength float64 }{turbulence_noise_strength}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_turbulence_noise_strength, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_turbulence_noise_strength, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.turbulence_noise_strength))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTurbulenceNoiseScale() float64 { //gd:ParticleProcessMaterial.get_turbulence_noise_scale
@@ -2673,7 +2673,7 @@ func (self class) GetTurbulenceNoiseScale() float64 { //gd:ParticleProcessMateri
 }
 func (self class) SetTurbulenceNoiseScale(turbulence_noise_scale float64) { //gd:ParticleProcessMaterial.set_turbulence_noise_scale
 	r_args := struct{ turbulence_noise_scale float64 }{turbulence_noise_scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_turbulence_noise_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_turbulence_noise_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.turbulence_noise_scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTurbulenceNoiseSpeedRandom() float64 { //gd:ParticleProcessMaterial.get_turbulence_noise_speed_random
@@ -2685,7 +2685,7 @@ func (self class) GetTurbulenceNoiseSpeedRandom() float64 { //gd:ParticleProcess
 }
 func (self class) SetTurbulenceNoiseSpeedRandom(turbulence_noise_speed_random float64) { //gd:ParticleProcessMaterial.set_turbulence_noise_speed_random
 	r_args := struct{ turbulence_noise_speed_random float64 }{turbulence_noise_speed_random}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_turbulence_noise_speed_random, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_turbulence_noise_speed_random, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.turbulence_noise_speed_random))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTurbulenceNoiseSpeed() Vector3.XYZ { //gd:ParticleProcessMaterial.get_turbulence_noise_speed
@@ -2714,7 +2714,7 @@ func (self class) SetGravity(accel_vec Vector3.XYZ) { //gd:ParticleProcessMateri
 }
 func (self class) SetLifetimeRandomness(randomness float64) { //gd:ParticleProcessMaterial.set_lifetime_randomness
 	r_args := struct{ randomness float64 }{randomness}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_lifetime_randomness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_lifetime_randomness, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.randomness))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLifetimeRandomness() float64 { //gd:ParticleProcessMaterial.get_lifetime_randomness
@@ -2733,7 +2733,7 @@ func (self class) GetSubEmitterMode() SubEmitterMode { //gd:ParticleProcessMater
 }
 func (self class) SetSubEmitterMode(mode SubEmitterMode) { //gd:ParticleProcessMaterial.set_sub_emitter_mode
 	r_args := struct{ mode SubEmitterMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sub_emitter_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sub_emitter_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSubEmitterFrequency() float64 { //gd:ParticleProcessMaterial.get_sub_emitter_frequency
@@ -2745,7 +2745,7 @@ func (self class) GetSubEmitterFrequency() float64 { //gd:ParticleProcessMateria
 }
 func (self class) SetSubEmitterFrequency(hz float64) { //gd:ParticleProcessMaterial.set_sub_emitter_frequency
 	r_args := struct{ hz float64 }{hz}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sub_emitter_frequency, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sub_emitter_frequency, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.hz))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSubEmitterAmountAtEnd() int64 { //gd:ParticleProcessMaterial.get_sub_emitter_amount_at_end
@@ -2757,7 +2757,7 @@ func (self class) GetSubEmitterAmountAtEnd() int64 { //gd:ParticleProcessMateria
 }
 func (self class) SetSubEmitterAmountAtEnd(amount int64) { //gd:ParticleProcessMaterial.set_sub_emitter_amount_at_end
 	r_args := struct{ amount int64 }{amount}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sub_emitter_amount_at_end, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sub_emitter_amount_at_end, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.amount))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSubEmitterAmountAtCollision() int64 { //gd:ParticleProcessMaterial.get_sub_emitter_amount_at_collision
@@ -2769,7 +2769,7 @@ func (self class) GetSubEmitterAmountAtCollision() int64 { //gd:ParticleProcessM
 }
 func (self class) SetSubEmitterAmountAtCollision(amount int64) { //gd:ParticleProcessMaterial.set_sub_emitter_amount_at_collision
 	r_args := struct{ amount int64 }{amount}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sub_emitter_amount_at_collision, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sub_emitter_amount_at_collision, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.amount))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSubEmitterAmountAtStart() int64 { //gd:ParticleProcessMaterial.get_sub_emitter_amount_at_start
@@ -2781,7 +2781,7 @@ func (self class) GetSubEmitterAmountAtStart() int64 { //gd:ParticleProcessMater
 }
 func (self class) SetSubEmitterAmountAtStart(amount int64) { //gd:ParticleProcessMaterial.set_sub_emitter_amount_at_start
 	r_args := struct{ amount int64 }{amount}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sub_emitter_amount_at_start, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sub_emitter_amount_at_start, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.amount))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSubEmitterKeepVelocity() bool { //gd:ParticleProcessMaterial.get_sub_emitter_keep_velocity
@@ -2793,12 +2793,12 @@ func (self class) GetSubEmitterKeepVelocity() bool { //gd:ParticleProcessMateria
 }
 func (self class) SetSubEmitterKeepVelocity(enable bool) { //gd:ParticleProcessMaterial.set_sub_emitter_keep_velocity
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sub_emitter_keep_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sub_emitter_keep_velocity, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetAttractorInteractionEnabled(enabled bool) { //gd:ParticleProcessMaterial.set_attractor_interaction_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_attractor_interaction_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_attractor_interaction_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAttractorInteractionEnabled() bool { //gd:ParticleProcessMaterial.is_attractor_interaction_enabled
@@ -2810,7 +2810,7 @@ func (self class) IsAttractorInteractionEnabled() bool { //gd:ParticleProcessMat
 }
 func (self class) SetCollisionMode(mode CollisionMode) { //gd:ParticleProcessMaterial.set_collision_mode
 	r_args := struct{ mode CollisionMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collision_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionMode() CollisionMode { //gd:ParticleProcessMaterial.get_collision_mode
@@ -2822,7 +2822,7 @@ func (self class) GetCollisionMode() CollisionMode { //gd:ParticleProcessMateria
 }
 func (self class) SetCollisionUseScale(radius bool) { //gd:ParticleProcessMaterial.set_collision_use_scale
 	r_args := struct{ radius bool }{radius}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_use_scale, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collision_use_scale, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.radius))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCollisionUsingScale() bool { //gd:ParticleProcessMaterial.is_collision_using_scale
@@ -2834,7 +2834,7 @@ func (self class) IsCollisionUsingScale() bool { //gd:ParticleProcessMaterial.is
 }
 func (self class) SetCollisionFriction(friction float64) { //gd:ParticleProcessMaterial.set_collision_friction
 	r_args := struct{ friction float64 }{friction}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_friction, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collision_friction, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.friction))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionFriction() float64 { //gd:ParticleProcessMaterial.get_collision_friction
@@ -2846,7 +2846,7 @@ func (self class) GetCollisionFriction() float64 { //gd:ParticleProcessMaterial.
 }
 func (self class) SetCollisionBounce(bounce float64) { //gd:ParticleProcessMaterial.set_collision_bounce
 	r_args := struct{ bounce float64 }{bounce}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_bounce, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collision_bounce, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.bounce))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionBounce() float64 { //gd:ParticleProcessMaterial.get_collision_bounce
@@ -2858,7 +2858,7 @@ func (self class) GetCollisionBounce() float64 { //gd:ParticleProcessMaterial.ge
 }
 func (self class) SetUsingRotationVelocity3d(use_rotation_velocity_3d bool) { //gd:ParticleProcessMaterial.set_using_rotation_velocity_3d
 	r_args := struct{ use_rotation_velocity_3d bool }{use_rotation_velocity_3d}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_using_rotation_velocity_3d, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_using_rotation_velocity_3d, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.use_rotation_velocity_3d))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingRotationVelocity3d() bool { //gd:ParticleProcessMaterial.is_using_rotation_velocity_3d

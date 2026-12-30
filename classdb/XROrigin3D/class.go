@@ -210,7 +210,7 @@ func (self Instance) SetCurrent(value bool) Instance { //gd:XROrigin3D.current
 
 func (self class) SetWorldScale(world_scale float64) { //gd:XROrigin3D.set_world_scale
 	r_args := struct{ world_scale float64 }{world_scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_world_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_world_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.world_scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetWorldScale() float64 { //gd:XROrigin3D.get_world_scale
@@ -222,7 +222,7 @@ func (self class) GetWorldScale() float64 { //gd:XROrigin3D.get_world_scale
 }
 func (self class) SetCurrent(enabled bool) { //gd:XROrigin3D.set_current
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_current, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_current, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsCurrent() bool { //gd:XROrigin3D.is_current

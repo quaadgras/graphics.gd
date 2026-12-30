@@ -538,7 +538,7 @@ func (self class) GetMaxIterations() int64 { //gd:SkeletonIK3D.get_max_iteration
 }
 func (self class) Start(one_time bool) { //gd:SkeletonIK3D.start
 	r_args := struct{ one_time bool }{one_time}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.start, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.start, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.one_time))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Stop() { //gd:SkeletonIK3D.stop
@@ -548,7 +548,7 @@ func (self class) Stop() { //gd:SkeletonIK3D.stop
 }
 func (self class) SetInterpolation(interpolation float64) { //gd:SkeletonIK3D.set_interpolation
 	r_args := struct{ interpolation float64 }{interpolation}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_interpolation, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_interpolation, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.interpolation))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInterpolation() float64 { //gd:SkeletonIK3D.get_interpolation

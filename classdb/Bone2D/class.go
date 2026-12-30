@@ -337,7 +337,7 @@ func (self class) GetIndexInSkeleton() int64 { //gd:Bone2D.get_index_in_skeleton
 }
 func (self class) SetAutocalculateLengthAndAngle(auto_calculate bool) { //gd:Bone2D.set_autocalculate_length_and_angle
 	r_args := struct{ auto_calculate bool }{auto_calculate}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_autocalculate_length_and_angle, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_autocalculate_length_and_angle, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.auto_calculate))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAutocalculateLengthAndAngle() bool { //gd:Bone2D.get_autocalculate_length_and_angle
@@ -349,7 +349,7 @@ func (self class) GetAutocalculateLengthAndAngle() bool { //gd:Bone2D.get_autoca
 }
 func (self class) SetLength(length float64) { //gd:Bone2D.set_length
 	r_args := struct{ length float64 }{length}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.length))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLength() float64 { //gd:Bone2D.get_length
@@ -361,7 +361,7 @@ func (self class) GetLength() float64 { //gd:Bone2D.get_length
 }
 func (self class) SetBoneAngle(angle float64) { //gd:Bone2D.set_bone_angle
 	r_args := struct{ angle float64 }{angle}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bone_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bone_angle, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.angle))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBoneAngle() float64 { //gd:Bone2D.get_bone_angle

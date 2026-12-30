@@ -230,7 +230,7 @@ func (self Instance) SetAbsorbent(value bool) Instance { //gd:PhysicsMaterial.ab
 
 func (self class) SetFriction(friction float64) { //gd:PhysicsMaterial.set_friction
 	r_args := struct{ friction float64 }{friction}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_friction, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_friction, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.friction))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFriction() float64 { //gd:PhysicsMaterial.get_friction
@@ -242,7 +242,7 @@ func (self class) GetFriction() float64 { //gd:PhysicsMaterial.get_friction
 }
 func (self class) SetRough(rough bool) { //gd:PhysicsMaterial.set_rough
 	r_args := struct{ rough bool }{rough}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_rough, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_rough, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.rough))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsRough() bool { //gd:PhysicsMaterial.is_rough
@@ -254,7 +254,7 @@ func (self class) IsRough() bool { //gd:PhysicsMaterial.is_rough
 }
 func (self class) SetBounce(bounce float64) { //gd:PhysicsMaterial.set_bounce
 	r_args := struct{ bounce float64 }{bounce}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bounce, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bounce, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.bounce))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBounce() float64 { //gd:PhysicsMaterial.get_bounce
@@ -266,7 +266,7 @@ func (self class) GetBounce() float64 { //gd:PhysicsMaterial.get_bounce
 }
 func (self class) SetAbsorbent(absorbent bool) { //gd:PhysicsMaterial.set_absorbent
 	r_args := struct{ absorbent bool }{absorbent}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_absorbent, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_absorbent, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.absorbent))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAbsorbent() bool { //gd:PhysicsMaterial.is_absorbent

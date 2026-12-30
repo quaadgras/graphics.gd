@@ -251,7 +251,7 @@ func (self class) GetLocalizedName() String.Readable { //gd:OpenXRActionSet.get_
 }
 func (self class) SetPriority(priority int64) { //gd:OpenXRActionSet.set_priority
 	r_args := struct{ priority int64 }{priority}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_priority, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_priority, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.priority))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPriority() int64 { //gd:OpenXRActionSet.get_priority

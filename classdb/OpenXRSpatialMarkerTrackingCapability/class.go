@@ -392,7 +392,7 @@ func (self class) StartBuiltInTracking(marker_types MarkerTypeFlags) bool { //gd
 }
 func (self class) StopBuiltInTracking(clear_trackers bool) { //gd:OpenXRSpatialMarkerTrackingCapability.stop_built_in_tracking
 	r_args := struct{ clear_trackers bool }{clear_trackers}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.stop_built_in_tracking, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.stop_built_in_tracking, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.clear_trackers))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (o class) AsOpenXRSpatialMarkerTrackingCapability() Advanced         { return Advanced(o) }

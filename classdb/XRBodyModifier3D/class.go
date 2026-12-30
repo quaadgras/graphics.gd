@@ -237,7 +237,7 @@ func (self class) GetBodyTracker() String.Name { //gd:XRBodyModifier3D.get_body_
 }
 func (self class) SetBodyUpdate(body_update BodyUpdate) { //gd:XRBodyModifier3D.set_body_update
 	r_args := struct{ body_update BodyUpdate }{body_update}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_body_update, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_body_update, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.body_update))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBodyUpdate() BodyUpdate { //gd:XRBodyModifier3D.get_body_update
@@ -249,7 +249,7 @@ func (self class) GetBodyUpdate() BodyUpdate { //gd:XRBodyModifier3D.get_body_up
 }
 func (self class) SetBoneUpdate(bone_update BoneUpdate) { //gd:XRBodyModifier3D.set_bone_update
 	r_args := struct{ bone_update BoneUpdate }{bone_update}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bone_update, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bone_update, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.bone_update))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBoneUpdate() BoneUpdate { //gd:XRBodyModifier3D.get_bone_update

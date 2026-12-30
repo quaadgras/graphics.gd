@@ -255,7 +255,7 @@ func (self Instance) SetOrientation(value Orientation) Instance { //gd:PlaneMesh
 
 func (self class) SetSize(size Vector2.XY) { //gd:PlaneMesh.set_size
 	r_args := struct{ size Vector2.XY }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_size, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_size, r_args.size.X, r_args.size.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSize() Vector2.XY { //gd:PlaneMesh.get_size
@@ -267,7 +267,7 @@ func (self class) GetSize() Vector2.XY { //gd:PlaneMesh.get_size
 }
 func (self class) SetSubdivideWidth(subdivide int64) { //gd:PlaneMesh.set_subdivide_width
 	r_args := struct{ subdivide int64 }{subdivide}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_subdivide_width, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_subdivide_width, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.subdivide))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSubdivideWidth() int64 { //gd:PlaneMesh.get_subdivide_width
@@ -279,7 +279,7 @@ func (self class) GetSubdivideWidth() int64 { //gd:PlaneMesh.get_subdivide_width
 }
 func (self class) SetSubdivideDepth(subdivide int64) { //gd:PlaneMesh.set_subdivide_depth
 	r_args := struct{ subdivide int64 }{subdivide}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_subdivide_depth, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_subdivide_depth, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.subdivide))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSubdivideDepth() int64 { //gd:PlaneMesh.get_subdivide_depth
@@ -303,7 +303,7 @@ func (self class) GetCenterOffset() Vector3.XYZ { //gd:PlaneMesh.get_center_offs
 }
 func (self class) SetOrientation(orientation Orientation) { //gd:PlaneMesh.set_orientation
 	r_args := struct{ orientation int64 }{int64(orientation)}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_orientation, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_orientation, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.orientation))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOrientation() Orientation { //gd:PlaneMesh.get_orientation

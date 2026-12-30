@@ -666,7 +666,7 @@ func (self Instance) SetFilterBakingAabbOffset(value Vector3.XYZ) Instance { //g
 
 func (self class) SetSamplePartitionType(sample_partition_type SamplePartitionType) { //gd:NavigationMesh.set_sample_partition_type
 	r_args := struct{ sample_partition_type SamplePartitionType }{sample_partition_type}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_sample_partition_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_sample_partition_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.sample_partition_type))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSamplePartitionType() SamplePartitionType { //gd:NavigationMesh.get_sample_partition_type
@@ -678,7 +678,7 @@ func (self class) GetSamplePartitionType() SamplePartitionType { //gd:Navigation
 }
 func (self class) SetParsedGeometryType(geometry_type ParsedGeometryType) { //gd:NavigationMesh.set_parsed_geometry_type
 	r_args := struct{ geometry_type ParsedGeometryType }{geometry_type}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_parsed_geometry_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_parsed_geometry_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.geometry_type))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetParsedGeometryType() ParsedGeometryType { //gd:NavigationMesh.get_parsed_geometry_type
@@ -717,7 +717,7 @@ func (self class) GetCollisionMaskValue(layer_number int64) bool { //gd:Navigati
 }
 func (self class) SetSourceGeometryMode(mask SourceGeometryMode) { //gd:NavigationMesh.set_source_geometry_mode
 	r_args := struct{ mask SourceGeometryMode }{mask}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_source_geometry_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_source_geometry_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mask))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSourceGeometryMode() SourceGeometryMode { //gd:NavigationMesh.get_source_geometry_mode
@@ -742,7 +742,7 @@ func (self class) GetSourceGroupName() String.Name { //gd:NavigationMesh.get_sou
 }
 func (self class) SetCellSize(cell_size float64) { //gd:NavigationMesh.set_cell_size
 	r_args := struct{ cell_size float64 }{cell_size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cell_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_cell_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.cell_size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCellSize() float64 { //gd:NavigationMesh.get_cell_size
@@ -754,7 +754,7 @@ func (self class) GetCellSize() float64 { //gd:NavigationMesh.get_cell_size
 }
 func (self class) SetCellHeight(cell_height float64) { //gd:NavigationMesh.set_cell_height
 	r_args := struct{ cell_height float64 }{cell_height}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cell_height, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_cell_height, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.cell_height))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCellHeight() float64 { //gd:NavigationMesh.get_cell_height
@@ -766,7 +766,7 @@ func (self class) GetCellHeight() float64 { //gd:NavigationMesh.get_cell_height
 }
 func (self class) SetBorderSize(border_size float64) { //gd:NavigationMesh.set_border_size
 	r_args := struct{ border_size float64 }{border_size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_border_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_border_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.border_size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBorderSize() float64 { //gd:NavigationMesh.get_border_size
@@ -778,7 +778,7 @@ func (self class) GetBorderSize() float64 { //gd:NavigationMesh.get_border_size
 }
 func (self class) SetAgentHeight(agent_height float64) { //gd:NavigationMesh.set_agent_height
 	r_args := struct{ agent_height float64 }{agent_height}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_agent_height, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_agent_height, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.agent_height))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAgentHeight() float64 { //gd:NavigationMesh.get_agent_height
@@ -790,7 +790,7 @@ func (self class) GetAgentHeight() float64 { //gd:NavigationMesh.get_agent_heigh
 }
 func (self class) SetAgentRadius(agent_radius float64) { //gd:NavigationMesh.set_agent_radius
 	r_args := struct{ agent_radius float64 }{agent_radius}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_agent_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_agent_radius, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.agent_radius))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAgentRadius() float64 { //gd:NavigationMesh.get_agent_radius
@@ -802,7 +802,7 @@ func (self class) GetAgentRadius() float64 { //gd:NavigationMesh.get_agent_radiu
 }
 func (self class) SetAgentMaxClimb(agent_max_climb float64) { //gd:NavigationMesh.set_agent_max_climb
 	r_args := struct{ agent_max_climb float64 }{agent_max_climb}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_agent_max_climb, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_agent_max_climb, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.agent_max_climb))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAgentMaxClimb() float64 { //gd:NavigationMesh.get_agent_max_climb
@@ -814,7 +814,7 @@ func (self class) GetAgentMaxClimb() float64 { //gd:NavigationMesh.get_agent_max
 }
 func (self class) SetAgentMaxSlope(agent_max_slope float64) { //gd:NavigationMesh.set_agent_max_slope
 	r_args := struct{ agent_max_slope float64 }{agent_max_slope}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_agent_max_slope, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_agent_max_slope, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.agent_max_slope))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAgentMaxSlope() float64 { //gd:NavigationMesh.get_agent_max_slope
@@ -826,7 +826,7 @@ func (self class) GetAgentMaxSlope() float64 { //gd:NavigationMesh.get_agent_max
 }
 func (self class) SetRegionMinSize(region_min_size float64) { //gd:NavigationMesh.set_region_min_size
 	r_args := struct{ region_min_size float64 }{region_min_size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_region_min_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_region_min_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.region_min_size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRegionMinSize() float64 { //gd:NavigationMesh.get_region_min_size
@@ -838,7 +838,7 @@ func (self class) GetRegionMinSize() float64 { //gd:NavigationMesh.get_region_mi
 }
 func (self class) SetRegionMergeSize(region_merge_size float64) { //gd:NavigationMesh.set_region_merge_size
 	r_args := struct{ region_merge_size float64 }{region_merge_size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_region_merge_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_region_merge_size, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.region_merge_size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRegionMergeSize() float64 { //gd:NavigationMesh.get_region_merge_size
@@ -850,7 +850,7 @@ func (self class) GetRegionMergeSize() float64 { //gd:NavigationMesh.get_region_
 }
 func (self class) SetEdgeMaxLength(edge_max_length float64) { //gd:NavigationMesh.set_edge_max_length
 	r_args := struct{ edge_max_length float64 }{edge_max_length}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_edge_max_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_edge_max_length, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.edge_max_length))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEdgeMaxLength() float64 { //gd:NavigationMesh.get_edge_max_length
@@ -862,7 +862,7 @@ func (self class) GetEdgeMaxLength() float64 { //gd:NavigationMesh.get_edge_max_
 }
 func (self class) SetEdgeMaxError(edge_max_error float64) { //gd:NavigationMesh.set_edge_max_error
 	r_args := struct{ edge_max_error float64 }{edge_max_error}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_edge_max_error, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_edge_max_error, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.edge_max_error))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetEdgeMaxError() float64 { //gd:NavigationMesh.get_edge_max_error
@@ -874,7 +874,7 @@ func (self class) GetEdgeMaxError() float64 { //gd:NavigationMesh.get_edge_max_e
 }
 func (self class) SetVerticesPerPolygon(vertices_per_polygon float64) { //gd:NavigationMesh.set_vertices_per_polygon
 	r_args := struct{ vertices_per_polygon float64 }{vertices_per_polygon}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_vertices_per_polygon, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_vertices_per_polygon, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.vertices_per_polygon))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVerticesPerPolygon() float64 { //gd:NavigationMesh.get_vertices_per_polygon
@@ -886,7 +886,7 @@ func (self class) GetVerticesPerPolygon() float64 { //gd:NavigationMesh.get_vert
 }
 func (self class) SetDetailSampleDistance(detail_sample_dist float64) { //gd:NavigationMesh.set_detail_sample_distance
 	r_args := struct{ detail_sample_dist float64 }{detail_sample_dist}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_detail_sample_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_detail_sample_distance, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.detail_sample_dist))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDetailSampleDistance() float64 { //gd:NavigationMesh.get_detail_sample_distance
@@ -898,7 +898,7 @@ func (self class) GetDetailSampleDistance() float64 { //gd:NavigationMesh.get_de
 }
 func (self class) SetDetailSampleMaxError(detail_sample_max_error float64) { //gd:NavigationMesh.set_detail_sample_max_error
 	r_args := struct{ detail_sample_max_error float64 }{detail_sample_max_error}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_detail_sample_max_error, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_detail_sample_max_error, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.detail_sample_max_error))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDetailSampleMaxError() float64 { //gd:NavigationMesh.get_detail_sample_max_error

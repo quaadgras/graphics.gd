@@ -265,7 +265,7 @@ func (self class) GetIndex() int64 { //gd:InputEventScreenTouch.get_index
 }
 func (self class) SetPosition(position Vector2.XY) { //gd:InputEventScreenTouch.set_position
 	r_args := struct{ position Vector2.XY }{position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_position, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.set_position, r_args.position.X, r_args.position.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPosition() Vector2.XY { //gd:InputEventScreenTouch.get_position
@@ -299,7 +299,7 @@ func (self class) IsDoubleTap() bool { //gd:InputEventScreenTouch.is_double_tap
 }
 func (self class) SetLongPress(long_press bool) { //gd:InputEventScreenTouch.set_long_press
 	r_args := struct{ long_press bool }{long_press}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_long_press, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_long_press, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.long_press))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsLongPress() bool { //gd:InputEventScreenTouch.is_long_press

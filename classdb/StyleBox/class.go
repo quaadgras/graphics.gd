@@ -431,7 +431,7 @@ func (self class) SetContentMargin(margin Rect2.Side, offset float64) { //gd:Sty
 }
 func (self class) SetContentMarginAll(offset float64) { //gd:StyleBox.set_content_margin_all
 	r_args := struct{ offset float64 }{offset}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_content_margin_all, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_content_margin_all, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.offset))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetContentMargin(margin Rect2.Side) float64 { //gd:StyleBox.get_content_margin

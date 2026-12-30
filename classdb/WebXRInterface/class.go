@@ -606,7 +606,7 @@ func (self class) GetRequestedReferenceSpaceTypes() String.Readable { //gd:WebXR
 }
 func (self class) SetDisableWebxrLayers(disable bool) { //gd:WebXRInterface.set_disable_webxr_layers
 	r_args := struct{ disable bool }{disable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_disable_webxr_layers, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_disable_webxr_layers, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.disable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDisableWebxrLayers() bool { //gd:WebXRInterface.get_disable_webxr_layers
@@ -653,7 +653,7 @@ func (self class) GetDisplayRefreshRate() float64 { //gd:WebXRInterface.get_disp
 }
 func (self class) SetDisplayRefreshRate(refresh_rate float64) { //gd:WebXRInterface.set_display_refresh_rate
 	r_args := struct{ refresh_rate float64 }{refresh_rate}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_display_refresh_rate, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_display_refresh_rate, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.refresh_rate))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetAvailableDisplayRefreshRates() Array.Any { //gd:WebXRInterface.get_available_display_refresh_rates

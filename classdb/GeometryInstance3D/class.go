@@ -503,7 +503,7 @@ func (self class) GetMaterialOverlay() [1]gdclass.Material { //gd:GeometryInstan
 }
 func (self class) SetCastShadowsSetting(shadow_casting_setting ShadowCastingSetting) { //gd:GeometryInstance3D.set_cast_shadows_setting
 	r_args := struct{ shadow_casting_setting ShadowCastingSetting }{shadow_casting_setting}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cast_shadows_setting, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_cast_shadows_setting, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.shadow_casting_setting))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCastShadowsSetting() ShadowCastingSetting { //gd:GeometryInstance3D.get_cast_shadows_setting
@@ -515,7 +515,7 @@ func (self class) GetCastShadowsSetting() ShadowCastingSetting { //gd:GeometryIn
 }
 func (self class) SetLodBias(bias float64) { //gd:GeometryInstance3D.set_lod_bias
 	r_args := struct{ bias float64 }{bias}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_lod_bias, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_lod_bias, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.bias))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLodBias() float64 { //gd:GeometryInstance3D.get_lod_bias
@@ -527,7 +527,7 @@ func (self class) GetLodBias() float64 { //gd:GeometryInstance3D.get_lod_bias
 }
 func (self class) SetTransparency(transparency float64) { //gd:GeometryInstance3D.set_transparency
 	r_args := struct{ transparency float64 }{transparency}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_transparency, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_transparency, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.transparency))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTransparency() float64 { //gd:GeometryInstance3D.get_transparency
@@ -539,7 +539,7 @@ func (self class) GetTransparency() float64 { //gd:GeometryInstance3D.get_transp
 }
 func (self class) SetVisibilityRangeEndMargin(distance float64) { //gd:GeometryInstance3D.set_visibility_range_end_margin
 	r_args := struct{ distance float64 }{distance}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visibility_range_end_margin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_visibility_range_end_margin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.distance))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVisibilityRangeEndMargin() float64 { //gd:GeometryInstance3D.get_visibility_range_end_margin
@@ -551,7 +551,7 @@ func (self class) GetVisibilityRangeEndMargin() float64 { //gd:GeometryInstance3
 }
 func (self class) SetVisibilityRangeEnd(distance float64) { //gd:GeometryInstance3D.set_visibility_range_end
 	r_args := struct{ distance float64 }{distance}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visibility_range_end, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_visibility_range_end, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.distance))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVisibilityRangeEnd() float64 { //gd:GeometryInstance3D.get_visibility_range_end
@@ -563,7 +563,7 @@ func (self class) GetVisibilityRangeEnd() float64 { //gd:GeometryInstance3D.get_
 }
 func (self class) SetVisibilityRangeBeginMargin(distance float64) { //gd:GeometryInstance3D.set_visibility_range_begin_margin
 	r_args := struct{ distance float64 }{distance}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visibility_range_begin_margin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_visibility_range_begin_margin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.distance))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVisibilityRangeBeginMargin() float64 { //gd:GeometryInstance3D.get_visibility_range_begin_margin
@@ -575,7 +575,7 @@ func (self class) GetVisibilityRangeBeginMargin() float64 { //gd:GeometryInstanc
 }
 func (self class) SetVisibilityRangeBegin(distance float64) { //gd:GeometryInstance3D.set_visibility_range_begin
 	r_args := struct{ distance float64 }{distance}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visibility_range_begin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_visibility_range_begin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.distance))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVisibilityRangeBegin() float64 { //gd:GeometryInstance3D.get_visibility_range_begin
@@ -587,7 +587,7 @@ func (self class) GetVisibilityRangeBegin() float64 { //gd:GeometryInstance3D.ge
 }
 func (self class) SetVisibilityRangeFadeMode(mode VisibilityRangeFadeMode) { //gd:GeometryInstance3D.set_visibility_range_fade_mode
 	r_args := struct{ mode VisibilityRangeFadeMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visibility_range_fade_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_visibility_range_fade_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVisibilityRangeFadeMode() VisibilityRangeFadeMode { //gd:GeometryInstance3D.get_visibility_range_fade_mode
@@ -617,7 +617,7 @@ func (self class) GetInstanceShaderParameter(name String.Name) variant.Any { //g
 }
 func (self class) SetExtraCullMargin(margin float64) { //gd:GeometryInstance3D.set_extra_cull_margin
 	r_args := struct{ margin float64 }{margin}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_extra_cull_margin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_extra_cull_margin, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.margin))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetExtraCullMargin() float64 { //gd:GeometryInstance3D.get_extra_cull_margin
@@ -641,7 +641,7 @@ func (self class) GetLightmapTexelScale() float64 { //gd:GeometryInstance3D.get_
 }
 func (self class) SetLightmapScale(scale LightmapScale) { //gd:GeometryInstance3D.set_lightmap_scale
 	r_args := struct{ scale LightmapScale }{scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_lightmap_scale, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_lightmap_scale, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLightmapScale() LightmapScale { //gd:GeometryInstance3D.get_lightmap_scale
@@ -653,7 +653,7 @@ func (self class) GetLightmapScale() LightmapScale { //gd:GeometryInstance3D.get
 }
 func (self class) SetGiMode(mode GIMode) { //gd:GeometryInstance3D.set_gi_mode
 	r_args := struct{ mode GIMode }{mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_gi_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_gi_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetGiMode() GIMode { //gd:GeometryInstance3D.get_gi_mode
@@ -665,7 +665,7 @@ func (self class) GetGiMode() GIMode { //gd:GeometryInstance3D.get_gi_mode
 }
 func (self class) SetIgnoreOcclusionCulling(ignore_culling bool) { //gd:GeometryInstance3D.set_ignore_occlusion_culling
 	r_args := struct{ ignore_culling bool }{ignore_culling}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_ignore_occlusion_culling, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_ignore_occlusion_culling, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.ignore_culling))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsIgnoringOcclusionCulling() bool { //gd:GeometryInstance3D.is_ignoring_occlusion_culling

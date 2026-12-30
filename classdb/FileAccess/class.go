@@ -1209,12 +1209,12 @@ func (self class) IsOpen() bool { //gd:FileAccess.is_open
 }
 func (self class) SeekTo(position int64) { //gd:FileAccess.seek
 	r_args := struct{ position int64 }{position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.seek, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.seek, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.position))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SeekEnd(position int64) { //gd:FileAccess.seek_end
 	r_args := struct{ position int64 }{position}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.seek_end, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.seek_end, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.position))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPosition() int64 { //gd:FileAccess.get_position
@@ -1346,7 +1346,7 @@ func (self class) IsBigEndian() bool { //gd:FileAccess.is_big_endian
 }
 func (self class) SetBigEndian(big_endian bool) { //gd:FileAccess.set_big_endian
 	r_args := struct{ big_endian bool }{big_endian}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_big_endian, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_big_endian, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.big_endian))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetError() Error.Code { //gd:FileAccess.get_error

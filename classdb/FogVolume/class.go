@@ -258,7 +258,7 @@ func (self class) SetShape(shape RenderingServer.FogVolumeShape) { //gd:FogVolum
 	r_args := struct {
 		shape RenderingServer.FogVolumeShape
 	}{shape}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_shape, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_shape, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.shape))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetShape() RenderingServer.FogVolumeShape { //gd:FogVolume.get_shape

@@ -1165,7 +1165,7 @@ func (self class) GetDataSize() int64 { //gd:Image.get_data_size
 }
 func (self class) Convert(format Format) { //gd:Image.convert
 	r_args := struct{ format Format }{format}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.convert, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.convert, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.format))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMipmapCount() int64 { //gd:Image.get_mipmap_count
@@ -1449,7 +1449,7 @@ func (self class) IsCompressed() bool { //gd:Image.is_compressed
 }
 func (self class) Rotate90(direction Angle.Direction) { //gd:Image.rotate_90
 	r_args := struct{ direction Angle.Direction }{direction}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.rotate_90, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.rotate_90, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.direction))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Rotate180() { //gd:Image.rotate_180
@@ -1491,7 +1491,7 @@ func (self class) RgbeToSrgb() [1]gdclass.Image { //gd:Image.rgbe_to_srgb
 }
 func (self class) BumpMapToNormalMap(bump_scale float64) { //gd:Image.bump_map_to_normal_map
 	r_args := struct{ bump_scale float64 }{bump_scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.bump_map_to_normal_map, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.bump_map_to_normal_map, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.bump_scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ComputeImageMetrics(compared_image [1]gdclass.Image, use_luma bool) Dictionary.Any { //gd:Image.compute_image_metrics

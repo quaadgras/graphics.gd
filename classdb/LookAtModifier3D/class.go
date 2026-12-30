@@ -785,7 +785,7 @@ func (self class) GetBoneName() String.Readable { //gd:LookAtModifier3D.get_bone
 }
 func (self class) SetBone(bone int64) { //gd:LookAtModifier3D.set_bone
 	r_args := struct{ bone int64 }{bone}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bone, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bone, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.bone))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetBone() int64 { //gd:LookAtModifier3D.get_bone
@@ -797,7 +797,7 @@ func (self class) GetBone() int64 { //gd:LookAtModifier3D.get_bone
 }
 func (self class) SetForwardAxis(forward_axis SkeletonModifier3D.BoneAxis) { //gd:LookAtModifier3D.set_forward_axis
 	r_args := struct{ forward_axis SkeletonModifier3D.BoneAxis }{forward_axis}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_forward_axis, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_forward_axis, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.forward_axis))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetForwardAxis() SkeletonModifier3D.BoneAxis { //gd:LookAtModifier3D.get_forward_axis
@@ -809,7 +809,7 @@ func (self class) GetForwardAxis() SkeletonModifier3D.BoneAxis { //gd:LookAtModi
 }
 func (self class) SetPrimaryRotationAxis(axis Vector3.Axis) { //gd:LookAtModifier3D.set_primary_rotation_axis
 	r_args := struct{ axis Vector3.Axis }{axis}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_primary_rotation_axis, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_primary_rotation_axis, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.axis))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPrimaryRotationAxis() Vector3.Axis { //gd:LookAtModifier3D.get_primary_rotation_axis
@@ -821,7 +821,7 @@ func (self class) GetPrimaryRotationAxis() Vector3.Axis { //gd:LookAtModifier3D.
 }
 func (self class) SetUseSecondaryRotation(enabled bool) { //gd:LookAtModifier3D.set_use_secondary_rotation
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_secondary_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_secondary_rotation, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingSecondaryRotation() bool { //gd:LookAtModifier3D.is_using_secondary_rotation
@@ -857,7 +857,7 @@ func (self class) GetOriginSafeMargin() float64 { //gd:LookAtModifier3D.get_orig
 }
 func (self class) SetOriginFrom(origin_from OriginFrom) { //gd:LookAtModifier3D.set_origin_from
 	r_args := struct{ origin_from OriginFrom }{origin_from}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_origin_from, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_origin_from, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.origin_from))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOriginFrom() OriginFrom { //gd:LookAtModifier3D.get_origin_from
@@ -882,7 +882,7 @@ func (self class) GetOriginBoneName() String.Readable { //gd:LookAtModifier3D.ge
 }
 func (self class) SetOriginBone(bone int64) { //gd:LookAtModifier3D.set_origin_bone
 	r_args := struct{ bone int64 }{bone}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_origin_bone, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_origin_bone, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.bone))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOriginBone() int64 { //gd:LookAtModifier3D.get_origin_bone
@@ -919,7 +919,7 @@ func (self class) GetOriginOffset() Vector3.XYZ { //gd:LookAtModifier3D.get_orig
 }
 func (self class) SetDuration(duration float64) { //gd:LookAtModifier3D.set_duration
 	r_args := struct{ duration float64 }{duration}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_duration, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_duration, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.duration))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDuration() float64 { //gd:LookAtModifier3D.get_duration
@@ -955,7 +955,7 @@ func (self class) GetEaseType() Tween.EaseType { //gd:LookAtModifier3D.get_ease_
 }
 func (self class) SetUseAngleLimitation(enabled bool) { //gd:LookAtModifier3D.set_use_angle_limitation
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_angle_limitation, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_angle_limitation, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingAngleLimitation() bool { //gd:LookAtModifier3D.is_using_angle_limitation
@@ -967,7 +967,7 @@ func (self class) IsUsingAngleLimitation() bool { //gd:LookAtModifier3D.is_using
 }
 func (self class) SetSymmetryLimitation(enabled bool) { //gd:LookAtModifier3D.set_symmetry_limitation
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_symmetry_limitation, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_symmetry_limitation, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsLimitationSymmetry() bool { //gd:LookAtModifier3D.is_limitation_symmetry
@@ -979,7 +979,7 @@ func (self class) IsLimitationSymmetry() bool { //gd:LookAtModifier3D.is_limitat
 }
 func (self class) SetUseRestForLimitation(enabled bool) { //gd:LookAtModifier3D.set_use_rest_for_limitation
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_rest_for_limitation, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_rest_for_limitation, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingRestForLimitation() bool { //gd:LookAtModifier3D.is_using_rest_for_limitation

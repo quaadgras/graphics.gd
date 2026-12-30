@@ -496,7 +496,7 @@ func (self class) GetMesh() [1]gdclass.Mesh { //gd:MultiMesh.get_mesh
 }
 func (self class) SetUseColors(enable bool) { //gd:MultiMesh.set_use_colors
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_colors, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_colors, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingColors() bool { //gd:MultiMesh.is_using_colors
@@ -508,7 +508,7 @@ func (self class) IsUsingColors() bool { //gd:MultiMesh.is_using_colors
 }
 func (self class) SetUseCustomData(enable bool) { //gd:MultiMesh.set_use_custom_data
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_use_custom_data, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_use_custom_data, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsUsingCustomData() bool { //gd:MultiMesh.is_using_custom_data
@@ -520,7 +520,7 @@ func (self class) IsUsingCustomData() bool { //gd:MultiMesh.is_using_custom_data
 }
 func (self class) SetTransformFormat(format TransformFormat) { //gd:MultiMesh.set_transform_format
 	r_args := struct{ format TransformFormat }{format}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_transform_format, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_transform_format, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.format))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetTransformFormat() TransformFormat { //gd:MultiMesh.get_transform_format
@@ -532,7 +532,7 @@ func (self class) GetTransformFormat() TransformFormat { //gd:MultiMesh.get_tran
 }
 func (self class) SetInstanceCount(count int64) { //gd:MultiMesh.set_instance_count
 	r_args := struct{ count int64 }{count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_instance_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_instance_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInstanceCount() int64 { //gd:MultiMesh.get_instance_count
@@ -544,7 +544,7 @@ func (self class) GetInstanceCount() int64 { //gd:MultiMesh.get_instance_count
 }
 func (self class) SetVisibleInstanceCount(count int64) { //gd:MultiMesh.set_visible_instance_count
 	r_args := struct{ count int64 }{count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_visible_instance_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_visible_instance_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetVisibleInstanceCount() int64 { //gd:MultiMesh.get_visible_instance_count
@@ -556,7 +556,7 @@ func (self class) GetVisibleInstanceCount() int64 { //gd:MultiMesh.get_visible_i
 }
 func (self class) SetPhysicsInterpolationQuality(quality PhysicsInterpolationQuality) { //gd:MultiMesh.set_physics_interpolation_quality
 	r_args := struct{ quality PhysicsInterpolationQuality }{quality}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_physics_interpolation_quality, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_physics_interpolation_quality, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.quality))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPhysicsInterpolationQuality() PhysicsInterpolationQuality { //gd:MultiMesh.get_physics_interpolation_quality
@@ -628,7 +628,7 @@ func (self class) GetInstanceCustomData(instance int64) Color.RGBA { //gd:MultiM
 }
 func (self class) ResetInstancePhysicsInterpolation(instance int64) { //gd:MultiMesh.reset_instance_physics_interpolation
 	r_args := struct{ instance int64 }{instance}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.reset_instance_physics_interpolation, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.reset_instance_physics_interpolation, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.instance))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) ResetInstancesPhysicsInterpolation() { //gd:MultiMesh.reset_instances_physics_interpolation

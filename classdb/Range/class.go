@@ -467,37 +467,37 @@ func (self class) GetAsRatio() float64 { //gd:Range.get_as_ratio
 }
 func (self class) SetValue(value float64) { //gd:Range.set_value
 	r_args := struct{ value float64 }{value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_value, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_value, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetValueNoSignal(value float64) { //gd:Range.set_value_no_signal
 	r_args := struct{ value float64 }{value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_value_no_signal, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_value_no_signal, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetMin(minimum float64) { //gd:Range.set_min
 	r_args := struct{ minimum float64 }{minimum}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_min, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_min, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.minimum))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetMax(maximum float64) { //gd:Range.set_max
 	r_args := struct{ maximum float64 }{maximum}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_max, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.maximum))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetStep(step float64) { //gd:Range.set_step
 	r_args := struct{ step float64 }{step}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_step, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_step, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.step))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetPage(pagesize float64) { //gd:Range.set_page
 	r_args := struct{ pagesize float64 }{pagesize}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_page, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_page, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.pagesize))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetAsRatio(value float64) { //gd:Range.set_as_ratio
 	r_args := struct{ value float64 }{value}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_as_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_as_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.value))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetUseRoundedValues(enabled bool) { //gd:Range.set_use_rounded_values
@@ -514,7 +514,7 @@ func (self class) IsUsingRoundedValues() bool { //gd:Range.is_using_rounded_valu
 }
 func (self class) SetExpRatio(enabled bool) { //gd:Range.set_exp_ratio
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_exp_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_exp_ratio, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsRatioExp() bool { //gd:Range.is_ratio_exp

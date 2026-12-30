@@ -589,7 +589,7 @@ func (self class) ReadResponseBodyChunk() Packed.Bytes { //gd:HTTPClient.read_re
 }
 func (self class) SetReadChunkSize(bytes int64) { //gd:HTTPClient.set_read_chunk_size
 	r_args := struct{ bytes int64 }{bytes}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_read_chunk_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_read_chunk_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.bytes))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetReadChunkSize() int64 { //gd:HTTPClient.get_read_chunk_size
@@ -601,7 +601,7 @@ func (self class) GetReadChunkSize() int64 { //gd:HTTPClient.get_read_chunk_size
 }
 func (self class) SetBlockingMode(enabled bool) { //gd:HTTPClient.set_blocking_mode
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_blocking_mode, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_blocking_mode, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsBlockingModeEnabled() bool { //gd:HTTPClient.is_blocking_mode_enabled

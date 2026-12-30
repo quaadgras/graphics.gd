@@ -781,7 +781,7 @@ func (self Instance) SetDebugOctantColor(value Color.RGBA) Instance { //gd:GridM
 
 func (self class) SetCollisionLayer(layer int64) { //gd:GridMap.set_collision_layer
 	r_args := struct{ layer int64 }{layer}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collision_layer, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.layer))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionLayer() int64 { //gd:GridMap.get_collision_layer
@@ -793,7 +793,7 @@ func (self class) GetCollisionLayer() int64 { //gd:GridMap.get_collision_layer
 }
 func (self class) SetCollisionMask(mask int64) { //gd:GridMap.set_collision_mask
 	r_args := struct{ mask int64 }{mask}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collision_mask, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.mask))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionMask() int64 { //gd:GridMap.get_collision_mask
@@ -835,7 +835,7 @@ func (self class) GetCollisionLayerValue(layer_number int64) bool { //gd:GridMap
 }
 func (self class) SetCollisionPriority(priority float64) { //gd:GridMap.set_collision_priority
 	r_args := struct{ priority float64 }{priority}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_priority, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collision_priority, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.priority))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionPriority() float64 { //gd:GridMap.get_collision_priority
@@ -847,7 +847,7 @@ func (self class) GetCollisionPriority() float64 { //gd:GridMap.get_collision_pr
 }
 func (self class) SetCollisionVisibilityMode(visibility_mode DebugVisibilityMode) { //gd:GridMap.set_collision_visibility_mode
 	r_args := struct{ visibility_mode DebugVisibilityMode }{visibility_mode}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_collision_visibility_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_collision_visibility_mode, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.visibility_mode))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCollisionVisibilityMode() DebugVisibilityMode { //gd:GridMap.get_collision_visibility_mode
@@ -872,7 +872,7 @@ func (self class) GetPhysicsMaterial() [1]gdclass.PhysicsMaterial { //gd:GridMap
 }
 func (self class) SetBakeNavigation(bake_navigation bool) { //gd:GridMap.set_bake_navigation
 	r_args := struct{ bake_navigation bool }{bake_navigation}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_bake_navigation, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_bake_navigation, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.bake_navigation))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsBakingNavigation() bool { //gd:GridMap.is_baking_navigation
@@ -921,7 +921,7 @@ func (self class) GetCellSize() Vector3.XYZ { //gd:GridMap.get_cell_size
 }
 func (self class) SetCellScale(scale float64) { //gd:GridMap.set_cell_scale
 	r_args := struct{ scale float64 }{scale}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_cell_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_cell_scale, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.scale))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCellScale() float64 { //gd:GridMap.get_cell_scale
@@ -933,7 +933,7 @@ func (self class) GetCellScale() float64 { //gd:GridMap.get_cell_scale
 }
 func (self class) SetOctantSize(size int64) { //gd:GridMap.set_octant_size
 	r_args := struct{ size int64 }{size}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_octant_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_octant_size, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.size))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOctantSize() int64 { //gd:GridMap.get_octant_size
@@ -1003,7 +1003,7 @@ func (self class) MapToLocal(map_position Vector3i.XYZ) Vector3.XYZ { //gd:GridM
 }
 func (self class) SetCenterX(enable bool) { //gd:GridMap.set_center_x
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_center_x, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_center_x, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCenterX() bool { //gd:GridMap.get_center_x
@@ -1015,7 +1015,7 @@ func (self class) GetCenterX() bool { //gd:GridMap.get_center_x
 }
 func (self class) SetCenterY(enable bool) { //gd:GridMap.set_center_y
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_center_y, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_center_y, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCenterY() bool { //gd:GridMap.get_center_y
@@ -1027,7 +1027,7 @@ func (self class) GetCenterY() bool { //gd:GridMap.get_center_y
 }
 func (self class) SetCenterZ(enable bool) { //gd:GridMap.set_center_z
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_center_z, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_center_z, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetCenterZ() bool { //gd:GridMap.get_center_z
@@ -1144,7 +1144,7 @@ func (self class) MakeBakedMeshes(gen_lightmap_uv bool, lightmap_uv_texel_size f
 }
 func (self class) SetDebugShowOctants(enable bool) { //gd:GridMap.set_debug_show_octants
 	r_args := struct{ enable bool }{enable}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_debug_show_octants, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_debug_show_octants, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enable))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetDebugShowOctants() bool { //gd:GridMap.get_debug_show_octants

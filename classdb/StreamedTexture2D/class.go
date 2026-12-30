@@ -238,7 +238,7 @@ func (self class) GetLoadPath() String.Readable { //gd:StreamedTexture2D.get_loa
 }
 func (self class) SetMaxLodOverride(max_lod int64) { //gd:StreamedTexture2D.set_max_lod_override
 	r_args := struct{ max_lod int64 }{max_lod}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_lod_override, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_max_lod_override, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.max_lod))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxLodOverride() int64 { //gd:StreamedTexture2D.get_max_lod_override
@@ -250,7 +250,7 @@ func (self class) GetMaxLodOverride() int64 { //gd:StreamedTexture2D.get_max_lod
 }
 func (self class) SetMinLodOverride(min_lod int64) { //gd:StreamedTexture2D.set_min_lod_override
 	r_args := struct{ min_lod int64 }{min_lod}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_min_lod_override, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_min_lod_override, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.min_lod))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMinLodOverride() int64 { //gd:StreamedTexture2D.get_min_lod_override

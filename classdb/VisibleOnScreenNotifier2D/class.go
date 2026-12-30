@@ -235,7 +235,7 @@ func (self class) GetRect() Rect2.PositionSize { //gd:VisibleOnScreenNotifier2D.
 }
 func (self class) SetShowRect(show_rect bool) { //gd:VisibleOnScreenNotifier2D.set_show_rect
 	r_args := struct{ show_rect bool }{show_rect}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_show_rect, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_show_rect, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.show_rect))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsShowingRect() bool { //gd:VisibleOnScreenNotifier2D.is_showing_rect

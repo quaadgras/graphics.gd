@@ -730,7 +730,7 @@ func (self class) SetPointWeightScale(id int64, weight_scale float64) { //gd:ASt
 }
 func (self class) RemovePoint(id int64) { //gd:AStar2D.remove_point
 	r_args := struct{ id int64 }{id}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_point, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_point, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.id))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) HasPoint(id int64) bool { //gd:AStar2D.has_point
@@ -826,7 +826,7 @@ func (self class) GetPointCapacity() int64 { //gd:AStar2D.get_point_capacity
 }
 func (self class) ReserveSpace(num_nodes int64) { //gd:AStar2D.reserve_space
 	r_args := struct{ num_nodes int64 }{num_nodes}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.reserve_space, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.reserve_space, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.num_nodes))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Clear() { //gd:AStar2D.clear

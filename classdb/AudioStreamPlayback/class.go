@@ -589,12 +589,12 @@ func (self class) MixAudio(rate_scale float64, frames int64) Packed.Array[Vector
 }
 func (self class) Start(from_pos float64) { //gd:AudioStreamPlayback.start
 	r_args := struct{ from_pos float64 }{from_pos}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.start, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.start, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.from_pos))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SeekTo(time float64) { //gd:AudioStreamPlayback.seek
 	r_args := struct{ time float64 }{time}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.seek, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.seek, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.time))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) Stop() { //gd:AudioStreamPlayback.stop

@@ -159,6 +159,19 @@ func GetObject(obj Object) gdunsafe.Object {
 	return raw
 }
 
+// PinnedObject returns the engine's pointer for a reference that says by itself
+// that it is good: the one that an object of a Go class has to itself, or one to
+// an object that is Go's until the end of the frame. It returns nothing for any
+// other, which [GetObject] has to look into. It is what GetObject checks first,
+// small enough to be inlined: borrowSentinel has no id, so that a borrowed
+// reference does not match it.
+func PinnedObject(obj Object) gdunsafe.Object {
+	if obj.sentinel == nil || obj.revision&deferredBit != 0 || obj.assigned.objectID == 0 || obj.sentinel.objectID != obj.assigned.objectID {
+		return gdunsafe.Object{}
+	}
+	return obj.assigned.inEngine
+}
+
 // Anchor returns the garbage-collected allocation that holds obj's engine-side
 // lifetime open, for passing to [runtime.KeepAlive]. For references created off
 // the main thread that is the sentinel carrying the [runtime.AddCleanup] which
@@ -286,6 +299,13 @@ func CutObject(obj Object, end bool) gdunsafe.Object {
 // UseObject marks the object as used, preventing it from being
 // freed for one frame.
 func UseObject(obj *Object) {
+	if obj.sentinel == &obj.assigned && obj.revision == 0 {
+		return // what an object of a Go class has to itself: small enough to be inlined.
+	}
+	useObject(obj)
+}
+
+func useObject(obj *Object) {
 	if obj.revision&deferredBit != 0 {
 		return // deferred references do not participate in frame pooling.
 	}

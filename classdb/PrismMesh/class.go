@@ -246,7 +246,7 @@ func (self Instance) SetSubdivideDepth(value int) Instance { //gd:PrismMesh.subd
 
 func (self class) SetLeftToRight(left_to_right float64) { //gd:PrismMesh.set_left_to_right
 	r_args := struct{ left_to_right float64 }{left_to_right}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_left_to_right, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_left_to_right, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.left_to_right))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetLeftToRight() float64 { //gd:PrismMesh.get_left_to_right
@@ -270,7 +270,7 @@ func (self class) GetSize() Vector3.XYZ { //gd:PrismMesh.get_size
 }
 func (self class) SetSubdivideWidth(segments int64) { //gd:PrismMesh.set_subdivide_width
 	r_args := struct{ segments int64 }{segments}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_subdivide_width, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_subdivide_width, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.segments))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSubdivideWidth() int64 { //gd:PrismMesh.get_subdivide_width
@@ -282,7 +282,7 @@ func (self class) GetSubdivideWidth() int64 { //gd:PrismMesh.get_subdivide_width
 }
 func (self class) SetSubdivideHeight(segments int64) { //gd:PrismMesh.set_subdivide_height
 	r_args := struct{ segments int64 }{segments}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_subdivide_height, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_subdivide_height, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.segments))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSubdivideHeight() int64 { //gd:PrismMesh.get_subdivide_height
@@ -294,7 +294,7 @@ func (self class) GetSubdivideHeight() int64 { //gd:PrismMesh.get_subdivide_heig
 }
 func (self class) SetSubdivideDepth(segments int64) { //gd:PrismMesh.set_subdivide_depth
 	r_args := struct{ segments int64 }{segments}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_subdivide_depth, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_subdivide_depth, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.segments))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSubdivideDepth() int64 { //gd:PrismMesh.get_subdivide_depth

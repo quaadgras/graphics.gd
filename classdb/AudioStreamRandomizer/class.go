@@ -344,7 +344,7 @@ func (self class) MoveStream(index_from int64, index_to int64) { //gd:AudioStrea
 }
 func (self class) RemoveStream(index int64) { //gd:AudioStreamRandomizer.remove_stream
 	r_args := struct{ index int64 }{index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.remove_stream, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.remove_stream, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetStream(index int64, stream [1]gdclass.AudioStream) { //gd:AudioStreamRandomizer.set_stream
@@ -380,7 +380,7 @@ func (self class) GetStreamProbabilityWeight(index int64) float64 { //gd:AudioSt
 }
 func (self class) SetStreamsCount(count int64) { //gd:AudioStreamRandomizer.set_streams_count
 	r_args := struct{ count int64 }{count}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_streams_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_streams_count, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.count))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetStreamsCount() int64 { //gd:AudioStreamRandomizer.get_streams_count
@@ -404,7 +404,7 @@ func (self class) GetRandomPitch() float64 { //gd:AudioStreamRandomizer.get_rand
 }
 func (self class) SetRandomPitchSemitones(semitones float64) { //gd:AudioStreamRandomizer.set_random_pitch_semitones
 	r_args := struct{ semitones float64 }{semitones}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_random_pitch_semitones, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_random_pitch_semitones, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.semitones))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRandomPitchSemitones() float64 { //gd:AudioStreamRandomizer.get_random_pitch_semitones

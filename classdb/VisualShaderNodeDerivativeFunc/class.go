@@ -212,7 +212,7 @@ func (self Instance) SetPrecision(value Precision) Instance { //gd:VisualShaderN
 
 func (self class) SetOpType(atype OpType) { //gd:VisualShaderNodeDerivativeFunc.set_op_type
 	r_args := struct{ atype OpType }{atype}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_op_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_op_type, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.atype))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetOpType() OpType { //gd:VisualShaderNodeDerivativeFunc.get_op_type
@@ -224,7 +224,7 @@ func (self class) GetOpType() OpType { //gd:VisualShaderNodeDerivativeFunc.get_o
 }
 func (self class) SetFunction(fn Function) { //gd:VisualShaderNodeDerivativeFunc.set_function
 	r_args := struct{ fn Function }{fn}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_function, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_function, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.fn))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetFunction() Function { //gd:VisualShaderNodeDerivativeFunc.get_function
@@ -236,7 +236,7 @@ func (self class) GetFunction() Function { //gd:VisualShaderNodeDerivativeFunc.g
 }
 func (self class) SetPrecision(precision Precision) { //gd:VisualShaderNodeDerivativeFunc.set_precision
 	r_args := struct{ precision Precision }{precision}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_precision, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_precision, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.precision))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetPrecision() Precision { //gd:VisualShaderNodeDerivativeFunc.get_precision

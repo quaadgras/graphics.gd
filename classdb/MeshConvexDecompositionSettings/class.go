@@ -362,7 +362,7 @@ func (self Instance) SetProjectHullVertices(value bool) Instance { //gd:MeshConv
 
 func (self class) SetMaxConcavity(max_concavity float64) { //gd:MeshConvexDecompositionSettings.set_max_concavity
 	r_args := struct{ max_concavity float64 }{max_concavity}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_concavity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_max_concavity, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.max_concavity))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMaxConcavity() float64 { //gd:MeshConvexDecompositionSettings.get_max_concavity
@@ -374,7 +374,7 @@ func (self class) GetMaxConcavity() float64 { //gd:MeshConvexDecompositionSettin
 }
 func (self class) SetSymmetryPlanesClippingBias(symmetry_planes_clipping_bias float64) { //gd:MeshConvexDecompositionSettings.set_symmetry_planes_clipping_bias
 	r_args := struct{ symmetry_planes_clipping_bias float64 }{symmetry_planes_clipping_bias}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_symmetry_planes_clipping_bias, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_symmetry_planes_clipping_bias, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.symmetry_planes_clipping_bias))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSymmetryPlanesClippingBias() float64 { //gd:MeshConvexDecompositionSettings.get_symmetry_planes_clipping_bias
@@ -386,7 +386,7 @@ func (self class) GetSymmetryPlanesClippingBias() float64 { //gd:MeshConvexDecom
 }
 func (self class) SetRevolutionAxesClippingBias(revolution_axes_clipping_bias float64) { //gd:MeshConvexDecompositionSettings.set_revolution_axes_clipping_bias
 	r_args := struct{ revolution_axes_clipping_bias float64 }{revolution_axes_clipping_bias}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_revolution_axes_clipping_bias, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_revolution_axes_clipping_bias, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.revolution_axes_clipping_bias))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetRevolutionAxesClippingBias() float64 { //gd:MeshConvexDecompositionSettings.get_revolution_axes_clipping_bias
@@ -398,7 +398,7 @@ func (self class) GetRevolutionAxesClippingBias() float64 { //gd:MeshConvexDecom
 }
 func (self class) SetMinVolumePerConvexHull(min_volume_per_convex_hull float64) { //gd:MeshConvexDecompositionSettings.set_min_volume_per_convex_hull
 	r_args := struct{ min_volume_per_convex_hull float64 }{min_volume_per_convex_hull}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_min_volume_per_convex_hull, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_min_volume_per_convex_hull, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.min_volume_per_convex_hull))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetMinVolumePerConvexHull() float64 { //gd:MeshConvexDecompositionSettings.get_min_volume_per_convex_hull

@@ -337,17 +337,17 @@ func (self Instance) SetSeamlessBlendSkirt(value Float.X) Instance { //gd:NoiseT
 
 func (self class) SetWidth(width int64) { //gd:NoiseTexture3D.set_width
 	r_args := struct{ width int64 }{width}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_width, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_width, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.width))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetHeight(height int64) { //gd:NoiseTexture3D.set_height
 	r_args := struct{ height int64 }{height}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_height, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_height, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.height))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetDepth(depth int64) { //gd:NoiseTexture3D.set_depth
 	r_args := struct{ depth int64 }{depth}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_depth, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_depth, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.depth))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SetNoise(noise [1]gdclass.Noise) { //gd:NoiseTexture3D.set_noise
@@ -378,7 +378,7 @@ func (self class) GetColorRamp() [1]gdclass.Gradient { //gd:NoiseTexture3D.get_c
 }
 func (self class) SetSeamless(seamless bool) { //gd:NoiseTexture3D.set_seamless
 	r_args := struct{ seamless bool }{seamless}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_seamless, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_seamless, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.seamless))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSeamless() bool { //gd:NoiseTexture3D.get_seamless
@@ -390,7 +390,7 @@ func (self class) GetSeamless() bool { //gd:NoiseTexture3D.get_seamless
 }
 func (self class) SetInvert(invert bool) { //gd:NoiseTexture3D.set_invert
 	r_args := struct{ invert bool }{invert}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_invert, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_invert, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.invert))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetInvert() bool { //gd:NoiseTexture3D.get_invert
@@ -402,7 +402,7 @@ func (self class) GetInvert() bool { //gd:NoiseTexture3D.get_invert
 }
 func (self class) SetNormalize(normalize bool) { //gd:NoiseTexture3D.set_normalize
 	r_args := struct{ normalize bool }{normalize}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_normalize, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_normalize, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.normalize))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsNormalized() bool { //gd:NoiseTexture3D.is_normalized
@@ -414,7 +414,7 @@ func (self class) IsNormalized() bool { //gd:NoiseTexture3D.is_normalized
 }
 func (self class) SetSeamlessBlendSkirt(seamless_blend_skirt float64) { //gd:NoiseTexture3D.set_seamless_blend_skirt
 	r_args := struct{ seamless_blend_skirt float64 }{seamless_blend_skirt}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_seamless_blend_skirt, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_seamless_blend_skirt, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.seamless_blend_skirt))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetSeamlessBlendSkirt() float64 { //gd:NoiseTexture3D.get_seamless_blend_skirt

@@ -912,7 +912,7 @@ func (self class) GetDefaultBlendTime() float64 { //gd:AnimationPlayer.get_defau
 }
 func (self class) SetAutoCapture(auto_capture bool) { //gd:AnimationPlayer.set_auto_capture
 	r_args := struct{ auto_capture bool }{auto_capture}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_auto_capture, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_auto_capture, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.auto_capture))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsAutoCapture() bool { //gd:AnimationPlayer.is_auto_capture
@@ -1051,7 +1051,7 @@ func (self class) Pause() { //gd:AnimationPlayer.pause
 }
 func (self class) Stop(keep_state bool) { //gd:AnimationPlayer.stop
 	r_args := struct{ keep_state bool }{keep_state}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.stop, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.stop, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.keep_state))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsPlaying() bool { //gd:AnimationPlayer.is_playing
@@ -1158,7 +1158,7 @@ func (self class) IsMovieQuitOnFinishEnabled() bool { //gd:AnimationPlayer.is_mo
 }
 func (self class) SetClearCacheOnStopEnabled(enabled bool) { //gd:AnimationPlayer.set_clear_cache_on_stop_enabled
 	r_args := struct{ enabled bool }{enabled}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_clear_cache_on_stop_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_clear_cache_on_stop_enabled, gdunsafe.Shape(0|(gdunsafe.ShapeBool<<4)), gd.WordOfBool(r_args.enabled))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) IsClearCacheOnStopEnabled() bool { //gd:AnimationPlayer.is_clear_cache_on_stop_enabled

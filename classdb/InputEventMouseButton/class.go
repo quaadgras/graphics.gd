@@ -253,7 +253,7 @@ func (self class) GetFactor() float64 { //gd:InputEventMouseButton.get_factor
 }
 func (self class) SetButtonIndex(button_index Input.MouseButton) { //gd:InputEventMouseButton.set_button_index
 	r_args := struct{ button_index Input.MouseButton }{button_index}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_button_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_button_index, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.button_index))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetButtonIndex() Input.MouseButton { //gd:InputEventMouseButton.get_button_index

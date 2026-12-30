@@ -128,7 +128,7 @@ func (self class) FontGetGlobalOversampling() float64 { //gd:TextServer.font_get
 // [Viewport]: https://pkg.go.dev/graphics.gd/classdb/Viewport
 func (self class) FontSetGlobalOversampling(oversampling float64) { //gd:TextServer.font_set_global_oversampling
 	r_args := struct{ oversampling float64 }{oversampling}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.font_set_global_oversampling, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.font_set_global_oversampling, gdunsafe.Shape(0|(gdunsafe.ShapeFloat<<4)), gd.WordOfFloat(r_args.oversampling))
 	runtime.KeepAlive(self[0].Anchor())
 }
 

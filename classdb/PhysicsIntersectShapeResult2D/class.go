@@ -233,7 +233,7 @@ func (self class) GetMaxIntersections() int64 { //gd:PhysicsIntersectShapeResult
 }
 func (self class) SetMaxIntersections(max_intersections int64) { //gd:PhysicsIntersectShapeResult2D.set_max_intersections
 	r_args := struct{ max_intersections int64 }{max_intersections}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.set_max_intersections, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetter(self.AsObject(), methods.set_max_intersections, gdunsafe.Shape(0|(gdunsafe.ShapeInt<<4)), uint64(r_args.max_intersections))
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) GetIntersectionCount() int64 { //gd:PhysicsIntersectShapeResult2D.get_intersection_count

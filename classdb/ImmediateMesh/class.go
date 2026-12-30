@@ -319,12 +319,12 @@ func (self class) SurfaceSetTangent(tangent Plane.NormalD) { //gd:ImmediateMesh.
 }
 func (self class) SurfaceSetUv(uv Vector2.XY) { //gd:ImmediateMesh.surface_set_uv
 	r_args := struct{ uv Vector2.XY }{uv}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.surface_set_uv, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.surface_set_uv, r_args.uv.X, r_args.uv.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SurfaceSetUv2(uv2 Vector2.XY) { //gd:ImmediateMesh.surface_set_uv2
 	r_args := struct{ uv2 Vector2.XY }{uv2}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.surface_set_uv2, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.surface_set_uv2, r_args.uv2.X, r_args.uv2.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SurfaceAddVertex(vertex Vector3.XYZ) { //gd:ImmediateMesh.surface_add_vertex
@@ -334,7 +334,7 @@ func (self class) SurfaceAddVertex(vertex Vector3.XYZ) { //gd:ImmediateMesh.surf
 }
 func (self class) SurfaceAddVertex2d(vertex Vector2.XY) { //gd:ImmediateMesh.surface_add_vertex_2d
 	r_args := struct{ vertex Vector2.XY }{vertex}
-	gd.ObjectChecked(self.AsObject()).CallShaped[struct{}](methods.surface_add_vertex_2d, gdunsafe.Shape(0|(gdunsafe.ShapeVector2<<4)), unsafe.Pointer(&r_args))
+	gd.CallSetterVector2(self.AsObject(), methods.surface_add_vertex_2d, r_args.vertex.X, r_args.vertex.Y)
 	runtime.KeepAlive(self[0].Anchor())
 }
 func (self class) SurfaceEnd() { //gd:ImmediateMesh.surface_end
