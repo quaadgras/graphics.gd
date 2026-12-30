@@ -20,15 +20,17 @@ func fastcbCallCFast(fn, arg unsafe.Pointer)
 // fastcbCallCFastPC reports the ABIInternal entry of the fused crossing,
 // or 0 where it must not be used: the asm skips the osPreemptExtEnter/Exit
 // pairing, which is only correct where those are no-ops (not Windows).
-// arm64 is enabled on darwin and ios (identical TLS and unwind
-// mechanics, both device-verified); linux/arm64 (Android) stays on the
-// generic crossing until it has been exercised on a device.
+// arm64 is enabled where it has been exercised on a device: darwin, ios and
+// android. load_g and save_g clobber the same registers on each of them, and
+// linux/arm64 is only missing here for want of such a device.
 func fastcbCallCFastPC() uintptr {
-	if GOOS == "darwin" || GOOS == "ios" {
+	if fastcbFastOS {
 		return abi.FuncPCABIInternal(fastcbCallCFast)
 	}
 	return 0
 }
+
+const fastcbFastOS = GOOS == "darwin" || GOOS == "ios" || GOOS == "android"
 
 // fastcbentryfast is the direct C-ABI virtual-call entry thunk
 // (fastcb_callc_arm64.s). Never called from Go — the engine calls its PC
@@ -42,7 +44,7 @@ func fastcbentryexit()
 // fastcbEntryFastPC reports the C-callable entry of the direct thunk, or 0
 // where it must not be armed. Same gate as the fused crossing.
 func fastcbEntryFastPC() uintptr {
-	if GOOS == "darwin" || GOOS == "ios" {
+	if fastcbFastOS {
 		return abi.FuncPCABI0(fastcbentryfast)
 	}
 	return 0

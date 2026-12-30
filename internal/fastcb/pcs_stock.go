@@ -105,6 +105,8 @@ func initCallC() {
 	callCFn = *(*func(fn, arg unsafe.Pointer) int32)(unsafe.Pointer(&fp))
 }
 
+func directCallC() bool { return callCFastFn != nil }
+
 func callC(fn, arg unsafe.Pointer) int32 {
 	if callCFastFn != nil {
 		callCFastFn(fn, arg)

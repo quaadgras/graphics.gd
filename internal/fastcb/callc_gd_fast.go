@@ -14,6 +14,8 @@ import "unsafe" // also for go:linkname
 //go:linkname runtimeCallCFast runtime.fastcbCallCFast
 func runtimeCallCFast(fn, arg unsafe.Pointer)
 
+func directCallC() bool { return true }
+
 func callC(fn, arg unsafe.Pointer) int32 {
 	runtimeCallCFast(fn, arg)
 	return 0

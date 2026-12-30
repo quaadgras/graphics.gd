@@ -149,8 +149,20 @@ func Yield() {
 // package init). It is never called on toolchains and platforms without the
 // thunk.
 func ArmEntry(dispatch func(instance, userdata, result, args uintptr), fallback unsafe.Pointer, install func(pc uintptr)) {
-	armEntry(dispatch, fallback, install)
+	armEntry(dispatch, fallback, func(pc uintptr) {
+		directEntry = true
+		install(pc)
+	})
 }
+
+// directEntry is set once the engine enters Go by the runtime's own thunk.
+var directEntry bool
+
+// Direct reports which of the crossings written in assembly are in use: calls
+// out to the engine, and the engine's calls of virtual methods. Each has to be
+// switched on for a platform (see fastcbCallCFastPC and fastcbEntryFastPC in the
+// patch), and without it all still works, only slower.
+func Direct() (out, in bool) { return directCallC(), directEntry }
 
 // CallC invokes the C function fn(arg) on the system stack via the patched
 // runtime's fastcbCallC: the goroutine stays _Grunning with its P wired, so

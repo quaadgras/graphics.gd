@@ -1,7 +1,9 @@
 package gd_test
 
 import (
+	"os"
 	"runtime"
+	"strings"
 	"testing"
 
 	"graphics.gd/internal/fastcb"
@@ -32,4 +34,33 @@ func TestFastcbPatch(t *testing.T) {
 		}
 		t.Logf("fastcb hook %s at %#x (%s/%s)", want[i], pc, runtime.GOOS, runtime.GOARCH)
 	}
+}
+
+// TestFastcbDirect verifies that both crossings that are written in assembly are
+// in use on each platform that has them. Nothing else notices when they are not:
+// Android went without for months, at the generic crossing's speed.
+func TestFastcbDirect(t *testing.T) {
+	if !fastcb.Available() {
+		t.Skip("fastcb runtime patch not present in this binary")
+	}
+	if os.Getenv("GD_NO_FASTENTRY") != "" {
+		t.Skip("GD_NO_FASTENTRY is set")
+	}
+	if strings.HasPrefix(runtime.Version(), "gd") {
+		t.Skip("compiler.gd has both in its own runtime, which switches them on by itself")
+	}
+	var out, in bool
+	switch runtime.GOOS + "/" + runtime.GOARCH {
+	case "linux/amd64", "darwin/arm64", "ios/arm64", "android/arm64":
+		out, in = true, true
+	case "windows/amd64":
+		in = true
+	default:
+		t.Skipf("not written for %s/%s", runtime.GOOS, runtime.GOARCH)
+	}
+	runOnMain(t, func(t testing.TB) {
+		if gotOut, gotIn := fastcb.Direct(); gotOut != out || gotIn != in {
+			t.Errorf("calls out are direct: %v, want %v; virtual calls in are direct: %v, want %v", gotOut, out, gotIn, in)
+		}
+	})
 }
