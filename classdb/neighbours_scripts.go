@@ -25,8 +25,8 @@ var scripts struct {
 	dirs  []string
 	files []string
 
-	file FileAccess.Instance // that is being read
-	name string
+	name string // of the file that is being read
+	read int    // how much of it has been
 	tail []byte // of what was read last, for what is in between two reads.
 }
 
@@ -36,15 +36,27 @@ const (
 )
 
 // checkForScripts returns true once it's known that there are none. If there
-// are, then neighboursAllowed is false from then on.
-func checkForScripts() bool {
+// are, then neighboursAllowed is false from then on. It takes about as long as
+// spend, or as one step of the search.
+func checkForScripts(spend time.Duration) bool {
 	if scripts.finished {
 		return true
 	}
+	// The file is open for no longer than this: what Go has of an object may be
+	// freed in between two frames. It is closed rather than left for Go to collect,
+	// as nothing can save or remove a file that is open on Windows.
+	var file FileAccess.Instance
+	closeFile := func() {
+		if file != FileAccess.Nil {
+			FileAccess.Advanced(file).Close()
+			file = FileAccess.Nil
+		}
+	}
+	defer closeFile()
 	found := func(what string) bool {
 		neighboursAllowed = false
-		closeScript()
 		scripts.dirs, scripts.files = nil, nil
+		scripts.name, scripts.read, scripts.tail = "", 0, nil
 		scripts.found = what
 		logNeighbours("off, as there is " + what)
 		return false
@@ -70,25 +82,31 @@ func checkForScripts() bool {
 			scripts.dirs = append(scripts.dirs, "res://.godot/exported")
 		}
 	}
-	for start := time.Now(); time.Since(start) < scriptsSpend; {
+	for start := time.Now(); ; {
 		switch {
-		case scripts.file != FileAccess.Nil:
-			data := scripts.file.GetBuffer(scriptsRead)
+		case scripts.name != "":
+			if file == FileAccess.Nil {
+				if file = FileAccess.Open(scripts.name, FileAccess.Read); file == FileAccess.Nil {
+					return found("no way to read " + scripts.name)
+				}
+				if scripts.read > 0 {
+					file.SeekTo(scripts.read)
+				}
+			}
+			data := file.GetBuffer(scriptsRead)
 			if len(data) == 0 {
-				closeScript()
-				continue
+				closeFile()
+				scripts.name, scripts.read, scripts.tail = "", 0, nil
+				break
 			}
 			if what := scriptIn(append(scripts.tail, data...)); what != "" {
 				return found(what + " in " + scripts.name)
 			}
+			scripts.read += len(data)
 			scripts.tail = append([]byte(nil), data[max(0, len(data)-16):]...)
 		case len(scripts.files) > 0:
 			last := len(scripts.files) - 1
 			scripts.name, scripts.files = scripts.files[last], scripts.files[:last]
-			scripts.file = FileAccess.Open(scripts.name, FileAccess.Read)
-			if scripts.file == FileAccess.Nil {
-				return found("no way to read " + scripts.name)
-			}
 		case len(scripts.dirs) > 0:
 			last := len(scripts.dirs) - 1
 			dir := scripts.dirs[last]
@@ -113,17 +131,10 @@ func checkForScripts() bool {
 			logNeighbours("on, as there are no scripts in the project")
 			return true
 		}
+		if time.Since(start) >= spend {
+			return false
+		}
 	}
-	return false
-}
-
-// closeScript closes the file that is being read, which would else be open until
-// Go collects it. Nothing can save or remove the file until then, on Windows.
-func closeScript() {
-	if scripts.file != FileAccess.Nil {
-		FileAccess.Advanced(scripts.file).Close()
-	}
-	scripts.file, scripts.tail = FileAccess.Nil, nil
 }
 
 func gdpath(dir, name string) string {

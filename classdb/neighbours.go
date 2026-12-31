@@ -742,7 +742,7 @@ func endNeighbours() {
 			neighboursAllowed = false
 			return
 		}
-		if !checkForScripts() {
+		if !checkForScripts(scriptsSpend) {
 			return
 		}
 		tree, ok := Object.As[SceneTree.Instance](Engine.GetMainLoop())
@@ -802,13 +802,16 @@ func init() {
 	gd.NodeProcessing.Hold = holdNeighbour
 	gd.NodeProcessing.Wrong = func() string { return neighboursWrong }
 	gd.NodeProcessing.Quiet = linkQuietMethods
-	gd.NodeProcessing.Search = func() string {
-		allowed := neighboursAllowed
-		scripts.started, scripts.finished, scripts.found = false, false, ""
-		for !checkForScripts() && scripts.found == "" {
+	gd.NodeProcessing.Search = func(begin bool, spend time.Duration) (found string, done bool) {
+		if begin {
+			scripts.started, scripts.finished, scripts.found = false, false, ""
+			scripts.dirs, scripts.files = nil, nil
+			scripts.name, scripts.read, scripts.tail = "", 0, nil
 		}
-		neighboursAllowed, scripts.finished = allowed, true
-		return scripts.found
+		allowed := neighboursAllowed
+		done = checkForScripts(spend) || scripts.found != ""
+		neighboursAllowed, scripts.finished = allowed, done
+		return scripts.found, done
 	}
 	gd.NodeProcessing.Taken = func() (taken int) {
 		for _, group := range neighbours.groups {

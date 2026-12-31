@@ -1348,15 +1348,25 @@ func TestNeighboursByName(t *testing.T) {
 func TestNeighboursScripts(t *testing.T) {
 	uses := gd.UsesGDScript
 	defer func() { gd.UsesGDScript = uses }()
-	search := func(file, data string) (found string) {
-		neighbourFrames(func(int) bool {
-			if file != "" {
+	// The search is done at once, or a step of it in every so many frames, which is
+	// how it goes when the project is large or the computer slow.
+	search := func(file, data string, every int) (found string) {
+		neighbourFrames(func(frame int) bool {
+			if file != "" && frame == 0 {
 				if err := os.WriteFile(ProjectSettings.GlobalizePath(file), []byte(data), 0o644); err != nil {
 					found = "nothing, " + err.Error()
 					return false
 				}
 			}
-			found = gd.NodeProcessing.Search()
+			var done bool
+			if every == 0 {
+				found, done = gd.NodeProcessing.Search(true, time.Hour)
+			} else {
+				if frame%every != 0 {
+					return true
+				}
+				found, done = gd.NodeProcessing.Search(frame == 0, 0)
+			}
 			if file != "" {
 				path := ProjectSettings.GlobalizePath(file)
 				// it can't be removed on Windows, or saved to by an editor.
@@ -1367,20 +1377,23 @@ func TestNeighboursScripts(t *testing.T) {
 						}
 					}
 				}
+				if !done {
+					return true
+				}
 				if err := os.Remove(path); err != nil {
 					t.Error(err)
 				}
 			}
-			return false
+			return !done
 		})
 		return found
 	}
 	gd.UsesGDScript = true
-	if found := search("", ""); found == "" {
+	if found := search("", "", 0); found == "" {
 		t.Error("a program with the GDScript package has scripts")
 	}
 	gd.UsesGDScript = false
-	if found := search("", ""); found != "" {
+	if found := search("", "", 0); found != "" {
 		t.Skipf("the project already has %s", found)
 	}
 	switch runtime.GOOS {
@@ -1397,8 +1410,10 @@ func TestNeighboursScripts(t *testing.T) {
 		{"res://neighbour.res", "RSCC....", "what may be a script in res://neighbour.res"},
 		{"res://neighbour.tscn", `[node name="A" type="Sprite2D"]`, ""},
 	} {
-		if found := search(test.file, test.data); found != test.want {
-			t.Errorf("%s: found %q, not %q", test.file, found, test.want)
+		for _, every := range [...]int{0, 1, 3} {
+			if found := search(test.file, test.data, every); found != test.want {
+				t.Errorf("%s: found %q, not %q (a step every %d frames)", test.file, found, test.want, every)
+			}
 		}
 	}
 }

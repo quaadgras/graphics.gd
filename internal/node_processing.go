@@ -5,6 +5,7 @@ import (
 	"slices"
 	"strings"
 	"sync/atomic"
+	"time"
 
 	gdunsafe "graphics.gd"
 	"graphics.gd/internal/gdreference"
@@ -47,13 +48,14 @@ var NodeProcessing struct {
 	// Test has it done, or not, whatever is in the project, from so many nodes
 	// on, in groups of at least so many. Taken returns how many nodes are not
 	// processed by the engine, Quiet the methods that it was expected to have but
-	// has not, Search what is in the project that keeps it from being done, and Wrong
-	// what was found to be wrong with the list since Test.
+	// has not, and Wrong what was found to be wrong with the list since Test. Search
+	// begins or goes on to look for what is in the project that keeps it from being
+	// done, for as long as it may spend, and returns what it found once it is done.
 	Test   func(allowed bool, from, least, block int)
 	Taken  func() int
 	Wrong  func() string
 	Quiet  func() []string
-	Search func() string
+	Search func(begin bool, spend time.Duration) (found string, done bool)
 }
 
 // UsesGDScript is set by the GDScript package: the program that imports it can
