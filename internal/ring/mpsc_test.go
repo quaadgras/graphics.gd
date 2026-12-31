@@ -3,6 +3,7 @@ package ring
 import (
 	"runtime"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 	"unsafe"
@@ -12,7 +13,7 @@ import (
 
 func newTestRing() *MPSC {
 	r := &MPSC{}
-	r.Init(new(mpscShared), new([Size]Entry))
+	r.Init(new([Size]Entry))
 	return r
 }
 
@@ -243,6 +244,95 @@ func TestMPSCFollowUpWindow(t *testing.T) {
 		}
 		r.FlushFor(100 * time.Millisecond)
 		windows++
+	}
+}
+
+// TestMPSCFullWindow is TestMPSCFollowUpWindow for calls without a result, which
+// wait only once the ring is full: they are to go on in the same frame.
+func TestMPSCFullWindow(t *testing.T) {
+	r := newTestRing()
+	calls := 0
+	fakeDispatch(t, func(e *Entry) { calls++ })
+	const laps = 100
+	var finished atomic.Bool
+	go func() {
+		defer finished.Store(true)
+		for range laps * Size {
+			r.Buffer(1, 0, 0, nil, 0)
+		}
+	}()
+	frames := 0
+	drain(t, r, func() bool {
+		time.Sleep(time.Millisecond) // the rest of the frame, in which the ring fills up.
+		r.FlushFor(20 * time.Millisecond)
+		frames++
+		return finished.Load()
+	})
+	if calls != laps*Size {
+		t.Errorf("%d of %d calls were made", calls, laps*Size)
+	}
+	if frames > laps/4 {
+		t.Errorf("%d laps of the ring took %d frames", laps, frames)
+	}
+}
+
+// TestMPSCSettle has goroutines make a call and then tell the main thread, which
+// is to find it made, while others fill the ring in between them.
+func TestMPSCSettle(t *testing.T) {
+	r := newTestRing()
+	made := make(map[uintptr]bool)
+	fakeDispatch(t, func(e *Entry) {
+		if e.Object != 0 {
+			made[e.Object] = true
+		}
+	})
+	var stop atomic.Bool
+	var wg sync.WaitGroup
+	for range 4 * runtime.GOMAXPROCS(0) {
+		wg.Go(func() {
+			for !stop.Load() {
+				r.Buffer(0, 0, 0, nil, 0)
+			}
+		})
+	}
+	const each = 2000
+	told := make(chan uintptr, 4)
+	for p := range uintptr(4) {
+		wg.Go(func() {
+			for i := range uintptr(each) {
+				call := 1 + p*each + i
+				r.Buffer(call, 0, 0, nil, 0)
+				told <- call
+			}
+		})
+	}
+	late, deadline := 0, time.After(60*time.Second)
+	for seen := 0; seen < 4*each; {
+		select {
+		case call := <-told:
+			seen++
+			if r.Settle(); !made[call] {
+				late++
+			}
+		case <-deadline:
+			t.Fatal("the calls were not made in time (deadlock?)")
+		default:
+			r.Flush()
+		}
+	}
+	stop.Store(true)
+	finished := make(chan struct{})
+	go func() { wg.Wait(); close(finished) }()
+	drain(t, r, func() bool {
+		select {
+		case <-finished:
+			return true
+		default:
+			return false
+		}
+	})
+	if late > 0 {
+		t.Errorf("%d of %d calls had not been made", late, 4*each)
 	}
 }
 

@@ -122,13 +122,14 @@ branch on or compute with a concrete value from the engine.
 from `gdunsafe.Object.CallShaped` (and `jumponly.Call`, which defers to it off-main), with
 variadic variant calls dispatched as whole-call thunks via `ring.Threads.Run`
 and off-thread destructors queued FIFO behind their uses via
-`ring.Threads.Defer`. The main thread drains the ring every frame
+`ring.Threads.Defer`. The main thread drains the ring in between frames
 (`startup/garbage_collector.go`). Multi-goroutine engine tests live in
-`internal/threads_test.go`; pure concurrency tests in
-`internal/ring/mpsc_test.go`.
+`internal/threads_test.go` and `internal/goroutine_order_test.go`; pure
+concurrency tests in `internal/ring/mpsc_test.go`.
 
 Using `threadcheck.Main()` (~1-3 cycles), calls from non-main goroutines are
-routed to a separate MPSC ring. The main thread drains this ring during flush.
+routed to a separate MPSC ring. The main thread drains this ring in between
+frames, and at no other time.
 
 - **Off-thread void call** → push to MPSC ring (fire-and-forget)
 - **Off-thread call needing result** → push to MPSC ring + block until
@@ -144,6 +145,23 @@ result. An executed-but-unread slot only stalls the one producer that wraps
 a full lap of the ring back onto it, which is the backpressure working as
 intended.
 
+What runs when:
+
+- **Never as a callback returns.** The main ring is emptied there, as those are
+  the calls of the code that the engine called. Void calls of goroutines used to
+  be too, but the engine is in the middle of something then, which such a call
+  could be about: a goroutine that freed a physics space while the engine went
+  through its bodies crashed it. For the same reason, all nodes that are
+  processed in a frame now find the same of what goroutines change.
+- **Before deferred functions.** What a goroutine did before `Callable.Defer` has
+  been done when the function runs: `Callable.CycleAfter` takes the functions, then
+  has `ring.Threads.Settle` make every call that was claimed up to then, waiting
+  for the ones that are still being written, and only then calls them.
+- **Not before a channel.** Code on the main thread that hears from a goroutine in
+  any other way (a channel, a mutex) in the middle of a frame doesn't find the
+  goroutine's void calls made. A goroutine that needs that makes a call with a
+  result first, or defers a function.
+
 Lifecycle notes:
 
 - **GC frees queue behind uses.** Ring entries hold raw engine pointers
@@ -152,8 +170,7 @@ Lifecycle notes:
   from goroutines (`freeValue`, the off-thread `gdreference.OwnObject`
   cleanup) enqueue the free via `ring.Threads.Defer`: the wrapper was
   necessarily alive when its calls were buffered, so FIFO order runs the
-  free after every use. (A `Callable.Defer` free would instead run at the
-  next `Callable.Cycle`, which can precede the frame drain.)
+  free after every use.
 - **Shutdown poisons the ring.** At engine exit (`ring.Threads.Close`), the
   remaining buffered calls are drained while the engine is still alive, then
   the ring closes: goroutines parked on it wake up, and later cross-thread
@@ -302,7 +319,7 @@ both writer and flusher, so when the ring fills up it just flushes inline.
 
 If the main thread is inside the engine (running Godot's frame tick), it
 cannot drain the MPSC ring. Off-thread goroutines are blocked until the next
-Go callback or frame boundary where the main thread flushes. This is inherent
+frame boundary, where the main thread flushes. This is inherent
 — Godot's API isn't thread-safe, so off-thread calls must wait for the main
 thread regardless. The ring makes the waiting explicit and batched rather than
 per-call.
@@ -314,7 +331,8 @@ goroutine making *sequential* result calls re-queues immediately after each
 release — and would otherwise complete exactly one call per frame, which on
 an idle (vsynced or fps-capped) main thread means one call per 16ms. The
 frame-boundary drain (`ring.Threads.FlushFrame`) therefore keeps polling for
-follow-up calls after it has released blocked goroutines, for a window sized
+follow-up calls after it has released blocked goroutines (ones that waited for
+a result, or for room in the full ring), for a window sized
 from the measured frame period: an EMA of the time between frame drains,
 divided by `FollowUpRatio` (default 1/8th of the frame), clamped to
 [`FollowUpMin`, `FollowUpMax`]. The deadline is fixed per frame, so a

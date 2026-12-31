@@ -33,9 +33,9 @@ func (w *frame) bool(ok bool) { w[0] = uint64(flag(ok)) }
 func gd_on(name unsafe.Pointer, size int, handle uintptr)
 
 // on registers a callback. The thread that the engine calls the program on
-// is the engine's, unless Go called the engine on it, and what goroutines
-// of the program's own left for the main thread is done as it returns to
-// the engine.
+// is the engine's, unless Go called the engine on it. What goroutines of the
+// program's own left for the main thread is done in between frames, and not as
+// it returns to the engine, which is in the middle of something then.
 func on(name string, callback func(w *frame)) {
 	handle := syscall.NewCallback(func(p unsafe.Pointer) {
 		threadcheck.Mark()
@@ -43,9 +43,6 @@ func on(name string, callback func(w *frame)) {
 		if threadcheck.Main() {
 			if !ringDrained && ring.Main.Pending() {
 				ring.Main.Flush()
-			}
-			if ring.Threads.Pending() {
-				ring.Threads.Flush()
 			}
 		}
 	})
@@ -84,9 +81,6 @@ func onVirtualCall(callback func(w *frame)) {
 		if main {
 			if !ringDrained && ring.Main.Pending() {
 				ring.Main.Flush()
-			}
-			if ring.Threads.Pending() {
-				ring.Threads.Flush()
 			}
 		}
 		return 0

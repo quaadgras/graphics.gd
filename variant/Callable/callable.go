@@ -45,11 +45,18 @@ var mutex sync.Mutex
 // fresh queue and runs next frame (the previous iterate-then-Clear shape
 // silently discarded such entries without calling them), and the functions
 // themselves are free to Defer without re-entrancy trouble.
-func Cycle() {
+func Cycle() { CycleAfter(nil) }
+
+// CycleAfter is [Cycle] that calls before first, if there is any function to call:
+// it is to do what was asked for ahead of those functions.
+func CycleAfter(before func()) {
 	mutex.Lock()
 	batch := queue
 	queue = nil
 	mutex.Unlock()
+	if len(batch) > 0 && before != nil {
+		before()
+	}
 	for _, queued := range batch {
 		queued.function.Call(queued.arguments...)
 	}

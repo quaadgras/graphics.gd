@@ -73,8 +73,5 @@ func armVirtualEntry() {
 	}
 	fastcb.ArmEntry(func(instance, function, result, args uintptr) {
 		virtualByID(instance, function, PointerTo[Pointer](args), MutablePointer(result))
-		if ring.Threads.Pending() {
-			ring.Threads.Flush()
-		}
 	}, unsafe.Pointer(raw_virtual_stock()), raw_virtual_entry)
 }

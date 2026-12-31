@@ -5,7 +5,7 @@ package ring
 // #include <stdint.h>
 // extern void gdu_ring_flush(void *entries, uint32_t tail, uint32_t head, uint32_t *crash_index);
 // extern void *gdu_ring_flush_g0_addr(void);
-// extern void gdu_ring_adopt(void *ring, uint32_t *crash_index, void *threads_shared, void *threads_entries);
+// extern void gdu_ring_adopt(void *ring, uint32_t *crash_index);
 import "C"
 import (
 	"structs"
@@ -47,8 +47,7 @@ func Adopt() {
 		return
 	}
 	adopted = true
-	C.gdu_ring_adopt(unsafe.Pointer(&Main), (*C.uint32_t)(unsafe.Pointer(&CrashIndex)),
-		unsafe.Pointer(&threadsShared), unsafe.Pointer(&threadsEntries))
+	C.gdu_ring_adopt(unsafe.Pointer(&Main), (*C.uint32_t)(unsafe.Pointer(&CrashIndex)))
 }
 
 func flush(entries unsafe.Pointer, tail, head uint32) {

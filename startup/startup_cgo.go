@@ -25,7 +25,6 @@ import (
 	"graphics.gd/internal/pointers"
 	"graphics.gd/internal/ring"
 	"graphics.gd/internal/threadcheck"
-	"graphics.gd/variant/Callable"
 	"graphics.gd/variant/Float"
 )
 
@@ -276,7 +275,7 @@ func init() {
 			closeEngineAfterTests()
 			go main()
 		}
-		Callable.Cycle()
+		callDeferred()
 		if EngineClass.IsEditorHint() {
 			editorSetup()
 		}
@@ -291,7 +290,7 @@ type goMain struct {
 }
 
 func (loop goMain) Initialize() {
-	Callable.Cycle()
+	callDeferred()
 	resumeMain()
 }
 
@@ -306,7 +305,7 @@ func (loop goMain) PhysicsProcess(delta Float.X) bool {
 // call buffered by a goroutine could expire AND be freed before the drain
 // that executes the call.
 func (loop goMain) Process(delta Float.X) bool {
-	defer Callable.Cycle()
+	defer callDeferred()
 	defer keep_reachable_instances_alive()
 	dt = delta
 	close, _ := resumeMain()

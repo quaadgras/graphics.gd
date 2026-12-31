@@ -16,6 +16,17 @@ func keep_reachable_instances_alive()
 //go:linkname end_neighbours graphics.gd/classdb.endNeighbours
 func end_neighbours()
 
+// callDeferred calls the functions that [Callable.Defer] was given, after the engine
+// calls that were made before it was: a goroutine's calls wait for the main thread,
+// so that the function would find that they had not been made. The engine must not
+// be in the middle of anything, see [ring.Threads].
+func callDeferred() {
+	Callable.CycleAfter(func() {
+		ring.Main.Flush() // which a goroutine may have waited for.
+		ring.Threads.Settle()
+	})
+}
+
 func init() {
 	lifecycle.MainLoop.EveryFrame = func() {
 		// Engage/refresh resident-callback mode for engine-owns-loop builds
@@ -30,7 +41,7 @@ func init() {
 		// must not run while a P is held sticky). No-op until sticky is armed.
 		stickyEndFrame()
 		end_neighbours() // before anything that is to run in between frames.
-		Callable.Cycle()
+		callDeferred()
 		ring.Main.Flush()
 		// Drain calls queued by user goroutines (cross-thread dispatch),
 		// keeping a frame-period-sized window open for the follow-up calls

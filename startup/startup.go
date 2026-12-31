@@ -11,7 +11,6 @@ import (
 	MainLoopClass "graphics.gd/classdb/MainLoop"
 	"graphics.gd/classdb/SceneTree"
 	"graphics.gd/classdb/Startup"
-	"graphics.gd/variant/Callable"
 	"graphics.gd/variant/Dictionary"
 	"graphics.gd/variant/Float"
 )
@@ -163,7 +162,7 @@ type goSceneTree struct {
 
 // Called once during initialization.
 func (loop goMainLoop) Initialize() {
-	Callable.Cycle()
+	callDeferred()
 	mainloopStarted = true
 	mainloop.Initialize()
 }
@@ -196,7 +195,7 @@ var frame_ready = make(chan bool)
 // in startup_cgo.go: per-frame pointer collection must only happen right
 // after the cross-thread ring drain in EveryFrame.
 func (loop goMainLoop) Process(delta Float.X) bool {
-	defer Callable.Cycle()
+	defer callDeferred()
 	defer keep_reachable_instances_alive()
 	loop.started()
 	return mainloop.Process(delta)

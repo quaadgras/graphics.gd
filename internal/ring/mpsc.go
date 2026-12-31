@@ -2,7 +2,6 @@ package ring
 
 import (
 	"runtime"
-	"structs"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -13,8 +12,12 @@ import (
 // Goroutines that are neither on the main thread nor on an engine-owned
 // thread record their engine calls here instead of crossing into the engine
 // directly (which is not thread-safe and crashes, see issue #260). The main
-// thread drains the ring during Flush, executing the buffered calls in FIFO
-// order on the thread the engine expects them on.
+// thread drains the ring in between frames, executing the buffered calls in
+// FIFO order on the thread the engine expects them on.
+//
+// It is not drained any sooner, as when the engine has called Go: the engine is
+// then in the middle of something that the call of a goroutine may be about, like
+// the bodies of a physics space that is to be freed.
 var Threads MPSC
 
 // threadsEntries lives outside the MPSC struct: the entries are handed to C
@@ -22,57 +25,8 @@ var Threads MPSC
 // (the cgo pointer check rejects the argument otherwise).
 var threadsEntries [Size]Entry
 
-// mpscShared is the C-visible, pointer-free part of the MPSC state. It lives
-// outside the MPSC struct for the same cgo-pointer-check reason as
-// threadsEntries: it is handed to C once (see Adopt), so the C-side drain can
-// consume published fire-and-forget entries at engine->Go callback boundaries
-// without a crossing. gd.c's gd_mpsc_shared mirrors this layout exactly.
-type mpscShared struct {
-	_    structs.HostLayout
-	head atomic.Uint32 // next index to claim (producers, any thread)
-
-	// cursor is the drain position. Main-thread only — advanced by both the
-	// Go drain and the C drain, which run on the same thread.
-	cursor uint32
-
-	// draining is nonzero while a Go-side drain is in flight: the C drain
-	// must not consume entries the Go drain has read but not yet retired.
-	// Main-thread only.
-	draining uint32
-
-	// cdrained is set by the C drain when it released slots: producers that
-	// wrapped a full lap park on the Go-side cond, which C cannot signal, so
-	// the next Go drain broadcasts on their behalf. Main-thread only.
-	cdrained uint32
-
-	// seq holds each slot's lifecycle position, see MPSC.
-	seq [Size]atomic.Uint32
-
-	// kind classifies each published entry for the C drain: kindCall entries
-	// are plain engine calls C may execute and release; kindGo entries
-	// (thunks and parked calls) require the Go drain — C stops at the first
-	// one to preserve FIFO order. Written by the producer before publishing,
-	// ordered by seq.
-	kind [Size]uint8
-
-	// executed counts fire-and-forget (kindCall) entries executed by either
-	// drain, for loss diagnostics: compared against the producers' published
-	// count (MPSC.buffered), a lower value means a queued call vanished
-	// without running. Appended after kind so the C mirror's asserted
-	// offsets are unchanged; gd.c increments it in its drain. Both drains
-	// run on the main thread; atomic so [Counters] may read from any thread.
-	executed atomic.Uint64
-}
-
-const (
-	kindCall = 0 // fire-and-forget engine call: the C drain may execute it
-	kindGo   = 1 // thunk or parked call: Go drain only
-)
-
-var threadsShared mpscShared
-
 func init() {
-	Threads.Init(&threadsShared, &threadsEntries)
+	Threads.Init(&threadsEntries)
 }
 
 // The follow-up window is how long the end-of-frame drain keeps polling for
@@ -122,17 +76,23 @@ const ResultSize = 64
 // wraps around onto it a full lap later, until its reader wakes and
 // releases it.
 type MPSC struct {
-	_ structs.HostLayout
+	head atomic.Uint32 // next index to claim (producers, any thread)
 
-	// shared is the C-visible state: head, seq, cursor and the entry-kind
-	// table (see mpscShared). Everything below is Go-side only.
-	shared *mpscShared
+	cursor   uint32 // the drain position. Main-thread only.
+	draining bool   // whether a drain is running. Main-thread only.
+
+	// followUp is whether a drain has let goroutines go on that are to be given
+	// the time to make their next calls (see FlushFrame). Main-thread only.
+	followUp bool
+
+	// seq holds each slot's lifecycle position, see above.
+	seq [Size]atomic.Uint32
 
 	// parked marks entries whose producing goroutine blocks on completion
 	// (Call/Run): the drain leaves their slot in the executed state for the
 	// goroutine to read back and release. Written by the producer before
 	// publishing, read by the drain after the publish, so it is ordered by
-	// seq. Go-side only: parked entries are kindGo, so the C drain skips them.
+	// seq.
 	parked [Size]bool
 
 	// thunks holds the Go function of Run/Defer entries, which execute on
@@ -151,9 +111,12 @@ type MPSC struct {
 	// parking forever now that nothing drains.
 	closed atomic.Bool
 
-	// buffered counts fire-and-forget entries published via [Buffer], the
-	// producer side of the loss diagnostic (see mpscShared.executed).
-	buffered atomic.Uint64
+	// buffered counts fire-and-forget entries published via [Buffer], and
+	// executed the ones that have run: see [MPSC.Counters].
+	buffered, executed atomic.Uint64
+
+	// waiting counts the producers that are parked on the full ring.
+	waiting atomic.Int32
 
 	mu   sync.Mutex
 	cond *sync.Cond
@@ -168,12 +131,11 @@ type MPSC struct {
 }
 
 // Init prepares the ring: slot s starts out free for index s.
-func (r *MPSC) Init(shared *mpscShared, entries *[Size]Entry) {
-	r.shared = shared
+func (r *MPSC) Init(entries *[Size]Entry) {
 	r.entries = entries
 	r.cond = sync.NewCond(&r.mu)
-	for s := range r.shared.seq {
-		r.shared.seq[s].Store(uint32(s))
+	for s := range r.seq {
+		r.seq[s].Store(uint32(s))
 	}
 }
 
@@ -183,7 +145,7 @@ func (r *MPSC) Init(shared *mpscShared, entries *[Size]Entry) {
 var dispatch = flush
 
 func (r *MPSC) Pending() bool {
-	return r.shared.head.Load() != r.shared.cursor
+	return r.head.Load() != r.cursor
 }
 
 // claim reserves the next index. Claims are tickets: the producer parks only
@@ -193,10 +155,12 @@ func (r *MPSC) claim() (uint32, bool) {
 	if r.closed.Load() {
 		return 0, false
 	}
-	i := r.shared.head.Add(1) - 1
-	if r.shared.seq[i&Mask].Load() != i {
+	i := r.head.Add(1) - 1
+	if r.seq[i&Mask].Load() != i {
+		r.waiting.Add(1)
+		defer r.waiting.Add(-1)
 		r.mu.Lock()
-		for r.shared.seq[i&Mask].Load() != i {
+		for r.seq[i&Mask].Load() != i {
 			if r.closed.Load() {
 				r.mu.Unlock()
 				return 0, false
@@ -220,10 +184,10 @@ func (r *MPSC) fill(i uint32, object, method uintptr, shape uint64, args unsafe.
 	e.PC = pc
 }
 
-// publish makes slot i visible to the drain. The entry, parked flag, kind and
-// thunk must be fully written beforehand.
+// publish makes slot i visible to the drain. The entry, parked flag and thunk
+// must be fully written beforehand.
 func (r *MPSC) publish(i uint32) {
-	r.shared.seq[i&Mask].Store(i + 1)
+	r.seq[i&Mask].Store(i + 1)
 }
 
 // await parks the calling goroutine until the drain has executed index i,
@@ -231,7 +195,7 @@ func (r *MPSC) publish(i uint32) {
 // never execute; the slot must not be released or read).
 func (r *MPSC) await(i uint32) bool {
 	r.mu.Lock()
-	for r.shared.seq[i&Mask].Load() != i+2 {
+	for r.seq[i&Mask].Load() != i+2 {
 		if r.closed.Load() {
 			r.mu.Unlock()
 			return false
@@ -246,8 +210,8 @@ func (r *MPSC) await(i uint32) bool {
 // wrapped around onto it. The wake-up is only needed when a producer has
 // already claimed a full lap ahead.
 func (r *MPSC) release(i uint32) {
-	r.shared.seq[i&Mask].Store(i + Size)
-	if r.shared.head.Load()-i >= Size {
+	r.seq[i&Mask].Store(i + Size)
+	if r.head.Load()-i >= Size {
 		r.mu.Lock()
 		r.cond.Broadcast()
 		r.mu.Unlock()
@@ -267,17 +231,16 @@ func (r *MPSC) Buffer(object, method uintptr, shape uint64, args unsafe.Pointer,
 	r.fill(i, object, method, shape, args, pc)
 	r.parked[i&Mask] = false
 	r.thunks[i&Mask] = nil
-	r.shared.kind[i&Mask] = kindCall
 	r.publish(i)
 	r.buffered.Add(1)
 }
 
 // Counters reports how many fire-and-forget entries have been published and
-// how many either drain has executed, for loss diagnostics: after a Barrier
+// how many of them have been executed, for loss diagnostics: after a Barrier
 // (or any completed blocking call) the two are equal unless a queued call
 // vanished without running.
 func (r *MPSC) Counters() (buffered, executed uint64) {
-	return r.buffered.Load(), r.shared.executed.Load()
+	return r.buffered.Load(), r.executed.Load()
 }
 
 // Call records an engine call and blocks until the main thread has executed
@@ -292,7 +255,6 @@ func (r *MPSC) Call(object, method uintptr, shape uint64, args unsafe.Pointer, p
 	r.fill(i, object, method, shape, args, pc)
 	r.parked[i&Mask] = true
 	r.thunks[i&Mask] = nil
-	r.shared.kind[i&Mask] = kindGo
 	r.publish(i)
 	if !r.await(i) {
 		return
@@ -313,7 +275,6 @@ func (r *MPSC) Run(fn func()) {
 	}
 	r.parked[i&Mask] = true
 	r.thunks[i&Mask] = fn
-	r.shared.kind[i&Mask] = kindGo
 	r.publish(i)
 	if !r.await(i) {
 		return
@@ -340,7 +301,6 @@ func (r *MPSC) Defer(fn func()) {
 	}
 	r.parked[i&Mask] = false
 	r.thunks[i&Mask] = fn
-	r.shared.kind[i&Mask] = kindGo
 	r.publish(i)
 }
 
@@ -355,20 +315,48 @@ func (r *MPSC) Barrier() {
 	r.Run(func() {})
 }
 
-// Flush drains the ring. Main thread only. Entries are executed in FIFO
-// order; runs of engine calls are dispatched in a single crossing, with
-// thunks executed in Go between them. A published entry can trigger engine
-// callbacks into Go while it executes; if that Go code flushes again the
-// nested flush is a no-op (the drain is already in progress and per-goroutine
-// FIFO order must not be broken by processing later entries first).
+// Flush drains the ring of everything that was published before it was called.
+// Main thread only, in between frames. Entries are executed in FIFO order; runs of
+// engine calls are dispatched in a single crossing, with thunks executed in Go
+// between them. A published entry can trigger engine callbacks into Go while it
+// executes; if that Go code flushes again the nested flush is a no-op (the drain
+// is already in progress and per-goroutine FIFO order must not be broken by
+// processing later entries first).
 func (r *MPSC) Flush() {
-	r.FlushFor(0)
+	if r.draining {
+		return
+	}
+	r.draining = true
+	defer func() { r.draining = false }()
+	r.drain()
 }
 
-// FlushFrame drains the ring at a frame boundary, keeping a follow-up
-// window open that is sized from the measured frame period: an exponential
-// moving average of the time between FlushFrame calls, divided by
-// FollowUpRatio and clamped to [FollowUpMin, FollowUpMax].
+// Settle is Flush for what a goroutine did before something that the caller has
+// seen of it. Another goroutine may have claimed an entry before those and not
+// have written it yet, which stops a drain: Settle waits for it, for the moment
+// that this takes.
+func (r *MPSC) Settle() {
+	if r.draining {
+		return
+	}
+	r.draining = true
+	defer func() { r.draining = false }()
+	for head := r.head.Load(); int32(head-r.cursor) > 0 && !r.closed.Load(); {
+		if !r.drain() {
+			runtime.Gosched()
+		}
+	}
+}
+
+// FlushFrame drains the ring at a frame boundary. If that lets goroutines go on
+// that waited for a result, or for room in the ring, then it keeps polling for
+// their next calls until a window closes. See the FollowUp variables for why:
+// without it, a goroutine making sequential result calls completes only one per
+// frame.
+//
+// The window is sized from the measured frame period: an exponential moving
+// average of the time between FlushFrame calls, divided by FollowUpRatio and
+// clamped to [FollowUpMin, FollowUpMax].
 func (r *MPSC) FlushFrame() {
 	now := time.Now()
 	if !r.lastFrame.IsZero() {
@@ -380,124 +368,92 @@ func (r *MPSC) FlushFrame() {
 		}
 	}
 	r.lastFrame = now
-	window := r.framePeriod / time.Duration(FollowUpRatio)
-	if window < FollowUpMin {
-		window = FollowUpMin
-	}
-	if window > FollowUpMax {
-		window = FollowUpMax
-	}
-	r.FlushFor(window)
+	r.FlushFor(min(max(r.framePeriod/time.Duration(FollowUpRatio), FollowUpMin), FollowUpMax))
 }
 
-// FlushFor drains the ring like Flush and then, if goroutines blocked on
-// results were released, keeps polling for their follow-up calls until the
-// window closes. See the FollowUp variables for why: without the window, a
-// goroutine making sequential result calls completes only one per drain.
+// FlushFor is FlushFrame with a window of the given size.
 func (r *MPSC) FlushFor(window time.Duration) {
-	if r.shared.draining != 0 {
+	if r.draining {
 		return
 	}
-	r.shared.draining = 1
-	defer func() { r.shared.draining = 0 }()
-	// The C drain releases slots without signalling (it cannot touch the Go
-	// cond): wake producers that wrapped a lap and parked on those slots.
-	if r.shared.cdrained != 0 {
-		r.shared.cdrained = 0
+	r.draining = true
+	defer func() { r.draining = false }()
+	r.drain()
+	if !r.followUp {
+		return
+	}
+	for deadline := time.Now().Add(window); time.Now().Before(deadline); {
+		if !r.drain() {
+			runtime.Gosched()
+		}
+	}
+	r.followUp = false
+}
+
+// drain executes what is published in the ring by now, and reports whether that
+// was anything. Main thread only, r.draining must be held. The drain never waits:
+// slots of blocked callers are left in the executed state for their goroutine to
+// read back and release, and the scan simply stops at the first slot that is not
+// published yet (which includes a slot from the previous lap whose reader has not
+// released it — FIFO order is preserved either way).
+func (r *MPSC) drain() bool {
+	if r.waiting.Load() != 0 {
+		r.followUp = true
+	}
+	cursor := r.cursor
+	head := r.head.Load()
+	end := cursor
+	for end != head && r.seq[end&Mask].Load() == end+1 {
+		end++
+	}
+	for i := cursor; i != end; {
+		j := i
+		for j != end && r.thunks[j&Mask] == nil {
+			j++
+		}
+		var failure any
+		if j != i {
+			dispatch(unsafe.Pointer(&r.entries[0]), i, j)
+			for k := i; k != j; k++ {
+				s := k & Mask
+				if r.parked[s] {
+					// executed: the parked goroutine reads the result
+					// out of the entry and releases the slot itself.
+					r.followUp = true
+					r.seq[s].Store(k + 2)
+				} else {
+					r.executed.Add(1)
+					r.seq[s].Store(k + Size)
+				}
+			}
+		} else {
+			s := i & Mask
+			fn := r.thunks[s]
+			r.thunks[s] = nil
+			failure = protect(fn)
+			j = i + 1
+			if r.parked[s] {
+				// transfer a panic to the parked caller (see Run); it
+				// consumes panics[s] before releasing the slot.
+				r.panics[s], failure = failure, nil
+				r.followUp = true
+				r.seq[s].Store(i + 2)
+			} else {
+				r.seq[s].Store(i + Size)
+			}
+		}
+		r.cursor = j
 		r.mu.Lock()
 		r.cond.Broadcast()
 		r.mu.Unlock()
+		if failure != nil {
+			// nobody is waiting on a deferred thunk: the ring is consistent, so
+			// let the panic propagate on the main thread.
+			panic(failure)
+		}
+		i = j
 	}
-	if !r.drain() || window <= 0 {
-		return
-	}
-	deadline := time.Now().Add(window)
-	for {
-		for !r.Pending() {
-			if time.Now().After(deadline) {
-				return
-			}
-			runtime.Gosched()
-		}
-		r.drain()
-		if time.Now().After(deadline) {
-			return
-		}
-	}
-}
-
-// drain processes everything published in the ring, reporting whether any
-// blocked goroutine was released. Main thread only, r.draining must be held.
-// The drain never waits: slots of blocked callers are left in the executed
-// state for their goroutine to read back and release, and the scan simply
-// stops at the first slot that is not published yet (which includes a slot
-// from the previous lap whose reader has not released it — FIFO order is
-// preserved either way).
-func (r *MPSC) drain() (released bool) {
-	for {
-		cursor := r.shared.cursor
-		head := r.shared.head.Load()
-		end := cursor
-		for end != head && r.shared.seq[end&Mask].Load() == end+1 {
-			end++
-		}
-		if end == cursor {
-			return
-		}
-		for i := cursor; i != end; {
-			j := i
-			for j != end && r.thunks[j&Mask] == nil {
-				j++
-			}
-			if j != i {
-				dispatch(unsafe.Pointer(&r.entries[0]), i, j)
-				for k := i; k != j; k++ {
-					s := k & Mask
-					if !r.parked[s] {
-						r.shared.executed.Add(1)
-					}
-					if r.parked[s] {
-						// executed: the parked goroutine reads the result
-						// out of the entry and releases the slot itself.
-						released = true
-						r.shared.seq[s].Store(k + 2)
-					} else {
-						r.shared.seq[s].Store(k + Size)
-					}
-				}
-			} else {
-				s := i & Mask
-				fn := r.thunks[s]
-				r.thunks[s] = nil
-				failure := protect(fn)
-				j = i + 1
-				if r.parked[s] {
-					// transfer a panic to the parked caller (see Run); it
-					// consumes panics[s] before releasing the slot.
-					r.panics[s] = failure
-					released = true
-					r.shared.seq[s].Store(i + 2)
-				} else {
-					r.shared.seq[s].Store(i + Size)
-					if failure != nil {
-						// nobody is waiting on a deferred thunk: keep the
-						// ring consistent, then let the panic propagate on
-						// the main thread.
-						r.shared.cursor = j
-						r.mu.Lock()
-						r.cond.Broadcast()
-						r.mu.Unlock()
-						panic(failure)
-					}
-				}
-			}
-			r.shared.cursor = j
-			r.mu.Lock()
-			r.cond.Broadcast()
-			r.mu.Unlock()
-			i = j
-		}
-	}
+	return end != cursor
 }
 
 // protect runs fn, capturing the value it panicked with, if any.
@@ -513,7 +469,12 @@ func protect(fn func()) (failure any) {
 // forever now that nothing will drain them. Main thread only, at engine
 // shutdown.
 func (r *MPSC) Close() {
-	r.Flush()
+	for r.Pending() && !r.draining {
+		before := r.cursor
+		if r.Flush(); r.cursor == before {
+			break // what is left was claimed, but not published.
+		}
+	}
 	r.closed.Store(true)
 	r.mu.Lock()
 	r.cond.Broadcast()

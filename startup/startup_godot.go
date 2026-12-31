@@ -24,7 +24,6 @@ import (
 	"graphics.gd/internal/pointers"
 	"graphics.gd/internal/ring"
 	"graphics.gd/internal/threadcheck"
-	"graphics.gd/variant/Callable"
 	"graphics.gd/variant/Float"
 )
 
@@ -102,7 +101,7 @@ func init() {
 	}
 	lifecycle.MainLoop.FirstFrame = func() {
 		internal.LinkPlatform() // the platform API classes exist now (see internal.PlatformLinks)
-		Callable.Cycle()
+		callDeferred()
 		if EngineClass.IsEditorHint() {
 			editorSetup()
 		}
@@ -111,7 +110,7 @@ func init() {
 		// The engine's calls of the program stay in Go's scheduler for the
 		// frame (no-op where the runtime has no such mode).
 		fastcbFrame()
-		Callable.Cycle()
+		callDeferred()
 		ring.Main.Flush()
 		keep_reachable_instances_alive()
 		gd.CycleAnchors()

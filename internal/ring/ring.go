@@ -48,9 +48,6 @@ func init() {
 	if unsafe.Offsetof(Main.Entries) != 16 {
 		panic("ring: Ring prefix must be (head, tail, floor, depth uint32) — gd.c's gd_ring_buffer depends on it")
 	}
-	if unsafe.Offsetof(threadsShared.seq) != 16 || unsafe.Offsetof(threadsShared.kind) != 1040 {
-		panic("ring: mpscShared layout drifted — gd.c's gd_mpsc_shared depends on it")
-	}
 }
 
 // Head returns the number of the next entry, which is in Entries at that modulo
