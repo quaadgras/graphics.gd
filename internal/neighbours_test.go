@@ -1383,8 +1383,9 @@ func TestNeighboursScripts(t *testing.T) {
 	if found := search("", ""); found != "" {
 		t.Skipf("the project already has %s", found)
 	}
-	if runtime.GOOS == "js" {
-		t.Skip("there is no writing to the project's files in a browser")
+	switch runtime.GOOS {
+	case "js", "android", "ios":
+		t.Skip("there is no writing to the project's files in a browser, or in an app")
 	}
 	for _, test := range [...]struct{ file, data, want string }{
 		{"res://neighbour.gd", "extends Node", "res://neighbour.gd"},
