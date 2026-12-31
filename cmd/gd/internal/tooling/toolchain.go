@@ -200,6 +200,7 @@ func (exe toolchain) Exec(args ...string) error {
 	if debug {
 		fmt.Println(path, strings.Join(args, " "))
 	}
+	exe.clearDocCache(path, args)
 	cmd.Stderr = os.Stderr
 	cmd.Stdout = os.Stdout
 	cmd.Stdin = os.Stdin
