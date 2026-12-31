@@ -268,6 +268,7 @@ var neighbourClasses = []string{
 type neighbourly struct {
 	group *neighbourhood
 	index int32
+	retry uint32 // the pass from which it can be in a group again.
 }
 
 // An instance is one of these (instanceImplementation.here), other than hereNot if
@@ -481,7 +482,7 @@ func settleNeighbour(pv *pinnedVirtualFunc, impl *instanceImplementation) {
 	}
 	group := impl.neighbourly.group
 	if group == nil {
-		if n.pass < pv.retry || n.spent >= n.spend || !n.passing {
+		if n.pass < pv.retry || n.pass < impl.neighbourly.retry || n.spent >= n.spend || !n.passing {
 			n.last = nil
 			return
 		}
@@ -489,9 +490,14 @@ func settleNeighbour(pv *pinnedVirtualFunc, impl *instanceImplementation) {
 		group = joinNeighbours(pv, impl)
 		n.spent += neighboursTook(start)
 		if group == nil {
-			// don't keep on looking at nodes of a class that has none.
-			if pv.failed++; pv.failed >= 64 {
-				pv.failed, pv.retry = 0, n.pass+512
+			// don't keep on looking at this one, nor at those of a class that
+			// are all like it. (The class is up again sooner, so that it gets to
+			// the ones that come after these.)
+			if impl.neighbourly.retry <= n.pass {
+				impl.neighbourly.retry = n.pass + 1024
+			}
+			if pv.failed++; pv.failed >= 128 {
+				pv.failed, pv.retry = 0, n.pass+64
 			}
 			n.last = nil
 			return
@@ -560,6 +566,7 @@ func joinNeighbours(pv *pinnedVirtualFunc, impl *instanceImplementation) *neighb
 		n.parents[id] = parent
 	}
 	if n.pass < parent.retry {
+		impl.neighbourly.retry = parent.retry
 		return nil
 	}
 	priority := node.GetProcessPriority()
@@ -861,12 +868,17 @@ func (group *neighbourhood) begin() {
 	}
 	if group.taken == 0 && len(group.nodes) < neighboursLeast && neighbours.pass-group.young > 128 {
 		// there are too few of them.
+		//
+		// It is for each of them to stay out of one for a while, and not for all
+		// below their parent: many others may be next to each other there, or
+		// come to be.
 		for i := range group.nodes {
 			if group.nodes[i].state != neighbourGone {
+				impl := group.nodes[i].instance()
 				group.drop(i)
+				impl.neighbourly.retry = neighbours.pass + 512
 			}
 		}
-		group.parent.retry = neighbours.pass + 512
 	}
 	if group.taken > 0 {
 		parent := group.parent.node()
@@ -1051,8 +1063,13 @@ func (group *neighbourhood) lost() {
 	if group.taken == 0 && !group.leaving {
 		return
 	}
-	if group.idle && !group.doubt || group.doubt && group.passed() {
-		return // the engine skips them, or has.
+	if group.idle && !group.doubt {
+		return // the engine skips them.
+	}
+	if group.doubt {
+		if passed, _ := group.passed(); passed {
+			return // the engine has.
+		}
 	}
 	next := group.next
 	if group.pass != neighbours.pass {
@@ -1070,22 +1087,41 @@ func (group *neighbourhood) lost() {
 	}
 }
 
-// passed reports whether the engine is at a node that comes after the group.
-func (group *neighbourhood) passed() bool {
+// found is called as an anchor that was lost is processed by the engine after all,
+// in this pass. The rest of the group is up to that then, unless it is too late.
+func (group *neighbourhood) found(index int) {
+	if !group.orphaned || group.pass == neighbours.pass && index < group.next {
+		return
+	}
+	if at := instances.Get(neighbours.at); at == nil || at.neighbourly.group != group {
+		if passed, known := group.passed(); passed || !known {
+			return
+		}
+	} // else it is at one of those before it.
+	group.orphaned = false
+	neighbours.orphans--
+}
+
+// passed reports whether the engine is at a node that comes after the group, if
+// that is known.
+func (group *neighbourhood) passed() (passed, known bool) {
+	if !neighbours.visited {
+		return false, true // it is not at any yet.
+	}
 	impl := instances.Get(neighbours.at)
 	if impl == nil {
-		return false
+		return false, false
 	}
 	val, ok := impl.Interface()
 	if !ok {
-		return false
+		return false, false
 	}
 	at := nodeOf(val)
 	if at == Node.Nil || !at.IsInsideTree() {
-		return false
+		return false, false
 	}
 	at, priority, known := wasAt(neighbours.at, at)
-	return known && group.before(at, priority)
+	return known && group.before(at, priority), known
 }
 
 // before reports whether the engine was to process the nodes of the group before
@@ -1108,7 +1144,19 @@ func (group *neighbourhood) before(at Node.Instance, priority int) bool {
 			return Node.Advanced(at).IsGreaterThan(node.AsNode())
 		}
 	}
-	return false
+	// or what came right after one of them, if those that are left were all moved.
+	for i := range group.nodes {
+		node := &group.nodes[i]
+		if node.state == neighbourGone || !movedNeighbour(uintptr(node.self)) {
+			continue
+		}
+		if next, _, known := wasAt(uintptr(node.self), node.node()); known {
+			return next != Node.Nil && (Object.Instance(at.AsObject()).ID() == Object.Instance(next.AsObject()).ID() || Node.Advanced(at).IsGreaterThan(next))
+		}
+	}
+	// or their parent, for what isn't below that.
+	parent := Node.Instance(group.parent.node())
+	return parent != Node.Nil && parent.IsInsideTree() && !parent.IsAncestorOf(at) && Node.Advanced(at).IsGreaterThan(parent)
 }
 
 // movedNeighbour reports whether the instance was moved, in this pass.
@@ -1150,6 +1198,10 @@ func wasAt(self uintptr, node Node.Instance) (at Node.Instance, priority int, kn
 // catchUpBefore processes the nodes of groups that the engine isn't going to come
 // to, as each of the anchors was lost before it did. Those are processed once the
 // engine is at a node that comes after them, or has processed all (nil).
+//
+// That is a little late if one of them has others processed that were disabled and
+// come right after the group: the engine went past these, so that they are from the
+// next frame on.
 //
 // Where that is was up to what the order was as the frame began, for a node that
 // was given another priority since, or moved. If that isn't known, then they are
@@ -1226,6 +1278,29 @@ func (instance *instanceImplementation) notified(what Object.Notification) {
 			if at.group.anchors {
 				at.group.lost() // it made no difference while they couldn't be processed.
 			}
+		}
+	}
+}
+
+// leaveOrder is called as an instance leaves the tree. A node that was right before
+// it when that was moved, was before the one that comes next, too.
+func (instance *instanceImplementation) leaveOrder() {
+	if !threadcheck.Main() || len(neighbours.altered) == 0 {
+		return
+	}
+	val, ok := instance.Interface()
+	if !ok {
+		return
+	}
+	node := nodeOf(val)
+	if node == Node.Nil {
+		return
+	}
+	id := Object.Instance(node.AsObject()).ID()
+	for i := range neighbours.altered {
+		if was := &neighbours.altered[i]; was.moved && !was.last && was.next == id {
+			was.next = nextNeighbour(node)
+			was.last = was.next == 0
 		}
 	}
 }
@@ -1312,6 +1387,9 @@ func setNeighbourProcess(object [1]gdreference.Object, enable bool) bool {
 		if neighbours.passing && node.stopped == neighbours.pass {
 			// the engine would never have known.
 			group.become(node, node.was)
+			if node.state == neighbourListed && node.from <= neighbours.pass {
+				group.found(int(impl.neighbourly.index))
+			}
 			return node.state == neighbourTaken
 		}
 		group.become(node, neighbourListed)
@@ -1377,7 +1455,8 @@ func alterNeighbour(object [1]gdreference.Object, moved bool) {
 }
 
 // nextNeighbour returns the node that comes after one and all of those below it,
-// leaving out those that were moved in this pass. It returns zero if there is none.
+// leaving out those that were moved in this pass, or have left the tree. It returns
+// zero if there is none.
 func nextNeighbour(node Node.Instance) Object.ID {
 	for {
 		above := node.GetParent()
@@ -1386,7 +1465,11 @@ func nextNeighbour(node Node.Instance) Object.ID {
 		}
 		parent := Node.Advanced(above)
 		for index, count := Node.Advanced(node).GetIndex(true)+1, parent.GetChildCount(true); index < count; index++ {
-			next := Object.Instance(gdclass.GetNode(parent.GetChild(index, true)[0]))
+			child := parent.GetChild(index, true)
+			if !Node.Instance(child).IsInsideTree() {
+				continue // it is leaving, before those above it do.
+			}
+			next := Object.Instance(gdclass.GetNode(child[0]))
 			if len(neighbours.altered) == 0 || !movedNeighbour(uintptr(objectInstanceID(gdcast.To[uintptr](gdreference.GetObject(next[0]))))) {
 				return next.ID()
 			}

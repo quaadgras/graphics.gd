@@ -1105,6 +1105,9 @@ func handlesNotifications(rtype reflect.Type) bool {
 }
 
 func (instance *instanceImplementation) Notification(what Object.Notification, reversed bool) {
+	if what == Node.NotificationExitTree {
+		instance.leaveOrder()
+	}
 	if instance.neighbourly.group != nil || instance.here.Load() != hereNot {
 		instance.notified(what)
 	}
