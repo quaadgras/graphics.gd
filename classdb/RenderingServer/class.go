@@ -3749,7 +3749,7 @@ func CompositorEffectSetEnabled(effect RID.CompositorEffect, enabled bool) { //g
 /*
 Sets the callback type ('callback_type') and callback method('callback') for this rendering effect.
 */
-func CompositorEffectSetCallback(effect RID.CompositorEffect, callback_type CompositorEffectCallbackType, callback func()) { //gd:RenderingServer.compositor_effect_set_callback
+func CompositorEffectSetCallback(effect RID.CompositorEffect, callback_type CompositorEffectCallbackType, callback func(callback_type CompositorEffectCallbackType, render_data Object.Instance)) { //gd:RenderingServer.compositor_effect_set_callback
 	Advanced().CompositorEffectSetCallback(RID.Any(effect), callback_type, Callable.New(callback))
 }
 

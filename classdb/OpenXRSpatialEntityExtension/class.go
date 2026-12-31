@@ -209,7 +209,7 @@ On failure 'failed_callback' will be called if specified. The OpenXR result code
 [OpenXRSpatialCapabilityConfigurationBaseHeader]: https://pkg.go.dev/graphics.gd/classdb/OpenXRSpatialCapabilityConfigurationBaseHeader
 [Resource.ID]: https://pkg.go.dev/graphics.gd/variant/Resource#ID
 */
-func (self MoreArgs) CreateSpatialContext(capability_configurations []OpenXRSpatialCapabilityConfigurationBaseHeader.Instance, next OpenXRStructureBase.Instance, user_callback func(), failed_callback func(result int, request_failed bool)) OpenXRFutureResult.Instance { //gd:OpenXRSpatialEntityExtension.create_spatial_context
+func (self MoreArgs) CreateSpatialContext(capability_configurations []OpenXRSpatialCapabilityConfigurationBaseHeader.Instance, next OpenXRStructureBase.Instance, user_callback func(spatial_context RID.Any), failed_callback func(result int, request_failed bool)) OpenXRFutureResult.Instance { //gd:OpenXRSpatialEntityExtension.create_spatial_context
 	return OpenXRFutureResult.Instance(Advanced(self).CreateSpatialContext(gd.ArrayFromSlice[Array.Contains[[1]gdclass.OpenXRSpatialCapabilityConfigurationBaseHeader]](capability_configurations), next, Callable.New(user_callback), Callable.New(failed_callback)))
 }
 
@@ -280,7 +280,7 @@ Note: This is an asynchronous method and returns an [OpenXRFutureResult] object 
 [OpenXRFutureResult]: https://pkg.go.dev/graphics.gd/classdb/OpenXRFutureResult
 [Resource.ID]: https://pkg.go.dev/graphics.gd/variant/Resource#ID
 */
-func (self MoreArgs) DiscoverSpatialEntities(spatial_context RID.SpatialContext, component_types []int64, next OpenXRStructureBase.Instance, user_callback func()) OpenXRFutureResult.Instance { //gd:OpenXRSpatialEntityExtension.discover_spatial_entities
+func (self MoreArgs) DiscoverSpatialEntities(spatial_context RID.SpatialContext, component_types []int64, next OpenXRStructureBase.Instance, user_callback func(discovery_snapshot RID.Any)) OpenXRFutureResult.Instance { //gd:OpenXRSpatialEntityExtension.discover_spatial_entities
 	return OpenXRFutureResult.Instance(Advanced(self).DiscoverSpatialEntities(RID.Any(spatial_context), Packed.New(component_types...), next, Callable.New(user_callback)))
 }
 

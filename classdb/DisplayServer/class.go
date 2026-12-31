@@ -590,7 +590,7 @@ Note: The granularity of the boundary callbacks is engine dependent.
 
 Note: This method is implemented on Android, iOS, Web, Linux (X11/Wayland), macOS, and Windows.
 */
-func TtsSetUtteranceCallback(event TTSUtteranceEvent, callable func(int, int)) { //gd:DisplayServer.tts_set_utterance_callback
+func TtsSetUtteranceCallback(event TTSUtteranceEvent, callable Callable.Function) { //gd:DisplayServer.tts_set_utterance_callback
 	Advanced().TtsSetUtteranceCallback(event, Callable.New(callable))
 }
 

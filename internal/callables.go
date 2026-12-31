@@ -122,6 +122,21 @@ func NewComparableCallable[T comparable](fn any, id T) Callable {
 	return pointers.New[Callable](gdunsafe.NewCallable(&comparableCallable{fn: fn, id: id}, 0))
 }
 
+// CallableWithUserdata returns fn for the engine to call with its user data, or
+// without if that is nil.
+func CallableWithUserdata[T any](fn func(T, any)) func(T, ...any) {
+	if fn == nil {
+		return nil
+	}
+	return func(arg T, userdata ...any) {
+		if len(userdata) == 0 {
+			fn(arg, nil)
+			return
+		}
+		fn(arg, userdata[0])
+	}
+}
+
 func InternalCallable(fn CallableType.Function) Callable {
 	if fn == (CallableType.Function{}) {
 		return Callable{}

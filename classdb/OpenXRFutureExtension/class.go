@@ -178,7 +178,7 @@ Or you can use the returned [OpenXRFutureResult] object to await its [OnOpenxrfu
 [OnOpenxrfutureresult.Completed]: https://pkg.go.dev/graphics.gd/classdb/OpenXRFutureExtension#Instance.OnOpenxrfutureresult.Completed
 [OpenXRFutureResult]: https://pkg.go.dev/graphics.gd/classdb/OpenXRFutureResult
 */
-func (self MoreArgs) RegisterFuture(future int, on_success func()) OpenXRFutureResult.Instance { //gd:OpenXRFutureExtension.register_future
+func (self MoreArgs) RegisterFuture(future int, on_success func(result OpenXRFutureResult.Instance)) OpenXRFutureResult.Instance { //gd:OpenXRFutureExtension.register_future
 	return OpenXRFutureResult.Instance(Advanced(self).RegisterFuture(int64(future), Callable.New(on_success)))
 }
 

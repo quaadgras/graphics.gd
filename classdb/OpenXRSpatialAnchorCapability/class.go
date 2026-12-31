@@ -212,7 +212,7 @@ Note: This is an asynchronous method and returns an [OpenXRFutureResult] object 
 [OpenXRFutureResult]: https://pkg.go.dev/graphics.gd/classdb/OpenXRFutureResult
 [Resource.ID]: https://pkg.go.dev/graphics.gd/variant/Resource#ID
 */
-func (self MoreArgs) CreatePersistenceContext(scope PersistenceScope, user_callback func()) OpenXRFutureResult.Instance { //gd:OpenXRSpatialAnchorCapability.create_persistence_context
+func (self MoreArgs) CreatePersistenceContext(scope PersistenceScope, user_callback func(persistence_context RID.Any)) OpenXRFutureResult.Instance { //gd:OpenXRSpatialAnchorCapability.create_persistence_context
 	return OpenXRFutureResult.Instance(Advanced(self).CreatePersistenceContext(scope, Callable.New(user_callback)))
 }
 
@@ -288,7 +288,7 @@ Note: This is an asynchronous method and returns an [OpenXRFutureResult] object 
 [OpenXRFutureResult]: https://pkg.go.dev/graphics.gd/classdb/OpenXRFutureResult
 [ProjectSettings]: https://pkg.go.dev/graphics.gd/classdb/ProjectSettings
 */
-func (self MoreArgs) PersistAnchor(anchor_tracker OpenXRAnchorTracker.Instance, persistence_context RID.PersistenceContext, user_callback func()) OpenXRFutureResult.Instance { //gd:OpenXRSpatialAnchorCapability.persist_anchor
+func (self MoreArgs) PersistAnchor(anchor_tracker OpenXRAnchorTracker.Instance, persistence_context RID.PersistenceContext, user_callback func(anchor_tracker OpenXRAnchorTracker.Instance)) OpenXRFutureResult.Instance { //gd:OpenXRSpatialAnchorCapability.persist_anchor
 	return OpenXRFutureResult.Instance(Advanced(self).PersistAnchor(anchor_tracker, RID.Any(persistence_context), Callable.New(user_callback)))
 }
 
@@ -312,7 +312,7 @@ Note: This is an asynchronous method and returns an [OpenXRFutureResult] object 
 [OpenXRFutureResult]: https://pkg.go.dev/graphics.gd/classdb/OpenXRFutureResult
 [ProjectSettings]: https://pkg.go.dev/graphics.gd/classdb/ProjectSettings
 */
-func (self MoreArgs) UnpersistAnchor(anchor_tracker OpenXRAnchorTracker.Instance, persistence_context RID.PersistenceContext, user_callback func()) OpenXRFutureResult.Instance { //gd:OpenXRSpatialAnchorCapability.unpersist_anchor
+func (self MoreArgs) UnpersistAnchor(anchor_tracker OpenXRAnchorTracker.Instance, persistence_context RID.PersistenceContext, user_callback func(anchor_tracker OpenXRAnchorTracker.Instance)) OpenXRFutureResult.Instance { //gd:OpenXRSpatialAnchorCapability.unpersist_anchor
 	return OpenXRFutureResult.Instance(Advanced(self).UnpersistAnchor(anchor_tracker, RID.Any(persistence_context), Callable.New(user_callback)))
 }
 

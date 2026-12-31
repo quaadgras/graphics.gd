@@ -27,6 +27,7 @@ import "graphics.gd/variant"
 import "graphics.gd/variant/Angle"
 import "graphics.gd/variant/Euler"
 import "graphics.gd/variant/Signal"
+import "graphics.gd/classdb/NavigationServer3D"
 import "graphics.gd/variant/Array"
 import "graphics.gd/variant/Callable"
 import "graphics.gd/variant/Dictionary"
@@ -131,7 +132,7 @@ Registers a [NavigationServer3D] implementation by passing a 'name' and a func t
 
 [NavigationServer3D]: https://pkg.go.dev/graphics.gd/classdb/NavigationServer3D
 */
-func RegisterServer(name string, create_callback func()) { //gd:NavigationServer3DManager.register_server
+func RegisterServer(name string, create_callback func() NavigationServer3D.Instance) { //gd:NavigationServer3DManager.register_server
 	Advanced().RegisterServer(String.From(name), Callable.New(create_callback))
 }
 

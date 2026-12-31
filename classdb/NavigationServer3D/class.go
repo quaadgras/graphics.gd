@@ -46,7 +46,6 @@ import "graphics.gd/classdb/NavigationMesh"
 import "graphics.gd/classdb/NavigationMeshSourceGeometryData3D"
 import "graphics.gd/classdb/NavigationPathQueryParameters3D"
 import "graphics.gd/classdb/NavigationPathQueryResult3D"
-import "graphics.gd/classdb/NavigationPolygon"
 import "graphics.gd/classdb/Node"
 import "graphics.gd/variant/AABB"
 import "graphics.gd/variant/Array"
@@ -1403,7 +1402,7 @@ Sets the 'callback' func for the specific source geometry 'parser'. The func wil
 [NavigationMeshSourceGeometryData3D]: https://pkg.go.dev/graphics.gd/classdb/NavigationMeshSourceGeometryData3D
 [Node]: https://pkg.go.dev/graphics.gd/classdb/Node
 */
-func SourceGeometryParserSetCallback(parser RID.NavigationSourceGeometryParser3D, callback func(navigation_mesh NavigationPolygon.Instance, source_geometry_data NavigationMeshSourceGeometryData3D.Instance, node Node.Instance)) { //gd:NavigationServer3D.source_geometry_parser_set_callback
+func SourceGeometryParserSetCallback(parser RID.NavigationSourceGeometryParser3D, callback func(navigation_mesh NavigationMesh.Instance, source_geometry_data NavigationMeshSourceGeometryData3D.Instance, node Node.Instance)) { //gd:NavigationServer3D.source_geometry_parser_set_callback
 	Advanced().SourceGeometryParserSetCallback(RID.Any(parser), Callable.New(callback))
 }
 

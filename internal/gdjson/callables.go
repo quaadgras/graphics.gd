@@ -27,7 +27,7 @@ var Callables = map[string][]string{
 	"DisplayServer.global_menu_set_item_callback.callback":               {"void", "Variant tag"},
 	"DisplayServer.global_menu_set_item_hover_callbacks.callback":        {"void", "Variant tag"},
 	"DisplayServer.global_menu_set_item_key_callback.key_callback":       {"void", "Variant tag"},
-	"DisplayServer.tts_set_utterance_callback.callable":                  {"void", "int", "int"},
+	"DisplayServer.tts_set_utterance_callback.callable":                  {}, // the utterance, and the position before it if the event is a boundary
 	"DisplayServer.set_system_theme_change_callback.callable":            {"void"},
 	"DisplayServer.window_set_rect_changed_callback.callback":            {"void", "Rect2i rect"},
 	"DisplayServer.window_set_window_event_callback.callback":            {"void", "enum::DisplayServer.WindowEvent event"},
@@ -86,7 +86,7 @@ var Callables = map[string][]string{
 	"NavigationServer3D.parse_source_geometry_data.callback":             {"void"},
 	"NavigationServer3D.bake_from_source_geometry_data.callback":         {"void"},
 	"NavigationServer3D.bake_from_source_geometry_data_async.callback":   {"void"},
-	"NavigationServer3D.source_geometry_parser_set_callback.callback":    {"void", "NavigationPolygon navigation_mesh", "NavigationMeshSourceGeometryData3D source_geometry_data", "Node node"},
+	"NavigationServer3D.source_geometry_parser_set_callback.callback":    {"void", "NavigationMesh navigation_mesh", "NavigationMeshSourceGeometryData3D source_geometry_data", "Node node"},
 	"Object.connect.callable":                                            {},
 	"Object.disconnect.callable":                                         {},
 	"Object.is_connected.callable":                                       {},
@@ -104,7 +104,7 @@ var Callables = map[string][]string{
 	"PropertyTweener.set_custom_interpolator.interpolator_method":        {"float", "float"},
 	"RenderingServer.visibility_notifier_set_callbacks.enter_callable":   {"void"},
 	"RenderingServer.visibility_notifier_set_callbacks.exit_callable":    {"void"},
-	"RenderingServer.compositor_effect_set_callback.callback":            {"void"},
+	"RenderingServer.compositor_effect_set_callback.callback":            {"void", "enum::RenderingServer.CompositorEffectCallbackType callback_type", "Object render_data"}, // a RenderData, which imports the RenderingServer
 	"RenderingServer.canvas_item_set_visibility_notifier.enter_callable": {"void"},
 	"RenderingServer.canvas_item_set_visibility_notifier.exit_callable":  {"void"},
 	"RenderingServer.request_frame_drawn_callback.callable":              {"void"},
@@ -143,7 +143,7 @@ var Callables = map[string][]string{
 	"DisplayServer.set_hardware_keyboard_connection_change_callback.callable": {"void", "bool connected"},
 	"DisplayServer.color_picker.callback":                                     {"void", "bool status", "Color color"},
 	"JSONRPC.set_method.callback":                                             {},
-	"OpenXRFutureExtension.register_future.on_success":                        {"void"},
+	"OpenXRFutureExtension.register_future.on_success":                        {"void", "OpenXRFutureResult result"},
 	"PhysicsServer2DExtension._area_set_monitor_callback.callback":            {"void", "int status", "RID body_rid", "ObjectID instance_id", "int body_shape_idx", "int self_shape_idx"},
 	"PhysicsServer2DExtension._area_set_area_monitor_callback.callback":       {"void", "int status", "RID body_rid", "ObjectID instance_id", "int body_shape_idx", "int self_shape_idx"},
 	"PhysicsServer2DExtension._body_set_state_sync_callback.callable":         {"void", "PhysicsDirectBodyState2D state"},
@@ -153,14 +153,14 @@ var Callables = map[string][]string{
 	"PhysicsServer3DExtension._body_set_state_sync_callback.callable":         {"void", "PhysicsDirectBodyState3D state"},
 	"PhysicsServer3DExtension._body_set_force_integration_callback.callable":  {"void", "PhysicsDirectBodyState3D state", "Variant userdata"},
 
-	"OpenXRSpatialAnchorCapability.create_persistence_context.user_callback": {"void"},
-	"OpenXRSpatialAnchorCapability.persist_anchor.user_callback":             {"void"},
-	"OpenXRSpatialAnchorCapability.unpersist_anchor.user_callback":           {"void"},
-	"OpenXRSpatialEntityExtension.create_spatial_context.user_callback":      {"void"},
-	"OpenXRSpatialEntityExtension.discover_spatial_entities.user_callback":   {"void"},
+	"OpenXRSpatialAnchorCapability.create_persistence_context.user_callback": {"void", "RID persistence_context"},
+	"OpenXRSpatialAnchorCapability.persist_anchor.user_callback":             {"void", "OpenXRAnchorTracker anchor_tracker"},
+	"OpenXRSpatialAnchorCapability.unpersist_anchor.user_callback":           {"void", "OpenXRAnchorTracker anchor_tracker"},
+	"OpenXRSpatialEntityExtension.create_spatial_context.user_callback":      {"void", "RID spatial_context"},
+	"OpenXRSpatialEntityExtension.discover_spatial_entities.user_callback":   {"void", "RID discovery_snapshot"},
 
-	"NavigationServer3DManager.register_server.create_callback": {"void"},
-	"NavigationServer2DManager.register_server.create_callback": {"void"},
+	"NavigationServer3DManager.register_server.create_callback": {"NavigationServer3D"},
+	"NavigationServer2DManager.register_server.create_callback": {"NavigationServer2D"},
 	"FileDialog.set_get_icon_callback.callback":                 {"Texture2D", "String path"},
 	"FileDialog.set_get_thumbnail_callback.callback":            {"Texture2D", "String path"},
 
@@ -178,4 +178,11 @@ var Callables = map[string][]string{
 	"DisplayServer.send_toast_notification.callback":                      {"void", "int id", "enum::DisplayServer.NotificationStatus status"},
 	"OpenXRSpatialEntityExtension.create_spatial_context.failed_callback": {"void", "int result", "bool request_failed"},
 	"ScenePaint2DEditor.register_scene_provider.callback":                 {"Node2D"},
+}
+
+// CallablesWithUserdata are those that the engine only gives the user data to
+// if there is any: it calls them with one argument less otherwise.
+var CallablesWithUserdata = map[string]bool{
+	"PhysicsServer2D.body_set_force_integration_callback.callable": true,
+	"PhysicsServer3D.body_set_force_integration_callback.callable": true,
 }

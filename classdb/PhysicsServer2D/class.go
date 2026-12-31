@@ -1139,7 +1139,7 @@ If 'userdata' is null, then 'callable' must take only the state parameter.
 [PhysicsDirectBodyState2D]: https://pkg.go.dev/graphics.gd/classdb/PhysicsDirectBodyState2D
 */
 func BodySetForceIntegrationCallback(body RID.Body2D, callable func(state PhysicsDirectBodyState2D.Instance, userdata any), userdata any) { //gd:PhysicsServer2D.body_set_force_integration_callback
-	Advanced().BodySetForceIntegrationCallback(RID.Any(body), Callable.New(callable), variant.New(userdata))
+	Advanced().BodySetForceIntegrationCallback(RID.Any(body), Callable.New(gd.CallableWithUserdata(callable)), variant.New(userdata))
 }
 
 /*

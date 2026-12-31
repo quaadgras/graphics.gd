@@ -251,6 +251,9 @@ func (classDB ClassDB) simpleCall(w io.Writer, class gdjson.Class, method gdjson
 		}
 		val := classDB.defaultArgValue(class, method, arg, defaults, singleton)
 		simple := classDB.convertTypeSimple(class, class.Name+"."+method.Name+"."+arg.Name, arg.Meta, arg.Type)
+		if gdjson.CallablesWithUserdata[class.Name+"."+method.Name+"."+arg.Name] {
+			val = "gd.CallableWithUserdata(" + val + ")"
+		}
 		fmt.Fprint(&call, gdtype.Name(gdtype.EngineTypeAsGoType(class.Name, arg.Meta, arg.Type)).ConvertToSimple(val, simple))
 	}
 	if method.IsVararg {
@@ -377,6 +380,9 @@ func (classDB ClassDB) simpleRelocatedCall(w io.Writer, class gdjson.Class, meth
 		}
 		val := classDB.defaultArgValue(class, method, arg, defaults, false)
 		simple := classDB.convertTypeSimple(class, class.Name+"."+method.Name+"."+arg.Name, arg.Meta, arg.Type)
+		if gdjson.CallablesWithUserdata[class.Name+"."+method.Name+"."+arg.Name] {
+			val = "gd.CallableWithUserdata(" + val + ")"
+		}
 		fmt.Fprint(&call, gdtype.Name(gdtype.EngineTypeAsGoType(class.Name, arg.Meta, arg.Type)).ConvertToSimple(val, simple))
 	}
 	if method.IsVararg {
