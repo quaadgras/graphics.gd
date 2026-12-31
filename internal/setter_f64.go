@@ -1,4 +1,4 @@
-//go:build !generate && (precision_double || !cgo || wasm || cpp)
+//go:build !generate && (precision_double || !cgo || wasm || cpp) && !(js && !precision_double)
 
 package gd
 

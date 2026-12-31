@@ -5,15 +5,18 @@ package ring
 import "unsafe"
 
 // On the web the engine is a WebAssembly module of its own, whose memory is
-// not this program's. A batch is copied into a ring in the engine's memory
-// and made there in one call (gdu_ring_flush, in the web template's
-// gdunsafe_web.cpp), which reads each entry as it is laid out here.
+// not this program's. Nearly every call's arguments are at most eight words,
+// which are passed as such, so that nothing has to be copied: a call into the
+// other module costs less than copying the entry there does. What is larger is
+// copied into the engine's memory and made from there (gdu_ring_flush, in the
+// web template's gdunsafe_web.cpp).
 //
-// A flushed call can call back into Go, and that Go code can buffer and
-// flush more calls while the outer flush is still running in the engine.
-// Each depth of flushes therefore has its own copy of the ring: a nested
-// flush never writes over the entries of one that has not finished.
-// Flushes at the same depth run one after another, so they share it.
+// The engine can call back into Go in the middle of a batch, and that Go code
+// can buffer and flush more calls. The entries of the batch are not written to
+// until it is done (see Ring.floor).
+
+//go:wasmimport gd gdu_method_call_words
+func web_method_call_words(method uint32, object uint32, shape uint64, a0, a1, a2, a3, a4, a5, a6, a7 uint64) uint64
 
 //go:wasmimport gd gdu_ring_flush
 func web_ring_flush(entries, stride, tail, head uint32)
@@ -33,7 +36,8 @@ func init() {
 	}
 }
 
-// copies[d] is the engine's copy of the ring for a flush at depth d.
+// copies[d] is the engine's copy of a large entry, for a flush at depth d:
+// those at the same depth run one after another, so they share it.
 var copies []uint32
 
 // depth counts the flushes that are running.
@@ -43,19 +47,30 @@ var depth int
 func Adopt() {}
 
 func flush(entries unsafe.Pointer, tail, head uint32) {
-	size := uint32(unsafe.Sizeof(Entry{}))
-	if depth == len(copies) {
-		copies = append(copies, web_memory_alloc(int64(Size*size), 0))
-	}
-	ring := copies[depth]
 	depth++
 	defer func() { depth-- }()
-	from, to := tail&Mask, head&Mask
-	if from < to || head-tail == 0 {
-		web_copy_in(ring+from*size, unsafe.Add(entries, from*size), (to-from)*size)
-	} else {
-		web_copy_in(ring+from*size, unsafe.Add(entries, from*size), (Size-from)*size)
-		web_copy_in(ring, entries, to*size)
+	for i := tail; i != head; i++ {
+		e := &(*[Size]Entry)(entries)[i&Mask]
+		// (one argument is never more than eight words)
+		if e.Shape>>8 != 0 && sizeArguments(e.Shape) > 64 {
+			flushLarge(e)
+			continue
+		}
+		args := (*[8]uint64)(unsafe.Pointer(&e.Args))
+		web_method_call_words(uint32(e.Method), uint32(e.Object), e.Shape,
+			args[0], args[1], args[2], args[3], args[4], args[5], args[6], args[7])
 	}
-	web_ring_flush(ring, size, tail, head)
+}
+
+// flushLarge makes the call of an entry with arguments of more than eight words.
+//
+//go:noinline
+func flushLarge(e *Entry) {
+	size := uint32(unsafe.Sizeof(Entry{}))
+	for depth > len(copies) {
+		copies = append(copies, web_memory_alloc(int64(size), 0))
+	}
+	at := copies[depth-1]
+	web_copy_in(at, unsafe.Pointer(e), size)
+	web_ring_flush(at, size, 0, 1)
 }

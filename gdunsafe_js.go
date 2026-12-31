@@ -36,22 +36,31 @@ func webBool(b bool) uint32 {
 	return 0
 }
 
-// Copies between this program's memory and the engine's (engine.js).
+// Copies between this program's memory and the engine's (engine.js). They are
+// done with the address when they return.
 
 //go:wasmimport gd bulk_copy
+//go:noescape
 func web_copy_in(dst uint32, src unsafe.Pointer, size uint32)
 
 //go:wasmimport gd bulk_copy_from
+//go:noescape
 func web_copy_out(dst unsafe.Pointer, src uint32, size uint32)
 
 //go:wasmimport gd gd_memory_load_u8
 func web_memory_load_u8(addr uint32) uint32
+
+//go:wasmimport gd gd_memory_load_u32
+func web_memory_load_u32(addr uint32) uint32
 
 //go:wasmimport gd gd_memory_load_u64
 func web_memory_load_u64(addr uint32) uint64
 
 //go:wasmimport gd gd_memory_store_u8
 func web_memory_store_u8(addr uint32, value uint32)
+
+//go:wasmimport gd gd_memory_store_u32
+func web_memory_store_u32(addr uint32, value uint32)
 
 //go:wasmimport gd gd_memory_store_u64
 func web_memory_store_u64(addr uint32, value uint64)
@@ -71,6 +80,10 @@ func copyIn(dst uint32, src unsafe.Pointer, size uintptr) {
 	for ; size-done >= 8; done += 8 {
 		web_memory_store_u64(dst+uint32(done), *(*uint64)(unsafe.Add(src, done)))
 	}
+	if size-done >= 4 {
+		web_memory_store_u32(dst+uint32(done), *(*uint32)(unsafe.Add(src, done)))
+		done += 4
+	}
 	for ; done < size; done++ {
 		web_memory_store_u8(dst+uint32(done), uint32(*(*uint8)(unsafe.Add(src, done))))
 	}
@@ -85,6 +98,10 @@ func copyOut(dst unsafe.Pointer, src uint32, size uintptr) {
 	done := uintptr(0)
 	for ; size-done >= 8; done += 8 {
 		*(*uint64)(unsafe.Add(dst, done)) = web_memory_load_u64(src + uint32(done))
+	}
+	if size-done >= 4 {
+		*(*uint32)(unsafe.Add(dst, done)) = web_memory_load_u32(src + uint32(done))
+		done += 4
 	}
 	for ; done < size; done++ {
 		*(*uint8)(unsafe.Add(dst, done)) = uint8(web_memory_load_u8(src + uint32(done)))
@@ -218,12 +235,14 @@ const (
 // says, and returns its result, which the caller knows to be a T: see the
 // one that cgo builds have.
 func (obj Object) CallShaped[T Returnable](method Method, shape Shape, args unsafe.Pointer) (result T) {
-	args = noescape(args) // copied before anything can move it
+	// Copied before anything can move it. As a variable of its own, or the
+	// compiler has args escape with it, and each call allocate them.
+	packed := noescape(args)
 	if unsafe.Sizeof(result) == 0 {
-		gd_method_send(method.raw, obj.raw, shape, args)
+		gd_method_send(method.raw, obj.raw, shape, packed)
 		return result
 	}
-	gd_method_call(method.raw, obj.raw, shape, args, unsafe.Pointer(&result))
+	gd_method_call(method.raw, obj.raw, shape, packed, unsafe.Pointer(&result))
 	return result
 }
 

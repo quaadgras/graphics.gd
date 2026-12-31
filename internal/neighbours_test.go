@@ -19,9 +19,12 @@ import (
 	"graphics.gd/classdb/AnimatedSprite2D"
 	"graphics.gd/classdb/Engine"
 	"graphics.gd/classdb/Node"
+	"graphics.gd/classdb/Node2D"
+	"graphics.gd/classdb/Node3D"
 	"graphics.gd/classdb/ProjectSettings"
 	"graphics.gd/classdb/SceneTree"
 	gd "graphics.gd/internal"
+	"graphics.gd/internal/notifyfilter"
 	"graphics.gd/internal/ring"
 	"graphics.gd/variant"
 	"graphics.gd/variant/Array"
@@ -30,6 +33,8 @@ import (
 	"graphics.gd/variant/Object"
 	"graphics.gd/variant/Signal"
 	"graphics.gd/variant/String"
+	"graphics.gd/variant/Vector2"
+	"graphics.gd/variant/Vector3"
 )
 
 // NeighbourNode writes down that it was processed.
@@ -623,6 +628,103 @@ func TestNeighboursQuiet(t *testing.T) {
 	Callable.Defer(Callable.New(func() { unknown <- gd.NodeProcessing.Quiet() }))
 	if missing := <-unknown; len(missing) > 0 {
 		t.Errorf("the engine has no %s", strings.Join(missing, ", "))
+	}
+}
+
+var registerNeighbourMoved sync.Once
+
+// NeighbourMoved moves itself, like nearly every sprite of a game.
+type NeighbourMoved struct {
+	Node2D.Extension[NeighbourMoved] `gd:"NeighbourMoved"`
+
+	count   int
+	waiting bool // for the engine to make the call of the one before.
+}
+
+func (n *NeighbourMoved) Process(delta Float.X) {
+	n.count++
+	n.waiting = ring.Main.Pending()
+	n.AsNode2D().SetPosition(Vector2.New(n.count, 1))
+}
+
+// TestNeighboursWait checks that the calls of nodes that move are made together.
+// That they are not is, again, nothing that anything else would notice: on the
+// web none of these methods was recognised.
+func TestNeighboursWait(t *testing.T) {
+	registerNeighbours.Do(func() { classdb.Register[NeighbourNode]() })
+	registerNeighbourMoved.Do(func() { classdb.Register[NeighbourMoved]() })
+	if notifyfilter.Wanted() {
+		t.Skip("there is a class that may be told that a node was moved")
+	}
+	defer gd.NodeProcessing.Test(false, 256, 64, 1024)
+	const all = 100
+	var above *NeighbourNode
+	var nodes []*NeighbourMoved
+	waiting, taken := 0, 0
+	wrong := neighbourFrames(func(frame int) bool {
+		if frame == 0 {
+			gd.NodeProcessing.Test(true, 0, 1, 16)
+			above = &NeighbourNode{}
+			for range all {
+				nodes = append(nodes, &NeighbourMoved{})
+				above.AsNode().AddChild(nodes[len(nodes)-1].AsNode())
+			}
+			SceneTree.Add(above)
+			return true
+		}
+		if taken = gd.NodeProcessing.Taken(); taken < 80 && frame < 5000 {
+			return true
+		}
+		for i, node := range nodes {
+			if node.waiting {
+				waiting++
+			}
+			if at := node.AsNode2D().Position(); int(at.X) != node.count {
+				t.Errorf("node %d is at %v after it was processed %d times", i, at, node.count)
+			}
+		}
+		Object.Free(above.AsNode())
+		return false
+	})
+	if wrong != "" {
+		t.Error(wrong)
+	}
+	if waiting < all/2 {
+		t.Errorf("the calls of only %d nodes waited for those of the next, of the %d processed here", waiting, taken)
+	}
+}
+
+// TestCallsAllocate checks that the calls that many small nodes make allocate
+// nothing: they are made so often that it is the collector that would then decide
+// how long the slowest frames take.
+func TestCallsAllocate(t *testing.T) {
+	const calls = 10000
+	allocated := make(chan [4]uint64)
+	Callable.Defer(Callable.New(func() {
+		var counts [4]uint64
+		flat, deep := Node2D.New(), Node3D.New()
+		for i, call := range [...]func(){
+			func() { flat.SetPosition(Vector2.New(1, 2)) },
+			func() { flat.SetRotation(1) },
+			func() { deep.SetPosition(Vector3.New(1, 2, 3)) },
+			func() { deep.Position() },
+		} {
+			var before, after runtime.MemStats
+			runtime.ReadMemStats(&before)
+			for range calls {
+				call()
+			}
+			runtime.ReadMemStats(&after)
+			counts[i] = after.Mallocs - before.Mallocs
+		}
+		Object.Free(flat)
+		Object.Free(deep)
+		allocated <- counts
+	}))
+	for i, count := range <-allocated {
+		if count > calls/10 {
+			t.Errorf("%d calls of %s allocated %d times", calls, [...]string{"Node2D.SetPosition", "Node2D.SetRotation", "Node3D.SetPosition", "Node3D.Position"}[i], count)
+		}
 	}
 }
 

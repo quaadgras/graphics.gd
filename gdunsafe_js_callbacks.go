@@ -10,6 +10,7 @@ package gdunsafe
 // the frame (see graphics.gd/internal/threadcheck).
 
 import (
+	"graphics.gd/internal/notifyfilter"
 	"graphics.gd/internal/ring"
 	"graphics.gd/internal/threadcheck"
 	"graphics.gd/variant"
@@ -201,6 +202,15 @@ func web_on_instance_property_validation(instance uint32, info uint32) uint32 {
 
 //go:wasmexport gd_on_instance_notification
 func web_on_instance_notification(instance uint32, what int32, reversed uint32) {
+	// Each processing node is sent these every frame, next to the call of its
+	// Process: elsewhere the engine's side drops them (see GD_SKIP_NOTIFICATION
+	// in gdunsafe_cgo.go) until there is a class that listens for notifications.
+	switch what {
+	case 16, 17, 25, 26:
+		if !notifyfilter.Wanted() {
+			return
+		}
+	}
 	defer leave(threadcheck.EnterFrame())
 	if byID(instance) {
 		ids.InstanceNotification(uintptr(instance), what, reversed != 0)
