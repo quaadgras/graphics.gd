@@ -182,29 +182,34 @@ typedef struct {
 // the processor can not look past a whole call by itself.
 //
 // It is only for what it was measured to help, which are the methods of 2D nodes
-// that set a vector, on Apple's processors: 20,000 sprites that one _process
-// moves take an M4 39 ns each, and 65 without it. On a Ryzen, and for 3D nodes,
-// it only took time.
+// that set a vector: 20,000 sprites that one _process moves take an M4 39 ns each,
+// and 65 without it. 100,000 of the benchmark's take a Ryzen 9 66 ns each, and 130
+// without it. For 3D nodes it only took time.
 //
 // The offsets are the parts that Node2D::set_position uses of a node of Godot
-// 4.8, in lines of 128 bytes. Wrong ones cost a nanosecond and nothing else: a
-// prefetch can not fault, whatever the address, even if the node has been freed.
+// 4.8, which are further apart than a line of the cache: of 128 bytes on Apple's
+// processors, and of 64 on the others, where Apple's offsets miss most of them.
+// (They are in its disassembly: the parent, the canvas item, the flags and the
+// transform.) Wrong ones cost a nanosecond and nothing else: a prefetch can not
+// fault, whatever the address, even if the node has been freed.
 #if defined(__APPLE__) && defined(__aarch64__)
 #define GDU_LOOK_AHEAD 7
+#define GDU_LOOK_AT(fetch) fetch(2 * 128) fetch(3 * 128) fetch(5 * 128) fetch(6 * 128) fetch(8 * 128)
+#elif defined(__x86_64__)
+#define GDU_LOOK_AHEAD 7
+#define GDU_LOOK_AT(fetch) fetch(0xf0) fetch(0x190) fetch(0x2d0) fetch(0x340) fetch(0x3f8) fetch(0x428)
+#endif
 static inline void gdu_ring_look_ahead(const gdu_ring_entry *ring, uint32_t i, uint32_t head) {
+#ifdef GDU_LOOK_AHEAD
     if (head - i <= GDU_LOOK_AHEAD) return;
     const gdu_ring_entry *e = &ring[(i + GDU_LOOK_AHEAD) & 0xFF];
     if (e->shape != (uint64_t)GD_SHAPE_VECTOR2 << 4) return;
     const char *node = (const char *)e->object;
-    __builtin_prefetch(node + 2 * 128);
-    __builtin_prefetch(node + 3 * 128);
-    __builtin_prefetch(node + 5 * 128);
-    __builtin_prefetch(node + 6 * 128);
-    __builtin_prefetch(node + 8 * 128);
-}
-#else
-static inline void gdu_ring_look_ahead(const gdu_ring_entry *ring, uint32_t i, uint32_t head) {}
+#define GDU_FETCH(offset) __builtin_prefetch(node + (offset));
+    GDU_LOOK_AT(GDU_FETCH)
+#undef GDU_FETCH
 #endif
+}
 void gdu_ring_flush(void *entries, uint32_t tail, uint32_t head, uint32_t *crash_index) {
     gdu_ring_entry *ring = (gdu_ring_entry *)entries;
     for (uint32_t i = tail; i != head; i++) {
