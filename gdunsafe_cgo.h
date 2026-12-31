@@ -199,7 +199,9 @@ typedef struct {
 #define GDU_LOOK_AHEAD 7
 #define GDU_LOOK_AT(fetch) fetch(0xf0) fetch(0x190) fetch(0x2d0) fetch(0x340) fetch(0x3f8) fetch(0x428)
 #endif
-static inline void gdu_ring_look_ahead(const gdu_ring_entry *ring, uint32_t i, uint32_t head) {
+// Always inlined, or GCC leaves it out: to GCC a function that only prefetches
+// does nothing.
+static inline __attribute__((always_inline)) void gdu_ring_look_ahead(const gdu_ring_entry *ring, uint32_t i, uint32_t head) {
 #ifdef GDU_LOOK_AHEAD
     if (head - i <= GDU_LOOK_AHEAD) return;
     const gdu_ring_entry *e = &ring[(i + GDU_LOOK_AHEAD) & 0xFF];
