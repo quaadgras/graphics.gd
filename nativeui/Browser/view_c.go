@@ -51,6 +51,7 @@ func open(report func(event), page pageSetup) (view, error) {
 		page.saves, page.prints = true, !printsItself
 		script = shim(cShimSend, true, page) + "\n" + bodiesScript
 	}
+	allowAutoplay()
 	if offscreen {
 		return openOffscreen(report, script)
 	}
@@ -69,6 +70,15 @@ func open(report func(event), page pageSetup) (view, error) {
 	v := &cView{id: id, report: report}
 	cViews[id] = v
 	return v, nil
+}
+
+// allowAutoplay has the views made from now on do as SetAutoplay says.
+func allowAutoplay() {
+	on := C.int(0)
+	if autoplay {
+		on = 1
+	}
+	C.bv_autoplay(on)
 }
 
 // programName is the project's name, as a file name.

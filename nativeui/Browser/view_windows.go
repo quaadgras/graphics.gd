@@ -320,10 +320,18 @@ func findWebView2() (create *win.Proc, internal bool, err error) {
 }
 
 // newEnvironmentOptions is ICoreWebView2EnvironmentOptions, with nothing
-// set: no extra browser arguments, the user's language.
+// set but SetAutoplay's: no other browser arguments, the user's language.
 func newEnvironmentOptions() *comObject {
 	empty := syscall.NewCallback(func(this, out uintptr) uintptr {
 		*(*uintptr)(asPointer(out)) = comAllocString("")
+		return sOK
+	})
+	arguments := syscall.NewCallback(func(this, out uintptr) uintptr {
+		text := ""
+		if autoplay {
+			text = chromeAutoplay
+		}
+		*(*uintptr)(asPointer(out)) = comAllocString(text)
 		return sOK
 	})
 	version := syscall.NewCallback(func(this, out uintptr) uintptr {
@@ -337,7 +345,7 @@ func newEnvironmentOptions() *comObject {
 	notImpl := syscall.NewCallback(func(this, value uintptr) uintptr { return eNotImpl })
 	vtbl := []uintptr{
 		comQueryInterface, comRefCount, comRefCount,
-		empty, notImpl, // AdditionalBrowserArguments
+		arguments, notImpl, // AdditionalBrowserArguments
 		empty, notImpl, // Language
 		version, notImpl, // TargetCompatibleBrowserVersion
 		falseBool, notImpl, // AllowSingleSignOnUsingOSPrimaryAccount

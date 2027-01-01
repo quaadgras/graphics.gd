@@ -136,6 +136,8 @@
 //   - Downloads go to the user's downloads folder. On macOS, iOS and
 //     Android, that's those of Serve's pages, and what pages make
 //     themselves (blob: and data: links with a download attribute).
+//   - Pages start no sound until the user has clicked or typed in them,
+//     except on macOS and with Firefox. SetAutoplay changes this.
 //   - WebKitGTK before 2.54.5 can't play video and audio of Serve's, so
 //     there the package fetches each file whole and has the page play that:
 //     it starts once all of it is there, and stays in memory as long as its

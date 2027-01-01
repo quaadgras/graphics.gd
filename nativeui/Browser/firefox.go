@@ -211,6 +211,7 @@ user_pref("browser.download.always_ask_before_handling_new_types", false);
 user_pref("browser.download.alwaysOpenPanel", false);
 user_pref("browser.download.dir", ` + strconv.Quote(downloadDir()) + `);
 `
+	userjs += firefoxAutoplay()
 	if err := os.WriteFile(filepath.Join(dir, "user.js"), []byte(userjs), 0o600); err != nil {
 		return nil, errors.New("Browser: " + err.Error())
 	}
@@ -1286,4 +1287,14 @@ func (v *firefoxView) files(id int, paths []string) {
 	if ok && v.live() && len(paths) > 0 {
 		v.b.call("input.setFiles", map[string]any{"context": v.ctx, "element": element, "files": paths}, nil)
 	}
+}
+
+// firefoxAutoplay is the preferences for SetAutoplay.
+func firefoxAutoplay() string {
+	if !autoplay {
+		return ""
+	}
+	return `user_pref("media.autoplay.default", 0);
+user_pref("media.autoplay.blocking_policy", 0);
+`
 }

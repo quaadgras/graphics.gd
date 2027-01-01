@@ -297,6 +297,9 @@ static struct {
 	void *(*webkit_website_data_manager_new)(const char *option, ...);
 	void *(*webkit_web_context_new_with_website_data_manager)(void *manager);
 	void *(*webkit_web_view_new_with_context)(void *context);
+	size_t (*webkit_web_view_get_type)(void);
+	void *(*g_object_new)(size_t type, const char *property, ...);
+	void *(*webkit_website_policies_new_with_policies)(const char *policy, ...); // new in 2.30
 	void (*webkit_web_context_register_uri_scheme)(void *context, const char *scheme, void *callback, void *data, void *destroy);
 	void *(*webkit_web_context_get_security_manager)(void *context);
 	void (*webkit_security_manager_register_uri_scheme_as_secure)(void *manager, const char *scheme);
@@ -916,6 +919,9 @@ int bv_init(char *err, int errlen, const char *prgname, const char *data_dir, in
 	SYM(webkit, webkit_website_data_manager_new)
 	SYM(webkit, webkit_web_context_new_with_website_data_manager)
 	SYM(webkit, webkit_web_view_new_with_context)
+	SYM(webkit, webkit_web_view_get_type)
+	SYM(gobject, g_object_new)
+	OPTIONAL(webkit, webkit_website_policies_new_with_policies)
 	SYM(webkit, webkit_web_context_register_uri_scheme)
 	SYM(webkit, webkit_web_context_get_security_manager)
 	SYM(webkit, webkit_security_manager_register_uri_scheme_as_secure)
@@ -1082,13 +1088,24 @@ static void fix_parent(void *godot_display, XWindow parent) {
 	}
 }
 
+static int autoplay;
+void bv_autoplay(int on) { autoplay = on; }
+
+static void *make_view(void) {
+	if (!autoplay || !gtk.webkit_website_policies_new_with_policies) return gtk.webkit_web_view_new_with_context(context);
+	void *policies = gtk.webkit_website_policies_new_with_policies("autoplay", 0 /* WEBKIT_AUTOPLAY_ALLOW */, NULL);
+	void *webview = gtk.g_object_new(gtk.webkit_web_view_get_type(), "web-context", context, "website-policies", policies, NULL);
+	gtk.g_object_unref(policies);
+	return webview;
+}
+
 static int bv_new_(unsigned long parent, unsigned long godot_display, const char *shim) {
 	int v = 0;
 	for (; v < VIEWS && views[v].used; v++) {}
 	if (v == VIEWS) return -1;
 	fix_parent((void *)godot_display, parent);
 
-	void *webview = gtk.webkit_web_view_new_with_context(context);
+	void *webview = make_view();
 	if (shim && shim[0]) { // else the build can't run scripts (see errScripts)
 		void *manager = gtk.webkit_web_view_get_user_content_manager(webview);
 		void *script = gtk.webkit_user_script_new(shim, 0 /* every frame: gd is only made in the top one */, 0 /* document start */, NULL, NULL);
@@ -1560,7 +1577,7 @@ static int bv_new_offscreen_(const char *shim) {
 	int v = 0;
 	for (; v < VIEWS && views[v].used; v++) {}
 	if (v == VIEWS) return -1;
-	void *webview = gtk.webkit_web_view_new_with_context(context);
+	void *webview = make_view();
 	// WebKit can't draw an offscreen window with the GPU: GDK has no GL
 	// context for one. Our display's windows it can, if the compositor
 	// takes dmabufs.

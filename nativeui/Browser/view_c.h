@@ -8,6 +8,9 @@ int bv_init(char *err, int errlen, const char *prgname, const char *data_dir, in
 // windows on the Wayland display at socket instead (the Browser's
 // compositor, wl_*.go), which WebKit draws with the GPU if gpu.
 void bv_wayland(const char *socket, int gpu);
+// bv_autoplay lets the pages of the views made from then on play sound
+// before the user has done anything in them, if on.
+void bv_autoplay(int on);
 // bv_new makes a view whose pages run shim before their own scripts.
 int bv_new(unsigned long parent, unsigned long godot_display, const char *shim);
 // bv_script (GTK only) has every frame of the view's pages also run source

@@ -57,6 +57,9 @@ func open(report func(event), page pageSetup) (view, error) {
 	// Made in this realm, so that the page's gd calls Go directly.
 	v.installer = js.Global().Get("Function").New("window", "send", shim("send", false, page))
 	v.frame = document.Call("createElement", "iframe")
+	if autoplay {
+		v.frame.Set("allow", "autoplay")
+	}
 	style := v.frame.Get("style")
 	style.Set("position", "fixed")
 	style.Set("border", "0")

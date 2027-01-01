@@ -168,18 +168,22 @@ func chromeStart(id int) (*chromeBrowser, error) {
 		out.Close()
 		return nil, err
 	}
-	cmd := exec.Command(path,
+	args := []string{
 		"--ozone-platform=wayland",
 		"--enable-wayland-ime", "--wayland-text-input-version=3",
 		"--remote-debugging-pipe",
-		"--user-data-dir="+dir,
+		"--user-data-dir=" + dir,
 		"--password-store=basic", // not the desktop's, which may ask to be unlocked, or not answer
 		"--no-first-run",
 		"--no-default-browser-check",
 		"--hide-crash-restore-bubble",
 		"--disable-features=Translate,MediaRouter",
-		"--app="+chromeBlank(id),
-	)
+		"--app=" + chromeBlank(id),
+	}
+	if autoplay {
+		args = append(args, chromeAutoplay)
+	}
+	cmd := exec.Command(path, args...)
 	env := append(browserEnv(home),
 		// Chromium's own builds want keys for Google's services, and say so
 		// in a bar above the page otherwise.

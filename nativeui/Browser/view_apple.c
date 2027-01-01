@@ -561,6 +561,9 @@ int bv_init(char *err, int errlen, const char *prgname, const char *data_dir, in
 	return 0;
 }
 
+static int autoplay;
+void bv_autoplay(int on) { autoplay = on; }
+
 int bv_new(unsigned long parent, unsigned long display, const char *shim) {
 	(void)display;
 	int v = 0;
@@ -588,6 +591,9 @@ int bv_new(unsigned long parent, unsigned long display, const char *shim) {
 	MSG(void, BOOL_)(MSG(id)(config, sel("preferences")), sel("setJavaScriptCanOpenWindowsAutomatically:"), 0);
 	if (yes(MSG(BOOL_, SEL)(MSG(id)(config, sel("preferences")), sel("respondsToSelector:"), sel("setElementFullscreenEnabled:")))) { // macOS 12.3, iOS 15.4
 		MSG(void, BOOL_)(MSG(id)(config, sel("preferences")), sel("setElementFullscreenEnabled:"), 1);
+	}
+	if (autoplay) { // the default on macOS
+		MSG(void, unsigned long)(config, sel("setMediaTypesRequiringUserActionForPlayback:"), 0 /* WKAudiovisualMediaTypeNone */);
 	}
 	Rect frame = {0, 0, 100, 100};
 	id webview = MSG(id, Rect, id)(MSG(id)((id)webview_class, sel("alloc")), sel("initWithFrame:configuration:"), frame, config);

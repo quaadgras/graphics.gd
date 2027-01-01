@@ -77,8 +77,10 @@ func TestServedMedia(t *testing.T) {
 	const played, failed = "played 30 true  gd://app/media/silence.wav events loadstart,loadedmetadata", "failed NotSupportedError 4 events loadstart,error"
 	const self = "default-src 'self' 'unsafe-inline'"
 	meta := `<meta http-equiv="Content-Security-Policy" content="` + self + `">`
+	const sound = `new Audio("silence.wav").play().then(() => gd.postMessage("plays"), e => gd.postMessage(e.name)); return new Promise(() => {})`
 	pages := map[string]struct {
 		policy, head, body, script string
+		autoplay                   bool // SetAutoplay's
 		want                       string
 	}{
 		"audio":       {body: `<audio muted src="silence.wav"></audio>`, want: played},
@@ -96,6 +98,8 @@ func TestServedMedia(t *testing.T) {
 		"not media":   {body: `<audio muted src="audio"></audio>`, want: failed},
 		"policy no":   {policy: self + "; media-src 'none'", body: `<audio muted src="silence.wav"></audio>`, want: failed},
 		"rate":        {script: `const v = document.createElement("video"); v.muted = true; v.src = "silence.wav"; v.playbackRate = 2; v.play().then(() => gd.postMessage("rate " + v.playbackRate)); return new Promise(() => {})`, want: "rate 2"},
+		"no sound":    {script: sound, want: "NotAllowedError"},
+		"sound":       {script: sound, autoplay: true, want: "plays"},
 		// Where this doesn't play either, nothing would.
 		"control": {script: `return fetch("silence.wav").then(r => r.blob()).then(b => { const a = new Audio(); a.muted = true; a.srcObject = b; return a })`,
 			want: "played 30 true [object Blob]  events loadstart,loadedmetadata"},
@@ -124,8 +128,11 @@ func TestServedMedia(t *testing.T) {
 
 	got := map[string]string{}
 	var open []*Instance
-	for name := range pages {
+	defer SetAutoplay(false)
+	for name, page := range pages {
 		b := &Instance{}
+		SetAutoplay(page.autoplay)
+		allowAutoplay()
 		v, err := openOffscreen(func(e event) {
 			switch e.kind {
 			case eventRequest:
