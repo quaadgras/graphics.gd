@@ -56,11 +56,15 @@ func (a Contains[T]) ElemType() reflect.Type { return reflect.TypeFor[T]() }
 
 // Slice returns the array as a slice.
 func (a Contains[T]) Slice() []T {
-	switch val := a.proxy.(type) {
-	case *localFirst[T]:
-		if val.proxy == nil {
-			return val.slice
+	proxy, state := a.proxy, a.state
+	if local, ok := proxy.(*localFirst[T]); ok {
+		if local.proxy == nil {
+			return local.slice
 		}
+		proxy, state = local.proxy, local.state
+	}
+	if bulk, ok := proxy.(bulkReader[T]); ok {
+		return bulk.GetSlice(state)
 	}
 	var copy = make([]T, 0, a.Len())
 	for i := range a.Len() {

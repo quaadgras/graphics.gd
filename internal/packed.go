@@ -92,24 +92,14 @@ func packedSet[T pointers.Generic[T, gdunsafe.PackedArray[E]], E gdunsafe.Packab
 	return true
 }
 
-// Bytes returns a copy of the byte array as a byte slice.
-//
-// Uses the const Access path rather than Unsafe (writable operator_index).
-// Unsafe goes through packed_byte_array_operator_index which can trigger
-// copy-on-write and return a pointer that is not stable for a bulk read —
-// that combination produced intermittent wasm "memory access out of bounds"
-// when convenient []byte round-trips ran under load.
+// Bytes returns a copy of the byte array as a byte slice, made all at once: the
+// address is the one for reading, which doesn't have the array make a copy first.
 func (p PackedByteArray) Bytes() []byte {
 	n := int(p.Size())
 	if n == 0 {
 		return []byte{}
 	}
-	out := make([]byte, n)
-	raw := pointers.Get(p)
-	for i := range out {
-		out[i] = packedIndex(raw, i)
-	}
-	return out
+	return gdmemory.IntoSlice[byte](packedData(pointers.Get(p)), n)
 }
 
 func (p PackedByteArray) Len() int { return int(p.Size()) }

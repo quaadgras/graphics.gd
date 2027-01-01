@@ -83,6 +83,12 @@ type bulkProxy[T any] interface {
 	SetSlice(state complex128, src []T)
 }
 
+// bulkReader is an optional [Proxy] capability, the other way around: a copy of the
+// entire contents in a single call, instead of one Index for each element.
+type bulkReader[T any] interface {
+	GetSlice(state complex128) []T
+}
+
 // arrays are always backed by a local Go slice by default but can be proxied on-demand to a foreign
 // array representation.
 type localFirst[T any] struct {

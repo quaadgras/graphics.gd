@@ -2,6 +2,7 @@ package gd
 
 import (
 	gdunsafe "graphics.gd"
+	"graphics.gd/internal/gdmemory"
 	"graphics.gd/internal/pointers"
 	ArrayType "graphics.gd/variant/Array"
 	ArrayVariant "graphics.gd/variant/Array"
@@ -76,6 +77,17 @@ func (proxy PackedProxy[P, V]) SetSlice(raw complex128, src []V) {
 	for i := range src {
 		proxy.load(raw).SetIndex(Int(i), src[i])
 	}
+}
+
+// GetSlice returns a copy of the array's contents, which is made in a single bulk
+// copy from the host (for [Array.Contains.Slice]).
+func (proxy PackedProxy[P, V]) GetSlice(raw complex128) []V {
+	packed := proxy.load(raw)
+	size := packed.Len()
+	if size == 0 {
+		return []V{}
+	}
+	return gdmemory.IntoSlice[V](gdunsafe.Pointer(pointers.Get[P, gdunsafe.PackedArray[V]](packed).Pointer(0)), size)
 }
 func (proxy PackedProxy[P, V]) Len(raw complex128) int {
 	return int(proxy.load(raw).Len())
