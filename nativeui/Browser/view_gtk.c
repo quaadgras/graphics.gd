@@ -280,6 +280,10 @@ static struct {
 	void *(*webkit_user_script_new)(const char *source, int frames, int time, const char *const *allow, const char *const *block);
 	void (*webkit_user_content_manager_add_script)(void *manager, void *script);
 	void (*webkit_user_script_unref)(void *script);
+	void *(*webkit_user_script_new_for_world)(const char *source, int frames, int time, const char *world, const char *const *allow, const char *const *block);
+	unsigned (*webkit_get_major_version)(void);
+	unsigned (*webkit_get_minor_version)(void);
+	unsigned (*webkit_get_micro_version)(void);
 	void *(*webkit_javascript_result_get_js_value)(void *result);
 	void (*webkit_javascript_result_unref)(void *result);
 	// One of these two: evaluate_javascript is new in 2.40, run_javascript
@@ -381,7 +385,7 @@ static int offscreen_mode; // GTK runs without X11: every view is offscreen
 // them. WebKit's processes find it by WAYLAND_DISPLAY, which is ours only
 // while GTK runs (in the calls below that may start one), so that the
 // programs Godot starts open on the desktop.
-static char our_display[64];
+static char our_display[108]; // as long as a socket's path can be
 static char *their_display, *their_backend, *their_im; // GLib's, or NULL if unset
 static int composited;
 // GTK may already be running on the desktop's display: Godot loads libdecor
@@ -883,6 +887,10 @@ int bv_init(char *err, int errlen, const char *prgname, const char *data_dir, in
 	SYM(webkit, webkit_user_script_new)
 	SYM(webkit, webkit_user_content_manager_add_script)
 	SYM(webkit, webkit_user_script_unref)
+	SYM(webkit, webkit_user_script_new_for_world)
+	SYM(webkit, webkit_get_major_version)
+	SYM(webkit, webkit_get_minor_version)
+	SYM(webkit, webkit_get_micro_version)
 	SYM(webkit, webkit_javascript_result_get_js_value)
 	SYM(webkit, webkit_javascript_result_unref)
 	OPTIONAL(webkit, webkit_web_view_evaluate_javascript)
@@ -1128,6 +1136,18 @@ static int bv_new_(unsigned long parent, unsigned long godot_display, const char
 	views[v].failed = 0;
 	views[v].clicked = 0;
 	return v;
+}
+
+static void bv_script_(int v, const char *source, const char *world) {
+	void *script = world ? gtk.webkit_user_script_new_for_world(source, 0, 0, world, NULL, NULL) : gtk.webkit_user_script_new(source, 0, 0, NULL, NULL);
+	gtk.webkit_user_content_manager_add_script(gtk.webkit_web_view_get_user_content_manager(views[v].webview), script);
+	gtk.webkit_user_script_unref(script);
+}
+
+int bv_version(int *minor, int *micro) {
+	*minor = (int)gtk.webkit_get_minor_version();
+	*micro = (int)gtk.webkit_get_micro_version();
+	return (int)gtk.webkit_get_major_version();
 }
 
 static void bv_close_(int v) {
@@ -1811,6 +1831,12 @@ int bv_new_offscreen(const char *shim) {
 	int r = bv_new_offscreen_(shim);
 	leave();
 	return r;
+}
+
+void bv_script(int v, const char *source, const char *world) {
+	enter();
+	bv_script_(v, source, world);
+	leave();
 }
 
 void bv_pump(void) {

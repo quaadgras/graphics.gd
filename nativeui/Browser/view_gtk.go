@@ -79,6 +79,7 @@ func openOffscreen(report func(event), script string) (view, error) {
 	if id < 0 {
 		return nil, errors.New("Browser: the browser view could not be made")
 	}
+	addMedia(id)
 	v := &cView{id: id, report: report}
 	cViews[id] = v
 	return &gtkDrawn{cView: v, hitAll: true, scale: 1, compView: compView{cid: int(id)}}, nil
@@ -382,6 +383,32 @@ func (v *gtkDrawn) menu() (items []menuItem, at rect, state int) {
 }
 
 func (v *gtkDrawn) choose(i int) { C.bv_menu_choose(v.id, C.int(i)) }
+
+// needsMedia reports whether the user's WebKitGTK is too old to play media
+// from Serve without mediaScript.
+func needsMedia() bool { return !playsServed(webkitVersion()) }
+
+// webkitVersion is the version of the WebKitGTK that runs: the user's own,
+// whatever the program was made with.
+func webkitVersion() (major, minor, micro int) {
+	var cminor, cmicro C.int
+	cmajor := C.bv_version(&cminor, &cmicro)
+	return int(cmajor), int(cminor), int(cmicro)
+}
+
+// addMedia has the pages of a view just made play media from Serve, if they
+// can't by themselves.
+func addMedia(id C.int) {
+	if !needsMedia() {
+		return
+	}
+	script, fetcher, world := C.CString(mediaScript), C.CString(mediaFetchScript), C.CString("gd-media")
+	defer C.free(unsafe.Pointer(script))
+	defer C.free(unsafe.Pointer(fetcher))
+	defer C.free(unsafe.Pointer(world))
+	C.bv_script(id, fetcher, world)
+	C.bv_script(id, script, nil)
+}
 
 // bodiesCrash is whether asking for a body with a Blob in it ends the
 // program (plainBody).

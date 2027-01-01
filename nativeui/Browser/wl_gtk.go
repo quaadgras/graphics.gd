@@ -62,6 +62,11 @@ func startCompositor() {
 	} else {
 		gpuWhy = why
 	}
+	runCompositor(s)
+}
+
+// runCompositor has GTK's windows be on s.
+func runCompositor(s *wlServer) {
 	compositor = s
 	go s.serve()
 	csocket := C.CString(s.path)

@@ -10,6 +10,13 @@ int bv_init(char *err, int errlen, const char *prgname, const char *data_dir, in
 void bv_wayland(const char *socket, int gpu);
 // bv_new makes a view whose pages run shim before their own scripts.
 int bv_new(unsigned long parent, unsigned long godot_display, const char *shim);
+// bv_script (GTK only) has every frame of the view's pages also run source
+// before their own scripts, in the page's world or another, where it shares
+// the page's document but not its scripts' objects.
+void bv_script(int v, const char *source, const char *world);
+// bv_version (GTK only), after bv_init, is the major version of the WebKitGTK
+// that runs, which isn't the one of any headers, and the rest of it.
+int bv_version(int *minor, int *micro);
 void bv_close(int v);
 void bv_load(int v, const char *uri);
 void bv_back(int v);

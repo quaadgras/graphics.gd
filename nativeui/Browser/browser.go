@@ -136,6 +136,13 @@
 //   - Downloads go to the user's downloads folder. On macOS, iOS and
 //     Android, that's those of Serve's pages, and what pages make
 //     themselves (blob: and data: links with a download attribute).
+//   - WebKitGTK before 2.54.5 can't play video and audio of Serve's, so
+//     there the package fetches each file whole and has the page play that:
+//     it starts once all of it is there, and stays in memory as long as its
+//     element. preload="none" leaves a file until it's played. This is for
+//     <video> and <audio> of Serve's in Serve's own pages (in another
+//     site's, the handler must allow it with Access-Control-Allow-Origin),
+//     not for HLS playlists, nor in a sandboxed frame.
 //   - SetDomains works in a page's own links, not in those of its frames.
 //     On the web it works in pages of the game's origin, Serve's, but not
 //     in another site's.

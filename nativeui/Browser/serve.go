@@ -38,6 +38,11 @@ import (
 // puts beside the game's page: browsers only run service workers on https
 // (and localhost), and the handler sees paths from the gd-app/ directory.
 //
+// Pages can play video and audio from it. Give http.ServeContent or a file
+// server the files, which answer requests for a part of one, as seeking
+// needs. The package's platform notes say what differs with an older
+// WebKitGTK.
+//
 // handler runs on a goroutine of its own for each request, as in a server
 // from net/http, so it must not touch the engine. Its response reaches the
 // page whole, once the handler returns, in a later frame. Calling Serve

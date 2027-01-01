@@ -65,6 +65,7 @@ func open(report func(event), page pageSetup) (view, error) {
 	if id < 0 {
 		return nil, errors.New("Browser: the browser view could not be made")
 	}
+	addMedia(id)
 	v := &cView{id: id, report: report}
 	cViews[id] = v
 	return v, nil
@@ -86,19 +87,27 @@ func programName() string {
 }
 
 func cInit() error {
-	cname := C.CString(programName())
-	defer C.free(unsafe.Pointer(cname))
 	folder := dataFolder()
 	if folder != "" {
 		folder = filepath.Join(folder, "webkit")
 	}
+	if offscreen {
+		startCompositor()
+	}
+	return cStart(programName(), folder)
+}
+
+// cStart loads the platform's browser, whose data is in folder, or else
+// where it keeps that of a program called name.
+func cStart(name, folder string) error {
+	cname := C.CString(name)
+	defer C.free(unsafe.Pointer(cname))
 	cfolder := C.CString(folder)
 	defer C.free(unsafe.Pointer(cfolder))
 	var buf [512]C.char
 	off := C.int(0)
 	if offscreen {
 		off = 1
-		startCompositor()
 	}
 	if C.bv_init(&buf[0], C.int(len(buf)), cname, cfolder, off) != 0 {
 		return errors.New(C.GoString(&buf[0]))
@@ -281,6 +290,9 @@ func (v *cView) request(id int) (pageRequest, bool) {
 }
 
 func (v *cView) respond(id int, status int, header http.Header, body []byte) {
+	if needsMedia() {
+		body = allowMedia(header, body)
+	}
 	cheader := C.CString(headerText(header))
 	defer C.free(unsafe.Pointer(cheader))
 	var p unsafe.Pointer

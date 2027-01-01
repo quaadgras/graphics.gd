@@ -42,6 +42,10 @@ func openChrome(report func(event), page pageSetup) (view, error) {
 
 func openOffscreen(func(event), string) (view, error) { panic("unreachable") }
 
+// On Apple's systems WebKit loads media itself, whatever its URL's scheme.
+func needsMedia() bool { return false }
+func addMedia(C.int)   {}
+
 // bodiesCrash is whether asking for a body with a Blob in it ends the
 // program: here it has none.
 const bodiesCrash = false
