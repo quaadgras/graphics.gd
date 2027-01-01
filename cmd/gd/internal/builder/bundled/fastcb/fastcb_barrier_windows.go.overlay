@@ -1,0 +1,24 @@
+// Copyright 2026 The Go Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style
+// license that can be found in the LICENSE file.
+
+package runtime
+
+import "internal/goarch"
+
+// See fastcb_barrier_linux.go.
+const fastcbAsymmetric = (goarch.IsAmd64 | goarch.Is386) != 0
+
+//go:cgo_import_dynamic runtime._FlushProcessWriteBuffers FlushProcessWriteBuffers%0 "kernel32.dll"
+
+var _FlushProcessWriteBuffers stdFunction
+
+//go:nosplit
+func fastcbBarrierInit() {}
+
+func fastcbBarrier() bool {
+	if fastcbAsymmetric {
+		stdcall(_FlushProcessWriteBuffers)
+	}
+	return true
+}

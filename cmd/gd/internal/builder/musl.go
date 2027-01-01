@@ -529,14 +529,13 @@ func muslOverlay(GOROOT string) (string, error) {
 		filepath.Join(GOROOT, "src", "runtime", "os_linux.go"): filepath.Join(gdpaths.Lib, "musl", "os_linux.go.overlay"),
 	}
 	if p := fastcbCgocall("musl"); p != "" {
-		replace[filepath.Join(GOROOT, "src", "runtime", "cgocall.go")] = p
-		// The bundled cgocall.go references the fused-crossing companions
-		// (fastcbCallCFastPC), so the replacement and the additions are
-		// all-or-nothing.
-		companions, err := fastcbCallCFiles()
+		// The bundled cgocall.go needs the rest of them, so it is all or nothing.
+		companions, err := fastcbFiles(strings.TrimSpace(GOROOT))
 		if err != nil {
-			return "", err
+			fmt.Fprintf(os.Stderr, "gd: building without the resident-callback runtime patch: %v\n", err)
+			return writeOverlay("musl.json", replace)
 		}
+		replace[filepath.Join(GOROOT, "src", "runtime", "cgocall.go")] = p
 		for name, path := range companions {
 			replace[filepath.Join(GOROOT, "src", "runtime", name)] = path
 		}

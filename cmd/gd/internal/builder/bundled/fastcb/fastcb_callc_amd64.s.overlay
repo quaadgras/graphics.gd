@@ -46,6 +46,11 @@
 //     a nested callback may grow and therefore MOVE the stack, and
 //     copystack adjusts g.sched but cannot see raw SPs stashed on the g0
 //     stack.
+//   - whoever needs the goroutine to stop can take it to be in a system call
+//     while it is in C (see fastcbAway), for which the caller's PC and SP are
+//     published, and those of the crossing that this is nested in kept on the
+//     g0 stack. Nothing of the goroutine's is touched again before it is known
+//     whether that has happened.
 //   - X15 is re-zeroed after C returns (caller-saved in the C ABI,
 //     must-be-zero in ABIInternal); R14/g are restored from the g0 frame.
 //
@@ -75,6 +80,15 @@ TEXT runtime·fastcbCallCFast<ABIInternal>(SB),NOSPLIT|NOFRAME,$0-16
 	SUBQ	(g_sched+gobuf_sp)(R14), R10	// R10 = old sched.sp depth
 	MOVQ	(g_sched+gobuf_pc)(R14), R11	// R11 = old sched.pc
 
+	MOVQ	runtime·fastcbAwayPC(SB), R12
+	MOVQ	runtime·fastcbAwaySPDepth(SB), R13
+	MOVQ	0(SP), R9		// our return PC
+	MOVQ	R9, runtime·fastcbAwayPC(SB)
+	LEAQ	8(SP), R9
+	MOVQ	(g_stack+stack_hi)(R14), DX
+	SUBQ	R9, DX
+	MOVQ	DX, runtime·fastcbAwaySPDepth(SB)
+
 	// Publish the resume point: a fake systemstack_switch frame —
 	// [sched.sp]=saved BP, [sched.sp+8]=our return PC (see above).
 	PUSHQ	BP
@@ -83,12 +97,14 @@ TEXT runtime·fastcbCallCFast<ABIInternal>(SB),NOSPLIT|NOFRAME,$0-16
 	MOVQ	SP, (g_sched+gobuf_sp)(R14)
 	MOVQ	BP, (g_sched+gobuf_bp)(R14)
 
+	MOVL	$1, runtime·fastcbAway(SB)	// fastcbLeave
+
 	// Switch to the system stack.
 	MOVQ	SP, DX
 	get_tls(CX)
 	MOVQ	SI, g(CX)
 	MOVQ	(g_sched+gobuf_sp)(SI), SP
-	SUBQ	$32, SP
+	SUBQ	$48, SP
 	ANDQ	$~15, SP		// alignment for the gcc ABI
 	MOVQ	R14, 8(SP)		// save curg
 	MOVQ	(g_stack+stack_hi)(R14), DI
@@ -96,30 +112,54 @@ TEXT runtime·fastcbCallCFast<ABIInternal>(SB),NOSPLIT|NOFRAME,$0-16
 	MOVQ	DI, 0(SP)		// save depth (stack may move)
 	MOVQ	R10, 16(SP)		// old sched.sp depth
 	MOVQ	R11, 24(SP)		// old sched.pc
+	MOVQ	R12, 32(SP)		// old fastcbAwayPC
+	MOVQ	R13, 40(SP)		// old fastcbAwaySPDepth
 	MOVQ	BX, DI			// C argument
 	CALL	AX
 
 	// Back from C: restore g, goroutine SP (via depth), the previous
 	// sched anchor, and the ABI registers. All g0-frame slots are read
 	// before SP leaves the system stack.
+	MOVL	$0, runtime·fastcbAway(SB)	// fastcbBack
+	MOVL	runtime·fastcbTaken(SB), R9
 	get_tls(CX)
+	MOVQ	32(SP), R12		// old fastcbAwayPC
+	MOVQ	40(SP), R13		// old fastcbAwaySPDepth
 	MOVQ	8(SP), R14
 	MOVQ	16(SP), R10		// old sched.sp depth
 	MOVQ	24(SP), R11		// old sched.pc
 	MOVQ	(g_stack+stack_hi)(R14), SI
-	MOVQ	SI, DX
 	SUBQ	0(SP), SI		// SI = our goroutine SP
-	SUBQ	R10, DX			// DX = old sched.sp (move-adjusted)
 	MOVQ	R14, g(CX)
+	MOVQ	SI, SP
+	XORPS	X15, X15
+	TESTL	R9, R9
+	JNE	taken
+back:
+	MOVQ	(g_stack+stack_hi)(R14), DX
+	SUBQ	R10, DX			// DX = old sched.sp (move-adjusted)
 	MOVQ	DX, (g_sched+gobuf_sp)(R14)
 	MOVQ	R11, (g_sched+gobuf_pc)(R14)
-	MOVQ	SI, SP
+	MOVQ	R12, runtime·fastcbAwayPC(SB)
+	MOVQ	R13, runtime·fastcbAwaySPDepth(SB)
 	POPQ	BP			// unwind the fake systemstack_switch frame
-	XORPS	X15, X15
 	MOVQ	g_m(R14), R8
 	MOVL	$0, m_signalPending(R8)	// fastcbExtExit
 	DECQ	runtime·fastcbCallCDepth(SB)
 	RET
+taken:
+	SUBQ	$32, SP
+	MOVQ	R10, 0(SP)
+	MOVQ	R11, 8(SP)
+	MOVQ	R12, 16(SP)
+	MOVQ	R13, 24(SP)
+	CALL	runtime·fastcbBackSlow<ABIInternal>(SB)
+	MOVQ	0(SP), R10
+	MOVQ	8(SP), R11
+	MOVQ	16(SP), R12
+	MOVQ	24(SP), R13
+	ADDQ	$32, SP
+	JMP	back
 
 // fastcbentryfast is the direct C-ABI virtual-call entry for the OVERLAY:
 // the fork's runtime.fastcbentry ported to a form that needs no toolchain
@@ -170,6 +210,11 @@ TEXT runtime·fastcbentryfast(SB),NOSPLIT|NOFRAME,$0
 	JZ	fallback
 	MOVQ	g_m(R10), R11
 	CMPQ	runtime·fastcbM(SB), R11
+	JNE	fallback
+	// Back from C, before anything else: see fastcbAway. If another has looked
+	// into it then the stock entry does the rest.
+	MOVL	$0, runtime·fastcbAway(SB)
+	CMPL	runtime·fastcbTaken(SB), $0
 	JNE	fallback
 	MOVQ	m_curg(R11), R10
 	MOVL	g_atomicstatus(R10), AX

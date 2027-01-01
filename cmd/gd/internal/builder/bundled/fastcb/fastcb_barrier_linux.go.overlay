@@ -1,0 +1,46 @@
+// Copyright 2026 The Go Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style
+// license that can be found in the LICENSE file.
+
+package runtime
+
+import (
+	"internal/goarch"
+	"internal/runtime/syscall/linux"
+)
+
+// fastcbAsymmetric is set if the resident goroutine's thread has no barrier of its
+// own as it comes back to Go (see fastcbAway). Android may not allow the system
+// call that takes the place of it.
+const fastcbAsymmetric = GOOS == "linux" && (goarch.IsAmd64|goarch.Is386) != 0
+
+const (
+	sys_membarrier              = goarch.IsAmd64*324 + goarch.Is386*375
+	membarrierPrivate           = 1 << 3
+	membarrierRegisterExpedited = 1 << 4
+)
+
+var fastcbMembarrier bool // whether the kernel has it: since 4.14
+
+// fastcbBarrierInit is called as a thread becomes the resident one.
+//
+//go:nosplit
+func fastcbBarrierInit() {
+	if fastcbAsymmetric && !fastcbMembarrier {
+		_, _, errno := linux.Syscall6(sys_membarrier, membarrierRegisterExpedited, 0, 0, 0, 0, 0)
+		fastcbMembarrier = errno == 0
+	}
+}
+
+// fastcbBarrier has every thread of the process that runs go through a full memory
+// barrier, and reports whether it did.
+func fastcbBarrier() bool {
+	if !fastcbAsymmetric {
+		return true
+	}
+	if !fastcbMembarrier {
+		return false
+	}
+	_, _, errno := linux.Syscall6(sys_membarrier, membarrierPrivate, 0, 0, 0, 0, 0)
+	return errno == 0
+}

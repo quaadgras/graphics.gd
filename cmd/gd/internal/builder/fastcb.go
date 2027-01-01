@@ -1,12 +1,12 @@
 package builder
 
 import (
-	"slices"
-	"encoding/json"
 	_ "embed"
+	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"graphics.gd/cmd/gd/internal/gdpaths"
@@ -46,6 +46,21 @@ var fastcb_callc_asm_windows []byte
 
 //go:embed bundled/fastcb/fastcb_callc_stub.go.overlay
 var fastcb_callc_stub []byte
+
+// What lets others take the resident goroutine to be in a system call while its
+// thread is in C (see fastcb_away.go.overlay), along with [fastcbPatches].
+//
+//go:embed bundled/fastcb/fastcb_away.go.overlay
+var fastcb_away []byte
+
+//go:embed bundled/fastcb/fastcb_barrier_linux.go.overlay
+var fastcb_barrier_linux []byte
+
+//go:embed bundled/fastcb/fastcb_barrier_windows.go.overlay
+var fastcb_barrier_windows []byte
+
+//go:embed bundled/fastcb/fastcb_barrier_other.go.overlay
+var fastcb_barrier_other []byte
 
 // fastcbAllowed lists the targets where the fastcb patch is applied. On
 // Windows the patch preserves the stock callback path's osPreemptExtEnter/
@@ -130,16 +145,13 @@ func fastcbFlags(target, baseTags string) []string {
 	replace := map[string]string{
 		filepath.Join(goroot, "src", "runtime", "cgocall.go"): cgocall,
 	}
-	// The fused-crossing companions are pure additions to package runtime;
-	// if writing them fails the build proceeds with the cgocall.go patch
-	// alone (fastcbCallCFastPC is then undefined only if cgocall.go is the
-	// bundled copy, so treat a partial write as all-or-nothing).
-	if companions, err := fastcbCallCFiles(); err == nil {
+	// The rest of package runtime's files, which cgocall.go needs all of.
+	if companions, err := fastcbFiles(goroot); err == nil {
 		for name, path := range companions {
 			replace[filepath.Join(goroot, "src", "runtime", name)] = path
 		}
 	} else {
-		fmt.Fprintf(os.Stderr, "gd: building without the resident-callback runtime patch: cannot write the fused-crossing files: %v\n", err)
+		fmt.Fprintf(os.Stderr, "gd: building without the resident-callback runtime patch: %v\n", err)
 		return flags
 	}
 	// Windows needs two more runtime replacements for extra-M retention: see
@@ -148,12 +160,11 @@ func fastcbFlags(target, baseTags string) []string {
 	// the garbage collector's scan of the extra M's goroutine (dropm's
 	// casgstatus spin) — deadlocking or killing the engine mid-frame.
 	if target == "windows" {
-		if libinit, cgoWindows, proc, ok := fastcbWindowsRetention(goroot); ok {
+		if libinit, cgoWindows, ok := fastcbWindowsRetention(); ok {
 			replace[filepath.Join(goroot, "src", "runtime", "cgo", "gcc_libinit_windows.c")] = libinit
 			replace[filepath.Join(goroot, "src", "runtime", "cgo", "windows.go")] = cgoWindows
-			replace[filepath.Join(goroot, "src", "runtime", "proc.go")] = proc
 		} else {
-			fmt.Fprintf(os.Stderr, "gd: building without the resident-callback runtime patch: the windows extra-M retention patch does not apply to this toolchain\n")
+			fmt.Fprintf(os.Stderr, "gd: building without the resident-callback runtime patch: cannot write the windows extra-M retention files\n")
 			return flags
 		}
 	}
@@ -165,10 +176,10 @@ func fastcbFlags(target, baseTags string) []string {
 	return append(flags, "-overlay="+overlay)
 }
 
-// fastcbCallCFiles writes the fused-crossing companion files under
-// gdpaths.Lib/fastcb and returns their runtime-relative names mapped to the
-// written paths.
-func fastcbCallCFiles() (map[string]string, error) {
+// fastcbFiles writes what goes along with cgocall.go under gdpaths.Lib/fastcb,
+// which is added to package runtime or replaces a file of it (see [fastcbPatches]),
+// and returns the names of those mapped to the written paths.
+func fastcbFiles(goroot string) (map[string]string, error) {
 	dir := filepath.Join(gdpaths.Lib, "fastcb")
 	if err := os.MkdirAll(dir, 0755); err != nil {
 		return nil, err
@@ -180,8 +191,15 @@ func fastcbCallCFiles() (map[string]string, error) {
 		"fastcb_callc_arm64.go":        fastcb_callc_decl_arm64,
 		"fastcb_callc_windows_amd64.s": fastcb_callc_asm_windows,
 		"fastcb_callc_stub.go":         fastcb_callc_stub,
+		"fastcb_away.go":               fastcb_away,
+		"fastcb_barrier_linux.go":      fastcb_barrier_linux,
+		"fastcb_barrier_windows.go":    fastcb_barrier_windows,
+		"fastcb_barrier_other.go":      fastcb_barrier_other,
 	}
-	out := make(map[string]string, len(files))
+	out, err := fastcbPatched(goroot)
+	if err != nil {
+		return nil, err
+	}
 	for name, blob := range files {
 		path := filepath.Join(dir, name)
 		if err := os.WriteFile(path, blob, 0644); err != nil {
@@ -249,8 +267,8 @@ func writeOverlay(name string, replace map[string]string) (string, error) {
 // platforms (a pthread key destructor performs the deferred dropm at thread
 // exit); on Windows the retention flag is never set, so every callback runs
 // needm/dropm. gcc_libinit_windows.c.overlay implements the identical
-// mechanism with fiber-local storage and publishes the retention flag, and a
-// generated copy of proc.go drops cgoBindM's "bindm in unexpected GOOS"
+// mechanism with fiber-local storage and publishes the retention flag, and the
+// patched copy of proc.go drops cgoBindM's "bindm in unexpected GOOS"
 // windows guard (the only reason bindm is 'unexpected' there is that the flag
 // was assumed impossible to set). Since go1.27 runtime/cgo declares the
 // windows _cgo_bindm as a nil pointer in its own windows.go, so that file is
@@ -262,31 +280,71 @@ var fastcb_libinit_windows []byte
 //go:embed bundled/fastcb/windows.go.overlay
 var fastcb_cgo_windows []byte
 
-// fastcbWindowsRetention writes the libinit replacement and generates the
-// patched proc.go from the active toolchain's own source, so it tracks point
-// releases; if the guard's text ever changes shape the strict single-match
-// requirement fails and the caller builds without the patch instead.
-func fastcbWindowsRetention(goroot string) (libinit, cgoWindows, proc string, ok bool) {
-	src, err := os.ReadFile(filepath.Join(goroot, "src", "runtime", "proc.go"))
-	if err != nil {
-		return "", "", "", false
-	}
-	const guard = `if GOOS == "windows" || GOOS == "plan9" {`
-	if strings.Count(string(src), guard) != 1 {
-		return "", "", "", false
-	}
-	patched := strings.Replace(string(src), guard, `if GOOS == "plan9" {`, 1)
+// fastcbWindowsRetention writes the replacements of runtime/cgo's files. (The guard
+// is in [fastcbPatches].)
+func fastcbWindowsRetention() (libinit, cgoWindows string, ok bool) {
 	dir := filepath.Join(gdpaths.Lib, "fastcb")
 	if err := os.MkdirAll(dir, 0755); err != nil {
-		return "", "", "", false
+		return "", "", false
 	}
 	libinit = filepath.Join(dir, "gcc_libinit_windows.c")
 	cgoWindows = filepath.Join(dir, "cgo_windows.go")
-	proc = filepath.Join(dir, "proc.go")
 	if os.WriteFile(libinit, fastcb_libinit_windows, 0644) != nil ||
-		os.WriteFile(cgoWindows, fastcb_cgo_windows, 0644) != nil ||
-		os.WriteFile(proc, []byte(patched), 0644) != nil {
-		return "", "", "", false
+		os.WriteFile(cgoWindows, fastcb_cgo_windows, 0644) != nil {
+		return "", "", false
 	}
-	return libinit, cgoWindows, proc, true
+	return libinit, cgoWindows, true
+}
+
+// fastcbPatches has what is changed in files of the runtime that are otherwise the
+// toolchain's own, by file: each text is there once, and replaced.
+var fastcbPatches = map[string][][2]string{
+	"proc.go": {
+		// cgoBindM, which is for windows too: see fastcb_libinit_windows.
+		{`if GOOS == "windows" || GOOS == "plan9" {`, `if GOOS == "plan9" {`},
+		// preemptone asks a goroutine to stop, unless it is in a system call: see
+		// fastcbTakeAway.
+		{"\tif readgstatus(gp)&^_Gscan == _Gsyscall {\n\t\t// Don't bother trying to preempt a goroutine in a syscall.\n",
+			"\tfastcbTakeAway(gp)\n\tif readgstatus(gp)&^_Gscan == _Gsyscall {\n\t\t// Don't bother trying to preempt a goroutine in a syscall.\n"},
+		// stopTheWorldWithSema and forEachP, which ask again while they wait, but not
+		// for the Ps of system calls: see fastcbStopPs.
+		{"\t\t\tif notetsleep(&sched.stopnote, 100*1000) {\n\t\t\t\tnoteclear(&sched.stopnote)\n\t\t\t\tbreak\n\t\t\t}\n\t\t\tpreemptall()\n",
+			"\t\t\tif notetsleep(&sched.stopnote, 100*1000) {\n\t\t\t\tnoteclear(&sched.stopnote)\n\t\t\t\tbreak\n\t\t\t}\n\t\t\tpreemptall()\n\t\t\tfastcbStopPs()\n"},
+		{"\t\t\tif notetsleep(&sched.safePointNote, 100*1000) {\n\t\t\t\tnoteclear(&sched.safePointNote)\n\t\t\t\tbreak\n\t\t\t}\n\t\t\tpreemptall()\n",
+			"\t\t\tif notetsleep(&sched.safePointNote, 100*1000) {\n\t\t\t\tnoteclear(&sched.safePointNote)\n\t\t\t\tbreak\n\t\t\t}\n\t\t\tpreemptall()\n\t\t\tfastcbHandoffPs()\n"},
+	},
+	"preempt.go": {
+		// suspendG, which waits for a goroutine to scan its stack.
+		{"\t\tcase _Grunning:\n\t\t\t// Optimization: if there is already a pending preemption request\n",
+			"\t\tcase _Grunning:\n\t\t\tfastcbTakeAway(gp)\n\t\t\tif readgstatus(gp) == _Gsyscall {\n\t\t\t\tbreak\n\t\t\t}\n\t\t\t// Optimization: if there is already a pending preemption request\n"},
+	},
+}
+
+// fastcbPatched writes the files of [fastcbPatches], made from the active
+// toolchain's own so that they track its point releases, and returns where. It
+// fails if any text has changed.
+func fastcbPatched(goroot string) (map[string]string, error) {
+	dir := filepath.Join(gdpaths.Lib, "fastcb")
+	if err := os.MkdirAll(dir, 0755); err != nil {
+		return nil, err
+	}
+	out := make(map[string]string, len(fastcbPatches))
+	for name, edits := range fastcbPatches {
+		src, err := os.ReadFile(filepath.Join(goroot, "src", "runtime", name))
+		if err != nil {
+			return nil, err
+		}
+		patched := strings.ReplaceAll(string(src), "\r\n", "\n")
+		for _, edit := range edits {
+			if strings.Count(patched, edit[0]) != 1 {
+				return nil, fmt.Errorf("it does not apply to runtime/%v of this toolchain", name)
+			}
+			patched = strings.Replace(patched, edit[0], edit[1], 1)
+		}
+		out[name] = filepath.Join(dir, name)
+		if err := os.WriteFile(out[name], []byte(patched), 0644); err != nil {
+			return nil, err
+		}
+	}
+	return out, nil
 }

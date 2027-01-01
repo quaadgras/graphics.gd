@@ -72,28 +72,51 @@ TEXT runtime·fastcbCallCFast<ABIInternal>(SB),NOSPLIT|NOFRAME,$0-16
 	MOVD	R0, R25			// fn
 	MOVD	R1, R26			// arg
 
+	// Publish the caller for whoever takes the goroutine to be in a system call
+	// while it is in C (see fastcbAway). What this is nested in is kept on the
+	// g0 stack.
+	MOVD	runtime·fastcbAwayPC(SB), R4
+	MOVD	runtime·fastcbAwaySPDepth(SB), R5
+	MOVD	LR, runtime·fastcbAwayPC(SB)
+	MOVD	R22, runtime·fastcbAwaySPDepth(SB)
+
 	// Switch to the system stack and TLS g = g0.
 	MOVD	g_m(g), R8
 	MOVW	$1, R9
 	MOVW	R9, m_signalPending(R8)	// fastcbExtEnter: no preemption signals in C
+	MOVD	$runtime·fastcbAway(SB), R2
+	STLRW	R9, (R2)		// fastcbLeave
 	MOVD	m_g0(R8), g
 	BL	runtime·save_g(SB)	// clobbers R0, R27
 	MOVD	(g_sched+gobuf_sp)(g), R3
 	SUB	$16, R3
 	AND	$-16, R3		// alignment for the C ABI
 	MOVD	R3, RSP
+	STP	(R4, R5), (RSP)
 
 	// fn(arg)
 	MOVD	R26, R0
 	BL	(R25)
 
 	// Back from C: restore the Go execution context, the goroutine SP
-	// (via depth — the stack may have moved) and the previous anchor.
+	// (via depth — the stack may have moved) and the previous anchor, but
+	// nothing of the goroutine's before it is known whether another has looked
+	// into it (see fastcbAway).
+	MOVD	$runtime·fastcbAway(SB), R2
+	STLRW	ZR, (R2)		// fastcbBack
+	MOVD	$runtime·fastcbTaken(SB), R2
+	LDARW	(R2), R6
+	LDP	(RSP), (R4, R5)
 	MOVD	R21, g
 	BL	runtime·save_g(SB)	// clobbers R0, R27
 	MOVD	(g_stack+stack_hi)(g), R2
 	SUB	R22, R2, R3
 	MOVD	R3, RSP
+	CBNZW	R6, taken
+back:
+	MOVD	R4, runtime·fastcbAwayPC(SB)
+	MOVD	R5, runtime·fastcbAwaySPDepth(SB)
+	MOVD	(g_stack+stack_hi)(g), R2
 	SUB	R19, R2, R3
 	MOVD	R3, (g_sched+gobuf_sp)(g)
 	MOVD	R20, (g_sched+gobuf_pc)(g)
@@ -105,6 +128,19 @@ TEXT runtime·fastcbCallCFast<ABIInternal>(SB),NOSPLIT|NOFRAME,$0-16
 	SUB	$1, R2
 	MOVD	R2, runtime·fastcbCallCDepth(SB)
 	RET
+taken:
+	SUB	$64, RSP
+	MOVD	R23, 0(RSP)
+	STP	(R4, R5), 16(RSP)
+	STP	(R19, R20), 32(RSP)
+	MOVD	R24, 48(RSP)
+	BL	runtime·fastcbBackSlow<ABIInternal>(SB)
+	MOVD	0(RSP), R23
+	LDP	16(RSP), (R4, R5)
+	LDP	32(RSP), (R19, R20)
+	MOVD	48(RSP), R24
+	ADD	$64, RSP
+	B	back
 
 // fastcbentryfast: the direct C-ABI virtual-call entry. The engine calls
 // this PC with the GDExtensionClassCallVirtualWithData arguments in
@@ -141,6 +177,13 @@ TEXT runtime·fastcbentryfast(SB),NOSPLIT|NOFRAME,$0
 	MOVD	runtime·fastcbM(SB), R12
 	CMP	R12, R11
 	BNE	fallback
+	// Back from C, before anything else: see fastcbAway. If another has looked
+	// into it then the stock entry does the rest.
+	MOVD	$runtime·fastcbAway(SB), R14
+	STLRW	ZR, (R14)
+	MOVD	$runtime·fastcbTaken(SB), R14
+	LDARW	(R14), R14
+	CBNZW	R14, fallback
 	MOVD	m_curg(R11), R10
 	MOVWU	g_atomicstatus(R10), R13
 	CMPW	$2, R13			// _Grunning

@@ -64,6 +64,11 @@ TEXT runtime·fastcbentryfast(SB),NOSPLIT|NOFRAME,$0
 	MOVQ	g_m(R11), R11		// R11 = m (live through commit)
 	CMPQ	runtime·fastcbM(SB), R11
 	JNE	fallback
+	// Back from C, before anything else: see fastcbAway. If another has looked
+	// into it then the stock entry does the rest.
+	MOVL	$0, runtime·fastcbAway(SB)
+	CMPL	runtime·fastcbTaken(SB), $0
+	JNE	fallback
 	MOVQ	m_curg(R11), AX		// AX = curg (live through commit)
 	MOVL	g_atomicstatus(AX), R10
 	CMPL	R10, $2			// _Grunning

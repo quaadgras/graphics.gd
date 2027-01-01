@@ -474,6 +474,7 @@ func fastcbSetResident() {
 	if GOOS == "windows" {
 		fastcbTID = uintptr(gp.m.procid)
 	}
+	fastcbBarrierInit()
 	fastcbM.set(gp.m)
 	// Arm Windows extra-M retention now, not at DLL load. gcc_libinit_windows.c
 	// reserves the FLS slot at preinit but leaves _cgo_pthread_key_created
@@ -570,15 +571,29 @@ func fastcbConsumeYield() bool {
 // atomics: the flag is a hint to other threads, it is only ever written as
 // these values, and these are on the hottest crossings.
 //
+// They also have whoever needs the goroutine to stop, or its P, take it to be in
+// a system call, which it then is: see fastcbAway. So fastcbExtEnter comes last
+// before C, and fastcbExtExit first after.
+//
 //go:nosplit
 func fastcbExtEnter(mp *m) {
 	if GOOS != "windows" {
 		*(*uint32)(unsafe.Pointer(&mp.signalPending)) = 1
 	}
+	fastcbLeave()
 }
 
 //go:nosplit
 func fastcbExtExit(mp *m) {
+	fastcbBack()
+	fastcbSignals(mp)
+}
+
+// fastcbSignals is fastcbExtExit without fastcbBack, which the direct entry has
+// done before it gets to anything in Go.
+//
+//go:nosplit
+func fastcbSignals(mp *m) {
 	if GOOS != "windows" {
 		*(*uint32)(unsafe.Pointer(&mp.signalPending)) = 0
 	}
@@ -625,9 +640,12 @@ func fastcbCallC(fn, arg unsafe.Pointer) int32 {
 	gp := getg()
 	osPreemptExtEnter(gp.m)
 	fastcbCallCDepth++
+	pc, depth := fastcbAwayPC, fastcbAwaySPDepth // of the one that this is nested in
+	fastcbAwayPC, fastcbAwaySPDepth = sys.GetCallerPC(), gp.stack.hi-sys.GetCallerSP()
 	fastcbExtEnter(gp.m)
 	errno := asmcgocall(fn, arg)
 	fastcbExtExit(gp.m)
+	fastcbAwayPC, fastcbAwaySPDepth = pc, depth
 	fastcbCallCDepth--
 	osPreemptExtExit(gp.m)
 	return errno
@@ -682,7 +700,14 @@ func cgocallbackg(fn, frame unsafe.Pointer, ctxt uintptr) {
 	// stack growth, preemption, and scan cooperation, exactly as in normal
 	// running code. The g is locked to this m (enforced by fastcbSetResident),
 	// so any scheduling inside the callback returns it to this thread.
-	if fastcbM != 0 && fastcbM.ptr() == gp.m && ctxt == 0 {
+	// The thread is back from C first of all (see fastcbAway), which may come down
+	// to an exitsyscall, and that to waiting for a P: m.winsyscall is saved before.
+	resident := fastcbM != 0 && fastcbM.ptr() == gp.m
+	winsyscall := gp.m.winsyscall
+	if resident {
+		fastcbBack()
+	}
+	if resident && ctxt == 0 {
 		if s := gp.atomicstatus.Load(); s == _Grunning || s == _Gscanrunning {
 			// Windows discipline (both calls are no-ops elsewhere): a stock
 			// base entry (foreign thread, fastcbSavedPC != 0) returned to C
@@ -699,11 +724,10 @@ func cgocallbackg(fn, frame unsafe.Pointer, ctxt uintptr) {
 			// (taken by fastcbCallC itself), even before the thread's first
 			// base entry has stashed a saved PC.
 			stockBase := fastcbSavedPC != 0 || fastcbCallCDepth != 0
-			winsyscall := gp.m.winsyscall
 			if stockBase {
 				osPreemptExtExit(gp.m)
 			}
-			fastcbExtExit(gp.m)
+			fastcbSignals(gp.m)
 			var cb func(frame unsafe.Pointer)
 			cbFV := funcval{uintptr(fn)}
 			*(*unsafe.Pointer)(unsafe.Pointer(&cb)) = noescape(unsafe.Pointer(&cbFV))
@@ -742,8 +766,8 @@ func cgocallbackg(fn, frame unsafe.Pointer, ctxt uintptr) {
 					reentersyscall(fastcbSavedPC, gp.stack.hi-fastcbSavedSPDepth, bp)
 				}
 			}
-			fastcbExtReturn(gp)
 			gp.m.winsyscall = winsyscall
+			fastcbExtReturn(gp)
 			return
 		}
 	}
@@ -762,9 +786,8 @@ func cgocallbackg(fn, frame unsafe.Pointer, ctxt uintptr) {
 
 	checkm := gp.m
 
-	// Save current syscall parameters, so m.winsyscall can be
-	// used again if callback decide to make syscall.
-	winsyscall := gp.m.winsyscall
+	// (The current syscall parameters, m.winsyscall, have been saved above so that
+	// they can be used again if the callback decides to make a syscall.)
 
 	// entersyscall saves the caller's SP to allow the GC to trace the Go
 	// stack. However, since we're returning to an earlier stack frame and

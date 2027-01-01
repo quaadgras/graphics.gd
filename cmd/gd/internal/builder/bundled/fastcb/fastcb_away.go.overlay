@@ -1,0 +1,157 @@
+// Copyright 2026 The Go Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style
+// license that can be found in the LICENSE file.
+
+package runtime
+
+import "internal/runtime/atomic"
+
+// The resident goroutine stays _Grunning, with its P, while its thread is in C
+// (see fastcbM in cgocall.go), so that going there and back is cheap. But what
+// waits for a running goroutine then waits for the C code: stopTheWorld,
+// forEachP, and suspendG for a stack to scan. That takes as long as the C code
+// does, and forever if the C code is itself waiting for a thread that runs Go,
+// which can't go on until the world has been stopped and started.
+//
+// So whoever waits does what entersyscall would have done, on behalf of the
+// goroutine, once it is sure that its thread is in C: the goroutine is then in
+// _Gsyscall, and its P is anyone's to take as usual. The goroutine finds out as
+// its thread comes back to Go, by C returning or calling back, and does what is
+// left, which is exitsyscall.
+//
+// The two agree as follows. The thread sets fastcbAway once all is set for it to
+// be in C, and clears it before anything else as it returns, then reads
+// fastcbTaken. The other sets fastcbTaken, then reads fastcbAway. At least one of
+// them has to see what the other wrote, which takes a full barrier on both sides:
+// either in both, or only on the side that is rarely there, which has the system
+// put one on every thread (see fastcbBarrier). The first is what arm64 does, where
+// it is next to free, and the second amd64, where it isn't.
+var (
+	fastcbAway  uint32 // 1 while the resident goroutine's thread is in C
+	fastcbTaken uint32 // 1 while another looks into it, 2 once it is in _Gsyscall
+
+	// Who called the innermost fastcbCallC in flight, for a stack to be scanned
+	// from there: its PC, and its SP as an offset from stack.hi (see fastcbSavedPC).
+	fastcbAwayPC, fastcbAwaySPDepth uintptr
+)
+
+// fastcbLeave is called last before the resident goroutine's thread is in C. From
+// then on there may be no P.
+//
+//go:nosplit
+func fastcbLeave() {
+	if fastcbAsymmetric {
+		fastcbAway = 1
+	} else {
+		atomic.Store(&fastcbAway, 1)
+	}
+}
+
+// fastcbBack is called first when it is back.
+//
+//go:nosplit
+func fastcbBack() {
+	if fastcbAsymmetric {
+		fastcbAway = 0
+	} else {
+		atomic.Store(&fastcbAway, 0)
+	}
+	if atomic.Load(&fastcbTaken) != 0 {
+		fastcbBackSlow()
+	}
+}
+
+// fastcbBackSlow is the rest of fastcbBack, if another has looked into it.
+//
+//go:nosplit
+func fastcbBackSlow() {
+	for atomic.Load(&fastcbTaken) == 1 {
+		osyield()
+	}
+	if atomic.Load(&fastcbTaken) == 2 {
+		atomic.Store(&fastcbTaken, 0)
+		exitsyscall()
+	}
+}
+
+// fastcbTakeAway puts gp in _Gsyscall if it is the resident goroutine, in C. It is
+// called by what is about to ask a running goroutine to stop (see fastcbPatches in
+// gd), with any lock held, and may fail: it is called again.
+func fastcbTakeAway(gp *g) {
+	mp := fastcbM.ptr()
+	if mp == nil || mp == getg().m || mp.curg != gp || atomic.Load(&fastcbAway) == 0 {
+		return
+	}
+	if !atomic.Cas(&fastcbTaken, 0, 1) {
+		return // it has been, or another is at it.
+	}
+	taken := uint32(0)
+	if fastcbBarrier() && atomic.Load(&fastcbAway) != 0 && fastcbEnterSyscall(mp) {
+		taken = 2
+	}
+	atomic.Store(&fastcbTaken, taken)
+}
+
+// fastcbEnterSyscall is reentersyscall for the goroutine of a thread in C, which
+// stays there for as long as fastcbTaken is 1.
+func fastcbEnterSyscall(mp *m) bool {
+	gp, pp := mp.curg, mp.p.ptr()
+	pc, depth := fastcbSavedPC, fastcbSavedSPDepth // what the thread came from
+	if fastcbCallCDepth != 0 {
+		pc, depth = fastcbAwayPC, fastcbAwaySPDepth
+	}
+	if gp == nil || pp == nil || pc == 0 || gp.bubble != nil {
+		return false
+	}
+	if trace := traceAcquire(); trace.ok() {
+		traceRelease(trace)
+		return false // only the thread itself can have this traced.
+	}
+	mp.syscalltick = pp.syscalltick
+	mp.oldp.set(pp)
+	gp.syscallpc, gp.syscallsp, gp.syscallbp = pc, gp.stack.hi-depth, 0
+	gp.stackguard0, gp.throwsplit = stackPreempt, true
+	for !gp.atomicstatus.CompareAndSwap(_Grunning, _Gsyscall) {
+		if readgstatus(gp) != _Gscanrunning { // which is for a moment, see suspendG
+			throw("fastcbEnterSyscall: bad g status")
+		}
+		procyield(1)
+	}
+	return true
+}
+
+// fastcbStopPs takes the P of every thread in a system call for stopTheWorld, again
+// as it waits. It only does so once otherwise, before the resident goroutine was
+// known to be in C, if that wasn't yet. Nor is that enough for any other: one that
+// has not seen sched.gcwaiting, and then enters a system call once it has been
+// passed over, keeps its P. It is for sysmon to take that, which sleeps for up to a
+// minute if it has seen sched.gcwaiting.
+func fastcbStopPs() {
+	lock(&sched.lock)
+	if sched.gcwaiting.Load() && sched.stopwait > 0 {
+		for _, pp := range allp {
+			if thread, ok := setBlockOnExitSyscall(pp); ok {
+				thread.gcstopP()
+				thread.resume()
+			}
+		}
+		if sched.stopwait == 0 {
+			notewakeup(&sched.stopnote)
+		}
+	}
+	unlock(&sched.lock)
+}
+
+// fastcbHandoffPs is the same for forEachP.
+func fastcbHandoffPs() {
+	for _, pp := range allp {
+		if atomic.Load(&pp.runSafePointFn) != 1 {
+			continue
+		}
+		if thread, ok := setBlockOnExitSyscall(pp); ok {
+			thread.takeP()
+			thread.resume()
+			handoffp(pp)
+		}
+	}
+}

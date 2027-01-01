@@ -70,7 +70,7 @@ func fastcbEntryFastPC() uintptr {
 func fastcbentrygofast(instance, userdata, args, ret uintptr) {
 	gp := getg()
 	mp := gp.m
-	fastcbExtExit(mp) // see fastcbExtEnter
+	fastcbSignals(mp) // see fastcbExtEnter
 	lockOSThread()
 	fastcbEntryFn(instance, userdata, ret, args)
 	if fastcbYieldFlag == 0 && fastcbM.ptr() == mp && mp.lockedExt != 0 {
