@@ -271,6 +271,7 @@ func (self class) Pack(path [1]gdclass.Node) Error.Code { //gd:PackedScene.pack
 	return ret
 }
 func (self class) Instantiate(edit_state GenEditState) [1]gdclass.Node { //gd:PackedScene.instantiate
+	gd.LoadsDone()
 	r_args := struct{ edit_state GenEditState }{edit_state}
 	var r_ret = gd.ObjectChecked(self.AsObject()).CallShaped[gdunsafe.Object](methods.instantiate, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeInt<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(self[0].Anchor())

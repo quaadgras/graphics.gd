@@ -17,11 +17,12 @@ import (
 	gdunsafe "graphics.gd"
 	"graphics.gd/classdb"
 	"graphics.gd/classdb/AnimatedSprite2D"
+	"graphics.gd/classdb/DirAccess"
 	"graphics.gd/classdb/Engine"
 	"graphics.gd/classdb/Node"
 	"graphics.gd/classdb/Node2D"
 	"graphics.gd/classdb/Node3D"
-	"graphics.gd/classdb/ProjectSettings"
+	"graphics.gd/classdb/ResourceLoader"
 	"graphics.gd/classdb/SceneTree"
 	gd "graphics.gd/internal"
 	"graphics.gd/internal/notifyfilter"
@@ -1359,11 +1360,15 @@ func TestNeighboursAll(t *testing.T) {
 		case frame == from+at+1:
 			check("as one panics", at+1)
 			nodes[fails].fails = false
-			gd.LoadedFrom("res://main.tscn")
+			ResourceLoader.Load("res://main.tscn", "")
 			if gd.NodeProcessing.Taken() == 0 {
 				t.Error("something of the project itself was taken to have scripts")
 			}
-			gd.LoadedFrom("user://mod.tscn")
+			script := scriptFile(t, "user://", ".gd", "extends Node\n")
+			scene := scriptFile(t, "user://", ".tscn", sceneWithScript(script))
+			ResourceLoader.Load(scene, "")
+			DirAccess.RemoveAbsolute(scene)
+			DirAccess.RemoveAbsolute(script)
 			taken[1] = gd.NodeProcessing.Taken()
 		case frame == from+at+20:
 			check("as a mod was loaded", at+20)
@@ -1441,81 +1446,6 @@ func TestNeighboursByName(t *testing.T) {
 		}
 		if taken < 40 {
 			t.Errorf("%s: only %d nodes were processed here", name, taken)
-		}
-	}
-}
-
-// TestNeighboursScripts checks that anything in the project that may use the
-// processing of a node, other than Go, is found.
-func TestNeighboursScripts(t *testing.T) {
-	uses := gd.UsesGDScript
-	defer func() { gd.UsesGDScript = uses }()
-	// The search is done at once, or a step of it in every so many frames, which is
-	// how it goes when the project is large or the computer slow.
-	search := func(file, data string, every int) (found string) {
-		neighbourFrames(func(frame int) bool {
-			if file != "" && frame == 0 {
-				if err := os.WriteFile(ProjectSettings.GlobalizePath(file), []byte(data), 0o644); err != nil {
-					found = "nothing, " + err.Error()
-					return false
-				}
-			}
-			var done bool
-			if every == 0 {
-				found, done = gd.NodeProcessing.Search(true, time.Hour)
-			} else {
-				if frame%every != 0 {
-					return true
-				}
-				found, done = gd.NodeProcessing.Search(frame == 0, 0)
-			}
-			if file != "" {
-				path := ProjectSettings.GlobalizePath(file)
-				// it can't be removed on Windows, or saved to by an editor.
-				if files, err := os.ReadDir("/proc/self/fd"); err == nil {
-					for _, fd := range files {
-						if open, _ := os.Readlink("/proc/self/fd/" + fd.Name()); open == path {
-							t.Errorf("%s is still open", file)
-						}
-					}
-				}
-				if !done {
-					return true
-				}
-				if err := os.Remove(path); err != nil {
-					t.Error(err)
-				}
-			}
-			return !done
-		})
-		return found
-	}
-	gd.UsesGDScript = true
-	if found := search("", "", 0); found == "" {
-		t.Error("a program with the GDScript package has scripts")
-	}
-	gd.UsesGDScript = false
-	if found := search("", "", 0); found != "" {
-		t.Skipf("the project already has %s", found)
-	}
-	switch runtime.GOOS {
-	case "js", "android", "ios":
-		t.Skip("there is no writing to the project's files in a browser, or in an app")
-	}
-	for _, test := range [...]struct{ file, data, want string }{
-		{"res://neighbour.gd", "extends Node", "res://neighbour.gd"},
-		{"res://neighbour.cs", "class A {}", "res://neighbour.cs"},
-		{"res://neighbour.gdc", "", "res://neighbour.gdc"},
-		{"res://neighbour.gd.remap", "", "res://neighbour.gd.remap"},
-		{"res://neighbour.tscn", strings.Repeat(" ", 256<<10-4) + `[sub_resource type="GDScript" id="1"]`, "a script in res://neighbour.tscn"},
-		{"res://neighbour.tscn", `[connection signal="ready" from="." to="." method="set_process"]`, "set_process in res://neighbour.tscn"},
-		{"res://neighbour.res", "RSCC....", "what may be a script in res://neighbour.res"},
-		{"res://neighbour.tscn", `[node name="A" type="Sprite2D"]`, ""},
-	} {
-		for _, every := range [...]int{0, 1, 3} {
-			if found := search(test.file, test.data, every); found != test.want {
-				t.Errorf("%s: found %q, not %q (a step every %d frames)", test.file, found, test.want, every)
-			}
 		}
 	}
 }

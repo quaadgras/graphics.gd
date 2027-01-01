@@ -541,13 +541,21 @@ func Generate(w io.Writer, classDB map[string]gdjson.Class, pkg string, class gd
 // itself (see gd.NodeProcessing), so classdb is asked first, on the main thread:
 // a goroutine of the program's own has it make the whole call.
 func nodeProcessing(class gdjson.Class, method gdjson.Method) string {
-	if class.Name == "ProjectSettings" && method.Name == "load_resource_pack" {
-		return "gd.LoadedFrom(\"pack://\")\n"
-	}
-	if class.Name == "ResourceLoader" && (method.Name == "load" || method.Name == "load_threaded_request") {
-		return "gd.LoadedFrom(path.String())\n"
-	}
 	switch class.Name + "." + method.Name {
+	case "ResourceLoader.load":
+		return "gd.Loads(path)\ndefer gd.LoadsDone()\n"
+	case "ResourceLoader.load_threaded_request":
+		return "gd.Loads(path)\n"
+	case "ResourceLoader.load_threaded_get":
+		return "defer gd.LoadsDone()\n"
+	case "ProjectSettings.load_resource_pack":
+		return "gd.LoadsPack()\n"
+	case "PackedScene.instantiate":
+		return "gd.LoadsDone()\n"
+	case "Expression.parse":
+		return "gd.NodeProcessByText(expression.String())\n"
+	case "GDExtensionManager.load_extension", "GDExtensionManager.load_extension_from_function", "GDExtensionManager.reload_extension":
+		return "gd.LoadsExtension()\n"
 	case "SceneTree.call_group", "SceneTree.call_group_flags", "Node.propagate_call", "Node.call_deferred_thread_group", "Node.call_thread_safe":
 		return "gd.NodeProcessByName(method.String())\n"
 	case "SceneTree.set_group", "SceneTree.set_group_flags", "Node.set_deferred_thread_group", "Node.set_thread_safe",

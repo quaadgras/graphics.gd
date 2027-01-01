@@ -215,6 +215,7 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 
 func (self class) LoadExtension(path String.Readable) LoadStatus { //gd:GDExtensionManager.load_extension
 	once.Do(singleton)
+	gd.LoadsExtension()
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
 	var r_ret = gdcast.To[LoadStatus](gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.load_extension, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(path)
@@ -223,6 +224,7 @@ func (self class) LoadExtension(path String.Readable) LoadStatus { //gd:GDExtens
 }
 func (self class) LoadExtensionFromFunction(path String.Readable, init_func uintptr) LoadStatus { //gd:GDExtensionManager.load_extension_from_function
 	once.Do(singleton)
+	gd.LoadsExtension()
 	r_args := struct {
 		path      gdunsafe.String
 		init_func gdunsafe.Pointer
@@ -234,6 +236,7 @@ func (self class) LoadExtensionFromFunction(path String.Readable, init_func uint
 }
 func (self class) ReloadExtension(path String.Readable) LoadStatus { //gd:GDExtensionManager.reload_extension
 	once.Do(singleton)
+	gd.LoadsExtension()
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
 	var r_ret = gdcast.To[LoadStatus](gdreference.GetObject(self.AsObject()[0]).CallShaped[int64](methods.reload_extension, gdunsafe.Shape(gdunsafe.ShapeInt|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args)))
 	runtime.KeepAlive(path)

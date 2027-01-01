@@ -2,15 +2,16 @@ package gd
 
 import (
 	"fmt"
+	"runtime"
 	"slices"
 	"strings"
 	"sync/atomic"
-	"time"
 
 	gdunsafe "graphics.gd"
 	"graphics.gd/internal/gdreference"
 	"graphics.gd/internal/ring"
 	"graphics.gd/variant"
+	StringType "graphics.gd/variant/String"
 )
 
 // NodeProcessing is how classdb hears what Go is about to do with the
@@ -45,22 +46,84 @@ var NodeProcessing struct {
 	// something that can't be taken into account.
 	Off func(because string)
 
+	// Scripted is called on the main thread once [ScriptHeard] is 2.
+	Scripted func()
+
 	// Test has it done, or not, whatever is in the project, from so many nodes
 	// on, in groups of at least so many. Taken returns how many nodes are not
 	// processed by the engine, Quiet the methods that it was expected to have but
-	// has not, and Wrong what was found to be wrong with the list since Test. Search
-	// begins or goes on to look for what is in the project that keeps it from being
-	// done, for as long as it may spend, and returns what it found once it is done.
+	// has not, and Wrong what was found to be wrong with the list since Test, which
+	// has no script be known of that was loaded before. Search returns what there is
+	// that the list can't be there with, or "". Named is the script that there is in a
+	// folder, it is only there in a browser.
 	Test   func(allowed bool, from, least, block int)
 	Taken  func() int
 	Wrong  func() string
 	Quiet  func() []string
-	Search func(begin bool, spend time.Duration) (found string, done bool)
+	Search func() string
+	Named  func(within string) string
 }
 
 // UsesGDScript is set by the GDScript package: the program that imports it can
-// make scripts that are not in the project's files.
+// make scripts that are not loaded from any file.
 var UsesGDScript bool
+
+// ScriptHeard is 2 once the engine has been asked for a script, by any thread, and
+// 3 after the main thread has gone by that.
+var ScriptHeard atomic.Uint32
+
+// LoadsDone is called before something that was loaded gets used, or right after it
+// has been loaded, as it may be a script or have one: if the main thread loaded it
+// then it knows of that, but not if another did.
+func LoadsDone() {
+	switch {
+	case ScriptHeard.Load() != 2 || NodeProcessing.Scripted == nil:
+	case Elsewhere():
+		LaterStatic(func() {
+			NodeProcessing.Scripted()
+			ring.Main.Flush() // which is before the call that this is about.
+		})
+	default:
+		NodeProcessing.Scripted()
+	}
+}
+
+// Loads is called with the path of what Go is about to load. It only matters in a
+// browser, where nothing is heard of the scripts that come with it: those of the
+// project are known, but not what there is anywhere else.
+func Loads(path StringType.Readable) {
+	if runtime.GOOS != "js" {
+		return
+	}
+	switch name := path.String(); {
+	case strings.HasPrefix(name, "res://"), strings.HasPrefix(name, "uid://"):
+	case strings.Contains(name, "://"), strings.HasPrefix(name, "/"):
+		nodeProcessingOff("what may be in " + name)
+	}
+}
+
+// LoadsPack is called before more files are added to those of the project, which
+// matters as it does for [Loads].
+func LoadsPack() {
+	if runtime.GOOS == "js" {
+		nodeProcessingOff("what may be in another pack")
+	}
+}
+
+// LoadsExtension is called before an extension is loaded: what is in that may use
+// the processing of nodes as a script would.
+func LoadsExtension() { nodeProcessingOff("another extension being loaded") }
+
+// NodeProcessByText is called with an expression that the engine is going to
+// evaluate, which can call the methods of a node.
+func NodeProcessByText(expression string) {
+	for _, name := range []string{"process", "script", "call", "set(", "set_deferred"} {
+		if strings.Contains(strings.ReplaceAll(expression, " ", ""), name) {
+			nodeProcessingOff("the expression " + expression)
+			return
+		}
+	}
+}
 
 // SetNodeProcess is called before Node.set_process, which is not called if it
 // returns true.
@@ -144,10 +207,16 @@ func NodeProcessByCall(method string, args []Variant) {
 		"set_group", "set_group_flags", "set_deferred_thread_group", "set_thread_safe",
 		"tween_property", "add_do_property", "add_undo_property":
 		used = NodeProcessByName
+	case "load_extension", "load_extension_from_function", "reload_extension":
+		LoadsExtension()
+		return
+	case "instantiate":
+		LoadsDone()
+		return
 	case "load", "load_threaded_request":
-		used = LoadedFrom
+		used = func(name string) { Loads(StringType.New(name)) }
 	case "load_resource_pack":
-		LoadedFrom("pack://")
+		LoadsPack()
 		return
 	default:
 		return
@@ -157,16 +226,6 @@ func NodeProcessByCall(method string, args []Variant) {
 		case variant.TypeString, variant.TypeStringName, variant.TypeNodePath:
 			used(fmt.Sprint(arg.ConvenientInterface()))
 		}
-	}
-}
-
-// LoadedFrom is called with the path of what the program loads.
-func LoadedFrom(path string) {
-	if strings.HasPrefix(path, "res://") || strings.HasPrefix(path, "uid://") {
-		return
-	}
-	if strings.Contains(path, "://") || strings.HasPrefix(path, "/") || strings.Contains(path, ":\\") || strings.Contains(path, ":/") {
-		nodeProcessingOff("what may be in " + path)
 	}
 }
 

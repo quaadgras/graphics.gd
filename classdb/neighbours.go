@@ -44,8 +44,8 @@ import (
 // The other nodes are not being processed as far as the engine is concerned
 // (Node.set_process), so whoever asks the engine gets the wrong answer, and
 // whoever has it stop processing one of them is not heard. Go goes through
-// [gd.NodeProcessing] for these. A script doesn't, so none of this is done in a
-// project that has any (see neighbours_scripts.go).
+// [gd.NodeProcessing] for these. A script doesn't, so none of this is done once
+// one has been loaded (see neighbours_scripts.go).
 //
 // All of this is up to the main thread, which makes those calls for the program's
 // other goroutines too, whole. The engine has threads of its own that it only lets
@@ -646,6 +646,7 @@ func (group *neighbourhood) watch() {
 // beginNeighbours is called right before the engine processes all nodes.
 func beginNeighbours() {
 	n := &neighbours
+	scriptHeard()
 	if n.unasked.Load() {
 		neighboursAllowed = false
 	}
@@ -727,6 +728,7 @@ func endNeighbours() {
 		n.spend = max(neighboursSpend, (time.Since(n.began)-n.spent)/neighboursShare)
 	}
 	n.passing = false
+	scriptHeard()
 	if n.unasked.Load() {
 		neighboursAllowed = false
 	}
@@ -742,8 +744,16 @@ func endNeighbours() {
 			neighboursAllowed = false
 			return
 		}
-		if !checkForScripts(scriptsSpend) {
-			return
+		if !programLooked {
+			what, done := scriptsOfProgram()
+			if what != "" {
+				neighboursOff(what)
+				return
+			}
+			if programLooked = done; !done {
+				return // the rest is for the next frame
+			}
+			logNeighbours("on, as no script was loaded")
 		}
 		tree, ok := Object.As[SceneTree.Instance](Engine.GetMainLoop())
 		if !ok || Engine.IsEditorHint() {
@@ -775,6 +785,7 @@ func neighboursOff(because string) {
 		return
 	}
 	neighboursAllowed = false
+	neighboursFound = because
 	logNeighbours("off, because of " + because)
 	for _, group := range neighbours.groups {
 		group.disband()
@@ -789,7 +800,8 @@ func init() {
 	gd.NodeProcessing.Moves = moveNeighbour
 	gd.NodeProcessing.Off = neighboursOff
 	gd.NodeProcessing.Test = func(allowed bool, from, least, block int) {
-		neighboursAllowed, scripts.finished = allowed, true
+		neighboursAllowed, neighboursFound, programLooked = allowed, "", true
+		gd.ScriptHeard.Store(0)
 		neighbours.unasked.Store(false)
 		neighboursWrong = ""
 		neighboursFrom, neighboursLeast, neighboursBlock = from, least, block
@@ -802,17 +814,13 @@ func init() {
 	gd.NodeProcessing.Hold = holdNeighbour
 	gd.NodeProcessing.Wrong = func() string { return neighboursWrong }
 	gd.NodeProcessing.Quiet = linkQuietMethods
-	gd.NodeProcessing.Search = func(begin bool, spend time.Duration) (found string, done bool) {
-		if begin {
-			scripts.started, scripts.finished, scripts.found = false, false, ""
-			scripts.dirs, scripts.files = nil, nil
-			scripts.name, scripts.read, scripts.tail = "", 0, nil
+	gd.NodeProcessing.Search = func() string {
+		if scriptHeard(); neighboursFound == "" {
+			return scriptsLinked()
 		}
-		allowed := neighboursAllowed
-		done = checkForScripts(spend) || scripts.found != ""
-		neighboursAllowed, scripts.finished = allowed, done
-		return scripts.found, done
+		return neighboursFound
 	}
+	gd.NodeProcessing.Scripted = scriptHeard
 	gd.NodeProcessing.Taken = func() (taken int) {
 		for _, group := range neighbours.groups {
 			taken += group.taken

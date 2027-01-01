@@ -272,6 +272,7 @@ func New() Instance {
 }
 
 func (self class) Parse(expression String.Readable, input_names Packed.Strings) Error.Code { //gd:Expression.parse
+	gd.NodeProcessByText(expression.String())
 	r_args := struct {
 		expression  gdunsafe.String
 		input_names gdunsafe.PackedArray[gdunsafe.String]

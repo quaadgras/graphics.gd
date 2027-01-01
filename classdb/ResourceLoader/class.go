@@ -392,7 +392,7 @@ func (o *Extension[T]) AsObject() [1]gdreference.Object { return o.Super().AsObj
 
 func (self class) LoadThreadedRequest(path String.Readable, type_hint String.Readable, use_sub_threads bool, cache_mode CacheMode) Error.Code { //gd:ResourceLoader.load_threaded_request
 	once.Do(singleton)
-	gd.LoadedFrom(path.String())
+	gd.Loads(path)
 	r_args := struct {
 		path            gdunsafe.String
 		type_hint       gdunsafe.String
@@ -419,6 +419,7 @@ func (self class) LoadThreadedGetStatus(path String.Readable, progress Array.Any
 }
 func (self class) LoadThreadedGet(path String.Readable) [1]gdclass.Resource { //gd:ResourceLoader.load_threaded_get
 	once.Do(singleton)
+	defer gd.LoadsDone()
 	r_args := struct{ path gdunsafe.String }{pointers.Get(gd.InternalString(path))}
 	var r_ret = gdreference.GetObject(self.AsObject()[0]).CallShapedAnywhere[gdunsafe.Object](methods.load_threaded_get, gdunsafe.Shape(gdunsafe.ShapeObject|(gdunsafe.ShapeString<<4)), unsafe.Pointer(&r_args))
 	runtime.KeepAlive(path)
@@ -427,7 +428,8 @@ func (self class) LoadThreadedGet(path String.Readable) [1]gdclass.Resource { //
 }
 func (self class) Load(path String.Readable, type_hint String.Readable, cache_mode CacheMode) [1]gdclass.Resource { //gd:ResourceLoader.load
 	once.Do(singleton)
-	gd.LoadedFrom(path.String())
+	gd.Loads(path)
+	defer gd.LoadsDone()
 	r_args := struct {
 		path       gdunsafe.String
 		type_hint  gdunsafe.String

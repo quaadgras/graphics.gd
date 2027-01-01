@@ -1229,6 +1229,12 @@ func (obj Object) CallShapedAnywhere[T Returnable](method Method, shape Shape, a
 	if threadcheck.Main() {
 		return obj.CallShaped[T](method, shape, args) // in order, on the main thread
 	}
+	if !threadcheck.Engine() {
+		// The engine may call Go before it returns, which doesn't make the
+		// thread one of its own: a loader of resources that is in Go, say.
+		threadcheck.EnterCall()
+		defer threadcheck.LeaveCall()
+	}
 	return crossingCall[T](obj.raw, method.raw, shape, noescape(args)) // copied before anything can move it
 }
 
