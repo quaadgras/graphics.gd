@@ -21,6 +21,7 @@
 #include <stdlib.h>
 #include <dlfcn.h>
 #include <stddef.h>
+#include <sys/stat.h>
 #include "view_c.h"
 
 typedef int gboolean;
@@ -1020,6 +1021,17 @@ x11_done:
 	// The GTK window has to be an X11 window to be a child of Godot's. An
 	// offscreen window isn't shown, so any display does.
 	if (!offscreen) gtk.g_setenv("GDK_BACKEND", "x11", 1);
+	// NVIDIA's driver refuses the buffers that GStreamer uploads for WebKit's
+	// OpenGL video sink when a video is decoded on the processor, and GStreamer
+	// doesn't notice: the picture stays empty, which is green. WebKit's other
+	// sink converts each picture on the processor, whatever decoded it. This
+	// is for the web processes, which WebKit may start at any time. What the
+	// user has set stays.
+	// https://gitlab.freedesktop.org/gstreamer/gstreamer/-/work_items/5313
+	struct stat nvidia;
+	if (!stat("/proc/driver/nvidia/version", &nvidia) || !stat("/dev/nvidiactl", &nvidia)) {
+		gtk.g_setenv("WEBKIT_GST_DISABLE_GL_SINK", "1", 0);
+	}
 	if (offscreen && our_display[0]) {
 		composited = 1;
 		their_display = gtk.g_strdup(gtk.g_getenv("WAYLAND_DISPLAY"));

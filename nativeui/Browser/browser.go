@@ -145,6 +145,10 @@
 //     <video> and <audio> of Serve's in Serve's own pages (in another
 //     site's, the handler must allow it with Access-Control-Allow-Origin),
 //     not for HLS playlists, nor in a sandboxed frame.
+//   - With NVIDIA's driver, WebKitGTK can show videos as plain green, so
+//     there the package has it draw them without OpenGL, which takes more of
+//     the processor. WEBKIT_GST_DISABLE_GL_SINK=0 in the environment undoes
+//     this.
 //   - SetDomains works in a page's own links, not in those of its frames.
 //     On the web it works in pages of the game's origin, Serve's, but not
 //     in another site's.
