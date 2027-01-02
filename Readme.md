@@ -194,6 +194,7 @@ your experience with `graphics.gd`!
 
 | Project | Description | Screenshot |
 | --- | --- | --- |
+| [Dodge This](https://blighhedges.com/work/dodge-this/) | A co-op open-world adventure, made by Bligh Hedges with Quentin (Splizard). Explore floating islands and build a home from what you bring back. | <img width="256" height="143" alt="Dodge This title art" src="https://blighhedges.com/assets/dodge-this-title-2026.webp?v=c0f8b5baec58a28f" /> |
 | [Aviary](https://the.quetzal.community/aviary) | A cooperative space and scene editor (using creative commons assets) inspired by the creative capabilities of popular RTS, Tycoon and Simulation Games. | <img width="256" height="128" alt="Aviary screenshot" src="https://github.com/user-attachments/assets/336e56f6-445b-42c9-bc9a-808f1931700c" /> |
 | [Fable & Fang](https://www.youtube.com/watch?v=dvDpCRPgQOY&t=29s) | A cozy fantasy MMORPG. Watch the official gameplay trailer. | <a href="https://www.youtube.com/watch?v=dvDpCRPgQOY&t=29s"><img width="256" height="192" alt="Fable & Fang gameplay trailer thumbnail" src="https://i.ytimg.com/vi/dvDpCRPgQOY/hqdefault.jpg" /></a> |
 
