@@ -1,10 +1,13 @@
 package Browser
 
 import (
+	"bytes"
 	"io"
 	"net/http"
 	"net/url"
+	"strconv"
 	"testing"
+	"time"
 )
 
 func TestServeRun(t *testing.T) {
@@ -25,6 +28,24 @@ func TestServeRun(t *testing.T) {
 	s = run(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { panic("oops") }), pageRequest{method: "GET", url: serveURL})
 	if s.status != http.StatusInternalServerError {
 		t.Fatalf("a panic gave %d", s.status)
+	}
+}
+
+// Android's helper reads where a part starts from its Content-Range.
+func TestServeRange(t *testing.T) {
+	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.ServeContent(w, r, "x.bin", time.Time{}, bytes.NewReader([]byte("0123456789")))
+	})
+	for _, c := range []struct{ ask, part, body string }{
+		{"bytes=6-", "bytes 6-9/10", "6789"},
+		{"bytes=2-4", "bytes 2-4/10", "234"},
+		{"bytes=-3", "bytes 7-9/10", "789"},
+	} {
+		s := run(handler, pageRequest{method: "GET", url: serveURL + "x.bin", header: http.Header{"Range": {c.ask}}})
+		if s.status != http.StatusPartialContent || s.header.Get("Content-Range") != c.part ||
+			s.header.Get("Content-Length") != strconv.Itoa(len(c.body)) || string(s.body) != c.body {
+			t.Errorf("%s: %d %v %q", c.ask, s.status, s.header, s.body)
+		}
 	}
 }
 
